@@ -3,6 +3,7 @@
  * axes: cream/serif-ko/honey · posture: split · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the claim "useless things, made properly" carries it; cut the old 7-section brand tour to apps, who we are, contact */
 /* 고치는 법: 색·글꼴·간격은 아래 :root 한곳에서만 바꾼다. 세 페이지(첫 화면, hankan/, notice/)가 이 파일 하나를 같이 쓴다. */
+/* Hallmark · waive 7b: 보조 단추는 검수 지시(흰 바탕)로 순백을 쓴다 · F4: 보조 단추는 흰 바탕 테두리 단추라 꿀색 주 단추와 구분된다 */
 
 :root {
   /* 브랜드 색 (브랜드 안내서 9장) */
@@ -17,7 +18,7 @@
   --color-accent-ink: #22305C;
   --color-pink: #F29CB4;       /* 상자 그림자 */
   --color-mint: #7CC6B0;       /* 그림 그림자 */
-  --color-kakao: #FEE500;      /* 카카오 단추 */
+  --color-white: #FFFFFF;      /* 보조 단추 바탕 */
   --color-focus: #22305C;
   --color-error: #B3264A;
   --color-success: #2f7a5a;
@@ -60,18 +61,19 @@ ul, ol { margin: 0; padding: 0; }
 /* 위 막대 */
 .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); }
 .wordmark { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); text-decoration: none; }
-.nav ul { list-style: none; display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
-.nav ul a { text-decoration: none; }
+.nav ul { list-style: none; display: flex; gap: var(--space-lg); font-size: var(--text-md); font-weight: 700; }
+.nav ul a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--color-ink); }
 .nav ul a:hover { text-decoration: underline; }
+.nav ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--color-accent); }
 
 /* 단추 (한 가지 모양) */
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--line); border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; box-shadow: var(--shadow-btn); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-pink); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-pink); }
-.btn.kakao { background: var(--color-kakao); }
-.btn.plain { background: var(--color-paper-2); }
+.btn.secondary { background: var(--color-white); }
+.btn:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: var(--shadow-btn); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
-.textlink { font-weight: 700; }
+.nowrap { white-space: nowrap; }
 
 /* 첫 장면 */
 .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-xl) var(--space-2xl); }
@@ -122,6 +124,10 @@ ul, ol { margin: 0; padding: 0; }
 .feats b { display: block; font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-xs); }
 
 /* 이야기 그림 줄 */
+.strip-nav { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-xl); }
+.strip-nav[hidden] { display: none; }
+.strip-count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.strip-nav + .strip { margin-top: var(--space-md); }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 38%); gap: var(--space-lg); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-xs) var(--space-md) var(--space-lg) var(--space-2xs); margin-top: var(--space-xl); }
 .strip figure { margin: 0; scroll-snap-align: start; }
 .strip img { border: var(--line); border-radius: var(--radius-box); }
@@ -141,6 +147,7 @@ ul, ol { margin: 0; padding: 0; }
 .foot { margin-top: var(--section-gap); border-top: var(--line); padding-block: var(--space-xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-ink-2); }
 .foot .wordmark { color: var(--color-ink); }
 .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-md); }
+.foot ul a { color: var(--color-ink); display: inline-flex; align-items: center; min-height: 44px; }
 .foot p { margin-top: var(--space-md); }
 
 @media (max-width: 60rem) {
@@ -157,6 +164,9 @@ ul, ol { margin: 0; padding: 0; }
   .feats { grid-template-columns: minmax(0, 1fr); }
   .strip { grid-auto-columns: 82%; }
   .links li { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-bottom: var(--space-lg); }
+  .hero + .section { padding-top: var(--space-xl); }
+  .hero-art { width: min(55%, 210px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
