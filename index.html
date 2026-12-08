@@ -1,24 +1,127 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>몽글비 제작소 · Monglebee Works</title><meta name="description" content="몽글비 제작소가 만든 앱: 한칸 문방구(아이패드 손글씨 앱, 베타 모집 중), 디스크원(맥 SSD 건강·속도 검사)."><style>body{margin:0;background:#FBF1DC;color:#22305C;font:16px/1.65 -apple-system,"Apple SD Gothic Neo",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 22px 60px}
-.brand{font-size:13px;color:#3F4F80}
-h1{font-size:28px;margin:4px 0 2px}h2{font-size:20px;margin:30px 0 4px}
-.app{border:2px solid #22305C;border-radius:12px;padding:6px 20px 16px;margin-top:22px;background:#FFF8EA;box-shadow:4px 4px 0 #F29CB4}
-.badge{display:inline-block;font-size:12px;font-weight:800;background:#FFC93C;border:2px solid #22305C;border-radius:999px;padding:0 8px;vertical-align:middle;margin-left:6px}
-.btn{display:inline-block;margin:6px 8px 0 0;background:#FFC93C;border:2px solid #22305C;border-radius:8px;padding:4px 12px;color:#22305C;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #F29CB4}
-.small{font-size:13px;color:#3F4F80}.small a{color:#22305C}
-footer{margin-top:40px;font-size:13px;color:#3F4F80}footer a{color:#3F4F80}
-.kakao{display:inline-block;margin-top:28px;background:#FEE500;border:2px solid #22305C;border-radius:8px;padding:4px 12px;color:#22305C;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #F29CB4}</style></head><body><main>
-<div class="brand">몽글비 제작소 · Monglebee Works</div>
-<h1>몽글비 제작소가 만든 앱</h1>
-<p>앱마다 생김새는 달라도, 만든 곳은 같아요.</p>
-<section class="app"><h2>한칸 문방구 <span class="badge">베타 모집 중</span></h2>
-<p>직접 개발한 한글 손글씨 AI가 쓰는 중에 바로 잡아 주는 손글씨 앱이에요.</p>
-<p><a class="btn" href="https://testflight.apple.com/join/XUQHpeX6">베타 참여하기</a></p>
-<p class="small">아이패드용 · 아이폰·아이패드에 테스트플라이트 앱을 먼저 설치 · <a href="https://mins0724-sudo.github.io/monglebee/notice/hankan-beta.html">모집 공지 보기 →</a> · <a href="https://mins0724-sudo.github.io/monglebee/#app-hankan">앱 소개 →</a></p></section>
-<section class="app"><h2>디스크원 DiskOne <span class="badge">지금 받기</span></h2>
-<p>외장 SSD의 남은 수명과 실제 속도, 맥의 포트와 충전기 전력까지 한 앱에서 확인해요.</p>
-<p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0/DiskOne-1.0.dmg">⬇ Mac용 다운로드 · 1.0</a></p>
-<p class="small">맥 전용(macOS 14 이상) · <a href="diskone/">소개 →</a> · <a href="diskone/help/">도움말 →</a></p></section>
-<p><a class="kakao" href="https://pf.kakao.com/_hxeaeX/chat" target="_blank" rel="noopener">카카오톡 채팅 문의</a></p>
-<footer><a href="https://mins0724-sudo.github.io/monglebee/">몽글비 제작소 홈페이지</a> · © 2026 몽글비 제작소 · Monglebee Works</footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽글비제작소 | 쓸모없는 것까지 제대로 만듭니다</title>
+<meta name="description" content="꿀단지 소장 한 명과 AI 젤리비들이 만드는 작은 앱 제작소. 맥 SSD 검사 앱 디스크원, 아이패드 한글 손글씨 앱 한칸 문방구(베타).">
+<link rel="canonical" href="https://monglebee-works.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="몽글비제작소 | 쓸모없는 것까지 제대로 만듭니다">
+<meta property="og:description" content="꿀단지 소장 한 명과 AI 젤리비들이 만드는 작은 앱 제작소. 디스크원(맥), 한칸 문방구(아이패드 베타).">
+<meta property="og:url" content="https://monglebee-works.github.io/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="container nav">
+  <a class="wordmark" href="./">몽글비제작소</a>
+  <nav aria-label="주요 메뉴">
+    <ul>
+      <li><a href="#diskone">디스크원</a></li>
+      <li><a href="#hankan">한칸 문방구</a></li>
+      <li><a href="#contact">문의</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="container hero">
+    <div>
+      <h1>쓸모없는 것까지 제대로 만듭니다</h1>
+      <p class="lead">꿀단지 소장 한 명과 몽글말랑한 꿀벌 AI 젤리비들이 앱을 만들어요.</p>
+      <div class="actions">
+        <a class="btn" href="#apps">만든 앱 보기</a>
+        <a class="textlink" href="#contact">문의하기</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="img/jellybee.svg" width="400" height="400" alt="몽글비제작소의 양철 꿀벌 젤리비">
+    </div>
+  </section>
+
+  <section class="container section" id="apps" aria-labelledby="apps-title">
+    <div class="section-head">
+      <h2 id="apps-title">지금까지 만든 앱 두 개</h2>
+      <p>앱마다 생김새는 달라도, 만든 곳은 같아요.</p>
+    </div>
+
+    <article class="app" id="diskone">
+      <div class="app-text">
+        <h3>디스크원 DiskOne</h3>
+        <p class="kind">맥 전용, macOS 14 이상</p>
+        <p class="desc">외장 SSD의 남은 수명과 실제 속도, 맥의 포트와 충전기 전력까지 한 앱에서 확인해요.</p>
+        <p class="price">홈페이지판 모든 기능 무료</p>
+        <div class="actions">
+          <a class="btn" href="diskone/">받기</a>
+          <a class="textlink" href="diskone/help/">도움말</a>
+        </div>
+      </div>
+      <figure class="shot"><img src="img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="디스크원 진단 화면: 외장 SSD 남은 수명 100%, 사용 시간과 온도"></figure>
+    </article>
+
+    <article class="app flip" id="hankan">
+      <div class="app-text">
+        <h3>한칸 문방구</h3>
+        <p class="kind">아이패드 전용, 베타 테스트 중</p>
+        <p class="desc">직접 개발한 한글 손글씨 AI가 쓰는 중에 펜 기울기와 힘을 바로 잡아 줘요.</p>
+        <div class="actions">
+          <a class="btn" href="https://testflight.apple.com/join/XUQHpeX6" target="_blank" rel="noopener">베타 신청</a>
+          <a class="textlink" href="hankan/">자세히 보기</a>
+          <a class="textlink" href="notice/hankan-beta.html">베타 공지</a>
+        </div>
+      </div>
+      <figure class="shot"><img src="img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="한칸 문방구 첫 연습 화면: 칸, 견본, 신호등"></figure>
+    </article>
+  </section>
+
+  <section class="container section" aria-labelledby="about-title">
+    <div class="about">
+      <div>
+        <h2 id="about-title">단 한 사람을 위해, 쓸데없이 고퀄로</h2>
+        <p>세상엔 쓸모없어 보여도 누군가에게는 꼭 필요한 앱을 만들어요. 소장이 불편했던 것에서 시작해, 젤리비들이 마지막 나사까지 조여요.</p>
+      </div>
+      <ol class="promises">
+        <li><div><b>뭘 만들든 제대로</b>쓸모없어 보이는 것까지 꼼꼼하게.</div></li>
+        <li><div><b>한 사람에게라도 필요하면</b>그것만으로 만들 이유가 돼요.</div></li>
+        <li><div><b>무료 배포가 원칙</b>세상에 조금이라도 보탬이 되려고요.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" id="contact" aria-labelledby="contact-title">
+    <div class="section-head">
+      <h2 id="contact-title">소식과 문의</h2>
+      <p>궁금한 점은 카카오톡으로 편하게 물어봐 주세요.</p>
+    </div>
+    <ul class="links">
+      <li><div><b>카카오톡 채팅</b><span>앱 사용 문의, 오류 제보</span></div><a class="btn kakao" href="https://pf.kakao.com/_hxeaeX/chat" target="_blank" rel="noopener">카카오톡 채팅 문의</a></li>
+      <li><div><b>네이버 블로그</b><span>만드는 이야기와 새 소식</span></div><a class="btn plain" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">블로그 보기</a></li>
+      <li><div><b>워드프레스</b><span>같은 소식을 워드프레스에서도</span></div><a class="btn plain" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">워드프레스 보기</a></li>
+      <li><div><b>후원</b><span>다음 앱을 만드는 데 보태 주세요</span></div><a class="btn plain" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">후원하기</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="container foot">
+  <a class="wordmark" href="./">몽글비제작소</a>
+  <ul>
+    <li><a href="diskone/privacy.html">디스크원 개인정보처리방침</a></li>
+    <li><a href="diskone/support.html">디스크원 지원</a></li>
+    <li><a href="hankan/privacy.html">한칸 문방구 개인정보처리방침</a></li>
+    <li><a href="hankan/terms.html">한칸 문방구 이용약관</a></li>
+  </ul>
+  <p>© 2026 몽글비제작소 Monglebee Works</p>
+</footer>
+</body>
+</html>

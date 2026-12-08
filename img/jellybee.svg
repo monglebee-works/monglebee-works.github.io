@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="몽글비제작소 젤리비">
+<g>
+<ellipse cx="54" cy="130" rx="22" ry="14" fill="#E6F6FF" stroke="#22305C" stroke-width="6"></ellipse>
+<ellipse cx="146" cy="130" rx="22" ry="14" fill="#E6F6FF" stroke="#22305C" stroke-width="6"></ellipse>
+<line x1="84" y1="172" x2="79" y2="186" stroke="#22305C" stroke-width="6" stroke-linecap="round"></line>
+<line x1="116" y1="172" x2="121" y2="186" stroke="#22305C" stroke-width="6" stroke-linecap="round"></line>
+<rect x="64" y="116" width="72" height="58" rx="24" fill="#FFC93C" stroke="#22305C" stroke-width="6"></rect>
+<rect x="67" y="133" width="66" height="9" fill="#22305C"></rect>
+<rect x="67" y="151" width="66" height="9" fill="#22305C"></rect>
+<g>
+<path d="M82 52 Q76 34 66 28" fill="none" stroke="#22305C" stroke-width="6" stroke-linecap="round"></path>
+<path d="M118 52 Q124 34 134 28" fill="none" stroke="#22305C" stroke-width="6" stroke-linecap="round"></path>
+<circle cx="64" cy="25" r="9" fill="#F29CB4" stroke="#22305C" stroke-width="5"></circle>
+<circle cx="136" cy="25" r="9" fill="#F29CB4" stroke="#22305C" stroke-width="5"></circle>
+<rect x="46" y="48" width="108" height="80" rx="28" fill="#C9DCEB" stroke="#22305C" stroke-width="6"></rect>
+<path d="M60 66 Q61 58 70 57" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+<circle cx="58" cy="116" r="3.5" fill="#22305C"></circle>
+<circle cx="142" cy="116" r="3.5" fill="#22305C"></circle>
+<circle cx="142" cy="60" r="3.5" fill="#22305C"></circle>
+<rect x="62" y="68" width="76" height="42" rx="15" fill="#22305C"></rect>
+<rect x="79" y="78" width="13" height="17" rx="6" fill="#8FD3FF"></rect><rect x="108" y="78" width="13" height="17" rx="6" fill="#8FD3FF"></rect><path d="M92 101 Q100 106 108 101" fill="none" stroke="#8FD3FF" stroke-width="3.5" stroke-linecap="round"></path>
+</g>
+
+</g>
+</svg>
