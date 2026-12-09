@@ -1,0 +1,43 @@
+{
+  "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·soon(곧). released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad. page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
+  "apps": [
+    {
+      "slug": "diskone", "status": "out", "free": true, "released": "2026-11-30",
+      "devices": ["mac"], "page": "/diskone/", "pic": "/img/diskone-1.jpg", "pic_size": [1200, 750],
+      "name": {"ko": "디스크원", "en": "DiskOne"},
+      "one": {"ko": "외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.", "en": "Is your external SSD still healthy, and really fast? One app tells you."},
+      "alt": {"ko": "디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도", "en": "DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"},
+      "get": {"url": "https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg", "label": {"ko": "맥용 내려받기 (1.0.2)", "en": "Download for Mac (1.0.2)"}}
+    },
+    {
+      "slug": "hankan", "status": "out", "free": true, "released": "2026-12-04",
+      "devices": ["ipad"], "page": "/hankan/", "pic": "/img/hankan-story-06.jpg", "pic_size": [999, 750],
+      "name": {"ko": "한칸 문방구", "en": "Hankan"},
+      "one": {"ko": "내 한글 손글씨, 한 칸씩 제대로.", "en": "Your Hangul handwriting, one square at a time, done properly."},
+      "alt": {"ko": "한칸 문방구 첫 연습: 칸, 견본, 신호등", "en": "Hankan first practice: squares, model, signal light"},
+      "get": {"url": "https://testflight.apple.com/join/XUQHpeX6", "label": {"ko": "베타 신청 (테스트플라이트)", "en": "Join the beta (TestFlight)"}}
+    },
+    {
+      "slug": "academy", "status": "out", "free": false, "released": "2026-12-09",
+      "devices": [], "badge": {"ko": "학원·교습소용", "en": "For academies"}, "page": "/apps/academy.html", "pic": "/img/academy-d-schedule-week.jpg", "pic_size": [1280, 800],
+      "name": {"ko": "바비쌤 학원관리 프로그램", "en": "Bobby-ssam Academy Management System"},
+      "one": {"ko": "학원 운영 관리 시스템. 강사가 쉬는 날에도 학원은 그대로.", "en": "An academy management system. The academy keeps running even when a teacher is off."},
+      "alt": {"ko": "바비쌤 학원관리 프로그램 체험 화면: 선생님별 주간 시간표, 학생 현지 시간과 대강 표시", "en": "Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students' local times and substitutes"},
+      "get": {"url": "https://pf.kakao.com/_hxeaeX/chat", "label": {"ko": "도입 상담", "en": "Ask us on KakaoTalk"}}
+    },
+    {
+      "slug": "sticker-maker", "status": "soon", "free": true, "released": "",
+      "devices": ["iphone", "ipad"], "pic": "",
+      "name": {"ko": "손글씨 스티커 메이커", "en": "Handwriting Sticker Maker"},
+      "one": {"ko": "내 손글씨로 스티커를 만들어요.", "en": "Turn your own handwriting into stickers."},
+      "get": {"url": "", "label": {"ko": "", "en": ""}}
+    },
+    {
+      "slug": "day-planner", "status": "soon", "free": true, "released": "",
+      "devices": ["iphone", "ipad"], "pic": "",
+      "name": {"ko": "손글씨 하루 계획표", "en": "Handwritten Day Planner"},
+      "one": {"ko": "손글씨로 하루를 짜는 계획표예요.", "en": "A day planner you fill in by hand."},
+      "get": {"url": "", "label": {"ko": "", "en": ""}}
+    }
+  ]
+}

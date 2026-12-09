@@ -37,57 +37,16 @@
 </section>
 <section class="band cream-2" aria-label="{{apps.026}}">
   <div class="container">
-    <!-- 앱이 늘면: 아래 article.shelf-item 하나를 복사해 글·그림·링크만 바꾼다. 소개 페이지는 _templates/app.html 복사 -->
-    <div class="shelf">
-      <article class="shelf-item accent-sky">
-        <figure class="shelf-pic"><img src="/img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="{{apps.027}}"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag sky">{{apps.003}}</span><span class="tag">{{apps.004}}</span></div>
-          <h3>{{apps.005}}</h3>
-          <p class="one">{{apps.006}}</p>
-          <p>{{apps.007}}</p>
-          <div class="actions">
-            <a class="btn" href="/diskone/">{{apps.008}}</a>
-            <a class="btn line" href="/diskone/help/">{{apps.009}}</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-pink">
-        <figure class="shelf-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="{{apps.028}}"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag pink">{{apps.010}}</span><span class="tag">{{apps.011}}</span></div>
-          <h3>{{apps.012}}</h3>
-          <p class="one">{{apps.013}}</p>
-          <p>{{apps.014}}</p>
-          <div class="actions">
-            <a class="btn" href="/hankan/">{{apps.015}}</a>
-            <a class="btn line" href="/notice/hankan-beta.html">{{apps.016}}</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-mint">
-        <figure class="shelf-pic"><img src="/img/academy-d-schedule-week.jpg" width="1280" height="800" loading="lazy" alt="{{apps.029}}"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag mint">{{apps.017}}</span><span class="tag">{{apps/academy.003}}</span></div>
-          <h3>{{apps/academy.004}}</h3>
-          <p class="one">{{apps.018}}</p>
-          <p>{{apps.019}}</p>
-          <div class="actions">
-            <a class="btn" href="/apps/academy.html">{{apps.020}}</a>
-            <a class="btn line" href="https://pf.kakao.com/_hxeaeX/chat">{{apps.021}}</a>
-          </div>
-        </div>
-      </article>
-    
-      <article class="shelf-item next" aria-labelledby="next-title">
-        <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="{{apps.030}}">
-        <div class="shelf-text">
-          <h3 id="next-title">{{apps.022}}</h3>
-          <p>{{apps.023}}</p>
-          <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">{{apps.024}}</a></div>
-        </div>
-      </article>
-    </div>
+    <!-- 앱 카드는 _src/apps.json 에서 만들어 들어간다 (앱을 더하려면 그 파일에 한 줄) -->
+    <!--#apps-grid-->
+    <article class="shelf-item next" aria-labelledby="next-title">
+      <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="{{apps.030}}">
+      <div class="shelf-text">
+        <h3 id="next-title">{{apps.022}}</h3>
+        <p>{{apps.023}}</p>
+        <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">{{apps.024}}</a></div>
+      </div>
+    </article>
   </div>
 </section>
 </main>

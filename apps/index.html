@@ -68,57 +68,16 @@
 </section>
 <section class="band cream-2" aria-label="앱 목록">
   <div class="container">
-    <!-- 앱이 늘면: 아래 article.shelf-item 하나를 복사해 글·그림·링크만 바꾼다. 소개 페이지는 _templates/app.html 복사 -->
-    <div class="shelf">
-      <article class="shelf-item accent-sky">
-        <figure class="shelf-pic"><img src="/img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag sky">맥 전용</span><span class="tag">지금 내려받기</span></div>
-          <h3>디스크원</h3>
-          <p class="one">외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.</p>
-          <p>남은 수명, 실제 속도, 가짜 용량, 맥의 포트와 충전기 전력까지. 디스크가 알려 준 값만 보여 주고, 읽을 수 없는 값은 읽을 수 없다고 말해요.</p>
-          <div class="actions">
-            <a class="btn" href="/diskone/">디스크원 내려받기</a>
-            <a class="btn line" href="/diskone/help/">도움말</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-pink">
-        <figure class="shelf-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="한칸 문방구 첫 연습: 칸, 견본, 신호등"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag pink">아이패드</span><span class="tag">베타 모집 중</span></div>
-          <h3>한칸 문방구</h3>
-          <p class="one">내 한글 손글씨, 한 칸씩 제대로.</p>
-          <p>직접 만든 채점 엔진과 AI가 고칠 곳을 짚어 주고, 애플 펜슬로 쓰면 펜 기울기와 힘 같은 습관도 봐요. 윤희 할머니의 문방구를 맡아 방해꾼 바비를 바른 글씨로 물리쳐요.</p>
-          <div class="actions">
-            <a class="btn" href="/hankan/">한칸 문방구 보기</a>
-            <a class="btn line" href="/notice/hankan-beta.html">베타 공지 읽기</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-mint">
-        <figure class="shelf-pic"><img src="/img/academy-d-schedule-week.jpg" width="1280" height="800" loading="lazy" alt="바비쌤 학원관리 프로그램 체험 화면: 선생님별 주간 시간표, 학생 현지 시간과 대강 표시"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag mint">학원·교습소</span><span class="tag">도입 상담 중</span></div>
-          <h3>바비쌤 학원관리 프로그램</h3>
-          <p class="one">학원 운영 관리 시스템. 강사가 쉬는 날에도 학원은 그대로.</p>
-          <p>강사 대강, 연차 관리, 시간표 관리를 한 화면에서. 연차를 승인하면 그 주 수업이 같은 과목 선생님에게 대강으로 넘어가고, 해외 학부모에게는 바뀐 수업이 자기 나라 시간으로 도착해요.</p>
-          <div class="actions">
-            <a class="btn" href="/apps/academy.html">학원관리 프로그램 보기</a>
-            <a class="btn line" href="https://pf.kakao.com/_hxeaeX/chat">도입 상담</a>
-          </div>
-        </div>
-      </article>
-    
-      <article class="shelf-item next" aria-labelledby="next-title">
-        <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="준비 중 도장">
-        <div class="shelf-text">
-          <h3 id="next-title">다음 앱 자리</h3>
-          <p>다음 앱도 작업실에서 만들고 있어요. 가게에 올라가면 여기에 놓을게요. 이런 앱이 있으면 좋겠다는 생각이 있다면 알려 주세요. 단 한 사람에게라도 꼭 필요하다면 만들어요.</p>
-          <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">앱 아이디어 보내기</a></div>
-        </div>
-      </article>
-    </div>
+    <!-- 앱 카드는 _src/apps.json 에서 만들어 들어간다 (앱을 더하려면 그 파일에 한 줄) -->
+    <section class="app-new" aria-labelledby="new-t"><h2 id="new-t">새로 나온 무료 앱</h2><article class="app-feat"><figure class="app-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="한칸 문방구 첫 연습: 칸, 견본, 신호등"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-04">새로 나옴</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div><h3>한칸 문방구</h3><p class="one">내 한글 손글씨, 한 칸씩 제대로.</p><p class="only">아이패드 전용</p><div class="actions"><a class="btn" href="https://testflight.apple.com/join/XUQHpeX6">베타 신청 (테스트플라이트)</a><a class="btn line" href="/hankan/">자세히 보기</a></div></div></article></section><section class="app-all" aria-labelledby="all-t"><h2 id="all-t">모든 앱</h2><div class="app-filter" role="group" aria-label="기기별로 보기"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="mac" aria-pressed="false">맥</button><button type="button" data-f="iphone" aria-pressed="false">아이폰</button><button type="button" data-f="ipad" aria-pressed="false">아이패드</button></div><ul class="app-grid"><li class="app-card" data-dev="mac"><figure class="app-pic"><img src="/img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-11-30">새로 나옴</span><span class="tag sky">맥</span><span class="tag pink">무료</span></div><h3><a class="app-link" href="/diskone/">디스크원</a></h3><p class="one">외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.</p><p class="only">맥 전용</p><div class="actions"><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">맥용 내려받기 (1.0.2)</a></div></div></li><li class="app-card" data-dev="ipad"><figure class="app-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="한칸 문방구 첫 연습: 칸, 견본, 신호등"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-04">새로 나옴</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div><h3><a class="app-link" href="/hankan/">한칸 문방구</a></h3><p class="one">내 한글 손글씨, 한 칸씩 제대로.</p><p class="only">아이패드 전용</p><div class="actions"><a class="btn" href="https://testflight.apple.com/join/XUQHpeX6">베타 신청 (테스트플라이트)</a></div></div></li><li class="app-card" data-dev=""><figure class="app-pic"><img src="/img/academy-d-schedule-week.jpg" width="1280" height="800" loading="lazy" alt="바비쌤 학원관리 프로그램 체험 화면: 선생님별 주간 시간표, 학생 현지 시간과 대강 표시"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-09">새로 나옴</span><span class="tag mint">학원·교습소용</span></div><h3><a class="app-link" href="/apps/academy.html">바비쌤 학원관리 프로그램</a></h3><p class="one">학원 운영 관리 시스템. 강사가 쉬는 날에도 학원은 그대로.</p><p class="only">학원·교습소용</p><div class="actions"><a class="btn" href="https://pf.kakao.com/_hxeaeX/chat">도입 상담</a></div></div></li><li class="app-card soon" data-dev="iphone ipad"><figure class="app-pic"><span class="ph" role="img" aria-label="화면 사진 준비 중"><img class="px" src="/img/px/jellybee-shift-honey.svg" width="96" height="96" alt=""></span></figure><div class="app-body"><div class="facts"><span class="tag sky">아이폰</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div><h3><a class="app-link" href="/sticker-maker/">손글씨 스티커 메이커</a></h3><p class="one">내 손글씨로 스티커를 만들어요.</p><p class="only">아이폰·아이패드 전용</p><div class="actions"><span class="btn soon-btn" aria-disabled="true">곧 나와요</span></div></div></li><li class="app-card soon" data-dev="iphone ipad"><figure class="app-pic"><span class="ph" role="img" aria-label="화면 사진 준비 중"><img class="px" src="/img/px/jellybee-shift-honey.svg" width="96" height="96" alt=""></span></figure><div class="app-body"><div class="facts"><span class="tag sky">아이폰</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div><h3><a class="app-link" href="/day-planner/">손글씨 하루 계획표</a></h3><p class="one">손글씨로 하루를 짜는 계획표예요.</p><p class="only">아이폰·아이패드 전용</p><div class="actions"><span class="btn soon-btn" aria-disabled="true">곧 나와요</span></div></div></li></ul></section><script>(function(){var b=document.querySelectorAll('.app-filter button'),c=document.querySelectorAll('.app-card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(k){k.hidden=f!=='all'&&(' '+k.dataset.dev+' ').indexOf(' '+f+' ')<0})})});document.querySelectorAll('.tag.new').forEach(function(t){if((Date.now()-new Date(t.dataset.released))/864e5>=14)t.remove()})})();</script>
+    <article class="shelf-item next" aria-labelledby="next-title">
+      <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="준비 중 도장">
+      <div class="shelf-text">
+        <h3 id="next-title">다음 앱 자리</h3>
+        <p>다음 앱도 작업실에서 만들고 있어요. 가게에 올라가면 여기에 놓을게요. 이런 앱이 있으면 좋겠다는 생각이 있다면 알려 주세요. 단 한 사람에게라도 꼭 필요하다면 만들어요.</p>
+        <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">앱 아이디어 보내기</a></div>
+      </div>
+    </article>
   </div>
 </section>
 </main>

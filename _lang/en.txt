@@ -914,7 +914,7 @@ The Monglebee Works crew: Jellybee the honeybee AI, Captain Bee, Baji-Sajang Tae
 Jellybee switching from everyday mode to work mode
 
 ## friends.042
-Captain Bee from behind, holding a honey pot and raising a fist
+Captain Bee: a honey jar in the apron, one finger raised
 
 ## friends.043
 Baji-Sajang Taeho: a pig in a tiger suit that sometimes slips
@@ -1298,13 +1298,13 @@ Buy us a coffee
 A tiny maker of Mac and iPad apps: DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
 
 ## home.045
-The workshop at 3 a.m.: Captain Bee raises a fist at the monitor while the Jellybees work beside him
+The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together
 
 ## home.046
 Latest news
 
 ## home.047
-Captain Bee from behind, holding a honey pot and raising a cheering fist
+Captain Bee: a honey jar in the apron, one finger raised
 
 ## home.048
 Three promises
@@ -1313,7 +1313,7 @@ Three promises
 Jellybee switching into work mode
 
 ## home.050
-Captain Bee from behind
+Captain Bee: a honey jar in the apron, one finger raised
 
 ## home.051
 Baji-Sajang Taeho: a pig in a tiger suit
@@ -1668,4 +1668,52 @@ Pixel art of the workshop at 3 a.m.
 
 ## story.041
 Jellybee transforming for work
+
+## apps.031
+New free app
+
+## apps.032
+New
+
+## apps.033
+Free
+
+## apps.034
+Coming soon
+
+## apps.035
+Mac
+
+## apps.036
+iPhone
+
+## apps.037
+iPad
+
+## apps.038
+All
+
+## apps.039
+Show by device
+
+## apps.040
+All apps
+
+## apps.041
+{d} only
+
+## apps.042
+See details
+
+## apps.043
+Screenshot coming soon
+
+## apps.044
+We are still making it. When it is out, the download will appear on this page.
+
+## apps.046
+&
+
+## apps.047
+All apps
 

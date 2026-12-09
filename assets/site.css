@@ -3,17 +3,17 @@
 
 :root {
   --night: #22305C;      /* 밤 남색 */
-  --night-2: #161F3D;    /* 깊은 밤 */
-  --night-3: #2E3E72;    /* 남색 위 상자 */
-  --paper: #FBF1DC;      /* 종이 크림 */
-  --paper-2: #FFF8EA;    /* 상자 안쪽 */
+  --night-2: #131A35;    /* 깊은 밤 */
+  --night-3: #354779;    /* 남색 위 상자 */
+  --paper: #F8F0DA;      /* 종이 크림 */
+  --paper-2: #FFFAEA;    /* 상자 안쪽 */
   --ink: #22305C;
-  --ink-soft: #3F4F80;
-  --honey: #FFC93C;
-  --sky: #8FD3FF;
-  --pink: #F29CB4;
-  --mint: #7CC6B0;
-  --tin: #C9DCEB;
+  --ink-soft: #354779;
+  --honey: #E6BD55;
+  --sky: #A9D0DE;
+  --pink: #E290A6;
+  --mint: #63B0AA;
+  --tin: #CDD5DC;
   --kakao: #FEE500;
 
   --font-display: "Hahmlet", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", ui-serif, serif;
@@ -419,3 +419,48 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 
 /* 디스크원 첫 화면: 누가 어떻게 만들었는지 한 줄 */
 .made-by { margin-top: var(--s3); padding-left: var(--s3); border-left: 3px solid var(--honey); font-size: var(--text-sm); }
+
+/* 확정 브랜드 「밤의 문방구」: 첫 화면 그림·소장 그림은 도트 그대로, 비율만 지킨다 */
+.hero .screen img { height: auto; aspect-ratio: 1320 / 738; }
+.mission .art, .page-head .art, .contact .art { height: auto; }
+/* ── 앱 목록: 새로 나온 띠 · 카드 격자 · 기기 단추 (_build/apps.py 가 만든다) ── */
+.app-new h2, .app-all h2 { font-size: var(--text-h2); margin-bottom: var(--s5); }
+.app-feat { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s7); align-items: center; margin-bottom: var(--s8); }
+.app-pic { margin: 0; border: var(--line); border-radius: var(--radius); background: var(--night); box-shadow: 6px 6px 0 var(--pink); overflow: hidden; aspect-ratio: 4 / 3; }
+.app-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.app-pic .ph { display: grid; place-items: center; width: 100%; height: 100%; background: repeating-linear-gradient(45deg, var(--night) 0 14px, var(--night-3) 14px 16px); }
+.app-pic .ph img { width: 96px; height: 96px; object-fit: contain; }
+.app-body { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.app-body h3 { font-size: clamp(1.25rem, 1vw + 1rem, 1.75rem); overflow-wrap: anywhere; }
+.app-feat h3 { font-size: clamp(1.5rem, 1.6vw + 1rem, 2.25rem); }
+.app-body .one { font-family: var(--font-display); font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+.app-body .only { font-family: var(--font-pixel); font-size: 0.8125rem; color: var(--ink-soft); margin: 0; }
+.app-body .actions { margin-top: auto; padding-top: var(--s2); display: flex; flex-wrap: wrap; gap: var(--s3); }
+.app-body .btn { max-width: 100%; text-align: center; }
+.tag.new { background: var(--honey); }
+.app-filter { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+.app-filter button { min-height: 44px; padding: 0 var(--s4); font-family: var(--font-pixel); font-size: var(--text-sm); color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius); cursor: pointer; }
+.app-filter button[aria-pressed="true"] { background: var(--honey); box-shadow: var(--shadow-ink); }
+.app-grid { list-style: none; margin: 0 0 var(--s8); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
+.app-card { position: relative; display: grid; grid-template-rows: auto 1fr; gap: var(--s4); padding: var(--s4); background: var(--paper); border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow-ink); min-width: 0; }
+.app-card[hidden] { display: none; }
+.app-card .app-pic { box-shadow: none; }
+.app-card .app-link { color: inherit; text-decoration: none; }
+.app-card .app-link::after { content: ""; position: absolute; inset: 0; }
+.app-card .app-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.app-card .actions .btn { position: relative; z-index: 1; }
+.app-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.app-card.soon { opacity: 0.72; box-shadow: none; border-style: dashed; }
+.app-card.soon .app-pic { filter: grayscale(0.6); }
+.soon-btn { cursor: default; background: var(--tin); box-shadow: none; }
+.app-pic-big { aspect-ratio: 4 / 3; box-shadow: 8px 8px 0 var(--pink); }
+@media (max-width: 1023px) {
+  .app-feat { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+}
+@media (max-width: 599px) {
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-new h2, .app-all h2 { font-size: 1.625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .app-card:hover { transform: none; } }
+.app-card.soon .only { color: var(--ink); }

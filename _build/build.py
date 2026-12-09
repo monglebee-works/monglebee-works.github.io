@@ -7,6 +7,7 @@
 - 머리글·바닥글: _parts/header.html, menu.html, footer.html 을 <!--#header--> <!--#footer--> 사이에 끼운다.
 - 길 표시: <meta name="mg-crumbs" content="앱=/apps/, 디스크원">  메뉴 표시: <meta name="mg-section" content="apps">
 - 함께 만드는 것: 언어 고르기 메뉴, hreflang 링크, sitemap.xml
+- 앱 목록·앱 자동 소개 페이지: _src/apps.json 한 줄씩 (_build/apps.py)
 """
 import datetime, html, pathlib, re, sys
 
@@ -15,8 +16,12 @@ SRC, PARTS, LANG = ROOT / "_src", ROOT / "_parts", ROOT / "_lang"
 SITE = "https://monglebee-works.github.io"
 sys.path.insert(0, str(ROOT / "_build"))
 from extract import read_lang  # noqa: E402
+import apps as appdata  # noqa: E402
 
 KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
+
+
+APPS = appdata.load()
 
 
 def langs():
@@ -72,8 +77,11 @@ def lang_menu(rel, lang, all_langs, names, d):
 
 
 def build_page(rel, lang, d, all_langs, names, pages, missing):
-    s = (SRC / rel).read_text(encoding="utf-8")
+    today = datetime.date.today()
+    auto = {f'{a["slug"]}/index.html': a for a in APPS if not a.get("page")}
+    s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
     s = fill(s, d, missing)
+    s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
     sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
     if sec:
@@ -116,7 +124,7 @@ if __name__ == "__main__":
     all_langs = langs()
     ko = read_lang(LANG / "ko.txt")
     en = read_lang(LANG / "en.txt")
-    pages = sorted(p.relative_to(SRC).as_posix() for p in SRC.rglob("*.html"))
+    pages = sorted([p.relative_to(SRC).as_posix() for p in SRC.rglob("*.html")] + appdata.auto_pages(APPS))
     names = {}
     for lang in all_langs:
         names[lang] = read_lang(LANG / f"{lang}.txt").get("_lang.name", lang)

@@ -68,57 +68,16 @@
 </section>
 <section class="band cream-2" aria-label="App list">
   <div class="container">
-    <!-- 앱이 늘면: 아래 article.shelf-item 하나를 복사해 글·그림·링크만 바꾼다. 소개 페이지는 _templates/app.html 복사 -->
-    <div class="shelf">
-      <article class="shelf-item accent-sky">
-        <figure class="shelf-pic"><img src="/img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag sky">Mac only</span><span class="tag">Out now</span></div>
-          <h3>DiskOne</h3>
-          <p class="one">Is your external SSD still healthy, and really fast? One app tells you.</p>
-          <p>Remaining life, real speed, fake capacity, plus your Mac's ports and charger power. Shows only what the drive reports, and says when it can't read a value.</p>
-          <div class="actions">
-            <a class="btn" href="/en/diskone/">Download DiskOne</a>
-            <a class="btn line" href="/en/diskone/help/">Help (Korean)</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-pink">
-        <figure class="shelf-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="Hankan first practice: squares, model, signal light"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag pink">iPad</span><span class="tag">Beta open</span></div>
-          <h3>Hankan</h3>
-          <p class="one">Your Hangul handwriting, one square at a time, done properly.</p>
-          <p>Our own scoring engine and AI point out what to fix, and with Apple Pencil it also reads habits like pen tilt and pressure. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.</p>
-          <div class="actions">
-            <a class="btn" href="/en/hankan/">About Hankan</a>
-            <a class="btn line" href="/en/notice/hankan-beta.html">Read the beta notice</a>
-          </div>
-        </div>
-      </article>
-      <article class="shelf-item accent-mint">
-        <figure class="shelf-pic"><img src="/img/academy-d-schedule-week.jpg" width="1280" height="800" loading="lazy" alt="Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students' local times and substitutes"></figure>
-        <div class="shelf-text">
-          <div class="facts"><span class="tag mint">Academies</span><span class="tag">Now taking enquiries</span></div>
-          <h3>Bobby-ssam Academy Management System</h3>
-          <p class="one">An academy management system. The academy keeps running even when a teacher is off.</p>
-          <p>Substitute teachers, staff leave and timetables on one screen. Approve leave and that week's lessons go to a teacher of the same subject, while parents abroad get the changes in their own time.</p>
-          <div class="actions">
-            <a class="btn" href="/en/apps/academy.html">About the academy system</a>
-            <a class="btn line" href="https://pf.kakao.com/_hxeaeX/chat">Enquire</a>
-          </div>
-        </div>
-      </article>
-    
-      <article class="shelf-item next" aria-labelledby="next-title">
-        <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="Coming soon stamp">
-        <div class="shelf-text">
-          <h3 id="next-title">Room for the next app</h3>
-          <p>More apps are on the workbench. We'll put them here when they're released. If there's an app you wish existed, tell us. If even one person truly needs it, we build it.</p>
-          <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">Send an app idea</a></div>
-        </div>
-      </article>
-    </div>
+    <!-- 앱 카드는 _src/apps.json 에서 만들어 들어간다 (앱을 더하려면 그 파일에 한 줄) -->
+    <section class="app-new" aria-labelledby="new-t"><h2 id="new-t">New free app</h2><article class="app-feat"><figure class="app-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="Hankan first practice: squares, model, signal light"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-04">New</span><span class="tag sky">iPad</span><span class="tag pink">Free</span></div><h3>Hankan</h3><p class="one">Your Hangul handwriting, one square at a time, done properly.</p><p class="only">iPad only</p><div class="actions"><a class="btn" href="https://testflight.apple.com/join/XUQHpeX6">Join the beta (TestFlight)</a><a class="btn line" href="/en/hankan/">See details</a></div></div></article></section><section class="app-all" aria-labelledby="all-t"><h2 id="all-t">All apps</h2><div class="app-filter" role="group" aria-label="Show by device"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="mac" aria-pressed="false">Mac</button><button type="button" data-f="iphone" aria-pressed="false">iPhone</button><button type="button" data-f="ipad" aria-pressed="false">iPad</button></div><ul class="app-grid"><li class="app-card" data-dev="mac"><figure class="app-pic"><img src="/img/diskone-1.jpg" width="1200" height="750" loading="lazy" alt="DiskOne diagnosis screen: an external SSD&#x27;s remaining life, power-on hours and temperature"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-11-30">New</span><span class="tag sky">Mac</span><span class="tag pink">Free</span></div><h3><a class="app-link" href="/en/diskone/">DiskOne</a></h3><p class="one">Is your external SSD still healthy, and really fast? One app tells you.</p><p class="only">Mac only</p><div class="actions"><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">Download for Mac (1.0.2)</a></div></div></li><li class="app-card" data-dev="ipad"><figure class="app-pic"><img src="/img/hankan-story-06.jpg" width="999" height="750" loading="lazy" alt="Hankan first practice: squares, model, signal light"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-04">New</span><span class="tag sky">iPad</span><span class="tag pink">Free</span></div><h3><a class="app-link" href="/en/hankan/">Hankan</a></h3><p class="one">Your Hangul handwriting, one square at a time, done properly.</p><p class="only">iPad only</p><div class="actions"><a class="btn" href="https://testflight.apple.com/join/XUQHpeX6">Join the beta (TestFlight)</a></div></div></li><li class="app-card" data-dev=""><figure class="app-pic"><img src="/img/academy-d-schedule-week.jpg" width="1280" height="800" loading="lazy" alt="Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students&#x27; local times and substitutes"></figure><div class="app-body"><div class="facts"><span class="tag honey new" data-released="2026-12-09">New</span><span class="tag mint">For academies</span></div><h3><a class="app-link" href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></h3><p class="one">An academy management system. The academy keeps running even when a teacher is off.</p><p class="only">For academies</p><div class="actions"><a class="btn" href="https://pf.kakao.com/_hxeaeX/chat">Ask us on KakaoTalk</a></div></div></li><li class="app-card soon" data-dev="iphone ipad"><figure class="app-pic"><span class="ph" role="img" aria-label="Screenshot coming soon"><img class="px" src="/img/px/jellybee-shift-honey.svg" width="96" height="96" alt=""></span></figure><div class="app-body"><div class="facts"><span class="tag sky">iPhone</span><span class="tag sky">iPad</span><span class="tag pink">Free</span></div><h3><a class="app-link" href="/en/sticker-maker/">Handwriting Sticker Maker</a></h3><p class="one">Turn your own handwriting into stickers.</p><p class="only">iPhone & iPad only</p><div class="actions"><span class="btn soon-btn" aria-disabled="true">Coming soon</span></div></div></li><li class="app-card soon" data-dev="iphone ipad"><figure class="app-pic"><span class="ph" role="img" aria-label="Screenshot coming soon"><img class="px" src="/img/px/jellybee-shift-honey.svg" width="96" height="96" alt=""></span></figure><div class="app-body"><div class="facts"><span class="tag sky">iPhone</span><span class="tag sky">iPad</span><span class="tag pink">Free</span></div><h3><a class="app-link" href="/en/day-planner/">Handwritten Day Planner</a></h3><p class="one">A day planner you fill in by hand.</p><p class="only">iPhone & iPad only</p><div class="actions"><span class="btn soon-btn" aria-disabled="true">Coming soon</span></div></div></li></ul></section><script>(function(){var b=document.querySelectorAll('.app-filter button'),c=document.querySelectorAll('.app-card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(k){k.hidden=f!=='all'&&(' '+k.dataset.dev+' ').indexOf(' '+f+' ')<0})})});document.querySelectorAll('.tag.new').forEach(function(t){if((Date.now()-new Date(t.dataset.released))/864e5>=14)t.remove()})})();</script>
+    <article class="shelf-item next" aria-labelledby="next-title">
+      <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="Coming soon stamp">
+      <div class="shelf-text">
+        <h3 id="next-title">Room for the next app</h3>
+        <p>More apps are on the workbench. We'll put them here when they're released. If there's an app you wish existed, tell us. If even one person truly needs it, we build it.</p>
+        <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_hxeaeX/chat">Send an app idea</a></div>
+      </div>
+    </article>
   </div>
 </section>
 </main>
