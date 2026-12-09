@@ -638,6 +638,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-slowest-loading",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/slowest-loading/",
+   "pic": "/img/play-slowest-loading.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "세상에서 가장 느린 로딩 첫 화면",
+    "en": "The World’s Slowest Loading start screen"
+   },
+   "name": {
+    "ko": "세상에서 가장 느린 로딩",
+    "en": "The World’s Slowest Loading"
+   },
+   "one": {
+    "ko": "99%에서 멈춘 막대를 보며 얼마나 버티는지 재고, 핑계 40가지를 모아요.",
+    "en": "Watch a bar stuck at 99%, see how long you hold out, and collect 40 excuses."
+   },
+   "get": {
+    "url": "/play/slowest-loading/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }
