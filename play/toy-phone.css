@@ -6,3 +6,7 @@
     #cardFront, #cardBack, #date, .result span, .card-pair b, .field span, label span) { font-size: 14px; }
   body.toy-page .card-foot { flex-wrap: wrap; justify-content: center; text-align: center; row-gap: 4px; }
 }
+
+/* 터치 44px: 모든 장난감의 언어 단추와 아래 링크 (화면 너비와 상관없이). 숫자만 고치려면 44px 한 곳씩. */
+body.toy-page .lang { min-height: 44px; min-width: 44px; }
+body.toy-page .tiny a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -23,6 +23,7 @@
   const ready = Promise.all([
     load(HERO).then(i => { imgs.hero = i; }),
     toy ? load(`/img/px/play-${toy}.svg`).then(i => { imgs.icon = i; }) : null,
+    load('/img/px/stamp-works.svg').then(i => { imgs.stamp = i; }),   // 장난감별 안쪽 그림(o.inner)이 도장으로 쓴다
     pageText().then(fontsFor),
   ]);
 
@@ -56,6 +57,8 @@
     for (let i = 0; i < 48; i++) { const [x, y, w, h] = zones[i % zones.length], z = i % 5 ? 6 : 12; c.fillStyle = col[i % col.length]; c.fillRect(x + Math.floor(rnd() * Math.max(1, w - z)), y + Math.floor(rnd() * Math.max(1, h - z)), z, z); }
   }
 
+  // o.inner(c, g): 장난감이 기록 칸 안쪽을 자기 모양으로 그리고 싶을 때 넘기는 함수. false 를 돌려주면 기본 기록 칸으로 그린다.
+  //   o.inner(c, g, o) 의 g = { X, R, top, bottom, fit, lines, disp, body, pix, col(이름), imgs } — 장난감별 모양은 각 장난감 쪽에 둔다.
   // o: { en, title, kicker, value, sub?, pair?: [왼쪽 이름, 왼쪽 글, 오른쪽 이름, 오른쪽 글, 가운데 글], ink?: {strokes, w, h}, subGap?: 숫자, url, date }
   // ink(내 글씨 운세만): 사용자가 쓴 획(0~1 비율 좌표 [x, y, 굵기px])과 쓴 칸 크기. 있으면 기록 칸 왼쪽에 작은 글씨 칸을 그리고 글은 오른쪽에 둔다. 기기 안에서만 그린다.
   function paint(canvas, o) {
@@ -79,7 +82,10 @@
     const top = Math.max(340, 220 + (tl.length - 1) * lh + 60);
 
     // 기록 칸
-    const bottom = 860; panel(c, X, top, R - X, bottom - top, night2, night3, accent);
+    const bottom = 860;
+    const custom = typeof o.inner === 'function' && o.inner(c, { X, R, top, bottom, fit, lines, disp, body, pix, col, imgs, accent }, o) !== false;
+    if (!custom) {
+    panel(c, X, top, R - X, bottom - top, night2, night3, accent);
     c.textAlign = 'center'; c.fillStyle = pink; c.font = body(40); c.fillText(o.kicker, 540, top + 80);
     let y0 = top + 120, y1 = bottom - (o.sub ? (o.subGap || 90) : 40);   // subGap: 마지막 줄과 아래 소개 줄 사이 간격(기본 90)
     const ink = o.ink && o.ink.strokes.length ? o.ink : null, IX = X + 40, IW = 340;
@@ -107,6 +113,7 @@
     const vh = Math.round(vs * 1.25), vy = y0 + (room - vh * vl.length) / 2 + vs * 0.95;
     vl.forEach((t, i) => c.fillText(t, vx, vy + i * vh));
     if (o.sub) { c.fillStyle = tin; c.font = body(39); lines(c, o.sub, R - X - 80).slice(0, 1).forEach(t => c.fillText(t, 540, bottom - 50)); }
+    }
 
     // 바닥: 날짜·놀이터 이름·주소·한 줄 소개, 오른쪽 아래에 꿀단지 소장
     crop(c, CAPTAIN, 812, 900, 182, 398, night3, honey);
@@ -122,7 +129,7 @@
   // 바로 그리고, 이 카드 글자의 조각(사용자가 적은 글 포함)을 받은 뒤 한 번 더 그린다. 저장 전에는 이 약속을 기다린다.
   function draw(canvas, o) {
     paint(canvas, o);
-    return fontsFor(Object.values(o).flat().join('')).then(() => paint(canvas, o));
+    return fontsFor(Object.values(o).filter(v => typeof v !== 'function').flat().join('')).then(() => paint(canvas, o));
   }
   window.mgCard = { draw, ready };
 })();
