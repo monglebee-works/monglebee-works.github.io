@@ -91,7 +91,6 @@ def frame(s, d, missing):
 
 
 TOY_EN = re.compile(r'(data-ko="([^"]*)" data-en="([^"]*)"[^>]*>)\2')   # 안쪽 글이 한국어 그대로인 칸 → 영어로
-TOY_LANG_ON = '<script>(()=>{const b=document.getElementById("lang");if(b&&b.textContent.trim()==="EN")b.click()})()</script>'
 
 
 def toy_alts(rel, all_langs):
@@ -108,19 +107,19 @@ def toys(d, en, all_langs, site_pages):
     for f, rel in zip(files, pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
-        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?', "", s)
-        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n</head>', 1)
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<script src="/play/toy-lang.js"></script>\n?', "", s)
+        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<script src="/play/toy-lang.js"></script>\n</head>', 1)
         ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
         name = en[f"toys.{f.parent.name}"]
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
         e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(name)} · Monglebee Playground</title>", e, count=1)
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
+        e = e.replace("monglebee-works.github.io/play", "monglebee-works.github.io/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
         e = frame(e, d_en, missing).replace("{{LANGS}}", "").replace('<html lang="ko">', '<html lang="en">', 1)
         e = localize_links(e, "en", set(site_pages) | set(TOY_PAGES))
         e = e.replace("</head>", f'<link rel="canonical" href="{SITE}{url_of(rel, "en")}">\n' + toy_alts(rel, all_langs) + "</head>", 1)
-        e = e.replace("</body>", TOY_LANG_ON + "</body>", 1)
         out = ROOT / url_of(rel, "en").lstrip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(e, encoding="utf-8")
