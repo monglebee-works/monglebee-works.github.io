@@ -24,6 +24,7 @@
 .fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:15px;color:var(--paper)}
+#name::placeholder{color:var(--tin);opacity:.8}
 #name{width:100%;font:16px var(--font-body);padding:12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:0}
 #name:focus{outline:2px solid var(--honey);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -33,29 +34,28 @@
 .btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
 .btn-share{width:100%;margin-top:10px;background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
 .btn-again:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
-.cert{margin-top:14px;position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--honey);outline:2px solid var(--ink);outline-offset:-9px;padding:22px 20px 18px;text-align:center;box-shadow:5px 5px 0 var(--pink);min-height:230px}
+.cert{margin:14px 0 22px;position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--honey);outline:2px solid var(--ink);outline-offset:-9px;padding:22px 20px 18px;text-align:center;box-shadow:5px 5px 0 var(--pink);min-height:230px}
 .cert .tag{display:inline-block;background:var(--ink);color:var(--honey);font:800 14px var(--font-pixel);padding:3px 9px;margin:0 0 8px}
 .cert .head{font:800 14px var(--font-pixel);color:var(--ink-soft);margin:0 0 4px}
-.cert .to{font:800 clamp(22px,6.4vw,28px)/1.3 var(--font-display);margin:0 0 8px;overflow-wrap:anywhere}
-.cert .prize{font:800 clamp(19px,5.4vw,24px)/1.4 var(--font-display);margin:0 0 10px;overflow-wrap:anywhere}
+.cert .to{font:800 clamp(18px,5vw,22px)/1.35 var(--font-display);color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere}
+.cert .prize{font:800 clamp(27px,7.6vw,38px)/1.3 var(--font-display);margin:0 0 12px;overflow-wrap:anywhere}
 .cert .why{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0 0 12px}
-.cert .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:14px;line-height:1.5;color:var(--ink-soft)}
-.cert .foot img{flex:none;width:64px;height:64px;transform:rotate(-8deg);image-rendering:pixelated}
-.cert .note{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
-.hankan{margin-top:16px;border:2px solid var(--night-3);background:var(--night-2);padding:13px 14px}
-.hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0}
+.cert .foot{text-align:left;font-size:14px;line-height:1.5;color:var(--ink-soft);padding-right:70px}
+/* 도장은 상장 오른쪽 아래 모서리에 걸쳐 찍힌다 */
+.cert .foot img{position:absolute;right:-16px;bottom:-22px;width:84px;height:84px;transform:rotate(-8deg);image-rendering:pixelated}
 .tiny{margin-top:18px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/silly-award/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/silly-award/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/silly-award/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/silly-award/">
 </head>
-<body class="toy-page">
+<body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -95,7 +95,6 @@
 <div class="row"><button class="btn-again" id="again" type="button" disabled data-ko="다른 상 받기" data-en="Another one">Another one</button><button class="btn-go" id="go" type="button" data-ko="상장 받기" data-en="Get my certificate">Get my certificate</button></div>
 <div class="cert" id="result" aria-live="polite"><p class="tag" data-ko="장난" data-en="JOKE">JOKE</p><p class="why" data-ko="「상장 받기」를 누르면 여기에 상장이 나와요." data-en="Press “Get my certificate” and it appears here.">Press “Get my certificate” and it appears here.</p></div>
 <button class="btn-share" id="share" type="button" disabled data-ko="상장 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
-<section class="hankan" aria-label="안내"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 상장은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this certificate is a joke.">“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this certificate is a joke.</p></section>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
 <canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
 </main>
@@ -167,7 +166,7 @@
   const T = en ? {
     title: 'Today’s Silly Award', kicker: 'A JOKE CERTIFICATE', tag: 'JOKE', head: 'NIGHT STATIONERY · imaginary shop',
     to: n => n ? `To ${n}` : 'To you', first: 'Get a certificate first', cardFun: 'A joke · Night Stationery (imaginary)',
-    note: 'A joke certificate. Not a real award.', shareTitle: 'Today’s Silly Award', date: 'en-US',
+    shareTitle: 'Today’s Silly Award', date: 'en-US',
     issuer: 'Issued by Night Stationery', ph: 'e.g. Jellybee',
     tiers: ['Grand Prize', 'Gold Prize', 'Silver Prize', 'Bronze Prize', 'Special Mention', 'Effort Award'],
     pairs: [
@@ -195,7 +194,7 @@
   } : {
     title: '오늘의 엉뚱 상장', kicker: '장난 상장 한 장', tag: '장난', head: '밤의 문방구 · 가상의 가게',
     to: n => n ? `${n} 님께` : '받는 분께', first: '상장을 먼저 받아 주세요', cardFun: '장난 상장 · 밤의 문방구(가상)',
-    note: '장난으로 만든 상장이에요. 진짜 상이 아니에요.', shareTitle: '오늘의 엉뚱 상장', date: 'ko-KR',
+    shareTitle: '오늘의 엉뚱 상장', date: 'ko-KR',
     issuer: '발행 밤의 문방구', ph: '예: 젤리비',
     tiers: ['대상', '금상', '은상', '동상', '특별상', '노력상'],
     pairs: [
@@ -240,12 +239,25 @@
   function show() {
     draw();
     result.innerHTML = `<p class="tag">${T.tag}</p><p class="head">${esc(T.head)}</p><p class="to">${esc(T.to(award.name))}</p><p class="prize">${esc(award.prize)}</p><p class="why">${esc(award.why)}</p>` +
-      `<div class="foot"><span>${esc(T.issuer)}<br>${esc(dateText())}</span><img src="/img/px/stamp-works.svg" width="64" height="64" alt=""></div><p class="note">${esc(T.note)}</p>`;
+      `<div class="foot"><span>${esc(T.issuer)}<br>${esc(dateText())}</span><img src="/img/px/stamp-works.svg" width="84" height="84" alt=""></div>`;
     share.disabled = again.disabled = false;
     paint();
   }
+  // 기록 카드 안쪽: 이중 테두리 상장 용지(꿀색 겉 테두리 + 남색 안쪽 줄), 상 이름이 가장 크고 도장이 오른쪽 가장자리에 걸친다. 글은 화면과 같은 값(o)을 쓴다.
+  function certificate(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body, imgs } = g, w = R - X, h = bottom - top;
+    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, h);
+    c.fillStyle = col('honey'); c.fillRect(X, top, w, h);
+    c.fillStyle = col('paper'); c.fillRect(X + 10, top + 10, w - 20, h - 20);
+    c.strokeStyle = col('ink'); c.lineWidth = 4; c.strokeRect(X + 30, top + 30, w - 60, h - 60);
+    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(42); c.fillText(o.kicker, 540, top + 112);
+    c.fillStyle = col('ink'); const room = h - 300, [s, l] = fit(c, o.value, disp, 104, 52, w - 160, 0, room);
+    const vh = Math.round(s * 1.25); l.forEach((t, i) => c.fillText(t, 540, top + 150 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
+    c.textAlign = 'left'; c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, X + 60, bottom - 56);
+    if (imgs.stamp) { c.imageSmoothingEnabled = false; c.save(); c.translate(R - 30, bottom - 80); c.rotate(-0.14); c.drawImage(imgs.stamp, -85, -85, 170, 170); c.restore(); }
+  }
   const paint = () => mgCard.draw(card, {
-    en, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun, subGap: 120,
+    en, inner: certificate, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun, subGap: 120,
     url: 'monglebee-works.github.io/en/play', date: dateText()
   });
   go.addEventListener('click', show);

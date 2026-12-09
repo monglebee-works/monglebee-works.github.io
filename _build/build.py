@@ -107,8 +107,8 @@ def toys(d, en, all_langs, site_pages):
     for f, rel in zip(files, pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
-        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<script src="/play/toy-lang.js"></script>\n?', "", s)
-        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<script src="/play/toy-lang.js"></script>\n</head>', 1)
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?', "", s)
+        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n</head>', 1)
         ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
         name = en[f"toys.{f.parent.name}"]

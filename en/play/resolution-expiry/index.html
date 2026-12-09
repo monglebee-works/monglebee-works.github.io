@@ -28,7 +28,7 @@
 #wish::placeholder{color:var(--tin);opacity:.8}
 #wish:focus{outline:3px solid var(--honey);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip-btn{border:2px solid var(--night-3);background:var(--night-2);color:var(--tin);font:14px var(--font-body);padding:8px 11px;cursor:pointer;touch-action:manipulation}
+.chip-btn{border:2px solid var(--night-3);background:var(--night-2);color:var(--tin);font:14px var(--font-body);min-height:44px;padding:8px 11px;cursor:pointer;touch-action:manipulation}
 .btn-go,.btn-share,.btn-again{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
 .btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
 .btn-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
@@ -55,13 +55,14 @@
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/resolution-expiry/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/resolution-expiry/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/resolution-expiry/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/resolution-expiry/">
 </head>
-<body class="toy-page">
+<body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -96,7 +97,7 @@
 <p class="eyebrow" data-ko="결심에도 유통기한이 있다면" data-en="IF RESOLUTIONS HAD A SHELF LIFE">IF RESOLUTIONS HAD A SHELF LIFE</p>
 <h1 class="title" data-ko="새해 결심 유통기한 계산기" data-en="New Year Resolution Expiry Calculator">New Year Resolution Expiry Calculator</h1>
 <p class="intro" data-ko="새해 결심을 한 줄 적으면 우유팩 같은 라벨에 유통기한을 찍어 드려요." data-en="Type one New Year resolution and we stamp a milk-carton style label with its expiry date.">Type one New Year resolution and we stamp a milk-carton style label with its expiry date.</p>
-<div class="fun" role="note"><strong data-ko="장난입니다 (재미용 무작위)" data-en="A joke (random, just for fun)">A joke (random, just for fun)</strong><span data-ko="날짜는 무작위로 찍어요. 결심의 의지나 성공 가능성을 재지 않아요. 「밤의 문방구」는 가상 상호예요. 적은 결심은 이 기기 안에서만 쓰이고 어디로도 보내지 않아요." data-en="The date is picked at random. It does not judge your willpower or your odds. “Night Stationery” is a fictional shop name. What you type stays on this device and is never sent anywhere.">The date is picked at random. It does not judge your willpower or your odds. “Night Stationery” is a fictional shop name. What you type stays on this device and is never sent anywhere.</span></div>
+<div class="fun" role="note"><strong data-ko="장난입니다 (재미용 무작위)" data-en="A joke (random, just for fun)">A joke (random, just for fun)</strong><span data-ko="날짜는 무작위로 찍어요. 결심의 의지나 성공 가능성을 재지 않아요. 「밤의 문방구」는 가상 상호예요. 적은 결심은 이 기기 안에서만 쓰이고 어디로도 보내지 않아요." data-en="The date is picked at random. It does not judge your willpower or your odds. “Night Stationery” is an imaginary shop name. What you type stays on this device and is never sent anywhere.">The date is picked at random. It does not judge your willpower or your odds. “Night Stationery” is an imaginary shop name. What you type stays on this device and is never sent anywhere.</span></div>
 <form class="ask" id="ask" autocomplete="off">
 <label for="wish" data-ko="새해 결심 한 줄" data-en="Your resolution, one line">Your resolution, one line</label>
 <input id="wish" type="text" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
@@ -173,9 +174,9 @@
   'use strict';
   const en = location.pathname.startsWith('/en/');                // 언어는 주소로만 정한다
   const T = en ? {
-    title: 'Resolution Expiry Calculator', kicker: 'RESOLUTION EXPIRY LABEL', brand: 'Night Stationery (fictional shop) · Resolution Milk',
+    title: 'Resolution Expiry Calculator', kicker: 'RESOLUTION EXPIRY LABEL', brand: 'Night Stationery (imaginary shop) · Resolution Milk',
     useBy: 'Use by', made: 'Made', left: n => `${n} day${n > 1 ? 's' : ''} left`, notes: ['Keep refrigerated', 'Keep away from direct sunlight', 'Start soon after opening', 'Do not shake, start gently', 'Store in a cool place'],
-    joke: 'A joke · random · fictional shop', cardJoke: 'Joke · Night Stationery (fictional)', mine: 'My resolution', cardUse: 'Use by', first: 'Type a resolution first',
+    joke: 'A joke · random · imaginary shop', cardJoke: 'Joke · Night Stationery (imaginary)', mine: 'My resolution', cardUse: 'Use by', first: 'Type a resolution first',
     empty: 'Type a resolution and press “Stamp the date”.', placeholder: 'e.g. Work out every day', field: 'Your resolution, one line', shareTitle: 'My resolution expiry label', locale: 'en-US',
     samples: ['Work out daily', 'Wake up early', 'Track spending', 'Study English'], fn: 'monglebee-resolution-expiry.png'
   } : {
@@ -221,8 +222,28 @@
     while (r.length > 1 && c.measureText(r.join('') + '…').width > lim) r.pop();
     return r.join('').trim() + '…';
   }
+  // 기록 카드 안쪽: 우유팩 라벨(위에 라벨 종류 띠, 점선 아래 유통기한 칸). 글은 화면과 같은 값(o)을 쓴다. 결심을 적기 전에는 기본 카드로 그린다.
+  function milkLabel(c, g, o) {
+    if (!o.pair) return false;
+    const { X, R, top, bottom, col, fit, lines, disp, body, pix } = g, w = R - X, h = bottom - top, n2 = col('night-2'), n3 = col('night-3');
+    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
+    c.fillStyle = n2; c.fillRect(X, top, w, h);
+    c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
+    c.fillStyle = n2; c.fillRect(X + 6, top + 6, w - 12, 70);
+    c.textAlign = 'center'; c.fillStyle = col('honey'); c.font = pix(40); c.fillText(o.kicker, 540, top + 58);
+    c.textAlign = 'left'; c.fillStyle = n3; c.font = body(39); c.fillText(o.pair[0], X + 40, top + 122);
+    c.fillStyle = n2; const [s, l] = fit(c, o.pair[1], disp, 56, 40, w - 80, 2); l.forEach((t, i) => c.fillText(t, X + 40, top + 196 + i * s * 1.2));
+    const dy = top + 196 + (l.length - 1) * s * 1.2 + 36;   // 점선 자리: 결심 글이 몇 줄이든 그 아래에 붙인다
+    c.strokeStyle = n3; c.lineWidth = 4; c.setLineDash([14, 10]); c.beginPath(); c.moveTo(X + 40, dy); c.lineTo(R - 40, dy); c.stroke(); c.setLineDash([]);
+    c.fillStyle = n3; c.font = body(39); c.fillText(o.pair[2], X + 40, dy + 70);
+    const bx = X + 40 + c.measureText(o.pair[2]).width + 24, bw = R - 40 - bx;
+    c.fillStyle = col('honey'); c.fillRect(bx, dy + 18, bw, 72);
+    c.fillStyle = n2; c.textAlign = 'center'; fit(c, o.pair[3], disp, 56, 40, bw - 24, 1); c.fillText(o.pair[3], bx + bw / 2, dy + 70);
+    c.textAlign = 'left'; c.fillStyle = n3; c.font = body(39); lines(c, o.value, w - 80).slice(0, 1).forEach(t => c.fillText(t, X + 40, dy + 134));
+    c.fillText(o.sub, X + 40, dy + 180);
+  }
   const paint = () => mgCard.draw(card, {
-    en, title: T.title, kicker: T.kicker, value: label ? label.note : T.first, sub: T.cardJoke,
+    en, inner: milkLabel, title: T.title, kicker: T.kicker, value: label ? label.note : T.first, sub: T.cardJoke,
     pair: label ? [T.mine, clip(label.t), T.cardUse, en ? label.use : label.use + '까지', '→'] : null,
     url: 'monglebee-works.github.io/en/play', date: dateText()
   });
