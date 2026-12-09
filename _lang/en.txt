@@ -1810,6 +1810,9 @@ Toys
 ## play.014
 <span class="toy-icon"><img class="px" src="/img/px/play-coin.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>A Coin for the Undecided</strong><span class="toy-say">Let the coin pick between two choices.</span></span>
 
+## play.017
+<span class="toy-icon"><img class="px" src="/img/px/play-backward-clock.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>The Backward Clock</strong><span class="toy-say">Numbers and hands run backward, the time stays true.</span></span>
+
 ## play.015
 The Monglebee Works playground: a shelf of the world’s most useless apps. No install, just press.
 
@@ -1837,6 +1840,9 @@ A Button You Can Press Once a Day
 
 ## toys.coin
 A Coin for the Undecided
+
+## toys.backward-clock
+The Backward Clock
 ## diskone.037
 <a href="/diskone/help/before-recovery/">What to do before recovery when a disk is reported as at risk</a>
 

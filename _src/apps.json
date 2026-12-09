@@ -463,6 +463,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-backward-clock",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/backward-clock/",
+   "pic": "/img/play-backward-clock.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "거꾸로 가는 시계 첫 화면",
+    "en": "The Backward Clock start screen"
+   },
+   "name": {
+    "ko": "거꾸로 가는 시계",
+    "en": "The Backward Clock"
+   },
+   "one": {
+    "ko": "숫자도 바늘도 거꾸로, 시각은 지금 그대로.",
+    "en": "Numbers and hands run backward, the time stays true."
+   },
+   "get": {
+    "url": "/play/backward-clock/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

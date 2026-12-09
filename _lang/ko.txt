@@ -1810,6 +1810,9 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 ## play.014
 <span class="toy-icon"><img class="px" src="/img/px/play-coin.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>결정 못 하는 사람용 동전</strong><span class="toy-say">두 가지 중 하나를 동전에게 맡겨요.</span></span>
 
+## play.017
+<span class="toy-icon"><img class="px" src="/img/px/play-backward-clock.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>거꾸로 가는 시계</strong><span class="toy-say">숫자도 바늘도 거꾸로, 시각은 지금 그대로.</span></span>
+
 ## play.015
 세상에서 가장 쓸모없는 앱들을 모은 몽글비제작소의 놀이터. 설치 없이 바로 눌러 보세요.
 

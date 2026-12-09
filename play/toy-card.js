@@ -1,4 +1,4 @@
-// 놀이터 장난감 7개가 같이 쓰는 「기록 카드」(1080x1350) 그리기. 밤의 문방구 한 가족으로 맞춘다.
+// 놀이터 장난감이 같이 쓰는 「기록 카드」(1080x1350) 그리기. 밤의 문방구 한 가족으로 맞춘다.
 // 색·글꼴은 assets/site.css 의 :root 변수를 그대로 읽고, 캐릭터는 대표 그림(/img/hero-night-stationery.png)에서 오려 쓴다.
 // 장난감 쪽은 mgCard.draw(canvas, {...}) 만 부른다. 주소 글자는 쪽이 넘긴다(영어판 주소는 build.py 가 바꾼다).
 (() => {
@@ -6,7 +6,7 @@
   const HERO = '/img/hero-night-stationery.png';
   const BEE = [235, 300, 290, 300];      // 대표 그림 속 젤리비 자리 (x, y, 너비, 높이)
   const CAPTAIN = [950, 80, 270, 590];   // 대표 그림 속 꿀단지 소장 자리
-  const ACCENT = { useless: 'honey', coin: 'honey', hold: 'sky', thumb: 'sky', praise: 'pink', once: 'pink', words: 'mint' }; // /play/ 목록 그림자 색과 같게
+  const ACCENT = { useless: 'honey', coin: 'honey', hold: 'sky', thumb: 'sky', praise: 'pink', once: 'pink', words: 'mint', 'backward-clock': 'sky' }; // /play/ 목록 그림자 색과 같게
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
   const toy = (location.pathname.match(/play\/([^/]+)/) || [])[1];
