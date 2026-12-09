@@ -1819,7 +1819,7 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 ## play.016
 놀이터
 
-## play.017
+## play.018
 <span class="toy-icon"><img class="px" src="/img/px/play-handwriting-fortune.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>내 글씨 운세</strong><span class="toy-say">글씨를 쓰면 재미용 무작위 운세 한 장. 글씨를 분석하지 않아요.</span></span>
 
 ## diskone/help/before-recovery.001
