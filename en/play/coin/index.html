@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>A Coin for the Undecided · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, A Coin for the Undecided">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#263158 0%,var(--night) 62%);color:var(--cream);font-family:var(--sans);display:flex;justify-content:center}.shell{width:min(100%,560px);min-height:100svh;padding:18px 20px 14px;display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:.1em;color:var(--gold)}.lang{border:1px solid #536487;border-radius:999px;background:#141d38;color:var(--cream);padding:7px 12px;font-size:12px}.eyebrow{margin:20px 0 7px;color:var(--pink);font-size:11px;letter-spacing:.15em}.title{font:700 clamp(27px,7.5vw,37px)/1.18 var(--serif);letter-spacing:-.06em;margin:0}.intro{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0 14px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:block;min-width:0;color:var(--pink);font-size:11px}.field span{display:block;margin:0 0 5px}.field input{width:100%;height:43px;border:1px solid #536487;border-radius:12px;background:#141d38;color:var(--cream);padding:0 11px;font:500 14px var(--sans);outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e6bd5540}.field input::placeholder{color:#7888aa}.coin-stage{height:166px;display:grid;place-items:center;perspective:800px;margin:8px 0 8px}.coin{width:128px;height:128px;position:relative;border-radius:50%;display:grid;place-items:center;border:4px solid #ffedaa;outline:1px solid #8b6128;outline-offset:-10px;background:radial-gradient(circle at 35% 25%,#fff1b0 0,#e6bd55 42%,#b47e31 83%,#79532c 100%);color:#18182a;filter:drop-shadow(0 9px 7px #0007)}.coin.back{background:radial-gradient(circle at 35% 25%,#ffe9a1 0,#d9a24a 48%,#9a682e 100%)}.coin-content{font:800 22px var(--serif);text-align:center;overflow-wrap:anywhere;max-width:88%;line-height:1.1}.coin-content small{display:block;font:700 10px var(--sans);margin-top:4px;letter-spacing:.13em}.coin.flipping{animation:coin-toss 1.2s cubic-bezier(.17,.67,.22,1.04)}@keyframes coin-toss{0%{transform:translateY(0) rotateY(0) scaleX(1)}18%{transform:translateY(-35px) rotateY(540deg) scaleX(.45)}50%{transform:translateY(0) rotateY(1440deg) scaleX(.08)}82%{transform:translateY(-17px) rotateY(2160deg) scaleX(.55)}100%{transform:translateY(0) rotateY(2520deg) scaleX(1)}}.toss{border:0;border-radius:13px;width:100%;padding:14px;background:var(--gold);color:#1a1d31;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #79532c;touch-action:manipulation}.toss:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #79532c}.toss:disabled{opacity:.65;cursor:wait;box-shadow:none}.result{text-align:center;min-height:57px;padding:10px 4px 7px;color:var(--muted);font-size:13px;line-height:1.5}.result strong{color:var(--gold2);font-size:19px;display:block;margin-bottom:2px}.nudge{color:var(--pink)}.card{border:1px solid #414e70;border-radius:16px;padding:12px 15px;background:linear-gradient(130deg,#202b4c,#161d38);position:relative;overflow:hidden}.card-kicker{color:var(--pink);font-size:10px;letter-spacing:.15em;margin:0 0 6px}.card-record{font:700 19px/1.3 var(--serif);margin:0 0 9px;overflow-wrap:anywhere}.card-pair{display:flex;gap:7px;align-items:center;font-size:11px;color:#c2cde2;margin-bottom:9px}.card-pair span{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card-pair b{color:var(--pink);font-size:10px}.card-foot{display:flex;justify-content:space-between;align-items:center;color:#a9b6d0;font-size:9px;gap:5px}.share{width:100%;margin-top:9px;border:0;border-radius:12px;padding:11px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:13px;cursor:pointer}.share:disabled{opacity:.5;cursor:default}.tiny{margin-top:auto;text-align:center;padding:12px 0 0;color:#8392b1;font-size:11px}.tiny a{color:#c8d2e7;text-decoration:underline;text-underline-offset:3px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell{padding-inline:15px}.eyebrow{margin-top:16px}.intro{margin:7px 0 10px}.coin-stage{height:145px;margin:3px 0 6px}.coin{width:112px;height:112px}.result{min-height:51px}.card-record{font-size:17px}}@media(prefers-reduced-motion:reduce){.coin.flipping{animation-duration:.01ms}}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/coin/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/coin/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/coin/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/coin/">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">A Coin for the Undecided</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><a href="/en/" style="color:inherit;text-decoration:none"><div class="brand" data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</div></a><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<p class="eyebrow" data-ko="결정은 동전에게 맡겨요" data-en="LET THE COIN DECIDE">LET THE COIN DECIDE</p>
+<h1 class="title" data-ko="결정 못 하는 사람용 동전" data-en="A Coin for the Undecided">A Coin for the Undecided</h1>
+<p class="intro" data-ko="두 가지를 적고 던져 보세요.<br>비워 두면 앞면과 뒷면으로 정해요." data-en="Enter two choices and flip.<br>Leave them blank for heads and tails.">Enter two choices and flip.<br>Leave them blank for heads and tails.</p>
+<div class="choices"><label class="field"><span data-ko="앞면에 걸 선택" data-en="HEADS">HEADS</span><input id="choiceFront" type="text" maxlength="28" placeholder="예: 커피" autocomplete="off"></label><label class="field"><span data-ko="뒷면에 걸 선택" data-en="TAILS">TAILS</span><input id="choiceBack" type="text" maxlength="28" placeholder="예: 차" autocomplete="off"></label></div>
+<div class="coin-stage" aria-hidden="true"><div class="coin" id="coin"><div class="coin-content"><span id="coinChoice">앞면</span><small id="coinSide">앞</small></div></div></div>
+<button class="toss" id="toss" type="button" data-ko="동전 던지기" data-en="Flip the coin">Flip the coin</button>
+<div class="result" id="result" aria-live="polite"><span data-ko="동전을 던져 결정을 맡겨 보세요." data-en="Flip the coin and leave it to fate.">Flip the coin and leave it to fate.</span></div>
+<section class="card" aria-label="기록 카드"><p class="card-kicker" data-ko="오늘의 동전 결과" data-en="TODAY'S COIN FLIP">TODAY'S COIN FLIP</p><p class="card-record" id="record">아직 동전을 던지지 않았어요</p><div class="card-pair"><span id="cardFront">앞면</span><b>VS</b><span id="cardBack">뒷면</span></div><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
+<button class="share" id="share" type="button" disabled data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy.js" defer></script>
+<script>
+(()=>{'use strict';const KEY='monglebee-coin-v1',fallback={front:'',back:'',outcome:'',lang:'ko'};let state;try{state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify(fallback))}catch{state={...fallback}}let flipping=false;const $=s=>document.querySelector(s),frontInput=$('#choiceFront'),backInput=$('#choiceBack'),coin=$('#coin'),canvas=$('#cardCanvas'),toss=$('#toss');frontInput.value=state.front||'';backInput.value=state.back||'';function text(en,ko,english){return en?english:ko}function names(){const en=state.lang==='en';return {front:frontInput.value.trim()||(en?'Heads':'앞면'),back:backInput.value.trim()||(en?'Tails':'뒷면')}}function dateText(){return new Intl.DateTimeFormat(state.lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'long',day:'numeric'}).format(new Date())}function save(){state.front=frontInput.value;state.back=backInput.value;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}function drawCard(){const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#131a35');g.addColorStop(1,'#0b1026');c.fillStyle=g;c.fillRect(0,0,1080,1350);c.fillStyle='#e6bd55';c.font='600 32px system-ui';c.textAlign='center';c.fillText(state.lang==='ko'?'몽글비 놀이터':'Monglebee Playground',540,105);c.fillStyle='#f8f0da';c.font='700 62px Georgia,serif';wrapCenter(c,state.lang==='ko'?'결정 못 하는 사람용 동전':'A Coin for the Undecided',540,285,930,78);c.fillStyle='#e290a6';c.font='600 28px system-ui';c.fillText(state.lang==='ko'?'오늘의 동전 결과':'TODAY’S COIN FLIP',540,455);const n=names(),en=state.lang==='en';c.fillStyle='#1b2442';c.strokeStyle='#455477';c.lineWidth=2;c.beginPath();c.roundRect(68,500,440,220,28);c.roundRect(572,500,440,220,28);c.fill();c.stroke();c.fillStyle='#a6b5cd';c.font='600 25px system-ui';c.fillText(en?'HEADS':'앞면',288,555);c.fillText(en?'TAILS':'뒷면',792,555);c.fillStyle='#f5d87d';c.font='700 48px Georgia,serif';wrapCenter(c,n.front,288,650,380,58);wrapCenter(c,n.back,792,650,380,58);c.fillStyle='#e290a6';c.font='700 31px system-ui';c.fillText('VS',540,640);c.fillStyle='#1b2442';c.strokeStyle='#455477';c.lineWidth=2;c.beginPath();c.roundRect(68,790,944,235,28);c.fill();c.stroke();c.fillStyle='#e290a6';c.font='600 27px system-ui';c.fillText(en?'RESULT':'동전 결과',540,845);c.fillStyle='#f5d87d';c.font='700 56px Georgia,serif';const choice=state.outcome==='front'?n.front:state.outcome==='back'?n.back:(en?'Flip the coin first':'동전을 먼저 던져 주세요');wrapCenter(c,choice,540,930,880,66);c.fillStyle='#a6b5cd';c.font='24px system-ui';c.fillText(state.outcome?(en?(state.outcome==='front'?'Heads':'Tails'):(state.outcome==='front'?'앞면':'뒷면')):'',540,980);drawCardFooter(c,1040)}function drawCardFooter(c,top){c.fillStyle='#1b2442';c.strokeStyle='#455477';c.lineWidth=2;c.beginPath();c.roundRect(68,top,944,270,28);c.fill();c.stroke();c.textAlign='center';c.fillStyle='#a6b5cd';c.font='25px system-ui';c.fillText(dateText(),540,top+43);c.fillStyle='#f8f0da';c.font='700 28px system-ui';c.fillText(state.lang==='ko'?'몽글비 놀이터':'Monglebee Playground',540,top+92);c.fillStyle='#a6b5cd';c.font='22px system-ui';c.fillText('monglebee-works.github.io/play',540,top+145);c.fillStyle='#e6bd55';c.font='600 20px system-ui';c.fillText(state.lang==='ko'?'쓸모없는 것까지 제대로 만듭니다.':'Even the useless things, made properly.',540,top+200)}function wrapCenter(c,t,cx,y,max,step){const lines=[];let row='';for(const ch of t){const next=row+ch;if(c.measureText(next).width>max&&row){lines.push(row);row=ch}else row=next}if(row)lines.push(row);lines.forEach((line,i)=>c.fillText(line,cx,y+i*step))}function wrap(c,t,x,y,max,step){let row='';for(const ch of t){const next=row+ch;if(c.measureText(next).width>max&&row){c.fillText(row,x,y);row=ch;y+=step}else row=next}c.fillText(row,x,y)}function render(){const en=state.lang==='en',n=names();frontInput.placeholder=en?'e.g. coffee':'예: 커피';backInput.placeholder=en?'e.g. tea':'예: 차';if(!flipping){$('#coinChoice').textContent=state.outcome?(state.outcome==='front'?n.front:n.back):(en?'Heads':'앞면');$('#coinSide').textContent=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):(en?'HEADS':'앞');coin.classList.toggle('back',state.outcome==='back')} $('#cardFront').textContent=n.front;$('#cardBack').textContent=n.back;$('#date').textContent=dateText();$('#record').textContent=state.outcome?(en?`The coin chose ${state.outcome==='front'?n.front:n.back}`:`결과: ${state.outcome==='front'?n.front:n.back}`):(en?'No flip yet':'아직 동전을 던지지 않았어요');$('#share').disabled=!state.outcome;$('#result').innerHTML=state.outcome?`<strong>${en?'The coin chose':'동전의 선택'} · ${escapeText(state.outcome==='front'?n.front:n.back)}</strong><span class="nudge">${en?'If this result disappoints you, you wanted the other side.':'이 결과가 아쉬웠다면 당신이 원한 건 반대쪽'}</span>`:`<span>${en?'Flip the coin and leave it to fate.':'동전을 던져 결정을 맡겨 보세요.'}</span>`;document.documentElement.lang=state.lang;document.querySelectorAll('[data-ko]').forEach(el=>{const t=el.dataset[state.lang];if(t!==undefined){if(el.tagName==='A')el.textContent=t;else el.innerHTML=t}});$('#lang').textContent=en?'한글':'EN';$('#lang').setAttribute('aria-label',en?'한국어로 보기':'영어로 보기');drawCard()}function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function tossCoin(){if(flipping)return;save();const n=names();state.outcome=Math.random()<.5?'front':'back';flipping=true;toss.disabled=true;$('#result').textContent=state.lang==='en'?'The coin is flipping…':'동전이 빙글빙글 도는 중…';coin.classList.remove('flipping');void coin.offsetWidth;coin.classList.add('flipping');setTimeout(()=>{flipping=false;toss.disabled=false;coin.classList.remove('flipping');save();render()},matchMedia('(prefers-reduced-motion: reduce)').matches?80:1250)}frontInput.addEventListener('input',()=>{save();render()});backInput.addEventListener('input',()=>{save();render()});toss.addEventListener('click',tossCoin);$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ko'?'en':'ko';save();render()});$('#share').addEventListener('click',()=>{drawCard();canvas.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'monglebee-coin-record.png',{type:'image/png'});try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:state.lang==='ko'?'동전 던지기 기록':'Coin flip record'});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='monglebee-coin-record.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')});render()})();
+</script><script>(()=>{const b=document.getElementById("lang");if(b&&b.textContent.trim()==="EN")b.click()})()</script></body></html>

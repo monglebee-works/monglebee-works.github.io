@@ -124,7 +124,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .hero .actions { margin-top: var(--s6); }
 .screen { background: var(--night-2); border: 4px solid var(--paper); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--pink); padding: var(--s3); }
 .screen img { width: 100%; }
-.screen figcaption { font-family: var(--font-pixel); font-size: 0.8125rem; color: var(--tin); padding-top: var(--s2); }
+.screen figcaption { font-family: var(--font-pixel); font-size: 0.875rem; color: var(--tin); padding-top: var(--s2); }
 .ticker { background: var(--night-2); color: var(--paper); }
 .ticker ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); padding-block: var(--s3); font-family: var(--font-pixel); font-size: var(--text-sm); }
 .ticker a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; }

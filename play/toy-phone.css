@@ -1,0 +1,8 @@
+/* 휴대폰 너비에서 장난감 쪽 작은 글씨(9~13px)를 14px 로. 색·모양·배치는 그대로. 숫자만 고치려면 아래 14px 한 곳. build.py 가 모든 장난감 <head> 끝에 끼운다. */
+@media (max-width: 480px) {
+  body.toy-page :is(.lang, .eyebrow, .countline, .countline span, .card-kicker, .card-foot, .card-foot span, .card-foot b,
+    .tiny, .tiny a, .tiny span, footer:not(.site-foot), footer:not(.site-foot) a, footer:not(.site-foot) span,
+    .streak-label, .status, .timer-label, .tap-hint, .best-line, .best-line span, .intro, .share, #coinSide,
+    #cardFront, #cardBack, #date, .result span, .card-pair b, .field span, label span) { font-size: 14px; }
+  body.toy-page .card-foot { flex-wrap: wrap; justify-content: center; text-align: center; row-gap: 4px; }
+}

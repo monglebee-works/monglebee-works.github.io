@@ -47,9 +47,9 @@ for p in pages:
     frame = 'class="site-head"' in s and 'class="site-foot"' in s
     langs = 'class="lang-pick"' in s and 'hreflang="x-default"' in s
     broken = []
-    toy = rel.startswith("play/") and rel != "play/index.html"
+    toy = bool(re.match(r"(en/)?play/[^/]+/index\.html", rel))
     if toy:  # 놀이터 장난감 쪽: 언어는 쪽 안의 EN 단추로 바꾼다. 홈(/)·놀이터(/play/) 링크를 본다.
-        home = langs = '<a class="logo" href="/">' in s and 'href="/play/"' in s
+        home = langs = f'<a class="logo" href="/{prefix}">' in s and f'href="/{prefix}play/"' in s
     for href in set(re.findall(r'(?:href|src)="(/[^"#?]*)', s)):
         t = ROOT / href.lstrip("/")
         if not (t.is_file() or (t / "index.html").is_file()):

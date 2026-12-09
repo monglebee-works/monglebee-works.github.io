@@ -1816,3 +1816,24 @@ The Monglebee Works playground: a shelf of the world’s most useless apps. No i
 ## play.016
 Playground
 
+
+## toys.useless
+The World’s Most Useless App
+
+## toys.hold
+Phone-Free Challenge
+
+## toys.praise
+Ridiculously Kind Compliments
+
+## toys.words
+Silly Word Mixer
+
+## toys.once
+A Button You Can Press Once a Day
+
+## toys.thumb
+10-Second Thumb Marathon
+
+## toys.coin
+A Coin for the Undecided
