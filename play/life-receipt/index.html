@@ -283,7 +283,7 @@
     c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
     const L = rc ? rc.lines : [], n = L.length;
     // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
-    const HEAD = 322, TAIL = 262, PER = Math.min(120, Math.floor(535 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
+    const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
     paperShape(c, PX + 14, py + 14, PW, ph, pink); paperShape(c, PX, py, PW, ph, paper);
     if (imgs.hero) { c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(900, 30, 110, 106); c.drawImage(imgs.hero, 235, 300, 290, 300, 906, 36, 98, 94); }
     const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
@@ -313,8 +313,8 @@
       [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + 86 + d); c.lineTo(x2, y + 86 + d); c.stroke(); });
       c.textAlign = 'center'; c.fillStyle = ink;
       let s = 52; c.font = disp(s); while (c.measureText(T.clerk + rc.remark).width > x2 - x1 && s > 39) { s -= 1; c.font = disp(s); }
-      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 146);
-      c.save(); c.translate(cx, y + 196); c.rotate(-0.05); c.font = body(39);
+      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 140);
+      c.save(); c.translate(cx, y + 190); c.rotate(-0.05); c.font = body(39);
       const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.strokeStyle = pink; c.lineWidth = 5; c.strokeRect(-sw / 2, -30, sw, 60);
       c.fillStyle = ink; c.fillText(fitText(c, rc.stamp, sw - 30), 0, 13); c.restore();
     }
