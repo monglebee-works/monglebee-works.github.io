@@ -1,3 +1,98 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBF1DC"><title>폰 안 만지고 버티기 · 몽글비 놀이터</title><style>:root{--cream:#FBF1DC;--ink:#22305C;--honey:#FFC93C;--silver:#C9DCEB;--sky:#8FD3FF;--pink:#F29CB4;--mint:#7CC6B0;--muted:#3F4F80}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}.wrap{width:min(100%,560px);min-height:100svh;margin:auto;padding:20px 18px 28px;display:flex;flex-direction:column}header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;font-weight:800;letter-spacing:.02em}button,.button{border:2px solid var(--ink);border-radius:14px;background:var(--honey);color:var(--ink);font:700 16px inherit;font-size:16px;font-weight:800;padding:13px 16px;box-shadow:3px 3px 0 var(--pink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.lang{padding:8px 12px;font-size:13px;background:var(--silver)}main{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:22px 2px}.eyebrow{font-size:13px;color:var(--muted);font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(29px,8vw,42px);line-height:1.2;margin:9px 0 14px}.desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0 auto 22px;max-width:34ch}.panel{background:#fff8e9;border:2px solid var(--ink);border-radius:24px;padding:24px 18px;box-shadow:5px 5px 0 var(--mint);margin:12px 0}.result{font-family:Georgia,serif;font-weight:800;font-size:clamp(26px,8vw,38px);line-height:1.35;min-height:1.4em}.sub{font-size:14px;color:var(--muted);margin-top:8px}.actions{display:grid;gap:12px;margin-top:18px}.secondary{background:var(--silver);box-shadow:3px 3px 0 var(--mint)}.tiny{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}footer{text-align:center;font-size:12px;padding:18px 0 0}footer a{color:var(--ink)}.timer{font-variant-numeric:tabular-nums;font-size:clamp(42px,14vw,64px);font-weight:900;letter-spacing:.02em}.hide{display:none!important}.saved{text-align:left;font-size:14px;line-height:1.7;margin:12px 0 0;padding-left:20px}@media(min-width:600px){.wrap{padding-top:30px}}</style></head><body><div class="wrap"><header><a href="/" style="color:inherit;text-decoration:none"><span class="brand" data-ko="몽글비제작소 · 쓸모없는 것까지 제대로" data-en="Monglebee Works · Even the useless things, made properly">몽글비제작소 · 쓸모없는 것까지 제대로</span></a><button class="lang" id="lang" aria-label="언어 바꾸기">EN</button></header><main><div class="eyebrow" id="eyebrow">세상에서 가장 쓸모없는 앱</div><h1 id="title">폰 안 만지고 버티기</h1><p class="desc" id="desc">시작 버튼을 누르고 화면에서 손을 떼어 보세요.</p><section class="panel"><div class="timer" id="timer">00:00:00</div><div class="sub" id="status" data-ko="시작을 누른 뒤 휴대폰을 내려놓아요." data-en="Tap start, then put your phone down.">시작을 누른 뒤 휴대폰을 내려놓아요.</div><div class="sub" id="best" data-ko="최고 기록" data-en="Best"></div></section><div class="actions"><button id="go" data-ko="버티기 시작" data-en="Start challenge">버티기 시작</button><button id="share" class="secondary hide" data-ko="기록 카드 만들기" data-en="Make record card">기록 카드 만들기</button></div><p class="tiny" data-ko="화면을 터치하거나 다른 탭으로 이동하거나 기기를 움직이면 기록이 끝나요. 화면 꺼짐 방지는 지원되는 곳에서만 켜져요." data-en="Touching the screen, switching tabs, or moving the phone ends the timer. Screen wake lock is used where supported.">화면을 터치하거나 다른 탭으로 이동하거나 기기를 움직이면 기록이 끝나요. 화면 꺼짐 방지는 지원되는 곳에서만 켜져요.</p><canvas id="card" width="1080" height="1350" class="hide"></canvas></main><footer>몽글비제작소 놀이터 · <a href="/play/">다른 장난감 보기</a> · <a href="/">몽글비제작소 홈</a></footer></div><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C"><title>폰 안 만지고 버티기 · 몽글비 놀이터</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="놀이터=/play/, 폰 안 만지고 버티기">
+<style>*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}.wrap{width:min(100%,560px);min-height:100svh;margin:auto;padding:20px 18px 28px;display:flex;flex-direction:column}.wrap>header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;font-weight:800;letter-spacing:.02em}button,.button{border:2px solid var(--ink);border-radius:14px;background:var(--honey);color:var(--ink);font:700 16px inherit;font-size:16px;font-weight:800;padding:13px 16px;box-shadow:3px 3px 0 var(--pink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.lang{padding:8px 12px;font-size:13px;background:var(--silver)}.wrap>main{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:22px 2px}.eyebrow{font-size:13px;color:var(--muted);font-weight:700}.wrap h1{font-family:Georgia,serif;font-size:clamp(29px,8vw,42px);line-height:1.2;margin:9px 0 14px}.desc{font-size:15px;line-height:1.7;color:var(--muted);margin:0 auto 22px;max-width:34ch}.panel{background:#fff8e9;border:2px solid var(--ink);border-radius:24px;padding:24px 18px;box-shadow:5px 5px 0 var(--mint);margin:12px 0}.result{font-family:Georgia,serif;font-weight:800;font-size:clamp(26px,8vw,38px);line-height:1.35;min-height:1.4em}.sub{font-size:14px;color:var(--muted);margin-top:8px}.actions{display:grid;gap:12px;margin-top:18px}.secondary{background:var(--silver);box-shadow:3px 3px 0 var(--mint)}.tiny{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}.wrap>footer{text-align:center;font-size:12px;padding:18px 0 0}.wrap>footer a{color:var(--ink)}.timer{font-variant-numeric:tabular-nums;font-size:clamp(42px,14vw,64px);font-weight:900;letter-spacing:.02em}.hide{display:none!important}.saved{text-align:left;font-size:14px;line-height:1.7;margin:12px 0 0;padding-left:20px}@media(min-width:600px){.wrap{padding-top:30px}}</style></head><body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">폰 안 만지고 버티기</li></ol></div></nav>
+<!--/header-->
+<div class="wrap"><header><a href="/" style="color:inherit;text-decoration:none"><span class="brand" data-ko="몽글비제작소 · 쓸모없는 것까지 제대로" data-en="Monglebee Works · Even the useless things, made properly">몽글비제작소 · 쓸모없는 것까지 제대로</span></a><button class="lang" id="lang" aria-label="언어 바꾸기">EN</button></header><main id="main"><div class="eyebrow" id="eyebrow">세상에서 가장 쓸모없는 앱</div><h1 id="title">폰 안 만지고 버티기</h1><p class="desc" id="desc">시작 버튼을 누르고 화면에서 손을 떼어 보세요.</p><section class="panel"><div class="timer" id="timer">00:00:00</div><div class="sub" id="status" data-ko="시작을 누른 뒤 휴대폰을 내려놓아요." data-en="Tap start, then put your phone down.">시작을 누른 뒤 휴대폰을 내려놓아요.</div><div class="sub" id="best" data-ko="최고 기록" data-en="Best"></div></section><div class="actions"><button id="go" data-ko="버티기 시작" data-en="Start challenge">버티기 시작</button><button id="share" class="secondary hide" data-ko="기록 카드 만들기" data-en="Make record card">기록 카드 만들기</button></div><p class="tiny" data-ko="화면을 터치하거나 다른 탭으로 이동하거나 기기를 움직이면 기록이 끝나요. 화면 꺼짐 방지는 지원되는 곳에서만 켜져요." data-en="Touching the screen, switching tabs, or moving the phone ends the timer. Screen wake lock is used where supported.">화면을 터치하거나 다른 탭으로 이동하거나 기기를 움직이면 기록이 끝나요. 화면 꺼짐 방지는 지원되는 곳에서만 켜져요.</p><canvas id="card" width="1080" height="1350" class="hide"></canvas></main><footer>몽글비제작소 놀이터 · <a href="/play/">다른 장난감 보기</a> · <a href="/">몽글비제작소 홈</a></footer></div><!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy.js" defer></script>
+<script>
 const translations={title:"폰 안 만지고 버티기",desc:"시작 버튼을 누르고 화면에서 손을 떼어 보세요.",enTitle:"Phone-Free Challenge",enDesc:"Put your phone down and see how long you last."};let english=false;document.querySelector('#lang').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'ko';document.querySelector('#title').textContent=english?translations.enTitle:translations.title;document.querySelector('#desc').textContent=english?translations.enDesc:translations.desc;document.querySelector('#lang').textContent=english?'한글':'EN';document.querySelector('#eyebrow').textContent=english?"The world's most useless app":'세상에서 가장 쓸모없는 앱';document.querySelectorAll('[data-ko][data-en]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ko);document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));document.querySelector('#go').textContent=active?(english?'In progress':'진행 중'):(started?(english?'Start again':'다시 시작'):(english?'Start challenge':'버티기 시작'));if(active)document.querySelector('#status').textContent=english?'Great. Now put your phone down.':'좋아요. 이제 휴대폰을 내려놓아요.';else if(started)document.querySelector('#status').textContent=(english?'Session ended · ':'기록 종료 · ')+fmt(finished);};
 let started=0,active=false,finished=0,wake=null,tick;const bestKey='play-hold-best';function elapsed(){return active?Math.floor((Date.now()-started)/1000):finished}function fmt(n){return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')}function paint(){document.querySelector('#timer').textContent=fmt(elapsed())}function stop(){if(!active)return;let n=elapsed(),b=Number(localStorage.getItem(bestKey)||0);active=false;clearInterval(tick);finished=n;if(n>b)localStorage.setItem(bestKey,n);document.querySelector('#status').textContent=(english?'Session ended · ':'기록 종료 · ')+fmt(n);document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Math.max(n,b));document.querySelector('#go').textContent=english?'Start again':'다시 시작';document.querySelector('#share').classList.remove('hide');wake?.release?.();wake=null}async function start(){started=Date.now();finished=0;active=true;document.querySelector('#status').textContent=english?'Great. Now put your phone down.':'좋아요. 이제 휴대폰을 내려놓아요.';document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));document.querySelector('#share').classList.add('hide');document.querySelector('#go').textContent=english?'In progress':'진행 중';tick=setInterval(paint,250);if('wakeLock'in navigator){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){try{if(await DeviceMotionEvent.requestPermission()==='granted')window.addEventListener('devicemotion',motion)}catch(e){}}else window.addEventListener('devicemotion',motion)}function motion(e){let a=e.accelerationIncludingGravity;if(active&&a&&Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0)>18)stop()}document.querySelector('#go').onclick=()=>{if(!active)start()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});document.addEventListener('pointerdown',e=>{if(active)stop()},{capture:true});document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));async function makeCard(){let s=fmt(elapsed()),c=document.querySelector('#card'),x=c.getContext('2d');x.fillStyle='#FBF1DC';x.fillRect(0,0,1080,1350);x.strokeStyle='#22305C';x.lineWidth=12;x.strokeRect(48,48,984,1254);x.fillStyle='#FFC93C';x.beginPath();x.arc(950,140,68,0,7);x.fill();x.fillStyle='#22305C';x.textAlign='center';drawFrame(x,'손을 떼고 버틴 시간');x.font='bold 64px sans-serif';x.font='bold 54px sans-serif';x.fillText('폰 안 만지고 '+s+' 버팀',540,300);x.font='bold 112px sans-serif';x.fillText(s,540,660);x.font='32px sans-serif';x.fillText(new Date().toLocaleDateString('ko-KR'),540,1095);x.fillText('몽글비 놀이터',540,1175);x.font='26px sans-serif';x.fillText('monglebee-works.github.io/play',540,1240);let b=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([b],'버티기-기록.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'버티기 기록'})}catch(e){}}else{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}document.querySelector('#share').onclick=makeCard;function drawFrame(x,t){x.save();x.textAlign='left';x.fillStyle='#22305C';x.font='bold 30px sans-serif';x.fillText('몽글비제작소 · 쓸모없는 것까지 제대로',100,160);x.restore();x.fillStyle='#fff8e9';x.strokeStyle='#22305C';x.lineWidth=6;x.beginPath();x.roundRect(100,790,880,220,36);x.fill();x.stroke();x.fillStyle='#22305C';x.textAlign='center';x.font='bold 40px sans-serif';x.fillText(t,540,880);[['#FFC93C',380],['#F29CB4',460],['#7CC6B0',540],['#8FD3FF',620],['#FFC93C',700]].forEach(([c,cx])=>{x.fillStyle=c;x.beginPath();x.arc(cx,945,22,0,7);x.fill()});x.fillStyle='#22305C'}</script></body></html>

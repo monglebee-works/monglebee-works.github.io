@@ -76,12 +76,8 @@ def lang_menu(rel, lang, all_langs, names, d):
             f'<ul>{items}</ul></details>')
 
 
-def build_page(rel, lang, d, all_langs, names, pages, missing):
-    today = datetime.date.today()
-    auto = {f'{a["slug"]}/index.html': a for a in APPS if not a.get("page")}
-    s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
-    s = fill(s, d, missing)
-    s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
+def frame(s, d, missing):
+    """<!--#header--> <!--#footer--> 자리에 머리글(메뉴·길 표시)·바닥글을 끼운다. 다시 돌려도 같은 결과."""
     menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
     sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
     if sec:
@@ -90,7 +86,29 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu) + crumbs(spec, d)
     foot = fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing)
     s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
-    s = re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
+    return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
+
+
+def toys(d):
+    """놀이터 장난감 쪽(play/<장난감>/index.html)은 손으로 만든 한국어 쪽: 사이트 머리글·바닥글만 새로 끼운다.
+    언어는 장난감 안의 EN 단추로 바꾸므로 언어 고르기 메뉴는 넣지 않는다."""
+    files = sorted(ROOT.glob("play/*/index.html"))
+    for f in files:
+        missing = set()
+        s = frame(f.read_text(encoding="utf-8"), d, missing).replace("{{LANGS}}", "")
+        f.write_text(s, encoding="utf-8")
+        if missing:
+            print(f"  [play] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
+    return len(files)
+
+
+def build_page(rel, lang, d, all_langs, names, pages, missing):
+    today = datetime.date.today()
+    auto = {f'{a["slug"]}/index.html': a for a in APPS if not a.get("page")}
+    s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
+    s = fill(s, d, missing)
+    s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
+    s = frame(s, d, missing)
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
     s = localize_links(s, lang, pages)
@@ -114,8 +132,8 @@ def sitemap(pages, all_langs):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    # 놀이터(play/)는 손으로 만든 한국어 전용 쪽이라 _src 밖: 폴더를 읽어 한 줄씩 더한다 (영어판·hreflang 없음).
-    for f in sorted((ROOT / "play").rglob("index.html")):
+    # 놀이터 장난감(play/<장난감>/)은 손으로 만든 한국어 전용 쪽이라 _src 밖: 폴더를 읽어 한 줄씩 더한다 (영어판·hreflang 없음).
+    for f in sorted((ROOT / "play").glob("*/index.html")):
         rows.append(f"  <url><loc>{SITE}/{f.parent.relative_to(ROOT).as_posix()}/</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -141,4 +159,5 @@ if __name__ == "__main__":
         print(f"[{lang}] {len(pages)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
+    print(f"놀이터 장난감 {toys(ko)}쪽에 머리글·바닥글 끼움")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")

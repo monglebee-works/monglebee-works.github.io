@@ -464,3 +464,71 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 }
 @media (prefers-reduced-motion: reduce) { .app-card:hover { transform: none; } }
 .app-card.soon .only { color: var(--ink); }
+
+/* ── 놀이터 첫 화면 (/play/) ───────────────────────── */
+.play-hero .kicker { font-family: var(--font-pixel); font-size: var(--text-sm); color: var(--honey); margin-bottom: var(--s3); }
+.play-hero .screen { position: relative; }
+.play-hero .buddy { position: absolute; left: -24px; top: -36px; width: clamp(64px, 8vw, 96px); animation: toy-bob 1.6s steps(2, end) infinite; }
+.toy-shelf { background: var(--night-2); color: var(--paper); padding-block: var(--s8) var(--s9); }
+.toy { --c: var(--honey); position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: start; padding: var(--s5); background: var(--night); border: 2px solid var(--night-3); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--c); color: var(--paper); text-decoration: none; transition: transform 120ms var(--ease), box-shadow 120ms var(--ease); }
+.toy:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c); }
+.toy:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--c); }
+.toy:hover .toy-icon { animation: toy-boing 0.45s var(--ease); }
+.toy-icon { display: grid; place-items: center; width: 72px; aspect-ratio: 1; background: var(--c); border: 2px solid var(--night-2); border-radius: var(--radius); }
+.toy-icon img { width: 75%; image-rendering: pixelated; }
+.toy-body { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.toy strong { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.3; }
+.toy-say { color: var(--tin); font-size: var(--text-sm); line-height: 1.6; }
+.toy-tag { font-family: var(--font-pixel); font-size: var(--text-sm); color: var(--c); }
+.toy-big { grid-template-columns: auto minmax(0, 1fr); gap: var(--s6); align-items: center; padding: var(--s6); background: var(--night-3); border-color: var(--c); box-shadow: 8px 8px 0 var(--c); }
+.toy-big:hover { box-shadow: 10px 10px 0 var(--c); }
+.toy-big .toy-icon { width: clamp(120px, 16vw, 184px); }
+.toy-big strong { font-size: var(--text-h2); }
+.toy-big .toy-say { font-size: var(--text-lg); }
+.toy-big .btn { justify-self: start; margin-top: var(--s3); }
+.toy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s7); }
+@media (max-width: 1023px) { .toy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .toy-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s6); }
+  .toy { padding: var(--s4); }
+  .toy-icon { width: 60px; }
+  .toy-big { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s5); }
+  .toy-big .toy-icon { width: 112px; }
+  .play-hero .buddy { left: auto; right: -6px; top: -32px; width: 64px; }
+}
+
+/* ── 놀이터 장난감 쪽 (play/<장난감>/index.html: 손으로 만든 쪽에 사이트 틀과 팔레트를 덧씌운다) ── */
+/* 장난감 쪽 안의 옛 색 이름을 사이트 팔레트로 잇는다. 장난감 쪽의 기능(스크립트)은 건드리지 않는다. */
+.toy-page { --cream: var(--paper); --gold: var(--honey); --gold2: var(--honey); --silver: var(--tin); --muted: var(--tin); --panel: var(--night-3); --panel2: var(--night-3); --sans: var(--font-body); --serif: var(--font-display);
+  display: block; min-height: 100svh; margin: 0; background: var(--night); color: var(--paper); font-family: var(--font-body); line-height: 1.5; }
+.toy-page .shell, .toy-page .wrap { min-height: auto; margin-inline: auto; padding-top: var(--s5); padding-bottom: var(--s7); }
+.toy-page .brand { display: none; }
+.toy-page .crumbs { color: var(--ink); }
+.toy-page .top, .toy-page .wrap > header { justify-content: flex-end; }
+.toy-page .lang { font-family: var(--font-pixel); background: var(--night-3); color: var(--paper); border: 2px solid var(--night-2); border-radius: var(--radius); box-shadow: none; }
+.toy-page .eyebrow { font-family: var(--font-pixel); color: var(--pink); letter-spacing: 0.04em; }
+.toy-page .title, .toy-page .wrap h1 { font-family: var(--font-display); letter-spacing: -0.02em; color: var(--paper); }
+.toy-page .intro, .toy-page .desc, .toy-page .sub, .toy-page .tiny, .toy-page .countline, .toy-page .best-line, .toy-page .status { color: var(--tin); }
+.toy-page .tiny a, .toy-page .wrap > footer a { color: var(--paper); }
+.toy-page .wrap > footer { color: var(--tin); }
+.toy-page .panel { background: var(--night-3); border-color: var(--night-2); box-shadow: 5px 5px 0 var(--mint); }
+.toy-page .card, .toy-page .response { background: var(--night-2); border: 2px solid var(--night-3); border-radius: var(--radius); }
+.toy-page .card::after { display: none; }
+.toy-page .wrap button, .toy-page .share, .toy-page .press, .toy-page .toss { font-family: var(--font-pixel); border: 2px solid var(--night-2); border-radius: var(--radius); }
+.toy-page .wrap .secondary { background: var(--tin); }
+.toy-page a:focus-visible, .toy-page button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+/* 장난감 반응: 주 단추를 누르면 튀어오름·흔들림·픽셀 불꽃 (소리 없음, play/toy.js) */
+@keyframes toy-boing { 0% { transform: scale(1); } 25% { transform: scale(1.14, 0.86); } 50% { transform: scale(0.92, 1.1); } 75% { transform: scale(1.04, 0.97); } 100% { transform: scale(1); } }
+@keyframes toy-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px) rotate(-1.5deg); } 40% { transform: translateX(9px) rotate(1.5deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+@keyframes toy-spark { from { transform: translate(0, 0) scale(0.6); } 70% { opacity: 1; transform: translate(calc(var(--dx) * 0.9), calc(var(--dy) * 0.9)) scale(1.2); } to { transform: translate(var(--dx), var(--dy)) scale(0.8); opacity: 0; } }
+@keyframes toy-bob { 50% { transform: translateY(-6px); } }
+@keyframes toy-blink { 50% { opacity: 0.55; } }
+.toy-page .boing { animation: toy-boing 0.45s var(--ease); }
+.toy-page .shake { animation: toy-shake 0.42s steps(5, end); }
+.toy-spark { position: fixed; z-index: 40; width: 16px; height: 16px; pointer-events: none; border: 2px solid var(--night-2); animation: toy-spark 0.8s var(--ease) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .toy-page .boing, .toy-page .shake { animation: toy-blink 0.3s steps(2, end); }
+  .toy-spark { display: none; }
+  .play-hero .buddy, .toy:hover .toy-icon { animation: none; }
+}

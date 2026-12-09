@@ -1,12 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FBF1DC">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>몽글비 놀이터 · 쓸모없는 것까지 제대로</title>
-<style>
-:root{--cream:#FBF1DC;--ink:#22305C;--honey:#FFC93C;--silver:#C9DCEB;--sky:#8FD3FF;--pink:#F29CB4;--mint:#7CC6B0;--muted:#3F4F80}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}.wrap{width:min(100%,680px);min-height:100svh;margin:auto;padding:22px 18px 28px;display:flex;flex-direction:column}header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;font-weight:800}.lang,.tile{border:2px solid var(--ink);border-radius:14px;color:var(--ink);font-weight:800;cursor:pointer}.lang{padding:8px 12px;background:var(--silver);box-shadow:3px 3px 0 var(--pink)}main{flex:1;padding:clamp(44px,12vh,110px) 0 36px}h1{font:800 clamp(34px,9vw,54px)/1.18 Georgia,serif;margin:0 0 14px}.intro{color:var(--muted);line-height:1.7;margin:0 0 28px}.list{display:grid;gap:16px}.tile{display:block;text-decoration:none;background:#fff8e9;padding:20px;border-radius:20px;box-shadow:4px 4px 0 var(--mint);transition:transform .15s}.tile:nth-child(2){box-shadow:4px 4px 0 var(--pink)}.tile:nth-child(3){box-shadow:4px 4px 0 var(--sky)}.tile:hover{transform:translate(-2px,-2px)}.tile strong{display:block;font:800 22px/1.3 Georgia,serif;margin-bottom:7px}.tile span{color:var(--muted);font-size:14px;line-height:1.6}.tile:focus-visible,.lang:focus-visible{outline:3px solid var(--ink);outline-offset:3px}footer{text-align:center;color:var(--muted);font-size:12px;padding-top:20px;line-height:1.7}
-</style>
+<meta name="description" content="세상에서 가장 쓸모없는 앱들을 모은 몽글비제작소의 놀이터. 설치 없이 바로 눌러 보세요.">
+<link rel="canonical" href="https://monglebee-works.github.io/play/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="몽글비 놀이터 · 쓸모없는 것까지 제대로">
+<meta property="og:description" content="세상에서 가장 쓸모없는 앱들을 모은 몽글비제작소의 놀이터. 설치 없이 바로 눌러 보세요.">
+<meta property="og:url" content="https://monglebee-works.github.io/play/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="play">
+<meta name="mg-crumbs" content="놀이터">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/">
 </head>
-<body><div class="wrap"><header><a href="/" style="color:inherit;text-decoration:none"><span class="brand">몽글비제작소 · 쓸모없는 것까지 제대로</span></a><button class="lang" id="lang" aria-label="언어 바꾸기">EN</button></header><main><h1 id="title">몽글비 놀이터</h1><p class="intro" id="intro">세상에서 가장 쓸모없는 앱들을 모았어요.<br>무료로, 쓸데없이 꼼꼼하게 만들었습니다.</p><nav class="list" aria-label="장난감 목록"><a class="tile" href="/play/hold/"><strong data-ko="폰 안 만지고 버티기" data-en="Phone-Free Challenge">폰 안 만지고 버티기</strong><span data-ko="화면에서 손을 떼고 나만의 기록을 세워요." data-en="Put your phone down and set a personal record.">화면에서 손을 떼고 나만의 기록을 세워요.</span></a><a class="tile" href="/play/praise/"><strong data-ko="과장 칭찬 자판기" data-en="Ridiculously Kind Compliments">과장 칭찬 자판기</strong><span data-ko="누를 때마다 마음이 몽글해지는 칭찬 한 줄." data-en="Tap for an extravagantly kind compliment.">누를 때마다 마음이 몽글해지는 칭찬 한 줄.</span></a><a class="tile" href="/play/words/"><strong data-ko="아무 말 대잔치 단어 뽑기" data-en="Silly Word Mixer">아무 말 대잔치 단어 뽑기</strong><span data-ko="엉뚱한 형용사와 명사를 모아 새 이름을 만들어요." data-en="Mix whimsical adjectives and nouns into new names.">엉뚱한 형용사와 명사를 모아 새 이름을 만들어요.</span></a><a class="tile" href="/play/useless/"><strong data-ko="세상에서 가장 쓸모없는 앱" data-en="The World’s Most Useless App">세상에서 가장 쓸모없는 앱</strong><span data-ko="단추를 누르고 무슨 일이 일어나는지 확인해요." data-en="Press the button and see what happens.">단추를 누르고 무슨 일이 일어나는지 확인해요.</span></a><a class="tile" href="/play/once/"><strong data-ko="하루에 딱 한 번만 눌리는 단추" data-en="A Button You Can Press Once a Day">하루에 딱 한 번만 눌리는 단추</strong><span data-ko="오늘의 한 번을 아껴 눌러 봐요." data-en="Save today's one press for the right moment.">오늘의 한 번을 아껴 눌러 봐요.</span></a><a class="tile" href="/play/thumb/"><strong data-ko="엄지 10초 마라톤" data-en="10-Second Thumb Marathon">엄지 10초 마라톤</strong><span data-ko="10초 동안 두드려 엄지의 최고 기록을 세워요." data-en="Tap for ten seconds and beat your thumb record.">10초 동안 두드려 엄지의 최고 기록을 세워요.</span></a><a class="tile" href="/play/coin/"><strong data-ko="결정 못 하는 사람용 동전" data-en="A Coin for the Undecided">결정 못 하는 사람용 동전</strong><span data-ko="두 가지 중 하나를 동전에게 맡겨요." data-en="Let the coin pick between two choices.">두 가지 중 하나를 동전에게 맡겨요.</span></a></nav></main><footer>몽글비제작소 놀이터 · 세상에서 가장 쓸모없는 앱 모음 · <a href="/" style="color:inherit">몽글비제작소 홈으로</a></footer></div><script>let english=false;document.querySelector('#lang').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'ko';document.querySelector('#title').textContent=english?'Monglebee Playground':'몽글비 놀이터';document.querySelector('#intro').innerHTML=english?'A shelf of the world’s most useless apps.<br>Free, and lovingly overbuilt.':'세상에서 가장 쓸모없는 앱들을 모았어요.<br>무료로, 쓸데없이 꼼꼼하게 만들었습니다.';document.querySelector('#lang').textContent=english?'한글':'EN';document.querySelectorAll('[data-ko]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ko)};</script></body></html>
+<body>
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/play/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/play/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li aria-current="page">놀이터</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="hero on-night play-hero" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <p class="kicker">밤의 문방구 · 장난감 칸</p>
+      <h1 id="t">몽글비 놀이터</h1>
+      <p class="lead">세상에서 가장 쓸모없는 앱들을 모았어요. 무료로, 쓸데없이 꼼꼼하게 만들었습니다.</p>
+      <div class="actions"><a class="btn" href="/play/useless/">쓸모없는 단추 누르러 가기</a></div>
+    </div>
+    <figure class="screen">
+      <img class="px" src="/img/hero-night-stationery.png" width="1320" height="738" alt="밤의 문방구: 불 켜진 문방구 안에서 젤리비, 호랑이 옷 입은 친구, 주먹을 든 꿀단지 소장이 함께 서 있다">
+      <img class="buddy px" src="/img/px/jellybee-honey.svg" width="96" height="96" alt="">
+      <figcaption>밤의 문방구 · 문을 닫은 뒤에도 장난감 칸은 열려 있어요</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="toy-shelf" aria-labelledby="toys-t">
+  <div class="container">
+    <h2 id="toys-t" class="visually-hidden">장난감 목록</h2>
+    <a class="toy toy-big" href="/play/useless/" style="--c: var(--honey)">
+      <span class="toy-icon"><img class="px" src="/img/px/play-useless.svg" width="16" height="16" alt=""></span>
+      <span class="toy-body">
+        <span class="toy-tag">오늘의 대표 장난감</span>
+        <strong>세상에서 가장 쓸모없는 앱</strong>
+        <span class="toy-say">단추를 누르고 무슨 일이 일어나는지 확인해요.</span>
+        <span class="btn">눌러 보기</span>
+      </span>
+    </a>
+    <div class="toy-grid">
+      <a class="toy" href="/play/hold/" style="--c: var(--sky)"><span class="toy-icon"><img class="px" src="/img/px/play-hold.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>폰 안 만지고 버티기</strong><span class="toy-say">화면에서 손을 떼고 나만의 기록을 세워요.</span></span></a>
+      <a class="toy" href="/play/praise/" style="--c: var(--pink)"><span class="toy-icon"><img class="px" src="/img/px/play-praise.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>과장 칭찬 자판기</strong><span class="toy-say">누를 때마다 마음이 몽글해지는 칭찬 한 줄.</span></span></a>
+      <a class="toy" href="/play/words/" style="--c: var(--mint)"><span class="toy-icon"><img class="px" src="/img/px/play-words.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>아무 말 대잔치 단어 뽑기</strong><span class="toy-say">엉뚱한 형용사와 명사를 모아 새 이름을 만들어요.</span></span></a>
+      <a class="toy" href="/play/once/" style="--c: var(--pink)"><span class="toy-icon"><img class="px" src="/img/px/play-once.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>하루에 딱 한 번만 눌리는 단추</strong><span class="toy-say">오늘의 한 번을 아껴 눌러 봐요.</span></span></a>
+      <a class="toy" href="/play/thumb/" style="--c: var(--sky)"><span class="toy-icon"><img class="px" src="/img/px/play-thumb.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>엄지 10초 마라톤</strong><span class="toy-say">10초 동안 두드려 엄지의 최고 기록을 세워요.</span></span></a>
+      <a class="toy" href="/play/coin/" style="--c: var(--honey)"><span class="toy-icon"><img class="px" src="/img/px/play-coin.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>결정 못 하는 사람용 동전</strong><span class="toy-say">두 가지 중 하나를 동전에게 맡겨요.</span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>

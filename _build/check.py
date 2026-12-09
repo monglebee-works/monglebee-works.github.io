@@ -1,7 +1,7 @@
 """만든 페이지 모두 점검.  사용: python3 _build/check.py  (먼저 python3 _build/build.py)
 - 로고→그 언어 홈, 머리글·바닥글, 언어 고르기 메뉴, hreflang
 - 사이트 안 링크가 실제 파일로 가는지, 꼭 있어야 할 바깥 링크
-- play/(놀이터)는 사이트 틀이 없는 독립 쪽이라 「홈 링크(/)·놀이터 링크(/play/)·깨진 링크」만 본다 (O/X 세 칸은 그 결과로 같이 채움)
+- play/<장난감>/ 은 손으로 만든 한국어 쪽(언어 메뉴 없음): 머리글·바닥글은 보고, 로고·언어 칸은 「홈 링크(/)·놀이터 링크(/play/)」로 채운다
 - 채워지지 않은 {{열쇠}}, 영어판에 남은 한글(lang/data-l 상자 안과 언어 이름은 괜찮음)"""
 import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -47,13 +47,14 @@ for p in pages:
     frame = 'class="site-head"' in s and 'class="site-foot"' in s
     langs = 'class="lang-pick"' in s and 'hreflang="x-default"' in s
     broken = []
-    if rel.startswith("play/"):  # 놀이터: 사이트 틀 없이 따로 만든 장난감 쪽. 홈(/) 링크와 깨진 링크만 본다.
-        home = frame = langs = 'href="/"' in s and (rel == "play/index.html" or 'href="/play/"' in s)
+    toy = rel.startswith("play/") and rel != "play/index.html"
+    if toy:  # 놀이터 장난감 쪽: 언어는 쪽 안의 EN 단추로 바꾼다. 홈(/)·놀이터(/play/) 링크를 본다.
+        home = langs = '<a class="logo" href="/">' in s and 'href="/play/"' in s
     for href in set(re.findall(r'(?:href|src)="(/[^"#?]*)', s)):
         t = ROOT / href.lstrip("/")
         if not (t.is_file() or (t / "index.html").is_file()):
             broken.append(href)
-    left = re.findall(r"\{\{[^}]*\}\}", s) + (hangul_left(s) if lang != "ko" and not rel.startswith("play/") else [])
+    left = re.findall(r"\{\{[^}]*\}\}", s) + (hangul_left(s) if lang != "ko" and not toy else [])
     ok = home and frame and langs and not broken and not left
     bad += not ok
     print(f"| /{rel} | {'O' if home else 'X'} | {'O' if frame else 'X'} | {'O' if langs else 'X'} | "
