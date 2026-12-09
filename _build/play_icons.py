@@ -161,6 +161,23 @@ ICONS = {
 .....KKKKKK.....
 ................
 ................""",
+    "resolution-expiry": """
+................
+.....KKKKKK.....
+....KSSSSSSK....
+...KSSSSSSSSK...
+..KKKKKKKKKKKK..
+..KCCCCCCCCCCK..
+..KCCCCCCCCCCK..
+..KCHHHHHHHHCK..
+..KCHKHKKHKHCK..
+..KCHHHHHHHHCK..
+..KCCCCCCCCCCK..
+..KCCPPPPPPCCK..
+..KCCCCCCCCCCK..
+..KKKKKKKKKKKK..
+................
+................""",
 }
 
 

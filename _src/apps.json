@@ -533,6 +533,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-resolution-expiry",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/resolution-expiry/",
+   "pic": "/img/play-resolution-expiry.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "새해 결심 유통기한 계산기 첫 화면",
+    "en": "New Year Resolution Expiry Calculator start screen"
+   },
+   "name": {
+    "ko": "새해 결심 유통기한 계산기",
+    "en": "New Year Resolution Expiry Calculator"
+   },
+   "one": {
+    "ko": "결심을 적으면 우유팩 라벨에 유통기한이 찍혀요. 장난이에요.",
+    "en": "Type a resolution and get a milk-carton style expiry label. Just a joke."
+   },
+   "get": {
+    "url": "/play/resolution-expiry/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

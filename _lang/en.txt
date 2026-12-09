@@ -1823,6 +1823,9 @@ Playground
 <span class="toy-icon"><img class="px" src="/img/px/play-handwriting-fortune.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>My Handwriting Fortune</strong><span class="toy-say">Write something for a random fortune, just for fun. Your handwriting is not analyzed.</span></span>
 
 
+## play.020
+<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>New Year Resolution Expiry Calculator</strong><span class="toy-say">Type a resolution and get a milk-carton style expiry label. Just a joke.</span></span>
+
 ## toys.useless
 The World’s Most Useless App
 
@@ -2087,3 +2090,6 @@ Contact
 
 ## toys.handwriting-fortune
 My Handwriting Fortune
+
+## toys.resolution-expiry
+New Year Resolution Expiry Calculator
