@@ -2098,3 +2098,8 @@ New Year Resolution Expiry Calculator
 
 ## toys.agree-button
 The “I Agree” Button You Can Never Press
+## play.022
+<span class="toy-icon"><img class="px" src="/img/px/play-silly-award.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Today’s Silly Award</strong><span class="toy-say">Type a name and get a joke certificate in a silly category.</span></span>
+
+## toys.silly-award
+Today’s Silly Award

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>Today’s Silly Award · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, Today’s Silly Award">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 12px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:15px;color:var(--paper)}
+#name{width:100%;font:16px var(--font-body);padding:12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:0}
+#name:focus{outline:2px solid var(--honey);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn-go,.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
+.btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
+.btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
+.btn-share{width:100%;margin-top:10px;background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
+.btn-again:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
+.cert{margin-top:14px;position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--honey);outline:2px solid var(--ink);outline-offset:-9px;padding:22px 20px 18px;text-align:center;box-shadow:5px 5px 0 var(--pink);min-height:230px}
+.cert .tag{display:inline-block;background:var(--ink);color:var(--honey);font:800 14px var(--font-pixel);padding:3px 9px;margin:0 0 8px}
+.cert .head{font:800 14px var(--font-pixel);color:var(--ink-soft);margin:0 0 4px}
+.cert .to{font:800 clamp(22px,6.4vw,28px)/1.3 var(--font-display);margin:0 0 8px;overflow-wrap:anywhere}
+.cert .prize{font:800 clamp(19px,5.4vw,24px)/1.4 var(--font-display);margin:0 0 10px;overflow-wrap:anywhere}
+.cert .why{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0 0 12px}
+.cert .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.cert .foot img{flex:none;width:64px;height:64px;transform:rotate(-8deg);image-rendering:pixelated}
+.cert .note{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
+.hankan{margin-top:16px;border:2px solid var(--night-3);background:var(--night-2);padding:13px 14px}
+.hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/silly-award/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/silly-award/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/silly-award/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/silly-award/">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Today’s Silly Award</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<p class="eyebrow" data-ko="이름 하나로 상장 한 장" data-en="ONE NAME, ONE CERTIFICATE">ONE NAME, ONE CERTIFICATE</p>
+<h1 class="title" data-ko="오늘의 엉뚱 상장" data-en="Today’s Silly Award">Today’s Silly Award</h1>
+<p class="intro" data-ko="이름을 적으면 「냉장고 문 오래 열고 서 있기 부문 대상」 같은 엉뚱한 상장을 한 장 드려요. 이름을 안 적어도 돼요." data-en="Type a name and get a silly certificate, like “Longest Fridge-Door Staring: Grand Prize”. The name is optional.">Type a name and get a silly certificate, like “Longest Fridge-Door Staring: Grand Prize”. The name is optional.</p>
+<div class="fun" role="note"><strong data-ko="장난 상장이에요 (진짜 상장 아님)" data-en="A joke certificate (not a real award)">A joke certificate (not a real award)</strong><span data-ko="부문과 상은 무작위로 뽑아요. 적은 이름은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요." data-en="The category and prize are picked at random. The name you type stays on this device and is never put in the address or sent anywhere.">The category and prize are picked at random. The name you type stays on this device and is never put in the address or sent anywhere.</span></div>
+<div class="field"><label for="name" data-ko="받는 사람 이름 (열두 글자까지)" data-en="Name on the certificate (up to 12 characters)">Name on the certificate (up to 12 characters)</label><input id="name" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 젤리비"></div>
+<div class="row"><button class="btn-again" id="again" type="button" disabled data-ko="다른 상 받기" data-en="Another one">Another one</button><button class="btn-go" id="go" type="button" data-ko="상장 받기" data-en="Get my certificate">Get my certificate</button></div>
+<div class="cert" id="result" aria-live="polite"><p class="tag" data-ko="장난" data-en="JOKE">JOKE</p><p class="why" data-ko="「상장 받기」를 누르면 여기에 상장이 나와요." data-en="Press “Get my certificate” and it appears here.">Press “Get my certificate” and it appears here.</p></div>
+<button class="btn-share" id="share" type="button" disabled data-ko="상장 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
+<section class="hankan" aria-label="안내"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 상장은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this certificate is a joke.">“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this certificate is a joke.</p></section>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 오늘의 엉뚱 상장: 부문·상·심사평은 무작위로 뽑는다. 이름은 메모리에만 있고 저장·전송·주소 싣기를 하지 않는다.
+(() => {
+  'use strict';
+  const en = location.pathname.startsWith('/en/');                // 언어는 주소로만 정한다
+  const NAME_MAX = 12;
+  const T = en ? {
+    title: 'Today’s Silly Award', kicker: 'A JOKE CERTIFICATE', tag: 'JOKE', head: 'NIGHT STATIONERY · imaginary shop',
+    to: n => n ? `To ${n}` : 'To you', first: 'Get a certificate first', cardFun: 'A joke · Night Stationery (imaginary)',
+    note: 'A joke certificate. Not a real award.', shareTitle: 'Today’s Silly Award', date: 'en-US',
+    issuer: 'Issued by Night Stationery', ph: 'e.g. Jellybee',
+    tiers: ['Grand Prize', 'Gold Prize', 'Silver Prize', 'Bronze Prize', 'Special Mention', 'Effort Award'],
+    pairs: [
+      ['Longest Fridge-Door Staring', 'You stood there so long the light felt thanked.'],
+      ['Snooze-Button Marathon', 'Five more minutes, repeated with great skill.'],
+      ['Charger Hunt', 'You searched the whole house for it, and it was in the outlet.'],
+      ['Holding the Remote While Searching for It', 'A brave search, right in your own hand.'],
+      ['First to Grab the New Snack', 'Your convenience-store instincts are unmatched.'],
+      ['Staying Under the Blanket', 'Five more minutes under the covers, defended bravely.'],
+      ['Missing Sock Reporting', 'The other sock is still out there, and so are you.'],
+      ['Door-Close Button Tapping', 'Fifteen taps, and the doors closed by themselves anyway.'],
+      ['Writing Notes and Never Reading Them', 'A beautiful archive that no one opens.'],
+      ['Opening the Phone for No Reason', 'You looked, and there was nothing new. A fine effort.'],
+      ['Filling the Cart and Leaving It There', 'A cart full of dreams, carefully kept.'],
+      ['Waiting Exactly Three Minutes for Noodles', 'Patience measured to the second.'],
+      ['Watching Clouds Through the Window', 'A very serious study of cloud shapes.'],
+      ['Falling Asleep Right After Lunch', 'A full stomach and a very peaceful skill.'],
+      ['Stacking Things on the Desk', 'A tower built entirely by accident.'],
+      ['Searching for Glasses on Your Head', 'They were on top of you the whole time.'],
+      ['Learning One Line of a Song Perfectly', 'The rest of the song is still a mystery.'],
+      ['Asking Gently for the Wi-Fi Password', 'Smooth, polite and just a little sneaky.'],
+      ['Shaking the Parcel Before Opening', 'A careful, scientific investigation.'],
+      ['Wanting to Go Home While Already Home', 'A rare and cozy talent.']
+    ]
+  } : {
+    title: '오늘의 엉뚱 상장', kicker: '장난 상장 한 장', tag: '장난', head: '밤의 문방구 · 가상의 가게',
+    to: n => n ? `${n} 님께` : '받는 분께', first: '상장을 먼저 받아 주세요', cardFun: '장난 상장 · 밤의 문방구(가상)',
+    note: '장난으로 만든 상장이에요. 진짜 상이 아니에요.', shareTitle: '오늘의 엉뚱 상장', date: 'ko-KR',
+    issuer: '발행 밤의 문방구', ph: '예: 젤리비',
+    tiers: ['대상', '금상', '은상', '동상', '특별상', '노력상'],
+    pairs: [
+      ['냉장고 문 오래 열고 서 있기', '불빛이 고마워할 만큼 오래 서 있었어요.'],
+      ['알람 끄고 다시 눕기', '오 분만 더, 를 아주 능숙하게 되풀이했어요.'],
+      ['충전기 찾아 삼만 리', '온 집 안을 뒤졌는데 콘센트에 꽂혀 있었어요.'],
+      ['리모컨 손에 쥐고 찾기', '가장 가까운 곳을 가장 용감하게 찾았어요.'],
+      ['편의점 신상 과자 제일 먼저 집기', '신상을 알아보는 눈이 남달라요.'],
+      ['이불 속에서 오 분 더 버티기', '포근함을 끝까지 지켜 낸 용기를 칭찬해요.'],
+      ['양말 한 짝 행방불명 신고', '나머지 한 짝은 아직도 어딘가에 있어요.'],
+      ['엘리베이터 닫힘 버튼 연타', '열다섯 번을 눌렀지만 문은 제때 닫혔어요.'],
+      ['메모 앱에 적어 놓고 안 보기', '아무도 열지 않는 멋진 기록 보관소예요.'],
+      ['아무 일 없이 휴대폰 열어 보기', '새 소식이 없는데도 끝까지 확인했어요.'],
+      ['장바구니에 담아 두기만 하기', '꿈으로 가득한 장바구니를 잘 지켰어요.'],
+      ['컵라면 3분 정확히 기다리기', '초 단위로 재 낸 인내심이에요.'],
+      ['창밖 구름 모양 감상하기', '구름 모양을 아주 진지하게 연구했어요.'],
+      ['밥 먹고 바로 졸기', '배부름과 평화로움을 한꺼번에 이뤘어요.'],
+      ['책상 위 물건 탑 쌓기', '우연히 쌓은 탑이 꽤 높아요.'],
+      ['안경 머리 위에 올려 두고 찾기', '찾는 내내 안경은 머리 위에 있었어요.'],
+      ['노래 한 소절만 완벽하게 외우기', '나머지 가사는 아직 신비에 싸여 있어요.'],
+      ['와이파이 비밀번호 눈치껏 묻기', '부드럽고 공손하면서 살짝 능청스러웠어요.'],
+      ['택배 상자 뜯기 전에 흔들어 보기', '신중하고 과학적인 조사였어요.'],
+      ['집에 있는데 집에 가고 싶어 하기', '보기 드문 포근한 재능이에요.']
+    ]
+  };
+  const $ = s => document.querySelector(s);
+  const nameEl = $('#name'), go = $('#go'), again = $('#again'), share = $('#share'), card = $('#cardCanvas'), result = $('#result');
+  nameEl.placeholder = T.ph;
+  let award = null, last = -1;
+
+  // 무작위: 브라우저 난수. 직전과 같은 부문은 피한다.
+  const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const cleanName = () => [...nameEl.value.trim().replace(/\s+/g, ' ')].slice(0, NAME_MAX).join('');   // 긴 이름은 열두 글자에서 자른다
+  function draw() {
+    let i; do { i = rnd(T.pairs.length); } while (i === last && T.pairs.length > 1);
+    last = i;
+    const [cat, why] = T.pairs[i], tier = T.tiers[rnd(T.tiers.length)];
+    award = { name: cleanName(), prize: en ? `${cat}: ${tier}` : `${cat} 부문 ${tier}`, why };
+  }
+  function dateText() { return new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()); }
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function show() {
+    draw();
+    result.innerHTML = `<p class="tag">${T.tag}</p><p class="head">${esc(T.head)}</p><p class="to">${esc(T.to(award.name))}</p><p class="prize">${esc(award.prize)}</p><p class="why">${esc(award.why)}</p>` +
+      `<div class="foot"><span>${esc(T.issuer)}<br>${esc(dateText())}</span><img src="/img/px/stamp-works.svg" width="64" height="64" alt=""></div><p class="note">${esc(T.note)}</p>`;
+    share.disabled = again.disabled = false;
+    paint();
+  }
+  const paint = () => mgCard.draw(card, {
+    en, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun, subGap: 120,
+    url: 'monglebee-works.github.io/en/play', date: dateText()
+  });
+  go.addEventListener('click', show);
+  again.addEventListener('click', show);
+  nameEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); show(); } });
+
+  share.addEventListener('click', async () => {
+    if (!award) return;
+    await mgCard.ready; await paint();
+    card.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], 'monglebee-silly-award.png', { type: 'image/png' });
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.shareTitle }); return; }   // 아이폰 사파리는 공유 시트로 저장
+      } catch (e) { if (e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-silly-award.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

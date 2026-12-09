@@ -603,6 +603,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-silly-award",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/silly-award/",
+   "pic": "/img/play-silly-award.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "오늘의 엉뚱 상장 첫 화면",
+    "en": "Today’s Silly Award start screen"
+   },
+   "name": {
+    "ko": "오늘의 엉뚱 상장",
+    "en": "Today’s Silly Award"
+   },
+   "one": {
+    "ko": "이름을 적으면 엉뚱한 부문의 장난 상장 한 장이 나와요.",
+    "en": "Type a name and get a joke certificate in a silly category."
+   },
+   "get": {
+    "url": "/play/silly-award/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }
