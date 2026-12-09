@@ -2,6 +2,7 @@
 - 로고→그 언어 홈, 머리글·바닥글, 언어 고르기 메뉴, hreflang
 - 사이트 안 링크가 실제 파일로 가는지, 꼭 있어야 할 바깥 링크
 - play/<장난감>/ 은 손으로 만든 한국어 쪽(언어 메뉴 없음): 머리글·바닥글은 보고, 로고·언어 칸은 「홈 링크(/)·놀이터 링크(/play/)」로 채운다
+- 놀이터 기록 카드 글꼴이 카드 글자를 모두 담는지 (fontcheck.py)
 - 채워지지 않은 {{열쇠}}, 영어판에 남은 한글(lang/data-l 상자 안과 언어 이름은 괜찮음)"""
 import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -61,4 +62,6 @@ for p in pages:
           f"{', '.join(sorted(broken)) or '없음'} | {' / '.join(left[:3]) or '없음'} |")
 missing = [u for u in MUST if u not in allsrc]
 print(f"\n페이지 {len(pages)}쪽, 문제 있는 페이지 {bad}쪽. 빠진 바깥 링크: {', '.join(missing) or '없음'}")
-sys.exit(1 if bad or missing else 0)
+import fontcheck  # noqa: E402  놀이터 기록 카드 글꼴에 모든 글자가 있는지
+font_bad = fontcheck.main()
+sys.exit(1 if bad or missing or font_bad else 0)

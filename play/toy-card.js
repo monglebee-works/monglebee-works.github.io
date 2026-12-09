@@ -11,10 +11,17 @@
   const imgs = {};
   const toy = (location.pathname.match(/play\/([^/]+)/) || [])[1];
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  // 구글 글꼴은 글자 묶음별 조각 파일이라, 그릴 글자가 든 조각을 미리 받아야 캔버스가 다른 글꼴로 대신 그리지 않는다.
+  const FONTS = () => [`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`];
+  const fontsFor = text => document.fonts ? Promise.all(FONTS().map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
+  const pageText = () => new Promise(ok => {   // 쪽 안 스크립트의 칭찬·단어 목록과 카드 글 전부
+    const go = () => ok([...document.scripts].map(s => s.src ? '' : s.textContent).join('') + 'Monglebee Playground 몽글비 놀이터 0123456789년월일');
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+  });
   const ready = Promise.all([
     load(HERO).then(i => { imgs.hero = i; }),
     toy ? load(`/img/px/play-${toy}.svg`).then(i => { imgs.icon = i; }) : null,
-    document.fonts ? Promise.all(['800 64px Hahmlet', '39px "Gowun Dodum"', '39px Galmuri11'].map(f => document.fonts.load(f).catch(() => {}))) : null,
+    pageText().then(fontsFor),
   ]);
 
   // 글을 너비에 맞춰 줄로 나눈다. 띄어쓰기로 먼저 끊고, 한 낱말이 너무 길면 글자로 끊는다.
@@ -48,7 +55,7 @@
   }
 
   // o: { en, title, kicker, value, sub?, pair?: [왼쪽 이름, 왼쪽 글, 오른쪽 이름, 오른쪽 글, 가운데 글], url, date }
-  function draw(canvas, o) {
+  function paint(canvas, o) {
     const c = canvas.getContext('2d'), col = n => css(n);
     const night = col('night'), night2 = col('night-2'), night3 = col('night-3'), paper = col('paper'),
       honey = col('honey'), pink = col('pink'), sky = col('sky'), tin = col('tin'), accent = col(ACCENT[toy] || 'pink');
@@ -99,5 +106,10 @@
     c.restore();
   }
 
+  // 바로 그리고, 이 카드 글자의 조각(사용자가 적은 글 포함)을 받은 뒤 한 번 더 그린다. 저장 전에는 이 약속을 기다린다.
+  function draw(canvas, o) {
+    paint(canvas, o);
+    return fontsFor(Object.values(o).flat().join('')).then(() => paint(canvas, o));
+  }
   window.mgCard = { draw, ready };
 })();
