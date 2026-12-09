@@ -93,6 +93,23 @@ ICONS = {
 ................
 ................
 ................""",
+    "silly-award": """
+................
+.KKKKKKKKKKKKK..
+.KCCCCCCCCCCCK..
+.KCHHHHHHHHHCK..
+.KCCCCCCCCCCCK..
+.KCCHHHHHHHCCK..
+.KCCCCCCCCCCCK..
+.KCCCCCCPPPCCK..
+.KCCCCCPPPPPCK..
+.KCCCCCPPPPPCK..
+.KCCCCCCPKPCCK..
+.KKKKKKKKPKPKK..
+.........KK.KK..
+................
+................
+................""",
     "once": """
 ................
 ...K......K.....
