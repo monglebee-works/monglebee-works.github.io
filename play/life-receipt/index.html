@@ -283,26 +283,26 @@
     c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
     const L = rc ? rc.lines : [], n = L.length;
     // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
-    const HEAD = 344, TAIL = 280, PER = Math.min(110, Math.floor(470 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
+    const HEAD = 322, TAIL = 262, PER = Math.min(120, Math.floor(535 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
     paperShape(c, PX + 14, py + 14, PW, ph, pink); paperShape(c, PX, py, PW, ph, paper);
     if (imgs.hero) { c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(900, 30, 110, 106); c.drawImage(imgs.hero, 235, 300, 290, 300, 906, 36, 98, 94); }
     const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
     c.font = body(39); const tw = c.measureText(T.tag).width + 36;   // 장난 표시
     c.fillStyle = ink; c.fillRect(x1, py + 54, tw, 56); c.fillStyle = honey; c.fillText(T.tag, x1 + 18, py + 94);
-    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 172);
-    c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 224);
-    dash(c, x1, x2, py + 250, soft);
+    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 156);
+    c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 208);
+    dash(c, x1, x2, py + 232, soft);
     if (!rc) {
       c.fillStyle = ink; c.font = disp(52); c.fillText(T.first, cx, py + 420); c.fillStyle = soft; c.font = body(39); c.fillText(T.cardFun, cx, py + 500);
     } else {
-      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 298);
-      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 298);
-      dash(c, x1, x2, py + 320, soft);
+      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 278);
+      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 278);
+      dash(c, x1, x2, py + 300, soft);
       L.forEach((l, i) => {   // 줄마다: 위 칸에 한 일, 아래 칸에 쓸모·기분
-        const yy = py + 366 + i * PER;
+        const yy = py + 346 + i * PER;
         c.textAlign = 'left'; c.fillStyle = ink; c.font = body(39); c.fillText(fitText(c, l.t, x2 - x1), x1, yy);
-        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 40);
-        if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 16) / 2, soft); c.globalAlpha = 1; }
+        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 52);
+        if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 29) / 2, soft); c.globalAlpha = 1; }
       });
       let y = py + HEAD + n * PER;
       c.strokeStyle = ink; c.lineWidth = 4; [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + d); c.lineTo(x2, y + d); c.stroke(); });
@@ -313,9 +313,9 @@
       [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + 86 + d); c.lineTo(x2, y + 86 + d); c.stroke(); });
       c.textAlign = 'center'; c.fillStyle = ink;
       let s = 52; c.font = disp(s); while (c.measureText(T.clerk + rc.remark).width > x2 - x1 && s > 39) { s -= 1; c.font = disp(s); }
-      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 152);
-      c.save(); c.translate(cx, y + 206); c.rotate(-0.05); c.font = body(39);
-      const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.strokeStyle = pink; c.lineWidth = 5; c.strokeRect(-sw / 2, -34, sw, 68);
+      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 146);
+      c.save(); c.translate(cx, y + 196); c.rotate(-0.05); c.font = body(39);
+      const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.strokeStyle = pink; c.lineWidth = 5; c.strokeRect(-sw / 2, -30, sw, 60);
       c.fillStyle = ink; c.fillText(fitText(c, rc.stamp, sw - 30), 0, 13); c.restore();
     }
     c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee-works.github.io/play', 80, H - 40);
