@@ -283,26 +283,26 @@
     c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
     const L = rc ? rc.lines : [], n = L.length;
     // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
-    const HEAD = 376, PER = 90, TAIL = 290, py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
+    const HEAD = 344, TAIL = 280, PER = Math.min(110, Math.floor(470 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
     paperShape(c, PX + 14, py + 14, PW, ph, pink); paperShape(c, PX, py, PW, ph, paper);
     if (imgs.hero) { c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(900, 30, 110, 106); c.drawImage(imgs.hero, 235, 300, 290, 300, 906, 36, 98, 94); }
     const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
     c.font = body(39); const tw = c.measureText(T.tag).width + 36;   // 장난 표시
     c.fillStyle = ink; c.fillRect(x1, py + 54, tw, 56); c.fillStyle = honey; c.fillText(T.tag, x1 + 18, py + 94);
-    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 190);
-    c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 248);
-    dash(c, x1, x2, py + 278, soft);
+    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 172);
+    c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 224);
+    dash(c, x1, x2, py + 250, soft);
     if (!rc) {
       c.fillStyle = ink; c.font = disp(52); c.fillText(T.first, cx, py + 420); c.fillStyle = soft; c.font = body(39); c.fillText(T.cardFun, cx, py + 500);
     } else {
-      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 326);
-      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 326);
-      dash(c, x1, x2, py + 348, soft);
+      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 298);
+      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 298);
+      dash(c, x1, x2, py + 320, soft);
       L.forEach((l, i) => {   // 줄마다: 위 칸에 한 일, 아래 칸에 쓸모·기분
-        const yy = py + 388 + i * PER;
+        const yy = py + 366 + i * PER;
         c.textAlign = 'left'; c.fillStyle = ink; c.font = body(39); c.fillText(fitText(c, l.t, x2 - x1), x1, yy);
-        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 38);
-        if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + 50, soft); c.globalAlpha = 1; }
+        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 40);
+        if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 16) / 2, soft); c.globalAlpha = 1; }
       });
       let y = py + HEAD + n * PER;
       c.strokeStyle = ink; c.lineWidth = 4; [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + d); c.lineTo(x2, y + d); c.stroke(); });
