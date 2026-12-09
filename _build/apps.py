@@ -33,7 +33,7 @@ def url(a):
 
 
 def devices(a, lang, d):
-    names = {"mac": d["apps.035"], "iphone": d["apps.036"], "ipad": d["apps.037"]}
+    names = {"mac": d["apps.035"], "iphone": d["apps.036"], "ipad": d["apps.037"], "web": d["apps.049"]}
     return [names[x] for x in a["devices"]]
 
 
@@ -68,6 +68,8 @@ def pic(a, lang, d):
 
 
 def get_btn(a, lang, d, cls="btn"):
+    if a.get("toy"):  # 웹 장난감: 받기 대신 바로 해 보기
+        return f'<a class="{cls}" href="{url(a)}">{d["apps.050"]}</a>'
     if a["status"] in ("out", "beta") and a["get"]["url"]:
         return f'<a class="{cls}" href="{E(a["get"]["url"])}">{E(pick(a["get"]["label"], lang))}</a>'
     return f'<span class="{cls} soon-btn" aria-disabled="true">{d["apps.034"]}</span>'
@@ -109,7 +111,7 @@ JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button')
 def grid(apps, lang, d, today):
     order = [a for a in apps if a["status"] == "out"] + [a for a in apps if a["status"] == "beta"] + [a for a in apps if a["status"] == "soon"]
     chips = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{d[v]}</button>'
-                    for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037")))
+                    for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037"), ("web", "apps.049")))
     return (f'{featured(apps, lang, d, today)}<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["apps.040"]}</h2>'
             f'<div class="app-filter" role="group" aria-label="{d["apps.039"]}">{chips}</div>'
             f'<ul class="app-grid">{"".join(card(a, lang, d, today) for a in order)}</ul></section>{JS}')

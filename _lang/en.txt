@@ -1755,3 +1755,9 @@ Day on One Page collects no personal data.
 
 ## day-planner/privacy.003
 Day on One Page=/day-planner/, Privacy Policy
+
+## apps.049
+Web
+
+## apps.050
+Play now

@@ -1,5 +1,5 @@
 {
-  "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad. page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
+  "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad·web(웹 장난감은 toy:true 를 더하면 받기 대신 「바로 해 보기」). page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
   "apps": [
     {
       "slug": "diskone", "status": "out", "free": true, "released": "2026-12-01",
@@ -38,6 +38,55 @@
       "name": {"ko": "손글씨 하루 계획표", "en": "Handwritten Day Planner"},
       "one": {"ko": "손글씨로 하루를 짜는 계획표예요.", "en": "A day planner you fill in by hand."},
       "get": {"url": "", "label": {"ko": "", "en": ""}}
+    },
+    {
+      "slug": "play-hold", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/hold/", "pic": "",
+      "name": {"ko": "폰 안 만지고 버티기", "en": "Phone-Free Challenge"},
+      "one": {"ko": "화면에서 손을 떼고 나만의 기록을 세워요.", "en": "Put your phone down and set a personal record."},
+      "get": {"url": "/play/hold/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-praise", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/praise/", "pic": "",
+      "name": {"ko": "과장 칭찬 자판기", "en": "Ridiculously Kind Compliments"},
+      "one": {"ko": "누를 때마다 마음이 몽글해지는 칭찬 한 줄.", "en": "Tap for an extravagantly kind compliment."},
+      "get": {"url": "/play/praise/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-words", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/words/", "pic": "",
+      "name": {"ko": "아무 말 대잔치 단어 뽑기", "en": "Silly Word Mixer"},
+      "one": {"ko": "엉뚱한 형용사와 명사를 모아 새 이름을 만들어요.", "en": "Mix whimsical adjectives and nouns into new names."},
+      "get": {"url": "/play/words/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-useless", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/useless/", "pic": "",
+      "name": {"ko": "세상에서 가장 쓸모없는 앱", "en": "The World’s Most Useless App"},
+      "one": {"ko": "단추를 누르고 무슨 일이 일어나는지 확인해요.", "en": "Press the button and see what happens."},
+      "get": {"url": "/play/useless/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-once", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/once/", "pic": "",
+      "name": {"ko": "하루에 딱 한 번만 눌리는 단추", "en": "A Button You Can Press Once a Day"},
+      "one": {"ko": "오늘의 한 번을 아껴 눌러 봐요.", "en": "Save today's one press for the right moment."},
+      "get": {"url": "/play/once/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-thumb", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/thumb/", "pic": "",
+      "name": {"ko": "엄지 10초 마라톤", "en": "10-Second Thumb Marathon"},
+      "one": {"ko": "10초 동안 두드려 엄지의 최고 기록을 세워요.", "en": "Tap for ten seconds and beat your thumb record."},
+      "get": {"url": "/play/thumb/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
+    },
+    {
+      "slug": "play-coin", "status": "out", "free": true, "toy": true, "released": "",
+      "devices": ["web"], "page": "/play/coin/", "pic": "",
+      "name": {"ko": "결정 못 하는 사람용 동전", "en": "A Coin for the Undecided"},
+      "one": {"ko": "두 가지 중 하나를 동전에게 맡겨요.", "en": "Let the coin pick between two choices."},
+      "get": {"url": "/play/coin/", "label": {"ko": "바로 해 보기", "en": "Play now"}}
     }
   ]
 }
