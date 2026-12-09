@@ -1,8 +1,8 @@
 {
-  "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·soon(곧). released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad. page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
+  "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad. page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
   "apps": [
     {
-      "slug": "diskone", "status": "out", "free": true, "released": "2026-11-30",
+      "slug": "diskone", "status": "out", "free": true, "released": "2026-12-01",
       "devices": ["mac"], "page": "/diskone/", "pic": "/img/diskone-1.jpg", "pic_size": [1200, 750],
       "name": {"ko": "디스크원", "en": "DiskOne"},
       "one": {"ko": "외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.", "en": "Is your external SSD still healthy, and really fast? One app tells you."},
@@ -10,7 +10,7 @@
       "get": {"url": "https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg", "label": {"ko": "맥용 내려받기 (1.0.2)", "en": "Download for Mac (1.0.2)"}}
     },
     {
-      "slug": "hankan", "status": "out", "free": true, "released": "2026-12-04",
+      "slug": "hankan", "status": "beta", "free": true, "released": "",
       "devices": ["ipad"], "page": "/hankan/", "pic": "/img/hankan-story-06.jpg", "pic_size": [999, 750],
       "name": {"ko": "한칸 문방구", "en": "Hankan"},
       "one": {"ko": "내 한글 손글씨, 한 칸씩 제대로.", "en": "Your Hangul handwriting, one square at a time, done properly."},

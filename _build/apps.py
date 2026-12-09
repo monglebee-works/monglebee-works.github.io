@@ -23,7 +23,7 @@ def pick(v, lang):
 
 
 def is_new(a, today):
-    if a["status"] != "out" or not a.get("released"):
+    if a["status"] != "out" or not a.get("free") or not a.get("released"):
         return False
     return 0 <= (today - datetime.date.fromisoformat(a["released"])).days < NEW_DAYS
 
@@ -41,6 +41,8 @@ def tags(a, lang, d, today):
     t = []
     if is_new(a, today):
         t.append(f'<span class="tag honey new" data-released="{a["released"]}">{d["apps.032"]}</span>')
+    if a["status"] == "beta":
+        t.append(f'<span class="tag honey">{d["apps.048"]}</span>')
     t += [f'<span class="tag sky">{E(x)}</span>' for x in devices(a, lang, d)]
     if a.get("badge"):
         t.append(f'<span class="tag mint">{E(pick(a["badge"], lang))}</span>')
@@ -66,7 +68,7 @@ def pic(a, lang, d):
 
 
 def get_btn(a, lang, d, cls="btn"):
-    if a["status"] == "out" and a["get"]["url"]:
+    if a["status"] in ("out", "beta") and a["get"]["url"]:
         return f'<a class="{cls}" href="{E(a["get"]["url"])}">{E(pick(a["get"]["label"], lang))}</a>'
     return f'<span class="{cls} soon-btn" aria-disabled="true">{d["apps.034"]}</span>'
 
@@ -105,7 +107,7 @@ JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button')
 
 
 def grid(apps, lang, d, today):
-    order = [a for a in apps if a["status"] == "out"] + [a for a in apps if a["status"] != "out"]
+    order = [a for a in apps if a["status"] == "out"] + [a for a in apps if a["status"] == "beta"] + [a for a in apps if a["status"] == "soon"]
     chips = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{d[v]}</button>'
                     for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037")))
     return (f'{featured(apps, lang, d, today)}<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["apps.040"]}</h2>'
