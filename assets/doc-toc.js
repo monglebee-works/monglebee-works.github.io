@@ -6,7 +6,7 @@
   docs.forEach(function (box, n) {
     var heads = box.querySelectorAll('h2');
     if (heads.length < 3) return;
-    var lang = box.getAttribute('lang') || 'ko';
+    var lang = box.getAttribute('lang') || document.documentElement.lang;
     var nav = document.createElement('nav');
     nav.className = 'toc';
     nav.setAttribute('aria-label', lang === 'ko' ? '이 문서 바로가기' : 'Contents');

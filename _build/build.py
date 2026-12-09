@@ -1,55 +1,133 @@
-"""머리글·길 표시·바닥글을 모든 페이지에 넣는다.  사용: python3 _build/build.py
+"""페이지 틀(_src)과 언어별 글(_lang/<언어>.txt)을 합쳐 실제 페이지를 만든다.  사용: python3 _build/build.py
 
-- 머리글·바닥글 원본: _parts/header.<언어>.html, menu.<언어>.html, footer.<언어>.html
-  (페이지의 <html lang="..">을 보고 고른다. 그 언어 파일이 없으면 ko)
-- 페이지 안 표시:  <!--#header--><!--/header-->  와  <!--#footer--><!--/footer-->  사이를 바꿔 끼운다.
-- 길 표시: <meta name="mg-crumbs" content="앱=/apps/, 디스크원=/diskone/, 도움말">  (마지막은 지금 페이지)
-- 메뉴 표시: <meta name="mg-section" content="apps">  → 그 메뉴에 aria-current
+- 틀: _src/ 아래 페이지. 글 자리는 {{열쇠}}. 새 페이지의 글은 python3 _build/extract.py _src/새.html 로 꺼낸다.
+- 글: _lang/ko.txt (기본, 주소 /), _lang/en.txt (주소 /en/). 언어를 더하려면 _lang/ja.txt 처럼 파일만 더한다.
+  파일 맨 위 ## _lang.name(메뉴에 보일 이름), ## _lang.locale(og:locale) 두 열쇠가 있어야 한다.
+  어떤 열쇠가 빠지면 en → ko 순서로 대신 채우고 「번역 빠짐」으로 알려 준다.
+- 머리글·바닥글: _parts/header.html, menu.html, footer.html 을 <!--#header--> <!--#footer--> 사이에 끼운다.
+- 길 표시: <meta name="mg-crumbs" content="앱=/apps/, 디스크원">  메뉴 표시: <meta name="mg-section" content="apps">
+- 함께 만드는 것: 언어 고르기 메뉴, hreflang 링크, sitemap.xml
 """
-import pathlib, re, html
+import datetime, html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PARTS = ROOT / "_parts"
+SRC, PARTS, LANG = ROOT / "_src", ROOT / "_parts", ROOT / "_lang"
+SITE = "https://monglebee-works.github.io"
+sys.path.insert(0, str(ROOT / "_build"))
+from extract import read_lang  # noqa: E402
 
-def part(name, lang):
-    p = PARTS / f"{name}.{lang}.html"
-    return (p if p.exists() else PARTS / f"{name}.ko.html").read_text(encoding="utf-8").strip()
+KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
-def meta(src, name):
-    m = re.search(r'<meta name="%s" content="([^"]*)"' % name, src)
-    return m.group(1) if m else ""
 
-def crumbs(spec, lang):
+def langs():
+    names = sorted(p.stem for p in LANG.glob("*.txt"))
+    return ["ko"] + [n for n in names if n != "ko"]
+
+
+def url_of(rel, lang):
+    """_src 안 경로 → 그 언어의 주소 (/ 로 시작)."""
+    u = "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
+    return u if lang == "ko" else f"/{lang}{u}"
+
+
+def fill(text, d, missing):
+    def one(m):
+        k = m.group(1)
+        if k not in d:
+            missing.add(k); return m.group(0)
+        return d[k]
+    return KEY.sub(one, text)
+
+
+def crumbs(spec, d):
     if not spec:
         return ""
-    home = "홈" if lang == "ko" else "Home"
-    items = [f'<li><a href="/">{home}</a></li>']
+    items = [f'<li><a href="/">{d["_ui.home"]}</a></li>']
     for bit in [b.strip() for b in spec.split(",") if b.strip()]:
         label, _, href = bit.partition("=")
         label = html.escape(label.strip())
         items.append(f'<li><a href="{href.strip()}">{label}</a></li>' if href else f'<li aria-current="page">{label}</li>')
-    return f'\n<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol>{"".join(items)}</ol></div></nav>'
+    return f'\n<nav class="crumbs" aria-label="{d["_ui.crumbs"]}"><div class="container"><ol>{"".join(items)}</ol></div></nav>'
 
-def build(path):
-    src = path.read_text(encoding="utf-8")
-    if "<!--#header-->" not in src:
-        return False
-    lang = (re.search(r'<html lang="([a-z]{2})', src) or [None, "ko"])[1]
-    menu = part("menu", lang)
-    sec = meta(src, "mg-section")
+
+def localize_links(s, lang, pages):
+    """사이트 안 페이지 링크만 그 언어 주소로 바꾼다. 그림·파일·바깥 주소는 그대로."""
+    if lang == "ko":
+        return s
+    def one(m):
+        attr, base, path, rest = m.groups()
+        rel = path.lstrip("/")
+        rel = rel + "index.html" if rel == "" or rel.endswith("/") else rel
+        return f'{attr}="{base or ""}/{lang}{path}{rest}"' if rel in pages else m.group(0)
+    return re.sub(r'(href|content)="(%s)?(/[^"#?]*)([^"]*)"' % re.escape(SITE), one, s)
+
+
+def lang_menu(rel, lang, all_langs, names, d):
+    cur = ' aria-current="true"'
+    items = "".join(
+        f'<li><a href="{url_of(rel, l)}" hreflang="{l}" lang="{l}"{cur if l == lang else ""}>{names[l]}</a></li>'
+        for l in all_langs)
+    return (f'<details class="lang-pick"><summary aria-label="{d["_ui.lang"]}: {names[lang]}">{names[lang]}</summary>'
+            f'<ul>{items}</ul></details>')
+
+
+def build_page(rel, lang, d, all_langs, names, pages, missing):
+    s = (SRC / rel).read_text(encoding="utf-8")
+    s = fill(s, d, missing)
+    menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
+    sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
     if sec:
         menu = menu.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
-    head = part("header", lang).replace("{{MENU}}", menu) + crumbs(meta(src, "mg-crumbs"), lang)
-    out = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", src, flags=re.S)
-    out = re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{part('footer', lang)}\n<!--/footer-->", out, flags=re.S)
-    if out != src:
-        path.write_text(out, encoding="utf-8")
-    return True
+    spec = (re.search(r'<meta name="mg-crumbs" content="([^"]*)"', s) or [None, ""])[1]
+    head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu) + crumbs(spec, d)
+    foot = fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing)
+    s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
+    s = re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
+    s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
+    s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
+    s = localize_links(s, lang, pages)
+    # 아래 둘은 언어마다 주소가 달라서 링크 바꾸기 뒤에 넣는다.
+    s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
+    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
+    alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
+    s = s.replace("</head>", alt + "</head>", 1)
+    out = ROOT / url_of(rel, lang).lstrip("/")
+    out = out / "index.html" if str(out).endswith("/") or url_of(rel, lang).endswith("/") else out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(s, encoding="utf-8")
+
+
+def sitemap(pages, all_langs):
+    today = datetime.date.today().isoformat()
+    rows = []
+    for rel in sorted(pages):
+        if rel == "404.html":
+            continue
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
+        for l in all_langs:
+            rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    return len(rows)
+
 
 if __name__ == "__main__":
-    pages = [p for p in ROOT.rglob("*.html") if not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts)]
-    done = [str(p.relative_to(ROOT)) for p in sorted(pages) if build(p)]
-    missing = sorted(set(str(p.relative_to(ROOT)) for p in pages) - set(done))
-    print(f"{len(done)}쪽 반영")
-    if missing:
-        print("표시(<!--#header-->)가 없는 페이지:", ", ".join(missing))
+    all_langs = langs()
+    ko = read_lang(LANG / "ko.txt")
+    en = read_lang(LANG / "en.txt")
+    pages = sorted(p.relative_to(SRC).as_posix() for p in SRC.rglob("*.html"))
+    names = {}
+    for lang in all_langs:
+        names[lang] = read_lang(LANG / f"{lang}.txt").get("_lang.name", lang)
+    for lang in all_langs:
+        own = read_lang(LANG / f"{lang}.txt")
+        d = {**ko, **en, **own} if lang != "ko" else ko
+        missing = set()
+        for rel in pages:
+            build_page(rel, lang, d, all_langs, names, pages, missing)
+        gap = sorted(k for k in set(ko) - set(own) if not k.startswith("_"))
+        print(f"[{lang}] {len(pages)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
+        if missing:
+            print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
+    print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")

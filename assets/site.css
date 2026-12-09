@@ -69,6 +69,18 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .menu a.menu-kakao { background: var(--honey); color: var(--ink); margin-left: var(--s2); }
 .menu a.menu-kakao:hover { background: var(--paper); }
 .menu-toggle { display: none; }
+/* 언어 고르기: 언어가 늘어도 접힌 목록 하나로 */
+.site-head .container { justify-content: flex-start; }
+.menu-desk { margin-left: auto; }
+.lang-pick { position: relative; }
+.lang-pick summary { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); font-family: var(--font-pixel); font-size: var(--text-sm); border: 2px solid var(--night-3); border-radius: var(--radius); cursor: pointer; list-style: none; }
+.lang-pick summary::-webkit-details-marker { display: none; }
+.lang-pick summary::after { content: ""; width: 0; height: 0; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+.lang-pick[open] summary { background: var(--honey); color: var(--ink); border-color: var(--honey); }
+.lang-pick ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: var(--s2); min-width: 9rem; background: var(--night); border: 2px solid var(--honey); border-radius: var(--radius); }
+.lang-pick a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s3); text-decoration: none; border-radius: var(--radius); }
+.lang-pick a:hover { background: var(--night-3); }
+.lang-pick a[aria-current] { box-shadow: inset 3px 0 0 var(--honey); }
 
 .crumbs { background: var(--paper-2); border-bottom: var(--line); font-family: var(--font-pixel); font-size: 0.875rem; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); padding-block: var(--s2); }
@@ -286,6 +298,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   :root { --gutter: 28px; }
   .menu-desk { display: none; }
   .menu-wrap { display: block; }
+  .lang-pick { margin-left: auto; }
   .menu-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); font-family: var(--font-pixel); border: 2px solid var(--paper); border-radius: var(--radius); cursor: pointer; list-style: none; }
   .menu-toggle::-webkit-details-marker { display: none; }
   .menu-wrap[open] .menu-toggle { background: var(--honey); color: var(--ink); border-color: var(--honey); }
@@ -403,3 +416,6 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .in-use strong { display: block; font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--s1); }
 @media (max-width: 1023px) { .in-use { grid-template-columns: minmax(0, 1fr); } }
 .en-name { font-family: var(--font-body); color: var(--tin); margin-top: var(--s1); letter-spacing: 0.01em; }
+
+/* 디스크원 첫 화면: 누가 어떻게 만들었는지 한 줄 */
+.made-by { margin-top: var(--s3); padding-left: var(--s3); border-left: 3px solid var(--honey); font-size: var(--text-sm); }

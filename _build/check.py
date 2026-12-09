@@ -1,26 +1,60 @@
-"""모든 페이지 점검: 홈 링크(머리글 로고), 머리글·바닥글, 사이트 안 링크가 실제 파일로 가는지, 꼭 있어야 할 바깥 링크.
-사용: python3 _build/check.py"""
+"""만든 페이지 모두 점검.  사용: python3 _build/check.py  (먼저 python3 _build/build.py)
+- 로고→그 언어 홈, 머리글·바닥글, 언어 고르기 메뉴, hreflang
+- 사이트 안 링크가 실제 파일로 가는지, 꼭 있어야 할 바깥 링크
+- 채워지지 않은 {{열쇠}}, 영어판에 남은 한글(lang/data-l 상자 안과 언어 이름은 괜찮음)"""
 import pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from extract import Tree, mark, inside_skip, HANGUL  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MUST = ["https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0/DiskOne-1.0.dmg",
         "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com", "https://pf.kakao.com/_hxeaeX/chat",
         "https://buymeacoffee.com/monglebee", "https://testflight.apple.com/join/XUQHpeX6", "https://forms.gle/jWrK1m8yUphV5yp27",
         "https://link.coupang.com/a/jjS2usTH40", "https://link.coupang.com/a/jjS4bW8sOi", "mailto:monglebeekorea@gmail.com"]
-pages = sorted(p for p in ROOT.rglob("*.html") if not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts))
+
+
+def hangul_left(src):
+    """lang·data-l 상자, script, 주석 밖에 남은 한글(글과 속성)."""
+    t = Tree(src); mark(t.root); out = []
+    def walk(n):
+        if n.skip:
+            return
+        pos = n.inner
+        for k in n.kids:
+            if HANGUL.search(re.sub(r"<!--.*?-->", "", src[pos:k.start], flags=re.S)):
+                out.append(re.sub(r"\s+", " ", src[pos:k.start]).strip()[:40])
+            walk(k); pos = k.end or k.inner
+        if n.inner_end is not None and HANGUL.search(re.sub(r"<!--.*?-->", "", src[pos:n.inner_end], flags=re.S)):
+            out.append(re.sub(r"\s+", " ", src[pos:n.inner_end]).strip()[:40])
+    walk(t.root)
+    for a, txt, attrs in t.tags:
+        if not inside_skip(a, t.root) and any(HANGUL.search(v or "") for v in attrs.values()):
+            out.append(txt[:60])
+    return out
+
+
+pages = sorted(p for p in ROOT.rglob("*.html")
+               if not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts) and not p.name.startswith("google"))
 bad, allsrc = 0, ""
-print("| 페이지 | 로고→홈 | 머리글 | 바닥글 | 깨진 안쪽 링크 |\n|---|---|---|---|---|")
+print("| 페이지 | 로고→홈 | 머리글·바닥글 | 언어 메뉴·hreflang | 깨진 안쪽 링크 | 남은 열쇠·한글 |\n|---|---|---|---|---|---|")
 for p in pages:
     s = p.read_text(encoding="utf-8"); allsrc += s
-    home = '<a class="logo" href="/">' in s
-    head = 'class="site-head"' in s; foot = 'class="site-foot"' in s
+    rel = p.relative_to(ROOT).as_posix()
+    lang = (re.search(r'<html lang="([\w-]+)"', s) or [None, "?"])[1]
+    prefix = "" if lang == "ko" else f"{lang}/"
+    home = f'<a class="logo" href="/{prefix}">' in s
+    frame = 'class="site-head"' in s and 'class="site-foot"' in s
+    langs = 'class="lang-pick"' in s and 'hreflang="x-default"' in s
     broken = []
     for href in set(re.findall(r'(?:href|src)="(/[^"#?]*)', s)):
         t = ROOT / href.lstrip("/")
         if not (t.is_file() or (t / "index.html").is_file()):
             broken.append(href)
-    ok = home and head and foot and not broken
+    left = re.findall(r"\{\{[^}]*\}\}", s) + (hangul_left(s) if lang != "ko" else [])
+    ok = home and frame and langs and not broken and not left
     bad += not ok
-    print(f"| /{p.relative_to(ROOT)} | {'O' if home else 'X'} | {'O' if head else 'X'} | {'O' if foot else 'X'} | {', '.join(sorted(broken)) or '없음'} |")
+    print(f"| /{rel} | {'O' if home else 'X'} | {'O' if frame else 'X'} | {'O' if langs else 'X'} | "
+          f"{', '.join(sorted(broken)) or '없음'} | {' / '.join(left[:3]) or '없음'} |")
 missing = [u for u in MUST if u not in allsrc]
 print(f"\n페이지 {len(pages)}쪽, 문제 있는 페이지 {bad}쪽. 빠진 바깥 링크: {', '.join(missing) or '없음'}")
 sys.exit(1 if bad or missing else 0)

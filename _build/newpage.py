@@ -1,6 +1,7 @@
 """새 페이지 뼈대 만들기 (본문은 따로 채운다).
 사용: python3 _build/newpage.py <파일경로> "<제목>" "<설명>" <메뉴칸> "<길 표시>" <본문파일>
-예:   python3 _build/newpage.py shop/new.html "새 상품" "설명" shop "상점=/shop/, 새 상품" body.html
+예:   python3 _build/newpage.py _src/shop/new.html "새 상품" "설명" shop "상점=/shop/, 새 상품" body.html
+그다음 python3 _build/extract.py _src/shop/new.html 로 글을 _lang/ko.txt 로 빼고, en.txt 에 영어를 적는다.
 """
 import sys, pathlib
 HEAD = """<!DOCTYPE html>
@@ -38,7 +39,7 @@ HEAD = """<!DOCTYPE html>
 </html>
 """
 def make(path, title, desc, sec, crumbs, body, tail=""):
-    url = path.replace("index.html", "")
+    url = path.replace("_src/", "", 1).replace("index.html", "")
     p = pathlib.Path(path); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(HEAD.format(title=title, desc=desc, url=url, sec=sec, crumbs=crumbs, body=body.strip("\n"), tail=tail), encoding="utf-8")
 

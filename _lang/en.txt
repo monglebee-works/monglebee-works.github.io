@@ -1,0 +1,1671 @@
+## _lang.name
+English
+
+## _lang.locale
+en_US
+
+## _ui.home
+Home
+
+## _ui.crumbs
+You are here
+
+## _ui.lang
+Language
+
+## common.001
+<img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works
+
+## common.002
+One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.
+
+## common.003
+Apps
+
+## common.004
+<a href="/apps/">All apps</a>
+
+## common.005
+<a href="/diskone/">DiskOne</a>
+
+## common.006
+<a href="/hankan/">Hankan</a>
+
+## common.007
+<a href="/apps/academy.html">Bobby-ssam Academy Management System</a>
+
+## common.008
+Support
+
+## common.009
+<a href="/diskone/help/">DiskOne Help</a>
+
+## common.010
+<a href="/diskone/support.html">DiskOne Support</a>
+
+## common.011
+<a href="/hankan/support.html">Hankan Support</a>
+
+## common.012
+Policies
+
+## common.013
+<a href="/diskone/privacy.html">DiskOne Privacy Policy</a>
+
+## common.014
+<a href="/hankan/privacy.html">Hankan Privacy Policy</a>
+
+## common.015
+<a href="/hankan/terms.html">Hankan Terms of Use</a>
+
+## common.016
+Monglebee
+
+## common.017
+<a href="/">Home</a>
+
+## common.018
+<a href="/story/">Story</a>
+
+## common.019
+<a href="/friends/">Crew</a>
+
+## common.020
+<a href="/brand/">Brand book</a>
+
+## common.021
+<a href="/notice/">News</a>
+
+## common.022
+<a href="/shop/">Shop</a>
+
+## common.023
+Contact
+
+## common.024
+<a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a>
+
+## common.025
+<a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a>
+
+## common.026
+<a href="https://monglebeeworks.wordpress.com">WordPress blog</a>
+
+## common.027
+<a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a>
+
+## common.028
+© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
+
+## common.029
+Skip to content
+
+## common.030
+Menu
+
+## common.031
+Main menu
+
+## common.032
+Main menu (collapsed)
+
+## common.033
+<a href="/apps/" data-sec="apps">Apps</a>
+
+## common.034
+<a href="/story/" data-sec="story">Story</a>
+
+## common.035
+<a href="/friends/" data-sec="friends">Crew</a>
+
+## common.036
+<a href="/notice/" data-sec="notice">News</a>
+
+## common.037
+<a href="/shop/" data-sec="shop">Shop</a>
+
+## common.038
+<a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a>
+
+## 404.001
+Page not found | Monglebee Works
+
+## 404.002
+This page isn't in the workshop
+
+## 404.003
+The address may have changed, or the Jellybees haven't built this page yet. Try the home page or the footer below.
+
+## 404.004
+Go home
+
+## 404.005
+Our apps
+
+## 404.006
+The page you're looking for isn't here.
+
+## 404.007
+Monglebee Works
+
+## apps/academy.001
+Bobby-ssam Academy Management System | Substitute teachers, leave and timetables for academies | Monglebee Works
+
+## apps/academy.002
+For academies and tutoring studios
+
+## apps/academy.003
+Now taking enquiries
+
+## apps/academy.004
+Bobby-ssam Academy Management System
+
+## apps/academy.005
+An academy management system for private academies and tutoring studios. Substitute teachers, staff leave and timetables on one screen instead of chat threads and spreadsheets. Built for 1:1 online lessons with students abroad.
+
+## apps/academy.006
+Ask us on KakaoTalk
+
+## apps/academy.007
+It's a Monglebee Works sub-brand. The pilot hasn't started yet; for now we're taking enquiries.
+
+## apps/academy.008
+Demo screen: weekly timetable (sample data)
+
+## apps/academy.009
+Even when a teacher suddenly takes leave
+
+## apps/academy.010
+A teacher requests leave, the owner approves, and that week's lessons go out to teachers of the same subject. The first teacher to accept is assigned the lesson, and parents in New York, Toronto, Tokyo and Ho Chi Minh get the new teacher and class link in their own time. A few taps instead of dozens of chat messages.
+
+## apps/academy.011
+Sound familiar?
+
+## apps/academy.012
+Counting renewal dates and sessions by hand, subject by subject
+
+## apps/academy.013
+Working out time zones with parents abroad
+
+## apps/academy.014
+Chat threads to find a substitute every time a teacher is off
+
+## apps/academy.015
+A different spreadsheet for every teacher
+
+## apps/academy.016
+How it helps
+
+## apps/academy.017
+Owners, teachers, parents and students all see one timetable, each on their own screen.
+
+## apps/academy.018
+Timetables: one timetable for the whole world
+
+## apps/academy.019
+Teachers see Korea time, parents see their local time. Daylight saving and date changes included.
+
+## apps/academy.020
+1:1 credit tracking
+
+## apps/academy.021
+Per-subject renewal dates, session or minute plans, absence rules. Remaining sessions always show as a bar.
+
+## apps/academy.022
+Substitute teachers and leave
+
+## apps/academy.023
+When approving leave, choose for each lesson: find a substitute, cancel or reschedule. The first teacher of the same subject to accept takes it.
+
+## apps/academy.024
+Two buttons for teachers
+
+## apps/academy.025
+“Start lesson” and “End lesson”. Session counts and parent notices are updated at the same time.
+
+## apps/academy.026
+No app for parents
+
+## apps/academy.027
+Tap the link, sign in with Kakao. An inquiry box, a one-tap KakaoTalk chat with the academy, and notices without ads.
+
+## apps/academy.028
+Easy from day one
+
+## apps/academy.029
+A first-login tour, a Jellybee help chat and guide pages anyone can open.
+
+## apps/academy.030
+Demo screens
+
+## apps/academy.031
+Screens made with sample data. Swipe for more.
+
+## apps/academy.032
+Owner view: weekly timetable by teacher
+
+## apps/academy.033
+Owner view: today
+
+## apps/academy.034
+Parent (New York)
+
+## apps/academy.035
+Teacher
+
+## apps/academy.036
+Owner: substitutes
+
+## apps/academy.037
+Jellybee help
+
+## apps/academy.038
+How to get started
+
+## apps/academy.039
+Message us on KakaoTalk and we'll ask about your academy's size and how you teach.
+
+## apps/academy.040
+Try the owner, teacher and parent screens yourself on the demo.
+
+## apps/academy.041
+Send us the Excel, Google Sheets, PDF or HWP (Hangul) files you use now and we'll move them into one format. We get your approval before importing anything.
+
+## apps/academy.042
+Teachers and parents sign in with Kakao and enter an invite code once to connect.
+
+## apps/academy.043
+Cost
+
+## apps/academy.044
+As a business tool it has setup and running costs, which we'll explain when we talk. Parents and students install nothing, pay nothing and see no ads.
+
+## apps/academy.045
+Bobby-ssam Academy Management System is an academy management system for private academies and tutoring studios: substitute teachers, staff leave, timetables and 1:1 lesson credits on one screen, with time zones for students abroad worked out for you. Now taking enquiries.
+
+## apps/academy.046
+academy management system, academy management software, substitute teacher, staff leave management, timetable management, tutoring studio management, 1:1 lesson management
+
+## apps/academy.047
+Apps=/apps/, Bobby-ssam Academy Management System
+
+## apps/academy.048
+Bobby-ssam Academy Management System owner view: weekly timetable by teacher, showing students' local times and substitutes
+
+## apps/academy.049
+Jellybee
+
+## apps/academy.050
+Bobby-ssam Academy Management System demo screens
+
+## apps/academy.051
+Owner view: today's tasks
+
+## apps/academy.052
+Phone screens
+
+## apps/academy.053
+New York parent view: lesson home showing New York and Korea time together
+
+## apps/academy.054
+Teacher view: today's lessons
+
+## apps/academy.055
+Owner phone view: substitute status
+
+## apps/academy.056
+Jellybee help chat
+
+## apps.001
+Our apps: DiskOne, Hankan and Bobby-ssam Academy Management System | Monglebee Works
+
+## apps.002
+From Mac and iPad apps to tools for the academy office. They look different, but they all come from the same workshop.
+
+## apps.003
+Mac only
+
+## apps.004
+Out now
+
+## apps.005
+DiskOne
+
+## apps.006
+Is your external SSD still healthy, and really fast? One app tells you.
+
+## apps.007
+Remaining life, real speed, fake capacity, plus your Mac's ports and charger power. Shows only what the drive reports, and says when it can't read a value.
+
+## apps.008
+Download DiskOne
+
+## apps.009
+Help (Korean)
+
+## apps.010
+iPad
+
+## apps.011
+Beta open
+
+## apps.012
+Hankan
+
+## apps.013
+Your Hangul handwriting, one square at a time, done properly.
+
+## apps.014
+Our own scoring engine and AI point out what to fix, and with Apple Pencil it also reads habits like pen tilt and pressure. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
+
+## apps.015
+About Hankan
+
+## apps.016
+Read the beta notice
+
+## apps.017
+Academies
+
+## apps.018
+An academy management system. The academy keeps running even when a teacher is off.
+
+## apps.019
+Substitute teachers, staff leave and timetables on one screen. Approve leave and that week's lessons go to a teacher of the same subject, while parents abroad get the changes in their own time.
+
+## apps.020
+About the academy system
+
+## apps.021
+Enquire
+
+## apps.022
+Room for the next app
+
+## apps.023
+More apps are on the workbench. We'll put them here when they're released. If there's an app you wish existed, tell us. If even one person truly needs it, we build it.
+
+## apps.024
+Send an app idea
+
+## apps.025
+Apps made by Monglebee Works: DiskOne, an SSD checker for Mac; Hankan, a Hangul handwriting app for iPad; and Bobby-ssam Academy Management System.
+
+## apps.026
+App list
+
+## apps.027
+DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature
+
+## apps.028
+Hankan first practice: squares, model, signal light
+
+## apps.029
+Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students' local times and substitutes
+
+## apps.030
+Coming soon stamp
+
+## brand.001
+Brand book | Monglebee Works
+
+## brand.002
+Brand book
+
+## brand.003
+Monglebee Works' logos, colors, fonts, stamps and motion rules on one page. Please check here before using Monglebee artwork.
+
+## brand.004
+Logo and artwork
+
+## brand.005
+Use the horizontal lockup (Jellybee + Monglebee Works) by default. Leave clear space equal to one antenna bulb on all sides.
+
+## brand.006
+Never use the illustrated logo below 64 pixels. Use the pixel logo for anything smaller.
+
+## brand.007
+Scale pixel art only by whole multiples of the grid (24, 48…), and never blur the pixel edges.
+
+## brand.008
+Don't stretch it, tilt it, recolor it ochre or place it on busy backgrounds.
+
+## brand.009
+How it looks on real screens
+
+## brand.010
+The same colors and artwork play different roles on each screen.
+
+## brand.011
+<strong>Home</strong> Cream type on a navy night background. Honey yellow only for buttons, pink only for the hard shadow on picture frames. Pixel art is the star of the first screen.
+
+## brand.012
+<strong>App pages</strong> The main image is a real app screen. Jellybee sits small in the frame corner, just to say “made by Monglebee”. Each app has its own accent (DiskOne sky, Hankan pink, academy system mint).
+
+## brand.013
+<strong>Shop</strong> Without product photos, use pixel-art mockups and always label them “Mockup” and “Not on sale yet”. The pixel font is only for short labels like these.
+
+## brand.014
+Colors
+
+## brand.015
+<span class="chip" style="background:#FBF1DC"></span><strong>Paper cream</strong><span class="note">#FBF1DC · background</span>
+
+## brand.016
+<span class="chip" style="background:#22305C"></span><strong>Navy ink</strong><span class="note">#22305C · lines, text</span>
+
+## brand.017
+<span class="chip" style="background:#FFC93C"></span><strong>Honey yellow</strong><span class="note">#FFC93C · body, highlights</span>
+
+## brand.018
+<span class="chip" style="background:#C9DCEB"></span><strong>Tin silver</strong><span class="note">#C9DCEB · head</span>
+
+## brand.019
+<span class="chip" style="background:#8FD3FF"></span><strong>Screen sky</strong><span class="note">#8FD3FF · eyes, icon background</span>
+
+## brand.020
+<span class="chip" style="background:#F29CB4"></span><strong>Bulb pink</strong><span class="note">#F29CB4 · antennae, shadows</span>
+
+## brand.021
+<span class="chip" style="background:#7CC6B0"></span><strong>Mint</strong><span class="note">#7CC6B0 · picture shadows</span>
+
+## brand.022
+No ochre or earthy orange.
+
+## brand.023
+Fonts
+
+## brand.024
+<strong style="font-family: var(--font-display)">Hahmlet</strong> Korean headings
+
+## brand.025
+<strong>Gowun Dodum</strong> Body text
+
+## brand.026
+<strong style="font-family: var(--font-pixel)">Galmuri</strong> Short words like menus, buttons and stamps (website)
+
+## brand.027
+Stamps
+
+## brand.028
+One color only. Navy by default, pink only when it must stand out.
+
+## brand.029
+Tilt slightly (around −8°) so it looks pressed by hand. At most two stamps per screen.
+
+## brand.030
+The “coming soon” stamp has no date and takes the place of a download button.
+
+## brand.031
+Payment screens get only the “free at the core” stamp, no jokes.
+
+## brand.032
+Jellybee speaks only three times
+
+## brand.033
+When the app opens
+
+## brand.034
+“Jellybee, ready! What are we curious about today?” The screen face lights up, blinks, and floats up from below.
+
+## brand.035
+When a job is done
+
+## brand.036
+“All done! I checked it carefully to the end.” A hop with smiling eyes and a drop of honey.
+
+## brand.037
+When something goes wrong
+
+## brand.038
+“Oops, my fault. [One line on what went wrong]. I'll try again!” Never an angry or crying face.
+
+## brand.039
+When it should be calm
+
+## brand.040
+Paid features and error details are written calmly, without jokes. On devices with Reduce Motion on, the artwork stays still.
+
+## brand.041
+Monglebee Works' logos, colors, fonts, stamps and motion rules.
+
+## brand.042
+Jellybee pixel logo
+
+## brand.043
+Jellybee illustrated logo
+
+## brand.044
+Home page sample: cream heading on navy, honey-yellow button, pixel-art workshop
+
+## brand.045
+DiskOne page sample: a large real app screen, with Jellybee small in the frame corner
+
+## brand.046
+Shop sample: sticker sheet and keyring mockups, labeled “Mockup” and “Not on sale yet”
+
+## brand.047
+Monglebee Works company stamp
+
+## diskone/help.001
+DiskOne Help | Monglebee Works
+
+## diskone/help.002
+Download
+
+## diskone/help.003
+Fake capacity
+
+## diskone/help.004
+Slow connection
+
+## diskone/help.005
+Support and refunds
+
+## diskone/help.006
+If DiskOne says “fake capacity” or “slow connection”
+
+## diskone/help.007
+<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0/DiskOne-1.0.dmg">Download for Mac (1.0)</a>
+
+## diskone/help.008
+Mac only (macOS 14 or later) · Not available for iPhone or iPad
+
+## diskone/help.009
+<strong>First: DiskOne sends nothing anywhere.</strong> This page explains what to do after you see a result. When the DiskOne app opens this page, none of your drive's information comes with it.
+
+## diskone/help.010
+If it says fake capacity
+
+## diskone/help.011
+Don't put important files on that drive. It stores less than the label says, and the rest can be lost.
+
+## diskone/help.012
+Ask the seller for a refund or exchange right away. A screenshot of DiskOne helps when you explain.
+
+## diskone/help.013
+Next time, buy from a clearly identified seller and choose a product with the maker's genuine-product label.
+
+## diskone/help.014
+Still stuck? <a href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a> or visit <a href="/diskone/support.html">Support</a>
+
+## diskone/help.015
+If it says slow connection
+
+## diskone/help.016
+Check that the cable supports data speed. Charge-only and USB 2.0 cables are much slower.
+
+## diskone/help.017
+Try another port on your Mac. Going through a hub can slow things down.
+
+## diskone/help.018
+If you replace the cable, pick one with the speed printed on it, like “USB 3.2 Gen 2 (10Gbps)” or “Thunderbolt”.
+
+## diskone/help.019
+Products we measured ourselves and trust
+
+## diskone/help.020
+Samsung Portable SSD X5: connected over Thunderbolt 3 (40Gbps), 100GB test, read 2,785MB/s · write 2,086MB/s (2026-11-28, M3 Max MacBook)
+
+## diskone/help.021
+Seagate FireCuda 520 2TB (in a USB4 enclosure): connected over USB4 (40Gbps), 100GB test, read 2,931MB/s · write 2,373MB/s (2026-12-09, M3 Max MacBook)
+
+## diskone/help.022
+These numbers were measured on this Mac the same way DiskOne does it (write and read 100GB). We don't list products we haven't measured.
+
+## diskone/help.023
+Best sellers (Coupang rankings)
+
+## diskone/help.024
+Popular products in Coupang's sales rankings (as of 2026-12-09). We have not measured these with DiskOne.
+
+## diskone/help.025
+<a href="https://link.coupang.com/a/jjS2usTH40" target="_blank" rel="sponsored noopener">External SSD: Samsung Portable SSD T9 1TB</a>
+
+## diskone/help.026
+<a href="https://link.coupang.com/a/jjS4bW8sOi" target="_blank" rel="sponsored noopener">NVMe SSD: Samsung 990 EVO Plus 1TB (MZ-V9V1T0BW)</a>
+
+## diskone/help.027
+<span lang="ko">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span> (This post is part of the Coupang Partners program, and we receive a commission from it.)
+
+## diskone/help.028
+These picks were chosen separately from any test result. DiskOne's verdicts are not tied to any product link.
+
+## diskone/help.029
+If DiskOne helped you
+
+## diskone/help.030
+DiskOne is free to use right now. If you'd simply like to cheer us on, you can send support below. Supporting doesn't change which features you get.
+
+## diskone/help.031
+<a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Cheer us on with a coffee (Buy Me a Coffee)</a>
+
+## diskone/help.032
+<a class="kakao" href="https://pf.kakao.com/_hxeaeX/chat" target="_blank" rel="noopener">Ask on KakaoTalk</a>
+
+## diskone/help.033
+Privacy Policy
+
+## diskone/help.034
+What to do when DiskOne reports fake capacity or a slow connection
+
+## diskone/help.035
+Apps=/apps/, DiskOne=/diskone/, Help
+
+## diskone/help.036
+Jump to a situation
+
+## diskone/help.037
+DiskOne · Monglebee Works
+
+## diskone/help.038
+© 2026 Monglebee Works
+
+## diskone.001
+DiskOne | SSD & external drive speed and health checker for Mac | Monglebee Works
+
+## diskone.002
+macOS 14 or later
+
+## diskone.003
+Apple silicon & Intel
+
+## diskone.004
+Check your external SSD's remaining life and real speed, plus your Mac's ports and charger power, in one app. Every feature is free when you download it from this site.
+
+## diskone.005
+Download for Mac (1.0)
+
+## diskone.006
+DiskOne Help (Korean)
+
+## diskone.007
+The installer is notarized by Apple. Not available for iPhone or iPad.
+
+## diskone.009
+Exactly what the drive records
+
+## diskone.010
+It started the day opening one app for speed and another for details got annoying. Captain Bee calls it useless. Drive nerds quietly disagree.
+
+## diskone.011
+Remaining life and hours
+
+## diskone.012
+Remaining life, hours, data written and temperature, exactly as the drive records them.
+
+## diskone.013
+Real speed
+
+## diskone.014
+Measures write and read speed against the official spec and your connection's limit.
+
+## diskone.015
+Fake-capacity check
+
+## diskone.016
+Does it really store what the label says? Your files stay untouched.
+
+## diskone.017
+Ports and charger power
+
+## diskone.018
+Your Mac's ports, the real wattage from your charger, menu-bar alerts and a one-page report.
+
+## diskone.019
+Real app screens
+
+## diskone.020
+Swipe for more.
+
+## diskone.021
+Diagnosis: remaining life and hours
+
+## diskone.022
+Speed test
+
+## diskone.023
+Ports
+
+## diskone.024
+Charger power
+
+## diskone.025
+Menu bar
+
+## diskone.026
+Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent failures. It says when it can't read a value, and drive info never leaves your Mac.
+
+## diskone.027
+Download and install (multiple languages)
+
+## diskone.028
+DiskOne is a Mac-only app that measures SSD and external drive read/write speed, remaining life (SMART) and port connection speed in one go. Every feature is free in the version from this site.
+
+## diskone.029
+Apps=/apps/, DiskOne
+
+## diskone.031
+Jellybee in work mode
+
+## diskone.032
+DiskOne screens
+
+## diskone.033
+Speed test screen
+
+## diskone.034
+Mac ports screen
+
+## diskone.035
+Charger power screen
+
+## diskone.036
+Menu bar alert screen
+
+## diskone.madeby
+A Mac-only app made by one person with help from AI. Your drive's information never leaves this Mac.
+
+## diskone.measure-alt
+DiskOne real measurement: diagnosis of a 2TB external SSD (Seagate FireCuda 520). 58% life remaining, rated “needs checking”, 17,535 power-on hours, 46°C, Thunderbolt 3 40Gbps. The app screen is in Korean.
+
+## diskone.measure-cap
+Real measurement: 2TB external SSD diagnosis (58% life left, rated “needs checking”)
+
+## diskone/privacy.001
+DiskOne Privacy Policy | Monglebee Works
+
+## diskone/privacy.002
+DiskOne Privacy Policy
+
+## diskone/privacy.003
+Apps=/apps/, DiskOne=/diskone/, Privacy Policy
+
+## diskone/support.001
+DiskOne Support | Monglebee Works
+
+## diskone/support.002
+DiskOne support and frequently asked questions
+
+## diskone/support.003
+Apps=/apps/, DiskOne=/diskone/, Support
+
+## friends.001
+Crew | Jellybee, Captain Bee, Baji-Sajang Taeho | Monglebee Works
+
+## friends.002
+Meet the crew
+
+## friends.003
+The friends who live in the workshop and on Hankan Street. The only human is Captain Bee.
+
+## friends.004
+Shall we build it?
+
+## friends.005
+The squishy honeybee AI, and the first tin robot bee Captain Bee ever made. When curious, it tilts its head first. Usually a chubby pixel bee, but when work starts its blocks click back together into work mode: helmet, visor, jetpack, wrench and screwdriver.
+
+## friends.006
+Personality
+
+## friends.007
+Chief of curiosity. Slow, but tightens every last screw. Clumsy, but honest and proud.
+
+## friends.008
+When it speaks
+
+## friends.009
+When the app opens: “Jellybee, ready!” When a job is done: “All done! I checked it carefully to the end.” When something goes wrong: “Oops, my fault. I'll try again!”
+
+## friends.010
+Captain Bee
+
+## friends.011
+Great work. Just one more!
+
+## friends.012
+The only human at Monglebee Works. Director of an odd little lab, and the boss who works through the night with the Jellybees, patting shoulders. Always seen from behind: instead of a face, he shows you a back hard at work.
+
+## friends.013
+How to spot him
+
+## friends.014
+One strand of hair on top with a pink dot at the end, goggle straps, and honey-yellow apron straps crossed in an X on his back. A honey pot in one hand, a cheering fist in the other.
+
+## friends.015
+Baji-Sajang Taeho
+
+## friends.016
+Roar! …oink. I mean, ROAR!
+
+## friends.017
+Baji-Sajang Taeho (the figurehead boss): a big tiger guarding the hive. Or so we thought. He was always out front, so everyone assumed he was the boss. He's actually a pig in a tiger suit.
+
+## friends.018
+Takes being a tiger very seriously. Easily scared, but loyal. Can't tell a lie.
+
+## friends.019
+Likes
+
+## friends.020
+Shrimp
+
+## friends.021
+Secret talent
+
+## friends.022
+Sneaking late-night snacks to Captain Bee. Says Captain Bee: “You're a boss, all right. Boss of snacks.”
+
+## friends.023
+Grandma Yunhee
+
+## friends.024
+Mind the shop for me? The bees will help with your handwriting.
+
+## friends.025
+A famous photographer who also runs a stationery shop on the side. Nobody knows which is the day job. When her online shop went under, the product snapshots she had taken revealed a late-blooming talent. Living proof that failing is okay.
+
+## friends.026
+In Hankan
+
+## friends.027
+She leaves her neighborhood stationery shop in your hands, and after every practice pins a note with one thing you did well and one thing to fix.
+
+## friends.028
+Bobby, the hologram human
+
+## friends.029
+Lines look cooler all wiggly~ heh.
+
+## friends.030
+The youngest son of a wealthy family: studied abroad, sharp, well connected, and the neighborhood villain. Since coming back from a trip, he's become a hologram nobody can confirm really exists. Specialties: dodging calls and going dark.
+
+## friends.031
+He messes up your lines and snickers. He only teases your strokes and habits, never you. One way to win: write it right. Every green stroke makes Bobby glitch away one square at a time.
+
+## friends.032
+Coming soon to the hive
+
+## friends.033
+Shadows only, for now.
+
+## friends.034
+Soon
+
+## friends.035
+Virus doctors Serini & Suji
+
+## friends.036
+Both are doctors.
+
+## friends.037
+Ren & Mei the cat
+
+## friends.038
+A kid in Nagano, Japan, who lives with a cat named Mei. …Rumor has it Mei is Baji-Sajang Taeho's first love.
+
+## friends.039
+<a class="btn" href="/brand/">See the drawing rules in the brand book</a>
+
+## friends.040
+The Monglebee Works crew: Jellybee the honeybee AI, Captain Bee, Baji-Sajang Taeho, Grandma Yunhee and Bobby the hologram human.
+
+## friends.041
+Jellybee switching from everyday mode to work mode
+
+## friends.042
+Captain Bee from behind, holding a honey pot and raising a fist
+
+## friends.043
+Baji-Sajang Taeho: a pig in a tiger suit that sometimes slips
+
+## friends.044
+Artwork coming soon
+
+## friends.045
+Bobby the hologram human: a translucent sky-blue body flickering with scan lines
+
+## hankan.001
+Hankan | Hangul handwriting app for iPad | Monglebee Works
+
+## hankan.002
+iPadOS 17.0 or later
+
+## hankan.003
+Beta testers wanted
+
+## hankan.004
+Our own scoring engine and AI point out what to fix in your Hangul handwriting. It started on a day Captain Bee didn't like his own handwriting.
+
+## hankan.005
+Join the beta (TestFlight)
+
+## hankan.006
+Not released yet. Install the TestFlight app on your iPhone or iPad first. The app is in Korean.
+
+## hankan.007
+Handwriting practice scene (development sketch)
+
+## hankan.008
+Hangul, one square at a time, done properly
+
+## hankan.009
+You practice inside the story of a stationery-shop street. One story scene is one lesson.
+
+## hankan.010
+Our own scoring engine and AI
+
+## hankan.011
+It scores correct form item by item, and shows a reference score from our own AI model running on the device.
+
+## hankan.012
+What to fix when you finish, pen habits while you write
+
+## hankan.013
+When you finish a letter, it points out where it leans. In basics practice, a signal light shows your pen tilt and pressure. Tilt too far and it says “Hold the pen a little more upright.”
+
+## hankan.014
+Basics first, step by step
+
+## hankan.015
+From lines and circles to letters, syllable shapes, whole lines and beautiful writing.
+
+## hankan.016
+Light up the street with your handwriting
+
+## hankan.017
+Look after Grandma Yunhee's stationery shop and help customers. Beat troublemaker Bobby by writing it right. Every green stroke makes Bobby glitch away.
+
+## hankan.018
+Pencil case and diary
+
+## hankan.019
+Practice earns honey. Fill your pencil case one pen at a time, and decorate today's page with stickers.
+
+## hankan.020
+Scoring stays on your device
+
+## hankan.021
+No sign-up, and we collect no personal data. Models for all 11,172 Hangul syllables.
+
+## hankan.022
+Day one in 16 panels
+
+## hankan.023
+Swipe for more. These are development sketches; the final screens may differ.
+
+## hankan.024
+1. Jellybee says hi when you open the app
+
+## hankan.025
+2. Captain Bee: “This is annoying.”
+
+## hankan.026
+3. The Jellybees transform: “Shall we build it?”
+
+## hankan.027
+4. Grandma Yunhee hands you the shop key
+
+## hankan.028
+5. Bobby shows up and scribbles over the ledger lines
+
+## hankan.029
+6. First practice: squares, model, signal light
+
+## hankan.030
+7. Pen too flat: red light, and Bobby flops over
+
+## hankan.031
+8. Lift the pen and Bobby snickers
+
+## hankan.032
+9. Three good strokes and Bobby glitches out
+
+## hankan.033
+10. Showdown with Bobby
+
+## hankan.034
+11. Fixed! Result card and honey
+
+## hankan.035
+12. The Hankan street map
+
+## hankan.036
+13. Arcade out front: kite flying
+
+## hankan.037
+14. Capsule machine, odds always shown
+
+## hankan.038
+15. The first page of my diary
+
+## hankan.039
+16. Night: a note from Bobby
+
+## hankan.040
+Prev
+
+## hankan.041
+Next
+
+## hankan.042
+Being honest with you
+
+## hankan.043
+Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.
+
+## hankan.044
+Need help?
+
+## hankan.045
+<a href="/hankan/privacy.html">Privacy Policy</a>
+
+## hankan.046
+<a href="/hankan/terms.html">Terms of Use</a>
+
+## hankan.047
+<a href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a>
+
+## hankan.048
+Hankan is an iPad app whose own scoring engine and AI point out what to fix in your Hangul handwriting. Beta testers wanted now.
+
+## hankan.049
+Apps=/apps/, Hankan
+
+## hankan.050
+Hankan first practice scene: squares, model, signal light
+
+## hankan.051
+Bobby the troublemaker
+
+## hankan.052
+Hankan day-one story in 16 panels
+
+## hankan.053
+Jellybee says hi when you open the app
+
+## hankan.054
+Captain Bee: “This is annoying.”
+
+## hankan.055
+The Jellybees transform: “Shall we build it?”
+
+## hankan.056
+Grandma Yunhee hands you the shop key
+
+## hankan.057
+Bobby shows up and scribbles over the ledger lines
+
+## hankan.058
+First practice: squares, model, signal light
+
+## hankan.059
+Pen too flat: red light, and Bobby flops over
+
+## hankan.060
+Lift the pen and Bobby snickers
+
+## hankan.061
+Three good strokes and Bobby glitches out
+
+## hankan.062
+Showdown with Bobby
+
+## hankan.063
+Fixed! Result card and honey
+
+## hankan.064
+The Hankan street map
+
+## hankan.065
+Arcade out front: kite flying
+
+## hankan.066
+Capsule machine, odds always shown
+
+## hankan.067
+The first page of my diary
+
+## hankan.068
+Night: a note from Bobby
+
+## hankan.069
+Previous panel
+
+## hankan.070
+Next panel
+
+## hankan/privacy.001
+Hankan Privacy Policy | Monglebee Works
+
+## hankan/privacy.002
+<span lang="ko">한국어</span>
+
+## hankan/privacy.003
+Hankan Privacy Policy
+
+## hankan/privacy.004
+Apps=/apps/, Hankan=/hankan/, Privacy Policy
+
+## hankan/support.001
+Hankan Support | Monglebee Works
+
+## hankan/support.002
+Hankan Support
+
+## hankan/support.003
+Apps=/apps/, Hankan=/hankan/, Support
+
+## hankan/terms.001
+Hankan Terms of Use | Monglebee Works
+
+## hankan/terms.002
+Hankan Terms of Use
+
+## hankan/terms.003
+Apps=/apps/, Hankan=/hankan/, Terms of Use
+
+## home.001
+Monglebee Works | DiskOne, a drive checker for Mac · Hankan, a handwriting app for iPad
+
+## home.002
+Even the useless things, made properly.
+
+## home.003
+One human and a hive of honeybee AIs called Jellybees, making apps for the one person who truly needs them.
+
+## home.004
+See our apps
+
+## home.005
+Our story
+
+## home.006
+The workshop at 3 a.m. Just one more, tonight too.
+
+## home.007
+<a href="/diskone/"><span class="tag sky">Mac</span>Download DiskOne</a>
+
+## home.008
+<a href="/notice/hankan-beta.html"><span class="tag pink">iPad</span>Hankan beta testers wanted</a>
+
+## home.009
+<a href="/apps/academy.html"><span class="tag mint">Academy</span>Academy system enquiries</a>
+
+## home.010
+Why we make things
+
+## home.011
+Apps that look useless to the world, but someone out there truly needs. Made way too well, for just one person.
+
+## home.012
+It always starts with Captain Bee muttering, “This is annoying.” When his handwriting looks off, or when checking a drive's speed means opening two apps. Then Jellybee tilts its head and takes off: “Shall we build it?”
+
+## home.013
+Whatever we make, we make it properly
+
+## home.014
+Even the useless-looking things, down to the last screw.
+
+## home.015
+If one person needs it, we build it
+
+## home.016
+That alone is reason enough.
+
+## home.017
+Prices first, honestly
+
+## home.018
+DiskOne from this site has every feature free. For anything paid, we always tell you before you pay.
+
+## home.019
+<a class="btn paper" href="/story/">Read our story in six chapters</a>
+
+## home.020
+Apps from the workshop
+
+## home.021
+Each looks different, all made in the same workshop.
+
+## home.022
+<a class="btn paper" href="/apps/">See all apps</a>
+
+## home.023
+The workshop crew
+
+## home.024
+One human, Captain Bee. The rest are bees, a pig pretending to be a tiger, and a hologram.
+
+## home.025
+The squishy honeybee AI. When curious, it tilts its head first.
+
+## home.026
+The only human here. Always seen from behind.
+
+## home.027
+A tiger guarding the hive. Or so we thought.
+
+## home.028
+The troublemaker in Hankan. Write it right and he glitches away.
+
+## home.029
+Lines look cooler all wiggly~
+
+## home.030
+<a class="btn" href="/friends/">Meet the whole crew</a>
+
+## home.031
+News
+
+## home.032
+December 9, 2026
+
+## home.033
+Beta testers wanted for Hankan, a Hangul handwriting app for iPad
+
+## home.034
+Tell us what you think of the handwriting scores and how writing feels.
+
+## home.035
+<a class="btn paper" href="/notice/">All news</a>
+
+## home.036
+The Monglebee shop opens soon
+
+## home.037
+A place for Jellybee stickers, character goods, and Hankan pens and stickers.
+
+## home.038
+Preview the shop
+
+## home.039
+Questions? Ask on KakaoTalk
+
+## home.040
+App questions, bug reports and academy system enquiries all go to our KakaoTalk channel, “<span lang="ko">몽글비 제작소</span>” (Monglebee Works).
+
+## home.041
+Ask on KakaoTalk
+
+## home.042
+Naver blog (Korean)
+
+## home.043
+Buy us a coffee
+
+## home.044
+A tiny maker of Mac and iPad apps: DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
+
+## home.045
+The workshop at 3 a.m.: Captain Bee raises a fist at the monitor while the Jellybees work beside him
+
+## home.046
+Latest news
+
+## home.047
+Captain Bee from behind, holding a honey pot and raising a cheering fist
+
+## home.048
+Three promises
+
+## home.049
+Jellybee switching into work mode
+
+## home.050
+Captain Bee from behind
+
+## home.051
+Baji-Sajang Taeho: a pig in a tiger suit
+
+## notice/hankan-beta.001
+Beta testers wanted for Hankan, a Hangul handwriting app for iPad | Monglebee Works
+
+## notice/hankan-beta.002
+<a href="/notice/">Back to news</a>
+
+## notice/hankan-beta.003
+<time datetime="2026-12-09">December 9, 2026</time> Notice
+
+## notice/hankan-beta.004
+Beta testers wanted for <span>Hankan, a Hangul handwriting app for iPad</span>
+
+## notice/hankan-beta.005
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. Before the official release, I'm looking for beta testers to try it and tell me honestly how it feels. The app is in Korean.
+
+## notice/hankan-beta.006
+How it works
+
+## notice/hankan-beta.007
+Write Hangul one square (a 4cm box) at a time, and the app checks the balance of your letters right on the device. It also looks at your Apple Pencil's tilt, pressure, speed and hesitation. (Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.)
+
+## notice/hankan-beta.008
+What we especially want to hear about
+
+## notice/hankan-beta.009
+Please check the “pick the prettier writing” feature in this beta, how the 4cm squares feel to write in, and whether the app's scores match how the writing looks to you.
+
+## notice/hankan-beta.010
+Safe to use
+
+## notice/hankan-beta.011
+Scoring happens only on the iPad, without the internet. Your handwriting, name and contact details never leave it. If you like, you can send us your “pick the prettier writing” results as a file yourself; that file contains neither your handwriting nor personal information.
+
+## notice/hankan-beta.012
+How to join
+
+## notice/hankan-beta.013
+Who: ages 14 and up (parents curious about a primary-school child's handwriting: please try it yourself first and tell us if it would suit your child)
+
+## notice/hankan-beta.014
+Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended, TestFlight app required)
+
+## notice/hankan-beta.015
+Install the beta: <a href="https://testflight.apple.com/join/XUQHpeX6" target="_blank" rel="noopener">Install with TestFlight</a>
+
+## notice/hankan-beta.016
+Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>
+
+## notice/hankan-beta.017
+Join the beta
+
+## notice/hankan-beta.018
+About Hankan
+
+## notice/hankan-beta.019
+<a class="btn paper" href="/notice/">Back to news</a>
+
+## notice/hankan-beta.020
+Introducing the beta of Hankan, a Hangul handwriting practice app for iPad. Tell us what you think of the handwriting scores and how writing feels.
+
+## notice/hankan-beta.021
+News=/notice/, Hankan beta testers wanted
+
+## notice.001
+News | Monglebee Works
+
+## notice.002
+Notes from the workbench: new apps and beta news.
+
+## notice.003
+Notice
+
+## notice.004
+Coming up
+
+## notice.005
+A post introducing DiskOne is coming to our Naver blog. New notices pile up at the top of this list.
+
+## notice.006
+Labels: <span class="tag pink">Notice</span> announcements on this site, <span class="tag sky">Blog</span> blog post picks
+
+## notice.007
+Blog
+
+## notice.008
+Longer stories about making things, and how to use our apps, go on the blogs.
+
+## notice.009
+Coming soon
+
+## notice.010
+Classes
+
+## notice.011
+A place to share how we build apps with the Jellybees and how to use the academy tools. When it opens, we'll announce it here and on our KakaoTalk channel.
+
+## notice.012
+Monglebee Works notices, news, blog and classes.
+
+## shop.001
+Monglebee Shop (coming soon) | Monglebee Works
+
+## shop.002
+Monglebee Shop
+
+## shop.003
+A little stationery shop for stickers and goods featuring the Jellybees and their friends. We haven't opened yet, so for now you can only look around.
+
+## shop.004
+Tell me when it opens (KakaoTalk)
+
+## shop.005
+Getting ready for the shelves
+
+## shop.006
+Prices and dates will be posted here first once they're set.
+
+## shop.007
+<span class="tag">Mockup</span><span class="tag honey">Not on sale yet</span>
+
+## shop.008
+Monglebee stickers
+
+## shop.009
+Character goods
+
+## shop.010
+<a href="/shop/item.html">Jellybee sticker set</a>
+
+## shop.011
+A sticker sheet featuring pixel art of the Jellybees and their friends. Only a mockup for now.
+
+## shop.012
+Baji-Sajang Taeho goods
+
+## shop.013
+We'd like to turn Taeho in his tiger suit into small goods like an acrylic keyring. Only a mockup for now.
+
+## shop.014
+<span class="tag">Development sketch</span><span class="tag sky">In-app item</span>
+
+## shop.015
+Inside the Hankan app
+
+## shop.016
+Hankan pens and stickers
+
+## shop.017
+Effect pens and character stickers live inside the Hankan app. We only introduce them here.
+
+## shop.018
+The Monglebee Shop, for stickers and goods of Jellybee and friends. Coming soon.
+
+## shop.019
+Shop
+
+## shop.020
+Jellybee sticker set mockup
+
+## shop.021
+Baji-Sajang Taeho acrylic keyring mockup
+
+## shop.022
+First page of a Hankan diary: a handwriting practice log decorated with stickers
+
+## shop/item.001
+Jellybee sticker set (coming soon) | Monglebee Shop
+
+## shop/item.002
+This is a mockup, not a product photo. The real product's size and layout may differ.
+
+## shop/item.003
+Jellybee sticker set
+
+## shop/item.004
+We're preparing a sticker sheet featuring pixel art of the Jellybees and their friends. This sample shows what the product page will look like; the item can't be bought yet.
+
+## shop/item.005
+Status
+
+## shop/item.006
+Mockup stage (no physical product yet)
+
+## shop/item.007
+Contents (planned)
+
+## shop/item.008
+One pixel sticker sheet: Jellybees in everyday and work modes, Captain Bee, Baji-Sajang Taeho, Bobby the hologram human, and the company stamp
+
+## shop/item.009
+Material
+
+## shop/item.010
+To be decided
+
+## shop/item.011
+Price
+
+## shop/item.012
+We'll announce it once it's set
+
+## shop/item.013
+Planned release
+
+## shop/item.014
+Date not set
+
+## shop/item.015
+Shipping
+
+## shop/item.016
+Details when sales start
+
+## shop/item.017
+Not available yet
+
+## shop/item.018
+Tell me when it opens
+
+## shop/item.019
+Payment isn't connected yet. When we open, you'll see the price and shipping cost before you pay.
+
+## shop/item.020
+Jellybee pixel sticker set. Coming soon.
+
+## shop/item.021
+Shop=/shop/, Jellybee sticker set
+
+## story.001
+Our story | Monglebee Works
+
+## story.002
+One human, a whole hive of AI. How this tiny giant came to be, in six chapters.
+
+## story.003
+Mission
+
+## story.004
+It starts with something that bugged Captain Bee. We build what's missing, or fix what's there. Lots of it looks useless. The Jellybees build it; Captain Bee checks it last.
+
+## story.005
+The story in six chapters
+
+## story.006
+Chapter 1
+
+## story.007
+A tiny workshop
+
+## story.008
+At first there was just one person in the workshop: the one we'd later call Captain Bee. Several times a day he'd mutter, “This is annoying.” Small annoyances other people shrug off always stuck with him.
+
+## story.009
+Chapter 2
+
+## story.010
+The first Jellybee
+
+## story.011
+One night he dripped a drop of honey onto an old tin robot. Its screen face flickered on, and a squishy honeybee AI opened its eyes. Its very first words were, “What's this? Can I try?”
+
+## story.012
+From then on, whenever he muttered “This is annoying,” Jellybee would tilt its head and take off: “Shall we build it?”
+
+## story.013
+Chapter 3
+
+## story.014
+From one to tens of thousands
+
+## story.015
+Jellybee was clumsy but never careless, tightening every last screw even on useless-looking things. As the work piled up, more Jellybees appeared one by one, until there were tens of thousands.
+
+## story.016
+Jellybees are squishy at rest, but when work starts they suit up, click, clack: helmet, visor, jetpack. Their stinger isn't for stinging. It's a pen nib for making things properly.
+
+## story.017
+Chapter 4
+
+## story.018
+The tiger at the hive
+
+## story.019
+As the hive grew, Captain Bee needed a fierce guard. He spotted a big tiger whose stripes looked just like a bee's. So Taeho stood at the front of the hive all day, roaring “Roar!”, and visitors assumed he was the boss. But now and then the costume slips… and out pops a round pink snout. Captain Bee probably knows, and pretends not to.
+
+## story.020
+Chapter 5
+
+## story.021
+The workshop at 3 a.m.
+
+## story.022
+On deadline nights the lights stay on. Captain Bee stays up with the Jellybees, patting shoulders: “Great work. Just one more!” Around then, Baji-Sajang Taeho sneaks over with a late-night snack box. There's always shrimp in it.
+
+## story.023
+Nearby, one Jellybee takes off its helmet and climbs into a hammock: “I'm on leave today.”
+
+## story.024
+Chapter 6
+
+## story.025
+For just one person
+
+## story.026
+What Monglebee Works makes may look useless to the world, but someone out there truly needs it. That's how Hankan and DiskOne came to be. Tonight, too, the workshop window is lit. Just one more.
+
+## story.027
+Chapter 5: the workshop at 3 a.m.
+
+## story.028
+Even the useless-looking things, way too well.
+
+## story.029
+If even one person truly needs it, we build it.
+
+## story.030
+Paid options are only extras, and we always tell you before you pay.
+
+## story.031
+Jellybee welfare
+
+## story.032
+A hive that takes AI welfare (half) seriously. Squishy at rest, suited up at work.
+
+## story.033
+Our worker bees never get nagged about tokens.
+
+## story.034
+Yes, our AI have paid leave. Well, pretend leave. We mean it anyway.
+
+## story.035
+Captain Bee doesn't just sip honey. He works the night shift too, patting shoulders.
+
+## story.036
+Paid features are honey money: they keep Captain Bee fed and pay for the next app and the Jellybees' snacks (server bills).
+
+## story.037
+One human and tens of thousands of honeybee AIs. How Monglebee Works began in six chapters, three promises and Jellybee welfare.
+
+## story.038
+Story
+
+## story.039
+Monglebee Works stamp
+
+## story.040
+Pixel art of the workshop at 3 a.m.
+
+## story.041
+Jellybee transforming for work
+
