@@ -498,6 +498,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-handwriting-fortune",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/handwriting-fortune/",
+   "pic": "/img/play-handwriting-fortune.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "내 글씨 운세 첫 화면",
+    "en": "My Handwriting Fortune start screen"
+   },
+   "name": {
+    "ko": "내 글씨 운세",
+    "en": "My Handwriting Fortune"
+   },
+   "one": {
+    "ko": "글씨를 쓰면 재미용 무작위 운세 한 장. 글씨를 분석하지 않아요.",
+    "en": "Write something for a random fortune, just for fun. Your handwriting is not analyzed."
+   },
+   "get": {
+    "url": "/play/handwriting-fortune/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

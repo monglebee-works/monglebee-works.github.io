@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>My Handwriting Fortune · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, My Handwriting Fortune">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 12px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.pad-wrap{position:relative;border:2px solid var(--night-3);background:var(--night-2)}
+#pad{display:block;width:100%;height:210px;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.pad-hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--tin);font-size:15px;text-align:center;padding:0 24px;transition:opacity .2s}
+.pad-wrap.inked .pad-hint{opacity:0}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}
+.btn-clear,.btn-go,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
+.btn-clear{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
+.btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
+.btn-go:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
+.skip-write{background:none;border:0;color:var(--tin);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;text-align:left}
+.result{margin-top:10px;border:2px solid var(--night-3);background:var(--night-3);padding:14px 15px;min-height:130px;box-shadow:4px 4px 0 var(--sky)}
+.result .kick{color:var(--pink);font:14px var(--font-pixel);margin:0 0 6px}
+.result .line{font:800 clamp(20px,5.6vw,25px)/1.4 var(--font-display);color:var(--honey);margin:0 0 10px;overflow-wrap:anywhere}
+.result .meta{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--paper);margin:0 0 4px}
+.result .chip{display:inline-block;width:18px;height:18px;border:2px solid var(--night-2);flex:none}
+.result .note{margin:8px 0 0;font-size:14px;color:var(--tin)}
+.btn-share{width:100%;margin-top:10px;background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
+.hankan{margin-top:16px;border:2px solid var(--night-3);background:var(--night-2);padding:13px 14px}
+.hankan h2{font:800 18px/1.35 var(--font-display);color:var(--paper);margin:0 0 5px}
+.hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0 0 10px}
+.hankan a.go{display:inline-block;background:var(--mint);color:var(--night-2);font-weight:800;font-size:15px;padding:10px 14px;text-decoration:none;box-shadow:0 3px 0 var(--night-3)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/handwriting-fortune/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/handwriting-fortune/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/handwriting-fortune/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/handwriting-fortune/">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">My Handwriting Fortune</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<p class="eyebrow" data-ko="글씨 한 줄 쓰고 운세 한 장" data-en="WRITE A LINE, GET A FORTUNE">WRITE A LINE, GET A FORTUNE</p>
+<h1 class="title" data-ko="내 글씨 운세" data-en="My Handwriting Fortune">My Handwriting Fortune</h1>
+<p class="intro" data-ko="이름이나 좋아하는 말을 손가락이나 펜슬로 써 보세요. 쓰고 나면 운세 한 장을 뽑아 드려요." data-en="Write your name or a favorite phrase with a finger or a pencil. Then draw one fortune slip.">Write your name or a favorite phrase with a finger or a pencil. Then draw one fortune slip.</p>
+<div class="fun" role="note"><strong data-ko="재미용 무작위 (글씨를 분석하지 않아요)" data-en="Just for fun: random (no handwriting analysis)">Just for fun: random (no handwriting analysis)</strong><span data-ko="운세는 글씨와 상관없이 무작위로 뽑아요. 쓴 글씨는 이 기기 안에서만 그려지고 어디로도 보내지 않아요." data-en="The fortune is picked at random, whatever you write. Your writing is drawn only on this device and is never sent anywhere.">The fortune is picked at random, whatever you write. Your writing is drawn only on this device and is never sent anywhere.</span></div>
+<div class="pad-wrap" id="padWrap"><canvas id="pad" role="img" aria-label="글씨를 쓰는 칸"></canvas><div class="pad-hint" id="hint" aria-hidden="true" data-ko="여기에 글씨를 써 보세요" data-en="Write here">Write here</div></div>
+<div class="row"><button class="btn-clear" id="clear" type="button" data-ko="지우기" data-en="Clear">Clear</button><button class="btn-go" id="go" type="button" disabled data-ko="운세 보기" data-en="Show my fortune">Show my fortune</button></div>
+<button class="skip-write" id="skip" type="button" data-ko="글씨를 쓰기 어려우면 그냥 뽑기" data-en="Can’t write right now? Just draw one">Can’t write right now? Just draw one</button>
+<div class="result" id="result" aria-live="polite"><p class="kick" data-ko="아직 뽑지 않았어요" data-en="NOT DRAWN YET">NOT DRAWN YET</p><p class="meta" data-ko="글씨를 쓰고 「운세 보기」를 눌러 보세요." data-en="Write something, then press “Show my fortune”.">Write something, then press “Show my fortune”.</p></div>
+<button class="btn-share" id="share" type="button" disabled data-ko="운세 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
+<section class="hankan" aria-labelledby="hk">
+<h2 id="hk" data-ko="진짜 손글씨 연습은 한칸 문방구에서" data-en="For real handwriting practice, try Hankan">For real handwriting practice, try Hankan</h2>
+<p data-ko="한칸 문방구는 한글 손글씨를 한 칸씩 연습하는 아이패드 앱이에요. 지금은 테스트플라이트 베타라서 앱스토어에는 아직 없어요." data-en="Hankan is an iPad app for practicing Hangul handwriting one square at a time. It is in a TestFlight beta, so it is not on the App Store yet.">Hankan is an iPad app for practicing Hangul handwriting one square at a time. It is in a TestFlight beta, so it is not on the App Store yet.</p>
+<a class="go" href="/en/hankan/" data-ko="한칸 문방구 보러 가기" data-en="See Hankan">See Hankan</a>
+</section>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 내 글씨 운세: 운세는 글씨와 상관없이 무작위로 뽑는다(분석 없음). 글씨(획)는 메모리에만 있고 저장·전송하지 않는다.
+(() => {
+  'use strict';
+  const en = location.pathname.startsWith('/en/');                // 언어는 주소로만 정한다
+  const T = en ? {
+    title: 'My Handwriting Fortune', kicker: 'MY HANDWRITING FORTUNE', slip: 'YOUR FORTUNE SLIP', color: 'Lucky color', tip: 'Small tip',
+    fun: 'Just for fun: picked at random. Your handwriting is not analyzed.', cardFun: 'For fun only · random, no analysis', first: 'Draw a fortune first',
+    pad: 'Writing area: draw with a finger or a pencil', shareTitle: 'My handwriting fortune', date: 'en-US',
+    fortunes: [
+      'Something you try for the first time today goes smoother than you expected.',
+      'A small kind word comes back to you before the day is over.',
+      'A good idea shows up beside a warm cup of tea.',
+      'A message you have been putting off comes back with a happy answer.',
+      'Lunch today tastes one spoonful better than usual.',
+      'You arrive right on time without having to rush.',
+      'A song you overhear fits your mood just right.',
+      'Tidying one corner of your desk tidies a corner of your mind too.',
+      'Someone you meet today smiles because of you.',
+      'It is a good day to pick your words slowly, and that is fine.',
+      'Even the long way round brings you one lovely view.',
+      'A short rest turns out to be today’s biggest bit of luck.',
+      'A line you write today becomes a nice memory later.',
+      'Pick up a new pen and a new mood tags along.',
+      'Finishing one small thing leaves a long, warm glow.',
+      'A quick look out the window brings one good thought.',
+      'Today, your own pace is the right pace.',
+      'Asking a friend how they are makes you both feel better.',
+      'A small, unexpected moment arrives like a little gift.',
+      'Tonight, sleep arrives softly.'],
+    tips: ['Drink a glass of water first.', 'Roll your shoulders once.', 'Play one song you love.', 'Open a window for a moment.', 'Write down one thing you were thankful for today.', 'Take one slow, deep breath.',
+      'Send someone a one-line hello.', 'Put one thing on your desk back where it belongs.', 'Close your eyes and rest for a moment.', 'Grab a little snack.', 'Write one more line with a pen you like.', 'Step outside and look at the sky once.'],
+    colors: [['Honey', 'honey'], ['Sky blue', 'sky'], ['Pink', 'pink'], ['Mint', 'mint'], ['Cream', 'paper']]
+  } : {
+    title: '내 글씨 운세', kicker: '내 글씨 운세 한 장', slip: '뽑은 운세', color: '행운의 색', tip: '한 줄 처방',
+    fun: '재미용 무작위예요. 글씨를 분석하지 않아요.', cardFun: '재미용 무작위 · 글씨 분석 아님', first: '운세를 먼저 뽑아 주세요',
+    pad: '글씨를 쓰는 칸: 손가락이나 펜슬로 쓰세요', shareTitle: '내 글씨 운세', date: 'ko-KR',
+    fortunes: [
+      '오늘은 처음 시도한 일이 생각보다 부드럽게 풀려요.',
+      '작은 칭찬 한마디가 하루 안에 당신에게 돌아와요.',
+      '따뜻한 차 한 잔 곁에서 좋은 생각이 떠올라요.',
+      '미뤄 둔 연락 하나가 반가운 답으로 돌아와요.',
+      '오늘의 점심은 평소보다 한 숟갈 더 맛있어요.',
+      '서두르지 않아도 제때 도착하는 하루예요.',
+      '우연히 들은 노래가 오늘 기분과 딱 맞아요.',
+      '책상 위 한 칸을 정리하면 마음 한 칸도 정리돼요.',
+      '오늘 만난 사람 중 한 명이 당신 덕분에 웃어요.',
+      '하고 싶던 말을 천천히 골라도 괜찮은 날이에요.',
+      '길을 돌아가도 예쁜 풍경 하나를 만나요.',
+      '잠깐 쉬어 가는 시간이 오늘의 가장 큰 행운이에요.',
+      '오늘 적은 한 줄이 나중에 좋은 기억으로 남아요.',
+      '새 펜을 쥐면 새 기분이 따라와요.',
+      '작은 일 하나를 끝내고 나면 뿌듯함이 오래 남아요.',
+      '창밖을 한 번 바라보면 좋은 생각이 하나 올라와요.',
+      '오늘은 당신의 속도가 정답이에요.',
+      '가까운 사람에게 안부를 물으면 둘 다 기분이 좋아져요.',
+      '뜻밖의 작은 선물 같은 순간이 하나 찾아와요.',
+      '오늘 밤은 잠이 포근하게 찾아와요.'],
+    tips: ['물 한 잔 마시고 시작해요.', '어깨를 한 번 돌려 줘요.', '좋아하는 노래를 한 곡 틀어 봐요.', '창문을 잠깐 열어 봐요.', '오늘 고마웠던 일 하나를 적어 봐요.', '천천히 숨을 크게 한 번 쉬어 봐요.',
+      '가까운 사람에게 안부 한 줄 보내요.', '책상 위 물건 하나를 제자리에 놓아요.', '눈을 잠깐 감고 쉬어요.', '간식을 하나 챙겨요.', '좋아하는 펜으로 한 줄 더 써 봐요.', '밖에 나가 하늘을 한 번 봐요.'],
+    colors: [['꿀색', 'honey'], ['하늘색', 'sky'], ['분홍색', 'pink'], ['민트색', 'mint'], ['크림색', 'paper']]
+  };
+
+  const $ = s => document.querySelector(s), css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  const pad = $('#pad'), ctx = pad.getContext('2d'), wrap = $('#padWrap'), go = $('#go'), share = $('#share'), card = $('#cardCanvas');
+  pad.setAttribute('aria-label', T.pad);
+  let strokes = [], cur = null, fortune = null, lastIdx = -1;
+
+  // 무작위: 브라우저 난수. 직전과 같은 문장은 피한다. 글씨 모양은 전혀 쓰지 않는다.
+  const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  function draw() {
+    let i; do { i = rnd(T.fortunes.length); } while (i === lastIdx && T.fortunes.length > 1);
+    lastIdx = i;
+    fortune = { line: T.fortunes[i], tip: T.tips[rnd(T.tips.length)], color: T.colors[rnd(T.colors.length)] };
+  }
+
+  // 캔버스: 획은 0~1 비율 좌표로 메모리에만 둔다(크기가 바뀌면 다시 그린다).
+  function redraw() {
+    const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+    ctx.strokeStyle = css('night-3'); ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
+    [0.42, 0.74].forEach(f => { ctx.beginPath(); ctx.moveTo(14, r.height * f); ctx.lineTo(r.width - 14, r.height * f); ctx.stroke(); });
+    ctx.setLineDash([]); ctx.strokeStyle = css('paper'); ctx.fillStyle = css('paper'); ctx.lineCap = ctx.lineJoin = 'round';
+    for (const s of strokes) {
+      if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0][0] * r.width, s[0][1] * r.height, s[0][2] / 2, 0, 7); ctx.fill(); continue; }
+      for (let i = 1; i < s.length; i++) { ctx.lineWidth = s[i][2]; ctx.beginPath(); ctx.moveTo(s[i - 1][0] * r.width, s[i - 1][1] * r.height); ctx.lineTo(s[i][0] * r.width, s[i][1] * r.height); ctx.stroke(); }
+    }
+  }
+  const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, e.pointerType === 'pen' && e.pressure ? 2 + e.pressure * 5 : 5]; };
+  function seg(s) { // 방금 더한 한 구간만 그린다
+    const r = pad.getBoundingClientRect(), n = s.length, p = s[n - 1];
+    ctx.strokeStyle = ctx.fillStyle = css('paper'); ctx.lineCap = 'round'; ctx.setLineDash([]);
+    if (n === 1) { ctx.beginPath(); ctx.arc(p[0] * r.width, p[1] * r.height, p[2] / 2, 0, 7); ctx.fill(); return; }
+    const q = s[n - 2]; ctx.lineWidth = p[2]; ctx.beginPath(); ctx.moveTo(q[0] * r.width, q[1] * r.height); ctx.lineTo(p[0] * r.width, p[1] * r.height); ctx.stroke();
+  }
+  function ink() { wrap.classList.toggle('inked', strokes.length > 0); go.disabled = strokes.length === 0; }
+  pad.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.preventDefault(); pad.setPointerCapture(e.pointerId);
+    cur = [pt(e)]; strokes.push(cur); seg(cur); ink();
+  });
+  pad.addEventListener('pointermove', e => {
+    if (!cur) return;
+    for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { cur.push(pt(c)); seg(cur); }
+  });
+  const end = () => { cur = null; };
+  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+  $('#clear').addEventListener('click', () => { strokes = []; cur = null; redraw(); ink(); });
+  window.addEventListener('resize', redraw);
+
+  function dateText() { return new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()); }
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function show() {
+    draw();
+    $('#result').innerHTML = `<p class="kick">${T.slip}</p><p class="line">${esc(fortune.line)}</p>` +
+      `<p class="meta">${T.color}: <i class="chip" style="background:var(--${fortune.color[1]})"></i>${esc(fortune.color[0])}</p><p class="meta">${T.tip}: ${esc(fortune.tip)}</p><p class="note">${T.fun}</p>`;
+    share.disabled = false;
+    paint();
+  }
+  const paint = () => mgCard.draw(card, {
+    en, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun,
+    url: 'monglebee-works.github.io/en/play', date: dateText()
+  });
+  go.addEventListener('click', () => { if (strokes.length) show(); });
+  $('#skip').addEventListener('click', show);
+
+  share.addEventListener('click', async () => {
+    if (!fortune) return;
+    await mgCard.ready; await paint();
+    card.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], 'monglebee-handwriting-fortune.png', { type: 'image/png' });
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.shareTitle }); return; }
+      } catch (e) { if (e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-handwriting-fortune.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  });
+
+  redraw(); paint();
+})();
+</script>
+</body>
+</html>

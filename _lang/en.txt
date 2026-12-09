@@ -1819,6 +1819,9 @@ The Monglebee Works playground: a shelf of the world’s most useless apps. No i
 ## play.016
 Playground
 
+## play.017
+<span class="toy-icon"><img class="px" src="/img/px/play-handwriting-fortune.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>My Handwriting Fortune</strong><span class="toy-say">Write something for a random fortune, just for fun. Your handwriting is not analyzed.</span></span>
+
 
 ## toys.useless
 The World’s Most Useless App
@@ -2082,3 +2085,5 @@ Because no information is collected, no information is collected from children e
 ## day-planner/privacy.013
 Contact
 
+## toys.handwriting-fortune
+My Handwriting Fortune
