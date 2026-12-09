@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>인생 영수증 · 몽글비 놀이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="놀이터=/play/, 인생 영수증">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 12px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:15px;color:var(--paper)}
+#day{width:100%;font:16px/1.5 var(--font-body);padding:12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:0;resize:vertical;min-height:132px}
+#day::placeholder{color:var(--tin);opacity:.8}
+#day:focus{outline:3px solid var(--honey);outline-offset:1px}
+.msg{min-height:22px;margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--honey)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.btn-go,.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:12px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
+.btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
+.btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
+.btn-share{background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
+.btn-again:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
+:is(.btn-go,.btn-again,.btn-share):focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.paper{position:relative;margin:14px 0 26px;background:var(--paper);color:var(--ink);padding:18px 16px 14px;font-family:var(--font-pixel);filter:drop-shadow(5px 5px 0 var(--pink));min-height:210px}
+.paper:focus{outline:0}
+.paper:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.paper:not(.empty)::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px repeat-x}
+.paper.empty{background:var(--night-2);color:var(--tin);border:2px dashed var(--night-3);filter:none;display:flex;align-items:center;justify-content:center;text-align:center;font:15px/1.6 var(--font-body);padding:20px}
+.rc-tag{display:inline-block;background:var(--ink);color:var(--honey);font:800 14px var(--font-pixel);padding:3px 9px;margin:0 0 8px}
+.rc-head{text-align:center;font:800 21px/1.3 var(--font-display);margin:0}
+.rc-sub{text-align:center;font-size:14px;line-height:1.5;color:var(--ink-soft);margin:2px 0 8px}
+.rc-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;line-height:1.5;color:var(--ink-soft);border-top:2px dashed var(--ink-soft);padding-top:8px}
+.rc-lines{list-style:none;margin:6px 0 0;padding:0}
+.rc-lines li{padding:7px 0;border-bottom:1px dashed var(--ink-soft)}
+.rc-lines .n{display:block;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.rc-lines .v{display:block;text-align:right;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.rc-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);font-size:16px;font-weight:800}
+.rc-sum b{font-size:17px}
+.rc-say{margin:10px 0 0;font:800 17px/1.45 var(--font-display);text-align:center;overflow-wrap:anywhere}
+.rc-stamp{display:block;width:fit-content;margin:8px auto 0;border:2px solid var(--pink);color:var(--ink);padding:2px 10px;font-size:14px;transform:rotate(-3deg)}
+.rc-note{margin:8px 0 0;font-size:14px;line-height:1.5;text-align:center;color:var(--ink-soft)}
+.rc-stamp{animation-name:rc-stamp}
+@keyframes rc-stamp{from{opacity:0;transform:rotate(-3deg) scale(1.3)}to{opacity:1;transform:rotate(-3deg)}}
+.rc-lines li,.rc-sum,.rc-say,.rc-stamp,.rc-note{animation:rc-in .35s both;animation-delay:calc(var(--i,0)*.42s)}
+.paper.quick :is(.rc-lines li,.rc-sum,.rc-say,.rc-stamp,.rc-note){animation-delay:calc(var(--i,0)*.1s)}
+@keyframes rc-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rc-lines li,.rc-sum,.rc-say,.rc-stamp,.rc-note{animation:none!important}}
+.hankan{margin-top:6px;border:2px solid var(--night-3);background:var(--night-2);padding:13px 14px}
+.hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cols{display:block}
+@media (min-width:1024px){
+  .shell{width:min(100%,1040px)}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;align-items:start}
+  .in{grid-column:1;grid-row:1}
+  .out{grid-column:2;grid-row:1/3}
+  .hankan{grid-column:1;grid-row:2;margin-top:18px}
+  .tiny{margin-top:22px}
+}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/life-receipt/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/life-receipt/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/life-receipt/">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">인생 영수증</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="cols">
+<div class="in">
+<p class="eyebrow" data-ko="오늘 하루, 영수증 한 장" data-en="YOUR DAY, ONE RECEIPT">오늘 하루, 영수증 한 장</p>
+<h1 class="title" data-ko="인생 영수증" data-en="Life Receipt">인생 영수증</h1>
+<p class="intro" data-ko="오늘 한 일을 세 줄에서 다섯 줄 적어 보세요. 줄마다 「쓸모 값」을 매겨 문방구 영수증으로 뽑아 드려요." data-en="Write three to five things you did today. Each line gets a joke “worth” price and prints on a stationery-shop receipt.">오늘 한 일을 세 줄에서 다섯 줄 적어 보세요. 줄마다 「쓸모 값」을 매겨 문방구 영수증으로 뽑아 드려요.</p>
+<div class="fun" role="note"><strong data-ko="장난 영수증이에요 (진짜 영수증 아님)" data-en="A joke receipt (not a real one)">장난 영수증이에요 (진짜 영수증 아님)</strong><span data-ko="쓸모 값은 글자 수로 정하고 무작위로 섞은 장난 계산이에요. 적은 글은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요." data-en="The prices come from a silly rule on line length plus a dice roll. What you type stays on this device and is never put in the address or sent anywhere.">쓸모 값은 글자 수로 정하고 무작위로 섞은 장난 계산이에요. 적은 글은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요.</span></div>
+<div class="field"><label for="day" data-ko="오늘 한 일 (한 줄에 하나씩, 3~5줄)" data-en="What you did today (one per line, 3 to 5 lines)">오늘 한 일 (한 줄에 하나씩, 3~5줄)</label><textarea id="day" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint msg"></textarea></div>
+<p class="sr" id="hint" data-ko="한 줄은 열여섯 글자까지 쓸 수 있어요." data-en="Each line can hold up to 32 characters.">한 줄은 열여섯 글자까지 쓸 수 있어요.</p>
+<p class="msg" id="msg" role="status"></p>
+<div class="row"><button class="btn-again" id="example" type="button" data-ko="예시로 채우기" data-en="Fill an example">예시로 채우기</button><button class="btn-go" id="go" type="button" data-ko="영수증 뽑기" data-en="Print receipt">영수증 뽑기</button></div>
+</div>
+<div class="out">
+<div class="paper empty" id="result" role="region" tabindex="-1" aria-label="영수증"><span data-ko="여기로 영수증이 나와요" data-en="Your receipt prints here">여기로 영수증이 나와요</span></div>
+<div class="row"><button class="btn-again" id="again" type="button" disabled data-ko="다시 뽑기" data-en="Print again">다시 뽑기</button><button class="btn-share" id="share" type="button" disabled data-ko="카드 저장·공유" data-en="Save or share card">카드 저장·공유</button></div>
+<p class="sr" id="say" role="status"></p>
+</div>
+<section class="hankan" aria-label="안내"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 영수증은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.">「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 영수증은 장난으로 만든 거예요.</p></section>
+</div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy.js" defer></script>
+<script>
+// 인생 영수증: 줄마다 쓸모 값·기분 점수를 매기고 합계·계산원 한마디를 무작위로 뽑는다. 쓴 글은 메모리에만 있고 저장·전송·주소 싣기를 하지 않는다.
+(() => {
+  'use strict';
+  const en = location.pathname.startsWith('/en/');                // 언어는 주소로만 정한다
+  const MIN = 3, MAX = 5, ZERO = 80;                              // 줄 수 범위, 쓸모 0원이 나올 확률(%)
+  const T = en ? {
+    title: 'Life Receipt', kicker: 'A JOKE RECEIPT', tag: 'JOKE', shop: 'NIGHT STATIONERY', shopSub: 'imaginary shop · joke receipt',
+    lineMax: 32, no: 'No.', sum: 'TOTAL', clerk: 'Clerk: ', first: 'Print a receipt first', cardFun: 'A joke · Night Stationery (imaginary)',
+    note: 'A joke receipt. Not a real one.', shareTitle: 'Life Receipt', date: 'en-US', ph: 'e.g. Snoozed the alarm three times',
+    worth: v => `Worth ₩${v}`, mood: k => `Mood +${k}`, cardWorth: 'Usefulness', cardMood: 'Mood', cardV: v => `₩${v}`,
+    
+    cut: 'Long lines were shortened to 32 characters.', saved: 'Card saved.', fail: 'Could not make the card. Please try again.', few: n => `Write at least ${MIN} lines (now ${n}).`, many: `Only the first ${MAX} lines are used.`, ready: 'Receipt printed.',
+    said: (v, k, r) => `Receipt printed. Total: worth ${v} won, mood plus ${k}. Clerk: ${r}`,
+    example: ['Snoozed the alarm 3 times', 'Bought a triangle kimbap', 'Hummed a song on the way home', 'Went straight under the blanket'],
+    remarks: ['Do you need a bag?', 'Shall I add points?', 'You can toss this receipt.', 'Worth wrapped separately?', 'Thanks for a hard day.',
+      'The mood is on the house.', 'Out of worth, have mood.', 'Next time: one extra worth.', 'Returns: yesterday only.', 'Stick this on your fridge?',
+      'Zero worth points earned.', 'Today was sold at full price.', 'Breathing is included.', 'Want today wrapped to go?'],
+    stamps: ['No exchange or refund', 'Worth was never in stock', 'Mood used up on site', 'Bring this next visit', 'Worth checked (roughly)']
+  } : {
+    title: '인생 영수증', kicker: '장난 영수증 한 장', tag: '장난', shop: '밤의 문방구', shopSub: '가상의 가게 · 장난 영수증',
+    lineMax: 16, no: 'No.', sum: '합계', clerk: '계산원: ', first: '영수증을 먼저 뽑아 주세요', cardFun: '장난 영수증 · 밤의 문방구(가상)',
+    note: '장난으로 만든 영수증이에요. 진짜 영수증이 아니에요.', shareTitle: '인생 영수증', date: 'ko-KR', ph: '예: 알람 세 번 끄기',
+    worth: v => `쓸모 ${v}원`, mood: k => `기분 +${k}`, cardWorth: '쓸모', cardMood: '기분', cardV: v => `${v}원`,
+    cut: '긴 줄은 16자까지만 썼어요.', saved: '카드를 저장했어요.', fail: '카드를 만들지 못했어요. 다시 눌러 주세요.', few: n => `최소 ${MIN}줄을 적어 주세요 (지금 ${n}줄).`, many: `${MAX}줄까지만 쓰고 나머지는 뺐어요.`, ready: '영수증이 나왔어요.',
+    said: (v, k, r) => `영수증이 나왔습니다. 합계 쓸모 ${v}원, 기분 플러스 ${k}. 계산원: ${r}`,
+    example: ['알람 세 번 끄기', '편의점 삼각김밥 사 먹기', '퇴근길에 노래 흥얼거리기', '집에 와서 이불 속으로 직행'],
+    remarks: ['봉투 필요하세요?', '포인트 적립해 드릴까요?', '영수증은 버리셔도 돼요', '쓸모는 따로 포장할까요?', '오늘도 수고 많으셨어요',
+      '기분은 서비스입니다', '쓸모 품절, 기분 드려요', '다음엔 쓸모 한 개 더 드려요', '반품은 어제만 가능해요', '냉장고에 붙여 둘까요?',
+      '쓸모 포인트 0점 적립', '오늘 하루도 정가로 드렸어요', '이 가격엔 숨쉬기도 포함', '오늘 쓸모, 포장해 드려요'],
+    stamps: ['교환·환불 불가', '쓸모는 원래 재고 없음', '기분은 현장에서 소진', '다음 방문 때 지참하세요', '쓸모 검수 통과(대충)']
+  };
+  const $ = s => document.querySelector(s);
+  const day = $('#day'), go = $('#go'), again = $('#again'), share = $('#share'), ex = $('#example'), card = $('#cardCanvas'), result = $('#result'), msg = $('#msg'), say = $('#say');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  day.placeholder = T.ph; day.maxLength = MAX * (T.lineMax + 1);
+  let rc = null;                                                  // 지금 영수증: { lines:[{t,v,k}], sv, sk, remark, stamp, no }
+
+  // 무작위: 브라우저 난수
+  const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 입력칸 글을 줄로 나눈다: 빈 줄은 빼고, 줄마다 글자 수 상한에서 자른다.
+  const readLines = () => day.value.split('\n').map(l => [...l.trim().replace(/\s+/g, ' ')].slice(0, T.lineMax).join('')).filter(Boolean);
+  // 쓸모 값: 글자 수와 낱말 수에서 만든 눈금(10~50원)을 쓰되, ZERO% 는 0원으로 뒤집는다. 기분은 줄마다 +1~+3.
+  const worth = t => rnd(100) < ZERO ? 0 : (([...t].length + t.split(' ').length) % 5 + 1) * 10;
+  function roll(lines) {
+    const ls = lines.map(t => ({ t, v: worth(t), k: rnd(3) + 1 }));
+    return { lines: ls, sv: ls.reduce((a, l) => a + l.v, 0), sk: ls.reduce((a, l) => a + l.k, 0), remark: T.remarks[rnd(T.remarks.length)], stamp: T.stamps[rnd(T.stamps.length)], no: String(rnd(9000) + 1000) };
+  }
+  const dateText = () => new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+  function render(quick) {
+    const n = rc.lines.length;
+    result.className = 'paper' + (quick ? ' quick' : '');
+    result.innerHTML = `<p class="rc-tag">${T.tag}</p><p class="rc-head">${esc(T.shop)}</p><p class="rc-sub">${esc(T.shopSub)}</p>` +
+      `<div class="rc-meta"><span>${T.no} ${rc.no}</span><span>${esc(dateText())}</span></div><ol class="rc-lines">` +
+      rc.lines.map((l, i) => `<li style="--i:${i}"><span class="n">${esc(l.t)}</span><span class="v">${esc(T.worth(l.v))} · ${esc(T.mood(l.k))}</span></li>`).join('') +
+      `</ol><div class="rc-sum" style="--i:${n}"><span>${T.sum}</span><b>${esc(T.worth(rc.sv))} · ${esc(T.mood(rc.sk))}</b></div>` +
+      `<p class="rc-say" style="--i:${n + 1}">${esc(T.clerk + rc.remark)}</p><span class="rc-stamp" style="--i:${n + 2}">${esc(rc.stamp)}</span><p class="rc-note" style="--i:${n + 2}">${esc(T.note)}</p>`;
+    result.setAttribute('aria-label', en ? 'Receipt' : '영수증');
+    say.textContent = ''; requestAnimationFrame(() => { say.textContent = T.said(rc.sv, rc.sk, rc.remark); });
+    share.disabled = again.disabled = false;
+    paint();
+  }
+  // 공유 카드: 이 장난감만의 모양. 밤 바탕 위에 영수증 종이(위아래 톱니)를 세우고, 화면 영수증과 같은 줄·합계·한마디를 그대로 옮긴다.
+  const W = 1080, H = 1350, PX = 140, PW = 800, IN = 50, TOOTH = 20;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const imgs = {};
+  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
+  // 구글 글꼴은 글자 묶음별 조각이라, 그릴 글자가 든 조각을 먼저 받아야 캔버스가 다른 글꼴로 바꿔 그리지 않는다.
+  const fontsFor = text => document.fonts ? Promise.all([`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`].map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
+  const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; }), fontsFor(cardText())]);
+  function dash(c, x1, x2, y, col) { c.strokeStyle = col; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke(); c.setLineDash([]); }
+  function paperShape(c, x, y, w, h, fill) {   // 위아래가 톱니인 종이
+    c.fillStyle = fill; c.beginPath(); c.moveTo(x, y + TOOTH);
+    for (let i = 0; i < w / TOOTH; i++) { c.lineTo(x + i * TOOTH + TOOTH / 2, y); c.lineTo(x + (i + 1) * TOOTH, y + TOOTH); }
+    c.lineTo(x + w, y + h - TOOTH);
+    for (let i = w / TOOTH; i > 0; i--) { c.lineTo(x + i * TOOTH - TOOTH / 2, y + h); c.lineTo(x + (i - 1) * TOOTH, y + h - TOOTH); }
+    c.closePath(); c.fill();
+  }
+  function fitText(c, t, max) { if (c.measureText(t).width <= max) return t; const s = [...t]; while (s.length > 1 && c.measureText(s.join('') + '…').width > max) s.pop(); return s.join('') + '…'; }
+  function paintCard() {
+    const c = card.getContext('2d'), night = css('night'), night2 = css('night-2'), night3 = css('night-3'), paper = css('paper'), ink = css('ink'), soft = css('ink-soft'), honey = css('honey'), pink = css('pink'), sky = css('sky'), tin = css('tin');
+    const disp = s => `800 ${s}px ${css('font-display')}`, body = s => `${s}px ${css('font-body')}`, pix = s => `${s}px ${css('font-pixel')}`;
+    c.save(); c.textBaseline = 'alphabetic';
+    c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
+    c.fillStyle = honey; c.font = pix(42); c.textAlign = 'left';
+    if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 62, 64, 64); }
+    c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
+    const L = rc ? rc.lines : [], n = L.length;
+    // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
+    const HEAD = 344, TAIL = 280, PER = Math.min(110, Math.floor(470 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
+    paperShape(c, PX + 14, py + 14, PW, ph, pink); paperShape(c, PX, py, PW, ph, paper);
+    if (imgs.hero) { c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(900, 30, 110, 106); c.drawImage(imgs.hero, 235, 300, 290, 300, 906, 36, 98, 94); }
+    const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
+    c.font = body(39); const tw = c.measureText(T.tag).width + 36;   // 장난 표시
+    c.fillStyle = ink; c.fillRect(x1, py + 54, tw, 56); c.fillStyle = honey; c.fillText(T.tag, x1 + 18, py + 94);
+    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 172);
+    c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 224);
+    dash(c, x1, x2, py + 250, soft);
+    if (!rc) {
+      c.fillStyle = ink; c.font = disp(52); c.fillText(T.first, cx, py + 420); c.fillStyle = soft; c.font = body(39); c.fillText(T.cardFun, cx, py + 500);
+    } else {
+      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 298);
+      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 298);
+      dash(c, x1, x2, py + 320, soft);
+      L.forEach((l, i) => {   // 줄마다: 위 칸에 한 일, 아래 칸에 쓸모·기분
+        const yy = py + 366 + i * PER;
+        c.textAlign = 'left'; c.fillStyle = ink; c.font = body(39); c.fillText(fitText(c, l.t, x2 - x1), x1, yy);
+        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 40);
+        if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 16) / 2, soft); c.globalAlpha = 1; }
+      });
+      let y = py + HEAD + n * PER;
+      c.strokeStyle = ink; c.lineWidth = 4; [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + d); c.lineTo(x2, y + d); c.stroke(); });
+      const tot = `${T.worth(rc.sv)} · ${T.mood(rc.sk)}`; let ts = 44; c.font = disp(ts);
+      c.textAlign = 'left'; c.fillStyle = ink; const lw = c.measureText(T.sum).width + 24;   // 합계 글자와 값이 겹치지 않게 값 글씨를 39px 까지 줄인다
+      while (c.measureText(tot).width > x2 - x1 - lw && ts > 39) { ts -= 1; c.font = disp(ts); }
+      c.font = disp(44); c.fillText(T.sum, x1, y + 62); c.font = disp(ts); c.textAlign = 'right'; c.fillText(tot, x2, y + 62);
+      [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + 86 + d); c.lineTo(x2, y + 86 + d); c.stroke(); });
+      c.textAlign = 'center'; c.fillStyle = ink;
+      let s = 52; c.font = disp(s); while (c.measureText(T.clerk + rc.remark).width > x2 - x1 && s > 39) { s -= 1; c.font = disp(s); }
+      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 152);
+      c.save(); c.translate(cx, y + 206); c.rotate(-0.05); c.font = body(39);
+      const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.strokeStyle = pink; c.lineWidth = 5; c.strokeRect(-sw / 2, -34, sw, 68);
+      c.fillStyle = ink; c.fillText(fitText(c, rc.stamp, sw - 30), 0, 13); c.restore();
+    }
+    c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee-works.github.io/play', 80, H - 40);
+    c.restore();
+  }
+  const paint = () => ready.then(() => fontsFor(cardText())).then(paintCard);
+
+  function print() {
+    let ls = readLines();
+    if (ls.length < MIN) { msg.textContent = T.few(ls.length); day.focus(); return; }
+    msg.textContent = day.value.split('\n').some(l => [...l.trim()].length > T.lineMax) ? T.cut : '';
+    if (ls.length > MAX) { ls = ls.slice(0, MAX); msg.textContent = T.many; }
+    day.value = ls.join('\n');
+    rc = roll(ls); render(false);
+    result.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    result.focus({ preventScroll: true });
+  }
+  // 다시 뽑기: 같은 하루(줄)는 그대로 두고 쓸모·기분·계산원 한마디를 다시 굴린다.
+  function reprint() { if (!rc) return; rc = roll(rc.lines.map(l => l.t)); render(true); }
+  go.addEventListener('click', print);
+  again.addEventListener('click', reprint);
+  ex.addEventListener('click', () => { day.value = T.example.join('\n'); msg.textContent = ''; });
+
+  share.addEventListener('click', async () => {
+    if (!rc) return;
+    await paint();
+    card.toBlob(async blob => {
+      if (!blob) { msg.textContent = T.fail; return; }
+      const file = new File([blob], 'monglebee-life-receipt.png', { type: 'image/png' });
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.shareTitle }); msg.textContent = T.saved; return; }   // 아이폰 사파리는 공유 시트로 저장
+      } catch (e) { if (e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-life-receipt.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000); msg.textContent = T.saved;
+    }, 'image/png');
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

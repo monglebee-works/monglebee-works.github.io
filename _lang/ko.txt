@@ -2074,3 +2074,6 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 
 ## play.024
 <span class="toy-icon"><img class="px" src="/img/px/play-sigh-meter.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>한숨 측정기</strong><span class="toy-say">화면을 꾹 누른 만큼이 한숨 길이. 손을 떼면 등급 도장이 찍혀요.</span></span>
+
+## play.025
+<span class="toy-icon"><img class="px" src="/img/px/play-life-receipt.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>인생 영수증</strong><span class="toy-say">오늘 한 일을 적으면 줄마다 쓸모 값을 매겨 문방구 영수증으로 뽑아 줘요. 장난이에요.</span></span>
