@@ -1720,3 +1720,38 @@ All apps
 ## apps.048
 Beta
 
+## spacethief/index.001
+Space Thief Support
+
+## spacethief/index.002
+How to use Space Thief, a free Mac menu bar app, and how to reach us.
+
+## spacethief/index.003
+Space Thief Support
+
+## spacethief/privacy.001
+Space Thief Privacy Policy
+
+## spacethief/privacy.002
+Space Thief collects no personal data.
+
+## spacethief/privacy.003
+Space Thief=/spacethief/, Privacy Policy
+
+## sticker-maker/privacy.001
+Sticker Maker Privacy Policy
+
+## sticker-maker/privacy.002
+Sticker Maker collects no personal data.
+
+## sticker-maker/privacy.003
+Sticker Maker=/sticker-maker/, Privacy Policy
+
+## day-planner/privacy.001
+Day on One Page Privacy Policy
+
+## day-planner/privacy.002
+Day on One Page collects no personal data.
+
+## day-planner/privacy.003
+Day on One Page=/day-planner/, Privacy Policy
