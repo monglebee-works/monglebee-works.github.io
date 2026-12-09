@@ -54,7 +54,8 @@
     for (let i = 0; i < 48; i++) { const [x, y, w, h] = zones[i % zones.length], z = i % 5 ? 6 : 12; c.fillStyle = col[i % col.length]; c.fillRect(x + Math.floor(rnd() * Math.max(1, w - z)), y + Math.floor(rnd() * Math.max(1, h - z)), z, z); }
   }
 
-  // o: { en, title, kicker, value, sub?, pair?: [왼쪽 이름, 왼쪽 글, 오른쪽 이름, 오른쪽 글, 가운데 글], url, date }
+  // o: { en, title, kicker, value, sub?, pair?: [왼쪽 이름, 왼쪽 글, 오른쪽 이름, 오른쪽 글, 가운데 글], ink?: {strokes, w, h}, subGap?: 숫자, url, date }
+  // ink(내 글씨 운세만): 사용자가 쓴 획(0~1 비율 좌표 [x, y, 굵기px])과 쓴 칸 크기. 있으면 기록 칸 왼쪽에 작은 글씨 칸을 그리고 글은 오른쪽에 둔다. 기기 안에서만 그린다.
   function paint(canvas, o) {
     const c = canvas.getContext('2d'), col = n => css(n);
     const night = col('night'), night2 = col('night-2'), night3 = col('night-3'), paper = col('paper'),
@@ -78,7 +79,17 @@
     // 기록 칸
     const bottom = 860; panel(c, X, top, R - X, bottom - top, night2, night3, accent);
     c.textAlign = 'center'; c.fillStyle = pink; c.font = body(40); c.fillText(o.kicker, 540, top + 80);
-    let y0 = top + 120, y1 = bottom - (o.sub ? 90 : 40);
+    let y0 = top + 120, y1 = bottom - (o.sub ? (o.subGap || 90) : 40);   // subGap: 마지막 줄과 아래 소개 줄 사이 간격(기본 90)
+    const ink = o.ink && o.ink.strokes.length ? o.ink : null, IX = X + 40, IW = 340;
+    if (ink) {   // 글씨 칸
+      const bh = y1 - y0; c.fillStyle = night3; c.fillRect(IX, y0, IW, bh); c.fillStyle = night; c.fillRect(IX + 4, y0 + 4, IW - 8, bh - 8);
+      const a = ink.w / ink.h, dw = Math.min(IW - 40, (bh - 40) * a), dh = dw / a, ox = IX + (IW - dw) / 2, oy = y0 + (bh - dh) / 2, k = dw / ink.w;
+      c.strokeStyle = c.fillStyle = paper; c.lineCap = c.lineJoin = 'round';
+      for (const st of ink.strokes) {
+        if (st.length === 1) { c.beginPath(); c.arc(ox + st[0][0] * dw, oy + st[0][1] * dh, Math.max(4, st[0][2] * k) / 2, 0, 7); c.fill(); continue; }
+        for (let i = 1; i < st.length; i++) { c.lineWidth = Math.max(4, st[i][2] * k); c.beginPath(); c.moveTo(ox + st[i - 1][0] * dw, oy + st[i - 1][1] * dh); c.lineTo(ox + st[i][0] * dw, oy + st[i][1] * dh); c.stroke(); }
+      }
+    }
     if (o.pair) {
       const bw = 380, by = y0, bh = 190;
       [[X + 40, o.pair[0], o.pair[1]], [R - 40 - bw, o.pair[2], o.pair[3]]].forEach(([bx, label, text]) => {
@@ -90,9 +101,9 @@
       y0 = by + bh + 20;
     }
     c.fillStyle = honey; const room = y1 - y0;
-    const [vs, vl] = fit(c, o.value, disp, o.pair ? 64 : 120, 44, R - X - 100, 0, room);
+    const vx = ink ? (IX + IW + 24 + R - 40) / 2 : 540, [vs, vl] = fit(c, o.value, disp, o.pair ? 64 : 120, 44, ink ? R - 40 - (IX + IW + 24) - 10 : R - X - 100, 0, room);
     const vh = Math.round(vs * 1.25), vy = y0 + (room - vh * vl.length) / 2 + vs * 0.95;
-    vl.forEach((t, i) => c.fillText(t, 540, vy + i * vh));
+    vl.forEach((t, i) => c.fillText(t, vx, vy + i * vh));
     if (o.sub) { c.fillStyle = tin; c.font = body(39); lines(c, o.sub, R - X - 80).slice(0, 1).forEach(t => c.fillText(t, 540, bottom - 50)); }
 
     // 바닥: 날짜·놀이터 이름·주소·한 줄 소개, 오른쪽 아래에 꿀단지 소장

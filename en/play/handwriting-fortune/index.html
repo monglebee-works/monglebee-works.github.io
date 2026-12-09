@@ -284,7 +284,8 @@
     paint();
   }
   const paint = () => mgCard.draw(card, {
-    en, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun,
+    en, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun, subGap: 120,
+    ink: strokes.length ? { strokes, w: pad.clientWidth, h: pad.clientHeight } : null,   // 저장·공유할 때 쓴 획만 카드 안에 그린다(기기 안에서만)
     url: 'monglebee-works.github.io/en/play', date: dateText()
   });
   go.addEventListener('click', () => { if (strokes.length) show(); });
