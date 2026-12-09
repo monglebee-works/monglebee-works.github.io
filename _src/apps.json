@@ -568,6 +568,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-agree-button",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/agree-button/",
+   "pic": "/img/play-agree-button.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "절대 못 누르는 「동의합니다」 단추 첫 화면",
+    "en": "The “I Agree” Button You Can Never Press start screen"
+   },
+   "name": {
+    "ko": "절대 못 누르는 「동의합니다」 단추",
+    "en": "The “I Agree” Button You Can Never Press"
+   },
+   "one": {
+    "ko": "누르려 하면 단추가 도망가고 약관이 애원해요. 장난 약관이에요.",
+    "en": "The button runs away and the terms beg. A joke contract."
+   },
+   "get": {
+    "url": "/play/agree-button/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }
