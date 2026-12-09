@@ -31,7 +31,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 .h-hour{stroke:var(--paper);stroke-width:5}.h-min{stroke:var(--sky);stroke-width:3.4}.h-sec{stroke:var(--pink);stroke-width:1.6}
 .pin{fill:var(--gold)}
 .readout{text-align:center;font:700 clamp(30px,9vw,40px)/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--gold2);margin:6px 0 2px;letter-spacing:.02em}
-.press{border:0;border-radius:13px;width:100%;padding:14px;margin-top:8px;background:var(--gold);color:var(--night-2);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--night-3);touch-action:manipulation}
+.press{border:0;border-radius:13px;width:100%;min-height:48px;padding:14px;margin-top:8px;background:var(--gold);color:var(--night-2);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--night-3);touch-action:manipulation}
 .press:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night-3)}
 .result{text-align:center;min-height:57px;padding:10px 4px 7px;color:var(--muted);font-size:14px;line-height:1.5}
 .result strong{color:var(--gold2);font-size:19px;display:block;margin-bottom:2px}
@@ -39,12 +39,27 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 .card-kicker{color:var(--pink);font-size:14px;letter-spacing:.15em;margin:0 0 6px}
 .card-record{font:700 22px/1.35 var(--serif);margin:0 0 10px}
 .card-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;gap:8px}
-.share{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;background:var(--gold);color:var(--night-2);font-weight:700;font-size:14px;cursor:pointer}
+.share{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;padding:12px;background:var(--gold);color:var(--night-2);font-weight:700;font-size:14px;cursor:pointer}
 .tiny{margin-top:auto;text-align:center;padding:13px 0 0;color:var(--muted);font-size:14px}
 .tiny a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .press:focus-visible,.lang:focus-visible,.share:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
 @media(max-width:360px){.shell{padding-inline:15px}.card-record{font-size:19px}}
+.clock-col{display:contents}
+.top>a{display:none}   /* 숨은 브랜드 글자뿐인 빈 링크가 탭에 걸리지 않게 */
+@media(min-width:1024px){
+  body.toy-wide .shell{grid-template-rows:repeat(7,auto) minmax(0,1fr)}
+  body.toy-wide .shell>.clock-col{display:flex;flex-direction:column;justify-content:center;grid-column:2;grid-row:1/9}
+  body.toy-wide main.shell>:is(.press,.result,.card,.share){grid-column:1}
+  body.toy-wide .shell>.share{align-self:start}
+  body.toy-wide .shell>.press{margin-top:14px}
+  body.toy-wide .dial{width:min(100%,440px)}
+  body.toy-wide .readout{font-size:52px;margin-top:14px}
+  body.toy-wide .result{min-height:70px;font-size:16px;text-align:left;padding-inline:0}
+  body.toy-wide .result strong{font-size:22px}
+  body.toy-wide .card{margin-top:6px}
+  body.toy-wide .card-foot{flex-wrap:wrap;row-gap:4px;column-gap:14px}
+}
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
@@ -53,7 +68,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/backward-clock/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/backward-clock/">
 </head>
-<body class="toy-page">
+<body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-head">
@@ -88,10 +103,10 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <p class="eyebrow" id="eyebrow">숫자도 바늘도 거꾸로</p>
 <h1 class="title" data-ko="거꾸로 가는 시계" data-en="The Backward Clock">거꾸로 가는 시계</h1>
 <p class="intro" id="intro">숫자가 반대로 놓여 있고 바늘도 거꾸로 돌아요.<br>그래도 시각은 지금 시각 그대로 읽혀요.</p>
-<div class="clock-stage"><svg class="dial" id="dial" viewBox="-100 -100 200 200" role="img" aria-label="시계"><circle class="face" r="96"/><g id="ticks"></g><g id="nums"></g><line class="hand h-hour" id="hHour" x1="0" y1="6" x2="0" y2="-48"/><line class="hand h-min" id="hMin" x1="0" y1="8" x2="0" y2="-70"/><line class="hand h-sec" id="hSec" x1="0" y1="12" x2="0" y2="-80"/><circle class="pin" r="4.5"/></svg></div>
-<p class="readout" id="readout" aria-hidden="true">--:--:--</p>
+<div class="clock-col"><div class="clock-stage"><svg class="dial" id="dial" viewBox="-100 -100 200 200" role="img" aria-label="시계"><circle class="face" r="96"/><g id="ticks"></g><g id="nums"></g><line class="hand h-hour" id="hHour" x1="0" y1="6" x2="0" y2="-48"/><line class="hand h-min" id="hMin" x1="0" y1="8" x2="0" y2="-70"/><line class="hand h-sec" id="hSec" x1="0" y1="12" x2="0" y2="-80"/><circle class="pin" r="4.5"/></svg></div>
+<p class="readout" id="readout" aria-hidden="true">--:--:--</p></div>
 <button class="press" id="press" type="button" data-ko="시계 뒤집기" data-en="Flip the clock">시계 뒤집기</button>
-<div class="result" id="result" aria-live="polite"></div>
+<div class="result" id="result"></div>
 <section class="card" aria-label="기록 카드"><p class="card-kicker" id="kicker">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">기록 카드 저장·공유</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
@@ -217,10 +232,36 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
   }
   function render() { applyLang(); buildDial(); lastSec = -1; const d = new Date(); hands(d); text(d); drawCard(); }
 
+  // 기록 카드 안쪽: 화면 숫자판과 같은 시계를 그대로 그린다(숫자 방향·바늘 방향·시각이 화면과 같다). 왼쪽 시계, 오른쪽 글.
+  function dialCard(c, g, o, d) {
+    const { X, R, top, bottom, col, fit, lines, disp, body } = g, w = R - X, h = bottom - top, k = dir();
+    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
+    c.fillStyle = col('night-3'); c.fillRect(X, top, w, h);
+    c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
+    const r = 185, cx = X + 40 + r, cy = top + h / 2, u = r / 96, pol = (deg, rr) => [rr * Math.sin(deg * Math.PI / 180), -rr * Math.cos(deg * Math.PI / 180)];
+    c.save(); c.translate(cx, cy); c.scale(u, u); c.lineCap = 'round';
+    c.beginPath(); c.arc(0, 0, 96, 0, 7); c.fillStyle = col('night'); c.fill(); c.strokeStyle = col('honey'); c.lineWidth = 3; c.stroke();
+    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = pol(i * 6, big ? 80 : 86), [x2, y2] = pol(i * 6, 92); c.strokeStyle = col(big ? 'honey' : 'tin'); c.lineWidth = big ? 2.4 : 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    c.fillStyle = col('paper'); c.font = disp(20); c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let n = 1; n <= 12; n++) { const [x, y] = pol(k * n * 30, 63); c.fillText(String(n), x, y); }
+    const h0 = d.getHours() % 12, m0 = d.getMinutes(), s0 = d.getSeconds();
+    [[k * (h0 * 30 + m0 * 0.5), 6, 48, 'paper', 5], [k * (m0 * 6 + s0 * 0.1), 8, 70, 'sky', 3.4], [k * s0 * 6, 12, 80, 'pink', 1.6]].forEach(([deg, back, len, name, lw]) => {
+      c.save(); c.rotate(deg * Math.PI / 180); c.strokeStyle = col(name); c.lineWidth = lw; c.beginPath(); c.moveTo(0, back); c.lineTo(0, -len); c.stroke(); c.restore();
+    });
+    c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fillStyle = col('honey'); c.fill(); c.restore();
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    const tx = cx + r + 50, tw = R - 36 - tx, kk = fit(c, o.kicker, body, 40, 39, tw, 2), kl = kk[1];
+    const [vs, vl] = fit(c, o.value, disp, 88, 52, tw, 1), sl = (c.font = body(39), o.sub.split(/(?<=,)\s*/).flatMap(t => lines(c, t, tw)));   // 쉼표에서 먼저 끊어 한 낱말만 덜렁 남지 않게
+    const kh = kl.length * 50, vh = vs * 1.25, sh = sl.length * 50, blockH = kh + 24 + vh + 24 + sh;
+    let y = cy - blockH / 2;
+    c.fillStyle = col('pink'); c.font = body(39); kl.forEach((t, i) => c.fillText(t, tx, y + 40 + i * 50)); y += kh + 24;
+    c.fillStyle = col('honey'); c.font = disp(vs); c.fillText(vl[0], tx, y + vs * 0.95); y += vh + 24;
+    c.fillStyle = col('tin'); c.font = body(39); sl.forEach((t, i) => c.fillText(t, tx, y + 36 + i * 50));
+  }
   function drawCard() {
     const en = state.lang === 'en', d = new Date();
     return mgCard.draw(canvas, {
-      en, title: en ? 'The Backward Clock' : '거꾸로 가는 시계',
+      en, inner: (c, g, o) => dialCard(c, g, o, d), title: en ? 'The Backward Clock' : '거꾸로 가는 시계',
       kicker: copy().kicker,
       value: hm(d), sub: copy().sub,
       url: 'monglebee-works.github.io/play', date: dateText()

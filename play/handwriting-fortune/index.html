@@ -31,10 +31,10 @@
 .btn-clear{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
 .btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
 .btn-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
-.btn-go:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
-.skip-write{background:none;border:0;color:var(--tin);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;text-align:left}
+.btn-go:disabled,.btn-share:disabled{background:var(--night-3);color:var(--tin);cursor:default;box-shadow:none}
+.skip-write{background:none;border:0;color:var(--tin);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;min-height:44px;text-align:left}
 .result{margin-top:10px;border:2px solid var(--night-3);background:var(--night-3);padding:14px 15px;min-height:130px;box-shadow:4px 4px 0 var(--sky)}
-.result .kick{color:var(--pink);font:14px var(--font-pixel);margin:0 0 6px}
+.result .kick{color:var(--sky);font:14px var(--font-pixel);margin:0 0 6px}
 .result .line{font:800 clamp(20px,5.6vw,25px)/1.4 var(--font-display);color:var(--honey);margin:0 0 10px;overflow-wrap:anywhere}
 .result .meta{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--paper);margin:0 0 4px}
 .result .chip{display:inline-block;width:18px;height:18px;border:2px solid var(--night-2);flex:none}
@@ -43,9 +43,19 @@
 .hankan{margin-top:16px;border:2px solid var(--night-3);background:var(--night-2);padding:13px 14px}
 .hankan h2{font:800 18px/1.35 var(--font-display);color:var(--paper);margin:0 0 5px}
 .hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0 0 10px}
-.hankan a.go{display:inline-block;background:var(--mint);color:var(--night-2);font-weight:800;font-size:15px;padding:10px 14px;text-decoration:none;box-shadow:0 3px 0 var(--night-3)}
+.hankan a.go{display:inline-flex;align-items:center;min-height:44px;background:var(--mint);color:var(--night-2);font-weight:800;font-size:15px;padding:10px 14px;text-decoration:none;box-shadow:0 3px 0 var(--night-3)}
 .tiny{margin-top:18px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}
+.io{display:contents}
+@media(min-width:1024px){
+  body.toy-wide .shell{grid-template-rows:repeat(6,auto) minmax(0,1fr)}
+  body.toy-wide .shell>.io{display:block;grid-column:2;grid-row:1/8}
+  body.toy-wide .shell>.hankan{grid-column:1;grid-row:7;align-self:start;margin-top:20px}
+  body.toy-wide #pad{height:320px}
+  body.toy-wide .shell>.intro{font-size:18px}
+  body.toy-wide .result{padding:18px 20px;min-height:170px}
+  body.toy-wide .result .line{font-size:clamp(24px,2.4vw,30px)}
+}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
@@ -55,7 +65,7 @@
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/handwriting-fortune/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/handwriting-fortune/">
 </head>
-<body class="toy-page">
+<body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-head">
@@ -91,11 +101,13 @@
 <h1 class="title" data-ko="내 글씨 운세" data-en="My Handwriting Fortune">내 글씨 운세</h1>
 <p class="intro" data-ko="이름이나 좋아하는 말을 손가락이나 펜슬로 써 보세요. 쓰고 나면 운세 한 장을 뽑아 드려요." data-en="Write your name or a favorite phrase with a finger or a pencil. Then draw one fortune slip.">이름이나 좋아하는 말을 손가락이나 펜슬로 써 보세요. 쓰고 나면 운세 한 장을 뽑아 드려요.</p>
 <div class="fun" role="note"><strong data-ko="재미용 무작위 (글씨를 분석하지 않아요)" data-en="Just for fun: random (no handwriting analysis)">재미용 무작위 (글씨를 분석하지 않아요)</strong><span data-ko="운세는 글씨와 상관없이 무작위로 뽑아요. 쓴 글씨는 이 기기 안에서만 그려지고 어디로도 보내지 않아요." data-en="The fortune is picked at random, whatever you write. Your writing is drawn only on this device and is never sent anywhere.">운세는 글씨와 상관없이 무작위로 뽑아요. 쓴 글씨는 이 기기 안에서만 그려지고 어디로도 보내지 않아요.</span></div>
+<div class="io">
 <div class="pad-wrap" id="padWrap"><canvas id="pad" role="img" aria-label="글씨를 쓰는 칸"></canvas><div class="pad-hint" id="hint" aria-hidden="true" data-ko="여기에 글씨를 써 보세요" data-en="Write here">여기에 글씨를 써 보세요</div></div>
 <div class="row"><button class="btn-clear" id="clear" type="button" data-ko="지우기" data-en="Clear">지우기</button><button class="btn-go" id="go" type="button" disabled data-ko="운세 보기" data-en="Show my fortune">운세 보기</button></div>
 <button class="skip-write" id="skip" type="button" data-ko="글씨를 쓰기 어려우면 그냥 뽑기" data-en="Can’t write right now? Just draw one">글씨를 쓰기 어려우면 그냥 뽑기</button>
 <div class="result" id="result" aria-live="polite"><p class="kick" data-ko="아직 뽑지 않았어요" data-en="NOT DRAWN YET">아직 뽑지 않았어요</p><p class="meta" data-ko="글씨를 쓰고 「운세 보기」를 눌러 보세요." data-en="Write something, then press “Show my fortune”.">글씨를 쓰고 「운세 보기」를 눌러 보세요.</p></div>
 <button class="btn-share" id="share" type="button" disabled data-ko="운세 카드 저장·공유" data-en="Save or share my card">운세 카드 저장·공유</button>
+</div>
 <section class="hankan" aria-labelledby="hk">
 <h2 id="hk" data-ko="진짜 손글씨 연습은 한칸 문방구에서" data-en="For real handwriting practice, try Hankan">진짜 손글씨 연습은 한칸 문방구에서</h2>
 <p data-ko="한칸 문방구는 한글 손글씨를 한 칸씩 연습하는 아이패드 앱이에요. 지금은 테스트플라이트 베타라서 앱스토어에는 아직 없어요." data-en="Hankan is an iPad app for practicing Hangul handwriting one square at a time. It is in a TestFlight beta, so it is not on the App Store yet.">한칸 문방구는 한글 손글씨를 한 칸씩 연습하는 아이패드 앱이에요. 지금은 테스트플라이트 베타라서 앱스토어에는 아직 없어요.</p>
@@ -283,8 +295,38 @@
     share.disabled = false;
     paint();
   }
+  // 기록 카드 안쪽: 운세 쪽지 한 장. 화면 결과와 같은 운세 한 줄·행운의 색·한 줄 처방을 담고, 쓴 글씨가 있으면 쪽지 왼쪽 칸에 그린다(기기 안에서만).
+  function slip(c, g, o) {
+    const { X, R, top, bottom, col, fit, lines, disp, body } = g, w = R - X, h = bottom - top, ix = X + 50, iw = w - 100;
+    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
+    c.fillStyle = col('night-2'); c.fillRect(X, top, w, h);
+    c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
+    c.fillStyle = col('pink'); c.fillRect(X + 6, top + 6, w - 12, 76);
+    c.textAlign = 'center'; c.fillStyle = col('night-2'); c.font = body(39); c.fillText(T.slip, 540, top + 58);
+    c.fillStyle = col('ink-soft'); c.textAlign = 'left'; c.font = body(39);
+    const rows = fortune ? [`${T.color}: ${fortune.color[0]}`, `${T.tip}: ${fortune.tip}`] : [], bl = [];
+    rows.forEach((t, i) => lines(c, t, iw - (i ? 0 : 56)).forEach(l => bl.push([i, l])));
+    const note = lines(c, o.sub, iw)[0], bh = (bl.length + 1) * 48 + 20;
+    const ink = o.ink && o.ink.strokes.length ? o.ink : null, top2 = top + 76 + 14, room = h - 76 - 14 - bh - 30, tx0 = ink ? ix + 250 : ix, tw = ink ? iw - 250 : iw;
+    if (ink) {
+      c.fillStyle = col('night'); c.fillRect(ix, top2, 230, room); c.strokeStyle = col('night-3'); c.lineWidth = 4; c.strokeRect(ix, top2, 230, room);
+      const a = ink.w / ink.h, dw = Math.min(190, (room - 30) * a), dh = dw / a, ox = ix + (230 - dw) / 2, oy = top2 + (room - dh) / 2, k = dw / ink.w;
+      c.strokeStyle = c.fillStyle = col('paper'); c.lineCap = c.lineJoin = 'round';
+      for (const st of ink.strokes) {
+        if (st.length === 1) { c.beginPath(); c.arc(ox + st[0][0] * dw, oy + st[0][1] * dh, Math.max(4, st[0][2] * k) / 2, 0, 7); c.fill(); continue; }
+        for (let i = 1; i < st.length; i++) { c.lineWidth = Math.max(4, st[i][2] * k); c.beginPath(); c.moveTo(ox + st[i - 1][0] * dw, oy + st[i - 1][1] * dh); c.lineTo(ox + st[i][0] * dw, oy + st[i][1] * dh); c.stroke(); }
+      }
+    }
+    c.textAlign = 'center'; c.fillStyle = col('ink');
+    const [s, l] = fit(c, o.value, disp, 64, 44, tw, 0, room), vh = Math.round(s * 1.25);
+    l.forEach((t, i) => c.fillText(t, tx0 + tw / 2, top2 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
+    c.strokeStyle = col('tin'); c.lineWidth = 3; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(ix, top + h - bh - 8); c.lineTo(ix + iw, top + h - bh - 8); c.stroke(); c.setLineDash([]);
+    c.textAlign = 'left'; let y = top + h - bh + 40;
+    bl.forEach(([i, t], n) => { c.fillStyle = col('ink-soft'); c.font = body(39); if (i === 0 && !bl[n - 1]) { c.fillStyle = col(fortune.color[1]); c.fillRect(ix, y - 30, 38, 38); c.strokeStyle = col('ink'); c.lineWidth = 3; c.strokeRect(ix, y - 30, 38, 38); c.fillStyle = col('ink-soft'); c.fillText(t, ix + 56, y); } else c.fillText(t, ix, y); y += 48; });
+    c.fillStyle = col('ink-soft'); c.fillText(note, ix, y);
+  }
   const paint = () => mgCard.draw(card, {
-    en, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun, subGap: 120,
+    en, inner: slip, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun, subGap: 120,
     ink: strokes.length ? { strokes, w: pad.clientWidth, h: pad.clientHeight } : null,   // 저장·공유할 때 쓴 획만 카드 안에 그린다(기기 안에서만)
     url: 'monglebee-works.github.io/play', date: dateText()
   });
