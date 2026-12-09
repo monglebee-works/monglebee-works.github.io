@@ -2071,3 +2071,6 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 <span class="toy-icon"><img class="px" src="/img/px/play-silly-award.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>오늘의 엉뚱 상장</strong><span class="toy-say">이름을 적으면 엉뚱한 부문의 장난 상장 한 장이 나와요.</span></span>
 ## play.023
 <span class="toy-icon"><img class="px" src="/img/px/play-slowest-loading.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>세상에서 가장 느린 로딩</strong><span class="toy-say">99%에서 멈춘 막대를 보며 얼마나 버티는지 재요. 핑계 40가지를 모아 보세요.</span></span>
+
+## play.024
+<span class="toy-icon"><img class="px" src="/img/px/play-sigh-meter.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>한숨 측정기</strong><span class="toy-say">화면을 꾹 누른 만큼이 한숨 길이. 손을 떼면 등급 도장이 찍혀요.</span></span>

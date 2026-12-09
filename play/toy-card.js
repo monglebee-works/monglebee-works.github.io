@@ -9,6 +9,7 @@
   const ACCENT = { useless: 'honey', coin: 'honey', hold: 'sky', thumb: 'sky', praise: 'pink', once: 'pink', words: 'mint', 'backward-clock': 'sky', 'handwriting-fortune': 'sky', 'resolution-expiry': 'honey' }; // /play/ 목록 그림자 색과 같게
   ACCENT['agree-button'] = 'mint';
   ACCENT['silly-award'] = 'honey';
+  ACCENT['sigh-meter'] = 'sky';
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
   const toy = (location.pathname.match(/play\/([^/]+)/) || [])[1];
