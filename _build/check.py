@@ -34,7 +34,7 @@ def hangul_left(src):
 
 
 pages = sorted(p for p in ROOT.rglob("*.html")
-               if not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts) and not p.name.startswith("google"))
+               if not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts) and not p.name.startswith(("google", "naver")))
 bad, allsrc = 0, ""
 print("| 페이지 | 로고→홈 | 머리글·바닥글 | 언어 메뉴·hreflang | 깨진 안쪽 링크 | 남은 열쇠·한글 |\n|---|---|---|---|---|---|")
 for p in pages:
