@@ -2103,3 +2103,9 @@ The “I Agree” Button You Can Never Press
 
 ## toys.silly-award
 Today’s Silly Award
+
+## play.025
+<span class="toy-icon"><img class="px" src="/img/px/play-life-receipt.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Life Receipt</strong><span class="toy-say">Type what you did today and get a stationery-shop receipt with a joke price on every line.</span></span>
+
+## toys.life-receipt
+Life Receipt

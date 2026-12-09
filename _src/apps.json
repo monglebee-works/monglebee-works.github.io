@@ -638,6 +638,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-life-receipt",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/life-receipt/",
+   "pic": "/img/play-life-receipt.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "인생 영수증 첫 화면",
+    "en": "Life Receipt start screen"
+   },
+   "name": {
+    "ko": "인생 영수증",
+    "en": "Life Receipt"
+   },
+   "one": {
+    "ko": "오늘 한 일을 적으면 줄마다 쓸모 값을 매겨 문방구 영수증으로 뽑아 줘요. 장난이에요.",
+    "en": "Type what you did today and get a stationery-shop receipt with a joke price on every line."
+   },
+   "get": {
+    "url": "/play/life-receipt/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }
