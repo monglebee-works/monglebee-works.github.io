@@ -1816,3 +1816,185 @@ The Monglebee Works playground: a shelf of the world’s most useless apps. No i
 ## play.016
 Playground
 
+## diskone.037
+<a href="/diskone/help/before-recovery/">What to do before recovery when a disk is reported as at risk</a>
+
+## diskone/help.039
+When a disk is reported as at risk
+
+## diskone/help/before-recovery.001
+What to Do, and Not Do, Before Recovery When a Disk Is Reported as at Risk | Monglebee Works
+
+## diskone/help/before-recovery.002
+What to Do, and Not Do, Before Recovery When a Disk Is Reported as at Risk
+
+## diskone/help/before-recovery.003
+It is easy to panic when a disk health check shows “At risk.”<br>The most important thing now is not to rush.<br>Handling it the wrong way can cost you the data that is still there.<br>Before recovery, please move calmly in the order below.
+
+## diskone/help/before-recovery.004
+<strong>If you hear odd noises or the disk keeps cutting out, do not copy anything. Turn the power off right away.</strong>
+
+## diskone/help/before-recovery.005
+1. Three things to do first
+
+## diskone/help/before-recovery.006
+Check for noises and dropouts, and turn the power off if anything is wrong
+
+## diskone/help/before-recovery.007
+A hard disk may make ticking or scraping noises.
+
+## diskone/help/before-recovery.008
+With both hard disks and SSDs, the screen may freeze often, or the connection or copying may keep cutting out.
+
+## diskone/help/before-recovery.009
+If you see these signs, do not copy anything. Turn the power off right away.
+
+## diskone/help/before-recovery.010
+Keeping it on and using it can make the damage worse.
+
+## diskone/help/before-recovery.011
+Stop saving new files
+
+## diskone/help/before-recovery.012
+Even if nothing seems wrong, do not save new files to that disk.
+
+## diskone/help/before-recovery.013
+It is also better to stop downloading files or installing apps.
+
+## diskone/help/before-recovery.014
+New data can overwrite the data that is still there.
+
+## diskone/help/before-recovery.015
+Copy important files only when there are no noises or dropouts
+
+## diskone/help/before-recovery.016
+Copy only when there are no noises or dropouts and the disk can still be read.
+
+## diskone/help/before-recovery.017
+Before that, first check whether you already have a backup, such as Time Machine.
+
+## diskone/help/before-recovery.018
+If there is data you need to move, copy the things you really need first, such as photos and documents.
+
+## diskone/help/before-recovery.019
+You must move it to a different storage device, such as an external disk.
+
+## diskone/help/before-recovery.020
+2. What not to do
+
+## diskone/help/before-recovery.021
+The following actions can make recovery harder, so avoid them.
+
+## diskone/help/before-recovery.022
+Overwriting
+
+## diskone/help/before-recovery.023
+Do not save a new file with the same name or in the same place. On a hard disk, once new data is written where a file was deleted, it becomes hard to bring back. On an SSD, deleted files are often hard to bring back to begin with, and writing new data changes what was left, making recovery even harder.
+
+## diskone/help/before-recovery.024
+Formatting
+
+## diskone/help/before-recovery.025
+Even if your Mac offers to initialize or format the disk, do not click it. Formatting can make recovery difficult or impossible.
+
+## diskone/help/before-recovery.026
+Running the DiskOne speed test again on an at-risk disk
+
+## diskone/help/before-recovery.027
+Do not run the DiskOne speed test again on a disk that was judged at risk. The speed test actually writes test data to the disk, so it can put a strain on a weakened disk or overwrite existing data.
+
+## diskone/help/before-recovery.028
+Running Disk Utility First Aid again and again
+
+## diskone/help/before-recovery.029
+Do not run First Aid in Disk Utility several times. Running it repeatedly on a weakened disk can put a strain on it. Do not click “Restore” on the same screen either, because it overwrites the contents of the disk.
+
+## diskone/help/before-recovery.030
+Installing a recovery program on the same disk
+
+## diskone/help/before-recovery.031
+Do not install a recovery app right onto the disk you are trying to save. The installation can overwrite existing data.
+
+## diskone/help/before-recovery.032
+Taking it apart or shaking it
+
+## diskone/help/before-recovery.033
+Do not open the disk or the Mac yourself. If a hard disk is making noise, shaking or tapping it can damage its parts further.
+
+## diskone/help/before-recovery.034
+3. Order of backup
+
+## diskone/help/before-recovery.035
+When there are no noises or dropouts and the disk is still working, move your data carefully, in order.
+
+## diskone/help/before-recovery.036
+Start with the most important data, in small batches
+
+## diskone/help/before-recovery.037
+Copying a whole folder at once can strain the disk. Start with data you cannot get again, and move it in small batches.
+
+## diskone/help/before-recovery.038
+Open the copied files to check them
+
+## diskone/help/before-recovery.039
+Do not move on just because copying has finished. Open the files on the disk you copied to and make sure they open properly. If a file will not open, it is safer to stop using the original disk.
+
+## diskone/help/before-recovery.040
+4. What to look for in a professional service
+
+## diskone/help/before-recovery.041
+If it is hard to move the data yourself, or there are odd noises or dropouts, you need to find a professional service.<br>Before handing it over, check these five things first.
+
+## diskone/help/before-recovery.042
+Free diagnosis, and a quote first
+
+## diskone/help/before-recovery.043
+Ask whether checking the condition costs money. Before work starts, you should be told the expected cost and the scope of work.
+
+## diskone/help/before-recovery.044
+Charges if recovery fails
+
+## diskone/help/before-recovery.045
+Check whether you are charged even if your data cannot be saved. It is good to know in advance how the cost changes depending on the result.
+
+## diskone/help/before-recovery.046
+Confidentiality of your data
+
+## diskone/help/before-recovery.047
+Make sure personal photos and important documents will not leak out. Check the confidentiality agreement and how your data is deleted after the work.
+
+## diskone/help/before-recovery.048
+Clean room
+
+## diskone/help/before-recovery.049
+Work that opens up the inside of a hard disk may need a clean room that keeps dust out. Check whether the service has this kind of facility and does the work itself.
+
+## diskone/help/before-recovery.050
+Experience with each type of disk
+
+## diskone/help/before-recovery.051
+How a disk is handled differs among hard disks, SSDs, and the Mac’s built-in storage. A Mac’s built-in storage often cannot be taken out separately, so you may have to hand over the whole Mac. Ask whether they have experience with the same type as your disk.
+
+## diskone/help/before-recovery.052
+5. What DiskOne does and does not do
+
+## diskone/help/before-recovery.053
+DiskOne is a disk health-check app for Mac.<br>It only offers health checking and speed testing, and has no repair or recovery features.
+
+## diskone/help/before-recovery.054
+What it does
+
+## diskone/help/before-recovery.055
+Reading the health data (remaining life and hours of use; the life figure is for NVMe SSDs only) is read-only, and the speed test writes test data and then deletes it (for example, a 100GB test).
+
+## diskone/help/before-recovery.056
+What it does not do
+
+## diskone/help/before-recovery.057
+It does not repair disks or recover deleted files.
+
+## diskone/help/before-recovery.058
+It is easy to panic when a disk health check shows “At risk.” The most important thing now is not to rush.
+
+## diskone/help/before-recovery.059
+DiskOne=/diskone/, Help=/diskone/help/, Before recovery

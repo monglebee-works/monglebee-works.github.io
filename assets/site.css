@@ -532,3 +532,30 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   .toy-spark { display: none; }
   .play-hero .buddy, .toy:hover .toy-icon { animation: none; }
 }
+
+/* ── 디스크원 도움말: 복구 전 할 일 (/diskone/help/before-recovery/) ───────────────────────── */
+.recover .band-head { margin-bottom: var(--s5); }
+.recover-alert { margin-bottom: var(--s6); border: var(--line); border-left: 8px solid var(--pink); background: var(--paper-2); box-shadow: var(--shadow); border-radius: 0 var(--radius) var(--radius) 0; padding: var(--s4) var(--s5); font-size: var(--text-lg); }
+.step-cards { list-style: none; counter-reset: sc; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.step-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.step-cards li { counter-increment: sc; background: var(--paper-2); border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow-ink); padding: var(--s5); }
+.step-cards li::before { content: counter(sc); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s3); background: var(--honey); border: var(--line); border-radius: var(--radius); font-family: var(--font-pixel); }
+.step-cards h3 { font-size: var(--text-lg); margin-bottom: var(--s3); }
+.step-cards p + p { margin-top: var(--s2); }
+.no-list { list-style: none; display: grid; gap: var(--s3); }
+.no-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s3); background: var(--paper); border: var(--line); border-radius: var(--radius); padding: var(--s4); }
+.no-list li::before { content: "✕"; grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; background: var(--pink); border: var(--line); border-radius: var(--radius); font-family: var(--font-pixel); }
+.no-list strong { font-family: var(--font-display); font-size: var(--text-md); }
+.backup-head { margin-top: var(--s8); }
+.check-list { display: grid; gap: var(--s3); }
+.check-list details { background: var(--paper-2); border: var(--line); border-radius: var(--radius); }
+.check-list summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; padding: var(--s2) var(--s4); font-weight: 700; }
+.check-list details[open] summary { border-bottom: 2px solid var(--tin); }
+.check-list details p { padding: var(--s3) var(--s4); }
+.does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.does > div { border: var(--line); border-radius: var(--radius); padding: var(--s5); }
+.does-yes { background: var(--sky); }
+.does-no { background: var(--paper); }
+.does h3 { font-size: var(--text-lg); margin-bottom: var(--s2); }
+@media (max-width: 899px) { .step-cards, .step-cards.two, .does { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .recover .band, .band.recover { padding-block: var(--s7); } .recover-alert { font-size: var(--text-md); } }
