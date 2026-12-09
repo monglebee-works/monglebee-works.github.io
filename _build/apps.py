@@ -88,7 +88,7 @@ def card(a, lang, d, today):
 
 
 def featured(apps, lang, d, today):
-    cand = [a for a in apps if a["status"] == "out" and a.get("free") and a.get("released")]
+    cand = [a for a in apps if a["status"] == "out" and a.get("free") and a.get("released") and not a.get("toy")]
     if not cand:
         return ""
     a = max(cand, key=lambda x: x["released"])
@@ -109,7 +109,8 @@ JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button')
 
 
 def grid(apps, lang, d, today):
-    order = [a for a in apps if a["status"] == "out"] + [a for a in apps if a["status"] == "beta"] + [a for a in apps if a["status"] == "soon"]
+    real = [a for a in apps if not a.get("toy")]  # 진짜 앱 먼저, 웹 장난감(toy)은 맨 뒤
+    order = [a for st in ("out", "beta", "soon") for a in real if a["status"] == st] + [a for a in apps if a.get("toy")]
     chips = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{d[v]}</button>'
                     for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037"), ("web", "apps.049")))
     return (f'{featured(apps, lang, d, today)}<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["apps.040"]}</h2>'

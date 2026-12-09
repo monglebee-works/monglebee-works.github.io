@@ -114,6 +114,9 @@ def sitemap(pages, all_langs):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    # 놀이터(play/)는 손으로 만든 한국어 전용 쪽이라 _src 밖: 폴더를 읽어 한 줄씩 더한다 (영어판·hreflang 없음).
+    for f in sorted((ROOT / "play").rglob("index.html")):
+        rows.append(f"  <url><loc>{SITE}/{f.parent.relative_to(ROOT).as_posix()}/</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
