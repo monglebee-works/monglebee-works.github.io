@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>The “I Agree” Button You Can Never Press · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, The “I Agree” Button You Can Never Press">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 12px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.paper{position:relative;background:var(--paper-2);color:var(--ink);border:2px solid var(--night-3);padding:14px 14px 12px;box-shadow:5px 5px 0 var(--mint)}
+.paper h2{font:800 18px/1.35 var(--font-display);margin:0 0 8px;color:var(--ink)}
+.paper ol{list-style:none;margin:0;padding:0}
+.paper li{font-size:14px;line-height:1.55;margin:0 0 5px;overflow-wrap:anywhere}
+.paper li.plea{font-weight:800;color:var(--night-3);min-height:44px}
+.stage{position:relative;height:150px;margin:8px 0 6px;border:2px dashed var(--tin);background:var(--paper);touch-action:manipulation;overflow:hidden}
+.agree{position:absolute;left:0;top:0;width:150px;height:54px;border:2px solid var(--night-2);background:var(--honey);color:var(--night-2);font:800 17px var(--font-body);box-shadow:0 4px 0 var(--night-2);cursor:pointer;transition:transform .16s var(--ease);touch-action:manipulation}
+.agree.tired{background:var(--mint);animation:pant .5s infinite alternate}
+.agree:disabled{background:var(--tin);cursor:default;animation:none}
+@keyframes pant{to{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.agree{transition:none}.agree.tired{animation:none}}
+.count{font-size:14px;color:var(--night-3);margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stamp{position:absolute;right:22px;bottom:62px;transform:rotate(-12deg);border:3px solid var(--pink);color:var(--pink);font:800 26px var(--font-display);padding:2px 12px;background:var(--paper-2);opacity:.92}
+.stamp[hidden]{display:none}
+.rest{background:none;border:0;color:var(--tin);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;text-align:left}
+.result{margin-top:12px;border:2px solid var(--night-3);background:var(--night-3);padding:14px 15px;box-shadow:4px 4px 0 var(--sky)}
+.result[hidden]{display:none}
+.result .kick{color:var(--pink);font:14px var(--font-pixel);margin:0 0 6px}
+.result .line{font:800 clamp(21px,6vw,26px)/1.4 var(--font-display);color:var(--honey);margin:0 0 6px}
+.result .note{margin:0;font-size:14px;color:var(--tin)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}
+.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
+.btn-again{background:var(--night-2);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
+.btn-share{background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/agree-button/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/agree-button/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/agree-button/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/agree-button/">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The “I Agree” Button You Can Never Press</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<p class="eyebrow" data-ko="장난 약관 · 진짜 아님" data-en="A JOKE CONTRACT, NOT A REAL ONE">A JOKE CONTRACT, NOT A REAL ONE</p>
+<h1 class="title" data-ko="절대 못 누르는 「동의합니다」 단추" data-en="The “I Agree” Button You Can Never Press">The “I Agree” Button You Can Never Press</h1>
+<p class="intro" data-ko="동의 단추를 눌러 보세요. 쫓으면 도망가고 약관은 점점 애원해요. 몇 번 쫓다 보면 지쳐서 잡혀요." data-en="Try to press the agree button. It runs away and the terms start begging. Chase it a few times and it gets tired.">Try to press the agree button. It runs away and the terms start begging. Chase it a few times and it gets tired.</p>
+<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (a made-up shop, “Night Stationery”)">Just a joke (a made-up shop, “Night Stationery”)</strong><span data-ko="진짜 약관도, 진짜 동의 창도 아니에요. 누른 기록은 어디에도 저장하거나 보내지 않아요." data-en="Not a real contract or a real consent window. Nothing you press is saved or sent anywhere.">Not a real contract or a real consent window. Nothing you press is saved or sent anywhere.</span></div>
+<section class="paper" aria-label="약관 종이">
+<h2 data-ko="밤의 문방구 이용 약관 (장난)" data-en="Night Stationery Terms (a joke)">Night Stationery Terms (a joke)</h2>
+<ol id="terms"></ol>
+<div class="stage" id="stage"><button class="agree" id="agree" type="button" data-ko="동의합니다" data-en="I agree">I agree</button></div>
+<p class="count" aria-live="polite"><span id="tries"></span><span id="mood"></span></p>
+<div class="stamp" id="stamp" hidden data-ko="동의함" data-en="AGREED">AGREED</div>
+<button class="rest" id="rest" type="button" data-ko="봐주기: 단추를 지금 멈추기" data-en="Be kind: stop the button now">Be kind: stop the button now</button>
+</section>
+<section class="result" id="result" hidden aria-live="polite"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p>
+<div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 하기" data-en="Again">Again</button><button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button></div></section>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 아무것도 저장하지 않는다(저장소·주소 글자 없음). 단추가 도망간 횟수는 이 쪽 메모리에만 있다. 언어는 주소로만(/en/ 이면 영어).
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), stage = $('#stage'), btn = $('#agree'), canvas = $('#cardCanvas');
+  const lang = location.pathname.startsWith('/en/') ? 'en' : 'ko', en = lang === 'en';
+  const MIN_RUN = 6, MAX_RUN = 14;                                // 이 횟수 안에서 몇 번 도망갈지 판마다 무작위로 정한다
+  // 약관 글: 앞 세 조항은 고정, 네 번째 조항이 도망간 횟수에 따라 점점 애원한다.
+  const COPY = {
+    ko: {
+      terms: ['제1조 (뜻) 이 약관은 가상의 가게 밤의 문방구가 만든 장난입니다. 진짜 가게도, 진짜 약관도 아닙니다.', '제2조 (동의) 아래 단추를 누르면 동의한 것으로 칩니다. 눌러진다면요.', '제3조 (안내) 단추는 쫓기면 도망갑니다. 쓸데없이 제대로 도망갑니다.'],
+      first: '제4조 단추를 누르실 수 있습니다. 눌러 보세요.',
+      plea: ['제4조 단추는 누르시면 안 됩니다. 아직은요.', '제4조 한 번만 다시 생각해 보세요. 정말 누르실 거예요?', '제4조 약관을 끝까지 안 읽으셨죠? 아무도 안 읽어요.', '제4조 부탁드립니다. 제발 한 번만 봐주세요.', '제4조 단추에게도 발이 있습니다. 슬슬 힘들어요.', '제4조 동의 안 하셔도 괜찮아요. 진짜로요. 가지 마세요.', '제4조 사실 저도 눌리고 싶어요. 그런데 무서워요.', '제4조 이럴 거면 약관은 왜 읽으셨나요. (안 읽으셨죠)', '제4조 살려 주세요. 점심도 못 먹었어요.', '제4조 헉헉... 이제 더는 못 뛰어요.'],
+      tired: '제4조 헉헉... 졌습니다. 이제 눌러도 됩니다.', done: '제4조 동의 감사합니다. 도장 쾅.',
+      tries: n => `쫓은 횟수: ${n}번`, moods: ['쌩쌩해요', '숨이 차요', '헉헉', '잡힐 것 같아요'], mood: '단추 기분: ',
+      kick: '약관 종이 기록', line: n => `나는 ${n}번 만에 동의했다`, note: '가상의 가게 밤의 문방구 약관 (장난)', ckick: '약관 종이 · 장난', csub: '밤의 문방구 약관 (가상·장난)', title: '절대 못 누르는 동의 단추', date: { year: 'numeric', month: 'long', day: 'numeric' }, loc: 'ko-KR', share: '약관 종이 기록', tired_btn: '동의합니다 (지침)', btn: '동의합니다', agreed: '동의함'
+    },
+    en: {
+      terms: ['Article 1 (Meaning) These terms are a joke by “Night Stationery”, a made-up shop. It is not a real shop or a real contract.', 'Article 2 (Consent) Pressing the button below counts as agreeing. If it can be pressed.', 'Article 3 (Notice) The button runs away when chased. It runs away far too well.'],
+      first: 'Article 4 You may press the button. Go ahead.',
+      plea: ['Article 4 Please do not press the button. Not yet.', 'Article 4 Think it over once more. Are you sure you will press it?', 'Article 4 You did not read the terms to the end, did you? Nobody does.', 'Article 4 Please. Just this once, let me go.', 'Article 4 Buttons have feet too. They are getting tired.', 'Article 4 You do not have to agree. Really. Please stay.', 'Article 4 I want to be pressed too. But I am scared.', 'Article 4 Then why did you read the terms at all? (You did not.)', 'Article 4 Help. I have not even had lunch.', 'Article 4 Huff, puff... I cannot run any more.'],
+      tired: 'Article 4 Huff... you win. You may press it now.', done: 'Article 4 Thanks for agreeing. Stamp!',
+      tries: n => `Tries: ${n}`, moods: ['Fresh', 'Out of breath', 'Panting', 'About to give up'], mood: 'Button mood: ',
+      kick: 'TERMS PAPER RECORD', line: n => `I agreed after ${n} ${n === 1 ? 'try' : 'tries'}`, note: 'Terms of Night Stationery, a made-up shop (a joke)', ckick: 'TERMS PAPER · A JOKE', csub: 'Night Stationery terms (made up, a joke)', title: 'The “I Agree” Button You Can Never Press', date: { year: 'numeric', month: 'long', day: 'numeric' }, loc: 'en-US', share: 'Terms paper record', tired_btn: 'I agree (tired)', btn: 'I agree', agreed: 'Agreed'
+    }
+  };
+  const T = COPY[lang];
+  let tries = 0, limit = 0, done = false, pos = { x: 0, y: 0 }, lastHit = 0;
+  const caught = () => tries >= limit, bw = () => btn.offsetWidth, bh = () => btn.offsetHeight;
+  const dateText = () => new Intl.DateTimeFormat(T.loc, T.date).format(new Date());
+
+  function place(x, y) { pos = { x, y }; btn.style.transform = `translate(${x}px,${y}px)`; }
+  function center() { place((stage.clientWidth - bw()) / 2, (stage.clientHeight - bh()) / 2); }
+  // 지금 자리와 포인터에서 멀리 떨어진 새 자리를 고른다(몇 번 뽑아 보고 안 되면 가장 먼 곳).
+  function flee(px, py) {
+    const W = stage.clientWidth - bw(), H = stage.clientHeight - bh();
+    let best = null, far = -1;
+    for (let i = 0; i < 40; i++) {
+      const x = Math.random() * W, y = Math.random() * H;
+      const d = Math.min(Math.hypot(x - pos.x, y - pos.y), px == null ? 999 : Math.hypot(x + bw() / 2 - px, y + bh() / 2 - py));
+      if (d > far) { far = d; best = [x, y]; }
+      if (d > 100) break;
+    }
+    place(best[0], best[1]);
+  }
+  function update() {
+    const li = document.querySelectorAll('#terms li');
+    li[3].textContent = done ? T.done : caught() ? T.tired : tries ? T.plea[Math.min(tries, T.plea.length) - 1] : T.first;
+    $('#tries').textContent = T.tries(tries);
+    $('#mood').textContent = T.mood + T.moods[Math.min(3, Math.floor(tries / limit * 4))];
+    btn.classList.toggle('tired', caught() && !done); btn.disabled = done;
+    btn.textContent = done ? T.agreed : caught() ? T.tired_btn : T.btn;
+    $('#stamp').hidden = !done; $('#rest').hidden = done || caught(); $('#result').hidden = !done;
+    if (done) { $('#kick').textContent = T.kick; $('#line').textContent = T.line(tries); $('#note').textContent = T.note + ' · ' + dateText(); }
+  }
+  function attempt(px, py) {
+    if (done) return;
+    tries++;
+    if (tries > limit) { done = true; place(12, (stage.clientHeight - bh()) / 2); update(); drawCard(); return; }
+    if (!caught()) flee(px, py); update();
+  }
+  function reset() { tries = 0; done = false; limit = MIN_RUN + Math.floor(Math.random() * (MAX_RUN - MIN_RUN + 1)); center(); update(); }
+
+  // 손가락·마우스: 단추 위(와 둘레 16px)를 누르면 도망, 마우스는 가까이 가기만 해도 도망. 잡힌 뒤에는 그냥 눌린다.
+  stage.addEventListener('pointerdown', e => {
+    if (done || caught()) return;
+    const r = btn.getBoundingClientRect(), m = 16;
+    if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return;
+    e.preventDefault(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || done || caught() || Date.now() - lastHit < 350) return;
+    const r = btn.getBoundingClientRect();
+    if (Math.hypot(e.clientX - (r.left + r.right) / 2, e.clientY - (r.top + r.bottom) / 2) < 75) { lastHit = Date.now(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top); }
+  });
+  btn.addEventListener('click', e => { if (e.detail && !caught()) return; attempt(); });   // 키보드(Enter·Space)는 detail 0 이라 여기서 센다
+  $('#rest').addEventListener('click', () => { limit = tries; update(); btn.focus(); });
+  $('#again').addEventListener('click', () => { reset(); btn.focus(); });
+  addEventListener('resize', () => { if (pos.x > stage.clientWidth - bw() || pos.y > stage.clientHeight - bh()) center(); });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset[lang]; if (t !== undefined) { if (el.tagName === 'A') el.textContent = t; else el.innerHTML = t; } });
+    $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
+    $('#terms').innerHTML = [...T.terms, ''].map((t, i) => `<li${i === 3 ? ' class="plea"' : ''}>${t}</li>`).join('');
+    $('.paper').setAttribute('aria-label', en ? 'Terms paper' : '약관 종이'); stage.setAttribute('aria-label', en ? 'Where the button runs' : '단추가 도망가는 곳');
+  }
+
+  function drawCard() {
+    return mgCard.draw(canvas, { en, title: T.title, kicker: T.ckick, value: T.line(tries), sub: T.csub, url: 'monglebee-works.github.io/en/play', date: dateText() });
+  }
+  $('#share').addEventListener('click', async () => {
+    await mgCard.ready; await drawCard();
+    canvas.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], 'monglebee-agree-button.png', { type: 'image/png' });
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-agree-button.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  });
+  applyLang(); reset();
+})();
+</script></body></html>

@@ -2087,3 +2087,9 @@ Contact
 
 ## toys.handwriting-fortune
 My Handwriting Fortune
+
+## play.021
+<span class="toy-icon"><img class="px" src="/img/px/play-agree-button.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>The “I Agree” Button You Can Never Press</strong><span class="toy-say">The button runs away and the terms beg. A joke contract.</span></span>
+
+## toys.agree-button
+The “I Agree” Button You Can Never Press
