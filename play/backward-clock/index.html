@@ -84,14 +84,14 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <!--/header-->
 <main id="main" class="shell">
 <header class="top"><a href="/" style="color:inherit;text-decoration:none"><div class="brand" data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</div></a><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
-<p class="eyebrow" data-ko="숫자도 바늘도 거꾸로" data-en="NUMBERS AND HANDS, BACKWARD">숫자도 바늘도 거꾸로</p>
+<p class="eyebrow" id="eyebrow">숫자도 바늘도 거꾸로</p>
 <h1 class="title" data-ko="거꾸로 가는 시계" data-en="The Backward Clock">거꾸로 가는 시계</h1>
-<p class="intro" data-ko="숫자가 반대로 놓여 있고 바늘도 거꾸로 돌아요.<br>그래도 시각은 지금 시각 그대로 읽혀요." data-en="The numbers run the other way and so do the hands.<br>You can still read the real time on it.">숫자가 반대로 놓여 있고 바늘도 거꾸로 돌아요.<br>그래도 시각은 지금 시각 그대로 읽혀요.</p>
+<p class="intro" id="intro">숫자가 반대로 놓여 있고 바늘도 거꾸로 돌아요.<br>그래도 시각은 지금 시각 그대로 읽혀요.</p>
 <div class="clock-stage"><svg class="dial" id="dial" viewBox="-100 -100 200 200" role="img" aria-label="시계"><circle class="face" r="96"/><g id="ticks"></g><g id="nums"></g><line class="hand h-hour" id="hHour" x1="0" y1="6" x2="0" y2="-48"/><line class="hand h-min" id="hMin" x1="0" y1="8" x2="0" y2="-70"/><line class="hand h-sec" id="hSec" x1="0" y1="12" x2="0" y2="-80"/><circle class="pin" r="4.5"/></svg></div>
 <p class="readout" id="readout" aria-hidden="true">--:--:--</p>
 <button class="press" id="press" type="button" data-ko="시계 뒤집기" data-en="Flip the clock">시계 뒤집기</button>
 <div class="result" id="result" aria-live="polite"></div>
-<section class="card" aria-label="기록 카드"><p class="card-kicker" data-ko="내가 본 거꾸로 시계" data-en="MY BACKWARD CLOCK">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
+<section class="card" aria-label="기록 카드"><p class="card-kicker" id="kicker">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">기록 카드 저장·공유</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
 <canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
@@ -197,8 +197,17 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
     if (d.getSeconds() !== lastSec) { lastSec = d.getSeconds(); text(d); }
     requestAnimationFrame(tick);
   }
+  // 상태(거꾸로/바로)와 언어에 맞는 글. 위 소개·카드 글이 화면과 어긋나지 않게 한곳에서 정한다.
+  const COPY = {
+    ko: { back: { eyebrow: '숫자도 바늘도 거꾸로', intro: '숫자가 반대로 놓여 있고 바늘도 거꾸로 돌아요.<br>그래도 시각은 지금 시각 그대로 읽혀요.', kicker: '내가 본 거꾸로 시계', sub: '바늘은 거꾸로, 시각은 그대로' },
+          fwd: { eyebrow: '지금은 바로 도는 중', intro: '지금은 보통 시계예요. 숫자도 바늘도 바로 돌아요.<br>단추를 누르면 다시 거꾸로 돌아요.', kicker: '내가 본 시계', sub: '지금은 바로 도는 시계' } },
+    en: { back: { eyebrow: 'NUMBERS AND HANDS, BACKWARD', intro: 'The numbers run the other way and so do the hands.<br>You can still read the real time on it.', kicker: 'MY BACKWARD CLOCK', sub: 'Hands backward, time still true' },
+          fwd: { eyebrow: 'RUNNING FORWARD FOR NOW', intro: 'A regular clock for now: all forward.<br>Press the button to run it backward again.', kicker: 'MY CLOCK', sub: 'A regular clock, for now' } }
+  };
+  const copy = () => COPY[state.lang][state.mirror ? 'back' : 'fwd'];
   function applyLang() {
     const en = state.lang === 'en';
+    $('#eyebrow').textContent = copy().eyebrow; $('#intro').innerHTML = copy().intro; $('#kicker').textContent = copy().kicker;
     document.documentElement.lang = state.lang;
     document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset[state.lang]; if (t !== undefined) { if (el.tagName === 'A') el.textContent = t; else el.innerHTML = t; } });
     $('#lang').textContent = en ? '한글' : 'EN';
@@ -211,8 +220,8 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
     const en = state.lang === 'en', d = new Date();
     return mgCard.draw(canvas, {
       en, title: en ? 'The Backward Clock' : '거꾸로 가는 시계',
-      kicker: en ? 'MY BACKWARD CLOCK' : '내가 본 거꾸로 시계',
-      value: hm(d), sub: en ? 'Hands backward, time still true' : '바늘은 거꾸로, 시각은 그대로',
+      kicker: copy().kicker,
+      value: hm(d), sub: copy().sub,
       url: 'monglebee-works.github.io/play', date: dateText()
     });
   }
