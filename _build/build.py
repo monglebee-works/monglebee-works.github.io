@@ -132,6 +132,8 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     today = datetime.date.today()
     auto = {f'{a["slug"]}/index.html': a for a in APPS if not a.get("page")}
     s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
+    # 한국어판에만 있는 덩어리(앱스토어용 영어 병기)는 다른 언어판에서 뺀다.
+    s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
     s = fill(s, d, missing)
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = frame(s, d, missing)

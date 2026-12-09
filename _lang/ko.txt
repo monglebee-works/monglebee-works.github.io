@@ -1999,3 +1999,60 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 ## diskone/help.039
 디스크가 위험하다고 나왔을 때
 
+## sticker-maker/privacy.004
+개인정보 처리방침 — 스티커 만들기 (몽글비제작소)
+
+## sticker-maker/privacy.005
+시행일: 2026-12-09
+
+## sticker-maker/privacy.006
+1. <b>모으는 정보: 없음.</b> 이 앱은 이름, 이메일, 위치, 기기 식별자, 사용 기록 등 어떤 개인정보도 수집하지 않습니다.
+
+## sticker-maker/privacy.007
+2. <b>서버 전송: 없음.</b> 앱에는 서버, 로그인, 광고, 분석·추적 도구가 없습니다. 그린 글씨와 서랍의 스티커는 사용자의 기기 안에만 저장되며, 앱을 지우면 함께 지워집니다.
+
+## sticker-maker/privacy.008
+3. <b>사진 접근:</b> 「사진에 저장」을 누를 때에 한해 사진 앱에 스티커를 추가할 수 있는 권한(추가 전용)을 요청합니다. 사진을 읽거나 가져가지 않습니다.
+
+## sticker-maker/privacy.009
+4. <b>공유:</b> 「공유」「복사」는 사용자가 직접 고른 앱으로 스티커 파일을 보내는 기능이며, 이후에는 그 앱의 방침을 따릅니다.
+
+## sticker-maker/privacy.010
+5. <b>어린이:</b> 어떤 정보도 모으지 않으므로 어린이의 정보도 수집하지 않습니다.
+
+## sticker-maker/privacy.011
+6. <b>바뀔 때:</b> 방침이 바뀌면 이 페이지와 앱 업데이트 설명에 알립니다.
+
+## sticker-maker/privacy.012
+7. <b>문의:</b> 몽글비제작소 monglebeekorea@gmail.com · https://monglebee-works.github.io/sticker-maker/
+
+## day-planner/privacy.004
+시행일: 2026-12-09 · 만든 곳: 몽글비제작소(Monglebee Works)
+
+## day-planner/privacy.005
+모으는 정보
+
+## day-planner/privacy.006
+없습니다. 하루 한 장은 이름, 이메일, 위치, 연락처, 사용 기록, 기기 식별자 등 어떤 정보도 모으거나 서버로 보내지 않습니다. 광고와 분석 도구, 로그인이 없습니다.
+
+## day-planner/privacy.007
+쓴 장은 어디에 저장되나요
+
+## day-planner/privacy.008
+손글씨 장은 이 기기 안(앱과 홈 화면 위젯이 함께 쓰는 앱 전용 저장 공간)에만 저장됩니다. 앱을 지우면 함께 지워집니다. 공유 단추를 누르면 사용자가 고른 곳(메시지, 사진 등)으로 그림 한 장이 나가며, 이는 사용자가 직접 하는 일입니다.
+
+## day-planner/privacy.009
+제3자 제공
+
+## day-planner/privacy.010
+없습니다.
+
+## day-planner/privacy.011
+어린이
+
+## day-planner/privacy.012
+정보를 모으지 않으므로 어린이의 정보도 모으지 않습니다.
+
+## day-planner/privacy.013
+문의
+

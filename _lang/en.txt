@@ -2019,3 +2019,60 @@ It is easy to panic when a disk health check shows “At risk.” The most impor
 
 ## diskone/help/before-recovery.059
 DiskOne=/diskone/, Help=/diskone/help/, Before recovery
+## sticker-maker/privacy.004
+Privacy Policy — Sticker Maker (Monglebee Works)
+
+## sticker-maker/privacy.005
+Effective: 2026-12-09
+
+## sticker-maker/privacy.006
+1. <b>Data we collect: none.</b> The app does not collect any personal information, such as your name, email, location, device identifiers or usage records.
+
+## sticker-maker/privacy.007
+2. <b>Sent to servers: none.</b> The app has no server, login, ads, or analytics or tracking tools. Your drawn lettering and the stickers in your drawer are stored only on your device, and are deleted along with the app if you delete it.
+
+## sticker-maker/privacy.008
+3. <b>Photo access:</b> Only when you tap "Save to Photos", the app asks for permission (add-only) to add stickers to the Photos app. It does not read or take your photos.
+
+## sticker-maker/privacy.009
+4. <b>Sharing:</b> "Share" and "Copy" send the sticker file to the app you choose yourself; after that, that app's policy applies.
+
+## sticker-maker/privacy.010
+5. <b>Children:</b> Because no information is collected, no information is collected from children either.
+
+## sticker-maker/privacy.011
+6. <b>Changes:</b> If this policy changes, we will announce it on this page and in the app's update notes.
+
+## sticker-maker/privacy.012
+7. <b>Contact:</b> Monglebee Works monglebeekorea@gmail.com · https://monglebee-works.github.io/sticker-maker/
+
+## day-planner/privacy.004
+Effective: 2026-12-09 · Made by: Monglebee Works
+
+## day-planner/privacy.005
+Information we collect
+
+## day-planner/privacy.006
+None. Day on One Page does not collect any information, or send it to a server: no name, email, location, contacts, usage records, device identifiers or the like. There are no ads, analytics tools or login.
+
+## day-planner/privacy.007
+Where your pages are stored
+
+## day-planner/privacy.008
+Your handwritten pages are stored only on this device (in app-only storage shared by the app and its Home Screen widget). They are deleted along with the app if you delete it. When you tap the Share button, one image goes to the place you choose (Messages, Photos, etc.); that is something you do yourself.
+
+## day-planner/privacy.009
+Third-party sharing
+
+## day-planner/privacy.010
+None.
+
+## day-planner/privacy.011
+Children
+
+## day-planner/privacy.012
+Because no information is collected, no information is collected from children either.
+
+## day-planner/privacy.013
+Contact
+
