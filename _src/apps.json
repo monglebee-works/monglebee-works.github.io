@@ -638,6 +638,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-sigh-meter",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/sigh-meter/",
+   "pic": "/img/play-sigh-meter.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "한숨 측정기 첫 화면",
+    "en": "The Sigh Meter start screen"
+   },
+   "name": {
+    "ko": "한숨 측정기",
+    "en": "The Sigh Meter"
+   },
+   "one": {
+    "ko": "화면을 꾹 누른 만큼이 한숨 길이. 손을 떼면 등급 도장이 찍혀요.",
+    "en": "Hold the screen as long as your sigh. Let go for a grade stamp."
+   },
+   "get": {
+    "url": "/play/sigh-meter/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

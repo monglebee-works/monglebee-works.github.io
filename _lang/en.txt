@@ -2103,3 +2103,9 @@ The “I Agree” Button You Can Never Press
 
 ## toys.silly-award
 Today’s Silly Award
+
+## play.024
+<span class="toy-icon"><img class="px" src="/img/px/play-sigh-meter.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>The Sigh Meter</strong><span class="toy-say">Hold the screen as long as your sigh. Let go for a grade stamp.</span></span>
+
+## toys.sigh-meter
+The Sigh Meter
