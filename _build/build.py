@@ -198,7 +198,7 @@ def toy_results(all_langs, names, ko, en, pages):
                 s = frame(s, d, missing)
                 s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
                 s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
-                s = s.replace("{{LANGS}}", "")
+                s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
                 alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
                 s = s.replace("</head>", alt + "</head>", 1)
                 out = ROOT / path.lstrip("/") / "index.html"
