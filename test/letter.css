@@ -1,4 +1,4 @@
-/* 편지 놀이 2개(/test/ai-letter/, /test/wrong-keys/) 전용 보탬. 틀은 /test/test.css. 글씨는 14px 이상. */
+/* 한영키 깜빡 편지(/test/wrong-keys/) 전용 보탬. 틀은 /test/test.css. 글씨는 14px 이상. */
 .test-page textarea.in { font-size: 17px; }
 .test-page .cipher { margin: 0 0 10px; padding: 10px 12px; border: 2px solid var(--sky); background: var(--night); color: var(--honey); font: 800 20px/1.5 var(--font-body); letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; }
 .test-page .back { margin-top: 18px; border: 2px solid var(--night-3); background: var(--night-2); padding: 13px 14px; box-shadow: 4px 4px 0 var(--mint); }

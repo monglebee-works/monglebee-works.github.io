@@ -1,0 +1,11 @@
+/* AI만 읽는 비밀편지(/test/ai-letter/) 전용 보탬. 틀은 /test/test.css. 글씨는 14px 이상. */
+.test-page textarea.in { font-size: 17px; min-height: 104px; }
+.test-page .lbl2 { margin-top: 12px; }
+.test-page .cipher { margin: 0 0 10px; padding: 10px 12px; border: 2px solid var(--sky); background: var(--night); color: var(--honey); font: 800 19px/1.55 var(--font-body); letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; }
+.test-page .paste { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--sky); }
+.test-page .errline { margin: 6px 0 0; min-height: 21px; font-size: 14px; line-height: 1.5; color: var(--pink); }
+.test-page .lnote { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: var(--tin); }
+.test-page .recv[hidden], .test-page .cols[hidden] { display: none; }
+.test-page .recv { width: min(100%, 520px); margin: 0 auto; }
+.test-page .recv .result { margin-top: 14px; }
+.test-page .recv .result .kick { font-size: 16px; color: var(--honey); }

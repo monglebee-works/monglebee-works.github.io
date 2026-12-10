@@ -2230,53 +2230,104 @@ Letter to turn back
 ## test/ai-letter.og
 https://monglebee-works.github.io/en/test/ai-letter/og.png
 
-## test/wrong-keys.og
-https://monglebee-works.github.io/en/test/wrong-keys/og.png
-
 ## test/ai-letter.title
-AI Secret Language Decoder · Monglebee Works
+Secret Letter Only AI Can Read · Monglebee Works
 
 ## test/ai-letter.title1
-AI Secret Language Decoder
+Secret Letter Only AI Can Read
 
 ## test/ai-letter.desc
-Type one sentence and get two secret languages only an AI can read: converted and compressed. Each is decoded by different AIs, and the page says which ones next to each method. Nothing is sent to a server; it all happens on this screen.
+Write a name and a short letter, and it is sealed into text only an AI can read. Send the envelope card on KakaoTalk and the receiver can paste it into ChatGPT or Gemini. Nothing is sent to a server; the letter lives only inside the link.
 
 ## test/ai-letter.crumbs
-Tests=/test/, AI Secret Language Decoder
+Tests=/test/, Secret Letter Only AI Can Read
 
 ## test/ai-letter.eyebrow
-TRANSLATOR GAME · AI-SPEAK
+TRANSLATOR GAME · AI-ONLY LETTER
 
 ## test/ai-letter.intro
-Write one sentence and get two versions that look like code to human eyes. Each method is decoded by different AIs; copy one and paste it into that AI chat as it is. Without any explanation, an AI often works out what it says.
+Write the receiver's name and a short letter, then seal it: it turns into a string of numbers that looks like code to human eyes. Send the envelope card and let the receiver paste it into ChatGPT or Gemini.
 
 ## test/ai-letter.priv
-What you type is not sent to any server, and no outside AI is called. This device just changes the letters.
+What you type is not sent to any server, and no outside AI is called. This device just changes the letters, and the receiver gets it only inside the link.
 
-## test/ai-letter.cardhead
-Only AI can read this
+## test/ai-letter.tolabel
+Receiver's name (up to 10 characters)
 
-## test/ai-letter.cardsub
-Ask an AI
+## test/ai-letter.toph
+e.g. Mina
 
 ## test/ai-letter.label
-What do you want to turn into AI-speak? (up to 40 characters)
+Letter (up to 60 characters, a few lines)
 
 ## test/ai-letter.ph
-e.g. Meet me at the cafeteria at 7 tonight
+e.g. Good job today. Dinner tonight?
 
 ## test/ai-letter.sample
-Meet me at the cafeteria at 7 tonight
+Good job today lol. Want dinner tonight? Love you
+
+## test/ai-letter.sampleto
+Mina
+
+## test/ai-letter.go
+Seal it so only AI can read
+
+## test/ai-letter.samplelabel
+Use an example
+
+## test/ai-letter.empty
+Please write a letter first.
+
+## test/ai-letter.kick
+Sealed text · copy it and paste it into an AI
+
+## test/ai-letter.copy
+Copy sealed text
+
+## test/ai-letter.copied
+Copied
+
+## test/ai-letter.copyfail
+Could not copy. Please select the text and copy it by hand.
+
+## test/ai-letter.paste
+Paste only this text into a ChatGPT or Gemini chat.
+
+## test/ai-letter.cardhead
+Only AI can read this letter
+
+## test/ai-letter.cardask
+Paste it into ChatGPT or Gemini
+
+## test/ai-letter.cardalt
+Share card showing a sealed letter envelope
+
+## test/ai-letter.to
+To: 
+
+## test/ai-letter.anon
+you
 
 ## test/ai-letter.sharetext
-I turned a sentence into AI-speak. Can you read it as a human? Paste it into an AI chat.
+A secret letter only AI can read just came for you. Open it and paste it into ChatGPT or Gemini.
 
-## test/ai-letter.friendtext
-The AI Secret Language Decoder turns a sentence into text only an AI can read. Send it to a friend and say “ask an AI”.
+## test/ai-letter.recv.h
+A sealed letter has arrived
+
+## test/ai-letter.recv.paste
+Paste only this text into a ChatGPT or Gemini chat. Sometimes an AI replies to the message instead of showing the original.
+
+## test/ai-letter.recv.write
+Write my own secret letter
 
 ## test/ai-letter.honest
-A third method (mixed) is in the Korean version only, because it did not pass our English tests. Each AI decodes it differently, so it may fail or get it wrong. It works from a word list, so words that are not on the list stay as they are. Please don't put passwords or personal details in.
+This is a game, not encryption. Anyone with the link can open it, and anyone who knows hexadecimal can decode it. Each AI decodes it differently, so it may fail. Please don't put passwords or personal details in.
+
+## test/ai-letter.inlang
+en
+
+## test/wrong-keys.og
+https://monglebee-works.github.io/en/test/wrong-keys/og.png
 
 ## test/wrong-keys.title
 The Language-Key Slip-Up Letter · Monglebee Works
@@ -2334,90 +2385,6 @@ Nothing to turn back.
 
 ## test/wrong-keys.honest
 English words are wrapped in {braces} so they survive. This uses the standard Korean 2-set keyboard layout, so text typed on another layout comes out differently. AIs often decode this, but not always. Gemini can get it wrong.
-
-## test/ai-letter.go
-Turn it into AI-speak
-
-## test/ai-letter.samplelabel
-Use an example
-
-## test/ai-letter.empty
-Please type something first.
-
-## test/ai-letter.kick
-Copy one and paste it into an AI as it is
-
-## test/ai-letter.m.convert
-Converted
-
-## test/ai-letter.m.convert.how
-Turned into hexadecimal numbers, like machine code.
-
-## test/ai-letter.m.compress
-Compressed
-
-## test/ai-letter.m.compress.how
-Kept to the meaning with Chinese characters and emoji.
-
-## test/ai-letter.m.mixed
-Mixed
-
-## test/ai-letter.m.mixed.how
-Chinese, Japanese, Arabic and Korean letters mixed with symbols.
-
-## test/ai-letter.copy
-Copy
-
-## test/ai-letter.copied
-Copied
-
-## test/ai-letter.copyfail
-Could not copy. Please select the text and copy it by hand.
-
-## test/ai-letter.usecard
-Use on card
-
-## test/ai-letter.cardon
-Shown on the card: 
-
-## test/ai-letter.cover
-Words that are not in the word list stay as they are, so a human can read those parts.
-
-## test/ai-letter.cardalt
-Share card with the AI-speak text
-
-## test/ai-letter.reply
-Sometimes an AI replies to the message instead of showing the original.
-
-## test/ai-letter.back.h
-Turn it back into plain words
-
-## test/ai-letter.back.how
-Paste the converted (hexadecimal) text to get the original back. No AI needed; it is decoded on this screen only.
-
-## test/ai-letter.back.label
-Converted text to turn back
-
-## test/ai-letter.back.ph
-e.g. 68 65 6c 6c 6f
-
-## test/ai-letter.back.fail
-This can't be turned back. Please check that the hex comes in pairs.
-
-## test/ai-letter.modes
-convert,compress
-
-## test/ai-letter.paste.convert
-Paste only this text into a ChatGPT, Claude or Gemini chat.
-
-## test/ai-letter.paste.compress
-Paste only this text into a Claude or Gemini chat.
-
-## test/ai-letter.paste.mixed
-Gemini decodes this best. Paste only this text into a Gemini chat.
-
-## test/ai-letter.inlang
-en
 
 ## test/wrong-keys.inlang
 ko

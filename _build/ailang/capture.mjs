@@ -1,23 +1,26 @@
-// 홈 첫 화면·변환 쪽 캡처(1280·1024·390, 한·영): node _build/ailang/capture.mjs [포트]  (먼저 이 폴더를 http 로 띄운다)
-// 저장: ~/Claude연습/몽글비-브랜드/홍보/AI어번역기/
+// 비밀편지 390 너비 캡처: node _build/ailang/capture.mjs [포트]  (먼저 이 폴더를 http 로 띄운다) → ~/Claude연습/몽글비-브랜드/홍보/비밀편지/
 import { createRequire } from 'module'; import fs from 'fs'; import os from 'os'; import path from 'path';
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW || '/private/tmp/pw/node_modules/playwright-core');
+const require = createRequire(import.meta.url); const { chromium } = require(process.env.PW || '/private/tmp/pw/node_modules/playwright-core');
 const CHROME = path.join(os.homedir(), 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
-const port = process.argv[2] || '8799', OUT = path.join(os.homedir(), 'Claude연습/몽글비-브랜드/홍보/AI어번역기'); fs.mkdirSync(OUT, { recursive: true });
-const SENT = { ko: '오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자', en: 'Meet me at the cafeteria at 7 tonight' };
-const browser = await chromium.launch({ executablePath: CHROME }); const log = [];
-for (const lang of ['ko', 'en']) for (const w of [1280, 1024, 390]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 800 }, deviceScaleFactor: w === 390 ? 2 : 1, isMobile: w === 390, locale: lang === 'en' ? 'en-US' : 'ko-KR' });
-  const pre = lang === 'en' ? '/en' : '', p = await ctx.newPage();
-  await p.goto(`http://127.0.0.1:${port}${pre}/`, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
-  const vis = await p.evaluate(() => { const b = document.querySelector('.pg-feature .btn'), h = document.querySelector('.pg-feature h2'), q = document.querySelector('.pg-feature p'); const ok = e => e && e.getBoundingClientRect().bottom <= innerHeight && e.getBoundingClientRect().top >= 0; return [ok(h), ok(q), ok(b)]; });
-  log.push(`[홈 ${lang} ${w}] 이름·한 줄·단추가 첫 화면 안: ${vis.join('/')}`);
-  await p.screenshot({ path: `${OUT}/홈-${w}-${lang}.png` });
-  await p.goto(`http://127.0.0.1:${port}${pre}/test/ai-letter/`, { waitUntil: 'networkidle' });
-  await p.screenshot({ path: `${OUT}/바꾸기-빈화면-${w}-${lang}.png` });
-  await p.fill('#src', SENT[lang]); await p.click('#go'); await p.waitForTimeout(1200);
-  await p.screenshot({ path: `${OUT}/바꾸기-결과-${w}-${lang}.png`, fullPage: true });
-  await ctx.close();
-}
-await browser.close(); fs.writeFileSync(`${OUT}/캡처점검.txt`, log.join('\n') + '\n'); console.log(log.join('\n'));
+const port = process.argv[2] || '8811', OUT = path.join(os.homedir(), 'Claude연습/몽글비-브랜드/홍보/비밀편지'); fs.mkdirSync(OUT, { recursive: true });
+const IN = { ko: ['민지', '고생했어여 ㅋㅋ 오늘 저녁에 밥 먹을래? 사랑해'], en: ['Mina', 'Good job today lol. Want dinner tonight? Love you'] };
+const b = await chromium.launch({ executablePath: CHROME });
+const open = async lang => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'ko-KR' }); const p = await c.newPage(); await p.goto(`http://127.0.0.1:${port}${lang === 'en' ? '/en' : ''}/test/ai-letter/`, { waitUntil: 'networkidle' }); return p; };
+const noSticky = p => p.addStyleTag({ content: '.site-head{position:static!important}' });
+let p = await open('ko'); await noSticky(p);
+await p.fill('#to', IN.ko[0]); await p.fill('#src', IN.ko[1]); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+await p.screenshot({ path: `${OUT}/1-쓰기화면-390.png` });
+await p.click('#go'); await p.waitForTimeout(1500);
+await p.locator('#result').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -20)); await p.waitForTimeout(300);
+await p.screenshot({ path: `${OUT}/2-봉인결과-390.png` });
+await p.locator('#cardCanvas').screenshot({ path: `${OUT}/3-카드-390.png` });
+const link = await p.evaluate(() => { const m = window.__card; return null; }); // 링크는 아래에서 만든다
+const hash = await p.evaluate(({ to, t }) => MGSeal.hashOf(to, t), { to: IN.ko[0], t: IN.ko[1] });
+await p.close();
+p = await open('ko'); await noSticky(p); await p.goto(`http://127.0.0.1:${port}/test/ai-letter/${hash}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+await p.screenshot({ path: `${OUT}/4-받는사람화면-390.png`, fullPage: true });
+await p.close();
+p = await open('en'); await noSticky(p); await p.fill('#to', IN.en[0]); await p.fill('#src', IN.en[1]); await p.click('#go'); await p.waitForTimeout(1500);
+await p.locator('#result').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -20)); await p.waitForTimeout(300);
+await p.screenshot({ path: `${OUT}/5-영어-봉인결과-390.png` });
+await b.close(); console.log(fs.readdirSync(OUT).join('\n'));

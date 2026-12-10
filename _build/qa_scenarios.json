@@ -276,8 +276,14 @@
     "ko": [
       {
         "fill": [
+          "#to",
+          "민지"
+        ]
+      },
+      {
+        "fill": [
           "#src",
-          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+          "고생했어여 ㅋㅋ 오늘 저녁에 밥 먹을래? 사랑해"
         ]
       },
       {
@@ -290,8 +296,14 @@
     "en": [
       {
         "fill": [
+          "#to",
+          "Mina"
+        ]
+      },
+      {
+        "fill": [
           "#src",
-          "Meet me at the cafeteria at 7 tonight"
+          "Good job today lol. Want dinner tonight? Love you"
         ]
       },
       {
@@ -304,7 +316,7 @@
     "compare": [
       [
         "c",
-        "#big",
+        "#sealed",
         "has"
       ]
     ]

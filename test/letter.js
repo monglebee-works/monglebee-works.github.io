@@ -1,4 +1,4 @@
-/* 편지 놀이 2개(AI만 읽는 비밀 편지 /test/ai-letter/, 한영키 깜빡 편지 /test/kbd-letter/)의 공통 코드.
+/* 한영키 깜빡 편지(/test/wrong-keys/)의 코드.
    모두 이 브라우저 안에서만 바꾼다: 서버 전송·외부 AI 호출·저장 없음. 글은 쪽의 data-* 속성(언어 파일)에서 읽는다.
    바꾸는 함수는 위쪽(node 시험에서도 쓴다: _build/test_letters.js). 화면 코드는 아래쪽(공통 틀 /test/test-core.js 의 mgTest.setup 에 붙는다). */
 (function (root) {

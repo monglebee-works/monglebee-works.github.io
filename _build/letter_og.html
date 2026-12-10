@@ -20,8 +20,8 @@ h1{position:absolute;left:56px;top:96px;margin:0;width:660px;font:800 62px/1.2 v
 <script>
 const q = new URLSearchParams(location.search), slug = q.get("slug"), en = q.get("lang") === "en";
 const T = {
-  "ai-letter": { ko: ["AI의 비밀언어 해독기", "이 글은 AI만 읽을 수 있습니다", "今天»夕方🌆✦7時◆学校◇أمام⬆…", "사람은 못 읽어요. AI에게 물어봐!"],
-                 en: ["AI Secret Language Decoder", "Only AI can read this", "今天»夕方🌆✦7時◆学校◇أمام⬆…", "Humans can't read it. Ask an AI!"] },
+  "ai-letter": { ko: ["AI만 읽는 비밀편지", "이 편지는 AI만 읽을 수 있습니다", "To. 민지 · ea b3 a0 ec 83 9d ed 96 88…", "챗GPT·제미나이에 붙여 보세요"],
+                 en: ["Secret Letter Only AI Can Read", "Only AI can read this letter", "To: Mina · 47 6f 6f 64 20 6a 6f 62…", "Paste it into ChatGPT or Gemini"] },
   "kbd-letter": { ko: ["한영키 깜빡 편지", "사람인 네가 먼저 풀어 봐, 못 풀면 AI에게", "dhsmf wjsur dlfrhq tldp…", "사람 대 AI, 누가 먼저 풀까?"],
                   en: ["The Language-Key Slip-Up Letter", "Humans first. Then ask an AI.", "dhsmf wjsur dlfrhq tldp…", "Human vs AI: who decodes it first?"] } };
 const [h, k, c, a] = T[slug][en ? "en" : "ko"];
