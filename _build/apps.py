@@ -70,8 +70,10 @@ def pic(a, lang, d):
 def get_btn(a, lang, d, cls="btn"):
     if a.get("toy"):  # 웹 장난감: 받기 대신 바로 해 보기
         return f'<a class="{cls}" href="{url(a)}">{d["apps.050"]}</a>'
-    if a["status"] in ("out", "beta") and a["get"]["url"]:
-        return f'<a class="{cls}" href="{E(a["get"]["url"])}">{E(pick(a["get"]["label"], lang))}</a>'
+    u = a["get"]["url"]
+    u = pick(u, lang) if isinstance(u, dict) else u  # 주소도 {"ko":…,"en":…} 로 언어별 가능
+    if a["status"] in ("out", "beta") and u:
+        return f'<a class="{cls}" href="{E(u)}">{E(pick(a["get"]["label"], lang))}</a>'
     return f'<span class="{cls} soon-btn" aria-disabled="true">{d["apps.034"]}</span>'
 
 
