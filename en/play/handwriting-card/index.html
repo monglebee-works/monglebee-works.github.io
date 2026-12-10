@@ -7,70 +7,85 @@
 window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F6F6F3">
 <title>Handwritten Year-End Card · Monglebee Playground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, Handwritten Year-End Card">
-<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다(카드 그림 색은 아래 스크립트 한 곳). 글씨 크기는 모두 14px 이상. -->
+<!-- 이 쪽 스타일: 색·간격은 아래 :root 같은 한곳(body.toy-page 첫 규칙)만 고친다. 홈페이지 새 틀 약속서 값. 밤 색·연말 색은 카드 그림(아래 스크립트)에만. 글씨 크기는 모두 14px 이상. -->
 <style>
 *{box-sizing:border-box}
-.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+body{--toy-title-font:"Gowun Dodum","Apple SD Gothic Neo",sans-serif}
+body.toy-page{--bg:#F6F6F3;--surface:#FFFFFF;--surface-2:#EDEDE9;--ink:#1E1E22;--ink-soft:#55555D;--hair:#DCDBD5;--accent:#FFC93C;--accent-2:#F3B61C;--gap:16px;--gap-s:8px;--pad:24px;background:var(--bg);color:var(--ink)}
+body.toy-page .shell{width:min(100%,560px);margin:24px auto;padding:var(--pad) 16px;display:flex;flex-direction:column;gap:var(--gap);background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:16px}
 .col-a,.col-b{display:contents}
-.title{font:700 clamp(28px,8vw,36px)/1.2 var(--font-body);letter-spacing:0;margin:8px 0 0}
-.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
-.fun{border:1px solid rgba(248,240,218,.28);color:var(--paper);padding:12px 14px;margin:16px 0 0}
-.fun strong{display:block;color:var(--paper);font:700 16px/1.4 var(--font-body);margin-bottom:4px}
-.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
-.lbl{margin:0 0 6px;font-size:14px;color:var(--tin)}
-.picker{margin:0 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{width:48px;height:48px;padding:0;border:3px solid var(--tin);border-radius:0;cursor:pointer;touch-action:manipulation;position:relative}
-.chip[aria-pressed=true]{outline:3px solid var(--paper);outline-offset:2px}
-.chip:focus-visible,.tool:focus-visible,.btn-share:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.chip i{position:absolute;left:5px;bottom:5px;width:12px;height:12px;background:var(--c2)}
-.pad-wrap{position:relative;width:100%;aspect-ratio:4/5;border:1px solid rgba(248,240,218,.28);background:var(--night-2)}
+body.toy-page .title{font:400 clamp(28px,8vw,36px)/1.25 var(--toy-title-font);letter-spacing:0;color:var(--ink);margin:0}
+body.toy-page .intro{font-size:16px;line-height:1.6;color:var(--ink-soft);margin:0}
+body.toy-page .fun{border:0;padding:0;margin:0;color:var(--ink-soft)}
+.fun strong{display:block;color:var(--ink);font:400 16px/1.5 var(--font-body)}
+.fun span{display:block;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.lbl{margin:0;font-size:14px;color:var(--ink-soft)}
+.picker{display:flex;flex-direction:column;gap:var(--gap-s)}
+.chips,.pens,.tool-row{display:flex;flex-wrap:wrap;gap:var(--gap-s);align-items:center}
+.chip,.pen{width:48px;height:48px;padding:0;border:1px solid var(--hair);cursor:pointer;touch-action:manipulation;position:relative}
+.chip{border-radius:10px}
+.pen{border-radius:50%}
+.chip[aria-pressed=true],.pen[aria-pressed=true],.tool[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.chip:focus-visible,.pen:focus-visible,.tool:focus-visible,.btn-share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chip i{position:absolute;left:8px;bottom:8px;width:12px;height:12px;background:var(--c2)}
+.card-box{width:100%;border:1px solid var(--hair);line-height:0}
+.pad-wrap{position:relative;width:100%}
 .pad-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pad{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#mark{pointer-events:none}
-.pad-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);max-width:80%;background:var(--paper);color:var(--night-2);border:0;padding:8px 14px;font-size:15px;line-height:1.4;text-align:center;pointer-events:none;transition:opacity .2s}
+#band{display:block;width:100%}
+.pad-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);max-width:80%;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:10px;padding:8px 16px;font-size:16px;line-height:1.4;text-align:center;pointer-events:none;transition:opacity .2s}
 .pad-wrap.inked .pad-hint{opacity:0}
-.tools{margin:14px 0 0}
-.pens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.pen{width:48px;height:48px;padding:0;border:3px solid var(--tin);border-radius:50%;cursor:pointer;touch-action:manipulation}
-.pen[aria-pressed=true]{outline:3px solid var(--paper);outline-offset:2px}
-.pen:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.tool-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tool{min-width:48px;min-height:48px;padding:6px 12px;border:1px solid rgba(248,240,218,.5);background:transparent;color:var(--paper);border-radius:0;font:700 15px/1.2 var(--font-body);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
-.tool[aria-pressed=true]{outline:3px solid var(--paper);outline-offset:2px}
+.tools{display:flex;flex-direction:column;gap:var(--gap-s)}
+.tool{min-width:48px;min-height:48px;padding:8px 12px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:10px;font:400 16px/1.2 var(--font-body);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
 .tool:disabled{opacity:.45;cursor:default}
-.tool .dot{display:block;background:var(--paper);border-radius:50%}
+.tool .dot{display:block;background:var(--ink);border-radius:50%}
 .grow{flex:1 1 8px}
-.btn-share{width:100%;margin-top:14px;min-height:52px;border:0;background:var(--paper);color:var(--night-2);font:700 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
-.btn-share:disabled{background:var(--night-3);color:var(--tin);cursor:default;box-shadow:none}
-.tiny{margin-top:18px;text-align:center;font-size:14px}
-.tiny a{text-decoration:underline;text-underline-offset:3px}
+.btn-share{width:100%;min-height:52px;border:0;background:var(--accent);color:var(--ink);border-radius:10px;font:400 17px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
+.btn-share:hover:not(:disabled){background:var(--accent-2)}
+.btn-share:disabled{background:var(--surface-2);color:var(--ink-soft);cursor:default}
+body.toy-page .tiny{margin:0;text-align:center;font-size:14px;color:var(--ink-soft)}
+body.toy-page .tiny a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* 1024px 이상: 왼쪽에 소개·카드 고르기·안내, 오른쪽에 카드(쓰는 칸)·펜·저장 줄. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
+/* 공통 공유 줄(toy-share.js·mg-kakao.js)을 이 쪽에서만 중립으로: 그림자 없음, 다른 장난감은 칸 3개가 아니라 목록 줄 */
+body.toy-page .mgshare{margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:var(--ink)}
+body.toy-page .mgshare .mgs-btn{margin:var(--gap-s) 0 0;background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:10px;font:400 16px/1.3 var(--font-body)}
+body.toy-page .mgshare .mgs-hint,body.toy-page .mgshare .mgs-note{color:var(--ink-soft)}
+body.toy-page .mgshare .mgs-h{font:400 18px/1.3 var(--toy-title-font);color:var(--ink);margin:var(--pad) 0 var(--gap-s)}
+body.toy-page .mgshare .mg-ch{color:var(--ink-soft);margin:0 0 var(--gap-s)}
+body.toy-page .mgshare .mg-ch a{color:var(--ink);font-weight:400}
+body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:10px;font-weight:400;margin-bottom:var(--gap-s)}
+body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:10px;font-weight:400}
+body.toy-page .mgshare .mgs-others{display:block;gap:0}
+body.toy-page .mgshare .toy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);align-items:center;padding:var(--gap-s) 0;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;transform:none}
+body.toy-page .mgshare .toy:hover{transform:none;box-shadow:none;text-decoration:underline}
+body.toy-page .mgshare .toy-icon{width:48px;border:1px solid var(--hair);border-radius:10px;animation:none}
+body.toy-page .mgshare .toy strong{font:400 16px/1.3 var(--font-body)}
+body.toy-page .mgshare .toy-say{color:var(--ink-soft);font-size:14px}
+@media(max-width:599px){body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}}
+/* 1024px 이상: 왼쪽에 소개·카드 고르기·안내, 오른쪽에 카드(쓰는 칸+띠)·펜·저장 줄. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
 @media(min-width:1024px){
  body.toy-wide.toy-page{display:flex;flex-direction:column}
  body.toy-wide .site-foot{margin-top:auto}
- body.toy-wide.toy-page .shell{padding-top:24px;align-items:stretch;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr}
- body.toy-wide .col-a,body.toy-wide .col-b{display:block;min-width:0}
+ body.toy-wide.toy-page .shell{width:min(100% - 48px,1040px);align-items:stretch;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:var(--pad);row-gap:var(--gap)}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
  body.toy-wide .col-a{grid-column:1;grid-row:1;align-self:start}
- body.toy-wide .shell>.picker{grid-column:1;grid-row:2;margin-top:8px}
- body.toy-wide .shell>.fun{grid-column:1;grid-row:3;margin-top:8px;align-self:end}
+ body.toy-wide .shell>.picker{grid-column:1;grid-row:2}
+ body.toy-wide .shell>.fun{grid-column:1;grid-row:3;align-self:end}
  body.toy-wide .col-b{grid-column:2;grid-row:1/4}
-  body.toy-wide .title{font-size:clamp(32px,3vw,40px)}
- body.toy-wide .intro{font-size:17px;margin-bottom:16px}
+ body.toy-wide .title{font-size:clamp(32px,3vw,40px)}
+ body.toy-wide .intro{font-size:17px}
  body.toy-wide .pad-hint{font-size:17px}
- body.toy-wide .pad-wrap{width:min(100%,calc((100svh - 330px)*.8));min-width:min(100%,360px);margin-inline:auto}
- body.toy-wide .tools,body.toy-wide .btn-share{width:min(100%,max(360px,calc((100svh - 330px)*.8)));margin-inline:auto}
- body.toy-wide .col-b .mgshare{width:min(100%,max(360px,calc((100svh - 330px)*.8)));margin-inline:auto}
+ body.toy-wide .card-box{width:min(100%,calc((100svh - 330px)*.8));min-width:min(100%,360px);margin-inline:auto}
+ body.toy-wide .tools,body.toy-wide .btn-share,body.toy-wide .col-b .mgshare{width:min(100%,max(360px,calc((100svh - 330px)*.8)));margin-inline:auto}
 }
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
@@ -112,7 +127,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
 </ul></nav>
-    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/en/play/handwriting-card/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/handwriting-card/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/handwriting-card/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/handwriting-card/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
@@ -137,7 +152,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 <div class="picker"><p class="lbl" id="cardLbl" data-ko="카드 고르기" data-en="Choose a card">Choose a card</p><div class="chips" id="chips" role="group" aria-labelledby="cardLbl"></div></div>
 <div class="col-b">
-<div class="pad-wrap" id="padWrap"><canvas id="pad" role="img" aria-label="카드에 글씨를 쓰는 칸"></canvas><canvas id="mark" aria-hidden="true"></canvas><div class="pad-hint" id="hint" aria-hidden="true" data-ko="카드 위에 손가락이나 펜으로 써 보세요" data-en="Write on the card with a finger or a pen">Write on the card with a finger or a pen</div></div>
+<div class="card-box"><div class="pad-wrap" id="padWrap"><canvas id="pad" role="img" aria-label="카드에 글씨를 쓰는 칸"></canvas><div class="pad-hint" id="hint" aria-hidden="true" data-ko="카드 위에 손가락이나 펜으로 써 보세요" data-en="Write on the card with a finger or a pen">Write on the card with a finger or a pen</div></div><canvas id="band" aria-hidden="true"></canvas></div>
 <div class="tools">
 <p class="lbl" id="penLbl" data-ko="펜 색과 굵기" data-en="Pen color and thickness">Pen color and thickness</p>
 <div class="pens" id="pens" role="group" aria-labelledby="penLbl"></div>
@@ -214,19 +229,19 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 (() => {
   'use strict';
   const en = location.pathname.startsWith('/en/');                  // 언어는 주소로만 정한다
-  const W = 1080, H = 1350, BAND = 130;                             // 카드 그림 크기(1080x1350)와 아래 제작소 띠 높이. 화면 카드는 같은 비율로 줄여 그린다
+  const W = 1080, H = 1350, BAND = 150, PH = H - BAND;               // 카드 그림 크기(1080x1350), 아래 제작소 띠 높이, 쓰는 칸 높이. 띠는 쓰는 칸 밖이라 획이 닿지 않는다
   const T = en ? {
-    title: 'Handwritten Year-End Card', mark: 'Written by hand', works: 'Monglebee Works',
+    title: 'Handwritten Year-End Card', app: 'Handwritten Year-End Card', mark: 'Written by hand', works: 'Monglebee Works',
     pad: 'Card writing area: write with a finger or a pen', shareTitle: 'A handwritten year-end card has arrived', undo: 'Undid the last stroke.', clear: 'Cleared the card.', back: 'Brought your writing back.',
     thin: 'Thin pen', mid: 'Medium pen', thick: 'Thick pen'
   } : {
-    title: '연말 손글씨 카드', mark: '손으로 썼어요', works: '몽글비제작소',
+    title: '연말 손글씨 카드', app: '연말 손글씨 카드', mark: '손으로 썼어요', works: '몽글비제작소',
     pad: '카드에 글씨를 쓰는 칸: 손가락이나 펜으로 쓰세요', shareTitle: '손으로 쓴 연말 카드가 도착했어요', undo: '마지막 획을 되돌렸어요.', clear: '카드를 지웠어요.', back: '지운 글씨를 되돌렸어요.',
     thin: '얇은 펜', mid: '보통 펜', thick: '굵은 펜'
   };
-  const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play`;   // 카드 그림 띠에 찍히는 주소(다른 놀이터 카드와 같은 모양)
-  // 카드 그림에만 쓰는 색(사이트 색 변수에 없는 것). 나머지 색은 사이트 색 변수를 그대로 읽는다.
-  const X = { red: '#C8324B', green: '#2F7D5B', pine: '#1F4D3F', blush: '#F6D5DC', snow: '#FFFFFF', xred: '#A4262C', frost: '#F2F6FA', ice: '#9FB6C8', coal: '#23262D', ash: '#8E96A3', bark: '#3A2A26' };
+  const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;   // 카드 그림 띠에 찍히는 이 장난감 바로 주소
+  // 카드 그림에만 쓰는 색: 사이트 틀 색이 바뀌어도 카드 그림은 그대로이도록 여기서만 정한다(밤 색·연말 색은 카드 그림 안에서만).
+  const X = { paper: '#F8F0DA', 'night-2': '#131A35', night: '#22305C', tin: '#CDD5DC', honey: '#E6BD55', pink: '#E290A6', sky: '#A9D0DE', red: '#C8324B', green: '#2F7D5B', pine: '#1F4D3F', blush: '#F6D5DC', snow: '#FFFFFF', xred: '#A4262C', frost: '#F2F6FA', ice: '#9FB6C8', coal: '#23262D', ash: '#8E96A3', bark: '#3A2A26' };
   const CARDS = [   // art: tree 나무·holly 호랑가시·star 별  bg: 바탕색  line: 테두리색  dot: 눈송이색  ink: 이 카드에서 처음 잡히는 펜
     { k: 'red', ko: '크리스마스 빨강', en: 'Christmas red', bg: 'xred', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
     { k: 'snow', ko: '흰 눈', en: 'White snow', bg: 'frost', line: 'ice', dot: 'ice', art: 'holly', ink: 'night-2' },
@@ -239,10 +254,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   const WIDTHS = [{ w: 8, dot: 6, n: T.thin }, { w: 14, dot: 12, n: T.mid }, { w: 24, dot: 20, n: T.thick }];   // w: 카드 그림(1080 기준) 안 굵기
 
   const $ = s => document.querySelector(s);
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
-  const col = n => X[n] || css(n);
-  const pad = $('#pad'), mark = $('#mark'), wrap = $('#padWrap'), card = $('#cardCanvas'), share = $('#share'), undoB = $('#undo'), clearB = $('#clear');
-  const ctx = pad.getContext('2d'), mctx = mark.getContext('2d');
+    const col = n => X[n];
+  const pad = $('#pad'), bandC = $('#band'), wrap = $('#padWrap'), card = $('#cardCanvas'), share = $('#share'), undoB = $('#undo'), clearB = $('#clear');
+  const ctx = pad.getContext('2d'), bctx = bandC.getContext('2d');
   let cardI = 0, penK = CARDS[0].ink, widthI = 1, strokes = [], cur = null, wiped = null, first = true, lastPen = -1e9;   // lastPen: 마지막으로 펜이 닿은 때(손바닥 무시용)
 
   // ---- 카드 그림(1080x1350 기준 좌표, c 는 비율이 맞춰진 컨텍스트) ----
@@ -255,12 +269,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   function star(c, x, y, u, color) { c.fillStyle = color; c.fillRect(x - u / 2, y - u * 1.5, u, u * 3); c.fillRect(x - u * 1.5, y - u / 2, u * 3, u); }
   function paintArt(c, d) {
     const r = rnd(7), bg = col(d.bg), line = col(d.line), dot = col(d.dot);
-    c.fillStyle = bg; c.fillRect(0, 0, W, H);
-    for (let i = 0; i < 70; i++) { const z = i % 5 ? 8 : 14; c.fillStyle = dot; c.globalAlpha = .75; c.fillRect(Math.floor(r() * (W - 80)) + 40, Math.floor(r() * (H - BAND - 120)) + 50, z, z); }
+    c.fillStyle = bg; c.fillRect(0, 0, W, PH);
+    for (let i = 0; i < 70; i++) { const z = i % 5 ? 8 : 14; c.fillStyle = dot; c.globalAlpha = .75; c.fillRect(Math.floor(r() * (W - 80)) + 40, Math.floor(r() * (PH - 120)) + 50, z, z); }
     c.globalAlpha = 1;
-    c.strokeStyle = line; c.lineWidth = 8; c.strokeRect(30, 30, W - 60, H - BAND - 60);
-    c.lineWidth = 3; c.setLineDash([10, 10]); c.strokeRect(56, 56, W - 112, H - BAND - 112); c.setLineDash([]);
-    const g = d.bg === 'pine' ? col('green') : d.bg === 'xred' ? col('pine') : col('pine'), by = H - BAND - 70;
+    c.strokeStyle = line; c.lineWidth = 8; c.strokeRect(30, 30, W - 60, PH - 60);
+    c.lineWidth = 3; c.setLineDash([10, 10]); c.strokeRect(56, 56, W - 112, PH - 112); c.setLineDash([]);
+    const g = d.bg === 'pine' ? col('green') : d.bg === 'xred' ? col('pine') : col('pine'), by = PH - 70;
     if (d.art === 'tree') { tree(c, 150, by, 22, g); tree(c, W - 150, by, 22, g); }
     if (d.art === 'holly') {
       [[120, 130], [W - 120, by - 20]].forEach(([x, y]) => { [[-26, 0], [26, 0]].forEach(([dx]) => { c.fillStyle = col('green'); c.fillRect(x + dx - 18, y - 30, 36, 22); c.fillRect(x + dx - 12, y - 8, 24, 16); });
@@ -271,18 +285,18 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   function paintStroke(c, s) {
     const p = s.pts;
     c.strokeStyle = c.fillStyle = col(s.c); c.lineCap = c.lineJoin = 'round'; c.setLineDash([]);
-    if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * H, p[0][2] / 2, 0, 7); c.fill(); return; }
+    if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * PH, p[0][2] / 2, 0, 7); c.fill(); return; }
     for (let i = 1; i < p.length; i++) piece(c, s, i);
     tail(c, s);
   }
-  const mid = (a, b) => [(a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * H];
+  const mid = (a, b) => [(a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * PH];
   function piece(c, s, i) {   // 점 i-1 을 모서리로 하는 부드러운 한 조각
-    const p = s.pts, q = p[i - 1], a = i === 1 ? [q[0] * W, q[1] * H] : mid(p[i - 2], q), m = mid(q, p[i]);
-    c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = q[2]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(q[0] * W, q[1] * H, m[0], m[1]); c.stroke();
+    const p = s.pts, q = p[i - 1], a = i === 1 ? [q[0] * W, q[1] * PH] : mid(p[i - 2], q), m = mid(q, p[i]);
+    c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = q[2]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(q[0] * W, q[1] * PH, m[0], m[1]); c.stroke();
   }
-  function tail(c, s) { const p = s.pts, n = p.length, a = mid(p[n - 2], p[n - 1]); c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = p[n - 1][2]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(p[n - 1][0] * W, p[n - 1][1] * H); c.stroke(); }
-  const FONT = { d: s => `800 ${s}px ${css('font-display')}`, b: s => `${s}px ${css('font-body')}` };
-  function paintMark(c) {   // 「손으로 썼어요」 구석 도장 + 아래 제작소 띠(획 위에 덮는다)
+  function tail(c, s) { const p = s.pts, n = p.length, a = mid(p[n - 2], p[n - 1]); c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = p[n - 1][2]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(p[n - 1][0] * W, p[n - 1][1] * PH); c.stroke(); }
+  const FONT = { d: s => `400 ${s}px "Galmuri11", "Gowun Dodum", sans-serif`, b: s => `400 ${s}px "Gowun Dodum", "Apple SD Gothic Neo", sans-serif` };   // 카드 그림 글꼴(사이트 틀 글꼴과 따로)
+  function stamp(c) {   // 「손으로 썼어요」 구석 도장(획 아래에 깔려 획이 가려지지 않는다)
     c.save(); c.textBaseline = 'alphabetic';
     c.font = FONT.d(44); const tw = c.measureText(T.mark).width, bw = tw + 110, bh = 88, bx = W - 62 - bw, by = 66;
     c.translate(bx + bw / 2, by + bh / 2); c.rotate(-0.05); c.translate(-bw / 2, -bh / 2);
@@ -291,27 +305,33 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     c.fillStyle = col('ash'); c.fillRect(-9, -34, 18, 10); c.fillStyle = col('xred'); c.fillRect(-9, -24, 18, 38); c.fillStyle = col('frost'); c.beginPath(); c.moveTo(-9, 14); c.lineTo(9, 14); c.lineTo(0, 32); c.fill(); c.fillStyle = col('night-2'); c.fillRect(-3, 26, 6, 6); c.restore();
     c.fillStyle = col('night-2'); c.textAlign = 'left'; c.fillText(T.mark, 84, 59);
     c.restore();
-    c.fillStyle = col('night-2'); c.fillRect(0, H - BAND, W, BAND);
-    c.textAlign = 'left'; c.fillStyle = col('paper'); c.font = FONT.d(46); c.fillText(T.works, 56, H - BAND + 58);
-    c.fillStyle = col('tin'); c.font = FONT.b(40); c.fillText(ADDR, 56, H - BAND + 106);
   }
-  function paintAll(c) { paintArt(c, CARDS[cardI]); strokes.forEach(s => paintStroke(c, s)); paintMark(c); }
+  function fitText(c, text, font, size, max) { let z = size; for (c.font = font(z); c.measureText(text).width > max && z > 39; ) c.font = font(--z); return z; }   // 글씨는 39px 아래로 줄이지 않는다
+  function paintBand(c, y0) {   // 아래 제작소 띠: 제작소 이름 · 장난감 이름 / 이 장난감 바로 주소. y0 = 띠 위 가장자리
+    const maxW = W - 80; c.save(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = col('night-2'); c.fillRect(0, y0, W, BAND);
+    const t1 = `${T.works} · ${T.app}`; fitText(c, t1, FONT.d, 46, maxW); c.fillStyle = col('paper'); c.fillText(t1, 40, y0 + 62);
+    fitText(c, ADDR, FONT.b, 40, maxW); c.fillStyle = col('tin'); c.fillText(ADDR, 40, y0 + 116);
+    c.restore();
+  }
+  function paintAll(c) { paintArt(c, CARDS[cardI]); stamp(c); strokes.forEach(s => paintStroke(c, s)); paintBand(c, PH); }
 
-  // ---- 화면 카드: 아래 겹(그림+획)과 위 겹(도장·띠) ----
+  // ---- 화면 카드: 쓰는 칸(그림·도장·획) 한 장 + 그 아래 띠 한 장(획이 닿지 않는다) ----
   function fit() {
-    const r = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1, w = Math.max(1, Math.round((r.width - 6) * d)), h = Math.round(w * 1.25);
-    if (pad.width !== w || pad.height !== h) { pad.width = mark.width = w; pad.height = mark.height = h; }
+    const r = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1, w = Math.max(1, Math.round(r.width * d)), h = Math.round(w * PH / W), bh = Math.round(w * BAND / W);
+    if (pad.width !== w || pad.height !== h) { pad.width = w; pad.height = h; }
+    if (bandC.width !== w || bandC.height !== bh) { bandC.width = w; bandC.height = bh; }
     return w / W;
   }
   function draw() {
     const s = fit();
-    ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, H); paintArt(ctx, CARDS[cardI]); strokes.forEach(st => paintStroke(ctx, st));
-    mctx.setTransform(s, 0, 0, s, 0, 0); mctx.clearRect(0, 0, W, H); paintMark(mctx);
+    ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, PH); paintArt(ctx, CARDS[cardI]); stamp(ctx); strokes.forEach(st => paintStroke(ctx, st));
+    bctx.setTransform(s, 0, 0, s, 0, 0); bctx.clearRect(0, 0, W, BAND); paintBand(bctx, 0);
   }
   const pt = e => { const r = pad.getBoundingClientRect(), pen = e.pointerType === 'pen' && e.pressure > 0; return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, Math.round(WIDTHS[widthI].w * (pen ? 0.55 + e.pressure * 0.9 : 1) * 10) / 10]; };
   function add(s, p) {   // 거의 같은 자리 점은 건너뛴다
     const q = s.pts[s.pts.length - 1];
-    if (q && Math.hypot((p[0] - q[0]) * W, (p[1] - q[1]) * H) < 1.5) return false;
+    if (q && Math.hypot((p[0] - q[0]) * W, (p[1] - q[1]) * PH) < 1.5) return false;
     s.pts.push(p); return true;
   }
   function state() {
@@ -326,7 +346,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch {}
     cur = { c: penK, pts: [] }; add(cur, pt(e)); strokes.push(cur); wiped = null;
     const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
-    if (cur.pts.length === 1) { ctx.fillStyle = col(cur.c); ctx.beginPath(); ctx.arc(cur.pts[0][0] * W, cur.pts[0][1] * H, cur.pts[0][2] / 2, 0, 7); ctx.fill(); }
+    if (cur.pts.length === 1) { ctx.fillStyle = col(cur.c); ctx.beginPath(); ctx.arc(cur.pts[0][0] * W, cur.pts[0][1] * PH, cur.pts[0][2] / 2, 0, 7); ctx.fill(); }
     if (first) { first = false; window.mgTrack && mgTrack('hwcard_write', { card: CARDS[cardI].k }); }
     state();
   });
@@ -368,7 +388,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   });
 
   // ---- 저장·공유용 카드 그림: 공유 줄(toy-share.js)이 저장·공유 직전에 이 함수를 부른다 ----
-  const fontsFor = () => document.fonts ? Promise.all([`800 46px ${css('font-display')}`, `40px ${css('font-body')}`, `44px ${css('font-body')}`].map(f => document.fonts.load(f, T.mark + T.works + ADDR).catch(() => {}))) : Promise.resolve();
+  const fontsFor = () => document.fonts ? Promise.all([FONT.d(46), FONT.d(44), FONT.b(40)].map(f => document.fonts.load(f, T.mark + T.works + T.app + ADDR).catch(() => {}))) : Promise.resolve();
   async function exportCard() { await fontsFor(); const c = card.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); paintAll(c); }
   share.addEventListener('click', async () => {   // 공유 줄이 안 붙었을 때를 위한 대비(보통은 공유 줄이 이 단추를 대신한다)
     await exportCard(); card.toBlob(async blob => { if (blob) await mgImage.send(blob, 'monglebee-handwriting-card.png', { share: true }); }, 'image/png');
@@ -377,6 +397,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   document.documentElement.lang = en ? 'en' : 'ko';
   if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
   pad.setAttribute('aria-label', T.pad);
+  wrap.style.aspectRatio = `${W} / ${PH}`; bandC.style.aspectRatio = `${W} / ${BAND}`;
   new ResizeObserver(draw).observe(wrap);
   draw(); state();
   fontsFor().then(draw);   // 도장·띠 글자 조각을 받은 뒤 한 번 더

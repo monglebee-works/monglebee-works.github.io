@@ -260,8 +260,9 @@ def toys(d, en, all_langs, site_pages, names):
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
         e = e.replace("monglebee-works.github.io/play", "monglebee-works.github.io/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
-        e = frame(e, d_en, missing).replace("{{LANGS}}", lang_menu(rel, "en", all_langs, names, d_en)).replace('<html lang="ko">', '<html lang="en">', 1)
+        e = frame(e, d_en, missing).replace('<html lang="ko">', '<html lang="en">', 1)
         e = localize_links(e, "en", set(site_pages) | set(TOY_PAGES))
+        e = e.replace("{{LANGS}}", lang_menu(rel, "en", all_langs, names, d_en))  # 언어 목록은 링크 영어화 뒤에 끼운다(앞이면 「한국어」 링크도 /en/ 으로 바뀐다)
         e = e.replace("</head>", f'<link rel="canonical" href="{SITE}{url_of(rel, "en")}">\n' + toy_alts(rel, all_langs) + toy_meta(slug, name, "en") + "</head>", 1)
         out = ROOT / url_of(rel, "en").lstrip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
