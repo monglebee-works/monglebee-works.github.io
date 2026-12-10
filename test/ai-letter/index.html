@@ -10,13 +10,13 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI의 비밀언어 해독기 · 몽글비제작소</title>
-<meta name="description" content="한국어 한 문장을 넣으면 AI만 읽을 수 있는 비밀언어 세 가지(변환형·압축형·혼합형)로 바꿔 줘요. 챗GPT나 클로드에 그대로 붙여 넣으면 뜻을 풀어 줘요. 글은 서버로 보내지 않고 이 화면 안에서만 바꿔요.">
+<meta name="description" content="한국어 한 문장을 넣으면 AI만 읽을 수 있는 비밀언어 세 가지(변환형·압축형·혼합형)로 바꿔 줘요. 방식마다 풀어 주는 AI가 달라서, 풀리는 AI를 방식 옆에 적어 뒀어요. 글은 서버로 보내지 않고 이 화면 안에서만 바꿔요.">
 <link rel="canonical" href="https://monglebee-works.github.io/test/ai-letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="AI의 비밀언어 해독기 · 몽글비제작소">
-<meta property="og:description" content="한국어 한 문장을 넣으면 AI만 읽을 수 있는 비밀언어 세 가지(변환형·압축형·혼합형)로 바꿔 줘요. 챗GPT나 클로드에 그대로 붙여 넣으면 뜻을 풀어 줘요. 글은 서버로 보내지 않고 이 화면 안에서만 바꿔요.">
+<meta property="og:description" content="한국어 한 문장을 넣으면 AI만 읽을 수 있는 비밀언어 세 가지(변환형·압축형·혼합형)로 바꿔 줘요. 방식마다 풀어 주는 AI가 달라서, 풀리는 AI를 방식 옆에 적어 뒀어요. 글은 서버로 보내지 않고 이 화면 안에서만 바꿔요.">
 <meta property="og:url" content="https://monglebee-works.github.io/test/ai-letter/">
 <meta property="og:image" content="https://monglebee-works.github.io/test/ai-letter/og.png">
 <meta property="og:image:width" content="1200">
@@ -76,7 +76,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="col-a">
 <p class="eyebrow">번역기 놀이 · AI어</p>
 <h1 class="title">AI의 비밀언어 해독기</h1>
-<p class="intro">한 문장을 쓰면 사람 눈에는 암호 같은 AI어가 세 가지로 나와요. 복사해서 챗GPT·클로드·제미나이에 그대로 붙여 보세요. 설명을 안 붙여도 AI가 뜻을 풀어 줄 때가 많아요.</p>
+<p class="intro">한 문장을 쓰면 사람 눈에는 암호 같은 AI어가 세 가지로 나와요. 방식마다 풀어 주는 AI가 달라요. 복사해서 그 AI 채팅창에 그대로 붙여 보세요. 설명을 안 붙여도 AI가 뜻을 풀어 줄 때가 많아요.</p>
 <form id="f" novalidate>
 <div class="fun"><strong>편지는 이 화면 안에서만 바꿔요</strong><span>적은 글은 서버로 보내지 않고, 외부 AI도 부르지 않아요. 이 기기 안에서 글자를 바꾸기만 해요.</span></div>
 <label class="fld" for="src"><span>AI어로 바꿀 말 (40자까지)</span></label>
@@ -93,14 +93,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p class="errline" id="backErr" role="alert"></p>
 <p class="backout" id="backOut" aria-live="polite"></p></section>
 <p class="lnote">AI마다 푸는 정도가 달라서, 못 풀거나 틀리게 풀 때도 있어요. 낱말 사전으로 바꾸는 방식이라 사전에 없는 말은 한글로 남아요. 비밀번호나 개인정보는 넣지 마세요.</p>
-<div id="letter" hidden lang="ko" data-slug="ai-letter" data-modes="convert,compress,mixed" data-title="AI의 비밀언어 해독기" data-cardhead="이 글은 AI만 읽을 수 있습니다" data-cardsub="AI에게 물어봐" data-sharetext="AI만 읽을 수 있는 말로 바꿨어. 사람인 너는 읽을 수 있어? 챗GPT에 붙여 봐." data-friendtext="AI의 비밀언어 해독기야. 한 문장을 쓰면 AI만 읽는 말로 바꿔 줘. 친구에게 보내고 「AI한테 물어봐」 해 봐." data-sample="오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자" data-empty="먼저 바꿀 말을 적어 주세요." data-copied="복사했어요" data-copyfail="복사하지 못했어요. 글을 직접 눌러서 골라 복사해 주세요." data-cardalt="AI어를 담은 공유 카드 그림" data-cardon="카드에 들어간 말: " data-cover="사전에 없는 말은 한글 그대로 남아요. 그 부분은 사람도 읽을 수 있어요." data-backfail="되돌릴 수 없는 글이에요. 16진수가 두 자리씩 맞는지 봐 주세요."></div>
+<div id="letter" hidden lang="ko" data-slug="ai-letter" data-modes="convert,compress,mixed" data-title="AI의 비밀언어 해독기" data-cardhead="이 글은 AI만 읽을 수 있습니다" data-cardsub="AI에게 물어봐" data-sharetext="AI만 읽을 수 있는 말로 바꿨어. 사람인 너는 읽을 수 있어? AI한테 붙여 봐." data-friendtext="AI의 비밀언어 해독기야. 한 문장을 쓰면 AI만 읽는 말로 바꿔 줘. 친구에게 보내고 「AI한테 물어봐」 해 봐." data-sample="오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자" data-empty="먼저 바꿀 말을 적어 주세요." data-copied="복사했어요" data-copyfail="복사하지 못했어요. 글을 직접 눌러서 골라 복사해 주세요." data-cardalt="AI어를 담은 공유 카드 그림" data-cardon="카드에 들어간 말: " data-cover="사전에 없는 말은 한글 그대로 남아요. 그 부분은 사람도 읽을 수 있어요." data-backfail="되돌릴 수 없는 글이에요. 16진수가 두 자리씩 맞는지 봐 주세요."></div>
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick">복사해서 AI에게 그대로 붙여 보세요</p><p class="reply">AI가 원문을 보여 주는 대신 바로 답장할 때도 있어요.</p>
 <div id="big" class="modes">
 <article class="mode" data-mode="convert"><h2>변환형</h2><p class="how">16진수 숫자로 바꿔요. 컴퓨터가 읽는 글처럼 보여요.</p><p class="cipher" id="out-convert"></p><p class="paste">챗GPT·클로드·제미나이 채팅창에 이 글만 붙여 보세요.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="convert">복사</button><button class="btn-sub" type="button" data-card="convert">카드에 쓰기</button></div></article>
-<article class="mode" data-mode="compress"><h2>압축형</h2><p class="how">한자와 이모지로 뜻만 남기고 조사를 뺐어요.</p><p class="cipher" id="out-compress"></p><p class="paste">챗GPT·클로드·제미나이 채팅창에 이 글만 붙여 보세요.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="compress">복사</button><button class="btn-sub" type="button" data-card="compress">카드에 쓰기</button></div></article>
-<article class="mode" data-mode="mixed"><h2>혼합형</h2><p class="how">중국어·일본어·아랍어·한글 글자와 기호를 섞었어요.</p><p class="cipher" id="out-mixed"></p><p class="paste">챗GPT·클로드·제미나이 채팅창에 이 글만 붙여 보세요.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="mixed">복사</button><button class="btn-sub" type="button" data-card="mixed">카드에 쓰기</button></div></article>
+<article class="mode" data-mode="compress"><h2>압축형</h2><p class="how">한자와 이모지로 뜻만 남기고 조사를 뺐어요.</p><p class="cipher" id="out-compress"></p><p class="paste">클로드·제미나이 채팅창에 이 글만 붙여 보세요.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="compress">복사</button><button class="btn-sub" type="button" data-card="compress">카드에 쓰기</button></div></article>
+<article class="mode" data-mode="mixed"><h2>혼합형</h2><p class="how">중국어·일본어·아랍어·한글 글자와 기호를 섞었어요.</p><p class="cipher" id="out-mixed"></p><p class="paste">제미나이가 가장 잘 풀어요. 제미나이 채팅창에 이 글만 붙여 보세요.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="mixed">복사</button><button class="btn-sub" type="button" data-card="mixed">카드에 쓰기</button></div></article>
 </div><p class="cover" id="cover" hidden></p><p class="cardon" id="cardon"></p></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>

@@ -2240,7 +2240,7 @@ AI Secret Language Decoder · Monglebee Works
 AI Secret Language Decoder
 
 ## test/ai-letter.desc
-Type one sentence and get three secret languages only an AI can read: converted, compressed and mixed. Paste one into ChatGPT or Claude as it is and it explains the meaning. Nothing is sent to a server; it all happens on this screen.
+Type one sentence and get two secret languages only an AI can read: converted and compressed. Each is decoded by different AIs, and the page says which ones next to each method. Nothing is sent to a server; it all happens on this screen.
 
 ## test/ai-letter.crumbs
 Tests=/test/, AI Secret Language Decoder
@@ -2249,7 +2249,7 @@ Tests=/test/, AI Secret Language Decoder
 TRANSLATOR GAME · AI-SPEAK
 
 ## test/ai-letter.intro
-Write one sentence and get three versions that look like code to human eyes. Copy one and paste it into ChatGPT, Claude or Gemini as it is. Without any explanation, an AI often works out what it says.
+Write one sentence and get two versions that look like code to human eyes. Each method is decoded by different AIs; copy one and paste it into that AI chat as it is. Without any explanation, an AI often works out what it says.
 
 ## test/ai-letter.priv
 What you type is not sent to any server, and no outside AI is called. This device just changes the letters.
@@ -2270,7 +2270,7 @@ e.g. Meet me at the cafeteria at 7 tonight
 Meet me at the cafeteria at 7 tonight
 
 ## test/ai-letter.sharetext
-I turned a sentence into AI-speak. Can you read it as a human? Paste it into ChatGPT.
+I turned a sentence into AI-speak. Can you read it as a human? Paste it into an AI chat.
 
 ## test/ai-letter.friendtext
 The AI Secret Language Decoder turns a sentence into text only an AI can read. Send it to a friend and say “ask an AI”.
@@ -2365,9 +2365,6 @@ Mixed
 ## test/ai-letter.m.mixed.how
 Chinese, Japanese, Arabic and Korean letters mixed with symbols.
 
-## test/ai-letter.paste
-Paste only this text into a ChatGPT, Claude or Gemini chat.
-
 ## test/ai-letter.copy
 Copy
 
@@ -2409,6 +2406,15 @@ This can't be turned back. Please check that the hex comes in pairs.
 
 ## test/ai-letter.modes
 convert,compress
+
+## test/ai-letter.paste.convert
+Paste only this text into a ChatGPT, Claude or Gemini chat.
+
+## test/ai-letter.paste.compress
+Paste only this text into a Claude or Gemini chat.
+
+## test/ai-letter.paste.mixed
+Gemini decodes this best. Paste only this text into a Gemini chat.
 
 ## test/ai-letter.inlang
 en

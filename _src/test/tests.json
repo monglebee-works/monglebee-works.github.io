@@ -8,8 +8,8 @@
    "en": "AI Secret Language Decoder"
   },
   "desc": {
-   "ko": "한 문장을 넣으면 사람 눈엔 암호 같은 AI어 세 가지로 바뀌어요. 복사해서 챗GPT·클로드에 그대로 붙여 보세요.",
-   "en": "Type one sentence and get three versions that look like code to humans. Copy one and paste it into ChatGPT or Claude as it is."
+   "ko": "한 문장을 넣으면 사람 눈엔 암호 같은 AI어 세 가지로 바뀌어요. 복사해서 AI 채팅창에 그대로 붙여 보세요.",
+   "en": "Type one sentence and get two versions that look like code to humans. Copy one and paste it into an AI chat as it is."
   }
  },
  {
