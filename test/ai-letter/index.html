@@ -73,7 +73,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <main id="main" class="shell">
 <div class="cols" id="writer">
 <div class="col-a">
-<p class="eyebrow">번역기 놀이 · AI만 읽는 편지</p>
+<p class="eyebrow">비밀편지 · AI만 읽는 편지</p>
 <h1 class="title">AI만 읽는 비밀편지</h1>
 <p class="intro">받는 사람 이름과 짧은 편지를 쓰고 봉인하면, 사람 눈에는 숫자 암호 같은 글로 바뀌어요. 봉투 카드를 보내고 받는 사람이 챗GPT·제미나이에 붙여 보게 해 보세요.</p>
 <form id="f" novalidate>
@@ -105,10 +105,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 </div>
 <section class="recv" id="recv" aria-labelledby="recvH" hidden>
-<p class="eyebrow">번역기 놀이 · AI만 읽는 편지</p>
+<p class="eyebrow">비밀편지 · AI만 읽는 편지</p>
 <h1 class="title" id="recvH">봉인된 편지가 왔어요</h1>
+<div class="result" id="cutBox" hidden><p class="kick">편지가 잘려서 왔어요</p><p class="paste">보낸 사람에게 「링크 복사」로 다시 받아 보세요. 카톡 단추로 받은 링크가 중간에서 잘렸을 수 있어요.</p></div>
 <canvas id="recvCard" class="cardprev" width="1080" height="1350" role="img"></canvas>
-<div class="result"><p class="kick" id="recvTo"></p><p class="cipher" id="recvSealed"></p><button class="btn-main" id="recvCopy" type="button">봉인된 글 복사</button><p class="paste">챗GPT·제미나이 채팅창에 이 글만 붙여 보세요. AI가 원문을 보여 주는 대신 바로 답장할 때도 있어요.</p></div>
+<div class="result" id="recvBox"><p class="kick" id="recvTo"></p><p class="cipher" id="recvSealed"></p><button class="btn-main" id="recvCopy" type="button">봉인된 글 복사</button><p class="paste">챗GPT·제미나이 채팅창에 이 글만 붙여 보세요. AI가 원문을 보여 주는 대신 바로 답장할 때도 있어요.</p></div>
 <button class="btn-sub" id="recvWrite" type="button">나도 비밀편지 쓰기</button>
 <p class="lnote">암호화가 아니라 장난이에요. 링크를 받은 사람은 누구나 열 수 있고, 16진수를 아는 사람은 풀 수 있어요. AI마다 풀리는 정도가 달라 못 풀 때도 있어요. 비밀번호나 개인정보는 넣지 마세요.</p>
 </section>

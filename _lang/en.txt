@@ -2243,7 +2243,7 @@ Write a name and a short letter, and it is sealed into text only an AI can read.
 Tests=/test/, Secret Letter Only AI Can Read
 
 ## test/ai-letter.eyebrow
-TRANSLATOR GAME · AI-ONLY LETTER
+SECRET LETTER · AI-ONLY LETTER
 
 ## test/ai-letter.intro
 Write the receiver's name and a short letter, then seal it: it turns into a string of numbers that looks like code to human eyes. Send the envelope card and let the receiver paste it into ChatGPT or Gemini.
@@ -2319,6 +2319,12 @@ Paste only this text into a ChatGPT or Gemini chat. Sometimes an AI replies to t
 
 ## test/ai-letter.recv.write
 Write my own secret letter
+
+## test/ai-letter.cut.h
+The letter came in cut off
+
+## test/ai-letter.cut.msg
+Ask the sender to send the link again with “Copy link”. The link may have been cut off along the way.
 
 ## test/ai-letter.honest
 This is a game, not encryption. Anyone with the link can open it, and anyone who knows hexadecimal can decode it. Each AI decodes it differently, so it may fail. Please don't put passwords or personal details in.

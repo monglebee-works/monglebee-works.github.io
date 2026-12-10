@@ -49,7 +49,7 @@
     return { en: isEn, title: t("title"), full: cardFull, toLine: toLine, head: t("cardhead"), snip: snip, ask: t("cardask"), url: root.mgTest.shortUrl(), date: root.mgTest.date() };
   }
   var draw = function () { return root.mgCard.draw(cvs, cardOpts(cur)); };
-  var link = function () { return root.mgTest.home() + S.hashOf(cur.to, cur.letter); };
+  var link = function () { return root.mgTest.home() + "?letter=1" + S.hashOf(cur.to, cur.letter); };   /* ?letter=1: 카톡이 # 뒤를 자르면 받는 사람 화면이 「잘려서 왔어요」를 보여 주는 표시 */
 
   function hideResult() { cur = null; $("result").hidden = true; cvs.hidden = true; $("shareBox").hidden = true; }
   function seal() {
@@ -75,15 +75,16 @@
 
   /* 받는 사람: 링크의 # 뒤에서 읽는다. 못 읽으면 쓰기 화면 그대로. */
   function route() {
-    var m = S.parse(root.location.hash), recv = $("recv");
-    recv.hidden = !m; $("writer").hidden = !!m;
-    if (!m) return;
+    var m = S.parse(root.location.hash), cut = !m && (/[?&]letter=1\b/.test(root.location.search) || /\bh=/.test(root.location.hash)), recv = $("recv");
+    recv.hidden = !m && !cut; $("writer").hidden = !recv.hidden;
+    $("cutBox").hidden = !cut; $("recvCard").hidden = $("recvBox").hidden = $("recvH").hidden = cut;
+    if (!m) { if (cut) track("secretletter_cut", { lang: isEn ? "en" : "ko" }); return; }
     $("recvTo").textContent = t("to") + (m.to || t("anon")); $("recvSealed").textContent = S.seal(m.letter);
     $("recvCard").setAttribute("aria-label", t("cardalt")); drawRecv(m);
   }
   function drawRecv(m) { root.mgCard.draw($("recvCard"), cardOpts(m)); }
   $("recvCopy").addEventListener("click", function () { var m = S.parse(root.location.hash); if (!m) return; track("secretletter_copy", { who: "receiver" }); root.mgTest.copy(S.seal(m.letter)).then(function (ok) { $("recvCopy").textContent = ok ? t("copied") : t("copyfail"); }); });
-  $("recvWrite").addEventListener("click", function () { root.history.replaceState(null, "", root.location.pathname + root.location.search); route(); root.scrollTo(0, 0); to.focus(); });
+  $("recvWrite").addEventListener("click", function () { root.history.replaceState(null, "", root.location.pathname); route(); root.scrollTo(0, 0); to.focus(); });
   root.addEventListener("hashchange", route);
 
   root.mgTest.setup({

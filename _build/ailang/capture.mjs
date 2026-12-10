@@ -20,6 +20,8 @@ await p.close();
 p = await open('ko'); await noSticky(p); await p.goto(`http://127.0.0.1:${port}/test/ai-letter/${hash}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
 await p.screenshot({ path: `${OUT}/4-받는사람화면-390.png`, fullPage: true });
 await p.close();
+p = await open('ko'); await noSticky(p); await p.goto(`http://127.0.0.1:${port}/test/ai-letter/?letter=1`, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+await p.screenshot({ path: `${OUT}/6-잘린링크화면-390.png` }); await p.close();
 p = await open('en'); await noSticky(p); await p.fill('#to', IN.en[0]); await p.fill('#src', IN.en[1]); await p.click('#go'); await p.waitForTimeout(1500);
 await p.locator('#result').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -20)); await p.waitForTimeout(300);
 await p.screenshot({ path: `${OUT}/5-영어-봉인결과-390.png` });
