@@ -10,7 +10,84 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 결정 못 하는 사람용 동전">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#263158 0%,var(--night) 62%);color:var(--cream);font-family:var(--sans);display:flex;justify-content:center}.shell{width:min(100%,560px);min-height:100svh;padding:18px 20px 14px;display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:.1em;color:var(--gold)}.lang{border:1px solid #536487;border-radius:999px;background:#141d38;color:var(--cream);padding:7px 12px;font-size:12px}.eyebrow{margin:20px 0 7px;color:var(--pink);font-size:11px;letter-spacing:.15em}.title{font:700 clamp(27px,7.5vw,37px)/1.18 var(--serif);letter-spacing:-.06em;margin:0}.intro{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0 14px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:block;min-width:0;color:var(--pink);font-size:11px}.field span{display:block;margin:0 0 5px}.field input{width:100%;height:43px;border:1px solid #536487;border-radius:12px;background:#141d38;color:var(--cream);padding:0 11px;font:500 14px var(--sans);outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e6bd5540}.field input::placeholder{color:#7888aa}.coin-stage{height:166px;display:grid;place-items:center;perspective:800px;margin:8px 0 8px}.coin{width:128px;height:128px;position:relative;border-radius:50%;display:grid;place-items:center;border:4px solid #ffedaa;outline:1px solid #8b6128;outline-offset:-10px;background:radial-gradient(circle at 35% 25%,#fff1b0 0,#e6bd55 42%,#b47e31 83%,#79532c 100%);color:#18182a;filter:drop-shadow(0 9px 7px #0007)}.coin.back{background:radial-gradient(circle at 35% 25%,#ffe9a1 0,#d9a24a 48%,#9a682e 100%)}.coin-content{font:800 22px var(--serif);text-align:center;overflow-wrap:anywhere;max-width:88%;line-height:1.1}.coin-content small{display:block;font:700 10px var(--sans);margin-top:4px;letter-spacing:.13em}.coin.flipping{animation:coin-toss 1.2s cubic-bezier(.17,.67,.22,1.04)}@keyframes coin-toss{0%{transform:translateY(0) rotateY(0) scaleX(1)}18%{transform:translateY(-35px) rotateY(540deg) scaleX(.45)}50%{transform:translateY(0) rotateY(1440deg) scaleX(.08)}82%{transform:translateY(-17px) rotateY(2160deg) scaleX(.55)}100%{transform:translateY(0) rotateY(2520deg) scaleX(1)}}.toss{border:0;border-radius:13px;width:100%;padding:14px;background:var(--gold);color:#1a1d31;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #79532c;touch-action:manipulation}.toss:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #79532c}.toss:disabled{opacity:.65;cursor:wait;box-shadow:none}.result{text-align:center;min-height:57px;padding:10px 4px 7px;color:var(--muted);font-size:13px;line-height:1.5}.result strong{color:var(--gold2);font-size:19px;display:block;margin-bottom:2px}.nudge{color:var(--pink)}.card{border:1px solid #414e70;border-radius:16px;padding:12px 15px;background:linear-gradient(130deg,#202b4c,#161d38);position:relative;overflow:hidden}.card-kicker{color:var(--pink);font-size:10px;letter-spacing:.15em;margin:0 0 6px}.card-record{font:700 19px/1.3 var(--serif);margin:0 0 9px;overflow-wrap:anywhere}.card-pair{display:flex;gap:7px;align-items:center;font-size:11px;color:#c2cde2;margin-bottom:9px}.card-pair span{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card-pair b{color:var(--pink);font-size:10px}.card-foot{display:flex;justify-content:space-between;align-items:center;color:#a9b6d0;font-size:9px;gap:5px}.share{width:100%;margin-top:9px;border:0;border-radius:12px;padding:11px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:13px;cursor:pointer}.share:disabled{opacity:.5;cursor:default}.tiny{margin-top:auto;text-align:center;padding:12px 0 0;color:#8392b1;font-size:11px}.tiny a{color:#c8d2e7;text-decoration:underline;text-underline-offset:3px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell{padding-inline:15px}.eyebrow{margin-top:16px}.intro{margin:7px 0 10px}.coin-stage{height:145px;margin:3px 0 6px}.coin{width:112px;height:112px}.result{min-height:51px}.card-record{font-size:17px}}@media(prefers-reduced-motion:reduce){.coin.flipping{animation-duration:.01ms}}
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#263158 0%,var(--night) 62%);color:var(--cream);font-family:var(--sans);display:flex;justify-content:center}
+.shell{width:min(100%,560px);min-height:100svh;padding:18px 20px 14px;display:flex;flex-direction:column}
+/* 왼쪽(조작)·오른쪽(기록) 묶음: 폰에서는 투명(display:contents)이라 순서가 그대로, 1024px 이상에서만 2열이 된다 */
+.col-a,.col-b{display:contents}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:12px;letter-spacing:.1em;color:var(--gold)}
+.lang{border:1px solid #536487;border-radius:999px;background:#141d38;color:var(--cream);padding:7px 12px;font-size:14px}
+.eyebrow{margin:20px 0 7px;color:var(--pink);font-size:14px;letter-spacing:.15em}
+.title{font:700 clamp(27px,7.5vw,37px)/1.18 var(--serif);letter-spacing:-.06em;margin:0}
+.intro{font-size:14px;color:var(--muted);line-height:1.55;margin:9px 0 14px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:block;min-width:0;color:var(--pink);font-size:14px}
+.field span{display:block;margin:0 0 5px}
+.field input{width:100%;height:48px;border:1px solid #536487;border-radius:12px;background:#141d38;color:var(--cream);padding:0 11px;font:500 16px var(--sans);outline:none}
+.field input:focus{border-color:var(--gold)}
+.field input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.field input::placeholder{color:#9fb0d0}
+.coin-stage{height:166px;display:grid;place-items:center;perspective:800px;margin:8px 0 8px}
+/* 동전 얼굴(굴리는 동전과 기록 카드의 동전이 같은 모양) */
+.coin,.card-disc{border-radius:50%;display:grid;place-items:center;border:4px solid #ffedaa;outline:1px solid #8b6128;outline-offset:-10px;background:radial-gradient(circle at 35% 25%,#fff1b0 0,#e6bd55 42%,#b47e31 83%,#79532c 100%);color:#18182a;text-align:center}
+.coin{width:128px;height:128px;position:relative;filter:drop-shadow(0 9px 7px #0007)}
+.coin.back{background:radial-gradient(circle at 35% 25%,#ffe9a1 0,#d9a24a 48%,#9a682e 100%)}
+.coin-content,.disc-content{font:800 22px var(--serif);overflow-wrap:anywhere;max-width:88%;line-height:1.1}
+.coin-content small,.disc-content small{display:block;font:700 14px var(--sans);margin-top:4px;letter-spacing:.1em}
+.coin.flipping{animation:coin-toss 1.2s cubic-bezier(.17,.67,.22,1.04)}
+@keyframes coin-toss{0%{transform:translateY(0) rotateY(0) scaleX(1)}18%{transform:translateY(-35px) rotateY(540deg) scaleX(.45)}50%{transform:translateY(0) rotateY(1440deg) scaleX(.08)}82%{transform:translateY(-17px) rotateY(2160deg) scaleX(.55)}100%{transform:translateY(0) rotateY(2520deg) scaleX(1)}}
+.toss{border:0;border-radius:13px;width:100%;min-height:48px;padding:14px;background:var(--gold);color:#1a1d31;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #79532c;touch-action:manipulation}
+.toss:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #79532c}
+.toss:disabled{opacity:.65;cursor:wait;box-shadow:none}
+.result{text-align:center;min-height:57px;padding:10px 4px 7px;color:var(--muted);font-size:14px;line-height:1.5}
+.result strong{color:var(--gold2);font-size:19px;display:block;margin-bottom:2px}
+.nudge{color:var(--pink)}
+/* 기록 카드 = 기념 주화 카드: 가운데 동전, 아래에 앞·뒤 선택(이긴 쪽만 꿀색). 공유 카드(coinCard)와 같은 모양 */
+body.toy-page .card{position:relative;overflow:hidden;border:2px solid var(--night-3);border-radius:16px;padding:14px 15px 12px;background:var(--night-2);text-align:center;box-shadow:5px 5px 0 var(--honey)}
+.card-kicker{color:var(--pink);font-size:14px;letter-spacing:.05em;margin:0 0 8px}
+.card-disc{width:120px;height:120px;margin:0 auto 10px;filter:drop-shadow(0 6px 5px #0007)}
+.disc-content{font-size:20px}
+.card-record{font:700 19px/1.3 var(--serif);margin:0 0 10px;overflow-wrap:anywhere}
+.card-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.card-pair span{min-width:0;overflow-wrap:anywhere;padding:8px 10px;background:var(--night-3);color:var(--paper);font-size:15px;line-height:1.35}
+.card-pair span small{display:block;color:var(--tin);font-size:14px}
+.card-pair span.win{background:var(--honey);color:var(--night-2);font-weight:700}
+.card-pair span.win small{color:var(--night-2)}
+.card-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;color:var(--tin);font-size:14px}
+.share{width:100%;min-height:48px;margin-top:9px;border:0;border-radius:12px;padding:11px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:16px;cursor:pointer}
+.share:disabled{opacity:.5;cursor:default}
+.tiny{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;margin-top:auto;text-align:center;padding:12px 0 0;color:var(--tin);font-size:14px}
+.tiny a{color:#c8d2e7;text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:360px){.shell{padding-inline:15px}.eyebrow{margin-top:16px}.intro{margin:7px 0 10px}.coin-stage{height:145px;margin:3px 0 6px}.coin{width:112px;height:112px}.result{min-height:51px}.card-record{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.coin.flipping{animation-duration:.01ms}}
+/* 1024px 이상: 왼쪽에 소개·선택 입력·굴리는 동전·던지기, 오른쪽에 결과 글·기념 주화 카드·저장. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
+@media(min-width:1024px){
+ body.toy-wide.toy-page{display:flex;flex-direction:column}
+ body.toy-wide .site-foot{margin-top:auto}
+ body.toy-wide .shell{padding-top:28px;align-items:stretch}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;min-width:0;justify-content:center}
+ body.toy-wide.toy-page .shell>.top{grid-column:1/-1;justify-content:flex-end}
+ body.toy-wide .col-a{grid-column:1}
+ body.toy-wide .col-b{grid-column:2;justify-content:space-between}
+ body.toy-wide .eyebrow{margin-top:20px}
+ body.toy-wide .title{font-size:clamp(34px,3.4vw,44px)}
+ body.toy-wide .intro{font-size:17px;margin-bottom:18px}
+ body.toy-wide .coin-stage{height:220px;margin:14px 0 10px}
+ body.toy-wide .coin{width:168px;height:168px}
+ body.toy-wide .coin-content{font-size:28px}
+ body.toy-wide .result{font-size:16px;min-height:70px}
+ body.toy-wide .result strong{font-size:22px}
+ body.toy-wide .card{padding:20px 22px 16px}
+ body.toy-wide .card-kicker{font-size:15px}
+ body.toy-wide .card-disc{width:170px;height:170px;margin-bottom:14px}
+ body.toy-wide .disc-content{font-size:26px}
+ body.toy-wide .card-record{font-size:22px}
+ body.toy-wide .card-pair span{font-size:17px;padding:10px 12px}
+ body.toy-wide .share{margin-top:16px}
+}
 </style>
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
@@ -19,7 +96,7 @@
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/coin/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/coin/">
 </head>
-<body class="toy-page">
+<body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-head">
@@ -51,16 +128,20 @@
 <!--/header-->
 <main id="main" class="shell">
 <header class="top"><a href="/" style="color:inherit;text-decoration:none"><div class="brand" data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</div></a><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="col-a">
 <p class="eyebrow" data-ko="결정은 동전에게 맡겨요" data-en="LET THE COIN DECIDE">결정은 동전에게 맡겨요</p>
 <h1 class="title" data-ko="결정 못 하는 사람용 동전" data-en="A Coin for the Undecided">결정 못 하는 사람용 동전</h1>
 <p class="intro" data-ko="두 가지를 적고 던져 보세요.<br>비워 두면 앞면과 뒷면으로 정해요." data-en="Enter two choices and flip.<br>Leave them blank for heads and tails.">두 가지를 적고 던져 보세요.<br>비워 두면 앞면과 뒷면으로 정해요.</p>
 <div class="choices"><label class="field"><span data-ko="앞면에 걸 선택" data-en="HEADS">앞면에 걸 선택</span><input id="choiceFront" type="text" maxlength="28" placeholder="예: 커피" autocomplete="off"></label><label class="field"><span data-ko="뒷면에 걸 선택" data-en="TAILS">뒷면에 걸 선택</span><input id="choiceBack" type="text" maxlength="28" placeholder="예: 차" autocomplete="off"></label></div>
 <div class="coin-stage" aria-hidden="true"><div class="coin" id="coin"><div class="coin-content"><span id="coinChoice">앞면</span><small id="coinSide">앞</small></div></div></div>
 <button class="toss" id="toss" type="button" data-ko="동전 던지기" data-en="Flip the coin">동전 던지기</button>
+</div>
+<div class="col-b">
 <div class="result" id="result" aria-live="polite"><span data-ko="동전을 던져 결정을 맡겨 보세요." data-en="Flip the coin and leave it to fate.">동전을 던져 결정을 맡겨 보세요.</span></div>
-<section class="card" aria-label="기록 카드"><p class="card-kicker" data-ko="오늘의 동전 결과" data-en="TODAY'S COIN FLIP">오늘의 동전 결과</p><p class="card-record" id="record">아직 동전을 던지지 않았어요</p><div class="card-pair"><span id="cardFront">앞면</span><b>VS</b><span id="cardBack">뒷면</span></div><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
+<section class="card" aria-label="기록 카드"><p class="card-kicker" data-ko="오늘의 동전 결과" data-en="TODAY'S COIN FLIP">오늘의 동전 결과</p><div class="card-disc" aria-hidden="true"><div class="disc-content"><span id="discText">?</span><small id="discSide"></small></div></div><p class="card-record sr" id="record">아직 동전을 던지지 않았어요</p><div class="card-pair"><span id="cardFront">앞면</span><span id="cardBack">뒷면</span></div><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">몽글비 놀이터</span><span>monglebee-works.github.io/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" disabled data-ko="기록 카드 저장·공유" data-en="Save or share my card">기록 카드 저장·공유</button>
-<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
+</div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">몽글비제작소 놀이터</span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a><a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
 <canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
 </main>
 <!--#footer-->
@@ -123,5 +204,18 @@
 <script src="/play/toy-card.js"></script>
 <script src="/play/toy.js" defer></script>
 <script>
-(()=>{'use strict';const KEY='monglebee-coin-v1',fallback={front:'',back:'',outcome:'',lang:'ko'};let state;try{state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify(fallback))}catch{state={...fallback}}let flipping=false;const $=s=>document.querySelector(s),frontInput=$('#choiceFront'),backInput=$('#choiceBack'),coin=$('#coin'),canvas=$('#cardCanvas'),toss=$('#toss');frontInput.value=state.front||'';backInput.value=state.back||'';function text(en,ko,english){return en?english:ko}function names(){const en=state.lang==='en';return {front:frontInput.value.trim()||(en?'Heads':'앞면'),back:backInput.value.trim()||(en?'Tails':'뒷면')}}function dateText(){return new Intl.DateTimeFormat(state.lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'long',day:'numeric'}).format(new Date())}function save(){state.front=frontInput.value;state.back=backInput.value;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}function drawCard(){const n=names(),en=state.lang==='en',side=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):'';return mgCard.draw(canvas,{en,title:en?'A Coin for the Undecided':'결정 못 하는 사람용 동전',kicker:en?'TODAY’S COIN FLIP':'오늘의 동전 결과',pair:[en?'HEADS':'앞면',n.front,en?'TAILS':'뒷면',n.back,'VS'],value:state.outcome==='front'?n.front:state.outcome==='back'?n.back:(en?'Flip the coin first':'동전을 먼저 던져 주세요'),sub:(en?'RESULT':'동전 결과')+(side?' · '+side:''),url:'monglebee-works.github.io/play',date:dateText()})}function render(){const en=state.lang==='en',n=names();frontInput.placeholder=en?'e.g. coffee':'예: 커피';backInput.placeholder=en?'e.g. tea':'예: 차';if(!flipping){$('#coinChoice').textContent=state.outcome?(state.outcome==='front'?n.front:n.back):(en?'Heads':'앞면');$('#coinSide').textContent=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):(en?'HEADS':'앞');coin.classList.toggle('back',state.outcome==='back')} $('#cardFront').textContent=n.front;$('#cardBack').textContent=n.back;$('#date').textContent=dateText();$('#record').textContent=state.outcome?(en?`The coin chose ${state.outcome==='front'?n.front:n.back}`:`결과: ${state.outcome==='front'?n.front:n.back}`):(en?'No flip yet':'아직 동전을 던지지 않았어요');$('#share').disabled=!state.outcome;$('#result').innerHTML=state.outcome?`<strong>${en?'The coin chose':'동전의 선택'} · ${escapeText(state.outcome==='front'?n.front:n.back)}</strong><span class="nudge">${en?'If this result disappoints you, you wanted the other side.':'이 결과가 아쉬웠다면 당신이 원한 건 반대쪽'}</span>`:`<span>${en?'Flip the coin and leave it to fate.':'동전을 던져 결정을 맡겨 보세요.'}</span>`;document.documentElement.lang=state.lang;document.querySelectorAll('[data-ko]').forEach(el=>{const t=el.dataset[state.lang];if(t!==undefined){if(el.tagName==='A')el.textContent=t;else el.innerHTML=t}});$('#lang').textContent=en?'한글':'EN';$('#lang').setAttribute('aria-label',en?'한국어로 보기':'영어로 보기');drawCard()}function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function tossCoin(){if(flipping)return;save();const n=names();state.outcome=Math.random()<.5?'front':'back';flipping=true;toss.disabled=true;$('#result').textContent=state.lang==='en'?'The coin is flipping…':'동전이 빙글빙글 도는 중…';coin.classList.remove('flipping');void coin.offsetWidth;coin.classList.add('flipping');setTimeout(()=>{flipping=false;toss.disabled=false;coin.classList.remove('flipping');save();render()},matchMedia('(prefers-reduced-motion: reduce)').matches?80:1250)}frontInput.addEventListener('input',()=>{save();render()});backInput.addEventListener('input',()=>{save();render()});toss.addEventListener('click',tossCoin);$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ko'?'en':'ko';save();render()});$('#share').addEventListener('click',async()=>{await mgCard.ready;await drawCard();canvas.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'monglebee-coin-record.png',{type:'image/png'});try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:state.lang==='ko'?'동전 던지기 기록':'Coin flip record'});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='monglebee-coin-record.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')});render()})();
+(()=>{'use strict';const KEY='monglebee-coin-v1',fallback={front:'',back:'',outcome:'',lang:'ko'};let state;try{state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify(fallback))}catch{state={...fallback}}let flipping=false;const $=s=>document.querySelector(s),frontInput=$('#choiceFront'),backInput=$('#choiceBack'),coin=$('#coin'),canvas=$('#cardCanvas'),toss=$('#toss');frontInput.value=state.front||'';backInput.value=state.back||'';function text(en,ko,english){return en?english:ko}function names(){const en=state.lang==='en';return {front:frontInput.value.trim()||(en?'Heads':'앞면'),back:backInput.value.trim()||(en?'Tails':'뒷면')}}function dateText(){return new Intl.DateTimeFormat(state.lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'long',day:'numeric'}).format(new Date())}function save(){state.front=frontInput.value;state.back=backInput.value;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}/* 기록 카드 안쪽: 가운데 큰 동전 + 아래 앞·뒤 선택 칸(이긴 쪽만 꿀색). 글은 화면과 같은 값(o.coin, o.pair)을 쓴다. */
+function coinCard(c,g,o){const{X,R,top,bottom,col,fit,disp,body,accent}=g,w=R-X,h=bottom-top,chipH=108,chipY=bottom-26-chipH,D=Math.min(262,chipY-46-(top+94)),cx=540,cy=top+94+D/2,r=D/2;
+c.fillStyle=col(accent);c.fillRect(X+12,top+12,w,h);c.fillStyle=col('tin');c.fillRect(X,top,w,h);c.fillStyle=col('night-2');c.fillRect(X+8,top+8,w-16,h-16);
+c.textAlign='center';c.fillStyle=col('pink');c.font=body(40);c.fillText(o.kicker,540,top+66);
+c.globalAlpha=.5;c.fillStyle=col('night-2');c.beginPath();c.ellipse(cx,cy+r+8,r*.75,9,0,0,7);c.fill();c.globalAlpha=1;
+const gr=c.createRadialGradient(cx-r*.3,cy-r*.4,r*.1,cx,cy,r);gr.addColorStop(0,'#fff1b0');gr.addColorStop(.42,'#e6bd55');gr.addColorStop(.83,'#b47e31');gr.addColorStop(1,'#79532c');
+c.fillStyle=gr;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.lineWidth=8;c.strokeStyle=col('paper-2');c.stroke();c.lineWidth=3;c.strokeStyle='#8b6128';c.beginPath();c.arc(cx,cy,r-20,0,7);c.stroke();
+c.fillStyle=col('night-2');const room=r*.8,[s,l]=fit(c,o.coin.text,disp,Math.round(r*.5),40,r*1.25,0,room),vh=Math.round(s*1.15),ll=l.slice(0,2);if(l.length>2)ll[1]=ll[1].slice(0,-1)+'…';
+const sy=cy-(o.coin.side?r*.2:0)-(ll.length*vh)/2+s*.85;ll.forEach((t,i)=>c.fillText(t,cx,sy+i*vh));if(o.coin.side){c.font='700 '+body(39);c.fillText(o.coin.side,cx,cy+r*.58)}
+const cw=(w-60-20)/2;[[X+30,0],[X+30+cw+20,2]].forEach(([x,k],i)=>{const win=o.coin.win===(i?'back':'front');c.fillStyle=win?col('honey'):col('night-3');c.fillRect(x,chipY,cw,chipH);
+c.fillStyle=win?col('night-2'):col('tin');c.textAlign='left';c.font=body(39);c.fillText(o.pair[k],x+22,chipY+46);c.fillStyle=win?col('night-2'):col('paper');
+const[ns,nl]=fit(c,o.pair[k+1],disp,44,40,cw-44,0,56),nn=nl.slice(0,1);if(nl.length>1)nn[0]=nn[0].slice(0,-1)+'…';c.font=disp(ns);c.fillText(nn[0],x+22,chipY+chipH-14)});c.textAlign='center'}
+function drawCard(){const n=names(),en=state.lang==='en',side=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):'';return mgCard.draw(canvas,{inner:coinCard,coin:{text:state.outcome?(state.outcome==='front'?n.front:n.back):'?',side,win:state.outcome},en,title:en?'A Coin for the Undecided':'결정 못 하는 사람용\u00a0동전',kicker:en?'TODAY’S COIN FLIP':'오늘의 동전 결과',pair:[en?'HEADS':'앞면',n.front,en?'TAILS':'뒷면',n.back,'VS'],value:state.outcome==='front'?n.front:state.outcome==='back'?n.back:(en?'Flip the coin first':'동전을 먼저 던져 주세요'),sub:(en?'RESULT':'동전 결과')+(side?' · '+side:''),url:'monglebee-works.github.io/play',date:dateText()})}function render(){const en=state.lang==='en',n=names();frontInput.placeholder=en?'e.g. coffee':'예: 커피';backInput.placeholder=en?'e.g. tea':'예: 차';if(!flipping){$('#coinChoice').textContent=state.outcome?(state.outcome==='front'?n.front:n.back):(en?'Heads':'앞면');$('#coinSide').textContent=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):(en?'HEADS':'앞');coin.classList.toggle('back',state.outcome==='back')} const sideWord=state.outcome?(en?(state.outcome==='front'?'HEADS':'TAILS'):(state.outcome==='front'?'앞면':'뒷면')):'';$('#discText').textContent=state.outcome?(state.outcome==='front'?n.front:n.back):'?';$('#discSide').textContent=sideWord;
+$('#cardFront').innerHTML='<small>'+(en?'HEADS':'앞면')+'</small>'+escapeText(n.front);$('#cardBack').innerHTML='<small>'+(en?'TAILS':'뒷면')+'</small>'+escapeText(n.back);$('#cardFront').classList.toggle('win',state.outcome==='front');$('#cardBack').classList.toggle('win',state.outcome==='back');$('#date').textContent=dateText();$('#record').textContent=state.outcome?(en?`The coin chose ${state.outcome==='front'?n.front:n.back}`:`결과: ${state.outcome==='front'?n.front:n.back}`):(en?'No flip yet':'아직 동전을 던지지 않았어요');$('#share').disabled=!state.outcome;$('#result').innerHTML=state.outcome?`<strong>${en?'The coin chose':'동전의 선택'} · ${escapeText(state.outcome==='front'?n.front:n.back)}</strong><span class="nudge">${en?'If this result disappoints you, you wanted the other side.':'이 결과가 아쉬웠다면 당신이 원한 건 반대쪽'}</span>`:`<span>${en?'Flip the coin and leave it to fate.':'동전을 던져 결정을 맡겨 보세요.'}</span>`;document.documentElement.lang=state.lang;document.querySelectorAll('[data-ko]').forEach(el=>{const t=el.dataset[state.lang];if(t!==undefined){if(el.tagName==='A')el.textContent=t;else el.innerHTML=t}});$('#lang').textContent=en?'한글':'EN';$('#lang').setAttribute('aria-label',en?'한국어로 보기':'영어로 보기');drawCard()}function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function tossCoin(){if(flipping)return;save();const n=names();state.outcome=Math.random()<.5?'front':'back';flipping=true;toss.disabled=true;$('#result').textContent=state.lang==='en'?'The coin is flipping…':'동전이 빙글빙글 도는 중…';coin.classList.remove('flipping');void coin.offsetWidth;coin.classList.add('flipping');setTimeout(()=>{flipping=false;toss.disabled=false;coin.classList.remove('flipping');save();render()},matchMedia('(prefers-reduced-motion: reduce)').matches?80:1250)}frontInput.addEventListener('input',()=>{save();render()});backInput.addEventListener('input',()=>{save();render()});toss.addEventListener('click',tossCoin);$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ko'?'en':'ko';save();render()});$('#share').addEventListener('click',async()=>{await mgCard.ready;await drawCard();canvas.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'monglebee-coin-record.png',{type:'image/png'});try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:state.lang==='ko'?'동전 던지기 기록':'Coin flip record'});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='monglebee-coin-record.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')});render()})();
 </script></body></html>
