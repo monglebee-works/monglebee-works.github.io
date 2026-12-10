@@ -49,10 +49,12 @@ def door(cls, title, one, href, btn, n, d, extra=""):
 def section(d, today):
     rows = toys(d)
     order = sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)  # 최신 공개 먼저, 같은 날은 목록 뒤쪽(나중에 추가)이 먼저
+    # 제목 「지금 해 볼 만한 것」은 실제 집계가 아니라 섞은 것이라서다. 고트카운터 집계가 생기면 home.052 를 「지금 많이 하는 것」으로 바꾸고 order 를 집계 순으로 바꾼다.
     # 나중에 /test/ 목록이 생기면 같은 모양의 카드를 rows 에 더해 섞는다(newmark.badge 와 같은 표시를 쓴다).
+    fresh = newmark.newest([r[0] for r in order], today)
     cards, mini = [], []
     for i, (rel, _, slug, color, body) in enumerate(order):
-        b = newmark.badge(rel, d["apps.032"], today)
+        b = newmark.badge(rel, d["apps.032"], today) if i in fresh else ""
         body = body.replace('<span class="toy-body">', f'<span class="toy-body">{b}', 1) if b else body
         cards.append(f'<li{"" if i < SHOW else " hidden"}><a class="toy" href="/play/{slug}/" style="--c: {color}">{body}</a></li>')
         name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)

@@ -2261,7 +2261,7 @@ Please enter a number greater than 0. (Keep the daily amount at or below 1,000,0
 <a href="/play/" data-sec="play">Playground</a>
 
 ## home.052
-Popular right now
+Try one now
 
 ## home.053
 Tap one and play right away. The lineup changes every visit.
