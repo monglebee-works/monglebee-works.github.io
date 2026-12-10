@@ -778,6 +778,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-look-busy",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/look-busy/",
+   "pic": "/img/play-look-busy.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "회사에서 바쁜 척 화면 첫 화면",
+    "en": "The Look-Busy Screen start screen"
+   },
+   "name": {
+    "ko": "회사에서 바쁜 척 화면",
+    "en": "The Look-Busy Screen"
+   },
+   "one": {
+    "ko": "단추 하나로 화면이 문방구 장부 표로 가득 차요. 켜 둔 시간은 「오늘 바쁜 척」으로 쌓여요. 농담이에요.",
+    "en": "One button fills the screen with a stationery ledger. The time adds up as “looked busy today”. A joke."
+   },
+   "get": {
+    "url": "/play/look-busy/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

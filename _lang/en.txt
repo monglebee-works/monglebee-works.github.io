@@ -2126,3 +2126,8 @@ Life Receipt
 
 ## toys.coffee-left
 Coffee Left Till Clock-Out
+## play.028
+<span class="toy-icon"><img class="px" src="/img/px/play-look-busy.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>The Look-Busy Screen</strong><span class="toy-say">One button fills the screen with a stationery ledger. The time adds up as “looked busy today”. A joke.</span></span>
+
+## toys.look-busy
+The Look-Busy Screen

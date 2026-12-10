@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>The Look-Busy Screen · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, The Look-Busy Screen">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. 가림 화면(.busy)은 문방구 장부 그림이다. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.cols{display:flex;flex-direction:column}
+.go{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;padding:14px 14px 16px;border:2px solid var(--honey);background:var(--night-2);color:var(--paper);box-shadow:5px 5px 0 var(--mint);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:var(--font-body);text-align:center}
+.go:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.go .mini{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;padding:8px;background:var(--paper);border:2px solid var(--night-3)}
+.go .mini i{display:block;height:12px;background:var(--tin)}
+.go .mini i:nth-child(-n+3){background:var(--sky)}
+.go .mini i:nth-child(3n+1){background:var(--night-3)}
+.go .mini i:nth-child(-n+3):nth-child(3n+1){background:var(--night-3)}
+.go b{font:800 clamp(22px,6vw,26px)/1.3 var(--font-display);color:var(--honey)}
+.go span.sub{font-size:14px;line-height:1.5;color:var(--tin)}
+.hint{font-size:15px;line-height:1.55;color:var(--paper);margin:10px 0 0;text-align:center}
+.result{margin-top:16px;border:2px solid var(--night-3);background:var(--night-3);padding:14px 15px;box-shadow:4px 4px 0 var(--sky)}
+.result .kick{color:var(--sky);font:14px var(--font-pixel);margin:0 0 6px}
+.result .line{font:800 clamp(24px,7vw,30px)/1.35 var(--font-display);color:var(--honey);margin:0 0 6px}
+.result .quip{margin:0 0 6px;font-size:15px;line-height:1.5;color:var(--paper);min-height:23px}
+.result .note{white-space:pre-line;margin:0;font-size:14px;line-height:1.55;color:var(--tin)}
+.result .saved{margin-top:8px;min-height:21px}
+.cardprev{display:block;width:100%;height:auto;margin-top:12px;border:2px solid var(--night-3);background:var(--night-2);box-shadow:4px 4px 0 var(--honey)}
+.btn-share{width:100%;margin-top:12px;border:0;background:var(--honey);color:var(--night-2);font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:13px 10px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 var(--night-2)}
+.btn-share:disabled{cursor:default;background:var(--night-2);color:var(--tin);border:2px solid var(--night-3);box-shadow:none}
+.dex{margin-top:20px}
+.dex h2{display:flex;justify-content:space-between;gap:8px;font:800 18px/1.35 var(--font-display);margin:0 0 8px;color:var(--paper)}
+.dex h2 span{font:14px var(--font-pixel);color:var(--honey);align-self:center}
+.dex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.dex li{border:2px solid var(--night-3);background:var(--night-2);padding:8px 10px;min-height:62px;overflow-wrap:anywhere}
+.dex li b{display:block;font-size:15px;line-height:1.4;color:var(--tin)}
+.dex li span{display:block;font-size:14px;line-height:1.4;color:var(--tin)}
+.dex li:not(.seen){border-style:dashed}
+.dex li.seen{background:var(--night-3)}
+.dex li.seen b{color:var(--honey)}
+.dex li.now{border-color:var(--pink)}
+.dex .note{font-size:14px;line-height:1.55;color:var(--tin);margin:8px 0 0}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 가림 화면: 방눈 바탕 위의 문방구 장부. 진짜 업무·메신저·해킹 화면이 아니다. */
+.busy{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));background-color:var(--night-2);background-image:linear-gradient(var(--night-3) 1px,transparent 1px),linear-gradient(90deg,var(--night-3) 1px,transparent 1px);background-size:44px 44px;color:var(--paper);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.busy[hidden]{display:none}
+.busy-bar{display:flex;align-items:stretch;gap:12px;width:min(100%,1100px);margin:0 auto}
+.joke{flex:none;align-self:flex-start;background:var(--honey);color:var(--night-2);font:800 20px/1 var(--font-display);padding:11px 14px;border:3px solid var(--paper);transform:rotate(-3deg);box-shadow:3px 3px 0 var(--pink)}
+.busy-name{flex:1;min-width:0}
+.busy-name h2{margin:0;font:800 clamp(20px,4.6vw,32px)/1.25 var(--font-display);color:var(--honey)}
+.busy-name p{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--paper)}
+.stop{flex:none;align-self:flex-start;min-width:96px;min-height:48px;padding:10px 14px;border:2px solid var(--tin);background:var(--night-2);color:var(--paper);font:800 16px var(--font-body);cursor:pointer}
+.stop:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.sheetw{flex:1;min-height:0;width:min(100%,1100px);margin:0 auto;overflow:hidden;border:3px solid var(--tin);box-shadow:6px 6px 0 var(--honey);background:var(--paper)}
+.sheet{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;color:var(--night-2);font-size:clamp(18px,3.4vw,30px);font-variant-numeric:tabular-nums}
+.sheet th{background:var(--sky);color:var(--night-2);text-align:left;font:800 clamp(16px,2.8vw,24px) var(--font-body);padding:6px 12px;border-bottom:3px solid var(--night-3)}
+.sheet th:nth-child(n+2),.sheet td:nth-child(n+2){text-align:right}
+.sheet td{padding:4px 12px;border-bottom:2px dashed var(--tin);font-weight:800}
+.sheet td:first-child{font-weight:400}
+.sheet tbody tr:nth-child(even){background:var(--paper-2)}
+.busy-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;width:min(100%,1100px);margin:0 auto;font-size:16px;line-height:1.4;color:var(--paper);background:var(--night-2);padding:6px 8px}
+@media(prefers-reduced-motion:reduce){.joke{transform:none}}
+@media(min-width:1024px){
+.shell{width:min(100%,1040px)}
+body.toy-wide .shell>.top{grid-column:1/-1}
+body.toy-wide .shell>.cols{grid-column:1/-1}
+.eyebrow{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:40px;align-items:start}
+.col-a{grid-column:1;grid-row:1}
+.col-b{grid-column:2;grid-row:1/span 2}
+.col-c{grid-column:1;grid-row:2}
+.result{margin-top:0}
+.tiny{margin-top:14px}
+}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/look-busy/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/look-busy/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/look-busy/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/look-busy/">
+</head>
+<body class="toy-page toy-wide">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The Look-Busy Screen</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow" data-ko="장부 화면 · 장난 도구" data-en="LEDGER SCREEN · A JOKE">LEDGER SCREEN · A JOKE</p>
+<h1 class="title" data-ko="회사에서 바쁜 척 화면" data-en="The Look-Busy Screen">The Look-Busy Screen</h1>
+<p class="intro" data-ko="단추 하나로 화면이 문방구 장부 표로 가득 차고 숫자가 바쁘게 바뀌어요. 켜 둔 시간은 「오늘 바쁜 척」으로 쌓여요." data-en="One button fills the screen with a stationery-shop ledger whose numbers keep busily changing. The time you leave it on adds up as “looked busy today”.">One button fills the screen with a stationery-shop ledger whose numbers keep busily changing. The time you leave it on adds up as “looked busy today”.</p>
+<div class="fun"><strong data-ko="농담이에요 (가상의 가게 「밤의 문방구」)" data-en="A joke (a made-up shop, “Night Stationery”)">A joke (a made-up shop, “Night Stationery”)</strong><span data-ko="진짜 업무 화면이나 메신저가 아니라 장부 그림이에요. 들키지 않는다는 보장은 없어요. 켠 시간은 이 기기 안에서만 세고 어디로도 보내지 않아요." data-en="It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and never sent anywhere.">It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and never sent anywhere.</span></div>
+<button class="go" id="go" type="button" aria-describedby="hint"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b data-ko="바쁜 척 시작" data-en="Start looking busy">Start looking busy</b><span class="sub" data-ko="누르면 장부 화면으로 덮어요 (농담)" data-en="Covers the screen with a ledger (a joke)">Covers the screen with a ledger (a joke)</span></button>
+<p class="hint" id="hint" data-ko="끄는 법: Esc, 화면 두 번 탭, 또는 「끄기」 단추. 30분이 지나면 저절로 꺼져요." data-en="To stop: Esc, double-tap the screen, or the “Stop” button. It stops by itself after 30 minutes.">To stop: Esc, double-tap the screen, or the “Stop” button. It stops by itself after 30 minutes.</p>
+</div>
+<div class="col-b">
+<p class="sr" id="status" role="status" aria-live="polite"></p>
+<section class="result" id="result" aria-label="오늘 바쁜 척 기록"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="quip" id="quip"></p><p class="note" id="note"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img"></canvas>
+<button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
+<p class="note saved" id="saved" style="font-size:14px;color:var(--tin);margin:8px 0 0;min-height:21px"></p>
+</div>
+<div class="col-c">
+<section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="장부 도감" data-en="Ledger Book">Ledger Book</b><span id="dexCount"></span></h2><ol id="dex"></ol><p class="note" id="dexNote"></p></section>
+</div>
+</div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+</main>
+
+<div class="busy" id="busy" role="dialog" aria-modal="true" aria-labelledby="busyName" aria-describedby="busyDesc" hidden>
+<div class="busy-bar"><span class="joke" id="joke"></span><div class="busy-name"><h2 id="busyName"></h2><p id="busyMemo"></p></div><button class="stop" id="stop" type="button"></button></div>
+<p class="sr" id="busyDesc"></p><p class="sr" id="busyStatus" role="status" aria-live="polite"></p>
+<div class="sheetw"><table class="sheet" aria-hidden="true"><thead><tr id="busyHead"></tr></thead><tbody id="busyBody"></tbody></table></div>
+<div class="busy-foot"><span id="busyClock"></span><span id="busyHow"></span></div>
+</div>
+
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 서버·소리·알림·주소 실음 없음. 켜 둔 시간(하루치)과 본 장부만 이 기기 브라우저에 남기고(없어도 즐길 수 있음), 언어는 주소로만 정한다(/en/ 이면 영어).
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), canvas = $('#cardCanvas');
+  const lang = location.pathname.startsWith('/en/') ? 'en' : 'ko', en = lang === 'en';
+  const KEY = 'monglebee-busy-v1', AUTO_MIN = 30;                       // 한 번에 30분이 지나면 저절로 끈다
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = reduce ? 3000 : 700;   // 숫자 바뀌는 간격(ms)
+  // 장부 3종: 고치려면 여기만. rows=줄 이름, a·b=숫자 칸(lo~hi, sfx=뒤에 붙는 말, sign=부호 표시), memos=켤 때마다 하나씩 붙는 한 줄(전부 농담).
+  const LEDGERS = [
+    { n: ['오늘의 몽글비 재고', 'Today’s Monglebee Stock'], h: [['품목', '재고', '어제 대비'], ['Item', 'Stock', 'vs. yesterday']],
+      rows: [['연필', 'Pencils'], ['지우개', 'Erasers'], ['스티커', 'Stickers'], ['꿀단지', 'Honey jars'], ['리본', 'Ribbons'], ['포장끈', 'String']],
+      a: { lo: 40, hi: 980, sfx: ['', ''] }, b: { lo: -30, hi: 30, sfx: ['', ''], sign: 1 },
+      memos: [['연필은 열두 자루, 다만 세 번 세면 열한 자루', '지우개는 어제도 조금 줄었다는 소문', '꿀단지는 눈 감고 세서 정확해요'], ['Twelve pencils, eleven if counted three times', 'Rumor: the erasers shrank again', 'Honey jars counted with eyes closed, so very exact']] },
+    { n: ['꿀단지 출납부', 'Honey Jar Cash Book'], h: [['항목', '들어온 꿀', '나간 꿀'], ['Entry', 'Honey in', 'Honey out']],
+      rows: [['아침 한 스푼', 'Morning spoon'], ['점심 한 모금', 'Lunch sip'], ['간식 한 방울', 'Snack drop'], ['오후 시음', 'Tasting'], ['저녁 병입', 'Bottling'], ['밤 점검', 'Night check']],
+      a: { lo: 10, hi: 900, sfx: ['g', 'g'] }, b: { lo: 10, hi: 900, sfx: ['g', 'g'] },
+      memos: [['꿀은 들어오는 것보다 나가는 게 빠른 듯', '합계는 소장님이 맞추신다, 꿀 묻은 계산기로', '이 숫자는 전부 상상 꿀'], ['Honey seems to leave faster than it arrives', 'The Captain totals it on a honey-sticky calculator', 'Every number here is imaginary honey']] },
+    { n: ['연필 깎는 시간표', 'Pencil Sharpening Schedule'], h: [['시각', '깎은 수', '뾰족함'], ['Time', 'Sharpened', 'Pointy']],
+      rows: [['09:00', '09:00'], ['10:00', '10:00'], ['11:00', '11:00'], ['13:00', '13:00'], ['14:00', '14:00'], ['15:00', '15:00']],
+      a: { lo: 0, hi: 60, sfx: ['자루', ''] }, b: { lo: 10, hi: 100, sfx: ['%', '%'] },
+      memos: [['깎다 보면 연필이 짧아지는 게 함정', '뾰족함은 눈대중이에요', '점심 직후엔 늘 둥글어요'], ['The trap: sharpening makes pencils shorter', 'Pointiness is by eye', 'Always rounder right after lunch']] }
+  ];
+  const N = LEDGERS.length, SHOW = 3;                                     // 카드에는 표 머리 + 앞 3줄만 그린다
+  const COPY = {
+    ko: { title: '회사에서 바쁜 척 화면', loc: 'ko-KR', joke: '농담', ckick: '밤의 문방구 · 장난', kick: '오늘 바쁜 척 기록 · 농담',
+      today: s => `오늘 바쁜 척 ${s}`, quip0: '장부는 아직 닫혀 있어요. 연필은 얌전히 대기 중이에요.', quip: (n, s) => `이번 장부 「${n}」 · 이번에 ${s}`,
+      fresh: n => `신규 장부 입고, 문방구 서랍에 한 칸 늘었어요 · 도감 ${n}/${N}`, seen: n => `이미 본 장부예요 · 도감 ${n}/${N}`, none: n => `오늘은 아직이에요 · 도감 ${n}/${N}`, auto: ' · 30분이 지나 저절로 꺼졌어요',
+      stop: '끄기 (Esc)', how: 'Esc나 화면 두 번 탭하면 꺼져요', clock: (a, t) => `이번 ${a} · ${t}`, unseen: '???', unseenSub: '아직 못 봤어요', seenSub: '본 장부', left: n => `아직 못 본 장부 ${n}개`, full: '도감 완성! 장부 세 권, 숫자는 하나도 안 맞아요.',
+      desc: '장부 표의 숫자가 바뀌는 농담 화면이에요. Esc나 끄기 단추, 두 번 탭으로 끌 수 있어요.', on: '장부 화면을 켰어요.', off: s => `장부 화면을 껐어요. ${s}`, short: '너무 짧아요. 조금 더 켜 두세요.',
+      savedOk: '카드를 저장했어요(내려받기 폴더 확인).', sharedOk: '공유창을 열었어요.', sharedNo: '공유를 닫았어요.', share: '바쁜 척 기록', sec: n => `${n}초`, min: n => `${n}분`, hr: (h, m) => `${h}시간${m ? ` ${m}분` : ''}`,
+      card: (n, v) => `기록 카드: ${n}, ${v}`, urlLabel: '' },
+    en: { title: 'The Look-Busy Screen', loc: 'en-US', joke: 'JOKE', ckick: 'Night Stationery · a joke', kick: 'LOOKED BUSY TODAY · A JOKE',
+      today: s => `Looked busy ${s} today`, quip0: 'The ledger is still closed. The pencils wait politely.', quip: (n, s) => `This ledger: “${n}” · this time ${s}`,
+      fresh: n => `New ledger stocked: one more drawer slot · Book ${n}/${N}`, seen: n => `Ledger already seen · Book ${n}/${N}`, none: n => `Nothing yet today · Book ${n}/${N}`, auto: ' · It stopped by itself after 30 minutes',
+      stop: 'Stop (Esc)', how: 'Esc or a double tap turns it off', clock: (a, t) => `This time ${a} · ${t}`, unseen: '???', unseenSub: 'Not seen yet', seenSub: 'Seen', left: n => `${n} ledger${n === 1 ? '' : 's'} not seen yet`, full: 'Book complete! Three ledgers, not one number adds up.',
+      desc: 'A joke screen where ledger numbers keep changing. Turn it off with Esc, the Stop button, or a double tap.', on: 'Ledger screen on.', off: s => `Ledger screen off. ${s}`, short: 'Too short. Leave it on a little longer.',
+      savedOk: 'Card saved (check your downloads).', sharedOk: 'Share sheet opened.', sharedNo: 'Share closed.', share: 'Look-busy record', sec: n => `${n} sec`, min: n => `${n} min`, hr: (h, m) => `${h} h${m ? ` ${m} min` : ''}`,
+      card: (n, v) => `Record card: ${n}, ${v}`, urlLabel: '' }
+  };
+  const T = COPY[lang], L = i => LEDGERS[i], nm = i => L(i).n[en ? 1 : 0], hd = i => L(i).h[en ? 1 : 0];
+  const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const dateText = () => new Intl.DateTimeFormat(T.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+  // 시간 글자(화면·카드가 같은 함수를 쓴다): 1분 미만은 초, 그다음은 분, 1시간부터는 시간+분
+  const fmt = s => s < 60 ? T.sec(s) : s < 3600 ? T.min(Math.floor(s / 60)) : T.hr(Math.floor(s / 3600), Math.floor(s % 3600 / 60));
+  const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+  let saved = { day: dayKey(), sec: 0, seen: [] }, run = null, last = null, lastLi = -1, opener = null;
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.seen)) saved.seen = s.seen.filter(i => Number.isInteger(i) && i >= 0 && i < N);
+    if (s.day === saved.day && s.sec > 0 && s.sec < 86400) saved.sec = Math.floor(s.sec); } catch {}
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ day: saved.day, sec: total(), seen: saved.seen })); } catch {} };
+  const secsRun = () => run ? Math.floor(run.ms / 1000) : 0;
+  const total = () => saved.sec + secsRun();
+  const todayLine = () => T.today(fmt(total()));
+
+  const cellText = (spec, v, k) => `${spec.sign && v > 0 ? '+' : ''}${v}${spec.sfx[en ? 1 : 0]}`;
+  const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const fresh = i => L(i).rows.map(() => [rnd(L(i).a.lo, L(i).a.hi), rnd(L(i).b.lo, L(i).b.hi)]);
+  const sample = i => L(i).rows.map((_, r) => [Math.round(L(i).a.lo + (L(i).a.hi - L(i).a.lo) * (0.3 + r * 0.1)), Math.round(L(i).b.lo + (L(i).b.hi - L(i).b.lo) * (0.55 - r * 0.07))]);
+  const walk = (v, spec) => Math.max(spec.lo, Math.min(spec.hi, v + rnd(-Math.ceil((spec.hi - spec.lo) / 10), Math.ceil((spec.hi - spec.lo) / 10))));
+  const rowsText = (i, vals) => L(i).rows.map((r, k) => [r[en ? 1 : 0], cellText(L(i).a, vals[k][0]), cellText(L(i).b, vals[k][1])]);
+
+  // 어떤 장부를 켤지: 못 본 장부가 있으면 그중에서, 다 봤으면 지난번과 다른 것으로
+  const pick = () => { const un = [...Array(N).keys()].filter(i => !saved.seen.includes(i)); const pool = un.length ? un : [...Array(N).keys()].filter(i => i !== lastLi); return pool[rnd(0, pool.length - 1)]; };
+
+  function paintSheet() {
+    const i = run.li; $('#busyBody').innerHTML = rowsText(i, run.vals).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  }
+  function paintClock() { $('#busyClock').textContent = T.clock(clock(secsRun()), todayLine()); }
+  function open() {
+    if (run) return;
+    const li = pick(), mi = rnd(0, L(li).memos[0].length - 1);
+    run = { li, vals: fresh(li), memo: L(li).memos[en ? 1 : 0][mi], ms: 0, t: Date.now() };
+    opener = document.activeElement;
+    $('#busyName').textContent = nm(li); $('#busyMemo').textContent = run.memo;
+    $('#busyHead').innerHTML = hd(li).map(t => `<th scope="col">${t}</th>`).join('');
+    paintSheet(); paintClock();
+    $('#busy').hidden = false; document.documentElement.style.overflow = 'hidden';
+    document.querySelectorAll('body > :not(#busy):not(script)').forEach(e => { e.inert = true; });
+    $('#stop').focus(); $('#busyStatus').textContent = T.on;
+    run.numTimer = setInterval(() => { run.vals = run.vals.map(v => [walk(v[0], L(li).a), walk(v[1], L(li).b)]); paintSheet(); }, STEP);
+    run.clkTimer = setInterval(tickClock, 1000);
+  }
+  function tickClock() {
+    if (!run) return; const now = Date.now(), dt = Math.min(2500, now - run.t); run.t = now;
+    if (!document.hidden) run.ms += dt;
+    if (dayKey() !== saved.day) { saved.day = dayKey(); saved.sec = 0; run.ms = 0; }   // 자정이 지나면 오늘 숫자는 0부터
+    if (secsRun() % 5 === 0) persist();
+    paintClock();
+    if (run.ms >= AUTO_MIN * 60000) close(true);
+  }
+  function close(auto) {
+    if (!run) return; clearInterval(run.numTimer); clearInterval(run.clkTimer);
+    const secs = secsRun(), li = run.li; let isNew = false;
+    if (secs >= 1) { saved.sec += secs; isNew = !saved.seen.includes(li); if (isNew) saved.seen.push(li); lastLi = li; last = { li, vals: run.vals, memo: run.memo, secs, isNew, auto: !!auto }; persist(); }
+    run = null; $('#busy').hidden = true; document.documentElement.style.overflow = '';
+    document.querySelectorAll('body > :not(#busy):not(script)').forEach(e => { e.inert = false; });
+    render(); drawCard(); if (opener && opener.focus) opener.focus();
+    $('#status').textContent = secs >= 1 ? T.off(todayLine()) : T.short;
+  }
+  // 끄기: Esc, 단추, 화면 두 번 탭(0.45초 안에 비슷한 자리)
+  let tap = null;
+  $('#busy').addEventListener('pointerup', e => {
+    if (e.target.closest('#stop')) return;
+    const now = Date.now(); if (tap && now - tap.t < 450 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40) { tap = null; close(); } else tap = { t: now, x: e.clientX, y: e.clientY };
+  });
+  $('#busy').addEventListener('contextmenu', e => e.preventDefault());
+  $('#stop').addEventListener('click', () => close());
+  document.addEventListener('keydown', e => { if (!run) return; if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Tab') { e.preventDefault(); $('#stop').focus(); } });   // 초점을 가림 화면 안에 가둔다(단추 하나뿐)
+  document.addEventListener('visibilitychange', () => { if (run) { run.t = Date.now(); if (document.hidden) persist(); } });
+  addEventListener('pagehide', () => { if (run) persist(); });
+  $('#go').addEventListener('click', open);
+
+  const view = () => last ? { li: last.li, vals: last.vals } : { li: 0, vals: sample(0) };
+  function render() {
+    const n = saved.seen.length, line = todayLine();
+    $('#kick').textContent = T.kick; $('#line').textContent = line;
+    $('#quip').textContent = last ? T.quip(nm(last.li), fmt(last.secs)) : T.quip0;
+    $('#note').textContent = (last ? last.memo + '\n' + (last.isNew ? T.fresh(n) : T.seen(n)) + (last.auto ? T.auto : '') : T.none(n)) + '\n' + dateText();
+    $('#share').disabled = total() === 0;
+    $('#dexCount').textContent = `${n}/${N}`;
+    $('#dex').innerHTML = LEDGERS.map((_, i) => `<li class="${saved.seen.includes(i) ? 'seen' : ''}${last && last.li === i ? ' now' : ''}"><b>${i + 1}. ${saved.seen.includes(i) ? nm(i) : T.unseen}</b><span>${saved.seen.includes(i) ? T.seenSub : T.unseenSub}</span></li>`).join('');
+    $('#dexNote').textContent = n === N ? T.full : T.left(N - n);
+    canvas.setAttribute('aria-label', T.card(nm(view().li), line));
+    $('#status').textContent = $('#status').textContent;
+  }
+
+  // 이 장난감만의 기록 칸: 크림색 장부 한 쪽(헤더+3줄) + 「농담」 도장 + 아래 띠에 오늘 값. 값은 화면과 같은 todayLine()·같은 숫자. 글자는 모두 39px 이상.
+  function busyCard(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, b = o.busy, w = R - X, h = bottom - top;
+    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('night-3'); c.fillRect(X, top, w, h); c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
+    c.fillStyle = col('night-3'); c.fillRect(X + 6, top + 6, w - 12, 66);
+    c.textAlign = 'left'; c.fillStyle = col('paper'); c.font = body(39); c.fillText(o.kicker, X + 30, top + 53);
+    c.save(); c.font = disp(40); const jw = c.measureText(b.joke).width + 36; c.translate(R - 34 - jw / 2, top + 39); c.rotate(-0.05);
+    c.fillStyle = col('night-2'); c.fillRect(-jw / 2 - 4, -30, jw + 8, 60); c.fillStyle = col('honey'); c.fillRect(-jw / 2, -26, jw, 52); c.fillStyle = col('night-2'); c.textAlign = 'center'; c.fillText(b.joke, 0, 14); c.restore();
+    c.textAlign = 'left'; c.fillStyle = col('night-2'); const [ns, nl] = fit(c, b.name, disp, 52, 40, w - 80, 1); c.font = disp(ns); c.fillText(nl[0], X + 40, top + 128);
+    const bandH = 108, tx = X + 30, tw = w - 60, ty = top + 150, rh = Math.min(52, Math.floor((bottom - 6 - bandH - 14 - ty) / (SHOW + 1))), cw = [tw * .42, tw * .29, tw * .29];
+    const cell = (t, x, y, wd, right) => { c.font = body(39); let s = String(t); while (s.length > 1 && c.measureText(s).width > wd) s = s.slice(0, -2) + '…'; c.textAlign = right ? 'right' : 'left'; c.fillText(s, right ? x + wd : x, y); };
+    [b.head, ...b.rows.slice(0, SHOW)].forEach((r, k) => {
+      const y = ty + k * rh; c.fillStyle = k === 0 ? col('sky') : k % 2 ? col('paper-2') : col('paper'); c.fillRect(tx, y, tw, rh);
+      c.fillStyle = col('tin'); c.fillRect(tx, y + rh - 2, tw, 2); c.fillStyle = col('night-2');
+      let x = tx; r.forEach((t, j) => { cell(t, x + 14, y + rh - 14, cw[j] - 28, j > 0); x += cw[j]; });
+    });
+    c.fillStyle = col('night-2'); c.fillRect(X + 6, bottom - 6 - bandH, w - 12, bandH);
+    c.fillStyle = col('honey'); c.textAlign = 'center'; const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 80, 1); c.font = disp(vs); c.fillText(vl[0], 540, bottom - 6 - bandH / 2 + vs * .34);
+    c.textAlign = 'center';
+  }
+  function drawCard() {
+    const v = view(), line = todayLine(), name = nm(v.li);
+    return mgCard.draw(canvas, { inner: busyCard, en, title: T.title, kicker: T.ckick, value: line, sub: name, url: 'monglebee-works.github.io/en/play', date: dateText(),
+      busy: { name, joke: T.joke, head: hd(v.li), rows: rowsText(v.li, v.vals) } });
+  }
+  $('#share').addEventListener('click', async () => {
+    if (total() === 0) return; await mgCard.ready; await drawCard();
+    canvas.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], 'monglebee-look-busy.png', { type: 'image/png' });
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.sharedOk; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.sharedNo; return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-look-busy.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.savedOk;
+    }, 'image/png');
+  });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset[lang]; if (t !== undefined) { if (el.tagName === 'A') el.textContent = t; else el.innerHTML = t; } });
+    $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
+    $('#joke').textContent = T.joke; $('#stop').textContent = T.stop; $('#busyHow').textContent = T.how; $('#busyDesc').textContent = T.desc;
+    $('#result').setAttribute('aria-label', en ? 'Looked busy today' : '오늘 바쁜 척 기록');
+  }
+  applyLang(); render(); drawCard(); mgCard.ready.then(drawCard);
+})();
+</script></body></html>
