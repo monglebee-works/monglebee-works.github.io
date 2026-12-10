@@ -586,6 +586,15 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   .pg-grid .toy-say { font-size: 0.875rem; line-height: 1.45; }
 }
 
+/* 홈 맨 위 대표 칸 (_build/playground.py feature) */
+.pg-feature { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--s4); margin-bottom: var(--s5); padding: var(--s5); background: var(--night); border: 2px solid var(--honey); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--sky); }
+.pf-icon { display: grid; place-items: center; width: 72px; height: 72px; background: var(--night-3); border: 2px solid var(--night-3); }
+.pf-icon img { width: 56px; height: 56px; }
+.pf-body h2 { font-size: var(--text-h2); line-height: 1.2; }
+.pf-body p { margin-top: var(--s2); color: var(--tin); }
+.pg-feature .btn { min-height: 48px; white-space: nowrap; }
+@media (max-width: 599px) { .pg-feature { grid-template-columns: 56px minmax(0, 1fr); padding: var(--s4); gap: var(--s3); } .pf-icon { width: 56px; height: 56px; } .pf-icon img { width: 44px; height: 44px; } .pf-body h2 { font-size: 1.375rem; } .pf-body p { font-size: 0.9375rem; } .pg-feature .btn { grid-column: 1 / -1; justify-self: stretch; text-align: center; } }
+
 /* 첫 화면 한 줄 소개 · 세 칸 바로가기 */
 .pg-intro { font-family: var(--font-pixel); color: var(--honey); margin-bottom: var(--s3); }
 .pg-head { align-items: center; }

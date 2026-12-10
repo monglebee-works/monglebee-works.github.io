@@ -22,11 +22,12 @@
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wghtai-letter800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuriai-letter2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
 <link rel="stylesheet" href="/test/letter.css">
+<link rel="stylesheet" href="/test/ai-lang.css">
 </head>
 <body class="toy-page test-page">
 <!--#header--><!--/header-->
@@ -39,23 +40,28 @@
 <form id="f" novalidate>
 <div class="fun"><strong>{{test/letter.privh}}</strong><span>{{test/ai-letter.priv}}</span></div>
 <label class="fld" for="src"><span>{{test/ai-letter.label}}</span></label>
-<textarea class="in" id="src" lang="{{test/ai-letter.inlang}}" rows="3" maxlength="50" placeholder="{{test/ai-letter.ph}}" autocomplete="off" spellcheck="false"></textarea>
-<p class="counter" id="count">0 / 50</p>
-<button class="btn-main" id="go" type="submit">{{test/letter.go}}</button>
-<button class="btn-sub" id="sample" type="button">{{test/letter.samplelabel}}</button>
+<textarea class="in" id="src" lang="{{test/ai-letter.inlang}}" rows="3" maxlength="40" placeholder="{{test/ai-letter.ph}}" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 40</p>
+<button class="btn-main" id="go" type="submit">{{test/ai-letter.go}}</button>
+<button class="btn-sub" id="sample" type="button">{{test/ai-letter.samplelabel}}</button>
 <p class="errline" id="err" role="alert"></p>
 </form>
-<section class="back" aria-labelledby="backh"><h2 id="backh">{{test/letter.backh}}</h2>
-<p class="how">{{test/ai-letter.backhow}}</p>
-<label class="sr" for="back">{{test/letter.backlabel}}</label>
-<textarea class="in" id="back" rows="3" maxlength="600" placeholder="{{test/ai-letter.backph}}" autocomplete="off" spellcheck="false"></textarea>
+<section class="back" aria-labelledby="backh"><h2 id="backh">{{test/ai-letter.back.h}}</h2>
+<p class="how">{{test/ai-letter.back.how}}</p>
+<label class="sr" for="back">{{test/ai-letter.back.label}}</label>
+<textarea class="in" id="back" rows="3" maxlength="400" placeholder="{{test/ai-letter.back.ph}}" autocomplete="off" spellcheck="false"></textarea>
 <p class="errline" id="backErr" role="alert"></p>
 <p class="backout" id="backOut" aria-live="polite"></p></section>
 <p class="lnote">{{test/ai-letter.honest}}</p>
-<div id="letter" hidden lang="{{test/ai-letter.inlang}}" data-mode="b64" data-slug="ai-letter" data-title="{{test/ai-letter.title1}}" data-head="{{test/ai-letter.head}}" data-cardhead="{{test/ai-letter.cardhead}}" data-cardsub="{{test/ai-letter.cardsub}}" data-sharetext="{{test/ai-letter.sharetext}}" data-friendtext="{{test/ai-letter.friendtext}}" data-sample="{{test/ai-letter.sample}}" data-empty="{{test/letter.empty}}" data-copied="{{test/letter.copied}}" data-copyfail="{{test/letter.copyfail}}" data-cardalt="{{test/letter.cardalt}}" data-backfail="{{test/ai-letter.backfail}}"></div>
+<div id="letter" hidden lang="{{test/ai-letter.inlang}}" data-slug="ai-letter" data-title="{{test/ai-letter.title1}}" data-cardhead="{{test/ai-letter.cardhead}}" data-cardsub="{{test/ai-letter.cardsub}}" data-sharetext="{{test/ai-letter.sharetext}}" data-friendtext="{{test/ai-letter.friendtext}}" data-sample="{{test/ai-letter.sample}}" data-empty="{{test/ai-letter.empty}}" data-copied="{{test/ai-letter.copied}}" data-copyfail="{{test/ai-letter.copyfail}}" data-cardalt="{{test/ai-letter.cardalt}}" data-cardon="{{test/ai-letter.cardon}}" data-cover="{{test/ai-letter.cover}}" data-backfail="{{test/ai-letter.back.fail}}"></div>
 </div>
 <div class="col-b">
-<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">{{test/letter.copyletter}}</button></section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick">{{test/ai-letter.kick}}</p><p class="reply">{{test/ai-letter.reply}}</p>
+<div id="big" class="modes">
+<article class="mode" data-mode="convert"><h2>{{test/ai-letter.m.convert}}</h2><p class="how">{{test/ai-letter.m.convert.how}}</p><p class="cipher" id="out-convert"></p><p class="paste">{{test/ai-letter.paste}}</p><div class="mrow"><button class="btn-sub" type="button" data-copy="convert">{{test/ai-letter.copy}}</button><button class="btn-sub" type="button" data-card="convert">{{test/ai-letter.usecard}}</button></div></article>
+<article class="mode" data-mode="compress"><h2>{{test/ai-letter.m.compress}}</h2><p class="how">{{test/ai-letter.m.compress.how}}</p><p class="cipher" id="out-compress"></p><p class="paste">{{test/ai-letter.paste}}</p><div class="mrow"><button class="btn-sub" type="button" data-copy="compress">{{test/ai-letter.copy}}</button><button class="btn-sub" type="button" data-card="compress">{{test/ai-letter.usecard}}</button></div></article>
+<article class="mode" data-mode="mixed"><h2>{{test/ai-letter.m.mixed}}</h2><p class="how">{{test/ai-letter.m.mixed.how}}</p><p class="cipher" id="out-mixed"></p><p class="paste">{{test/ai-letter.paste}}</p><div class="mrow"><button class="btn-sub" type="button" data-copy="mixed">{{test/ai-letter.copy}}</button><button class="btn-sub" type="button" data-card="mixed">{{test/ai-letter.usecard}}</button></div></article>
+</div><p class="cover" id="cover" hidden></p><p class="cardon" id="cardon"></p></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -77,6 +83,7 @@
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
-<script src="/test/letter.js"></script>
+<script src="/test/ai-lang.js"></script>
+<script src="/test/ai-lang-page.js"></script>
 </body>
 </html>

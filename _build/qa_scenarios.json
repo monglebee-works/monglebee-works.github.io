@@ -284,21 +284,21 @@
         "click": "#go"
       },
       {
-        "wait": 2200
+        "wait": 1500
       }
     ],
     "en": [
       {
         "fill": [
           "#src",
-          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+          "Meet me at the cafeteria at 7 tonight"
         ]
       },
       {
         "click": "#go"
       },
       {
-        "wait": 2200
+        "wait": 1500
       }
     ],
     "compare": [

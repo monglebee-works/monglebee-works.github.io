@@ -49,6 +49,21 @@ def door(cls, title, one, href, btn, n, d, extra=""):
             f'<a class="btn" href="{href}">{btn}</a></li>')
 
 
+FEATURE = "ai-letter"  # 홈 맨 위 대표로 올릴 테스트(슬러그 한 곳). 이름·한 줄은 _src/test/tests.json 에서 읽는다.
+
+
+def feature(d):
+    """홈 맨 위 대표 칸: 이름 · 한 줄 소개 · 바로 해 보기 단추(가짜 인기 표현 없음)."""
+    f = ROOT / "_src/test/tests.json"
+    t = next((x for x in json.loads(f.read_text()) if x["slug"] == FEATURE and x.get("live")), None) if f.exists() else None
+    if not t:
+        return ""
+    lang = "en" if d["_lang.locale"].startswith("en") else "ko"
+    return (f'<div class="pg-feature"><span class="pf-icon"><img class="px" src="/img/px/test-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
+            f'<div class="pf-body"><h2>{t["name"][lang]}</h2><p>{t["desc"][lang]}</p></div>'
+            f'<a class="btn" href="/test/{t["slug"]}/">{d["home.feat.btn"]}</a></div>')
+
+
 def section(d, today):
     rows = toys(d)
     order = sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)  # 최신 공개 먼저, 같은 날은 목록 뒤쪽(나중에 추가)이 먼저
@@ -72,7 +87,7 @@ def section(d, today):
              + door("d-play", d["home.060"], d["home.061"], "/play/", d["home.054"], len(rows), d, f'<ul class="pg-mini">{"".join(mini)}</ul>')
              + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
-            f'<p class="pg-intro">{d["home.055"]}</p>'
+            f'{feature(d)}<p class="pg-intro">{d["home.055"]}</p>'
             f'<p class="pg-shorts"><a href="/play/">{d["home.066"]}</a><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a></p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>'

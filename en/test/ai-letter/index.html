@@ -9,14 +9,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Secret Letter Only AI Can Read · Monglebee Works</title>
-<meta name="description" content="Turn your message into a block of code. When the person who gets it pastes it into an AI, the AI can read it out. Nothing is sent to a server; it all happens on this screen.">
+<title>AI Secret Language Decoder · Monglebee Works</title>
+<meta name="description" content="Type one sentence and get three secret languages only an AI can read: converted, compressed and mixed. Paste one into ChatGPT or Claude as it is and it explains the meaning. Nothing is sent to a server; it all happens on this screen.">
 <link rel="canonical" href="https://monglebee-works.github.io/en/test/ai-letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="A Secret Letter Only AI Can Read · Monglebee Works">
-<meta property="og:description" content="Turn your message into a block of code. When the person who gets it pastes it into an AI, the AI can read it out. Nothing is sent to a server; it all happens on this screen.">
+<meta property="og:title" content="AI Secret Language Decoder · Monglebee Works">
+<meta property="og:description" content="Type one sentence and get three secret languages only an AI can read: converted, compressed and mixed. Paste one into ChatGPT or Claude as it is and it explains the meaning. Nothing is sent to a server; it all happens on this screen.">
 <meta property="og:url" content="https://monglebee-works.github.io/en/test/ai-letter/">
 <meta property="og:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,15 +24,16 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
 <meta name="mg-section" content="test">
-<meta name="mg-crumbs" content="Tests=/test/, A Secret Letter Only AI Can Read">
+<meta name="mg-crumbs" content="Tests=/test/, AI Secret Language Decoder">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wghtai-letter800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuriai-letter2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
 <link rel="stylesheet" href="/test/letter.css">
+<link rel="stylesheet" href="/test/ai-lang.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/ai-letter/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/ai-letter/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/ai-letter/">
@@ -68,34 +69,39 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   </div>
   <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test" aria-current="page">Tests</a></li></ul></nav>
 </header>
-<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/test/">Tests</a></li><li aria-current="page">A Secret Letter Only AI Can Read</li></ol></div></nav>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/test/">Tests</a></li><li aria-current="page">AI Secret Language Decoder</li></ol></div></nav>
 <!--/header-->
 <main id="main" class="shell">
 <div class="cols">
 <div class="col-a">
-<p class="eyebrow">TRANSLATOR GAME · LETTER</p>
-<h1 class="title">A Secret Letter Only AI Can Read</h1>
-<p class="intro">A confession, a birthday wish, tonight's plans: turn them into text that human eyes can't read. Your friend pastes it into an AI and the original comes out.</p>
+<p class="eyebrow">TRANSLATOR GAME · AI-SPEAK</p>
+<h1 class="title">AI Secret Language Decoder</h1>
+<p class="intro">Write one sentence and get three versions that look like code to human eyes. Copy one and paste it into ChatGPT, Claude or Gemini as it is. Without any explanation, an AI often works out what it says.</p>
 <form id="f" novalidate>
 <div class="fun"><strong>Your letter is converted on this screen only</strong><span>What you type is not sent to any server, and no outside AI is called. This device just changes the letters.</span></div>
-<label class="fld" for="src"><span>What do you want to say? (up to 50 characters)</span></label>
-<textarea class="in" id="src" lang="en" rows="3" maxlength="50" placeholder="e.g. Let's get tteokbokki at the snack bar by school at seven tonight" autocomplete="off" spellcheck="false"></textarea>
-<p class="counter" id="count">0 / 50</p>
-<button class="btn-main" id="go" type="submit">Make the letter</button>
+<label class="fld" for="src"><span>What do you want to turn into AI-speak? (up to 40 characters)</span></label>
+<textarea class="in" id="src" lang="en" rows="3" maxlength="40" placeholder="e.g. Meet me at the cafeteria at 7 tonight" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 40</p>
+<button class="btn-main" id="go" type="submit">Turn it into AI-speak</button>
 <button class="btn-sub" id="sample" type="button">Use an example</button>
 <p class="errline" id="err" role="alert"></p>
 </form>
 <section class="back" aria-labelledby="backh"><h2 id="backh">Turn it back into plain words</h2>
-<p class="how">Paste a letter you received to get plain words back. You don't need an AI for this. The first line may be included or left out.</p>
-<label class="sr" for="back">Letter to turn back</label>
-<textarea class="in" id="back" rows="3" maxlength="600" placeholder="Paste the letter you received here" autocomplete="off" spellcheck="false"></textarea>
+<p class="how">Paste the converted (hexadecimal) text to get the original back. No AI needed; it is decoded on this screen only.</p>
+<label class="sr" for="back">Converted text to turn back</label>
+<textarea class="in" id="back" rows="3" maxlength="400" placeholder="e.g. 68 65 6c 6c 6f" autocomplete="off" spellcheck="false"></textarea>
 <p class="errline" id="backErr" role="alert"></p>
 <p class="backout" id="backOut" aria-live="polite"></p></section>
-<p class="lnote">This only converts the text to UTF-8 Base64, so it is not real encryption. Humans just can't read it by eye; anyone can decode it. Claude and Gemini decoded it in our tests; we haven't tried ChatGPT yet. Any AI can make mistakes.</p>
-<div id="letter" hidden lang="en" data-mode="b64" data-slug="ai-letter" data-title="A Secret Letter Only AI Can Read" data-head="Hey AI, please decode this letter:" data-cardhead="Hey AI, decode this letter:" data-cardsub="Ask an AI" data-sharetext="I wrote a secret letter only AI can read. Can you read it without an AI?" data-friendtext="A game where you write a secret letter only an AI can read. Whoever gets it pastes it into an AI to decode it." data-sample="Let's get tteokbokki at the snack bar by school at seven tonight" data-empty="Please type what you want to send first." data-copied="Copied" data-copyfail="Could not copy. Please select the text and copy it yourself." data-cardalt="Share card picture with your letter" data-backfail="This can't be decoded. Please check that the letter wasn't cut off."></div>
+<p class="lnote">Each AI decodes it differently, so it may fail or get it wrong. It works from a word list, so words that are not on the list stay as they are. Please don't put passwords or personal details in.</p>
+<div id="letter" hidden lang="en" data-slug="ai-letter" data-title="AI Secret Language Decoder" data-cardhead="Only AI can read this" data-cardsub="Ask an AI" data-sharetext="I turned a sentence into AI-speak. Can you read it as a human? Paste it into ChatGPT." data-friendtext="The AI Secret Language Decoder turns a sentence into text only an AI can read. Send it to a friend and say “ask an AI”." data-sample="Meet me at the cafeteria at 7 tonight" data-empty="Please type something first." data-copied="Copied" data-copyfail="Could not copy. Please select the text and copy it by hand." data-cardalt="Share card with the AI-speak text" data-cardon="Shown on the card: " data-cover="Words that are not in the word list stay as they are, so a human can read those parts." data-backfail="This can't be turned back. Please check that the hex comes in pairs."></div>
 </div>
 <div class="col-b">
-<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">Copy the whole letter</button></section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick">Copy one and paste it into an AI as it is</p><p class="reply">Sometimes an AI replies to the message instead of showing the original.</p>
+<div id="big" class="modes">
+<article class="mode" data-mode="convert"><h2>Converted</h2><p class="how">Turned into hexadecimal numbers, like machine code.</p><p class="cipher" id="out-convert"></p><p class="paste">Paste only this text into a ChatGPT, Claude or Gemini chat.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="convert">Copy</button><button class="btn-sub" type="button" data-card="convert">Use on card</button></div></article>
+<article class="mode" data-mode="compress"><h2>Compressed</h2><p class="how">Kept to the meaning with Chinese characters and emoji.</p><p class="cipher" id="out-compress"></p><p class="paste">Paste only this text into a ChatGPT, Claude or Gemini chat.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="compress">Copy</button><button class="btn-sub" type="button" data-card="compress">Use on card</button></div></article>
+<article class="mode" data-mode="mixed"><h2>Mixed</h2><p class="how">Chinese, Japanese, Arabic and Korean letters mixed with symbols.</p><p class="cipher" id="out-mixed"></p><p class="paste">Paste only this text into a ChatGPT, Claude or Gemini chat.</p><div class="mrow"><button class="btn-sub" type="button" data-copy="mixed">Copy</button><button class="btn-sub" type="button" data-card="mixed">Use on card</button></div></article>
+</div><p class="cover" id="cover" hidden></p><p class="cardon" id="cardon"></p></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -174,6 +180,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
-<script src="/test/letter.js"></script>
+<script src="/test/ai-lang.js"></script>
+<script src="/test/ai-lang-page.js"></script>
 </body>
 </html>

@@ -1,5 +1,18 @@
 [
  {
+  "slug": "ai-letter",
+  "live": true,
+  "color": "sky",
+  "name": {
+   "ko": "AI의 비밀언어 해독기",
+   "en": "AI Secret Language Decoder"
+  },
+  "desc": {
+   "ko": "한 문장을 넣으면 사람 눈엔 암호 같은 AI어 세 가지로 바뀌어요. 복사해서 챗GPT·클로드에 그대로 붙여 보세요.",
+   "en": "Type one sentence and get three versions that look like code to humans. Copy one and paste it into ChatGPT or Claude as it is."
+  }
+ },
+ {
   "slug": "gungham",
   "live": true,
   "color": "pink",
@@ -65,19 +78,6 @@
   }
  },
  {
-  "slug": "ai-letter",
-  "live": true,
-  "color": "sky",
-  "name": {
-   "ko": "AI만 읽는 비밀 편지",
-   "en": "A Secret Letter Only AI Can Read"
-  },
-  "desc": {
-   "ko": "한글 편지를 사람 눈에는 안 읽히는 글로 바꿔요. 받은 친구가 AI에 붙여 넣으면 원문이 나와요.",
-   "en": "Turn a letter into text human eyes can't read. Your friend pastes it into an AI and the original comes out."
-  }
- },
- {
   "slug": "wrong-keys",
   "live": true,
   "color": "mint",
@@ -92,7 +92,7 @@
  },
  {
   "slug": "human-or-ai",
-  "live": true,
+  "live": false,
   "color": "pink",
   "name": {
    "ko": "사람이 썼을까, AI가 썼을까",
