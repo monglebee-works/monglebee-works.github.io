@@ -125,7 +125,7 @@ Main menu (collapsed)
 <a href="/shop/" data-sec="shop">Shop</a>
 
 ## common.038
-<a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a>
+<a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a>
 
 ## 404.001
 Page not found | Monglebee Works
@@ -1166,7 +1166,7 @@ Hankan Terms of Use
 Apps=/apps/, Hankan=/hankan/, Terms of Use
 
 ## home.001
-Monglebee Works | DiskOne, a drive checker for Mac · Hankan, a handwriting app for iPad
+Monglebee Works | Free personality tests, text translators, web toys, Mac & iPad apps
 
 ## home.002
 Even the useless things, made properly.
@@ -1295,7 +1295,7 @@ Naver blog (Korean)
 Buy us a coffee
 
 ## home.044
-A tiny maker of Mac and iPad apps: DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
+Free personality tests, text translators and web toys, plus Mac and iPad apps. DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
 
 ## home.045
 The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together
@@ -1763,7 +1763,7 @@ Web
 Play now
 
 ## play.001
-Monglebee Playground · Even the useless things, made properly
+Useless web toys to play for free | Monglebee Playground
 
 ## play.002
 The Night Stationery · toy shelf
@@ -2256,3 +2256,51 @@ You write quite a lot. This is a rough estimate, so check the real health with D
 
 ## diskone/ssd-life.err
 Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)
+
+## common.039
+<a href="/play/" data-sec="play">Playground</a>
+
+## home.052
+Popular right now
+
+## home.053
+Tap one and play right away. The lineup changes every visit.
+
+## home.054
+See all toys
+
+## common.040
+<a href="/test/" data-sec="test">Tests</a>
+
+## home.055
+Monglebee Works — we make useful apps and wonderfully useless fun.
+
+## home.056
+Three quick doors
+
+## home.057
+Apps
+
+## home.058
+Apps for Mac and iPad
+
+## home.059
+See the apps
+
+## home.060
+Today's Playground
+
+## home.061
+Useless toys: play for 30 seconds, brag with a card
+
+## home.062
+Tests
+
+## home.063
+Personality tests and fun text translators to send to a friend
+
+## home.064
+Take a test
+
+## home.065
+{n}

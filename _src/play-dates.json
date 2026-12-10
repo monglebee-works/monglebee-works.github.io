@@ -1,0 +1,7 @@
+{
+ "_설명": "놀이터 장난감 공개일(YYYY-MM-DD). 여기 없는 장난감은 play/<이름>/index.html 이 git 에 처음 올라간 날을 쓴다. 공개일에서 7일 동안 「새로 나옴」(기준은 _build/newmark.py).",
+ "useless": "2026-12-09", "hold": "2026-12-09", "praise": "2026-12-09", "words": "2026-12-09", "once": "2026-12-09",
+ "thumb": "2026-12-09", "coin": "2026-12-09", "backward-clock": "2026-12-10", "handwriting-fortune": "2026-12-10",
+ "resolution-expiry": "2026-12-10", "agree-button": "2026-12-10", "silly-award": "2026-12-10", "slowest-loading": "2026-12-10",
+ "sigh-meter": "2026-12-10", "life-receipt": "2026-12-10", "coffee-left": "2026-12-10", "look-busy": "2026-12-10", "earth-scroll": "2026-12-10"
+}

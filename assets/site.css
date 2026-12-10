@@ -559,3 +559,61 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .does h3 { font-size: var(--text-lg); margin-bottom: var(--s2); }
 @media (max-width: 899px) { .step-cards, .step-cards.two, .does { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 599px) { .recover .band, .band.recover { padding-block: var(--s7); } .recover-alert { font-size: var(--text-md); } }
+
+/* ── 홈 맨 위 「오늘의 놀이터」 (_build/playground.py) ── */
+.playground { background: var(--night-2); color: var(--paper); padding-block: var(--s6); border-bottom: 2px solid var(--night-3); }
+.pg-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s5); }
+.pg-head h2 { font-size: var(--text-h2); }
+.pg-head p { color: var(--tin); margin-top: var(--s2); }
+.pg-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); }
+.pg-grid > li[hidden] { display: none; }
+.pg-grid .toy { grid-template-columns: minmax(0, 1fr); height: 100%; padding: var(--s4); gap: var(--s3); }
+.pg-grid .toy-icon { width: 56px; }
+.pg-grid .toy-body { gap: var(--s1); }
+.pg-grid .toy strong { font-size: var(--text-md); }
+.pg-grid .toy-say { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pg-grid .tag.new { justify-self: start; font-size: 0.875rem; color: var(--ink); }
+@media (max-width: 1023px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); } }
+@media (max-width: 599px) {
+  .playground { padding-block: var(--s4); }
+  .pg-head { flex-wrap: wrap; align-items: center; margin-bottom: var(--s4); gap: var(--s3); }
+  .pg-head h2 { font-size: 1.5rem; }
+  .pg-head p { display: none; }
+  .pg-head .btn { min-height: 44px; padding: 0 var(--s4); }
+  .pg-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .pg-grid .toy { grid-template-columns: auto minmax(0, 1fr); padding: var(--s3); }
+  .pg-grid .toy-icon { width: 44px; }
+  .pg-grid .toy-say { font-size: 0.875rem; line-height: 1.45; }
+}
+
+/* 첫 화면 한 줄 소개 · 세 칸 바로가기 */
+.pg-intro { font-family: var(--font-pixel); color: var(--honey); margin-bottom: var(--s3); }
+.pg-head { align-items: center; }
+.pg-head .btn { min-height: 44px; }
+.doors { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s6); }
+.door { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); background: var(--night); border: 2px solid var(--night-3); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--honey); }
+.door.d-apps { box-shadow: 4px 4px 0 var(--sky); } .door.d-test { box-shadow: 4px 4px 0 var(--pink); }
+.door h3 { display: flex; align-items: center; gap: var(--s3); font-size: var(--text-lg); }
+.door h3 a { text-decoration: none; }
+.door p { color: var(--tin); font-size: var(--text-sm); }
+.door .btn { justify-self: start; }
+.pg-mini { list-style: none; display: grid; gap: var(--s1); }
+.pg-mini li[hidden] { display: none; }
+.pg-mini a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 32px; font-size: var(--text-sm); color: var(--paper); }
+.pg-mini img { width: 16px; height: 16px; }
+.menu-quick { display: none; }
+@media (max-width: 1023px) {
+  .doors { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .menu-quick { display: block; border-top: 1px solid var(--night-3); }
+  .menu-quick ul { list-style: none; display: flex; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .menu-quick li { flex: 1; }
+  .menu-quick a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--font-pixel); font-size: 1rem; text-decoration: none; }
+  .menu-quick a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--honey); }
+}
+@media (max-width: 599px) {
+  .pg-grid > li:nth-child(n+5) { display: none; }
+  .pg-intro { font-size: 0.875rem; margin-bottom: var(--s2); line-height: 1.5; }
+  .pg-head .btn { padding: 0 var(--s3); }
+}
+@media (min-width: 1024px) { .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .pg-grid .toy { grid-template-columns: auto minmax(0, 1fr); } }

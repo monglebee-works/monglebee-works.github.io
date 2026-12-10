@@ -17,6 +17,7 @@ SITE = "https://monglebee-works.github.io"
 sys.path.insert(0, str(ROOT / "_build"))
 from extract import read_lang  # noqa: E402
 import apps as appdata  # noqa: E402
+import playground  # noqa: E402
 
 KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
@@ -81,10 +82,11 @@ def frame(s, d, missing):
     """<!--#header--> <!--#footer--> 자리에 머리글(메뉴·길 표시)·바닥글을 끼운다. 다시 돌려도 같은 결과."""
     menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
     sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
-    if sec:
-        menu = menu.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     spec = (re.search(r'<meta name="mg-crumbs" content="([^"]*)"', s) or [None, ""])[1]
-    head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu) + crumbs(spec, d)
+    head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu)
+    if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
+        head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
+    head += crumbs(spec, d)
     foot = fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing)
     s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
     return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
@@ -136,6 +138,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
     s = fill(s, d, missing)
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
+    s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
     s = frame(s, d, missing)
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)

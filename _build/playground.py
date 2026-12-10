@@ -1,0 +1,73 @@
+"""홈 맨 위 「오늘의 놀이터」 칸. build.py 가 _src/index.html 의 <!--#playground--> 자리에 끼운다.
+- 장난감 목록·이름·한 줄·그림은 하드코딩하지 않는다: 원본은 _src/play/index.html(목록·색·순서)과 _lang 의 play.NNN(카드 글).
+- 공개일은 _src/play-dates.json (없으면 git 에 처음 올라간 날). 「새로 나옴」 기준은 newmark.py.
+- 처음 보이는 SHOW 개: 공개일 최신순(자바스크립트가 꺼져도 이 고정 SHOW 개가 보인다). JS 는 들어올 때마다 전체를 섞어 SHOW 개를 보인다(새 장난감이 있으면 한 칸은 새 것).
+"""
+import datetime, json, pathlib, re, subprocess
+import newmark
+import apps as appdata
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SHOW = 6  # 「지금 많이 하는 것」 띠에 보이는 카드 수(휴대폰은 CSS가 앞 4개만)
+MINI = 3  # 놀이터 바로가기 칸에 보이는 오늘의 놀이터 수
+TOY = re.compile(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: ([^"]+)">\s*\{\{(play\.\d+)\}\}')
+
+
+def released(slug, dates):
+    if slug in dates:
+        return dates[slug]
+    out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ad", "--date=short", "--", f"play/{slug}/index.html"],
+                         cwd=ROOT, capture_output=True, text=True).stdout.split()
+    return out[-1] if out else ""
+
+
+def toys(d):
+    src = (ROOT / "_src/play/index.html").read_text(encoding="utf-8")
+    dates = json.loads((ROOT / "_src/play-dates.json").read_text(encoding="utf-8"))
+    rows = []
+    for pos, (slug, color, key) in enumerate(TOY.findall(src)):
+        body = re.sub(r'<span class="(toy-tag|btn)">.*?</span>', "", d[key], flags=re.S)  # 맨 위 큰 카드의 말머리·단추는 뺀다
+        rows.append((released(slug, dates), pos, slug, color, body))
+    return rows
+
+
+def count_apps():
+    return sum(1 for a in appdata.load() if not a.get("toy"))
+
+
+def count_tests():
+    """/test/ 쪽(다른 작업자가 만듦)이 생기면 test/<이름>/index.html 개수. 아직 없으면 0 → 개수 표시를 뺀다."""
+    return len(list((ROOT / "_src/test").glob("*/index.html"))) + len(list(ROOT.glob("test/*/index.html"))) if (ROOT / "test").exists() or (ROOT / "_src/test").exists() else 0
+
+
+def door(cls, title, one, href, btn, n, d, extra=""):
+    num = f'<span class="tag">{d["home.065"].replace("{n}", str(n))}</span>' if n else ""
+    return (f'<li class="door {cls}"><h3><a href="{href}">{title}</a>{num}</h3><p>{one}</p>{extra}'
+            f'<a class="btn" href="{href}">{btn}</a></li>')
+
+
+def section(d, today):
+    rows = toys(d)
+    order = sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)  # 최신 공개 먼저, 같은 날은 목록 뒤쪽(나중에 추가)이 먼저
+    # 나중에 /test/ 목록이 생기면 같은 모양의 카드를 rows 에 더해 섞는다(newmark.badge 와 같은 표시를 쓴다).
+    cards, mini = [], []
+    for i, (rel, _, slug, color, body) in enumerate(order):
+        b = newmark.badge(rel, d["apps.032"], today)
+        body = body.replace('<span class="toy-body">', f'<span class="toy-body">{b}', 1) if b else body
+        cards.append(f'<li{"" if i < SHOW else " hidden"}><a class="toy" href="/play/{slug}/" style="--c: {color}">{body}</a></li>')
+        name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)
+        icon = re.search(r'<img [^>]*src="([^"]+)"', body).group(1)
+        mini.append(f'<li{"" if i < MINI else " hidden"}><a href="/play/{slug}/"><img class="px" src="{icon}" width="16" height="16" alt="">{name}</a></li>')
+    js = ("(function(){function mix(g,n,pri){if(!g)return;var l=[].slice.call(g.children),i,j,t;"
+          "for(i=l.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[j];l[j]=t}"
+          "if(pri)for(i=0;i<l.length;i++)if(l[i].querySelector('.tag.new')){l.unshift(l.splice(i,1)[0]);break}"
+          "l.forEach(function(x,k){x.hidden=k>=n;g.appendChild(x)})}"
+          f"mix(document.querySelector('.pg-grid'),{SHOW},1);mix(document.querySelector('.pg-mini'),{MINI},0)}})();{newmark.JS}")
+    doors = (door("d-apps", d["home.057"], d["home.058"], "/apps/", d["home.059"], count_apps(), d)
+             + door("d-play", d["home.060"], d["home.061"], "/play/", d["home.054"], len(rows), d, f'<ul class="pg-mini">{"".join(mini)}</ul>')
+             + door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d))
+    return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
+            f'<p class="pg-intro">{d["home.055"]}</p>'
+            f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
+            f'<ul class="pg-grid">{"".join(cards)}</ul>'
+            f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors">{doors}</ul></div><script>{js}</script></section>')
