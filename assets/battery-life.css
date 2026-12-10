@@ -1,0 +1,4 @@
+/* 맥북 배터리 수명 계산기 전용 (/diskone/battery-life/). 나머지 모양은 ssd-life.css 를 같이 쓴다. */
+.res-when { font-size: var(--text-md); font-weight: 700; margin-bottom: var(--s2); }
+.res-when:empty { display: none; }
+.calc-form .hint a { text-decoration: underline; }

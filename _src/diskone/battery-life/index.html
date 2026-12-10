@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{diskone/battery-life.title}}</title>
+<meta name="description" content="{{diskone/battery-life.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/battery-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{diskone/battery-life.title}}">
+<meta property="og:description" content="{{diskone/battery-life.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/battery-life/">
+<meta property="og:image" content="{{diskone/battery-life.og}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="{{diskone/battery-life.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+<link rel="stylesheet" href="/assets/battery-life.css">
+</head>
+<body>
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">{{apps.003}}</span><span class="tag">{{diskone/battery-life.tag}}</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">{{diskone/battery-life.h1}}</h1>
+      <p class="lead">{{diskone/battery-life.lead}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="{{diskone/battery-life.h1}}">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <form id="calc" class="calc-card calc-form c-form" novalidate>
+        <h2>{{diskone/battery-life.form}}</h2>
+        <label for="cycles">{{diskone/battery-life.cycles}}<span class="hint">{{diskone/battery-life.cycleshint}}</span>
+          <input id="cycles" name="cycles" type="number" inputmode="numeric" min="0" step="1" placeholder="{{diskone/battery-life.cyclesph}}"></label>
+        <label for="cap">{{diskone/battery-life.cap}}<span class="hint">{{diskone/battery-life.caphint}}</span>
+          <input id="cap" name="cap" type="number" inputmode="decimal" min="1" max="100" step="any" placeholder="{{diskone/battery-life.capph}}"></label>
+        <label for="months">{{diskone/battery-life.months}}<span class="hint">{{diskone/battery-life.monthshint}}</span>
+          <input id="months" name="months" type="number" inputmode="decimal" min="1" step="any" placeholder="{{diskone/battery-life.monthsph}}"></label>
+        <label for="max">{{diskone/battery-life.max}}<span class="hint">{{diskone/battery-life.maxhint}}</span>
+          <select id="max" name="max"><option value="1000">{{diskone/battery-life.max1000}}</option><option value="500">{{diskone/battery-life.max500}}</option><option value="300">{{diskone/battery-life.max300}}</option></select></label>
+        <p id="err" class="note" role="alert" hidden>{{diskone/battery-life.err}}</p>
+        <button class="btn" type="submit">{{diskone/battery-life.go}}</button>
+        <p class="note">{{diskone/battery-life.privacy}}</p>
+      </form>
+      <div class="calc-card c-tab">
+        <h2>{{diskone/battery-life.tabh}}</h2>
+        <table class="calc-table"><caption class="visually-hidden">{{diskone/battery-life.tabh}}</caption>
+          <thead><tr><th scope="col">{{diskone/battery-life.tabc1}}</th><th scope="col">{{diskone/battery-life.tabc2}}</th></tr></thead>
+          <tbody><tr><td>{{diskone/battery-life.r1}}</td><td>1,000</td></tr><tr><td>{{diskone/battery-life.r2}}</td><td>500</td></tr><tr><td>{{diskone/battery-life.r3}}</td><td>300</td></tr></tbody></table>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/battery-life.tabnote}}</p>
+      </div>
+      </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="{{diskone/battery-life.saynow}}" data-say-long="{{diskone/battery-life.saylong}}" data-say-mid="{{diskone/battery-life.saymid}}" data-say-short="{{diskone/battery-life.sayshort}}" data-big="{{diskone/battery-life.big}}" data-big-now="{{diskone/battery-life.bignow}}" data-yr="{{diskone/battery-life.yr}}" data-mo="{{diskone/battery-life.mo}}" data-when="{{diskone/battery-life.when}}" data-nowhen="{{diskone/battery-life.nowhen}}" data-formula="{{diskone/battery-life.formula}}" data-pace="{{diskone/battery-life.pace}}" data-cap="{{diskone/battery-life.dcap}}" data-q-ok="{{diskone/battery-life.qok}}" data-q-short="{{diskone/battery-life.qshort}}" data-q-now="{{diskone/battery-life.qnow}}" data-bee="/img/px/jellybee-honey.svg">
+        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>{{diskone/battery-life.empty}}</span></p>
+        <div class="res-body"></div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>{{diskone/battery-life.how}}</h2>
+        <p class="calc-formula-line">{{diskone/battery-life.rule}}</p>
+        <p style="margin-top: var(--s3)">{{diskone/battery-life.howtext}}</p>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/battery-life.ssdlink}}</p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>{{diskone/battery-life.ctah}}</h2>
+        <p>{{diskone/battery-life.ctap}}</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">{{diskone.005}}</a></p>
+        <p class="note" style="color: var(--tin)">{{diskone.007}}</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>{{diskone/battery-life.srch}}</h2>
+        <ol class="calc-src">
+          <li><a href="{{diskone/battery-life.srcurl}}" rel="noopener">{{diskone/battery-life.src1}}</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/battery-life.srcnote}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/assets/battery-life.js" defer></script>
+</body>
+</html>

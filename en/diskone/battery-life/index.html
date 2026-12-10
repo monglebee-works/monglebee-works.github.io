@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook Battery Life Calculator · DiskOne</title>
+<meta name="description" content="Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.">
+<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/battery-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MacBook Battery Life Calculator · DiskOne">
+<meta property="og:description" content="Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/diskone/battery-life/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/diskone-battery-life-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="Apps=/apps/, DiskOne=/diskone/, MacBook battery life calculator">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+<link rel="stylesheet" href="/assets/battery-life.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/battery-life/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/battery-life/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/battery-life/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/diskone/battery-life/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/diskone/battery-life/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/apps/">Apps</a></li><li><a href="/en/diskone/">DiskOne</a></li><li aria-current="page">MacBook battery life calculator</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">Mac only</span><span class="tag">Calculator · Free</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">MacBook Battery Life Calculator</h1>
+      <p class="lead">Enter your cycle count and maximum capacity. We will estimate the remaining life using Apple's own rating.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="MacBook Battery Life Calculator">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <form id="calc" class="calc-card calc-form c-form" novalidate>
+        <h2>Enter your numbers</h2>
+        <label for="cycles">Cycle count so far<span class="hint">Find it in System Information under Power. (Hold the Option key, choose Apple menu → System Information → Power)</span>
+          <input id="cycles" name="cycles" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 412"></label>
+        <label for="cap">Battery maximum capacity (%)<span class="hint">Current capacity compared with new (100%). DiskOne can also show it.</span>
+          <input id="cap" name="cap" type="number" inputmode="decimal" min="1" max="100" step="any" placeholder="e.g. 92"></label>
+        <label for="months">How long you have used it (months, optional)<span class="hint">If you add it, we also estimate how many years remain at your current pace. Leave it empty to see remaining cycles only.</span>
+          <input id="months" name="months" type="number" inputmode="decimal" min="1" step="any" placeholder="e.g. 24"></label>
+        <label for="max">Maximum cycle count of your MacBook<span class="hint">If you do not know, leave it as is. Most MacBooks are 1,000. See the table below.</span>
+          <select id="max" name="max"><option value="1000">1,000 (most MacBooks)</option><option value="500">500 (some older models)</option><option value="300">300 (some older models)</option></select></label>
+        <p id="err" class="note" role="alert" hidden>Enter a cycle count of 0 or more and a maximum capacity between 1 and 100.</p>
+        <button class="btn" type="submit">Show result</button>
+        <p class="note">The math runs on this page only. Your numbers are not sent or saved anywhere, and no cookies are used.</p>
+      </form>
+      <div class="calc-card c-tab">
+        <h2>Maximum cycle count by MacBook (Apple's table)</h2>
+        <table class="calc-table"><caption class="visually-hidden">Maximum cycle count by MacBook (Apple's table)</caption>
+          <thead><tr><th scope="col">MacBook</th><th scope="col">Max cycles</th></tr></thead>
+          <tbody><tr><td>Most MacBooks (including M-series)</td><td>1,000</td></tr><tr><td>Some older models (2008-2009)</td><td>500</td></tr><tr><td>Some even older models (before 2008, early aluminum)</td><td>300</td></tr></tbody></table>
+        <p class="note" style="margin-top: var(--s3)">Find the exact value for your model in the table on Apple's page below. We could not check models that are not in that table.</p>
+      </div>
+      </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="Time to think about a replacement" data-say-long="Plenty of life left" data-say-mid="About half used" data-say-short="Replacement time is getting closer" data-big="about {n} cycles left" data-big-now="Apple's limit reached" data-yr="about {n} years" data-mo="about {n} months" data-when="At your current pace, the maximum cycle count comes in {when}" data-nowhen="Add how many months you have used it to also see roughly how many years remain" data-formula="{max} − {c} = {left} cycles" data-pace=" · {left} ÷ ({c} ÷ {mo} months) → {when}" data-cap=" · maximum capacity {p}% ({x} points above Apple's 80%)" data-q-ok="Jellybee says you can take it easy." data-q-short="A good time to look into a replacement. This is a rough estimate, so check the real condition too." data-q-now="You have reached Apple's limit. It still works, but battery life may be shorter. Check the real condition." data-bee="/img/px/jellybee-honey.svg">
+        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>Enter your numbers and the result appears here. (e.g. 412 cycles and 92% capacity: 588 cycles left)</span></p>
+        <div class="res-body"></div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>How it is calculated</h2>
+        <p class="calc-formula-line">Cycles left = maximum cycles − current cycles</p>
+        <p style="margin-top: var(--s3)">Apple says a battery is designed to retain up to 80% of its original charge capacity at its maximum cycle count. So we treat a battery as due for replacement when it reaches the maximum cycles or its maximum capacity is 80% or lower. If you enter how long you have used it, we assume your pace so far continues. These numbers come from Apple's tests under ideal conditions, so they are rough estimates that change with how you use the Mac, and not a prediction of when it will fail. We did not include a replacement price because we could not confirm one.</p>
+        <p class="note" style="margin-top: var(--s3)"><a href="/en/diskone/ssd-life/">How many more years will your Mac SSD last? Try the SSD lifespan calculator</a></p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>For the exact values, check with DiskOne</h2>
+        <p>This is only an estimate. DiskOne shows your MacBook's battery maximum capacity and cycle count. Every feature is free when you download it from this website.</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">Download for Mac (1.0.2)</a></p>
+        <p class="note" style="color: var(--tin)">The installer is notarized by Apple. Not available for iPhone or iPad.</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>Sources</h2>
+        <ol class="calc-src">
+          <li><a href="https://support.apple.com/en-us/102888" rel="noopener">Apple Support: Determine battery cycle count for Mac laptops (1,000 cycles, 80%)</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">Opened and checked directly on 2026-12-10 (page published 2026-11-05). The 80% figure comes from Apple's tests under ideal conditions. Numbers we could not confirm are not included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/assets/battery-life.js" defer></script>
+</body>
+</html>

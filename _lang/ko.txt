@@ -2666,3 +2666,186 @@ https://monglebee-works.github.io/test/morning-card/og.png
 ## reviews.btnplay
 놀이터 후기 남기기
 
+
+## diskone/battery-life.title
+맥북 배터리 수명 계산기 · 디스크원
+
+## diskone/battery-life.desc
+사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.
+
+## diskone/battery-life.crumbs
+앱=/apps/, 디스크원=/diskone/, 맥북 배터리 수명 계산기
+
+## diskone/battery-life.tag
+계산기 · 무료
+
+## diskone/battery-life.h1
+맥북 배터리 수명 계산기
+
+## diskone/battery-life.lead
+사이클 수와 최대 용량만 넣어 보세요. 애플이 정해 둔 기준으로 남은 수명을 어림해 드려요.
+
+## diskone/battery-life.form
+숫자를 넣어 주세요
+
+## diskone/battery-life.cycles
+지금까지 쓴 사이클 수
+
+## diskone/battery-life.cycleshint
+시스템 정보의 전원 항목에서 볼 수 있어요. (option 키를 누른 채 Apple 메뉴 → 시스템 정보 → 전원)
+
+## diskone/battery-life.cyclesph
+예: 412
+
+## diskone/battery-life.cap
+배터리 최대 용량 (%)
+
+## diskone/battery-life.caphint
+새것일 때를 100%로 본 현재 용량이에요. 디스크원에서도 볼 수 있어요.
+
+## diskone/battery-life.capph
+예: 92
+
+## diskone/battery-life.months
+쓴 기간 (개월, 비워도 돼요)
+
+## diskone/battery-life.monthshint
+넣으면 지금 쓰는 속도로 몇 년 뒤인지도 어림해 드려요. 비우면 남은 사이클만 보여 드려요.
+
+## diskone/battery-life.monthsph
+예: 24
+
+## diskone/battery-life.max
+내 맥북의 최대 사이클 수
+
+## diskone/battery-life.maxhint
+모르면 그대로 두세요. 대부분의 맥북이 1,000이에요. 아래 표를 보세요.
+
+## diskone/battery-life.max1000
+1,000 (대부분의 맥북)
+
+## diskone/battery-life.max500
+500 (구형 일부)
+
+## diskone/battery-life.max300
+300 (구형 일부)
+
+## diskone/battery-life.err
+사이클 수는 0 이상, 최대 용량은 1~100 사이 숫자를 넣어 주세요.
+
+## diskone/battery-life.go
+결과 보기
+
+## diskone/battery-life.privacy
+계산은 이 화면 안에서만 해요. 넣은 숫자는 어디로도 보내거나 저장하지 않고, 쿠키도 쓰지 않아요.
+
+## diskone/battery-life.tabh
+맥북 종류별 최대 사이클 수 (애플 표)
+
+## diskone/battery-life.tabc1
+맥북 종류
+
+## diskone/battery-life.tabc2
+최대 사이클
+
+## diskone/battery-life.r1
+대부분의 맥북 (M 시리즈 포함)
+
+## diskone/battery-life.r2
+구형 일부 (2008~2009년 모델)
+
+## diskone/battery-life.r3
+더 오래된 구형 일부 (2008년 이전·알루미늄 초기형)
+
+## diskone/battery-life.tabnote
+내 모델의 정확한 값은 아래 애플 문서의 표에서 찾아 보세요. 표에 없는 모델은 확인하지 못했어요.
+
+## diskone/battery-life.empty
+숫자를 넣으면 결과가 여기에 나와요. (예: 412사이클, 최대 용량 92%이면 588사이클 남음)
+
+## diskone/battery-life.saynow
+교체를 생각해 볼 때예요
+
+## diskone/battery-life.saylong
+아직 여유가 많아요
+
+## diskone/battery-life.saymid
+절반쯤 썼어요
+
+## diskone/battery-life.sayshort
+교체 시기가 가까워지고 있어요
+
+## diskone/battery-life.big
+약 {n}사이클 남음
+
+## diskone/battery-life.bignow
+애플 기준에 도달
+
+## diskone/battery-life.yr
+약 {n}년
+
+## diskone/battery-life.mo
+약 {n}개월
+
+## diskone/battery-life.when
+지금 쓰는 속도면 {when} 뒤에 최대 사이클
+
+## diskone/battery-life.nowhen
+쓴 기간(개월)을 넣으면 몇 년 뒤인지도 어림해 드려요
+
+## diskone/battery-life.formula
+{max} − {c} = {left}사이클
+
+## diskone/battery-life.pace
+ · {left} ÷ ({c} ÷ {mo}개월) → {when}
+
+## diskone/battery-life.dcap
+ · 최대 용량 {p}% (애플 기준 80%까지 {x}%p)
+
+## diskone/battery-life.qok
+젤리비가 말해요. 아직 느긋하게 써도 돼요.
+
+## diskone/battery-life.qshort
+교체를 미리 알아보기 좋은 때예요. 어림값이니 실제 상태도 같이 봐 주세요.
+
+## diskone/battery-life.qnow
+애플 기준에 닿았어요. 쓸 수는 있지만 사용 시간이 줄 수 있어요. 실제 상태를 확인해 보세요.
+
+## diskone/battery-life.how
+계산법
+
+## diskone/battery-life.rule
+남은 사이클 = 최대 사이클 − 지금 사이클
+
+## diskone/battery-life.howtext
+애플은 배터리가 최대 사이클 수에 이르면 원래 충전 용량의 최대 80%를 유지하도록 설계했다고 안내해요. 그래서 사이클이 최대에 닿았거나 최대 용량이 80% 이하이면 교체를 생각할 때로 봐요. 쓴 기간을 넣으면 지금까지의 속도가 그대로 이어진다고 보고 햇수를 어림해요. 이 숫자는 애플이 이상적인 조건에서 한 시험 결과를 바탕으로 한 어림값이라 쓰는 방식에 따라 달라지고, 고장 시기를 맞히는 값이 아니에요. 교체 금액은 확인된 값이 없어 넣지 않았어요.
+
+## diskone/battery-life.ssdlink
+<a href="/diskone/ssd-life/">내 맥 SSD는 앞으로 몇 년 쓸 수 있을까? SSD 수명 계산기</a>
+
+## diskone/battery-life.ctah
+정확한 값은 디스크원으로 확인하세요
+
+## diskone/battery-life.ctap
+이 결과는 어림값이에요. 디스크원은 맥북의 배터리 최대 용량과 사이클 수를 보여 줘요. 이 홈페이지에서 받으면 모든 기능이 무료예요.
+
+## diskone/battery-life.srch
+출처
+
+## diskone/battery-life.src1
+애플 지원: Mac 노트북의 배터리 사이클 수 확인하기 (최대 사이클 1,000, 80%)
+
+## diskone/battery-life.srcurl
+https://support.apple.com/ko-kr/102888
+
+## diskone/battery-life.srcnote
+2026-12-10에 직접 열어 확인했어요(문서 게시일 2026-11-06). 80%는 애플이 이상적인 조건에서 한 시험 결과예요. 확인하지 못한 숫자는 넣지 않았어요.
+
+## diskone/battery-life.og
+https://monglebee-works.github.io/img/og/diskone-battery-life.png
+
+## diskone.batlink
+<a href="/diskone/battery-life/">내 맥북 배터리는 앞으로 몇 년 쓸 수 있을까? 배터리 수명 계산기</a>
+
+## diskone/ssd-life.batlink
+<a href="/diskone/battery-life/">맥북이라면 배터리 수명 계산기도 있어요</a>

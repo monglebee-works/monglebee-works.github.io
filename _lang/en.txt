@@ -2718,3 +2718,186 @@ Rating %n out of 5
 ## reviews.btnplay
 Write a Playground review
 
+
+## diskone/battery-life.title
+MacBook Battery Life Calculator · DiskOne
+
+## diskone/battery-life.desc
+Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.
+
+## diskone/battery-life.crumbs
+Apps=/apps/, DiskOne=/diskone/, MacBook battery life calculator
+
+## diskone/battery-life.tag
+Calculator · Free
+
+## diskone/battery-life.h1
+MacBook Battery Life Calculator
+
+## diskone/battery-life.lead
+Enter your cycle count and maximum capacity. We will estimate the remaining life using Apple's own rating.
+
+## diskone/battery-life.form
+Enter your numbers
+
+## diskone/battery-life.cycles
+Cycle count so far
+
+## diskone/battery-life.cycleshint
+Find it in System Information under Power. (Hold the Option key, choose Apple menu → System Information → Power)
+
+## diskone/battery-life.cyclesph
+e.g. 412
+
+## diskone/battery-life.cap
+Battery maximum capacity (%)
+
+## diskone/battery-life.caphint
+Current capacity compared with new (100%). DiskOne can also show it.
+
+## diskone/battery-life.capph
+e.g. 92
+
+## diskone/battery-life.months
+How long you have used it (months, optional)
+
+## diskone/battery-life.monthshint
+If you add it, we also estimate how many years remain at your current pace. Leave it empty to see remaining cycles only.
+
+## diskone/battery-life.monthsph
+e.g. 24
+
+## diskone/battery-life.max
+Maximum cycle count of your MacBook
+
+## diskone/battery-life.maxhint
+If you do not know, leave it as is. Most MacBooks are 1,000. See the table below.
+
+## diskone/battery-life.max1000
+1,000 (most MacBooks)
+
+## diskone/battery-life.max500
+500 (some older models)
+
+## diskone/battery-life.max300
+300 (some older models)
+
+## diskone/battery-life.err
+Enter a cycle count of 0 or more and a maximum capacity between 1 and 100.
+
+## diskone/battery-life.go
+Show result
+
+## diskone/battery-life.privacy
+The math runs on this page only. Your numbers are not sent or saved anywhere, and no cookies are used.
+
+## diskone/battery-life.tabh
+Maximum cycle count by MacBook (Apple's table)
+
+## diskone/battery-life.tabc1
+MacBook
+
+## diskone/battery-life.tabc2
+Max cycles
+
+## diskone/battery-life.r1
+Most MacBooks (including M-series)
+
+## diskone/battery-life.r2
+Some older models (2008-2009)
+
+## diskone/battery-life.r3
+Some even older models (before 2008, early aluminum)
+
+## diskone/battery-life.tabnote
+Find the exact value for your model in the table on Apple's page below. We could not check models that are not in that table.
+
+## diskone/battery-life.empty
+Enter your numbers and the result appears here. (e.g. 412 cycles and 92% capacity: 588 cycles left)
+
+## diskone/battery-life.saynow
+Time to think about a replacement
+
+## diskone/battery-life.saylong
+Plenty of life left
+
+## diskone/battery-life.saymid
+About half used
+
+## diskone/battery-life.sayshort
+Replacement time is getting closer
+
+## diskone/battery-life.big
+about {n} cycles left
+
+## diskone/battery-life.bignow
+Apple's limit reached
+
+## diskone/battery-life.yr
+about {n} years
+
+## diskone/battery-life.mo
+about {n} months
+
+## diskone/battery-life.when
+At your current pace, the maximum cycle count comes in {when}
+
+## diskone/battery-life.nowhen
+Add how many months you have used it to also see roughly how many years remain
+
+## diskone/battery-life.formula
+{max} − {c} = {left} cycles
+
+## diskone/battery-life.pace
+ · {left} ÷ ({c} ÷ {mo} months) → {when}
+
+## diskone/battery-life.dcap
+ · maximum capacity {p}% ({x} points above Apple's 80%)
+
+## diskone/battery-life.qok
+Jellybee says you can take it easy.
+
+## diskone/battery-life.qshort
+A good time to look into a replacement. This is a rough estimate, so check the real condition too.
+
+## diskone/battery-life.qnow
+You have reached Apple's limit. It still works, but battery life may be shorter. Check the real condition.
+
+## diskone/battery-life.how
+How it is calculated
+
+## diskone/battery-life.rule
+Cycles left = maximum cycles − current cycles
+
+## diskone/battery-life.howtext
+Apple says a battery is designed to retain up to 80% of its original charge capacity at its maximum cycle count. So we treat a battery as due for replacement when it reaches the maximum cycles or its maximum capacity is 80% or lower. If you enter how long you have used it, we assume your pace so far continues. These numbers come from Apple's tests under ideal conditions, so they are rough estimates that change with how you use the Mac, and not a prediction of when it will fail. We did not include a replacement price because we could not confirm one.
+
+## diskone/battery-life.ssdlink
+<a href="/diskone/ssd-life/">How many more years will your Mac SSD last? Try the SSD lifespan calculator</a>
+
+## diskone/battery-life.ctah
+For the exact values, check with DiskOne
+
+## diskone/battery-life.ctap
+This is only an estimate. DiskOne shows your MacBook's battery maximum capacity and cycle count. Every feature is free when you download it from this website.
+
+## diskone/battery-life.srch
+Sources
+
+## diskone/battery-life.src1
+Apple Support: Determine battery cycle count for Mac laptops (1,000 cycles, 80%)
+
+## diskone/battery-life.srcurl
+https://support.apple.com/en-us/102888
+
+## diskone/battery-life.srcnote
+Opened and checked directly on 2026-12-10 (page published 2026-11-05). The 80% figure comes from Apple's tests under ideal conditions. Numbers we could not confirm are not included.
+
+## diskone/battery-life.og
+https://monglebee-works.github.io/img/og/diskone-battery-life-en.png
+
+## diskone.batlink
+<a href="/diskone/battery-life/">How many more years will your MacBook battery last? Try the battery life calculator</a>
+
+## diskone/ssd-life.batlink
+<a href="/diskone/battery-life/">On a MacBook? There is a battery life calculator too</a>
