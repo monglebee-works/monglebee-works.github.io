@@ -9,10 +9,10 @@
   if (!slug) return;
   const ORIGIN = 'https://monglebee-works.github.io';
   const TXT = {
-    ko: { copy: '링크 복사', save: '카드 이미지 저장', saveHint: '저장한 그림을 인스타 스토리에 올려 봐요.', invite: '친구에게 보내기', again: '다시 하기', others: '다른 장난감',
+    ko: { copy: '링크 복사', save: '이미지 저장', dev: '다른 곳에 공유', saveHint: '저장한 그림을 인스타 스토리에 올려 봐요.', invite: '친구에게 보내기', again: '다시 하기', others: '다른 장난감',
       copied: '복사했어요. 붙여 넣어서 보내 보세요.', copyFail: '복사가 안 돼요. 주소를 직접 골라 복사해 주세요: ', saved: '카드를 저장했어요(내려받기 폴더 확인).', shared: '공유창을 열었어요.', closed: '공유를 닫았어요.',
       ask: '너는 어때?', inv: n => `${n} 해 볼래? 설치 없이 바로 눌러 볼 수 있어.` },
-    en: { copy: 'Copy link', save: 'Save card image', saveHint: 'Save the picture and post it to your Instagram story.', invite: 'Send to a friend', again: 'Try again', others: 'Other toys',
+    en: { copy: 'Copy link', save: 'Save image', dev: 'Share elsewhere', saveHint: 'Save the picture and post it to your Instagram story.', invite: 'Send to a friend', again: 'Try again', others: 'Other toys',
       copied: 'Copied. Paste it to send.', copyFail: 'Could not copy. Please copy this link by hand: ', saved: 'Card saved (check your downloads).', shared: 'Share sheet opened.', closed: 'Share closed.',
       ask: 'What about you?', inv: n => `Want to try “${n}”? No install, just press.` }
   };
@@ -49,7 +49,6 @@
   const css = `.mgshare{margin:16px 0 0;padding:14px;background:var(--night-2);border:2px solid var(--night-3);box-shadow:4px 4px 0 var(--honey);color:var(--paper);text-align:left}
 .mgshare[hidden]{display:none}
 .mgshare .mgs-btn{display:block;width:100%;margin:10px 0 0;min-height:48px;padding:11px 10px;background:var(--night-3);color:var(--paper);border:2px solid var(--tin);border-radius:0;box-shadow:none;font:800 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
-.mgshare .mgs-btn:first-child{margin-top:0}
 .mgshare .mgs-btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .mgshare .mgs-hint{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0}
 .mgshare .mgs-note{font-size:14px;line-height:1.5;color:var(--honey);margin:8px 0 0;min-height:21px}
@@ -61,14 +60,14 @@
     const share = $('#share'); if (!share) return;
     document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
     const box = document.createElement('section'); box.className = 'mgshare'; box.setAttribute('aria-label', 'share'); box.hidden = true;
-    box.innerHTML = `<button class="mgs-btn" type="button" data-a="copy"></button><button class="mgs-btn" type="button" data-a="save"></button><p class="mgs-hint"></p>
-<button class="mgs-btn" type="button" data-a="invite"></button><button class="mgs-btn" type="button" data-a="again"></button><p class="mgs-note" role="status" aria-live="polite"></p>
+    box.innerHTML = `<button class="mgs-btn" type="button" data-a="dev"></button><button class="mgs-btn" type="button" data-a="copy"></button><button class="mgs-btn" type="button" data-a="save"></button><p class="mgs-hint"></p>
+<button class="mgs-btn" type="button" data-a="again"></button><p class="mgs-note" role="status" aria-live="polite"></p>
 <h2 class="mgs-h"></h2><div class="mgs-others"></div>`;
     (share.closest('.row, .actions') || share).after(box);
     const note = box.querySelector('.mgs-note'), q = a => box.querySelector(`[data-a="${a}"]`);
     function labels() {
       const T = TXT[lang()]; q('copy').textContent = T.copy; q('save').textContent = T.save; box.querySelector('.mgs-hint').textContent = T.saveHint;
-      q('invite').textContent = T.invite; q('again').textContent = T.again; box.querySelector('.mgs-h').textContent = T.others;
+      q('dev').textContent = T.dev; q('again').textContent = T.again; box.querySelector('.mgs-h').textContent = T.others;
       const list = window.MG_TOYS || [], i = list.findIndex(t => t.slug === slug), L = lang();
       const pick = [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].filter(t => t.slug !== slug).slice(0, 3);
       box.querySelector('.mgs-others').innerHTML = pick.map(t => `<a class="toy" href="${pre()}/play/${t.slug}/?rec=${slug}" style="--c: var(--${t.color})"><span class="toy-icon"><img class="px" src="/img/px/play-${t.slug}.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>${esc(t.name[L])}</strong><span class="toy-say">${esc(t.desc[L])}</span></span></a>`).join('');
@@ -89,20 +88,19 @@
       const T = TXT[lang()], r = await mgImage.send(blob, `monglebee-${slug}.png`, { share });
       note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
     };
-    const kb = mgKakao.button(); box.insertBefore(kb, box.firstChild); kb.style.marginBottom = '10px';   // 카카오톡 공유(공유 줄 맨 앞)
+    const kb = mgKakao.button(); kb.style.marginBottom = '10px'; box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
+    kb.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{toy:slug});
       const blob = await blobOf(); if (!blob) return;
       if (!(await mgKakao.share({ blob, name: `monglebee-${slug}.png`, title: resultLine(), description: toyName(), url: resultUrl(), tryUrl: startUrl() }))) out(true);
     });
-    share.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug}); out(true); }, true);
+    const dev = () => { window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug}); out(true); };
+    q('dev').addEventListener('click', dev);
+    share.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); dev(); }, true);   // 장난감 쪽 기존 단추는 줄 안 단추로 대신하고 가린다
+    share.style.display = 'none';
     q('copy').addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',toy:slug}); const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
     q('save').addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'save',toy:slug}); out(false); });
-    q('invite').addEventListener('click', async () => {window.mgTrack&&mgTrack('result_share',{method:'invite',toy:slug});   // 결과가 아니라 시작 주소(받은 친구가 처음부터 해 봄)
-      const T = TXT[lang()], url = startUrl(), text = `${T.inv(toyName())}\n${url}`;
-      if (navigator.share) { try { await navigator.share({ title: toyName(), text, url }); note.textContent = T.shared; return; } catch (err) { if (err && err.name === 'AbortError') { note.textContent = T.closed; return; } } }
-      note.textContent = (await copy(url)) ? T.copied : T.copyFail + url;
-    });
     q('again').addEventListener('click', () => {
       note.textContent = ''; const b = AGAIN[slug] && $(AGAIN[slug]); if (b && !b.disabled) b.click();
       window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -47,5 +47,12 @@
     setTimeout(load, 1000);   // 누르기 전에 SDK 를 미리 받아 둔다
     return b;
   }
-  window.mgKakao = { button, share };
+  // 노란 단추 아래 작은 글씨 줄 하나(다른 곳에 공유 · 링크 복사 · 이미지 저장). 글씨 15px, 누르는 칸 높이 44px 이상.
+  function mini(btns) {
+    if (!document.getElementById('mgMiniCss')) document.head.insertAdjacentHTML('beforeend', `<style id="mgMiniCss">.mg-mini{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.mg-mini>button.mg-m{flex:1 1 0;width:auto;margin:0;min-height:44px;padding:8px 6px;background:transparent;color:var(--paper,#fff);border:2px solid var(--tin,#9aa0c0);border-radius:0;box-shadow:none;font:700 15px/1.3 var(--font-body,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}.mg-mini>button.mg-m:focus-visible{outline:3px solid var(--sky,#6cf);outline-offset:3px}</style>`);
+    const d = document.createElement('div'); d.className = 'mg-mini';
+    btns.forEach(b => { b.classList.add('mg-m'); d.append(b); });
+    return d;
+  }
+  window.mgKakao = { button, share, mini };
 })();

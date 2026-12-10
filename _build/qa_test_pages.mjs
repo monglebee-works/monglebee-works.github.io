@@ -64,7 +64,9 @@ for (const lang of ['ko', 'en']) {
     if (st.select) await kp.selectOption(st.select[0], st.select[1]);
     if (st.wait) await kp.waitForTimeout(st.wait);
   }
-  await kp.waitForSelector('#shareBox:not([hidden])'); await kp.click('#shareBtn');
+  await kp.waitForSelector('#shareBox:not([hidden])');
+  if (slug === 'gungham' && lang === 'ko') { await kp.waitForTimeout(500); await kp.locator('.mg-kakao-btn').scrollIntoViewIfNeeded(); await kp.evaluate(() => window.scrollBy(0, 200)); await kp.waitForTimeout(300); const d2 = path.join(os.homedir(), 'Claude연습/몽글비-브랜드/홍보/카톡이미지오류'); fs.mkdirSync(d2, { recursive: true }); await kp.screenshot({ path: `${d2}/2판-390-결과.png` }); }
+  await kp.click('#shareBtn');
   const ov = await kp.waitForSelector('#mgImgView img[src^="data:image/png"]', { timeout: 8000 }).catch(() => null);
   const ok3 = !!ov && !kdl;
   log(`[${lang}] 카톡 안 브라우저 흉내: 그림 새 화면 ${ov ? 'O' : 'X'}, 내려받기 없음 ${kdl ? 'X' : 'O'}`); if (!ok3) bad++;
@@ -77,7 +79,8 @@ for (const lang of ['ko', 'en']) {
   await kq.evaluate(() => { window.__kk = null; Kakao.Share.sendDefault = o => { window.__kk = o; }; });
   await kq.locator('.mg-kakao-btn').scrollIntoViewIfNeeded(); await kq.evaluate(() => window.scrollBy(0, 160)); await kq.waitForTimeout(300);
   await kq.screenshot({ path: `${OUT}/${slug}-390-${lang}-kakao-button.png` });
-  const first = await kq.evaluate(() => { const b = document.querySelector('.mg-kakao-btn'); return b && b.nextElementSibling && b.nextElementSibling.id === 'shareBtn'; });
+  // 줄 정리 기준: 노란 단추 하나 + 그 아래 작은 줄(다른 곳에 공유·링크 복사·이미지 저장) 세 칸, 친구에게 공유/보내기 단추 없음, 글씨 14px·높이 44px 이상
+  const first = await kq.evaluate(() => { const b = document.querySelector('.mg-kakao-btn'), m = b && b.nextElementSibling; if (!m || !m.classList.contains('mg-mini')) return false; const k = [...m.children]; return k.map(x => x.id).join() === 'shareBtn,copyBtn,saveBtn' && !document.querySelector('#inviteBtn') && k.every(x => { const r = x.getBoundingClientRect(); return r.height >= 44 && parseFloat(getComputedStyle(x).fontSize) >= 14; }); });
   await kq.click('.mg-kakao-btn'); await kq.waitForFunction(() => window.__kk, null, { timeout: 15000 }).catch(() => {});
   const kk = await kq.evaluate(() => window.__kk);
   const okK = sdkOk && first && kk && kk.objectType === 'feed' && kk.content.title && /^https:\/\//.test(kk.content.imageUrl) && kk.buttons.length === 1 && (lang === 'en' ? kk.buttons[0].title === 'Try it too' : kk.buttons[0].title === '나도 해보기') && /\/test\/[a-z-]+\/\?(?:[^#]*&)?rec=/.test(kk.buttons[0].link.webUrl) && /^https:\/\/monglebee-works\.github\.io\//.test(kk.content.link.webUrl);
