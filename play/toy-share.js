@@ -64,13 +64,16 @@
 <button class="mgs-btn" type="button" data-a="again"></button><p class="mgs-note" role="status" aria-live="polite"></p>
 <h2 class="mgs-h"></h2><div class="mgs-others"></div>`;
     (share.closest('.row, .actions') || share).after(box);
+    const oth = $('#mgOthers');   // 쪽에 #mgOthers 가 있으면 「다른 장난감」 제목·목록은 공유 상자 밖(그 자리)에 둔다(넓은 화면에서 두 열 아래 한 줄로 쓰려고)
+    if (oth) oth.append(box.querySelector('.mgs-h'), box.querySelector('.mgs-others'));
+    const rt = oth || box;
     const note = box.querySelector('.mgs-note'), q = a => box.querySelector(`[data-a="${a}"]`);
     function labels() {
       const T = TXT[lang()]; q('copy').textContent = T.copy; q('save').textContent = T.save; box.querySelector('.mgs-hint').textContent = T.saveHint;
-      q('dev').textContent = T.dev; q('again').textContent = T.again; box.querySelector('.mgs-h').textContent = T.others;
+      q('dev').textContent = T.dev; q('again').textContent = T.again; rt.querySelector('.mgs-h').textContent = T.others;
       const list = window.MG_TOYS || [], i = list.findIndex(t => t.slug === slug), L = lang();
       const pick = [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].filter(t => t.slug !== slug).slice(0, 3);
-      box.querySelector('.mgs-others').innerHTML = pick.map(t => `<a class="toy" href="${pre()}/play/${t.slug}/?rec=${slug}" style="--c: var(--${t.color})"><span class="toy-icon"><img class="px" src="/img/px/play-${t.slug}.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>${esc(t.name[L])}</strong><span class="toy-say">${esc(t.desc[L])}</span></span></a>`).join('');
+      rt.querySelector('.mgs-others').innerHTML = pick.map(t => `<a class="toy" href="${pre()}/play/${t.slug}/?rec=${slug}" style="--c: var(--${t.color})"><span class="toy-icon"><img class="px" src="/img/px/play-${t.slug}.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>${esc(t.name[L])}</strong><span class="toy-say">${esc(t.desc[L])}</span></span></a>`).join('');
       q('again').hidden = AGAIN[slug] === null;
     }
     function sync() {   // 기존 공유 단추가 보이고 쓸 수 있을 때만 줄을 보인다

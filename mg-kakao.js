@@ -7,8 +7,8 @@
 (() => {
   const CONF = { key: '5a8fe609109a962d8766061748c7b6d8', ver: '2.8.5', integrity: 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj' };
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'ko');
-  const TXT = { ko: { btn: '카카오톡 공유', cta: '나도 해보기', ch: '채널 소식 받기', chLine: '새 장난감·테스트가 나오면 카톡으로 알려 드려요 → ', chLink: '채널 친구 추가' },
-    en: { btn: 'Share on KakaoTalk', cta: 'Try it too', ch: 'Get channel news', chLine: 'Get a KakaoTalk note when new toys and tests come out → ', chLink: 'Add our channel' } };
+  const TXT = { ko: { btn: '카카오톡 공유', cta: '나도 해보기', ch: '채널 소식 받기', chLine: '새 장난감·테스트가 나오면 카톡으로 알려 드려요. ', chLink: '채널 친구 추가' },
+    en: { btn: 'Share on KakaoTalk', cta: 'Try it too', ch: 'Get channel news', chLine: 'Get a KakaoTalk note when new toys and tests come out. ', chLink: 'Add our channel' } };
   const CHANNEL = 'https://pf.kakao.com/_hxeaeX';   // 카카오톡 채널(새 창으로 직접 연다)
   const chPage = () => `https://monglebee-works.github.io${L() === 'en' ? '/en' : ''}/kakao-channel/`;   // 카드 단추는 등록한 도메인만 열려서 우리 쪽을 거쳐 채널로 넘긴다
   let loading = null;
