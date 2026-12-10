@@ -3,3 +3,4 @@ _docs/캡처/
 .backups/
 __pycache__/
 _build/.font-cache/
+_build/.og-sheet.html

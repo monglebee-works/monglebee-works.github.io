@@ -21,7 +21,7 @@
   const FONTS = () => [`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`];
   const fontsFor = text => document.fonts ? Promise.all(FONTS().map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
   const pageText = () => new Promise(ok => {   // 쪽 안 스크립트의 칭찬·단어 목록과 카드 글 전부
-    const go = () => ok([...document.scripts].map(s => s.src ? '' : s.textContent).join('') + 'Monglebee Playground 몽글비 놀이터 0123456789년월일');
+    const go = () => ok([...document.scripts].map(s => s.src ? '' : s.textContent).join('') + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789년월일');
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
   });
   const ready = Promise.all([
@@ -77,7 +77,10 @@
 
     // 머리: 장난감 도트 아이콘 + 「몽글비 놀이터」, 오른쪽 위에 젤리비 창
     if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, X, 64, 64, 64); }
-    c.textAlign = 'left'; c.fillStyle = honey; c.font = pix(42); c.fillText(o.en ? 'Monglebee Playground' : '몽글비 놀이터', X + 88, 112);
+    c.textAlign = 'left'; c.fillStyle = honey; c.font = pix(42);
+    const head = o.en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터';
+    let hs = 42; c.font = pix(hs); while (c.measureText(head).width > 600 && hs > 28) c.font = pix(--hs);   // 오른쪽 젤리비 창(x 790)과 안 겹치게
+    c.fillText(head, X + 88, 112);
     crop(c, BEE, 790, 70, 210, 218, night3, pink);
 
     // 장난감 이름

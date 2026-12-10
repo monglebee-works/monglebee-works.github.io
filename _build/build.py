@@ -98,6 +98,22 @@ def toy_alts(rel, all_langs):
         + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
 
 
+def toy_meta(slug, name, lang):
+    """링크 미리보기(og·트위터) 글과 그림. 그림은 _build/play_og.py 가 만든 /img/og/play-<장난감>[-en].png (제작소 이름·장난감 이름·주소가 들어 있다)."""
+    en = lang == "en"
+    desc = (f"{name} - a toy from the Monglebee Works Playground. No install, just press." if en
+            else f"{name} - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.")
+    url = f"{SITE}{url_of(f'play/{slug}/index.html', lang)}"
+    img = f"{SITE}/img/og/play-{slug}{'-en' if en else ''}.png"
+    t, dsc = html.escape(name + (" · Monglebee Playground" if en else " · 몽글비 놀이터")), html.escape(desc)
+    return (f'<meta name="description" content="{dsc}">\n<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="{"Monglebee Works" if en else "몽글비제작소"}">\n'
+            f'<meta property="og:locale" content="{"en_US" if en else "ko_KR"}">\n<meta property="og:title" content="{t}">\n'
+            f'<meta property="og:description" content="{dsc}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{img}">\n')
+
+
 def toys(d, en, all_langs, site_pages):
     """놀이터 장난감 쪽(play/<장난감>/index.html)은 손으로 만든 한국어 쪽: 사이트 머리글·바닥글만 새로 끼운다.
     영어판(en/play/<장난감>/)은 같은 쪽에 영어 글을 끼워 만들고, 쪽 안의 EN 단추를 열 때 한 번 눌러 영어로 시작한다.
@@ -107,9 +123,11 @@ def toys(d, en, all_langs, site_pages):
     for f, rel in zip(files, pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
-        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?', "", s)
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
         s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n</head>', 1)
-        ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + "</head>", 1)
+        slug = f.parent.name
+        ko_name = re.search(r"<title>(.*?) · ", s).group(1)
+        ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
         name = en[f"toys.{f.parent.name}"]
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
@@ -119,7 +137,7 @@ def toys(d, en, all_langs, site_pages):
         d_en = {**d, **en}
         e = frame(e, d_en, missing).replace("{{LANGS}}", "").replace('<html lang="ko">', '<html lang="en">', 1)
         e = localize_links(e, "en", set(site_pages) | set(TOY_PAGES))
-        e = e.replace("</head>", f'<link rel="canonical" href="{SITE}{url_of(rel, "en")}">\n' + toy_alts(rel, all_langs) + "</head>", 1)
+        e = e.replace("</head>", f'<link rel="canonical" href="{SITE}{url_of(rel, "en")}">\n' + toy_alts(rel, all_langs) + toy_meta(slug, name, "en") + "</head>", 1)
         out = ROOT / url_of(rel, "en").lstrip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(e, encoding="utf-8")

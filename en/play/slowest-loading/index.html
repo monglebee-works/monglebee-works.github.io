@@ -85,6 +85,18 @@
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/slowest-loading/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/slowest-loading/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/slowest-loading/">
+<meta name="description" content="The World’s Slowest Loading - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The World’s Slowest Loading · Monglebee Playground">
+<meta property="og:description" content="The World’s Slowest Loading - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/slowest-loading/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading-en.png">
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -371,7 +383,7 @@
     const zones = [[30, 30, 1020, 26], [30, 1300, 1020, 26], [30, 60, 36, 1230], [1014, 60, 36, 1230]];
     for (let i = 0; i < 40; i++) { const [x, y, w, h] = zones[i % 4], z = i % 5 ? 6 : 12; c.fillStyle = [honey, paper, sky, night3][i % 4]; c.fillRect(x + Math.floor(rnd01() * Math.max(1, w - z)), y + Math.floor(rnd01() * Math.max(1, h - z)), z, z); }
     if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 64, 64, 64); }
-    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 112);
+    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', 168, 112);
     // 진행 창: 제목줄(작업 이름 + 「장난」 표) · 99% · 막대 · 버틴 시간
     const wx = 80, wy = 190, ww = 920, wh = 810;
     c.fillStyle = sky; c.fillRect(wx + 14, wy + 14, ww, wh);
@@ -405,7 +417,7 @@
   function paint() {
     const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee-works.github.io/en/play', date: dateText() };
     drawCard(o);                                                            // 바로 그리고, 글꼴 조각이 오면 한 번 더 그린다
-    return assets.then(() => fontsFor(Object.values(o).join(''))).then(() => drawCard(o));
+    return assets.then(() => fontsFor(Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground')).then(() => drawCard(o));
   }
   function begin() {
     if (mode === 'run') return;
