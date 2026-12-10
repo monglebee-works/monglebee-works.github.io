@@ -53,16 +53,20 @@ body.toy-page .fun{border:0;padding:0;margin:0;color:var(--ink-soft)}
 .btn-share:hover:not(:disabled){background:var(--accent-2)}
 .btn-share:disabled{background:var(--surface-2);color:var(--ink-soft);cursor:default}
 body.toy-page .tiny{margin:0;text-align:center;font-size:14px;color:var(--ink-soft)}
-body.toy-page .tiny a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+body.toy-page .tiny{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:8px}
+body.toy-page .tiny a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 공통 공유 줄(toy-share.js·mg-kakao.js)을 이 쪽에서만 중립으로: 그림자 없음, 다른 장난감은 칸 3개가 아니라 목록 줄 */
 body.toy-page .mgshare{margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:var(--ink)}
 body.toy-page .mgshare .mgs-btn{margin:var(--gap-s) 0 0;background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:10px;font:400 16px/1.3 var(--font-body)}
 body.toy-page .mgshare .mgs-hint,body.toy-page .mgshare .mgs-note{color:var(--ink-soft)}
 body.toy-page #mgOthers .mgs-h{font:400 18px/1.3 var(--toy-title-font);color:var(--ink);margin:0 0 var(--gap-s)}
-body.toy-page .mgshare .mg-ch{color:var(--ink-soft);margin:0 0 var(--gap-s)}
-body.toy-page .mgshare .mg-ch a{color:var(--ink);font-weight:400}
-body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:10px;font-weight:400;margin-bottom:var(--gap-s)}
+body.toy-page .mgshare .mgs-hint,body.toy-page .mgshare .mgs-note{margin:var(--gap-s) 0 0}
+body.toy-page .mgshare .mg-mini{margin:0 0 var(--gap-s)}
+body.toy-page .mgshare .mg-ch{color:var(--ink-soft);margin:0 0 var(--gap-s);text-wrap:balance}
+body.toy-page .mgshare .mg-ch>span{display:block}
+body.toy-page .mgshare .mg-ch a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-weight:400}
+body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:10px;font-weight:400;margin-bottom:var(--gap-s)!important}
 body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:10px;font-weight:400}
 body.toy-page #mgOthers .mgs-others{display:block;gap:0}
 body.toy-page #mgOthers .toy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);align-items:center;padding:var(--gap-s) 0;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;transform:none}
@@ -84,9 +88,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
  body.toy-wide.toy-page .shell>.col-b .tools{grid-row:4}
  body.toy-wide.toy-page .shell>.btn-share,body.toy-wide.toy-page .shell>.col-b .mgshare{grid-row:5}
  body.toy-wide.toy-page .shell>.col-b .card-box{grid-column:2;grid-row:1/6;width:min(100%,calc((100svh - 240px)*.8));min-width:min(100%,360px);margin-inline:auto}
- body.toy-wide.toy-page .shell>#mgOthers{grid-column:1/-1;grid-row:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--pad)}
- body.toy-wide.toy-page #mgOthers .mgs-h{grid-column:1/-1}
- body.toy-wide.toy-page #mgOthers .mgs-others{display:contents}
+ body.toy-wide.toy-page .shell>#mgOthers{grid-column:1/-1;grid-row:6}
  body.toy-wide.toy-page .shell>.fun{grid-column:1/-1;grid-row:7}
  body.toy-wide.toy-page .shell>.tiny{grid-column:1/-1;grid-row:8;margin:0}
  body.toy-wide .title{font-size:clamp(32px,3vw,40px)}
@@ -366,7 +368,12 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   const end = () => { if (!cur) return; if (cur.pts.length > 1) { const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); tail(ctx, cur); } cur = null; };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
   pad.addEventListener('contextmenu', e => e.preventDefault());
-  const say = t => { const el = $('#say'); el.textContent = ''; requestAnimationFrame(() => { el.textContent = t; }); };
+  let flip = false;   // 같은 안내를 연달아 해도 스크린리더가 다시 읽도록 끝에 보이지 않는 공백을 번갈아 붙인다. 바로 채워서 읽는 쪽이 빈 글을 보지 않는다
+  const say = t => { flip = !flip; $('#say').textContent = t + (flip ? ' ' : ''); };
+  if (window.mgKakao) {   // 카톡 단추를 누른 뒤 무슨 일이 일어났는지 공유 줄 안내 칸에 한 줄 남긴다(안 열리면 기기 공유창 안내가 덮어쓴다)
+    const note = t => { const n = document.querySelector('.mgshare .mgs-note'); if (n) n.textContent = t; }, share0 = mgKakao.share;
+    mgKakao.share = async o => { note(en ? 'Opening KakaoTalk…' : '카카오톡 공유창을 여는 중이에요…'); const ok = await share0(o); if (ok) note(en ? 'KakaoTalk share opened. Pick a friend or chat to send it.' : '카카오톡 공유창을 열었어요. 보낼 친구나 대화방을 골라 주세요.'); return ok; };
+  }
   undoB.addEventListener('click', () => {
     if (strokes.length) { strokes.pop(); say(T.undo); } else if (wiped) { strokes = wiped; wiped = null; say(T.back); }   // 지운 직후엔 되돌리기가 글씨를 다시 가져온다
     draw(); state();
