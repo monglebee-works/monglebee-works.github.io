@@ -81,6 +81,8 @@
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/slowest-loading/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/slowest-loading/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/slowest-loading/">
@@ -418,6 +420,7 @@
   const cardData = () => res ? { kick: T.holdHead, value: dur(res.secs), tail: T.tail, coll: T.collLine(res.coll) } : { kick: T.cardKick, value: T.first, tail: '', coll: T.collLine(seen.size) };
   function paint() {
     const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee-works.github.io/play', date: dateText() };
+    if (window.mgShare && res) mgShare.note(card, { title: T.title, value: o.value }, paint);
     drawCard(o);                                                            // 바로 그리고, 글꼴 조각이 오면 한 번 더 그린다
     return assets.then(() => fontsFor(Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground')).then(() => drawCard(o));
   }

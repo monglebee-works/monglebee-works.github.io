@@ -78,6 +78,8 @@
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/life-receipt/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/life-receipt/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/life-receipt/">
@@ -338,7 +340,7 @@
     c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee-works.github.io/en/play', 80, H - 40);
     c.restore();
   }
-  const paint = () => ready.then(() => fontsFor(cardText())).then(paintCard);
+  const paint = () => { if (window.mgShare && rc) mgShare.note(card, { title: T.title, value: rc.stamp }, paint); return ready.then(() => fontsFor(cardText())).then(paintCard); };
 
   function print() {
     let ls = readLines();

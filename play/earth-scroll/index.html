@@ -115,6 +115,8 @@
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/earth-scroll/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/earth-scroll/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/earth-scroll/">
@@ -433,7 +435,7 @@
   const dateText = () => new Intl.DateTimeFormat(COPY.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   function drawCard() {
     const S = snapshot();
-    const o = { inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
+    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
     const p = mgCard.draw(canvas, o);
     // 카드 구석 도장: 밤의 문방구 · 장난 (바닥 줄 아래, 글씨 40px)
     const stamp = () => { const c = canvas.getContext('2d'); c.save(); c.fillStyle = css('night'); c.fillRect(60, 1266, 700, 56); c.textAlign = 'left'; c.font = '40px ' + css('font-body'); c.fillStyle = css('pink'); c.fillText(COPY.corner, 80, 1306); c.restore(); };

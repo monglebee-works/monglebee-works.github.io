@@ -9,7 +9,7 @@
 - 함께 만드는 것: 언어 고르기 메뉴, hreflang 링크, sitemap.xml
 - 앱 목록·앱 자동 소개 페이지: _src/apps.json 한 줄씩 (_build/apps.py)
 """
-import datetime, html, pathlib, re, sys
+import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PARTS, LANG = ROOT / "_src", ROOT / "_parts", ROOT / "_lang"
@@ -24,6 +24,9 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 APPS = appdata.load()
 TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
+# 결과 유형이 정해진 장난감(_src/play-results.json): 결과별 주소 /play/<장난감>/r/<결과>/ 와 결과별 og 그림(play/<장난감>/r/<결과>/og.png, _build/play_og.py 가 만든다)
+PLAY_RESULTS = json.loads((SRC / "play-results.json").read_text(encoding="utf-8")) if (SRC / "play-results.json").exists() else {}
+PLAY_RESULT_PAGES = sorted(f"play/{t}/r/{r['key']}/index.html" for t, v in PLAY_RESULTS.items() for r in v)
 
 
 def langs():
@@ -104,6 +107,105 @@ def toy_alts(rel, all_langs):
         + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
 
 
+def toy_list(ko, en):
+    """놀이터 목록(_src/play/index.html)의 카드 순서대로 [{slug, color, name, desc}] (한·영). 「다른 장난감」 카드와 결과 쪽 아래 카드가 쓴다."""
+    src = (SRC / "play" / "index.html").read_text(encoding="utf-8")
+    out = []
+    for slug, color, key in re.findall(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: var\(--(\w+)\)">\s*\{\{(play\.\d+)\}\}', src):
+        one = lambda d, pat: html.unescape(re.search(pat, d[key], re.S).group(1)).strip()
+        out.append({"slug": slug, "color": color, "name": {"ko": one(ko, r"<strong>(.*?)</strong>"), "en": one(en, r"<strong>(.*?)</strong>")},
+                    "desc": {"ko": one(ko, r'class="toy-say">(.*?)</span>'), "en": one(en, r'class="toy-say">(.*?)</span>')}})
+    return out
+
+
+def toys_data_js(ko, en):
+    """play/toys-data.js: 공유 줄(toy-share.js)이 읽는 장난감 목록과 결과 열쇠. 직접 고치지 않는다."""
+    keys = {t: [r["key"] for r in v] for t, v in PLAY_RESULTS.items()}
+    (ROOT / "play" / "toys-data.js").write_text("// build.py 가 _src/play/index.html·_src/play-results.json 에서 만든다. 직접 고치지 않는다.\nwindow.MG_TOYS = "
+        + json.dumps(toy_list(ko, en), ensure_ascii=False) + ";\nwindow.MG_TOY_RESULTS = " + json.dumps(keys, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+RESULT_TXT = {"ko": {"try": "나도 해 보기", "others": "다른 장난감", "all": "놀이터 전체 보기", "home": "몽글비제작소 홈", "suffix": "몽글비 놀이터", "alt": "{n} 결과 카드"},
+              "en": {"try": "Try it too", "others": "Other toys", "all": "See all toys", "home": "Monglebee Works home", "suffix": "Monglebee Playground", "alt": "{n} result card"}}
+
+RESULT_PAGE = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{locale}">
+<meta property="og:title" content="{ogtitle}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}">
+<meta property="og:image" content="{site}{path}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{site}{path}og.png">
+<meta name="mg-crumbs" content="{crumbs}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/play/toy-result.css">
+</head>
+<body class="toy-page result-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<p class="eyebrow">{toyname}</p>
+<h1 class="title">{name}</h1>
+<p class="intro">{line}</p>
+<img class="resultpic" src="{path}og.png" width="1200" height="630" alt="{alt}">
+<a class="btn-main" href="{pre}/play/{slug}/?rec=result">{try_}</a>
+<h2 class="othersh">{others_h}</h2>
+<div class="others">{others}</div>
+<p class="tiny"><a href="{pre}/play/">{all_}</a> · <a href="{pre}/">{home}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>
+"""
+
+
+def toy_results(all_langs, names, ko, en, pages):
+    """결과별 쪽: /play/<장난감>/r/<결과>/ (한국어), /en/play/... (영어). 제목·미리보기(og)는 정적 글로 넣는다(크롤러는 자바스크립트를 안 돌림)."""
+    count, lst = 0, toy_list(ko, en)
+    for lang in all_langs:
+        own = read_lang(LANG / f"{lang}.txt")
+        d = {**ko, **en, **own} if lang != "ko" else ko
+        pre, X, esc = ("" if lang == "ko" else f"/{lang}"), RESULT_TXT.get(lang, RESULT_TXT["en"]), html.escape
+        pl = lambda x: x["name"].get(lang, x["name"]["en"])
+        for slug, items in PLAY_RESULTS.items():
+            i = next(k for k, t in enumerate(lst) if t["slug"] == slug)
+            pick = [t for t in lst[i + 1:] + lst[:i]][:3]
+            others = "".join(f'<a class="toy" href="{pre}/play/{t["slug"]}/?rec={slug}" style="--c: var(--{t["color"]})"><span class="toy-icon"><img class="px" src="/img/px/play-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
+                             f'<span class="toy-body"><strong>{esc(pl(t))}</strong><span class="toy-say">{esc(t["desc"].get(lang, t["desc"]["en"]))}</span></span></a>' for t in pick)
+            tn = lst[i]["name"].get(lang, lst[i]["name"]["en"])
+            for r in items:
+                rel = f"play/{slug}/r/{r['key']}/index.html"
+                path = url_of(rel, lang); nm = r["name"][0 if lang == "ko" else 1]; ln = r["line"][0 if lang == "ko" else 1]
+                s = RESULT_PAGE.format(title=esc(f"{nm} · {tn} · {X['suffix']}"), desc=esc(ln), site=SITE, path=path, site_name=esc(d["404.007"]), locale=d["_lang.locale"],
+                    ogtitle=esc(f"{tn}: {nm}"), crumbs=esc(f"{d['play.016']}={pre}/play/, {tn}={pre}/play/{slug}/, {nm}"), toyname=esc(tn), name=esc(nm), line=esc(ln),
+                    alt=esc(X["alt"].replace("{n}", nm)), pre=pre, slug=slug, try_=X["try"], others_h=X["others"], others=others, all_=X["all"], home=X["home"])
+                missing = set()
+                s = frame(s, d, missing)
+                s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
+                s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
+                s = s.replace("{{LANGS}}", "")
+                alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
+                s = s.replace("</head>", alt + "</head>", 1)
+                out = ROOT / path.lstrip("/") / "index.html"
+                out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8"); count += 1
+    return count
+
+
 def toy_meta(slug, name, lang):
     """링크 미리보기(og·트위터) 글과 그림. 그림은 _build/play_og.py 가 만든 /img/og/play-<장난감>[-en].png (제작소 이름·장난감 이름·주소가 들어 있다)."""
     en = lang == "en"
@@ -129,8 +231,8 @@ def toys(d, en, all_langs, site_pages):
     for f, rel in zip(files, pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
-        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
-        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n</head>', 1)
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
+        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
         ko_name = re.search(r"<title>(.*?) · ", s).group(1)
         ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)
@@ -186,7 +288,7 @@ def sitemap(pages, all_langs):
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     # 놀이터 장난감(play/<장난감>/)은 _src 밖의 손으로 만든 쪽: 폴더를 읽어 언어마다 한 줄씩 더한다.
-    for rel in TOY_PAGES:
+    for rel in TOY_PAGES + PLAY_RESULT_PAGES:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
@@ -215,4 +317,6 @@ if __name__ == "__main__":
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages)}쪽에 머리글·바닥글 끼움")
+    toys_data_js(ko, en)
+    print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")

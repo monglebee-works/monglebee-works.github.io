@@ -92,6 +92,8 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/look-busy/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/look-busy/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/look-busy/">
@@ -382,7 +384,7 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
   }
   function drawCard() {
     const v = view(), line = todayLine(), name = nm(v.li);
-    return mgCard.draw(canvas, { inner: busyCard, en, title: T.title, kicker: T.ckick, value: line, sub: name, url: 'monglebee-works.github.io/en/play', date: dateText(),
+    return mgCard.draw(canvas, { key: ['stock', 'honey-cash-book', 'pencil-schedule'][v.li], inner: busyCard, en, title: T.title, kicker: T.ckick, value: line, sub: name, url: 'monglebee-works.github.io/en/play', date: dateText(),
       busy: { name, joke: T.joke, head: hd(v.li), rows: rowsText(v.li, v.vals) } });
   }
   $('#share').addEventListener('click', async () => {

@@ -1,0 +1,184 @@
+{
+ "sigh-meter": [
+  {
+   "key": "nose-puff",
+   "name": [
+    "콧바람급",
+    "Nose Puff"
+   ],
+   "line": [
+    "숨이 새어 나갔을 뿐이에요.",
+    "Just a little air got out."
+   ]
+  },
+  {
+   "key": "lunch-menu-dilemma",
+   "name": [
+    "점심 메뉴 고민급",
+    "Lunch Menu Dilemma"
+   ],
+   "line": [
+    "결국 어제와 같은 걸 먹겠죠.",
+    "You will order yesterday’s lunch again."
+   ]
+  },
+  {
+   "key": "rainy-commute",
+   "name": [
+    "비 오는 출근길급",
+    "Rainy Commute"
+   ],
+   "line": [
+    "양말이 먼저 알아챘어요.",
+    "Your socks noticed first."
+   ]
+  },
+  {
+   "key": "monday-morning",
+   "name": [
+    "월요일 아침급",
+    "Monday Morning"
+   ],
+   "line": [
+    "알람 탓은 아니었어요, 아마도.",
+    "Not the alarm’s fault. Probably."
+   ]
+  },
+  {
+   "key": "day-before-deadline",
+   "name": [
+    "마감 전날급",
+    "Day Before the Deadline"
+   ],
+   "line": [
+    "커피가 두 잔째 식고 있어요.",
+    "The second coffee is going cold."
+   ]
+  },
+  {
+   "key": "second-round-dinner",
+   "name": [
+    "회식 2차급",
+    "Second-Round Dinner"
+   ],
+   "line": [
+    "집에 간다던 사람이 가장 늦게 가요.",
+    "The one who said they’d leave leaves last."
+   ]
+  },
+  {
+   "key": "floor-drops",
+   "name": [
+    "땅 꺼지는 한숨급",
+    "Floor-Drops Sigh"
+   ],
+   "line": [
+    "아랫집이 올려다봐요.",
+    "The neighbor downstairs looks up."
+   ]
+  },
+  {
+   "key": "around-the-globe",
+   "name": [
+    "지구 한 바퀴급",
+    "Around the Globe"
+   ],
+   "line": [
+    "돌아오는 데 일 년 걸려요.",
+    "It takes a year to come back."
+   ]
+  }
+ ],
+ "earth-scroll": [
+  {
+   "key": "dirt",
+   "name": [
+    "흙만 털고 돌아왔어요.",
+    "Back after a little dirt."
+   ],
+   "line": [
+    "이제 막 흙을 털었어요.",
+    "You’ve just brushed off the dirt."
+   ]
+  },
+  {
+   "key": "clay",
+   "name": [
+    "점토까지 다녀왔어요.",
+    "Made it down to the clay."
+   ],
+   "line": [
+    "우산 아래쯤이에요. 아직 가벼워요.",
+    "Below the umbrellas. Still light."
+   ]
+  },
+  {
+   "key": "stone",
+   "name": [
+    "돌까지 내려갔다 왔어요.",
+    "Made it down to the stone."
+   ],
+   "line": [
+    "꽤 내려왔어요. 열쇠는 챙기셨죠?",
+    "Quite deep now. Got your keys?"
+   ]
+  },
+  {
+   "key": "magma",
+   "name": [
+    "마그마 옆까지 다녀왔어요.",
+    "Visited the magma’s neighbor."
+   ],
+   "line": [
+    "거의 다 왔어요. 택배가 먼저 와 있을지도요.",
+    "Almost there. A parcel may beat you to it."
+   ]
+  },
+  {
+   "key": "end-of-earth",
+   "name": [
+    "지구 끝까지 갔다 왔어요. 장난이지만요.",
+    "Went all the way down. A joke, but still."
+   ],
+   "line": [
+    "지구 끝이에요. 장난이지만 꽤 멀리 오셨어요.",
+    "The end of the Earth. A joke, but you came far."
+   ]
+  }
+ ],
+ "look-busy": [
+  {
+   "key": "stock",
+   "name": [
+    "오늘의 몽글비 재고",
+    "Today’s Monglebee Stock"
+   ],
+   "line": [
+    "연필·지우개·스티커 재고가 줄줄이 적힌 장부예요. 열심히 세는 척하는 중이에요.",
+    "A ledger of pencils, erasers and stickers. Pretending to count very hard."
+   ]
+  },
+  {
+   "key": "honey-cash-book",
+   "name": [
+    "꿀단지 출납부",
+    "Honey Jar Cash Book"
+   ],
+   "line": [
+    "들어온 꿀과 나간 꿀을 적은 출납부예요. 바쁜 척 중이에요.",
+    "A cash book of honey in and honey out. Looking very busy."
+   ]
+  },
+  {
+   "key": "pencil-schedule",
+   "name": [
+    "연필 깎는 시간표",
+    "Pencil Sharpening Schedule"
+   ],
+   "line": [
+    "시간마다 깎은 연필을 적은 시간표예요. 바쁜 척 중이에요.",
+    "A schedule of pencils sharpened each hour. Looking very busy."
+   ]
+  }
+ ]
+}

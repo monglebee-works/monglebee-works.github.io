@@ -135,6 +135,7 @@
 
   // 바로 그리고, 이 카드 글자의 조각(사용자가 적은 글 포함)을 받은 뒤 한 번 더 그린다. 저장 전에는 이 약속을 기다린다.
   function draw(canvas, o) {
+    if (window.mgShare) mgShare.note(canvas, o, () => draw(canvas, o));   // 공유 줄(toy-share.js)이 지금 카드를 알도록
     paint(canvas, o);
     return fontsFor(Object.values(o).filter(v => typeof v !== 'function').flat().join('')).then(() => paint(canvas, o));
   }
