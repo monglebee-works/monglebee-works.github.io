@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "_build"))
 from extract import read_lang  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
+import briefing  # noqa: E402
 
 GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
 
@@ -422,6 +423,8 @@ def sitemap(pages, all_langs):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    for rel in briefing.PAGES:   # 몽글브리핑: 한국어만
+        rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
@@ -448,6 +451,7 @@ if __name__ == "__main__":
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages)}쪽에 머리글·바닥글 끼움")
     test_data_js()
+    print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     toys_data_js(ko, en)
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")

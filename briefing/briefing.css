@@ -1,0 +1,54 @@
+/* Hallmark v2.0.0 · custom (몽글비 디자인-약속서) · world: 불 꺼진 가게 앞 진열창 옆의 읽는 종이 · 몽글브리핑 목록·글 쪽 */
+/* critique: 같은 카드 3열 대신 1px 선으로 나눈 목록 줄, 꿀색은 주 단추 하나, 그림자·남색 판 없음. 색·글꼴·간격은 아래 :root 한곳. 이 쪽 전용 이름(--brf-)이라 사이트 틀 색을 건드리지 않는다. */
+:root {
+  --brf-bg: #F6F6F3; --brf-surface: #FFFFFF; --brf-surface-2: #EDEDE9;
+  --brf-ink: #1E1E22; --brf-ink-soft: #55555D; --brf-hair: #DCDBD5;
+  --brf-accent: #FFC93C; --brf-accent-2: #F3B61C;
+  --brf-title: "Galmuri11", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  --brf-body: "Gowun Dodum", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --brf-measure: 720px; --brf-gutter: 16px;
+}
+body.brf-page { background: var(--brf-bg); color: var(--brf-ink); font-family: var(--brf-body); }
+.brf-wrap { width: 100%; max-width: calc(var(--brf-measure) + 2 * var(--brf-gutter)); margin-inline: auto; padding: 48px var(--brf-gutter) 64px; font-size: 16px; line-height: 1.75; }
+.brf-wrap h1, .brf-wrap h2 { font-family: var(--brf-title); font-weight: 400; color: var(--brf-ink); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.brf-wrap h1 { font-size: 33px; line-height: 1.25; }
+.brf-wrap h2 { font-size: 22px; line-height: 1.35; margin: 48px 0 12px; padding-top: 24px; border-top: 1px solid var(--brf-hair); }
+.brf-wrap p { margin: 0 0 16px; }
+.brf-wrap a:focus-visible { outline: 3px solid var(--brf-ink); outline-offset: 2px; }
+.brf-wrap time { display: block; font-size: 14px; line-height: 1.5; color: var(--brf-ink-soft); }
+
+/* 목록 */
+.brf-head { margin-bottom: 32px; }
+.brf-lead { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--brf-ink-soft); }
+.brf-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--brf-hair); }
+.brf-list li { border-bottom: 1px solid var(--brf-hair); }
+.brf-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 24px 0; color: inherit; text-decoration: none; }
+.brf-no { font-family: var(--brf-title); font-size: 22px; line-height: 1.35; }
+.brf-rowbody { display: grid; gap: 8px; min-width: 0; }
+.brf-rowbody strong { font-family: var(--brf-title); font-weight: 400; font-size: 22px; line-height: 1.35; overflow-wrap: break-word; }
+.brf-rowbody span { color: var(--brf-ink-soft); }
+.brf-row:hover strong { text-decoration: underline; text-decoration-color: var(--brf-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.brf-row:focus-visible { outline: 3px solid var(--brf-ink); outline-offset: 2px; }
+
+/* 글 */
+.brf-issue { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--brf-ink-soft); }
+.brf-post > header time { margin-top: 12px; }
+.brf-sum { margin: 24px 0 0; padding: 16px; background: var(--brf-surface); border: 1px solid var(--brf-hair); border-radius: 10px; }
+.brf-sum strong { display: block; font-weight: 400; font-size: 14px; line-height: 1.5; color: var(--brf-ink-soft); }
+.brf-post > p { margin-top: 0; }
+.brf-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--brf-accent); color: var(--brf-ink); border-radius: 10px; font-family: var(--brf-title); font-size: 14px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
+.brf-go:hover { background: var(--brf-accent-2); }
+.brf-go:focus-visible { outline: 3px solid var(--brf-ink); outline-offset: 2px; }
+.brf-nav { display: grid; gap: 0; margin-top: 48px; border-top: 1px solid var(--brf-hair); }
+.brf-nav a { display: block; padding: 16px 0; border-bottom: 1px solid var(--brf-hair); color: inherit; text-decoration: none; font-family: var(--brf-title); font-size: 14px; line-height: 1.5; }
+.brf-nav a span { display: block; color: var(--brf-ink-soft); font-family: var(--brf-body); }
+.brf-nav a:hover { text-decoration: underline; text-decoration-color: var(--brf-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.brf-nav a:focus-visible { outline: 3px solid var(--brf-ink); outline-offset: 2px; }
+.brf-nav .all { font-family: var(--brf-body); color: var(--brf-ink-soft); }
+
+@media (min-width: 600px) {
+  :root { --brf-gutter: 28px; }
+  .brf-wrap { padding-top: 64px; padding-bottom: 96px; }
+  .brf-wrap h1 { font-size: 44px; }
+  .brf-row { grid-template-columns: 72px minmax(0, 1fr); }
+}

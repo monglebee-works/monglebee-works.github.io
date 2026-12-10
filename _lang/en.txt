@@ -3371,3 +3371,6 @@ The items are a general list put together by Monglebee Works. Battery cycles fol
 
 ## diskone/dead-pixel.web
 Works in your browser
+
+## briefing.menu
+<a href="/briefing/" data-sec="briefing">Briefing (Korean)</a>

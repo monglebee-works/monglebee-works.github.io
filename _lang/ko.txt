@@ -3316,3 +3316,24 @@ https://support.apple.com/ko-kr/102888
 
 ## diskone/dead-pixel.web
 웹에서 바로
+
+## briefing.menu
+<a href="/briefing/" data-sec="briefing">몽글브리핑</a>
+
+## briefing.h1
+몽글브리핑
+
+## briefing.lead
+며칠 동안 쌓인 AI·테크·생활 소식을 한 묶음으로 엮어, 그래서 내 생활에 무슨 뜻인지 천천히 풀어 드려요.
+
+## briefing.prev
+이전 호
+
+## briefing.next
+다음 호
+
+## briefing.all
+몽글브리핑 목록
+
+## briefing.navlabel
+몽글브리핑 이동
