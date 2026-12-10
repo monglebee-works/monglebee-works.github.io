@@ -848,6 +848,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-late-snack",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/late-snack/",
+   "pic": "/img/play-late-snack.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "야식 참기 타이머 첫 화면",
+    "en": "Late-Night Snack Hold-Out Timer start screen"
+   },
+   "name": {
+    "ko": "야식 참기 타이머",
+    "en": "Late-Night Snack Hold-Out Timer"
+   },
+   "one": {
+    "ko": "「참기 시작」을 누르고 야식을 버텨요. 버틴 시간이 상상 치킨 조각으로 쌓여요. 농담이에요.",
+    "en": "Press start and resist the late-night snack. The time piles up as imaginary chicken pieces. A joke."
+   },
+   "get": {
+    "url": "/play/late-snack/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

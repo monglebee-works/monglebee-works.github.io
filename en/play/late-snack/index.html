@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>Late-Night Snack Hold-Out Timer · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, Late-Night Snack Hold-Out Timer">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.col-a,.col-b{display:contents}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:14px 0;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:2px}
+.btn-go,.btn-stop,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:10px;cursor:pointer;touch-action:manipulation;color:var(--night-2);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
+.btn-stop{background:var(--sky);box-shadow:0 4px 0 var(--night-2)}
+.btn-share[hidden]{display:none}
+.btn-share{background:var(--pink);box-shadow:0 3px 0 var(--night-2);width:100%;margin-top:12px}
+.btn-go:disabled,.btn-stop:disabled{opacity:.5;cursor:default;box-shadow:none}
+:is(.btn-go,.btn-stop,.btn-share):focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.msg{min-height:22px;margin:6px 0 4px;font-size:14px;line-height:1.5;color:var(--honey)}
+/* 치킨 상자 모양 기록 칸: 화면 값과 공유 카드가 같은 값(view)을 읽는다 */
+.box{position:relative;margin:16px 0 0;border:2px solid var(--tin);background:var(--night-2);padding:14px 16px;box-shadow:6px 6px 0 var(--honey);text-align:center}
+.box-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:var(--pink);color:var(--night-2);font:800 15px/1.4 var(--font-body);padding:3px 12px}
+.corner{font-size:14px;color:var(--tin)}
+.box-label{margin:12px 0 2px;font-size:14px;color:var(--pink)}
+.timer{font:400 clamp(34px,11vw,52px)/1.2 var(--font-pixel);color:var(--honey);font-variant-numeric:tabular-nums}
+.bites{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px;margin:10px 0 4px}
+.bites img{width:36px;height:36px;image-rendering:pixelated}
+.bites .more{align-self:center;font-size:14px;color:var(--tin)}
+.pieces{font:800 clamp(24px,7vw,30px)/1.3 var(--font-display);color:var(--paper);margin:2px 0}
+.rule{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--tin)}
+.best{margin:10px 0 0;font-size:14px;color:var(--tin)}
+.note{font-size:14px;line-height:1.55;color:var(--tin);margin:10px 0 0}
+.saved{min-height:22px;margin:6px 0 0;font-size:14px;color:var(--honey)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 1024px 이상: 왼쪽에 소개·단추·안내, 오른쪽에 치킨 상자 기록 칸·카드 저장. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
+@media(min-width:1024px){
+ body.toy-wide.toy-page{display:flex;flex-direction:column}
+ body.toy-wide .site-foot{margin-top:auto}
+ body.toy-wide .shell{padding-top:28px;align-items:stretch}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;min-width:0;justify-content:center}
+ body.toy-wide.toy-page .shell>.top{grid-column:1/-1;justify-content:flex-end}
+ body.toy-wide .col-a{grid-column:1;grid-row:2}
+ body.toy-wide .col-b{grid-column:2;grid-row:2/4}
+ body.toy-wide .shell>.fun{grid-column:1;grid-row:3;margin:18px 0 0}
+ body.toy-wide .eyebrow{margin-top:0}
+ body.toy-wide .title{font-size:clamp(34px,3.4vw,44px)}
+ body.toy-wide .intro{font-size:17px;margin-bottom:16px}
+ body.toy-wide .col-b .box{margin-top:0;padding:26px 28px 22px}
+ body.toy-wide .badge{font-size:16px}
+ body.toy-wide .corner,body.toy-wide .box-label,body.toy-wide .rule,body.toy-wide .best{font-size:15px}
+ body.toy-wide .timer{font-size:clamp(48px,5vw,64px)}
+ body.toy-wide .bites img{width:44px;height:44px}
+ body.toy-wide .pieces{font-size:clamp(28px,2.9vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){.btn-go:active:not(:disabled){transform:none}}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/late-snack/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/late-snack/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/late-snack/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/late-snack/">
+<meta name="description" content="Late-Night Snack Hold-Out Timer - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Late-Night Snack Hold-Out Timer · Monglebee Playground">
+<meta property="og:description" content="Late-Night Snack Hold-Out Timer - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/late-snack/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-late-snack-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-late-snack-en.png">
+</head><body class="toy-page toy-wide">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Late-Night Snack Hold-Out Timer</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="col-a">
+<p class="eyebrow" data-ko="배고픈 밤의 장난감" data-en="A TOY FOR HUNGRY NIGHTS">A TOY FOR HUNGRY NIGHTS</p>
+<h1 class="title" data-ko="야식 참기 타이머" data-en="Late-Night Snack Hold-Out Timer">Late-Night Snack Hold-Out Timer</h1>
+<p class="intro" data-ko="「참기 시작」을 누르고 야식을 버텨 보세요. 버틴 시간이 쌓일수록 상상 치킨 조각도 하나씩 쌓여요. 끝내면 픽셀 카드로 저장하고 공유할 수 있어요." data-en="Press “Start holding out” and resist that late-night snack. The longer you last, the more imaginary chicken pieces pile up. When you finish, save and share a pixel card.">Press “Start holding out” and resist that late-night snack. The longer you last, the more imaginary chicken pieces pile up. When you finish, save and share a pixel card.</p>
+<div class="row"><button class="btn-go" id="go" type="button" data-ko="참기 시작" data-en="Start holding out">Start holding out</button><button class="btn-stop" id="stop" type="button" data-ko="참기 끝" data-en="Finish" disabled>Finish</button></div>
+<p class="msg" id="msg" role="status"></p>
+</div>
+<div class="col-b">
+<section class="box" aria-label="참은 기록 미리보기">
+<div class="box-top"><span class="badge" id="badge"></span><span class="corner" id="corner"></span></div>
+<p class="box-label" id="label"></p>
+<div class="timer" id="timer">00:00:00</div>
+<div class="bites" id="bites" aria-hidden="true"></div>
+<p class="pieces" id="pieces"></p>
+<p class="rule" id="rule"></p>
+<p class="best" id="best"></p>
+</section>
+<button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card" hidden>Save or share my card</button>
+<p class="saved" id="saved" role="status"></p>
+<p class="note" data-ko="시작한 시각과 최고 기록은 이 기기 브라우저에만 남고 어디로도 보내지 않아요. 화면을 닫았다 열어도 이어서 재요." data-en="The start time and your best record stay in this browser only and are never sent anywhere. Close the screen and come back, and it keeps counting.">The start time and your best record stay in this browser only and are never sent anywhere. Close the screen and come back, and it keeps counting.</p>
+<p class="sr" id="say" role="status"></p>
+</div>
+<div class="fun" role="note"><strong data-ko="「농담」이에요 (상상 치킨 조각)" data-en="A joke (imaginary chicken pieces)">A joke (imaginary chicken pieces)</strong><span data-ko="그냥 웃자고 세는 숫자예요. 정해 둔 시간마다 상상 조각 하나로 칠 뿐, 몸이나 건강과는 아무 상관이 없어요." data-en="Just numbers for a laugh. One imaginary piece for each fixed stretch of time, nothing to do with your body or health.">Just numbers for a laugh. One imaginary piece for each fixed stretch of time, nothing to do with your body or health.</span></div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">Monglebee Works Playground</span> · <a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 야식 참기 타이머: 시작한 시각(밀리초)만 이 기기 브라우저에 저장해 화면을 닫았다 열어도 이어서 잰다. 서버로 보내지 않고 주소에도 싣지 않는다. 언어는 주소로만(/en/ 이면 영어).
+// 치킨 조각 = 버틴 시간 ÷ PIECE_MIN 분(내림). 농담이라 몸·건강 이야기는 하지 않는다. 규칙을 바꾸려면 PIECE_MIN 한 곳만 고치면 화면·카드·규칙 글이 같이 바뀐다.
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const en = location.pathname.startsWith('/en/');
+  const KEY = 'monglebee-late-snack-v1';
+  const PIECE_MIN = 20;                     // 몇 분마다 상상 치킨 한 조각으로 칠지
+  const MAX_SEC = 24 * 3600 - 1;            // shortcut: 하루를 넘기면 거기서 끊는다, 며칠짜리 기록이 필요해지면 늘린다
+  const SHOW = 10;                          // 화면·카드에 그림으로 보이는 조각 수(넘으면 「+n」)
+  const T = en ? {
+    title: 'Late-Night Snack Hold-Out Timer', badge: 'JOKE', corner: 'Night Stationery · a joke', label: 'Time you held out the late snack',
+    pieces: n => `${n} chicken piece${n === 1 ? '' : 's'} held out`, rule: `One imaginary chicken piece every ${PIECE_MIN} minutes · a joke`,
+    idle: 'Press the start button when the late-night hunger hits.', run: 'Holding out. The time keeps counting even with the screen off.', end: s => `Finished · ${s}`,
+    go: 'Start holding out', again: 'Start again', running: 'Holding out…',
+    best: (s, n) => s ? `Best · ${s} · ${n} piece${n === 1 ? '' : 's'}` : 'No record yet', sub: (s, n) => `${n} imaginary piece${n === 1 ? '' : 's'} in ${s}`,
+    more: n => `+${n} more`, saved: 'Card saved.', shared: 'Share sheet opened.', closed: 'Share closed.', fail: 'Could not make the card. Please try again.', share: 'Late-Night Snack Hold-Out Timer', date: 'en-US'
+  } : {
+    title: '야식 참기 타이머', badge: '농담', corner: '밤의 문방구 · 장난', label: '야식을 참은 시간',
+    pieces: n => `참은 치킨 ${n}조각`, rule: `${PIECE_MIN}분마다 상상 치킨 한 조각 · 농담이에요`,
+    idle: '야식이 당기는 밤이면 시작을 눌러요.', run: '참는 중이에요. 화면을 꺼도 시간은 흘러요.', end: s => `참기 끝 · ${s}`,
+    go: '참기 시작', again: '다시 시작', running: '참는 중…',
+    best: (s, n) => s ? `최고 기록 · ${s} · ${n}조각` : '아직 기록이 없어요', sub: (s, n) => `${s} 동안 상상 치킨 ${n}조각`,
+    more: n => `+${n}`, saved: '카드를 저장했어요.', shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', fail: '카드를 만들지 못했어요. 다시 눌러 주세요.', share: '야식 참기 타이머', date: 'ko-KR'
+  };
+  const go = $('#go'), stop = $('#stop'), share = $('#share'), canvas = $('#cardCanvas');
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = n => `${pad(Math.floor(n / 3600))}:${pad(Math.floor(n % 3600 / 60))}:${pad(n % 60)}`;
+  const piecesOf = n => Math.floor(n / (PIECE_MIN * 60));
+  let rec = { start: 0, best: 0 }, finished = null, tick = 0;     // finished: 방금 끝낸 기록(초), 없으면 null
+  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Number.isFinite(o.start) && o.start > 0) rec.start = o.start; if (Number.isFinite(o.best) && o.best > 0) rec.best = Math.min(o.best, MAX_SEC); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch {} };
+  const running = () => rec.start > 0;
+  const secs = () => finished !== null ? finished : running() ? Math.min(MAX_SEC, Math.max(0, Math.floor((Date.now() - rec.start) / 1000))) : 0;
+  const dateText = () => new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+  // 화면과 카드가 같이 읽는 값 한 곳
+  const view = () => { const s = secs(), n = piecesOf(s); return { s, n, time: fmt(s), pieces: T.pieces(n), sub: T.sub(fmt(s), n) }; };
+
+  function render() {
+    const v = view(), icon = '<img src="/img/px/play-late-snack.svg" alt="" width="16" height="16">';
+    $('#badge').textContent = T.badge; $('#corner').textContent = T.corner; $('#label').textContent = T.label;
+    $('#timer').textContent = v.time; $('#pieces').textContent = v.pieces; $('#rule').textContent = T.rule;
+    $('#bites').innerHTML = icon.repeat(Math.min(v.n, SHOW)) + (v.n > SHOW ? `<span class="more">${T.more(v.n - SHOW)}</span>` : '');
+    $('#best').textContent = T.best(rec.best ? fmt(rec.best) : '', piecesOf(rec.best));
+    go.textContent = running() ? T.running : finished !== null ? T.again : T.go; go.disabled = running(); stop.disabled = !running();
+    $('#msg').textContent = running() ? T.run : finished !== null ? T.end(v.time) : T.idle;
+    share.hidden = finished === null;
+    if (finished !== null) paint();
+  }
+  // 공유 카드: toy-card.js 틀 위에 치킨 상자 칸(o.inner). 화면 상자와 같은 값(view)을 그대로 옮긴다.
+  function boxCard(c, g, o) {
+    const { X, R, top, bottom, col, fit, lines, disp, body, pix, imgs, accent } = g, w = R - X, h = bottom - top, b = o.box;
+    c.fillStyle = col(accent); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('tin'); c.fillRect(X, top, w, h); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, h - 16);
+    const L = X + 36, Rr = R - 36;
+    c.textAlign = 'left'; c.font = body(39); const bw = c.measureText(b.badge).width + 36;   // 「농담」 표시와 구석 글
+    c.fillStyle = col('pink'); c.fillRect(L, top + 30, bw, 54); c.fillStyle = col('night-2'); c.fillText(b.badge, L + 18, top + 69);
+    c.textAlign = 'right'; c.fillStyle = col('tin'); c.fillText(b.corner, Rr, top + 69);
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(39); c.fillText(b.label, 540, top + 130);
+    const k = h / 520, ty = top + 130 + Math.round(120 * k);
+    c.fillStyle = col('honey'); const [ts, tl] = fit(c, b.time, pix, 120, 60, w - 80, 1); c.font = pix(ts); c.fillText(tl[0], 540, ty);
+    const n = Math.min(b.n, b.show), sz = 72, gap = 8, rowW = n * sz + Math.max(0, n - 1) * gap, ry = ty + Math.round(40 * k);   // 조각 그림 줄
+    if (imgs.icon) { c.imageSmoothingEnabled = false; for (let i = 0; i < n; i++) c.drawImage(imgs.icon, 540 - rowW / 2 + i * (sz + gap), ry, sz, sz); }
+    if (b.n > b.show) { c.fillStyle = col('tin'); c.font = body(39); c.fillText(b.more, 540, ry + sz + 40); }
+    c.fillStyle = col('paper'); const py = bottom - 118 * Math.min(1, k + .2); const [ps, pl] = fit(c, b.pieces, disp, 64, 40, w - 80, 1); c.font = disp(ps); c.fillText(pl[0], 540, py);
+    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(39); lines(c, b.rule, w - 72).slice(0, 1).forEach(t => c.fillText(t, 540, bottom - 40));
+  }
+  const cardOpts = () => {
+    const v = view(), box = { badge: T.badge, corner: T.corner, label: T.label, time: v.time, n: v.n, show: SHOW, more: T.more(v.n - SHOW), pieces: v.pieces, rule: T.rule };
+    return { inner: boxCard, box, en, title: T.title, kicker: T.label, value: v.time, sub: v.sub, url: 'monglebee-works.github.io/en/play/late-snack/', date: dateText(), txt: v.time + v.pieces + T.rule + T.more(99) };
+  };
+  const paint = () => mgCard.ready.then(() => mgCard.draw(canvas, cardOpts()));
+
+  function begin() { if (running()) return; finished = null; rec.start = Date.now(); save(); clearInterval(tick); tick = setInterval(live, 500); render(); }
+  function end() {
+    if (!running()) return;
+    finished = secs(); rec.start = 0; clearInterval(tick);
+    if (finished > rec.best) rec.best = finished;
+    save(); render(); $('#say').textContent = ''; requestAnimationFrame(() => { $('#say').textContent = T.end(fmt(finished)) + ' · ' + T.pieces(piecesOf(finished)); });
+  }
+  function live() { if (!running()) return; const v = view(); $('#timer').textContent = v.time; if ($('#pieces').textContent !== v.pieces) render(); if (v.s >= MAX_SEC) end(); }
+  go.addEventListener('click', begin); stop.addEventListener('click', end);
+
+  share.addEventListener('click', async () => {
+    if (finished === null) return;
+    await mgCard.ready; await mgCard.draw(canvas, cardOpts());
+    canvas.toBlob(async blob => {
+      if (!blob) { $('#saved').textContent = T.fail; return; }
+      const file = new File([blob], 'monglebee-late-snack.png', { type: 'image/png' });
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.shared; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.closed; return; } }   // 아이폰 사파리는 공유 시트로 저장
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-late-snack.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.saved;
+    }, 'image/png');
+  });
+  document.documentElement.lang = en ? 'en' : 'ko';
+  $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
+  if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
+  if (running()) { if (secs() >= MAX_SEC) end(); else tick = setInterval(live, 500); }
+  render();
+})();
+</script>
+</body>
+</html>

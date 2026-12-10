@@ -2906,3 +2906,5 @@ https://monglebee-works.github.io/img/og/diskone-battery-life.png
 
 ## diskone/ssd-life.batlink
 <a href="/diskone/battery-life/">맥북이라면 배터리 수명 계산기도 있어요</a>
+## play.029
+<span class="toy-icon"><img class="px" src="/img/px/play-late-snack.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>야식 참기 타이머</strong><span class="toy-say">「참기 시작」을 누르고 야식을 버텨요. 버틴 시간이 상상 치킨 조각으로 쌓여 픽셀 카드가 돼요. 농담이에요.</span></span>

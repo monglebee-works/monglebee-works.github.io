@@ -2958,3 +2958,8 @@ https://monglebee-works.github.io/img/og/diskone-battery-life-en.png
 
 ## diskone/ssd-life.batlink
 <a href="/diskone/battery-life/">On a MacBook? There is a battery life calculator too</a>
+## play.029
+<span class="toy-icon"><img class="px" src="/img/px/play-late-snack.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Late-Night Snack Hold-Out Timer</strong><span class="toy-say">Press start and resist the late-night snack. The time piles up as imaginary chicken pieces on a pixel card. A joke.</span></span>
+
+## toys.late-snack
+Late-Night Snack Hold-Out Timer
