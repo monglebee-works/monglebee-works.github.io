@@ -86,6 +86,7 @@
     // ① 기기 공유창: 그림 + 결과 글 + 결과 주소. 안 되면 링크 복사.
     share.addEventListener('click', async e => {
       e.stopImmediatePropagation(); e.preventDefault();
+      window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug});
       const blob = await blobOf(); if (!blob) return;
       const T = TXT[lang()], url = resultUrl(), text = `${shareText()}\n${url}`;   // 파일과 같이 보내면 주소가 빠지는 곳이 있어 글에도 넣는다
       const file = new File([blob], `monglebee-${slug}.png`, { type: 'image/png' });
@@ -98,13 +99,15 @@
       }
       note.textContent = (await copy(url)) ? T.copied : T.copyFail + url;
     }, true);
-    q('copy').addEventListener('click', async () => { const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
+    q('copy').addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',toy:slug}); const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
     q('save').addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('result_share',{method:'save',toy:slug});
       const blob = await blobOf(); if (!blob) return;
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `monglebee-${slug}.png`; document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000); note.textContent = TXT[lang()].saved;
     });
-    q('invite').addEventListener('click', async () => {   // 결과가 아니라 시작 주소(받은 친구가 처음부터 해 봄)
+    q('invite').addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('result_share',{method:'invite',toy:slug});   // 결과가 아니라 시작 주소(받은 친구가 처음부터 해 봄)
       const T = TXT[lang()], url = startUrl(), text = `${T.inv(toyName())}\n${url}`;
       if (navigator.share) { try { await navigator.share({ title: toyName(), text, url }); note.textContent = T.shared; return; } catch (err) { if (err && err.name === 'AbortError') { note.textContent = T.closed; return; } } }
       note.textContent = (await copy(url)) ? T.copied : T.copyFail + url;

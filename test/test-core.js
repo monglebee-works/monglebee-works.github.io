@@ -38,6 +38,7 @@
     const blobOf = async () => { await mgCard.ready; await o.draw(); return toBlob(o.canvas); };
     const start = () => (o.invite ? o.invite() : home() + '?rec=invite');
     sb.addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('result_share',{method:'device',test:slug});
       const blob = await blobOf(); if (!blob) return;
       const url = o.url(), text = `${o.text()}\n${url}`;   // 파일과 같이 보내면 주소가 빠지는 곳이 있어 글에도 넣는다
       const file = new File([blob], `${o.file}.png`, { type: 'image/png' });
@@ -50,14 +51,16 @@
       }
       note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url;
     });
-    cb.addEventListener('click', async () => { const url = o.url(); note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url; });
+    cb.addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',test:slug}); const url = o.url(); note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url; });
     vb.addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('result_share',{method:'save',test:slug});
       const blob = await blobOf(); if (!blob) return;
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${o.file}.png`; document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000); note.textContent = TXT.saved;
     });
     // 친구에게 테스트 보내기: 결과가 아니라 시작 주소를 보낸다(받은 친구가 처음부터 해 봄)
     ib.addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('result_share',{method:'invite',test:slug});
       const url = start(), text = `${o.inviteText ? o.inviteText() : o.title}\n${url}`;
       if (navigator.share) { try { await navigator.share({ title: o.title, text, url }); note.textContent = TXT.shared; return; } catch (e) { if (e && e.name === 'AbortError') { note.textContent = TXT.closed; return; } } }
       note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url;

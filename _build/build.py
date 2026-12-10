@@ -19,6 +19,14 @@ from extract import read_lang  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 
+GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
+
+
+def gtm(s):
+    """<head> 바로 뒤에 구글 태그를 한 번만 끼운다(이미 있으면 그대로)."""
+    return s if "G-Y33WY2ESCS" in s else s.replace("<head>", "<head>\n" + GTM, 1)
+
+
 KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 
@@ -199,7 +207,7 @@ def toy_results(all_langs, names, ko, en, pages):
                     ogtitle=esc(f"{tn}: {nm}"), crumbs=esc(f"{d['play.016']}={pre}/play/, {tn}={pre}/play/{slug}/, {nm}"), toyname=esc(tn), name=esc(nm), line=esc(ln),
                     alt=esc(X["alt"].replace("{n}", nm)), pre=pre, slug=slug, try_=X["try"], others_h=X["others"], others=others, all_=X["all"], home=X["home"])
                 missing = set()
-                s = frame(s, d, missing)
+                s = gtm(frame(s, d, missing))
                 s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
                 s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
                 s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
@@ -236,7 +244,7 @@ def toys(d, en, all_langs, site_pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
         s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
-        s = s.replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
+        s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
         ko_name = re.search(r"<title>(.*?) · ", s).group(1)
         ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)
@@ -359,7 +367,7 @@ def test_results(all_langs, names, ko, en, pages):
                     testname=esc(tn), name=esc(nm), line=re.sub(r"§(.*?)§", r'<span lang="ko">\1</span>', esc(L(r["line"], lang))), alt=esc(d["test/result.alt"].replace("{n}", nm)), more=more, pre=pre, slug=slug,
                     try_=esc(d["test/result.try"]), others_h=esc(d["test/result.others"]), others=others(slug, lang), all_=esc(d["test/result.all"]), home=esc(d["test/common.home"]))
                 missing = set()
-                s = frame(s, d, missing)
+                s = gtm(frame(s, d, missing))
                 s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
                 s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
                 s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
@@ -381,7 +389,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang))
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = frame(s, d, missing)
+    s = gtm(frame(s, d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
     s = localize_links(s, lang, set(pages) | set(TOY_PAGES))

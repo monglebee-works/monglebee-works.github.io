@@ -97,6 +97,9 @@ Contact
 ## common.028
 © 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
 
+## common.041
+We use Google Analytics for visit statistics.
+
 ## common.029
 Skip to content
 
