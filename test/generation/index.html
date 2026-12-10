@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세대 번역기 · MZ어 급식체 어르신 카톡체 · 몽글비 테스트</title>
+<meta name="description" content="한 문장을 MZ어·급식체·어르신 카톡체 세 말투로 한 번에 바꿔 줘요. AI 없이 말투별 사전 100여 개와 말끝 규칙만 써서 이 기기 안에서 바꿔요.">
+<link rel="canonical" href="https://monglebee-works.github.io/test/generation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="세대 번역기 · MZ어 급식체 어르신 카톡체 · 몽글비 테스트">
+<meta property="og:description" content="한 문장을 MZ어·급식체·어르신 카톡체 세 말투로 한 번에 바꿔 줘요. AI 없이 말투별 사전 100여 개와 말끝 규칙만 써서 이 기기 안에서 바꿔요.">
+<meta property="og:url" content="https://monglebee-works.github.io/test/generation/">
+<meta property="og:image" content="https://monglebee-works.github.io/test/generation/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/test/generation/og.png">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="테스트=/test/, 세대 번역기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+<script src="/test/generation/dict.js"></script>
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/generation/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/generation/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/generation/">
+</head>
+<body class="toy-page test-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/test/generation/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/test/generation/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/test/">테스트</a></li><li aria-current="page">세대 번역기</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">번역기 · 세대 놀이</p>
+<h1 class="title">세대 번역기</h1>
+<p class="intro">한 문장을 적으면 MZ어, 급식체, 어르신 카톡체 세 가지 말투로 한꺼번에 바꿔 줘요. 가족 단톡에도 친구 단톡에도 붙여 보세요.</p>
+<div class="fun"><strong>말투는 정답게, 놀리지 않아요</strong><span>AI를 쓰지 않고 말투별 사전 100여 개와 말끝 규칙으로만 바꿔요. 입력은 100자까지, 어디로도 보내지 않아요. 한국어 문장 전용이에요.</span></div>
+<form id="f" novalidate>
+<label class="fld"><span>바꿀 말 (100자까지)</span><textarea class="in" id="src" maxlength="100" rows="3" lang="ko" autocomplete="off"></textarea></label>
+<p class="counter" id="cnt" aria-live="off">0 / 100</p>
+<p class="qno">예시 문장</p>
+<div class="chips" id="chips"></div>
+<button class="btn-main" id="go" type="submit">세 말투로 바꾸기</button>
+<p class="sharenote" id="err" role="alert"></p>
+</form>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="note" id="orig"></p><div id="bubbles"></div><p class="sharenote" id="copyNote"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">다른 테스트·번역기 보기</a> · <a href="/">몽글비제작소 홈</a></p>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0, G = window.MG_GEN;
+  const SAMPLES = [["thanks", "오늘 정말 고마워", "Thank you so much today"], ["movie", "이 영화 진짜 재미있다", "This movie is really fun"], ["tired", "오늘 너무 피곤해요", "I am so tired today"], ["promise", "내일 약속 잊지 마", "Do not forget tomorrow’s plan"]];
+  const T = {
+    ko: { title: '세대 번역기', kick: '세 말투 번역 결과', l1: '원래 말', names: ['MZ어', '급식체', '어르신 카톡체'], empty: '바꿀 말을 적어 주세요.', copy: '복사', copied: '복사했어요.', ckick: '밤의 문방구 · 말풍선',
+      share: o => `내 말을 세 말투로 바꿨더니 MZ어는 「${o}」래. 너도 해 볼래?`, inv: '세대 번역기 해 봐. 한 문장이 세 말투로 나와!', aria: o => `결과 카드: ${o}` },
+    en: { title: 'Generation Translator', kick: 'THREE-VOICE RESULT', l1: 'Original', names: ['MZ slang', 'School-lunch slang', 'Older-generation chat'], empty: 'Please type a sentence.', copy: 'Copy', copied: 'Copied.', ckick: 'Night Stationery · speech bubbles',
+      share: o => `My sentence in MZ slang: “${o}”. Want to try yours?`, inv: 'Try the Generation Translator. One sentence, three voices!', aria: o => `Result card: ${o}` }
+  }[en ? 'en' : 'ko'];
+  const COL = ['pink', 'sky', 'mint'];
+  let st = null; const canvas = $('#cardCanvas'), src = $('#src');
+  $('#chips').innerHTML = SAMPLES.map(s => `<button class="chip" type="button" lang="ko">${s[1]}</button>`).join('');
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; src.value = b.textContent; cnt(); run(); });
+  const cnt = () => { $('#cnt').textContent = `${[...src.value].length} / 100`; };
+  src.addEventListener('input', cnt);
+  // 카드 안쪽: 맨 위 원래 말 한 줄, 아래 세 칸 말풍선(말투 이름 + 번역, 넘치면 …)
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, p = o.p, w = R - X, ix = X + 30, iw = w - 60;
+    c.fillStyle = col('night-2'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, 4); c.fillRect(X, bottom - 4, w, 4);
+    c.textAlign = 'left'; c.fillStyle = col('tin'); c.font = body(34); let t0 = `${p.l1}: ${p.src}`; while (t0.length > 4 && c.measureText(t0).width > iw) t0 = t0.slice(0, -2) + '…'; c.fillText(t0, ix, top + 52);
+    const bh = Math.floor((bottom - top - 80) / 3) - 8;
+    p.out.forEach((txt, i) => {
+      const y = top + 74 + i * (bh + 8); c.fillStyle = col(COL[i]); c.fillRect(ix + 8, y + 8, iw, bh); c.fillStyle = col('paper'); c.fillRect(ix, y, iw, bh);
+      c.fillStyle = col('night-3'); c.font = body(30); c.fillText(p.names[i], ix + 18, y + 38);
+      c.fillStyle = col('night-2'); const room = bh - 56; let [s, l] = fit(c, txt, disp, 38, 28, iw - 36, 0, room); const cap = Math.max(1, Math.floor(room / (s * 1.25)));
+      if (l.length > cap) { l = l.slice(0, cap); l[cap - 1] = l[cap - 1].replace(/.$/, '') + '…'; }
+      c.font = disp(s); l.forEach((tt, k) => c.fillText(tt, ix + 18, y + 38 + 8 + s + k * s * 1.25));
+    });
+  }
+  const cardOpts = () => ({ inner, en, title: T.title, kicker: T.ckick, value: '', url: mgTest.shortUrl(), date: mgTest.date(), p: { l1: T.l1, src: st.src, out: st.out, names: T.names } });
+  const draw = () => { const o = cardOpts(); window.__card = { src: st.src, mz: st.out[0], geup: st.out[1], senior: st.out[2] }; return mgCard.draw(canvas, o); };
+  function run() {
+    const s = src.value.trim(); $('#err').textContent = ''; if (!s) { $('#err').textContent = T.empty; return; }
+    st = { src: s.slice(0, 100), out: G.VOICES.map(v => G.translate(s, v)) };
+    $('#kick').textContent = T.kick; $('#orig').textContent = `${T.l1}: ${st.src}`;
+    $('#bubbles').innerHTML = st.out.map((o, i) => `<div class="bub"><p class="bn">${T.names[i]}</p><p class="mid" id="o${i}" lang="ko">${o.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p><button class="btn-sub cp" type="button" data-i="${i}">${T.names[i]} ${T.copy}</button></div>`).join('');
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(st.out[0])); draw();
+  }
+  $('#bubbles').addEventListener('click', async e => { const b = e.target.closest('.cp'); if (!b) return; $('#copyNote').textContent = (await mgTest.copy(st.out[+b.dataset.i])) ? T.copied : st.out[+b.dataset.i]; });
+  $('#f').addEventListener('submit', e => { e.preventDefault(); run(); $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  function again() { st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; src.value = ''; cnt(); src.focus(); }
+  const rkey = () => (SAMPLES.find(s => s[1] === st.src) || SAMPLES[0])[0];   // 문장은 무한해서 예시 문장 4개 단위로 결과 주소를 둔다
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-generation', title: T.title, again, text: () => T.share(st.out[0]), url: () => mgTest.resultUrl(rkey()), inviteText: () => T.inv });
+  cnt(); mgCard.ready.then(() => { if (st) draw(); });
+})();
+</script>
+</body>
+</html>

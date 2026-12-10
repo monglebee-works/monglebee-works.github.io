@@ -46,6 +46,8 @@ def needed():
     src += (ROOT / "test" / "test-card.js").read_text(encoding="utf-8")   # 테스트·번역기 카드
     for p in sorted(ROOT.glob("play/*/index.html")) + sorted(ROOT.glob("test/*/index.html")):
         src += "".join(re.findall(r"<script>(.*?)</script>", p.read_text(encoding="utf-8"), re.S))
+    for d in sorted(ROOT.glob("test/*/dict.js")):   # 번역기 사전 글자도 카드에 나온다
+        src += d.read_text(encoding="utf-8")
     src = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("//"))  # 주석 줄은 카드에 안 나온다
     text = "".join("".join(m) for m in re.findall(r"'([^'\n]*)'|\"([^\"\n]*)\"|`([^`]*)`", src))
     text = re.sub(r"\$\{[^}]*\}", "", text)  # 글 틀 안 계산식은 글자가 아니다

@@ -50,7 +50,7 @@ for (const lang of ['ko', 'en']) {
   log(`[${lang}] 기기 공유창(파일 포함): ${ok1 ? 'O' : 'X'} ${JSON.stringify(sh)}`); if (!ok1) bad++;
   // (2) navigator.share 없음 → 링크 복사
   await page.evaluate(() => { delete navigator.share; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
-  await page.click('#shareBtn'); await page.waitForTimeout(500);
+  await page.click('#shareBtn'); await page.waitForFunction(() => /복사했어요|Copied|복사가 안|Could not/.test(document.querySelector('#shareNote').textContent), null, { timeout: 8000 }).catch(() => {});
   const note = await page.textContent('#shareNote'), clip = await page.evaluate(() => navigator.clipboard.readText());
   const ok2 = /복사했어요|Copied/.test(note) && /^https:\/\/monglebee-works\.github\.io\//.test(clip);
   log(`[${lang}] 공유창 없을 때 링크 복사: ${ok2 ? 'O' : 'X'} (「${note}」, 복사된 주소 ${clip.slice(0, 90)})`); if (!ok2) bad++;

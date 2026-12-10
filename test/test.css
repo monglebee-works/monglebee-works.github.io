@@ -63,3 +63,12 @@
 .test-page .as-link { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 12px; }
 .test-page .resultpage { margin-bottom: 20px; }
 @media (min-width: 1024px) { .test-page .resultpage { width: min(100%, 760px); } .test-page .resultpage .others { grid-template-columns: repeat(3, 1fr); } .test-page .resultpage .others .toy-say { display: none; } }
+.test-page .bub { margin: 0 0 12px; padding: 10px 12px; background: var(--night-2); border: 2px solid var(--night-3); }
+.test-page .bub .bn { font: 14px var(--font-pixel); color: var(--honey); margin: 0 0 4px; }
+.test-page .bub .mid { margin: 0 0 8px; }
+.test-page .bub .cp { margin: 0; min-height: 44px; }
+.test-page .result .out { font-size: 18px; }
+/* 아침 인사 카드(어르신용): 글씨는 크게, 단추는 적게 */
+.test-page .bigh { font: 800 22px/1.35 var(--font-display); color: var(--paper); margin: 14px 0 8px; }
+.test-page .bigchips .chip { min-height: 56px; min-width: 104px; font-size: 20px; padding: 10px 16px; }
+.test-page .greetbox { font: 800 24px/1.5 var(--font-display); color: var(--honey); background: var(--night-2); border: 2px solid var(--night-3); padding: 14px 16px; margin: 0 0 12px; min-height: 120px; }

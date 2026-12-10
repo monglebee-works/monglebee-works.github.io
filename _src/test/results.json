@@ -692,5 +692,243 @@
     "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
    }
   }
+ ],
+ "generation": [
+  {
+   "key": "thanks",
+   "name": {
+    "ko": "오늘 정말 고마워",
+    "en": "Thank you so much today"
+   },
+   "line": {
+    "ko": "MZ어로 바꾸면: 오늘 레알 ㄱㅅ ㅇㅈ",
+    "en": "In MZ slang: §오늘 레알 ㄱㅅ ㅇㅈ§"
+   },
+   "desc": {
+    "ko": "MZ어로 바꾸면: 오늘 레알 ㄱㅅ ㅇㅈ",
+    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+   },
+   "more": {
+    "ko": [
+     "MZ어: 오늘 레알 ㄱㅅ ㅇㅈ",
+     "급식체: 오늘 리얼 고마워용 실화냐?",
+     "어르신 카톡체: 오늘 참 고마워요~ 건강 챙기세요~"
+    ],
+    "en": [
+     "MZ slang: §오늘 레알 ㄱㅅ ㅇㅈ§",
+     "School-lunch slang: §오늘 리얼 고마워용 실화냐?§",
+     "Older-generation chat style: §오늘 참 고마워요~ 건강 챙기세요~§"
+    ]
+   }
+  },
+  {
+   "key": "movie",
+   "name": {
+    "ko": "이 영화 진짜 재미있다",
+    "en": "This movie is really fun"
+   },
+   "line": {
+    "ko": "MZ어로 바꾸면: 이 무비 찐 꿀잼 ㅋㅋ",
+    "en": "In MZ slang: §이 무비 찐 꿀잼 ㅋㅋ§"
+   },
+   "desc": {
+    "ko": "MZ어로 바꾸면: 이 무비 찐 꿀잼 ㅋㅋ",
+    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+   },
+   "more": {
+    "ko": [
+     "MZ어: 이 무비 찐 꿀잼 ㅋㅋ",
+     "급식체: 이 영화 레알 잼남 ㅋㅋㅋ",
+     "어르신 카톡체: 이 영화 정말 재미있네요~^^"
+    ],
+    "en": [
+     "MZ slang: §이 무비 찐 꿀잼 ㅋㅋ§",
+     "School-lunch slang: §이 영화 레알 잼남 ㅋㅋㅋ§",
+     "Older-generation chat style: §이 영화 정말 재미있네요~^^§"
+    ]
+   }
+  },
+  {
+   "key": "tired",
+   "name": {
+    "ko": "오늘 너무 피곤해요",
+    "en": "I am so tired today"
+   },
+   "line": {
+    "ko": "MZ어로 바꾸면: 오늘 넘 방전 ㄹㅇ",
+    "en": "In MZ slang: §오늘 넘 방전 ㄹㅇ§"
+   },
+   "desc": {
+    "ko": "MZ어로 바꾸면: 오늘 넘 방전 ㄹㅇ",
+    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+   },
+   "more": {
+    "ko": [
+     "MZ어: 오늘 넘 방전 ㄹㅇ",
+     "급식체: 오늘 넘나 뻗음 ㅇㅈ?",
+     "어르신 카톡체: 오늘 너무너무 고단해~ 좋은 하루 되세요^^"
+    ],
+    "en": [
+     "MZ slang: §오늘 넘 방전 ㄹㅇ§",
+     "School-lunch slang: §오늘 넘나 뻗음 ㅇㅈ?§",
+     "Older-generation chat style: §오늘 너무너무 고단해~ 좋은 하루 되세요^^§"
+    ]
+   }
+  },
+  {
+   "key": "promise",
+   "name": {
+    "ko": "내일 약속 잊지 마",
+    "en": "Do not forget tomorrow’s plan"
+   },
+   "line": {
+    "ko": "MZ어로 바꾸면: 낼 약속 ㄱ 잊지 마 ㄹㅇ",
+    "en": "In MZ slang: §낼 약속 ㄱ 잊지 마 ㄹㅇ§"
+   },
+   "desc": {
+    "ko": "MZ어로 바꾸면: 낼 약속 ㄱ 잊지 마 ㄹㅇ",
+    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+   },
+   "more": {
+    "ko": [
+     "MZ어: 낼 약속 ㄱ 잊지 마 ㄹㅇ",
+     "급식체: 낼 약속 잊지 마 ㅇㅈ?",
+     "어르신 카톡체: 내일 약속 잊지 마~ 좋은 하루 되세요^^"
+    ],
+    "en": [
+     "MZ slang: §낼 약속 ㄱ 잊지 마 ㄹㅇ§",
+     "School-lunch slang: §낼 약속 잊지 마 ㅇㅈ?§",
+     "Older-generation chat style: §내일 약속 잊지 마~ 좋은 하루 되세요^^§"
+    ]
+   }
+  }
+ ],
+ "morning-card": [
+  {
+   "key": "rose",
+   "name": {
+    "ko": "장미 테두리 아침 인사",
+    "en": "Roses Good Morning Card"
+   },
+   "line": {
+    "ko": "장미 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a roses border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 장미",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Roses",
+     "Choose from 30 greetings."
+    ]
+   }
+  },
+  {
+   "key": "sunflower",
+   "name": {
+    "ko": "해바라기 테두리 아침 인사",
+    "en": "Sunflowers Good Morning Card"
+   },
+   "line": {
+    "ko": "해바라기 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a sunflowers border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 해바라기",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Sunflowers",
+     "Choose from 30 greetings."
+    ]
+   }
+  },
+  {
+   "key": "daisy",
+   "name": {
+    "ko": "데이지 테두리 아침 인사",
+    "en": "Daisies Good Morning Card"
+   },
+   "line": {
+    "ko": "데이지 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a daisies border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 데이지",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Daisies",
+     "Choose from 30 greetings."
+    ]
+   }
+  },
+  {
+   "key": "tulip",
+   "name": {
+    "ko": "튤립 테두리 아침 인사",
+    "en": "Tulips Good Morning Card"
+   },
+   "line": {
+    "ko": "튤립 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a tulips border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 튤립",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Tulips",
+     "Choose from 30 greetings."
+    ]
+   }
+  },
+  {
+   "key": "cherry",
+   "name": {
+    "ko": "벚꽃 테두리 아침 인사",
+    "en": "Cherry blossoms Good Morning Card"
+   },
+   "line": {
+    "ko": "벚꽃 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a cherry blossoms border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 벚꽃",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Cherry blossoms",
+     "Choose from 30 greetings."
+    ]
+   }
+  },
+  {
+   "key": "wild",
+   "name": {
+    "ko": "들꽃 테두리 아침 인사",
+    "en": "Wildflowers Good Morning Card"
+   },
+   "line": {
+    "ko": "들꽃 꽃 테두리에 큰 글씨 아침 인사와 오늘 날짜가 들어가는 카드예요.",
+    "en": "A large-print good morning card with a wildflowers border and today’s date."
+   },
+   "more": {
+    "ko": [
+     "꽃 테두리: 들꽃",
+     "글귀 30가지 가운데 마음에 드는 것을 고를 수 있어요."
+    ],
+    "en": [
+     "Border: Wildflowers",
+     "Choose from 30 greetings."
+    ]
+   }
+  }
  ]
 }

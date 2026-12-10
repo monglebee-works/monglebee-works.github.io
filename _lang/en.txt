@@ -2418,3 +2418,69 @@ Examples
 
 ## test/pangyo.go
 Translate to Pangyo-speak
+
+## test/generation.og
+https://monglebee-works.github.io/en/test/generation/og.png
+
+## test/generation.title
+Generation Translator · Three Chat Voices · Monglebee Tests
+
+## test/generation.desc
+Turn one Korean sentence into three chat voices at once: young-adult slang, school-lunch slang and the warm older-generation style. No AI: word lists of 100+ entries per voice, run on this device.
+
+## test/generation.crumbs
+Tests=/test/, Generation Translator
+
+## test/generation.eyebrow
+TRANSLATOR · GENERATION FUN
+
+## test/generation.h1
+Generation Translator
+
+## test/generation.intro
+Type one sentence and get it back in three voices: MZ slang, school-lunch slang and the warm older-generation chat style. Paste them into a family chat or a friends chat.
+
+## test/generation.funT
+Warm voices, no teasing
+
+## test/generation.funB
+No AI: only word lists of 100+ entries per voice and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+
+## test/generation.label
+Sentence to translate (up to 100 characters)
+
+## test/generation.samples
+Examples
+
+## test/generation.go
+Translate into three voices
+
+## test/morning-card.og
+https://monglebee-works.github.io/en/test/morning-card/og.png
+
+## test/morning-card.title
+Good Morning Card Maker · Monglebee Tests
+
+## test/morning-card.desc
+Pick a flower border and a greeting for a large-print good morning picture with today’s date. Big text, few buttons. Save it and send it to your chat. Free.
+
+## test/morning-card.crumbs
+Tests=/test/, Good Morning Card Maker
+
+## test/morning-card.eyebrow
+GREETING CARD · DATE ADDED AUTOMATICALLY
+
+## test/morning-card.h1
+Good Morning Card Maker
+
+## test/morning-card.intro
+Pick a flower border and press “Another greeting” until you like the words. Today’s date is added for you.
+
+## test/morning-card.borders
+Choose a flower border
+
+## test/morning-card.greet
+Greeting
+
+## test/morning-card.next
+Another greeting

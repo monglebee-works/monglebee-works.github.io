@@ -2366,3 +2366,69 @@ AI를 쓰지 않아요
 
 ## test/pangyo.go
 판교어로 바꾸기
+
+## test/generation.og
+https://monglebee-works.github.io/test/generation/og.png
+
+## test/generation.title
+세대 번역기 · MZ어 급식체 어르신 카톡체 · 몽글비 테스트
+
+## test/generation.desc
+한 문장을 MZ어·급식체·어르신 카톡체 세 말투로 한 번에 바꿔 줘요. AI 없이 말투별 사전 100여 개와 말끝 규칙만 써서 이 기기 안에서 바꿔요.
+
+## test/generation.crumbs
+테스트=/test/, 세대 번역기
+
+## test/generation.eyebrow
+번역기 · 세대 놀이
+
+## test/generation.h1
+세대 번역기
+
+## test/generation.intro
+한 문장을 적으면 MZ어, 급식체, 어르신 카톡체 세 가지 말투로 한꺼번에 바꿔 줘요. 가족 단톡에도 친구 단톡에도 붙여 보세요.
+
+## test/generation.funT
+말투는 정답게, 놀리지 않아요
+
+## test/generation.funB
+AI를 쓰지 않고 말투별 사전 100여 개와 말끝 규칙으로만 바꿔요. 입력은 100자까지, 어디로도 보내지 않아요. 한국어 문장 전용이에요.
+
+## test/generation.label
+바꿀 말 (100자까지)
+
+## test/generation.samples
+예시 문장
+
+## test/generation.go
+세 말투로 바꾸기
+
+## test/morning-card.og
+https://monglebee-works.github.io/test/morning-card/og.png
+
+## test/morning-card.title
+아침 인사 카드 만들기 · 몽글비 테스트
+
+## test/morning-card.desc
+꽃 테두리와 글귀를 고르면 오늘 날짜가 든 큰 글씨 아침 인사 그림이 나와요. 글씨는 크게, 단추는 적게. 저장해서 단톡방에 보내세요. 무료.
+
+## test/morning-card.crumbs
+테스트=/test/, 아침 인사 카드 만들기
+
+## test/morning-card.eyebrow
+인사 카드 · 날짜 자동
+
+## test/morning-card.h1
+아침 인사 카드 만들기
+
+## test/morning-card.intro
+꽃 테두리를 하나 고르고, 글귀가 마음에 들 때까지 「다른 글귀」를 눌러 보세요. 오늘 날짜가 자동으로 들어가요.
+
+## test/morning-card.borders
+꽃 테두리 고르기
+
+## test/morning-card.greet
+글귀
+
+## test/morning-card.next
+다른 글귀

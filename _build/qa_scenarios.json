@@ -185,5 +185,91 @@
     "eq"
    ]
   ]
+ },
+ "generation": {
+  "ko": [
+   {
+    "fill": [
+     "#src",
+     "오늘 정말 고마워. 같이 점심 먹자"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "en": [
+   {
+    "fill": [
+     "#src",
+     "오늘 정말 고마워. 같이 점심 먹자"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "compare": [
+   [
+    "src",
+    "#orig",
+    "has"
+   ],
+   [
+    "mz",
+    "#o0",
+    "eq"
+   ],
+   [
+    "geup",
+    "#o1",
+    "eq"
+   ],
+   [
+    "senior",
+    "#o2",
+    "eq"
+   ]
+  ]
+ },
+ "morning-card": {
+  "ko": [
+   {
+    "click": "#chips button:nth-child(5)"
+   },
+   {
+    "click": "#next",
+    "wait": 200
+   },
+   {
+    "click": "#next",
+    "wait": 600
+   }
+  ],
+  "en": [
+   {
+    "click": "#chips button:nth-child(5)"
+   },
+   {
+    "click": "#next",
+    "wait": 200
+   },
+   {
+    "click": "#next",
+    "wait": 600
+   }
+  ],
+  "compare": [
+   [
+    "greet",
+    "#greetText",
+    "eq"
+   ],
+   [
+    "date",
+    "#dateText",
+    "eq"
+   ]
+  ]
  }
 }

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/generation.title}}</title>
+<meta name="description" content="{{test/generation.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/generation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/generation.title}}">
+<meta property="og:description" content="{{test/generation.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/generation/">
+<meta property="og:image" content="{{test/generation.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/generation.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/generation.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+<script src="/test/generation/dict.js"></script>
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/generation.eyebrow}}</p>
+<h1 class="title">{{test/generation.h1}}</h1>
+<p class="intro">{{test/generation.intro}}</p>
+<div class="fun"><strong>{{test/generation.funT}}</strong><span>{{test/generation.funB}}</span></div>
+<form id="f" novalidate>
+<label class="fld"><span>{{test/generation.label}}</span><textarea class="in" id="src" maxlength="100" rows="3" lang="ko" autocomplete="off"></textarea></label>
+<p class="counter" id="cnt" aria-live="off">0 / 100</p>
+<p class="qno">{{test/generation.samples}}</p>
+<div class="chips" id="chips"></div>
+<button class="btn-main" id="go" type="submit">{{test/generation.go}}</button>
+<p class="sharenote" id="err" role="alert"></p>
+</form>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="note" id="orig"></p><div id="bubbles"></div><p class="sharenote" id="copyNote"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0, G = window.MG_GEN;
+  const SAMPLES = [["thanks", "오늘 정말 고마워", "Thank you so much today"], ["movie", "이 영화 진짜 재미있다", "This movie is really fun"], ["tired", "오늘 너무 피곤해요", "I am so tired today"], ["promise", "내일 약속 잊지 마", "Do not forget tomorrow’s plan"]];
+  const T = {
+    ko: { title: '세대 번역기', kick: '세 말투 번역 결과', l1: '원래 말', names: ['MZ어', '급식체', '어르신 카톡체'], empty: '바꿀 말을 적어 주세요.', copy: '복사', copied: '복사했어요.', ckick: '밤의 문방구 · 말풍선',
+      share: o => `내 말을 세 말투로 바꿨더니 MZ어는 「${o}」래. 너도 해 볼래?`, inv: '세대 번역기 해 봐. 한 문장이 세 말투로 나와!', aria: o => `결과 카드: ${o}` },
+    en: { title: 'Generation Translator', kick: 'THREE-VOICE RESULT', l1: 'Original', names: ['MZ slang', 'School-lunch slang', 'Older-generation chat'], empty: 'Please type a sentence.', copy: 'Copy', copied: 'Copied.', ckick: 'Night Stationery · speech bubbles',
+      share: o => `My sentence in MZ slang: “${o}”. Want to try yours?`, inv: 'Try the Generation Translator. One sentence, three voices!', aria: o => `Result card: ${o}` }
+  }[en ? 'en' : 'ko'];
+  const COL = ['pink', 'sky', 'mint'];
+  let st = null; const canvas = $('#cardCanvas'), src = $('#src');
+  $('#chips').innerHTML = SAMPLES.map(s => `<button class="chip" type="button" lang="ko">${s[1]}</button>`).join('');
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; src.value = b.textContent; cnt(); run(); });
+  const cnt = () => { $('#cnt').textContent = `${[...src.value].length} / 100`; };
+  src.addEventListener('input', cnt);
+  // 카드 안쪽: 맨 위 원래 말 한 줄, 아래 세 칸 말풍선(말투 이름 + 번역, 넘치면 …)
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, p = o.p, w = R - X, ix = X + 30, iw = w - 60;
+    c.fillStyle = col('night-2'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, 4); c.fillRect(X, bottom - 4, w, 4);
+    c.textAlign = 'left'; c.fillStyle = col('tin'); c.font = body(34); let t0 = `${p.l1}: ${p.src}`; while (t0.length > 4 && c.measureText(t0).width > iw) t0 = t0.slice(0, -2) + '…'; c.fillText(t0, ix, top + 52);
+    const bh = Math.floor((bottom - top - 80) / 3) - 8;
+    p.out.forEach((txt, i) => {
+      const y = top + 74 + i * (bh + 8); c.fillStyle = col(COL[i]); c.fillRect(ix + 8, y + 8, iw, bh); c.fillStyle = col('paper'); c.fillRect(ix, y, iw, bh);
+      c.fillStyle = col('night-3'); c.font = body(30); c.fillText(p.names[i], ix + 18, y + 38);
+      c.fillStyle = col('night-2'); const room = bh - 56; let [s, l] = fit(c, txt, disp, 38, 28, iw - 36, 0, room); const cap = Math.max(1, Math.floor(room / (s * 1.25)));
+      if (l.length > cap) { l = l.slice(0, cap); l[cap - 1] = l[cap - 1].replace(/.$/, '') + '…'; }
+      c.font = disp(s); l.forEach((tt, k) => c.fillText(tt, ix + 18, y + 38 + 8 + s + k * s * 1.25));
+    });
+  }
+  const cardOpts = () => ({ inner, en, title: T.title, kicker: T.ckick, value: '', url: mgTest.shortUrl(), date: mgTest.date(), p: { l1: T.l1, src: st.src, out: st.out, names: T.names } });
+  const draw = () => { const o = cardOpts(); window.__card = { src: st.src, mz: st.out[0], geup: st.out[1], senior: st.out[2] }; return mgCard.draw(canvas, o); };
+  function run() {
+    const s = src.value.trim(); $('#err').textContent = ''; if (!s) { $('#err').textContent = T.empty; return; }
+    st = { src: s.slice(0, 100), out: G.VOICES.map(v => G.translate(s, v)) };
+    $('#kick').textContent = T.kick; $('#orig').textContent = `${T.l1}: ${st.src}`;
+    $('#bubbles').innerHTML = st.out.map((o, i) => `<div class="bub"><p class="bn">${T.names[i]}</p><p class="mid" id="o${i}" lang="ko">${o.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p><button class="btn-sub cp" type="button" data-i="${i}">${T.names[i]} ${T.copy}</button></div>`).join('');
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(st.out[0])); draw();
+  }
+  $('#bubbles').addEventListener('click', async e => { const b = e.target.closest('.cp'); if (!b) return; $('#copyNote').textContent = (await mgTest.copy(st.out[+b.dataset.i])) ? T.copied : st.out[+b.dataset.i]; });
+  $('#f').addEventListener('submit', e => { e.preventDefault(); run(); $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  function again() { st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; src.value = ''; cnt(); src.focus(); }
+  const rkey = () => (SAMPLES.find(s => s[1] === st.src) || SAMPLES[0])[0];   // 문장은 무한해서 예시 문장 4개 단위로 결과 주소를 둔다
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-generation', title: T.title, again, text: () => T.share(st.out[0]), url: () => mgTest.resultUrl(rkey()), inviteText: () => T.inv });
+  cnt(); mgCard.ready.then(() => { if (st) draw(); });
+})();
+</script>
+</body>
+</html>

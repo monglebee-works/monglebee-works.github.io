@@ -40,7 +40,7 @@
  },
  {
   "slug": "generation",
-  "live": false,
+  "live": true,
   "color": "mint",
   "name": {
    "ko": "세대 번역기",
@@ -53,7 +53,7 @@
  },
  {
   "slug": "morning-card",
-  "live": false,
+  "live": true,
   "color": "honey",
   "name": {
    "ko": "아침 인사 카드 만들기",
