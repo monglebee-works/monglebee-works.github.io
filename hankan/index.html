@@ -140,6 +140,16 @@
     </aside>
   </div>
 </section>
+<section class="band reviews" id="reviews" data-rv-app="hankan" data-stars="별점 %n점 (5점 만점)" aria-labelledby="rv" hidden>
+  <div class="container">
+    <div class="band-head"><h2 id="rv">이용 후기</h2><p>써 본 분들이 남긴 글이에요. 우리가 확인한 글만 올라와요.</p></div>
+    <ul class="rv-list"></ul>
+    <p class="rv-empty note">아직 올라온 후기가 없어요. 첫 후기를 남겨 주세요.</p>
+    <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">후기 남기기</a></p>
+    <p class="note" style="margin-top: var(--s3)">별명만 적어 주세요. 이름·연락처는 받지 않아요. 로그인 없이 쓸 수 있어요.</p>
+  </div>
+</section>
+
 </main>
 <!--#footer-->
 <footer class="site-foot">
@@ -198,6 +208,7 @@
   </div>
 </footer>
 <!--/footer-->
+<script src="/assets/reviews.js" defer></script>
 <script>
 // 이야기 그림 넘김 단추: 스크립트가 꺼져 있으면 단추는 숨은 채로, 옆으로 넘기기만 된다.
 (function () {

@@ -75,6 +75,16 @@
   </div>
 </section>
 
+<section class="band reviews" id="reviews" data-rv-app="diskone" data-stars="{{reviews.stars}}" aria-labelledby="rv" hidden>
+  <div class="container">
+    <div class="band-head"><h2 id="rv">{{reviews.title}}</h2><p>{{reviews.sub}}</p></div>
+    <ul class="rv-list"></ul>
+    <p class="rv-empty note">{{reviews.empty}}</p>
+    <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">{{reviews.btn}}</a></p>
+    <p class="note" style="margin-top: var(--s3)">{{reviews.note}}</p>
+  </div>
+</section>
+
 <section class="band" id="download" aria-labelledby="d">
   <div class="container">
     <h2 id="d" class="visually-hidden">{{diskone.027}}</h2>
@@ -85,6 +95,7 @@
 </section>
 </main>
 <!--#footer--><!--/footer-->
+<script src="/assets/reviews.js" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';

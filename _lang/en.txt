@@ -2696,3 +2696,25 @@ Monglebee Works on YouTube (new window)
 
 ## home.068
 YouTube
+
+## reviews.title
+User reviews
+
+## reviews.sub
+Notes from people who tried it. Only posts we have checked appear here.
+
+## reviews.empty
+No reviews yet. Be the first to leave one.
+
+## reviews.btn
+Write a review
+
+## reviews.note
+Please use a nickname only. We do not collect names or contact details. No sign-in needed.
+
+## reviews.stars
+Rating %n out of 5
+
+## reviews.btnplay
+Write a Playground review
+

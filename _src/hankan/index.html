@@ -106,8 +106,19 @@
     </aside>
   </div>
 </section>
+<section class="band reviews" id="reviews" data-rv-app="hankan" data-stars="{{reviews.stars}}" aria-labelledby="rv" hidden>
+  <div class="container">
+    <div class="band-head"><h2 id="rv">{{reviews.title}}</h2><p>{{reviews.sub}}</p></div>
+    <ul class="rv-list"></ul>
+    <p class="rv-empty note">{{reviews.empty}}</p>
+    <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">{{reviews.btn}}</a></p>
+    <p class="note" style="margin-top: var(--s3)">{{reviews.note}}</p>
+  </div>
+</section>
+
 </main>
 <!--#footer--><!--/footer-->
+<script src="/assets/reviews.js" defer></script>
 <script>
 // 이야기 그림 넘김 단추: 스크립트가 꺼져 있으면 단추는 숨은 채로, 옆으로 넘기기만 된다.
 (function () {

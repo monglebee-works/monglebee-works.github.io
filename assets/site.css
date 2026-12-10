@@ -631,3 +631,14 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .pg-shorts a:not(.yt) { flex: 1 1 auto; min-width: 0; }
 .pg-shorts .yt { flex: none; display: inline-flex; gap: var(--s2); width: auto; min-width: 44px; padding: 0 var(--s3) 0 var(--s2); font-family: var(--font-pixel); color: var(--paper); text-decoration: none; }
 .pg-shorts .yt img { width: 28px; height: 28px; flex: none; }
+
+/* 이용 후기 칸 (assets/reviews.js) */
+.reviews .rv-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin-bottom: var(--s6); }
+.rv-item { background: var(--paper-2); border: var(--line); border-radius: var(--radius); padding: var(--s4) var(--s5); }
+.rv-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: baseline; margin-bottom: var(--s2); font-size: var(--text-sm); }
+.rv-stars { color: var(--ink); letter-spacing: .08em; }
+.rv-who { font-weight: 700; }
+.rv-date { color: var(--ink-soft); margin-left: auto; }
+.rv-text { white-space: pre-line; overflow-wrap: anywhere; }
+.rv-empty { margin-bottom: var(--s5); }
+@media (max-width: 899px) { .reviews .rv-list { grid-template-columns: minmax(0, 1fr); } }

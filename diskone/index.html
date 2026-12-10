@@ -109,6 +109,16 @@
   </div>
 </section>
 
+<section class="band reviews" id="reviews" data-rv-app="diskone" data-stars="별점 %n점 (5점 만점)" aria-labelledby="rv" hidden>
+  <div class="container">
+    <div class="band-head"><h2 id="rv">이용 후기</h2><p>써 본 분들이 남긴 글이에요. 우리가 확인한 글만 올라와요.</p></div>
+    <ul class="rv-list"></ul>
+    <p class="rv-empty note">아직 올라온 후기가 없어요. 첫 후기를 남겨 주세요.</p>
+    <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">후기 남기기</a></p>
+    <p class="note" style="margin-top: var(--s3)">별명만 적어 주세요. 이름·연락처는 받지 않아요. 로그인 없이 쓸 수 있어요.</p>
+  </div>
+</section>
+
 <section class="band" id="download" aria-labelledby="d">
   <div class="container">
     <h2 id="d" class="visually-hidden">내려받기와 설치 (여러 언어)</h2>
@@ -175,6 +185,7 @@
   </div>
 </footer>
 <!--/footer-->
+<script src="/assets/reviews.js" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';

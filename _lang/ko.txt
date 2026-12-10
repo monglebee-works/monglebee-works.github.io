@@ -2644,3 +2644,25 @@ https://monglebee-works.github.io/test/morning-card/og.png
 
 ## home.068
 유튜브
+
+## reviews.title
+이용 후기
+
+## reviews.sub
+써 본 분들이 남긴 글이에요. 우리가 확인한 글만 올라와요.
+
+## reviews.empty
+아직 올라온 후기가 없어요. 첫 후기를 남겨 주세요.
+
+## reviews.btn
+후기 남기기
+
+## reviews.note
+별명만 적어 주세요. 이름·연락처는 받지 않아요. 로그인 없이 쓸 수 있어요.
+
+## reviews.stars
+별점 %n점 (5점 만점)
+
+## reviews.btnplay
+놀이터 후기 남기기
+

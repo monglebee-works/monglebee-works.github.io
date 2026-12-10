@@ -140,6 +140,16 @@
     </aside>
   </div>
 </section>
+<section class="band reviews" id="reviews" data-rv-app="hankan" data-stars="Rating %n out of 5" aria-labelledby="rv" hidden>
+  <div class="container">
+    <div class="band-head"><h2 id="rv">User reviews</h2><p>Notes from people who tried it. Only posts we have checked appear here.</p></div>
+    <ul class="rv-list"></ul>
+    <p class="rv-empty note">No reviews yet. Be the first to leave one.</p>
+    <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">Write a review</a></p>
+    <p class="note" style="margin-top: var(--s3)">Please use a nickname only. We do not collect names or contact details. No sign-in needed.</p>
+  </div>
+</section>
+
 </main>
 <!--#footer-->
 <footer class="site-foot">
@@ -198,6 +208,7 @@
   </div>
 </footer>
 <!--/footer-->
+<script src="/assets/reviews.js" defer></script>
 <script>
 // 이야기 그림 넘김 단추: 스크립트가 꺼져 있으면 단추는 숨은 채로, 옆으로 넘기기만 된다.
 (function () {
