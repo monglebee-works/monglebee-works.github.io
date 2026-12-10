@@ -47,6 +47,20 @@ for (const lang of ['ko', 'en']) {
     await ctx.close();
   }
 }
+// 전체 화면 API가 없는 기기(사파리·아이폰 흉내): 덮개가 화면을 가득 덮고 키·누르기·끝내기가 되는지
+for (const lang of ['ko', 'en']) {
+  const x = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true }); await x.addInitScript(() => { delete Element.prototype.requestFullscreen; delete Element.prototype.webkitRequestFullscreen; });
+  const q = await x.newPage(); await q.goto(`${base}${lang === 'en' ? '/en' : ''}/diskone/dead-pixel/`, { waitUntil: 'networkidle' });
+  ok(await q.evaluate(() => !document.getElementById('dp-screen').requestFullscreen), `${lang} 전체 화면 API 막힘 확인`);
+  await q.click('#dp-go'); await q.waitForTimeout(200);
+  const r = await q.evaluate(() => { const b = document.getElementById('dp-screen').getBoundingClientRect(); return [b.x, b.y, b.width, b.height, innerWidth, innerHeight]; });
+  ok(r[0] === 0 && r[1] === 0 && r[2] === r[4] && r[3] === r[5], `${lang} 덮개가 화면을 가득 덮음 ${r}`);
+  await q.screenshot({ path: `${OUT}/${lang}-dead-pixel-nofullscreen-390.png` });
+  for (let i = 0; i < 5; i++) await q.touchscreen.tap(195, 400);
+  ok(await q.evaluate(() => getComputedStyle(document.getElementById('dp-screen')).backgroundColor) === 'rgb(128, 128, 128)', `${lang} 누르기로 여섯째 색(회색)까지`);
+  await q.touchscreen.tap(195, 400); ok(await q.evaluate(() => document.getElementById('dp-screen').hidden && !document.getElementById('dp-done').hidden), `${lang} 마지막 뒤 덮개 닫힘·안내 보임`);
+  await x.close();
+}
 // 쪽 사이 링크
 const c = await browser.newContext(); const p = await c.newPage();
 for (const pre of ['', '/en']) {

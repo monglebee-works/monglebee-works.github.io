@@ -3395,3 +3395,6 @@ The items are a general list put together by Monglebee Works. Battery cycles fol
 
 ## diskone/ssd-life.chklink
 <a href="/diskone/used-mac-checklist/">Buying a used Mac? There is a printable checklist too</a>
+
+## diskone/dead-pixel.web
+Works in your browser

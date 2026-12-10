@@ -3340,3 +3340,6 @@ https://support.apple.com/ko-kr/102888
 
 ## diskone/ssd-life.chklink
 <a href="/diskone/used-mac-checklist/">중고 맥을 살 거라면 사기 전 점검표도 있어요</a>
+
+## diskone/dead-pixel.web
+웹에서 바로
