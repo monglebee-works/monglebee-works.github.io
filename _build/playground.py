@@ -9,6 +9,7 @@ import apps as appdata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOW_TEST = False  # /test/ 목록 쪽이 생기면 True 로 바꾸고 build.py 를 다시 돌린다: 위쪽 메뉴·휴대폰 아래 줄·홈 세 칸의 「테스트」가 같이 켜진다
+YOUTUBE = "https://www.youtube.com/channel/UClo0oDogUTN2ZOQ6G0OOVEg"  # 유튜브 채널 주소(한 곳)
 SHOW = 6  # 「지금 많이 하는 것」 띠에 보이는 카드 수(휴대폰은 CSS가 앞 4개만)
 MINI = 3  # 놀이터 바로가기 칸에 보이는 오늘의 놀이터 수
 TOY = re.compile(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: ([^"]+)">\s*\{\{(play\.\d+)\}\}')
@@ -71,6 +72,7 @@ def section(d, today):
              + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
             f'<p class="pg-intro">{d["home.055"]}</p>'
+            f'<p class="pg-shorts"><a href="/play/">{d["home.066"]}</a><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="16" height="16" alt=""></a></p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>'
             f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors{"" if SHOW_TEST else " two"}">{doors}</ul></div><script>{js}</script></section>')

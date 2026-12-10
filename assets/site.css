@@ -619,3 +619,10 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 @media (min-width: 600px) { .pg-grid .toy { grid-template-columns: auto minmax(0, 1fr); } }
 .doors.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 1023px) { .doors.two { grid-template-columns: minmax(0, 1fr); } }
+/* 쇼츠에서 온 사람 길 + 유튜브 아이콘 */
+.pg-shorts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-bottom: var(--s4); font-size: var(--text-sm); }
+.pg-shorts a:not(.yt) { color: var(--tin); display: inline-flex; align-items: center; min-height: 44px; }
+.pg-shorts .yt { display: inline-grid; place-items: center; width: 44px; height: 44px; background: var(--night); border: 2px solid var(--night-3); border-radius: var(--radius); }
+.pg-shorts .yt:hover { border-color: var(--pink); }
+.pg-shorts .yt img { width: 28px; height: 28px; }
+@media (max-width: 599px) { .pg-shorts { margin-bottom: var(--s2); gap: var(--s2); } .pg-shorts a:not(.yt) { min-height: 44px; line-height: 1.4; } .pg-intro { margin-bottom: 0; } }
