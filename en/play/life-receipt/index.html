@@ -78,10 +78,24 @@
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/life-receipt/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/life-receipt/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/life-receipt/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/life-receipt/">
+<meta name="description" content="Life Receipt - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Life Receipt · Monglebee Playground">
+<meta property="og:description" content="Life Receipt - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/life-receipt/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-life-receipt-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-life-receipt-en.png">
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -91,25 +105,28 @@
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
   <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
 </ul></nav>
     
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
   <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
 </ul></nav>
     </details>
   </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Life Receipt</li></ol></div></nav>
 <!--/header-->
@@ -262,7 +279,7 @@
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
-  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
+  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
   // 구글 글꼴은 글자 묶음별 조각이라, 그릴 글자가 든 조각을 먼저 받아야 캔버스가 다른 글꼴로 바꿔 그리지 않는다.
   const fontsFor = text => document.fonts ? Promise.all([`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`].map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
   const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; }), fontsFor(cardText())]);
@@ -282,7 +299,7 @@
     c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
     c.fillStyle = honey; c.font = pix(42); c.textAlign = 'left';
     if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 62, 64, 64); }
-    c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
+    c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', 168, 110);
     const L = rc ? rc.lines : [], n = L.length;
     // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
     const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
@@ -323,7 +340,7 @@
     c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee-works.github.io/en/play', 80, H - 40);
     c.restore();
   }
-  const paint = () => ready.then(() => fontsFor(cardText())).then(paintCard);
+  const paint = () => { if (window.mgShare && rc) mgShare.note(card, { title: T.title, value: rc.stamp }, paint); return ready.then(() => fontsFor(cardText())).then(paintCard); };
 
   function print() {
     let ls = readLines();

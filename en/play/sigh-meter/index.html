@@ -75,10 +75,24 @@
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/sigh-meter/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/sigh-meter/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/sigh-meter/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/sigh-meter/">
+<meta name="description" content="The Sigh Meter - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Sigh Meter · Monglebee Playground">
+<meta property="og:description" content="The Sigh Meter - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/sigh-meter/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-sigh-meter-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-sigh-meter-en.png">
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -88,25 +102,28 @@
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
   <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
 </ul></nav>
     
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
   <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a></li>
 </ul></nav>
     </details>
   </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The Sigh Meter</li></ol></div></nav>
 <!--/header-->
@@ -208,6 +225,7 @@
     [13, '회식 2차급', 'Second-Round Dinner', '집에 간다던 사람이 가장 늦게 가요.', 'The one who said they’d leave leaves last.', '2차는 가야 하나…', 'Do I have to go to round two…'],
     [18, '땅 꺼지는 한숨급', 'Floor-Drops Sigh', '아랫집이 올려다봐요.', 'The neighbor downstairs looks up.', '바닥이 꺼진다…', 'The floor is giving way…'],
     [Infinity, '지구 한 바퀴급', 'Around the Globe', '돌아오는 데 일 년 걸려요.', 'It takes a year to come back.', '지구 반대편까지 갑니다', 'Heading for the far side of the Earth']];
+  const GKEYS = ['nose-puff', 'lunch-menu-dilemma', 'rainy-commute', 'monday-morning', 'day-before-deadline', 'second-round-dinner', 'floor-drops', 'around-the-globe'];   // 결과별 주소 열쇠(_src/play-results.json 과 같게)
   const N = GRADES.length, gname = i => GRADES[i][en ? 2 : 1], gquip = i => GRADES[i][en ? 4 : 3], gmind = i => GRADES[i][en ? 6 : 5];
   const gi = v => GRADES.findIndex(g => v < g[0]);
   const range = i => { const lo = i ? GRADES[i - 1][0] : 0, hi = GRADES[i][0]; return en ? (i === 0 ? `under ${hi} s` : hi === Infinity ? `${lo} s and up` : `${lo}–${hi} s`) : (i === 0 ? `${hi}초 미만` : hi === Infinity ? `${lo}초 이상` : `${lo}~${hi}초`); };
@@ -305,7 +323,7 @@
     const v = last.v, name = gname(last.i), line = T.line(v, name);
     c.save(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
-    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', X, 112);
+    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', X, 112);
     c.textAlign = 'right'; c.fillStyle = pink; c.font = body(40); c.fillText(T.ckick, R, 112); c.textAlign = 'left';
     c.fillStyle = paper; const [ts, tl] = fitText(c, T.title, disp, 84, 56, 920, 1); c.font = disp(ts); c.fillText(tl[0], X, 214);
     // 기록지: 방눈 + 한숨 파형
@@ -350,8 +368,9 @@
   }
   function drawCard() {
     if (!last) return Promise.resolve();
+    if (window.mgShare) mgShare.note(canvas, { title: T.title, value: T.line(last.v, gname(last.i)), key: GKEYS[last.i] }, drawCard);
     paintCard();
-    const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 0123456789';
+    const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789';
     const fonts = [`800 64px ${css('font-display')}`, `40px ${css('font-body')}`, `40px ${css('font-pixel')}`];
     return Promise.all(fonts.map(f => document.fonts.load(f, [...new Set(txt)].join('')).catch(() => {}))).then(() => { if (last) paintCard(); });
   }
