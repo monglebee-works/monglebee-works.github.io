@@ -626,3 +626,8 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .pg-shorts .yt:hover { border-color: var(--pink); }
 .pg-shorts .yt img { width: 28px; height: 28px; }
 @media (max-width: 599px) { .pg-shorts { margin-bottom: var(--s2); gap: var(--s2); } .pg-shorts a:not(.yt) { min-height: 44px; line-height: 1.4; } .pg-intro { margin-bottom: 0; } }
+/* 유튜브 링크: 쇼츠 줄 같은 줄 오른쪽, 아이콘 28px + 글자, 누를 자리 44px 이상 */
+.pg-shorts { flex-wrap: nowrap; justify-content: space-between; }
+.pg-shorts a:not(.yt) { flex: 1 1 auto; min-width: 0; }
+.pg-shorts .yt { flex: none; display: inline-flex; gap: var(--s2); width: auto; min-width: 44px; padding: 0 var(--s3) 0 var(--s2); font-family: var(--font-pixel); color: var(--paper); text-decoration: none; }
+.pg-shorts .yt img { width: 28px; height: 28px; flex: none; }
