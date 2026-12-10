@@ -3098,3 +3098,300 @@ Get a KakaoTalk note when new toys and tests come out. You will be sent there in
 
 ## kakao-channel.005
 Not moving? Tap here: open the channel
+
+## diskone/dead-pixel.title
+Screen dead pixel test · DiskOne
+
+## diskone/dead-pixel.desc
+A free tool that fills your screen with black, white, red, green, blue and gray one after another so you can look for dead pixels and stains with your own eyes. You decide what you see. Nothing is sent anywhere.
+
+## diskone/dead-pixel.crumbs
+Apps=/apps/, DiskOne=/diskone/, Screen dead pixel test
+
+## diskone/dead-pixel.tag
+Test tool · Free
+
+## diskone/dead-pixel.h1
+Screen dead pixel test
+
+## diskone/dead-pixel.lead
+Your screen is filled with one solid color at a time. Look closely for any dot that stays a different color.
+
+## diskone/dead-pixel.starth
+How it works
+
+## diskone/dead-pixel.s1
+Press Start and the screen fills with a single color.
+
+## diskone/dead-pixel.s2
+Look slowly for dots or stains. Dust and fingerprints can look like dots, so wipe the screen first.
+
+## diskone/dead-pixel.s3
+Space, the right arrow or a tap goes to the next color, the left arrow goes back, and Esc or the Exit button stops.
+
+## diskone/dead-pixel.go
+Start (full screen)
+
+## diskone/dead-pixel.privacy
+This tool only shows colors. You do the looking, and nothing is sent or saved.
+
+## diskone/dead-pixel.colh
+Colors shown (in this order)
+
+## diskone/dead-pixel.c0
+Black
+
+## diskone/dead-pixel.c1
+White
+
+## diskone/dead-pixel.c2
+Red
+
+## diskone/dead-pixel.c3
+Green
+
+## diskone/dead-pixel.c4
+Blue
+
+## diskone/dead-pixel.c5
+Gray
+
+## diskone/dead-pixel.colnote
+On black, look for bright dots. On white, look for dark ones. On the colors, look for a dot of a different color. A dot may show on only some colors, so go through all six.
+
+## diskone/dead-pixel.empty
+Press Start. A note appears here when you finish.
+
+## diskone/dead-pixel.done
+You have seen all six colors
+
+## diskone/dead-pixel.donetext
+If you saw a dot or stain, look at that color once more. What counts as a problem is for you to decide from what you saw. Tell the seller if the screen is secondhand, or the shop or maker if it is new.
+
+## diskone/dead-pixel.again
+Look again from the start
+
+## diskone/dead-pixel.how
+How to read it
+
+## diskone/dead-pixel.howtext
+This tool does not judge anything automatically. It only fills the screen with a solid color, and you decide whether you see a dot. How many dots are acceptable depends on the maker and the product, so no figure is given here. Check Apple's or the maker's own guidance.
+
+## diskone/dead-pixel.chklink
+<a href="/diskone/used-mac-checklist/">Buying a used Mac? Print the before-you-buy checklist</a>
+
+## diskone/dead-pixel.ctah
+Check the disk too
+
+## diskone/dead-pixel.ctap
+A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks. Every feature is free when you download it from this site.
+
+## diskone/dead-pixel.srch
+Reference
+
+## diskone/dead-pixel.src1
+Apple Support: LCD pixel anomalies
+
+## diskone/dead-pixel.srcurl
+https://support.apple.com/en-sg/102187
+
+## diskone/dead-pixel.srcnote
+No figures from the Apple page are copied here. No number that could not be checked is used.
+
+## diskone/dead-pixel.names
+Black|White|Red|Green|Blue|Gray
+
+## diskone/dead-pixel.of
+{n} / {t}
+
+## diskone/dead-pixel.hint
+Space, → or tap: next color / ←: back / Esc: exit
+
+## diskone/dead-pixel.exit
+Exit
+
+## diskone/used-mac-checklist.title
+Used Mac checklist before you buy (printable) · DiskOne
+
+## diskone/used-mac-checklist.desc
+What to check yourself before buying a used Mac, on one A4 sheet. The screen, battery and disk lines link to the dead pixel test and the lifespan calculators. Print it and take it along. Free.
+
+## diskone/used-mac-checklist.crumbs
+Apps=/apps/, DiskOne=/diskone/, Used Mac checklist
+
+## diskone/used-mac-checklist.tag
+Checklist · Free
+
+## diskone/used-mac-checklist.h1
+Used Mac checklist
+
+## diskone/used-mac-checklist.lead
+Everything to check before you hand over money, on one page. Print it, take it with you and tick each box.
+
+## diskone/used-mac-checklist.print
+Print (one A4 sheet)
+
+## diskone/used-mac-checklist.sheet
+Used Mac checklist
+
+## diskone/used-mac-checklist.t1
+Model / year
+
+## diskone/used-mac-checklist.t2
+Serial number
+
+## diskone/used-mac-checklist.t3
+Seller
+
+## diskone/used-mac-checklist.t4
+Date
+
+## diskone/used-mac-checklist.sec1
+1. Before you meet
+
+## diskone/used-mac-checklist.sec2
+2. Body and screen
+
+## diskone/used-mac-checklist.sec3
+3. Info inside the Mac
+
+## diskone/used-mac-checklist.sec4
+4. Battery (for laptops)
+
+## diskone/used-mac-checklist.sec5
+5. Disk
+
+## diskone/used-mac-checklist.sec6
+6. Locks and accounts
+
+## diskone/used-mac-checklist.sec7
+7. The deal
+
+## diskone/used-mac-checklist.sec8
+Verdict
+
+## diskone/used-mac-checklist.a1
+I got the model, year, chip, memory and storage size in writing or photos
+
+## diskone/used-mac-checklist.a2
+I wrote down the serial number (I will match it to the machine in person)
+
+## diskone/used-mac-checklist.b1
+No dents, bends or gaps
+
+## diskone/used-mac-checklist.b2
+I went through all six solid colors and saw no dots or stains
+
+## diskone/used-mac-checklist.b3
+Every key and the trackpad work
+
+## diskone/used-mac-checklist.b4
+Camera, speakers, microphone and the charging and connection ports work
+
+## diskone/used-mac-checklist.c1
+Model, chip, memory and storage in About This Mac match the listing
+
+## diskone/used-mac-checklist.c2
+Wi-Fi and Bluetooth turn on and connect
+
+## diskone/used-mac-checklist.d1
+I wrote down the battery cycle count and maximum capacity
+
+## diskone/used-mac-checklist.d2
+I put those numbers into the calculator to estimate the remaining life
+
+## diskone/used-mac-checklist.e1
+I checked the SSD's remaining life and speed with DiskOne
+
+## diskone/used-mac-checklist.e2
+I put those numbers into the calculator to estimate how long it will last
+
+## diskone/used-mac-checklist.f1
+The seller signed out of their Apple account, turned off Find My Mac and erased it, and I saw the first setup screen myself
+
+## diskone/used-mac-checklist.f2
+No notice that the device is managed by a company or school
+
+## diskone/used-mac-checklist.g1
+I checked the charger and anything else included
+
+## diskone/used-mac-checklist.g2
+I can see a receipt or purchase record
+
+## diskone/used-mac-checklist.g3
+We agreed what happens if there is a problem, and I have it in writing
+
+## diskone/used-mac-checklist.cyc
+Cycles
+
+## diskone/used-mac-checklist.cap
+Max capacity
+
+## diskone/used-mac-checklist.pxurl
+monglebee-works.github.io/en/diskone/dead-pixel/
+
+## diskone/used-mac-checklist.baturl
+monglebee-works.github.io/en/diskone/battery-life/
+
+## diskone/used-mac-checklist.ssdurl
+monglebee-works.github.io/en/diskone/ssd-life/
+
+## diskone/used-mac-checklist.pxlink
+Screen dead pixel test
+
+## diskone/used-mac-checklist.batlink
+Battery life calculator
+
+## diskone/used-mac-checklist.ssdlink
+SSD lifespan calculator
+
+## diskone/used-mac-checklist.v1
+Okay to buy
+
+## diskone/used-mac-checklist.v2
+Ask more first
+
+## diskone/used-mac-checklist.v3
+Do not buy
+
+## diskone/used-mac-checklist.memo
+Notes
+
+## diskone/used-mac-checklist.foot
+This is a general list and will not catch every problem. If something feels wrong, stop and look further.
+
+## diskone/used-mac-checklist.linkh
+Related tools
+
+## diskone/used-mac-checklist.note
+The screen, battery and disk lines connect to these tools. When printed, the address appears next to the line. Ticks made on screen are not saved.
+
+## diskone/used-mac-checklist.ctah
+Check the disk with the app
+
+## diskone/used-mac-checklist.ctap
+DiskOne shows the remaining life and real speed of your SSD and external disks. Every feature is free when you download it from this site.
+
+## diskone/used-mac-checklist.srch
+Reference
+
+## diskone/used-mac-checklist.src1
+Apple Support: Determine battery cycle count for Mac notebooks
+
+## diskone/used-mac-checklist.srcurl
+https://support.apple.com/en-us/102888
+
+## diskone/used-mac-checklist.srcnote
+The items are a general list put together by Monglebee Works. Battery cycles follow the Apple page above. No number that could not be checked is used.
+
+## diskone.pixlink
+<a href="/diskone/dead-pixel/">Any dead pixels on your screen? Try the screen test</a>
+
+## diskone.chklink
+<a href="/diskone/used-mac-checklist/">Buying a used Mac? Printable before-you-buy checklist</a>
+
+## diskone/battery-life.chklink
+<a href="/diskone/used-mac-checklist/">Buying a used Mac? There is a printable checklist too</a>
+
+## diskone/ssd-life.chklink
+<a href="/diskone/used-mac-checklist/">Buying a used Mac? There is a printable checklist too</a>

@@ -1,0 +1,43 @@
+/* 중고 맥 사기 전 점검표 전용 (/diskone/used-mac-checklist/). 화면은 ssd-life.css 의 카드를 쓰고, 인쇄는 점검표만 A4 한 장에 담는다. */
+.ck-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.ck-side { display: grid; gap: var(--s5); }
+@media (min-width: 1024px) { .ck-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s7); } .ck-side { position: sticky; top: 5rem; } }
+.ck-sheet h2 { font-size: var(--text-h3); margin-bottom: var(--s4); }
+.ck-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s3); margin-bottom: var(--s4); font-weight: 700; }
+.ck-top span { display: flex; align-items: flex-end; gap: var(--s2); }
+.ck-top i, .ck-blank i, .ck-memo i { flex: 1; display: inline-block; min-width: 3rem; border-bottom: 1px solid var(--ink); height: 1.2em; }
+.ck-sec { margin-top: var(--s4); }
+.ck-sec h3 { font-size: var(--text-md); margin-bottom: var(--s2); border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.ck-sec ul { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.ck-sec li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); }
+.ck-sec label { display: inline-flex; align-items: flex-start; gap: var(--s2); min-height: 32px; }
+.ck-sec input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin-top: .15em; flex: none; accent-color: var(--night); }
+.ck-blank { display: inline-flex; align-items: flex-end; gap: var(--s2); min-width: 16rem; }
+.ck-row { grid-auto-flow: column; justify-content: start; gap: var(--s5) !important; }
+.ck-memo { display: flex; align-items: flex-end; gap: var(--s2); margin-top: var(--s3); }
+.ck-foot { margin-top: var(--s4); font-size: var(--text-sm); color: var(--ink-soft); }
+.ck-links { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.ck-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+a.ref { text-decoration: underline; }
+@media (max-width: 599px) { .ck-row { grid-auto-flow: row; } }
+
+@page { size: A4; margin: 10mm; }
+@media print {
+  .site-head, .site-foot, .skip, .page-head, .ck-side, footer, header, nav { display: none !important; }
+  body, .band, .calc-band { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; }
+  .container { max-width: none !important; padding: 0 !important; }
+  .ck-grid { display: block; }
+  .ck-sheet { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; font-size: 9.5pt; line-height: 1.3; }
+  .ck-sheet h2 { font-size: 15pt; margin-bottom: 3mm; }
+  .ck-top { margin-bottom: 2mm; gap: 2mm; }
+  .ck-sec { margin-top: 2.5mm; break-inside: avoid; }
+  .ck-sec h3 { font-size: 10.5pt; }
+  .ck-sec ul { gap: 1mm; }
+  .ck-sec label { min-height: 0; }
+  .ck-sec input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 3.5mm; height: 3.5mm; border: 0.3mm solid #000; margin-top: .3mm; }
+  .ck-sec input[type=checkbox]:checked { background: #000; }
+  a.ref { color: #000; text-decoration: none; font-size: 8.5pt; }
+  a.ref::after { content: " → " attr(data-print); }
+  .ck-foot { color: #000; margin-top: 3mm; font-size: 8pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

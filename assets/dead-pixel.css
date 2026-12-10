@@ -1,0 +1,13 @@
+/* 화면 불량화소 검사 전용 (/diskone/dead-pixel/). 나머지 모양은 ssd-life.css 를 같이 쓴다. */
+.dp-steps { padding-left: 1.25em; display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.dp-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--s3); list-style: none; padding: 0; }
+.dp-chips li { display: flex; align-items: center; gap: var(--s2); font-weight: 700; }
+.dp-chip { width: 1.5rem; height: 1.5rem; border: var(--line); border-radius: 4px; flex: none; }
+#dp-done[hidden] { display: none; }
+/* 전체 화면 덮개: 단색 말고는 아무것도 없다. 안내는 3초 뒤 사라진다. */
+.dp-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; outline: none; }
+.dp-screen[hidden] { display: none; }
+.dp-hint { margin-bottom: var(--s5); max-width: min(32rem, 92vw); display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; justify-content: center; background: #22305Ccc; color: #fff; padding: var(--s3) var(--s4); border-radius: var(--radius); opacity: 0; pointer-events: none; transition: opacity .3s; font-size: var(--text-sm); }
+.dp-hint.show { opacity: 1; pointer-events: auto; }
+.dp-exit { min-height: 44px; padding: 0 var(--s4); font: inherit; font-weight: 700; color: var(--ink); background: var(--honey); border: 2px solid #fff; border-radius: var(--radius); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .dp-hint { transition: none; } }

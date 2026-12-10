@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{diskone/dead-pixel.title}}</title>
+<meta name="description" content="{{diskone/dead-pixel.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/dead-pixel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{diskone/dead-pixel.title}}">
+<meta property="og:description" content="{{diskone/dead-pixel.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/dead-pixel/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="{{diskone/dead-pixel.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+<link rel="stylesheet" href="/assets/dead-pixel.css">
+</head>
+<body>
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">{{apps.003}}</span><span class="tag">{{diskone/dead-pixel.tag}}</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">{{diskone/dead-pixel.h1}}</h1>
+      <p class="lead">{{diskone/dead-pixel.lead}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="{{diskone/dead-pixel.h1}}">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <div class="calc-card c-form" id="dp-start">
+        <h2>{{diskone/dead-pixel.starth}}</h2>
+        <ol class="dp-steps">
+          <li>{{diskone/dead-pixel.s1}}</li>
+          <li>{{diskone/dead-pixel.s2}}</li>
+          <li>{{diskone/dead-pixel.s3}}</li>
+        </ol>
+        <button class="btn" type="button" id="dp-go">{{diskone/dead-pixel.go}}</button>
+        <p class="note">{{diskone/dead-pixel.privacy}}</p>
+      </div>
+      <div class="calc-card c-tab">
+        <h2>{{diskone/dead-pixel.colh}}</h2>
+        <ul class="dp-chips" aria-label="{{diskone/dead-pixel.colh}}">
+          <li><i class="dp-chip" style="background:#000"></i>{{diskone/dead-pixel.c0}}</li>
+          <li><i class="dp-chip" style="background:#fff"></i>{{diskone/dead-pixel.c1}}</li>
+          <li><i class="dp-chip" style="background:#f00"></i>{{diskone/dead-pixel.c2}}</li>
+          <li><i class="dp-chip" style="background:#0f0"></i>{{diskone/dead-pixel.c3}}</li>
+          <li><i class="dp-chip" style="background:#00f"></i>{{diskone/dead-pixel.c4}}</li>
+          <li><i class="dp-chip" style="background:#808080"></i>{{diskone/dead-pixel.c5}}</li>
+        </ul>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/dead-pixel.colnote}}</p>
+      </div>
+    </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="dp-result" aria-live="polite" aria-atomic="true">
+        <p class="res-empty" id="dp-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>{{diskone/dead-pixel.empty}}</span></p>
+        <div class="res-body" id="dp-done" hidden>
+          <p class="res-say">{{diskone/dead-pixel.done}}</p>
+          <p style="margin-top: var(--s3)">{{diskone/dead-pixel.donetext}}</p>
+          <p style="margin-top: var(--s3)"><button class="btn line" type="button" id="dp-again">{{diskone/dead-pixel.again}}</button></p>
+        </div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>{{diskone/dead-pixel.how}}</h2>
+        <p>{{diskone/dead-pixel.howtext}}</p>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/dead-pixel.chklink}}</p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>{{diskone/dead-pixel.ctah}}</h2>
+        <p>{{diskone/dead-pixel.ctap}}</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">{{diskone.005}}</a></p>
+        <p class="note" style="color: var(--tin)">{{diskone.007}}</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>{{diskone/dead-pixel.srch}}</h2>
+        <ol class="calc-src">
+          <li><a href="{{diskone/dead-pixel.srcurl}}" rel="noopener">{{diskone/dead-pixel.src1}}</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/dead-pixel.srcnote}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="dp-screen" class="dp-screen" role="dialog" aria-modal="true" aria-label="{{diskone/dead-pixel.h1}}" tabindex="-1" hidden data-names="{{diskone/dead-pixel.names}}" data-of="{{diskone/dead-pixel.of}}">
+  <p class="visually-hidden" id="dp-live" aria-live="polite"></p>
+  <div class="dp-hint" id="dp-hint">
+    <p id="dp-hint-text">{{diskone/dead-pixel.hint}}</p>
+    <button type="button" class="dp-exit" id="dp-exit">{{diskone/dead-pixel.exit}}</button>
+  </div>
+</div>
+<!--#footer--><!--/footer-->
+<script src="/assets/dead-pixel.js" defer></script>
+</body>
+</html>
