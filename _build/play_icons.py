@@ -261,6 +261,23 @@ ICONS = {
 ....KKCKCKCK....
 ................
 ................""",
+    "look-busy": """
+................
+..KKKKKKKKKKKK..
+..KCCCCCCCCCCK..
+..KSSSSSSSSSSK..
+..KCKKKCKKKCKK..
+..KCCCCCCCCCCK..
+..KCKKKCKKKCKK..
+..KCCCCCCCCCCK..
+..KCKKKCKKKCKK..
+..KCCCCCCCCCCK..
+..KKKKKKKKKKKK..
+.....KHHHHK.....
+....KKKKKKKK....
+................
+................
+................""",
 }
 
 
