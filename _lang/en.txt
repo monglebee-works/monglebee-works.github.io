@@ -2136,3 +2136,123 @@ The Look-Busy Screen
 
 ## toys.earth-scroll
 Scroll to the End of the Earth
+
+## diskone/ssd-life.title
+Mac SSD Lifespan Calculator · DiskOne
+
+## diskone/ssd-life.desc
+Enter how much you write per day and your SSD size to get a rough number of years. The math runs on this page only and your numbers are not sent anywhere.
+
+## diskone/ssd-life.crumbs
+Apps=/apps/, DiskOne=/diskone/, SSD lifespan calculator
+
+## diskone/ssd-life.tag
+Calculator · Free
+
+## diskone/ssd-life.h1
+Mac SSD Lifespan Calculator
+
+## diskone/ssd-life.lead
+Just enter how much you write each day. We will estimate roughly how many years that is.
+
+## diskone/ssd-life.form
+Enter your numbers
+
+## diskone/ssd-life.day
+Data written to the SSD per day (GB)
+
+## diskone/ssd-life.dayhint
+A rough guess is fine. DiskOne shows how much has been written in total, which helps you estimate.
+
+## diskone/ssd-life.dayph
+e.g. 20
+
+## diskone/ssd-life.size
+SSD size
+
+## diskone/ssd-life.tbw
+Rated endurance (TBW)
+
+## diskone/ssd-life.tbwhint
+If you do not know it, leave it as is. A typical value for the size is filled in. It differs by maker, so it is approximate.
+
+## diskone/ssd-life.go
+Show result
+
+## diskone/ssd-life.privacy
+The math runs on this page only. Your numbers are not sent or saved anywhere, and no cookies are used.
+
+## diskone/ssd-life.tabh
+Typical values by size (approximate)
+
+## diskone/ssd-life.tabc1
+Size
+
+## diskone/ssd-life.tabc2
+Endurance (TBW)
+
+## diskone/ssd-life.tabnote
+These differ by maker and model. They are approximate values taken from Samsung 870 EVO warranty figures (250GB, 500GB, 1TB, 2TB, 4TB) as an example for similar sizes. 256 GB and 512 GB use the 250 GB and 500 GB values as they are. This is not the figure for the SSD inside your Mac.
+
+## diskone/ssd-life.empty
+Enter your daily amount and the result appears here. (e.g. 20 GB a day on a 512 GB, 300 TBW drive: about 41 years)
+
+## diskone/ssd-life.about
+about {n} years
+
+## diskone/ssd-life.over
+over 100 years
+
+## diskone/ssd-life.long
+It lasts longer than you might think
+
+## diskone/ssd-life.mid
+You can use it for quite a while
+
+## diskone/ssd-life.short
+You write quite a lot each day
+
+## diskone/ssd-life.formula
+{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}
+
+## diskone/ssd-life.how
+How it is calculated
+
+## diskone/ssd-life.rule
+Formula: TBW × 1000 ÷ GB per day ÷ 365
+
+## diskone/ssd-life.howtext
+TBW is the total amount of data the maker warrants you can write (in TB). We treat 1 TB as 1000 GB and divide by your daily writes. It is a rough estimate, not a prediction of when a drive will fail.
+
+## diskone/ssd-life.ctah
+For the exact value, measure it with DiskOne
+
+## diskone/ssd-life.ctap
+This is only an estimate. DiskOne shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only). Every feature is free when you download it from this website.
+
+## diskone/ssd-life.srch
+Sources
+
+## diskone/ssd-life.src1
+Samsung 870 EVO official page (UK): warranted TBW per size
+
+## diskone/ssd-life.src2
+Samsung 870 EVO 1TB official support page (US): 600 TBW warranty figure
+
+## diskone/ssd-life.srcnote
+Opened and checked directly on 2026-12-10. Numbers we could not confirm are not included.
+
+## diskone.ssdlink
+<a href="/diskone/ssd-life/">How many more years will your Mac SSD last? Try the lifespan calculator</a>
+
+## diskone/ssd-life.qlong
+Jellybee says you can take it easy.
+
+## diskone/ssd-life.qmid
+Jellybee nods along. Just peek at the drive's health now and then.
+
+## diskone/ssd-life.qshort
+You write quite a lot. This is a rough estimate, so check the real health with DiskOne too.
+
+## diskone/ssd-life.err
+Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)

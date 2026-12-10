@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac SSD Lifespan Calculator · DiskOne</title>
+<meta name="description" content="Enter how much you write per day and your SSD size to get a rough number of years. The math runs on this page only and your numbers are not sent anywhere.">
+<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/ssd-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mac SSD Lifespan Calculator · DiskOne">
+<meta property="og:description" content="Enter how much you write per day and your SSD size to get a rough number of years. The math runs on this page only and your numbers are not sent anywhere.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/diskone/ssd-life/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="Apps=/apps/, DiskOne=/diskone/, SSD lifespan calculator">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/ssd-life/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/ssd-life/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/ssd-life/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/diskone/ssd-life/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/diskone/ssd-life/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/apps/">Apps</a></li><li><a href="/en/diskone/">DiskOne</a></li><li aria-current="page">SSD lifespan calculator</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">Mac only</span><span class="tag">Calculator · Free</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">Mac SSD Lifespan Calculator</h1>
+      <p class="lead">Just enter how much you write each day. We will estimate roughly how many years that is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="Mac SSD Lifespan Calculator">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <form id="calc" class="calc-card calc-form c-form" novalidate>
+        <h2>Enter your numbers</h2>
+        <label for="day">Data written to the SSD per day (GB)<span class="hint">A rough guess is fine. DiskOne shows how much has been written in total, which helps you estimate.</span>
+          <input id="day" name="day" type="number" inputmode="decimal" min="0.1" step="any" placeholder="e.g. 20"></label>
+        <label for="size">SSD size
+          <select id="size" name="size"><option value="256">256 GB</option><option value="512">512 GB</option><option value="1000">1 TB</option><option value="2000">2 TB</option><option value="4000">4 TB</option></select></label>
+        <label for="tbw">Rated endurance (TBW)<span class="hint">If you do not know it, leave it as is. A typical value for the size is filled in. It differs by maker, so it is approximate.</span>
+          <input id="tbw" name="tbw" type="number" inputmode="decimal" min="1" step="any"></label>
+        <p id="err" class="note" role="alert" hidden>Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)</p>
+        <button class="btn" type="submit">Show result</button>
+        <p class="note">The math runs on this page only. Your numbers are not sent or saved anywhere, and no cookies are used.</p>
+      </form>
+      <div class="calc-card c-tab">
+        <h2>Typical values by size (approximate)</h2>
+        <table class="calc-table"><caption class="visually-hidden">Typical values by size (approximate)</caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Endurance (TBW)</th></tr></thead>
+          <tbody><tr data-size="256"><td>256 GB</td><td>150</td></tr><tr data-size="512"><td>512 GB</td><td>300</td></tr><tr data-size="1000"><td>1 TB</td><td>600</td></tr><tr data-size="2000"><td>2 TB</td><td>1,200</td></tr><tr data-size="4000"><td>4 TB</td><td>2,400</td></tr></tbody></table>
+        <p class="note" style="margin-top: var(--s3)">These differ by maker and model. They are approximate values taken from Samsung 870 EVO warranty figures (250GB, 500GB, 1TB, 2TB, 4TB) as an example for similar sizes. 256 GB and 512 GB use the 250 GB and 500 GB values as they are. This is not the figure for the SSD inside your Mac.</p>
+      </div>
+      </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="about {n} years" data-over="over 100 years" data-long="It lasts longer than you might think" data-mid="You can use it for quite a while" data-short="You write quite a lot each day" data-formula="{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}" data-bee="/img/px/jellybee-honey.svg" data-q-long="Jellybee says you can take it easy." data-q-mid="Jellybee nods along. Just peek at the drive's health now and then." data-q-short="You write quite a lot. This is a rough estimate, so check the real health with DiskOne too.">
+        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>Enter your daily amount and the result appears here. (e.g. 20 GB a day on a 512 GB, 300 TBW drive: about 41 years)</span></p>
+        <div class="res-body"></div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>How it is calculated</h2>
+        <p class="calc-formula-line">Formula: TBW × 1000 ÷ GB per day ÷ 365</p>
+        <p style="margin-top: var(--s3)">TBW is the total amount of data the maker warrants you can write (in TB). We treat 1 TB as 1000 GB and divide by your daily writes. It is a rough estimate, not a prediction of when a drive will fail.</p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>For the exact value, measure it with DiskOne</h2>
+        <p>This is only an estimate. DiskOne shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only). Every feature is free when you download it from this website.</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">Download for Mac (1.0.2)</a></p>
+        <p class="note" style="color: var(--tin)">The installer is notarized by Apple. Not available for iPhone or iPad.</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>Sources</h2>
+        <ol class="calc-src">
+          <li><a href="https://www.samsung.com/uk/business/memory-storage/sata-ssd/870-evo-sata-3-2-5-ssd-mz-77e1t0b-eu/" rel="noopener">Samsung 870 EVO official page (UK): warranted TBW per size</a></li>
+          <li><a href="https://www.samsung.com/us/business/support/owners/product/870-evo-series-1tb/" rel="noopener">Samsung 870 EVO 1TB official support page (US): 600 TBW warranty figure</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">Opened and checked directly on 2026-12-10. Numbers we could not confirm are not included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/assets/ssd-life.js" defer></script>
+</body>
+</html>

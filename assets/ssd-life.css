@@ -1,0 +1,70 @@
+/* SSD 수명 계산기 전용 (/diskone/ssd-life/). 색·간격은 site.css :root 값만 쓴다. */
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-items: start; }
+/* 휴대폰(1열) 순서: 입력 → 결과 → 받기 → 용량표 → 계산법 → 출처 */
+.c-form { order: 1; } .c-res { order: 2; } .c-cta { order: 3; } .c-tab { order: 4; } .c-how { order: 5; } .c-src { order: 6; }
+/* 1024px 이상: 두 열로 쌓는다 — 왼쪽 입력+용량표, 오른쪽 결과·받기·계산법·출처 (높이가 비슷해 빈 옆자리가 없다) */
+.calc-col { display: contents; }
+@media (min-width: 1024px) {
+  .calc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7); }
+  .calc-col { display: grid; gap: var(--s5); align-content: start; }
+}
+.calc-card { background: var(--paper-2); border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s5); }
+.calc-card h2 { font-size: var(--text-h3); margin-bottom: var(--s3); }
+.calc-form { display: grid; gap: var(--s4); margin: 0; min-width: 0; }
+.calc-form label { display: grid; gap: var(--s1); font-weight: 700; }
+.calc-form .hint { font-weight: 400; font-size: var(--text-sm); color: var(--ink-soft); }
+.calc-form input, .calc-form select { width: 100%; min-height: 48px; padding: 0 var(--s3); font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius); }
+.calc-form .btn { width: 100%; }
+.res { min-height: 8rem; display: grid; align-content: center; }
+.res-empty { font-size: var(--text-lg); color: var(--ink-soft); }
+.res-say { font-family: var(--font-display); font-weight: 800; font-size: var(--text-h3); }
+.res-big { font-family: var(--font-display); font-weight: 800; font-size: var(--text-hero); line-height: 1.1; margin-block: var(--s2); }
+.res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius); padding: var(--s3); overflow-wrap: anywhere; }
+.calc-formula-line { font-family: var(--font-pixel); font-size: var(--text-sm); }
+.calc-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.calc-table th, .calc-table td { border-bottom: 1px solid var(--tin); padding: var(--s3); text-align: left; }
+.calc-table td:last-child, .calc-table th:last-child { text-align: right; }
+.calc-src { padding-left: 1.25em; display: grid; gap: var(--s2); }
+.calc-src a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.calc-cta { background: var(--night); color: var(--paper); box-shadow: var(--shadow); }
+.calc-cta .btn { border-color: var(--night-2); }
+.calc-cta p + p { margin-top: var(--s3); }
+@media (max-width: 599px) { .calc-card { padding: var(--s4); } .band.calc-band { padding-block: var(--s7); } }
+
+/* ── 2단계 다듬기: 결과를 가장 센 색으로, 빈 결과는 점선 자리로, 입력칸은 도트 느낌으로 ── */
+.res.has { background: var(--honey); }
+.res:not(.has) { border-style: dashed; box-shadow: none; background: transparent; }
+.res-empty { font-size: var(--text-md); }
+.res-say { font-size: var(--text-md); }
+.res-formula { margin-top: var(--s4); }
+.calc-form input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+.calc-form input::-webkit-outer-spin-button, .calc-form input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-form select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2322305C'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.calc-form input, .calc-form select { box-shadow: inset 2px 2px 0 var(--tin); }
+.calc-form input::placeholder { color: var(--ink-soft); opacity: 1; }
+.calc-form :focus-visible { outline: 3px solid var(--night); outline-offset: 2px; box-shadow: 4px 4px 0 var(--honey); }
+.calc-table th { border-bottom: 2px solid var(--ink); font-family: var(--font-pixel); }
+.calc-table td:last-child { font-family: var(--font-pixel); font-variant-numeric: tabular-nums; }
+.calc-table tr[aria-current] td { background: var(--honey); }
+.c-res { scroll-margin-top: 96px; }
+@media (max-width: 599px) {
+  .calc-grid { gap: var(--s5); }
+  .calc-cta { padding: var(--s4); }
+  .calc-cta h2 { font-size: var(--text-md); }
+}
+
+/* ── 3단계: 젤리비 한 마리 (이미 있는 도트 그림, 처음 한 번만 통통) ── */
+.bee { image-rendering: pixelated; width: 48px; height: 48px; flex: none; }
+.res-empty { display: flex; align-items: center; gap: var(--s3); }
+.res-bee { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+.res-quip { font-size: var(--text-sm); }
+@media (prefers-reduced-motion: no-preference) {
+  .bee.hop { animation: bee-hop 0.6s steps(4, end) 1; }
+  @keyframes bee-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+}
+.res-empty[hidden] { display: none; }
+
+/* ── 5단계: 접근성 ── */
+.page-head .tag { font-size: max(14px, var(--text-sm)); }
+#err { color: var(--ink); background: var(--paper); border-left: 8px solid var(--honey); padding: var(--s2) var(--s3); }
+#err[hidden] { display: none; }

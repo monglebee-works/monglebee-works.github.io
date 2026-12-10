@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 맥 SSD 수명 계산기 · 디스크원</title>
+<meta name="description" content="하루에 쓰는 양과 SSD 용량만 넣으면 대략 몇 년 쓸 수 있는지 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/ssd-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 맥 SSD 수명 계산기 · 디스크원">
+<meta property="og:description" content="하루에 쓰는 양과 SSD 용량만 넣으면 대략 몇 년 쓸 수 있는지 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/ssd-life/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="앱=/apps/, 디스크원=/diskone/, SSD 수명 계산기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/ssd-life/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/ssd-life/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/ssd-life/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/diskone/ssd-life/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/diskone/ssd-life/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/apps/">앱</a></li><li><a href="/diskone/">디스크원</a></li><li aria-current="page">SSD 수명 계산기</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">맥 전용</span><span class="tag">계산기 · 무료</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">내 맥 SSD 수명 계산기</h1>
+      <p class="lead">하루에 얼마나 쓰는지만 넣어 보세요. 대략 몇 년인지 어림해 드려요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="내 맥 SSD 수명 계산기">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <form id="calc" class="calc-card calc-form c-form" novalidate>
+        <h2>내 숫자 넣기</h2>
+        <label for="day">하루에 SSD에 쓰는 양 (GB)<span class="hint">모르면 대충 넣어도 돼요. 디스크원에서 지금까지 쓴 양을 보고 어림해도 돼요.</span>
+          <input id="day" name="day" type="number" inputmode="decimal" min="0.1" step="any" placeholder="예: 20"></label>
+        <label for="size">SSD 용량
+          <select id="size" name="size"><option value="256">256 GB</option><option value="512">512 GB</option><option value="1000">1 TB</option><option value="2000">2 TB</option><option value="4000">4 TB</option></select></label>
+        <label for="tbw">정격 쓰기 수명 (TBW)<span class="hint">모르면 그대로 두세요. 용량에 맞는 보통값이 들어 있어요. 제조사마다 달라서 대략값이에요.</span>
+          <input id="tbw" name="tbw" type="number" inputmode="decimal" min="1" step="any"></label>
+        <p id="err" class="note" role="alert" hidden>0보다 큰 숫자를 넣어 주세요. (하루 쓰는 양은 100만 GB 이하로 넣어 주세요.)</p>
+        <button class="btn" type="submit">결과 보기</button>
+        <p class="note">계산은 이 화면 안에서만 해요. 넣은 숫자는 어디로도 보내거나 저장하지 않고, 쿠키도 쓰지 않아요.</p>
+      </form>
+      <div class="calc-card c-tab">
+        <h2>용량별 보통값 (대략)</h2>
+        <table class="calc-table"><caption class="visually-hidden">용량별 보통값 (대략)</caption>
+          <thead><tr><th scope="col">용량</th><th scope="col">쓰기 수명 (TBW)</th></tr></thead>
+          <tbody><tr data-size="256"><td>256 GB</td><td>150</td></tr><tr data-size="512"><td>512 GB</td><td>300</td></tr><tr data-size="1000"><td>1 TB</td><td>600</td></tr><tr data-size="2000"><td>2 TB</td><td>1,200</td></tr><tr data-size="4000"><td>4 TB</td><td>2,400</td></tr></tbody></table>
+        <p class="note" style="margin-top: var(--s3)">제조사·모델마다 달라요. 삼성 870 EVO 보증 표기(250GB·500GB·1TB·2TB·4TB)를 같은 용량대의 예로 든 대략값이에요. 256GB·512GB에는 250GB·500GB 값을 그대로 썼어요. 내 맥에 든 SSD의 값은 아니에요.</p>
+      </div>
+      </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="약 {n}년" data-over="100년 넘게" data-long="생각보다 오래 가요" data-mid="꽤 오래 쓸 수 있어요" data-short="하루에 꽤 많이 쓰는 편이에요" data-formula="{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}" data-bee="/img/px/jellybee-honey.svg" data-q-long="젤리비가 느긋하게 써도 된대요." data-q-mid="젤리비도 고개를 끄덕여요. 가끔 상태만 들여다봐 주세요." data-q-short="쓰는 양이 좀 많은 편이에요. 대략값이니 디스크원으로 실제 상태도 같이 봐 주세요.">
+        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>하루 쓰는 양을 넣으면 여기에 나와요. (예: 하루 20GB, 512GB 300TBW면 약 41년)</span></p>
+        <div class="res-body"></div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>어떻게 계산했나요</h2>
+        <p class="calc-formula-line">계산식: TBW × 1000 ÷ 하루 GB ÷ 365</p>
+        <p style="margin-top: var(--s3)">TBW는 제조사가 보증하는 총 쓰기량(TB)이에요. 1TB를 1000GB로 보고 하루에 쓰는 양으로 나눈 어림값일 뿐, 고장 날짜를 알려 주는 건 아니에요.</p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>정확한 값은 디스크원으로 재 보세요</h2>
+        <p>이 계산은 어림이에요. 디스크원은 연결한 SSD가 기록한 남은 수명과 쓴 양을 그대로 보여 줘요(수명 숫자는 NVMe SSD만). 홈페이지에서 받으면 모든 기능이 무료예요.</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">맥용 내려받기 (1.0.2)</a></p>
+        <p class="note" style="color: var(--tin)">애플 공증을 받은 설치 파일이에요. 아이폰·아이패드에서는 받아지지 않아요.</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>출처</h2>
+        <ol class="calc-src">
+          <li><a href="https://www.samsung.com/uk/business/memory-storage/sata-ssd/870-evo-sata-3-2-5-ssd-mz-77e1t0b-eu/" rel="noopener">삼성 870 EVO 공식 소개(영국): 용량별 보증 TBW 문구</a></li>
+          <li><a href="https://www.samsung.com/us/business/support/owners/product/870-evo-series-1tb/" rel="noopener">삼성 870 EVO 1TB 공식 지원 쪽(미국): 600 TBW 보증 표기</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">2026-12-10에 직접 열어 확인했어요. 확인하지 못한 숫자는 넣지 않았어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/assets/ssd-life.js" defer></script>
+</body>
+</html>

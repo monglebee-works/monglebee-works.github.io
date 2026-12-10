@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{diskone/ssd-life.title}}</title>
+<meta name="description" content="{{diskone/ssd-life.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/ssd-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{diskone/ssd-life.title}}">
+<meta property="og:description" content="{{diskone/ssd-life.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/ssd-life/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="{{diskone/ssd-life.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ssd-life.css">
+</head>
+<body>
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">{{apps.003}}</span><span class="tag">{{diskone/ssd-life.tag}}</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">{{diskone/ssd-life.h1}}</h1>
+      <p class="lead">{{diskone/ssd-life.lead}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream-2 calc-band" aria-label="{{diskone/ssd-life.h1}}">
+  <div class="container calc-grid">
+    <div class="calc-col">
+      <form id="calc" class="calc-card calc-form c-form" novalidate>
+        <h2>{{diskone/ssd-life.form}}</h2>
+        <label for="day">{{diskone/ssd-life.day}}<span class="hint">{{diskone/ssd-life.dayhint}}</span>
+          <input id="day" name="day" type="number" inputmode="decimal" min="0.1" step="any" placeholder="{{diskone/ssd-life.dayph}}"></label>
+        <label for="size">{{diskone/ssd-life.size}}
+          <select id="size" name="size"><option value="256">256 GB</option><option value="512">512 GB</option><option value="1000">1 TB</option><option value="2000">2 TB</option><option value="4000">4 TB</option></select></label>
+        <label for="tbw">{{diskone/ssd-life.tbw}}<span class="hint">{{diskone/ssd-life.tbwhint}}</span>
+          <input id="tbw" name="tbw" type="number" inputmode="decimal" min="1" step="any"></label>
+        <p id="err" class="note" role="alert" hidden>{{diskone/ssd-life.err}}</p>
+        <button class="btn" type="submit">{{diskone/ssd-life.go}}</button>
+        <p class="note">{{diskone/ssd-life.privacy}}</p>
+      </form>
+      <div class="calc-card c-tab">
+        <h2>{{diskone/ssd-life.tabh}}</h2>
+        <table class="calc-table"><caption class="visually-hidden">{{diskone/ssd-life.tabh}}</caption>
+          <thead><tr><th scope="col">{{diskone/ssd-life.tabc1}}</th><th scope="col">{{diskone/ssd-life.tabc2}}</th></tr></thead>
+          <tbody><tr data-size="256"><td>256 GB</td><td>150</td></tr><tr data-size="512"><td>512 GB</td><td>300</td></tr><tr data-size="1000"><td>1 TB</td><td>600</td></tr><tr data-size="2000"><td>2 TB</td><td>1,200</td></tr><tr data-size="4000"><td>4 TB</td><td>2,400</td></tr></tbody></table>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/ssd-life.tabnote}}</p>
+      </div>
+      </div>
+    <div class="calc-col">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="{{diskone/ssd-life.about}}" data-over="{{diskone/ssd-life.over}}" data-long="{{diskone/ssd-life.long}}" data-mid="{{diskone/ssd-life.mid}}" data-short="{{diskone/ssd-life.short}}" data-formula="{{diskone/ssd-life.formula}}" data-bee="/img/px/jellybee-honey.svg" data-q-long="{{diskone/ssd-life.qlong}}" data-q-mid="{{diskone/ssd-life.qmid}}" data-q-short="{{diskone/ssd-life.qshort}}">
+        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>{{diskone/ssd-life.empty}}</span></p>
+        <div class="res-body"></div>
+      </div>
+      <div class="calc-card c-how">
+        <h2>{{diskone/ssd-life.how}}</h2>
+        <p class="calc-formula-line">{{diskone/ssd-life.rule}}</p>
+        <p style="margin-top: var(--s3)">{{diskone/ssd-life.howtext}}</p>
+      </div>
+      <div class="calc-card calc-cta c-cta">
+        <h2>{{diskone/ssd-life.ctah}}</h2>
+        <p>{{diskone/ssd-life.ctap}}</p>
+        <p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">{{diskone.005}}</a></p>
+        <p class="note" style="color: var(--tin)">{{diskone.007}}</p>
+      </div>
+      <div class="calc-card c-src">
+        <h2>{{diskone/ssd-life.srch}}</h2>
+        <ol class="calc-src">
+          <li><a href="https://www.samsung.com/uk/business/memory-storage/sata-ssd/870-evo-sata-3-2-5-ssd-mz-77e1t0b-eu/" rel="noopener">{{diskone/ssd-life.src1}}</a></li>
+          <li><a href="https://www.samsung.com/us/business/support/owners/product/870-evo-series-1tb/" rel="noopener">{{diskone/ssd-life.src2}}</a></li>
+        </ol>
+        <p class="note" style="margin-top: var(--s3)">{{diskone/ssd-life.srcnote}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/assets/ssd-life.js" defer></script>
+</body>
+</html>
