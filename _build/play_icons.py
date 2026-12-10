@@ -314,6 +314,28 @@ ICONS = {
 }
 
 
+# 테스트·번역기(/test/<이름>/) 아이콘: img/px/test-<이름>.svg
+TEST_ICONS = {
+    "gungham": """
+................
+..KKKK..........
+..KPPK..KKKKKK..
+..KTTK..KPPPPK..
+..KHHK..KPPPPK..
+..KHHK..KPPPPK..
+..KHHK..KCCCCK..
+..KHHK..KCCCCK..
+..KHHK..KCCCCK..
+..KHHK..KKKKKK..
+..KCCK..........
+...KCK.....P.P..
+....KK....PPPPP.
+.....K.....PPP..
+............P...
+................""",
+}
+
+
 def svg(grid):
     rows = grid.strip("\n").split("\n")
     out = []
@@ -332,8 +354,12 @@ def svg(grid):
 
 
 if __name__ == "__main__":
+    for name, grid in TEST_ICONS.items():
+        rows = grid.strip("\n").split("\n")
+        assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+        (ROOT / "img" / "px" / f"test-{name}.svg").write_text(svg(grid), encoding="utf-8")
     for name, grid in ICONS.items():
         rows = grid.strip("\n").split("\n")
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name  # 16×16 격자인지 확인
         (ROOT / "img" / "px" / f"play-{name}.svg").write_text(svg(grid), encoding="utf-8")
-    print(f"아이콘 {len(ICONS)}개 만듦: img/px/play-*.svg")
+    print(f"아이콘 {len(ICONS)}개 만듦: img/px/play-*.svg (테스트 아이콘 {len(TEST_ICONS)}개: img/px/test-*.svg)")

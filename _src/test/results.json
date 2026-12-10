@@ -1,0 +1,424 @@
+{
+ "gungham": [
+  {
+   "key": "pencil-eraser",
+   "name": {
+    "ko": "연필과 지우개",
+    "en": "Pencil & Eraser"
+   },
+   "line": {
+    "ko": "연필과 지우개: 쓰고 지우고 다시 쓰며 함께 자라는 짝.",
+    "en": "Pencil & Eraser: A pair that grows by writing, erasing and writing again."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 연필과 지우개 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Pencil & Eraser pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "scissors-glue",
+   "name": {
+    "ko": "가위와 풀",
+    "en": "Scissors & Glue stick"
+   },
+   "line": {
+    "ko": "가위와 풀: 자르는 쪽과 붙이는 쪽, 반대라서 완성되는 짝.",
+    "en": "Scissors & Glue stick: One cuts, one sticks; opposites that complete each other."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 가위와 풀 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Scissors & Glue stick pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "ruler-protractor",
+   "name": {
+    "ko": "자와 각도기",
+    "en": "Ruler & Protractor"
+   },
+   "line": {
+    "ko": "자와 각도기: 반듯함과 각도를 아는 정확한 짝.",
+    "en": "Ruler & Protractor: A precise pair that knows straight lines and angles."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 자와 각도기 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Ruler & Protractor pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "ballpoint-notebook",
+   "name": {
+    "ko": "볼펜과 공책",
+    "en": "Ballpoint pen & Notebook"
+   },
+   "line": {
+    "ko": "볼펜과 공책: 꾹꾹 눌러 쓴 말을 끝까지 받아 주는 짝.",
+    "en": "Ballpoint pen & Notebook: A pair where every pressed-in word is taken all the way."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 볼펜과 공책 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Ballpoint pen & Notebook pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "highlighter-textbook",
+   "name": {
+    "ko": "형광펜과 교과서",
+    "en": "Highlighter & Textbook"
+   },
+   "line": {
+    "ko": "형광펜과 교과서: 중요한 곳을 알아보고 칠해 주는 짝.",
+    "en": "Highlighter & Textbook: A pair that spots what matters and marks it."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 형광펜과 교과서 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Highlighter & Textbook pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "mechanical-lead",
+   "name": {
+    "ko": "샤프와 샤프심",
+    "en": "Mechanical pencil & Lead refill"
+   },
+   "line": {
+    "ko": "샤프와 샤프심: 하나가 끝나면 다른 하나가 이어 주는 든든한 짝.",
+    "en": "Mechanical pencil & Lead refill: A dependable pair: when one runs out, the other carries on."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 샤프와 샤프심 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Mechanical pencil & Lead refill pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "stapler-paper",
+   "name": {
+    "ko": "스테이플러와 종이",
+    "en": "Stapler & Paper"
+   },
+   "line": {
+    "ko": "스테이플러와 종이: 흩어진 것을 한데 모아 주는 짝.",
+    "en": "Stapler & Paper: A pair that gathers scattered things together."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 스테이플러와 종이 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Stapler & Paper pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "sticky-diary",
+   "name": {
+    "ko": "포스트잇과 다이어리",
+    "en": "Sticky note & Diary"
+   },
+   "line": {
+    "ko": "포스트잇과 다이어리: 작은 메모가 큰 하루에 붙는 짝.",
+    "en": "Sticky note & Diary: A pair where small notes stick to big days."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 포스트잇과 다이어리 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Sticky note & Diary pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "tape-giftbox",
+   "name": {
+    "ko": "테이프와 선물상자",
+    "en": "Tape & Gift box"
+   },
+   "line": {
+    "ko": "테이프와 선물상자: 마음을 포장해서 붙여 주는 짝.",
+    "en": "Tape & Gift box: A pair that wraps a feeling and seals it."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 테이프와 선물상자 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Tape & Gift box pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "correction-typo",
+   "name": {
+    "ko": "수정테이프와 오타",
+    "en": "Correction tape & Typo"
+   },
+   "line": {
+    "ko": "수정테이프와 오타: 실수를 감싸 주고 다시 쓰게 해 주는 짝.",
+    "en": "Correction tape & Typo: A pair that covers a slip and lets you write again."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 수정테이프와 오타 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Correction tape & Typo pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "clip-document",
+   "name": {
+    "ko": "클립과 서류",
+    "en": "Paper clip & Document"
+   },
+   "line": {
+    "ko": "클립과 서류: 흩어지지 않게 꼭 물고 있는 짝.",
+    "en": "Paper clip & Document: A pair that holds on so nothing scatters."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 클립과 서류 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Paper clip & Document pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "colorpencil-sketchbook",
+   "name": {
+    "ko": "색연필과 스케치북",
+    "en": "Colored pencil & Sketchbook"
+   },
+   "line": {
+    "ko": "색연필과 스케치북: 색이 번져도 괜찮은 자유로운 짝.",
+    "en": "Colored pencil & Sketchbook: A free pair where color is allowed to bleed."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 색연필과 스케치북 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Colored pencil & Sketchbook pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "crayon-drawingpaper",
+   "name": {
+    "ko": "크레파스와 도화지",
+    "en": "Crayon & Drawing paper"
+   },
+   "line": {
+    "ko": "크레파스와 도화지: 마음껏 칠해도 받아 주는 넓은 짝.",
+    "en": "Crayon & Drawing paper: A wide-open pair that takes every scribble."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 크레파스와 도화지 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Crayon & Drawing paper pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "stamp-inkpad",
+   "name": {
+    "ko": "도장과 인주",
+    "en": "Stamp & Ink pad"
+   },
+   "line": {
+    "ko": "도장과 인주: 찍을 때까지 서로를 채워 주는 짝.",
+    "en": "Stamp & Ink pad: A pair that keeps refilling each other until the stamp lands."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 도장과 인주 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Stamp & Ink pad pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "pencilcase-schoolbag",
+   "name": {
+    "ko": "필통과 책가방",
+    "en": "Pencil case & School bag"
+   },
+   "line": {
+    "ko": "필통과 책가방: 안에 든 것을 함께 지키고 나르는 든든한 짝.",
+    "en": "Pencil case & School bag: A sturdy pair that carries and protects everything inside."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 필통과 책가방 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Pencil case & School bag pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "compass-circle",
+   "name": {
+    "ko": "컴퍼스와 원",
+    "en": "Compass & Circle"
+   },
+   "line": {
+    "ko": "컴퍼스와 원: 한 점을 중심으로 둥글게 이어지는 짝.",
+    "en": "Compass & Circle: A pair that curves around one steady point."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 컴퍼스와 원 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Compass & Circle pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "origami-paste",
+   "name": {
+    "ko": "색종이와 딱풀",
+    "en": "Origami paper & Paste stick"
+   },
+   "line": {
+    "ko": "색종이와 딱풀: 접고 붙여서 새 모양을 만드는 짝.",
+    "en": "Origami paper & Paste stick: A pair that folds and sticks into something new."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 색종이와 딱풀 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Origami paper & Paste stick pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "sticker-desk",
+   "name": {
+    "ko": "스티커와 책상",
+    "en": "Sticker & Desk"
+   },
+   "line": {
+    "ko": "스티커와 책상: 붙이는 대로 우리 자리가 되는 짝.",
+    "en": "Sticker & Desk: A pair that turns any spot into your own."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 스티커와 책상 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Sticker & Desk pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "scratchpad-doodle",
+   "name": {
+    "ko": "연습장과 낙서",
+    "en": "Scratch pad & Doodle"
+   },
+   "line": {
+    "ko": "연습장과 낙서: 아무 말이나 낙서해도 되는 편한 짝.",
+    "en": "Scratch pad & Doodle: An easy pair where any scribble is welcome."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 연습장과 낙서 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Scratch pad & Doodle pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  },
+  {
+   "key": "thumbtack-corkboard",
+   "name": {
+    "ko": "압정과 코르크판",
+    "en": "Thumbtack & Corkboard"
+   },
+   "line": {
+    "ko": "압정과 코르크판: 꽂아 두면 오래 기억해 주는 짝.",
+    "en": "Thumbtack & Corkboard: A pair that remembers whatever you pin to it."
+   },
+   "more": {
+    "ko": [
+     "궁합 %는 이름마다 달라요. 이 짝은 압정과 코르크판 조합이에요.",
+     "내 이름과 친구 이름을 넣으면 우리 둘은 어떤 짝이 나올까요?"
+    ],
+    "en": [
+     "The percentage depends on the names. This is the Thumbtack & Corkboard pairing.",
+     "Type your name and a friend’s to see which pair you get."
+    ]
+   }
+  }
+ ]
+}

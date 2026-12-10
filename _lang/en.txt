@@ -2256,3 +2256,99 @@ You write quite a lot. This is a rough estimate, so check the real health with D
 
 ## diskone/ssd-life.err
 Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)
+
+## test/common.more
+More tests and translators
+
+## test/common.home
+Monglebee Works home
+
+## test/gungham.og
+https://monglebee-works.github.io/en/test/gungham/og.png
+
+## test/gungham.title
+Our Stationery Match · Monglebee Tests
+
+## test/gungham.desc
+Enter two names and get a stationery pair, a match percentage and a one-line reading. The same two names always give the same result. Free, no sign-up.
+
+## test/gungham.crumbs
+Tests=/test/, Our Stationery Match
+
+## test/gungham.eyebrow
+STATIONERY MATCH · FOR FUN
+
+## test/gungham.h1
+Our Stationery Match
+
+## test/gungham.intro
+Type two names and the two of you become a pair of stationery items, with a match percentage and a one-line reading. Swapping the two names gives the same result.
+
+## test/gungham.funT
+Just for fun
+
+## test/gungham.funB
+It is only calculated from the names by a fixed rule, not a real compatibility reading. The names stay on this device (they only go into the share link).
+
+## test/gungham.l1
+First name
+
+## test/gungham.l2
+Second name
+
+## test/gungham.p1
+e.g. Sky
+
+## test/gungham.p2
+e.g. Sea
+
+## test/gungham.go
+See our match
+
+## test/index.title
+Free Personality and Fun Tests | Monglebee Tests
+
+## test/index.desc
+Two names, ten questions, a sentence in another voice. Free, no sign-up: fun tests and translators from Monglebee Works.
+
+## test/index.crumbs
+Tests=/test/
+
+## test/index.kicker
+TESTS AND TRANSLATORS
+
+## test/index.h1
+Tests and translators, just for fun
+
+## test/index.lead
+Everything runs on this device and nothing is sent to a server. No sign-up, no ads, and every result becomes a card you can send to a friend.
+
+## test/index.alt
+Monglebee tests and translators banner
+
+## test/index.cap
+Light tests from the Night Stationery shop
+
+## test/index.list
+List of tests and translators
+
+## test/index.start
+Try the first test
+
+## test/result.suffix
+Monglebee Tests
+
+## test/result.crumb
+Tests
+
+## test/result.alt
+Result card picture: {n}
+
+## test/result.try
+Try it too
+
+## test/result.others
+Other tests
+
+## test/result.all
+See all tests

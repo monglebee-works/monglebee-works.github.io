@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/gungham.title}}</title>
+<meta name="description" content="{{test/gungham.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/gungham/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/gungham.title}}">
+<meta property="og:description" content="{{test/gungham.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/gungham/">
+<meta property="og:image" content="{{test/gungham.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/gungham.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/gungham.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/gungham.eyebrow}}</p>
+<h1 class="title">{{test/gungham.h1}}</h1>
+<p class="intro">{{test/gungham.intro}}</p>
+<form id="f" novalidate>
+<div class="fun"><strong>{{test/gungham.funT}}</strong><span>{{test/gungham.funB}}</span></div>
+<label class="fld"><span>{{test/gungham.l1}}</span><input class="in" id="n1" maxlength="12" autocomplete="off" placeholder="{{test/gungham.p1}}"></label>
+<label class="fld"><span>{{test/gungham.l2}}</span><input class="in" id="n2" maxlength="12" autocomplete="off" placeholder="{{test/gungham.p2}}"></label>
+<button class="btn-main" id="go" type="submit">{{test/gungham.go}}</button>
+<p class="sharenote" id="err" role="alert"></p>
+</form>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
+  // 물건 40개를 20쌍으로 묶는다(PAIRS 는 ITEMS 번호). 풀이 LINES 는 궁합 %가 낮은 쪽부터 4묶음(41~59, 60~74, 75~89, 90~99), 묶음마다 10개.
+  const ITEMS = [["연필", "Pencil"], ["지우개", "Eraser"], ["가위", "Scissors"], ["풀", "Glue stick"], ["자", "Ruler"], ["각도기", "Protractor"], ["볼펜", "Ballpoint pen"], ["공책", "Notebook"], ["형광펜", "Highlighter"], ["교과서", "Textbook"], ["샤프", "Mechanical pencil"], ["샤프심", "Lead refill"], ["스테이플러", "Stapler"], ["종이", "Paper"], ["포스트잇", "Sticky note"], ["다이어리", "Diary"], ["테이프", "Tape"], ["선물상자", "Gift box"], ["수정테이프", "Correction tape"], ["오타", "Typo"], ["클립", "Paper clip"], ["서류", "Document"], ["색연필", "Colored pencil"], ["스케치북", "Sketchbook"], ["크레파스", "Crayon"], ["도화지", "Drawing paper"], ["도장", "Stamp"], ["인주", "Ink pad"], ["필통", "Pencil case"], ["책가방", "School bag"], ["컴퍼스", "Compass"], ["원", "Circle"], ["색종이", "Origami paper"], ["딱풀", "Paste stick"], ["스티커", "Sticker"], ["책상", "Desk"], ["연습장", "Scratch pad"], ["낙서", "Doodle"], ["압정", "Thumbtack"], ["코르크판", "Corkboard"]];
+  const PAIRS = [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15], [16, 17], [18, 19], [20, 21], [22, 23], [24, 25], [26, 27], [28, 29], [30, 31], [32, 33], [34, 35], [36, 37], [38, 39]];
+  const KEYS = ["pencil-eraser", "scissors-glue", "ruler-protractor", "ballpoint-notebook", "highlighter-textbook", "mechanical-lead", "stapler-paper", "sticky-diary", "tape-giftbox", "correction-typo", "clip-document", "colorpencil-sketchbook", "crayon-drawingpaper", "stamp-inkpad", "pencilcase-schoolbag", "compass-circle", "origami-paste", "sticker-desk", "scratchpad-doodle", "thumbtack-corkboard"];
+  const LINES = [[["쓰임은 달라도 서로 다른 칸을 채워 주는 사이예요.", "Different uses, but you fill each other’s empty slots."], ["정반대 같은 두 물건, 그래서 서로가 신기해요.", "Two items that look like opposites, so each finds the other fascinating."], ["아직 서랍의 다른 칸에 있지만 같이 쓸 날이 올 거예요.", "Still in different drawer slots, but a day of using them together will come."], ["평소엔 모르는 척하다가 급할 때 서로에게 손이 가요.", "Usually pretending not to know each other, until a rush sends a hand to both."], ["천천히 길들이는 중이라 오래 걸리지만 그만큼 오래가요.", "Still being broken in slowly. It takes a while, and lasts as long."], ["맞는 일은 적어도 한 번 맞으면 오래 기억에 남아요.", "Few things fit, but when one does, it is remembered for a long time."], ["비 오는 날 같이 쓰면 의외로 잘 맞을지도 몰라요.", "Try using them together on a rainy day. They may surprise you."], ["지금은 거리를 두는 편이 편해요. 필요할 때 가까워져요.", "Some distance is comfortable for now. You will come closer when needed."], ["서로 쓰는 법을 아직 모를 뿐이에요. 설명서를 같이 읽어 봐요.", "You just have not learned how to use each other yet. Read the manual together."], ["퍼센트는 낮아도 재미는 높은 의외의 짝이에요.", "A low percentage, but high fun: an unexpected pair."]], [["취향은 다르지만 필요할 때 서로를 찾게 되는 사이예요.", "Different tastes, but you look for each other when it counts."], ["같은 필통이지만 쓰는 순서가 달라서 맞춰 가는 재미가 있어요.", "Same pencil case, different order of use, so fitting together is half the fun."], ["서로 한두 번 양보하면 훨씬 매끄러워져요.", "Give way once or twice and everything runs much smoother."], ["속도가 달라서 처음엔 엇갈리지만 맞추면 꽤 든든해요.", "Different speeds clash at first, but once matched you are quite dependable."], ["가끔 상대가 어디 갔나 찾게 되는 사이, 찾으면 반가워요.", "Sometimes you wonder where the other went, and are glad to find them."], ["서로를 알아 가는 중이에요. 시간이 쓸모를 더해 줘요.", "Getting to know each other. Time adds usefulness."], ["같이 쓰는 날보다 따로 쓰는 날이 조금 많아도 괜찮아요.", "It is fine if you are used apart a bit more often than together."], ["누가 먼저 손을 내미느냐가 열쇠예요.", "The key is who reaches out first."], ["한 번 같이 써 보면 생각보다 괜찮다는 평이에요.", "Once tried together, people say it is better than expected."], ["맞는 건 반쯤, 나머지 반은 같이 만들어 가는 사이예요.", "Half of it fits already, and you build the other half together."]], [["대체로 손발이 잘 맞고 가끔 자리를 두고 티격태격해요.", "Mostly in step, with the occasional squabble over who gets the spot."], ["한쪽이 앞서면 다른 쪽이 천천히 따라오는 느긋한 짝이에요.", "A relaxed pair: when one leads, the other follows at its own pace."], ["처음엔 어색해도 하루만 같이 써 보면 금세 익숙해져요.", "Awkward at first, but one day together and you are used to it."], ["서로 다른 점이 오히려 쓸모를 넓혀 줘요.", "Your differences actually widen what you can do."], ["급할 땐 한쪽이, 느긋할 땐 다른 쪽이 빛나요.", "One shines in a hurry, the other when there is time."], ["같이 있으면 일이 술술, 따로 있어도 나쁘지 않아요.", "Things flow when together, and apart is not bad either."], ["가끔 서랍 속에서 엉키지만 풀고 나면 더 단단해지는 사이예요.", "You tangle in the drawer sometimes, and come out stronger once untangled."], ["서로의 장점을 빌려 쓰는 데 능숙해요.", "You are good at borrowing each other’s strengths."], ["작은 일은 척척, 큰 일은 의논하면 더 좋아요.", "Small jobs are quick, and big ones go better when discussed."], ["같이 쓰면 즐겁고 같이 정리하면 더 즐거운 짝이에요.", "Fun to use together, even more fun to tidy up together."]], [["쓰는 만큼 닳지만 닳는 것까지 아깝지 않은 사이예요.", "You wear down as you are used, and it never feels like a waste."], ["한 필통에 넣어 두면 소리까지 맞는 짝이에요.", "Put them in one pencil case and even their rattle matches."], ["하나가 쓰이면 다른 하나가 자연스럽게 뒷정리를 해 줘요.", "When one is used, the other quietly tidies up after."], ["둘이 함께일 때 책상이 가장 단정해 보여요.", "The desk looks tidiest when the two of you are together."], ["말하지 않아도 다음 순서를 알아채는 문방구 베스트 짝이에요.", "A best-pair of stationery that knows the next step without being told."], ["서로의 빈틈을 정확히 메워 주는 사이예요.", "You fill each other’s gaps exactly."], ["오래 쓸수록 길이 드는 짝, 새것보다 낡은 것이 더 좋아요.", "The longer you are used, the better you fit. Worn-in beats brand new."], ["둘 중 하나만 없어도 책상이 허전해서 금방 눈에 띄어요.", "If either is missing, the desk feels empty at once."], ["밤의 문방구 불빛 아래 가장 오래 같이 진열되는 짝이에요.", "The pair that stays on display together longest under the Night Stationery lights."], ["쓰임이 딱 맞아서 문방구 주인도 같이 포장해 줄 거예요.", "A perfect fit; even the shopkeeper would wrap them together."]]];
+  const T = {
+    ko: { title: '우리 둘 문방구 궁합', kick: '우리 둘 문방구 궁합', match: p => `궁합 ${p}%`, both: '두 이름을 모두 적어 주세요.', tail: '밤의 문방구 · 재미로 보는 테스트', who: (n, i) => `${n} = ${i}`, share: (a, b, p, nm) => `${a}님과 ${b}님은 ${nm} 짝, 궁합 ${p}%! 너희는 몇 %나 나와?`, inv: '우리 둘 문방구 궁합 해 보자. 이름만 넣으면 돼!', aria: (a, b, p) => `결과 카드: ${a}과 ${b}, 궁합 ${p}%` },
+    en: { title: 'Our Stationery Match', kick: 'OUR STATIONERY MATCH', match: p => `${p}% match`, both: 'Please type both names.', tail: 'Night Stationery · a test for fun', who: (n, i) => `${n} = ${i}`, share: (a, b, p, nm) => `${a} and ${b} are a ${nm} pair: ${p}% match! What does yours say?`, inv: 'Let’s check our stationery match. Just type your names!', aria: (a, b, p) => `Result card: ${a} and ${b}, ${p}% match` }
+  }[en ? 'en' : 'ko'];
+  const josa = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 ? '과' : '와'; };
+  const norm = s => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
+  // 같은 두 이름 → 늘 같은 결과, 순서는 상관없음: 이름을 다듬어 사전순으로 묶은 열쇠에서만 계산한다.
+  function calc(n1, n2) {
+    const a = norm(n1), b = norm(n2), first = a <= b, key = (first ? a : b) + '\u0001' + (first ? b : a);
+    const pair = PAIRS[fnv(key) % PAIRS.length], pct = 41 + fnv(key + '#') % 59, band = pct < 60 ? 0 : pct < 75 ? 1 : pct < 90 ? 2 : 3;
+    const line = LINES[band][fnv(key + '~') % 10][L];
+    const iA = ITEMS[pair[first ? 0 : 1]][L], iB = ITEMS[pair[first ? 1 : 0]][L];   // 이름 순서대로 물건을 나눠 준다
+    return { pct, line, iA, iB, ia: pair[0], ib: pair[1], pi: PAIRS.indexOf(pair) };
+  }
+  let st = null;
+  const canvas = $('#cardCanvas');
+  const title = r => en ? `${ITEMS[r.ia][1]} & ${ITEMS[r.ib][1]}` : `${ITEMS[r.ia][0]}${josa(ITEMS[r.ia][0])} ${ITEMS[r.ib][0]}`;
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, v = o.g, w = R - X;
+    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 60);
+    const bw = 400, by = top + 84, bh = 150;
+    [[X + 40, v.a, v.iA], [R - 40 - bw, v.b, v.iB]].forEach(([bx, nm, it]) => {
+      c.fillStyle = col('night-3'); c.fillRect(bx, by, bw, bh); c.textAlign = 'center';
+      c.fillStyle = col('tin'); const [ns, nl] = fit(c, nm, body, 39, 39, bw - 30, 1); c.font = body(ns); c.fillText(nl[0], bx + bw / 2, by + 52);
+      c.fillStyle = col('paper'); const [is, il] = fit(c, it, disp, 52, 34, bw - 30, 2); c.font = disp(is); il.forEach((t, i) => c.fillText(t, bx + bw / 2, by + 106 + i * is * 1.1 - (il.length - 1) * is * .5));
+    });
+    c.fillStyle = col('pink'); c.font = g.pix(48); c.fillText('&', 540, by + bh / 2 + 16);
+    c.fillStyle = col('honey'); c.font = disp(110); c.fillText(v.pct + '%', 540, by + bh + 105);
+    c.fillStyle = col('paper'); const [ls, ll] = fit(c, v.line, body, 39, 34, w - 80, 3); c.font = body(ls); ll.slice(0, 3).forEach((t, i) => c.fillText(t, 540, by + bh + 156 + i * Math.round(ls * 1.18)));
+  }
+  function cardOpts() {
+    return { inner, en, title: T.title, kicker: title(st.r), value: st.r.pct + '%', url: mgTest.shortUrl(), date: mgTest.date(), g: { a: st.n1, b: st.n2, iA: st.r.iA, iB: st.r.iB, pct: st.r.pct, line: st.r.line } };
+  }
+  const draw = () => { const o = cardOpts(); window.__card = { title: o.kicker, pct: o.g.pct, line: o.g.line, a: o.g.a, b: o.g.b, iA: o.g.iA, iB: o.g.iB }; return mgCard.draw(canvas, o); };
+  function show(n1, n2) {
+    const r = calc(n1, n2); st = { n1, n2, r };
+    $('#kick').textContent = T.kick; $('#big').textContent = T.match(r.pct); $('#mid').textContent = r.line;
+    $('#note').textContent = `${T.who(n1, r.iA)}\n${T.who(n2, r.iB)}\n${title(r)} · ${mgTest.date()}`;
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false;
+    canvas.setAttribute('aria-label', T.aria(n1, n2, r.pct)); draw();
+    const u = new URL(location.href); u.searchParams.set('a', n1); u.searchParams.set('b', n2); history.replaceState(null, '', u);
+  }
+  $('#f').addEventListener('submit', e => {
+    e.preventDefault(); const n1 = $('#n1').value.trim(), n2 = $('#n2').value.trim();
+    $('#err').textContent = ''; if (!n1 || !n2) { $('#err').textContent = T.both; return; }
+    show(n1, n2); $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  function again() {   // 처음 화면으로
+    st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; $('#n1').value = ''; $('#n2').value = ''; $('#err').textContent = '';
+    history.replaceState(null, '', location.pathname); $('#n1').focus();
+  }
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-gungham', title: T.title, again,
+    text: () => T.share(st.n1, st.n2, st.r.pct, title(st.r)),
+    url: () => mgTest.resultUrl(KEYS[st.r.pi]),                                   // 결과 유형(짝)별 주소: 미리보기 그림이 짝마다 다르다
+    invite: () => `${mgTest.home()}?a=${encodeURIComponent(st.n1)}&rec=invite`,   // 상대는 첫 이름이 채워진 시작 화면을 연다
+    inviteText: () => T.inv });
+  const q = new URLSearchParams(location.search), qa = (q.get('a') || '').slice(0, 12), qb = (q.get('b') || '').slice(0, 12);
+  if (qa.trim() && qb.trim()) { $('#n1').value = qa; $('#n2').value = qb; show(qa.trim(), qb.trim()); }
+  else if (qa.trim()) { $('#n1').value = qa; }
+  mgCard.ready.then(() => { if (st) draw(); });
+})();
+</script>
+</body>
+</html>

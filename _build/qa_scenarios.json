@@ -1,0 +1,7 @@
+{
+  "gungham": {
+    "ko": [ { "fill": ["#n1", "하늘"] }, { "fill": ["#n2", "바다"] }, { "click": "#go" } ],
+    "en": [ { "fill": ["#n1", "Sky"] }, { "fill": ["#n2", "Sea"] }, { "click": "#go" } ],
+    "compare": [["pct", "#big", "has"], ["line", "#mid", "eq"]]
+  }
+}

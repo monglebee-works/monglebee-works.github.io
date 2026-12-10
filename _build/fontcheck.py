@@ -11,7 +11,7 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 GOOGLE = "https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Gowun+Dodum&display=swap"  # 장난감 쪽 <link> 와 같은 주소
 GALMURI = "https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/"
 # 카드에서 글꼴마다 그리는 글: 큰 글씨(Hahmlet)·작은 글씨(Gowun Dodum)는 모든 글 조각, 도트 글씨(Galmuri11)는 머리 이름과 VS 만
-PIXEL_TEXT = "몽글비 놀이터 Monglebee Playground VS"
+PIXEL_TEXT = "몽글비 놀이터 Monglebee Playground VS 몽글비제작소 Monglebee Works &"
 
 
 def get(url):
@@ -43,7 +43,8 @@ def fonts():
 def needed():
     """장난감 쪽 안쪽 스크립트와 toy-card.js 의 따옴표 안 글자 (한글·영문·숫자·문장부호)"""
     src = (ROOT / "play" / "toy-card.js").read_text(encoding="utf-8")
-    for p in sorted(ROOT.glob("play/*/index.html")):
+    src += (ROOT / "test" / "test-card.js").read_text(encoding="utf-8")   # 테스트·번역기 카드
+    for p in sorted(ROOT.glob("play/*/index.html")) + sorted(ROOT.glob("test/*/index.html")):
         src += "".join(re.findall(r"<script>(.*?)</script>", p.read_text(encoding="utf-8"), re.S))
     src = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("//"))  # 주석 줄은 카드에 안 나온다
     text = "".join("".join(m) for m in re.findall(r"'([^'\n]*)'|\"([^\"\n]*)\"|`([^`]*)`", src))

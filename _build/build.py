@@ -9,7 +9,7 @@
 - 함께 만드는 것: 언어 고르기 메뉴, hreflang 링크, sitemap.xml
 - 앱 목록·앱 자동 소개 페이지: _src/apps.json 한 줄씩 (_build/apps.py)
 """
-import datetime, html, pathlib, re, sys
+import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PARTS, LANG = ROOT / "_src", ROOT / "_parts", ROOT / "_lang"
@@ -23,6 +23,10 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 APPS = appdata.load()
 TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
+# 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
+TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
+RESULTS = json.loads((SRC / "test" / "results.json").read_text(encoding="utf-8")) if (SRC / "test" / "results.json").exists() else {}
+RESULT_PAGES = sorted(f"test/{t}/r/{r['key']}/index.html" for t, v in RESULTS.items() for r in v)
 
 
 def langs():
@@ -128,6 +132,119 @@ def toys(d, en, all_langs, site_pages):
     return len(files)
 
 
+def L(o, lang):
+    """{"ko": …, "en": …} 칸에서 그 언어 글을(없으면 한국어)."""
+    return o.get(lang) or o["ko"]
+
+
+def tests_grid(lang):
+    """/test/ 목록의 카드들. 완성된(live) 테스트만."""
+    pre = "" if lang == "ko" else f"/{lang}"
+    return "\n".join(
+        f'      <a class="toy" href="{pre}/test/{t["slug"]}/" style="--c: var(--{t["color"]})"><span class="toy-icon"><img class="px" src="/img/px/test-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
+        f'<span class="toy-body"><strong>{html.escape(L(t["name"], lang))}</strong><span class="toy-say">{html.escape(L(t["desc"], lang))}</span></span></a>'
+        for t in TESTS if t.get("live"))
+
+
+def others(slug, lang, n=3):
+    """결과 쪽 아래 「다른 테스트」 카드: 이 테스트 다음 순서부터 n개. 링크 꼬리표 ?rec=<이 테스트> 로 어디서 왔는지 알린다."""
+    live = [t for t in TESTS if t.get("live")]
+    i = next((k for k, t in enumerate(live) if t["slug"] == slug), -1)
+    pick = [t for t in live[i + 1:] + live[:max(i, 0)] if t["slug"] != slug][:n]
+    pre = "" if lang == "ko" else f"/{lang}"
+    return "".join(
+        f'<a class="toy" href="{pre}/test/{t["slug"]}/?rec={slug}" style="--c: var(--{t["color"]})"><span class="toy-icon"><img class="px" src="/img/px/test-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
+        f'<span class="toy-body"><strong>{html.escape(L(t["name"], lang))}</strong><span class="toy-say">{html.escape(L(t["desc"], lang))}</span></span></a>' for t in pick)
+
+
+def test_data_js():
+    """test/tests-data.js: 시작 쪽 스크립트가 「다른 테스트」 카드를 그릴 때 읽는 목록(live 만, 한·영)."""
+    live = [{"slug": t["slug"], "color": t["color"], "name": t["name"], "desc": t["desc"]} for t in TESTS if t.get("live")]
+    (ROOT / "test" / "tests-data.js").write_text("// build.py 가 _src/test/tests.json 에서 만든다. 직접 고치지 않는다.\nwindow.MG_TESTS = " + json.dumps(live, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+RESULT_PAGE = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{locale}">
+<meta property="og:title" content="{ogtitle}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}">
+<meta property="og:image" content="{site}{path}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{site}{path}og.png">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{crumbs}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell resultpage">
+<p class="eyebrow">{testname}</p>
+<h1 class="title">{name}</h1>
+<p class="intro">{line}</p>
+<img class="resultpic" src="{path}og.png" width="1200" height="630" alt="{alt}">
+{more}<a class="btn-main as-link" href="{pre}/test/{slug}/?rec=result">{try_}</a>
+<h2 class="othersh">{others_h}</h2>
+<div class="others">{others}</div>
+<p class="tiny"><a href="{pre}/test/">{all_}</a> · <a href="{pre}/">{home}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>
+"""
+
+
+def test_results(all_langs, names, ko, en, pages):
+    """결과별 쪽: /test/<이름>/r/<결과>/ (한국어), /en/test/<이름>/r/<결과>/ (영어). 제목·미리보기(og)는 정적 글로 넣는다(크롤러는 자바스크립트를 안 돌림).
+    og 그림은 _build/test_og.mjs 가 같은 폴더에 og.png 로 만든다."""
+    count = 0
+    for lang in all_langs:
+        own = read_lang(LANG / f"{lang}.txt")
+        d = {**ko, **en, **own} if lang != "ko" else ko
+        pre = "" if lang == "ko" else f"/{lang}"
+        for slug, items in RESULTS.items():
+            t = next(x for x in TESTS if x["slug"] == slug)
+            for r in items:
+                rel = f"test/{slug}/r/{r['key']}/index.html"
+                path = url_of(rel, lang); tn = L(t["name"], lang); nm = L(r["name"], lang)
+                esc = html.escape
+                more = ""
+                if r.get("more"):
+                    more = "<ul class=\"more\">" + "".join(f"<li>{esc(x)}</li>" for x in L(r["more"], lang)) + "</ul>\n"
+                s = RESULT_PAGE.format(
+                    title=esc(f"{nm} · {tn} · {d['test/result.suffix']}"), desc=esc(L(r["line"], lang)), site=SITE, path=path, site_name=esc(d["404.007"]),
+                    locale=d["_lang.locale"], ogtitle=esc(f"{tn}: {nm}"), crumbs=esc(f"{d['test/result.crumb']}={pre}/test/, {tn}={pre}/test/{slug}/, {nm}"),
+                    testname=esc(tn), name=esc(nm), line=esc(L(r["line"], lang)), alt=esc(d["test/result.alt"].replace("{n}", nm)), more=more, pre=pre, slug=slug,
+                    try_=esc(d["test/result.try"]), others_h=esc(d["test/result.others"]), others=others(slug, lang), all_=esc(d["test/result.all"]), home=esc(d["test/common.home"]))
+                missing = set()
+                s = frame(s, d, missing)
+                s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
+                s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
+                s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
+                alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
+                alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
+                s = s.replace("</head>", alt + "</head>", 1)
+                out = ROOT / path.lstrip("/") / "index.html"
+                out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8"); count += 1
+    return count
+
+
 def build_page(rel, lang, d, all_langs, names, pages, missing):
     today = datetime.date.today()
     auto = {f'{a["slug"]}/index.html': a for a in APPS if not a.get("page")}
@@ -136,6 +253,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
     s = fill(s, d, missing)
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
+    s = s.replace("<!--#tests-grid-->", tests_grid(lang))
     s = frame(s, d, missing)
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
@@ -165,6 +283,10 @@ def sitemap(pages, all_langs):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    for rel in RESULT_PAGES:   # 테스트 결과별 쪽
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
+        for l in all_langs:
+            rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
@@ -190,4 +312,6 @@ if __name__ == "__main__":
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages)}쪽에 머리글·바닥글 끼움")
+    test_data_js()
+    print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
