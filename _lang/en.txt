@@ -2120,3 +2120,9 @@ The Sigh Meter
 
 ## toys.life-receipt
 Life Receipt
+
+## play.027
+<span class="toy-icon"><img class="px" src="/img/px/play-coffee-left.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Coffee Left Till Clock-Out</strong><span class="toy-say">Pick your clock-out time and the time left becomes “Coffee 3.2 cups · Sighs 41”. Imaginary cups, just a joke.</span></span>
+
+## toys.coffee-left
+Coffee Left Till Clock-Out

@@ -2077,3 +2077,6 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 
 ## play.025
 <span class="toy-icon"><img class="px" src="/img/px/play-life-receipt.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>인생 영수증</strong><span class="toy-say">오늘 한 일을 적으면 줄마다 쓸모 값을 매겨 문방구 영수증으로 뽑아 줘요. 장난이에요.</span></span>
+
+## play.027
+<span class="toy-icon"><img class="px" src="/img/px/play-coffee-left.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>퇴근까지 남은 커피</strong><span class="toy-say">퇴근 시각을 고르면 남은 시간이 「커피 3.2잔·한숨 41번」으로 바뀌어요. 상상 잔수, 농담이에요.</span></span>

@@ -19,7 +19,7 @@
     const label = en ? '한글' : 'English';
     // 쪽 자체 글이 처음엔 한국어라, 영어 주소에서는 한 번 눌러 영어 글로 시작한다(이동하지 않음).
     if (en && b.textContent.trim() === 'EN') { init = true; b.click(); init = false; }
-    const fix = () => { if (b.textContent !== label) b.textContent = label; b.setAttribute('aria-label', en ? '한국어 쪽으로 가기' : 'Go to the English page'); b.lang = en ? 'ko' : 'en'; };
+    const fix = () => { if (b.textContent !== label) b.textContent = label; b.setAttribute('aria-label', en ? '한글로 보기' : 'Go to the English page'); b.lang = en ? 'ko' : 'en'; };
     fix(); new MutationObserver(fix).observe(b, { childList: true, characterData: true, subtree: true });
   });
 })();

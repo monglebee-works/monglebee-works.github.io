@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>Coffee Left Till Clock-Out · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, Coffee Left Till Clock-Out">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.col-a,.col-b{display:contents}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.field label{font-size:15px;color:var(--paper)}
+#off{width:100%;min-height:48px;font:800 22px/1.2 var(--font-display);padding:8px 12px;border:2px solid var(--tin);background:var(--night-2);color:var(--honey);border-radius:0;color-scheme:dark}
+#off:focus-visible{outline:3px solid var(--honey);outline-offset:1px}
+.msg{min-height:22px;margin:4px 0 8px;font-size:14px;line-height:1.5;color:var(--honey)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.btn-sip,.btn-unit,.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:10px;cursor:pointer;touch-action:manipulation;color:var(--night-2);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-sip{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-sip:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
+.btn-unit{background:var(--sky);box-shadow:0 4px 0 var(--night-2)}
+.btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
+.btn-share{background:var(--pink);box-shadow:0 3px 0 var(--night-2);width:100%;margin-top:12px}
+.btn-sip:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
+:is(.btn-sip,.btn-unit,.btn-again,.btn-share):focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.cup{position:relative;display:inline-block;width:22px;height:20px;background:var(--night-2);border-radius:0 0 8px 8px;flex:none}
+.cup::after{content:"";position:absolute;right:-8px;top:4px;width:9px;height:10px;border:3px solid var(--night-2);border-left:0;border-radius:0 6px 6px 0}
+.cup::before{content:"";position:absolute;left:3px;right:3px;top:3px;height:4px;background:var(--honey)}
+.row.one{grid-template-columns:1fr;margin-top:8px}
+.cups{min-height:30px;margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;line-height:1.5;color:var(--tin)}
+.cups .cup{background:var(--honey);width:18px;height:16px}
+.cups .cup::before{background:var(--night-2);height:3px}
+.cups .cup::after{border-color:var(--honey);width:7px;height:8px;right:-6px;top:3px}
+/* 기록 카드 미리보기: 공유 카드(캔버스)와 같은 칸·같은 글을 같은 값에서 채운다 */
+.card{position:relative;margin:16px 0 0;border:2px solid var(--tin);background:var(--night-2);padding:14px 16px 14px;box-shadow:6px 6px 0 var(--honey)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:var(--pink);color:var(--night-2);font:800 15px/1.4 var(--font-body);padding:3px 12px}
+.corner{font-size:14px;color:var(--tin)}
+.card-label{margin:12px 0 4px;text-align:center;font-size:14px;color:var(--pink)}
+.card-line{margin:0;text-align:center;font:800 clamp(22px,6.4vw,28px)/1.3 var(--font-display);color:var(--honey);overflow-wrap:anywhere;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.units{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.units li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 10px;background:var(--night-3);color:var(--tin);font-size:14px;line-height:1.35}
+.units li b{font:800 16px/1.2 var(--font-display);color:var(--paper);white-space:nowrap}
+.units li.on{background:var(--honey);color:var(--night-2)}
+.units li.on b{color:var(--night-2)}
+.card-meta{margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:var(--tin)}
+.dex{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--tin)}
+.dex b{font-weight:400;border:2px dashed var(--night-3);padding:2px 9px;min-height:30px;display:inline-flex;align-items:center}
+.dex b.seen{border:2px solid var(--honey);color:var(--honey)}
+.note{font-size:14px;line-height:1.55;color:var(--tin);margin:10px 0 0}
+.saved{min-height:22px;margin:6px 0 0;font-size:14px;color:var(--honey)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:360px){.units{grid-template-columns:1fr}}
+/* 1024px 이상: 왼쪽에 소개·시각·단추, 오른쪽에 기록 카드 미리보기·저장·도장. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
+@media(min-width:1024px){
+ body.toy-wide.toy-page{display:flex;flex-direction:column}
+ body.toy-wide .site-foot{margin-top:auto}
+ body.toy-wide .shell{padding-top:28px;align-items:stretch}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;min-width:0;justify-content:center}
+ body.toy-wide.toy-page .shell>.top{grid-column:1/-1;justify-content:flex-end}
+ body.toy-wide .col-a{grid-column:1;grid-row:2}
+ body.toy-wide .col-b{grid-column:2;grid-row:2/4}
+ body.toy-wide .shell>.fun{grid-column:1;grid-row:3;margin:18px 0 0}
+ body.toy-wide .eyebrow{margin-top:0}
+ body.toy-wide .title{font-size:clamp(34px,3.4vw,44px)}
+ body.toy-wide .intro{font-size:17px;margin-bottom:16px}
+ body.toy-wide .col-b .card{margin-top:0;padding:22px 24px 20px}
+ body.toy-wide .badge{font-size:16px}
+ body.toy-wide .corner,body.toy-wide .card-label,body.toy-wide .card-meta{font-size:15px}
+ body.toy-wide .card-line{font-size:clamp(28px,2.9vw,36px)}
+ body.toy-wide .units li{font-size:15px;padding:10px 12px}
+ body.toy-wide .units li b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.btn-sip:active:not(:disabled){transform:none}}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/coffee-left/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/coffee-left/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/coffee-left/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/coffee-left/">
+</head>
+<body class="toy-page toy-wide">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Coffee Left Till Clock-Out</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="col-a">
+<p class="eyebrow" data-ko="오후 세 시의 장난 계산기" data-en="THE 3 PM JOKE CALCULATOR">THE 3 PM JOKE CALCULATOR</p>
+<h1 class="title" data-ko="퇴근까지 남은 커피" data-en="Coffee Left Till Clock-Out">Coffee Left Till Clock-Out</h1>
+<p class="intro" data-ko="퇴근 시각을 고르면 남은 시간이 「커피 3.2잔·한숨 41번」처럼 엉뚱한 단위로 바뀌어요. 「한 잔 마셨다」를 누르면 남은 잔이 줄고, 단위는 눌러 볼 때마다 돌아가요." data-en="Pick your clock-out time and the time left turns into silly units like “Coffee 3.2 cups · Sighs 41”. Press “Had a cup” to shrink it, and the units rotate each time you press.">Pick your clock-out time and the time left turns into silly units like “Coffee 3.2 cups · Sighs 41”. Press “Had a cup” to shrink it, and the units rotate each time you press.</p>
+<div class="field"><label for="off" data-ko="퇴근 시각" data-en="Clock-out time">Clock-out time</label><input id="off" type="time" value="18:00" step="60" aria-describedby="msg"></div>
+<p class="msg" id="msg" role="status"></p>
+<div class="row"><button class="btn-sip" id="sip" type="button" aria-describedby="cups"><i class="cup" aria-hidden="true"></i><span data-ko="한 잔 마셨다" data-en="Had a cup">Had a cup</span></button><button class="btn-unit" id="unit" type="button" data-ko="단위 바꾸기" data-en="Change units">Change units</button></div>
+<div class="cups" id="cups"></div>
+<div class="row one"><button class="btn-again" id="again" type="button" data-ko="다시 재기" data-en="Measure again">Measure again</button></div>
+</div>
+<div class="col-b">
+<section class="card" aria-label="기록 카드 미리보기">
+<div class="card-top"><span class="badge" id="badge"></span><span class="corner" id="corner"></span></div>
+<p class="card-label" id="label"></p>
+<p class="card-line" id="line"></p>
+<ul class="units" id="units" aria-label="모든 단위"></ul>
+<p class="card-meta" id="meta"></p>
+</section>
+<button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
+<p class="saved" id="saved" role="status"></p>
+<div class="dex" id="dex"></div>
+<p class="note" data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 기록은 이 기기 안에만 남고 어디로도 보내지 않아요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. Your stamps stay on this device and are never sent anywhere.">“Night Stationery” is an imaginary shop in the Monglebee Playground. Your stamps stay on this device and are never sent anywhere.</p>
+<p class="sr" id="say" role="status"></p>
+</div>
+<div class="fun" role="note"><strong data-ko="「농담」이에요 (상상 잔수)" data-en="A joke (imaginary cups)">A joke (imaginary cups)</strong><span data-ko="그냥 웃자고 하는 어림셈이에요. 커피 잔수와 한숨 횟수는 정해 둔 비율로 지어낸 숫자예요. 퇴근 시각은 저장하지 않고 알림도 없어요. 퇴근 시각을 고르거나 「다시 재기」를 누를 때만 계산해요." data-en="Just a joke sum for a laugh. The cups and sighs are made-up numbers from fixed ratios. Your clock-out time is never saved and there are no alerts. It only calculates when you pick a time or press “Measure again”.">Just a joke sum for a laugh. The cups and sighs are made-up numbers from fixed ratios. Your clock-out time is never saved and there are no alerts. It only calculates when you pick a time or press “Measure again”.</span></div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">Monglebee Works Playground</span> · <a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 퇴근까지 남은 커피: 열었을 때와 「다시 재기」·퇴근 시각을 바꿨을 때만 남은 분을 계산해 정해 둔 비율로 바꿔 보여 준다(알림·계속 갱신 없음).
+// 퇴근 시각은 저장하지 않는다. 기록(본 단위 도장)만 이 기기 브라우저에 남기고 서버로 보내지 않으며 주소에도 싣지 않는다. 언어는 주소로만(/en/ 이면 영어).
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const en = location.pathname.startsWith('/en/');
+  const KEY = 'monglebee-coffee-left-v1';
+  const CUP = 40;                                   // 「한 잔 마셨다」 한 번에 줄어드는 상상 시간(분)
+  const c1 = v => { const r = Math.round(v * 10) / 10; return r === 0 ? '0' : r.toFixed(1); };
+  const n0 = v => String(Math.round(v));
+  // 단위(고정 비율): min = 한 번에 걸리는 분. 비율을 바꾸려면 여기만 고친다. 화면과 카드가 같은 값을 읽는다.
+  const UNITS = en ? [
+    { min: 40, name: 'Coffee', val: v => `${c1(v)} cups` },
+    { min: 3, name: 'Sighs', val: n0 },
+    { min: 15, name: 'Window gazes', val: n0 },
+    { min: 5, name: 'Clock checks', val: n0 }
+  ] : [
+    { min: 40, name: '커피', val: v => `${c1(v)}잔` },
+    { min: 3, name: '한숨', val: v => `${n0(v)}번` },
+    { min: 15, name: '창밖 쳐다보기', val: v => `${n0(v)}번` },
+    { min: 5, name: '시계 확인', val: v => `${n0(v)}번` }
+  ];
+  const N = UNITS.length;
+  const T = en ? {
+    title: 'Coffee Left Till Clock-Out', badge: 'JOKE', corner: 'Night Stationery · a joke', label: 'Imaginary count (a joke)', sep: ' · ',
+    min: m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${r} min`; },
+    meta: (left, at, cups) => (left === T.min(0) ? T.empty + ' · ' : '') + `${left} left` + (cups ? ` · ${cups} cup${cups === 1 ? '' : 's'} had` : '') + ` · as of ${at}`,
+    pick: 'Pick a clock-out time first.', past: 'That time has already passed. Count today’s share as all drunk.', done: 'Imaginary cups all emptied. Clock-out time is coming (a joke).', empty: 'All emptied',
+    cups: n => n ? `Had ${n} cup${n === 1 ? '' : 's'} (each takes off ${CUP} imaginary minutes)` : `Each cup takes off ${CUP} imaginary minutes`,
+    unit: i => `Change units (now: ${UNITS[i].name})`, seen: 'Unit stamps', all: 'All units seen. That is enough laughing for today.', saved: 'Card saved.', shared: 'Share sheet opened.', closed: 'Share closed.', fail: 'Could not make the card. Please try again.',
+    share: 'Coffee Left Till Clock-Out', date: 'en-US', said: (l, m) => `${l}. ${m}`
+  } : {
+    title: '퇴근까지 남은 커피', badge: '농담', corner: '밤의 문방구 · 장난', label: '상상 잔수(농담)', sep: '·',
+    min: m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}시간 ${r}분` : `${h}시간`) : `${r}분`; },
+    meta: (left, at, cups) => (left === T.min(0) ? T.empty + ' · ' : '') + `남은 ${left}` + (cups ? ` · 마신 ${cups}잔` : '') + ` · ${at} 기준`,
+    pick: '퇴근 시각을 먼저 골라 주세요.', past: '그 시각은 이미 지났어요. 오늘 몫은 다 마신 걸로 쳐요.', done: '상상 잔을 다 비웠어요. 퇴근 시각이 와요(농담).', empty: '다 비웠어요',
+    cups: n => n ? `마신 잔 ${n}잔 (한 잔에 상상 ${CUP}분씩 줄어요)` : `한 잔에 상상 ${CUP}분씩 줄어요`,
+    unit: i => `단위 바꾸기 (지금: ${UNITS[i].name})`, seen: '단위 도장', all: '단위를 다 봤어요. 오늘은 여기까지만 웃어요.', saved: '카드를 저장했어요.', shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', fail: '카드를 만들지 못했어요. 다시 눌러 주세요.',
+    share: '퇴근까지 남은 커피', date: 'ko-KR', said: (l, m) => `${l}. ${m}`
+  };
+  const off = $('#off'), sip = $('#sip'), unitBtn = $('#unit'), again = $('#again'), share = $('#share'), msg = $('#msg'), canvas = $('#cardCanvas');
+  let st = null, main = 0, cups = 0, seen = new Set();
+  try { (JSON.parse(localStorage.getItem(KEY) || '{}').seen || []).forEach(i => { if (Number.isInteger(i) && i >= 0 && i < N) seen.add(i); }); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ seen: [...seen] })); } catch {} };
+  const pad = n => String(n).padStart(2, '0');
+  const dateText = () => new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+
+  // 계산: 지금(분)과 퇴근 시각(분)만 쓴다. 화면과 카드는 view() 한 곳의 값을 같이 읽는다.
+  function measure() {
+    if (!/^\d\d:\d\d$/.test(off.value)) { msg.textContent = T.pick; return false; }
+    const d = new Date(), now = d.getHours() * 60 + d.getMinutes(), [h, m] = off.value.split(':').map(Number);
+    const left = Math.max(0, h * 60 + m - now);
+    cups = 0; st = { left, at: `${pad(d.getHours())}:${pad(d.getMinutes())}` };
+    msg.textContent = left ? '' : T.past;
+    return true;
+  }
+  function view() {
+    if (!st) return null;
+    const raw = Math.max(0, st.left - CUP * cups);
+    const items = UNITS.map(u => ({ name: u.name, val: u.val(raw / u.min) }));
+    const a = items[main], b = items[(main + 1) % N];
+    return { raw, items, on: [main, (main + 1) % N], line: `${a.name} ${a.val}${T.sep}${b.name} ${b.val}`, meta: T.meta(T.min(raw), st.at, cups) };
+  }
+  function render() {
+    const v = view();
+    $('#badge').textContent = T.badge; $('#corner').textContent = T.corner; $('#label').textContent = T.label;
+    unitBtn.setAttribute('aria-label', T.unit(main));
+    $('#cups').innerHTML = (cups ? '<i class="cup" aria-hidden="true"></i>'.repeat(Math.min(cups, 10)) : '') + `<span>${T.cups(cups)}</span>`;
+    sip.disabled = !v || v.raw <= 0; share.disabled = !v;
+    if (v) {
+      $('#line').textContent = v.line; $('#meta').textContent = v.meta;
+      $('#units').innerHTML = v.items.map((it, i) => `<li${v.on.includes(i) ? ' class="on"' : ''}><span>${it.name}</span><b>${it.val}</b></li>`).join('');
+      $('#say').textContent = ''; requestAnimationFrame(() => { $('#say').textContent = T.said(v.line, v.meta); });
+    }
+    seen.add(main); save();
+    $('#dex').innerHTML = `<span>${T.seen} ${seen.size}/${N}</span>` + UNITS.map((u, i) => `<b class="${seen.has(i) ? 'seen' : ''}">${seen.has(i) ? u.name : '???'}</b>`).join('') + (seen.size === N ? `<span>${T.all}</span>` : '');
+    paint();
+  }
+
+  off.addEventListener('change', () => { if (measure()) render(); });
+  again.addEventListener('click', () => { if (measure()) render(); });
+  unitBtn.addEventListener('click', () => { main = (main + 1) % N; render(); });
+  sip.addEventListener('click', () => { const v = view(); if (!v || v.raw <= 0) return; cups++; render(); if (view().raw <= 0) msg.textContent = T.done; });
+
+  // 공유 카드: toy-card.js 틀 위에 이 장난감만의 계산서 칸(o.inner). 화면 카드와 같은 글(view 한 값)을 그대로 옮긴다.
+  function coffeeCard(c, g, o) {
+    const { X, R, top, bottom, col, fit, lines, disp, body, accent } = g, w = R - X, cf = o.cf;
+    c.fillStyle = col(accent); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('tin'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, bottom - top - 16);
+    const L = X + 36, Rr = R - 36;
+    c.textAlign = 'left'; c.font = body(39); const bw = c.measureText(cf.badge).width + 36;   // 「농담」 표시와 구석 글
+    c.fillStyle = col('pink'); c.fillRect(L, top + 30, bw, 54); c.fillStyle = col('night-2'); c.fillText(cf.badge, L + 18, top + 69);
+    c.textAlign = 'right'; c.fillStyle = col('tin'); c.fillText(cf.corner, Rr, top + 69);
+    const metaY = bottom - 30, cellH = bottom - top >= 510 ? 80 : 72, gap = 12, cellsTop = metaY - 54 - (2 * cellH + gap), labelY = top + 138;   // 이름이 두 줄이라 칸이 낮아지면 칸 높이만 줄인다
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(39); c.fillText(cf.label, 540, labelY);
+    c.fillStyle = col('honey'); const room = cellsTop - 10 - (labelY + 14), [vs, vl] = fit(c, o.value, disp, 76, 44, w - 80, 0, room);
+    const vh = Math.round(vs * 1.25), vy = labelY + 14 + (room - vh * vl.length) / 2 + vs * 0.95;
+    vl.forEach((t, i) => c.fillText(t, 540, vy + i * vh));
+    const cw = (Rr - L - gap) / 2;
+    cf.cells.forEach((cell, i) => {
+      const x = L + (i % 2) * (cw + gap), y = cellsTop + Math.floor(i / 2) * (cellH + gap);
+      c.fillStyle = cell.on ? col('honey') : col('night-3'); c.fillRect(x, y, cw, cellH);
+      c.textAlign = 'left'; c.font = body(39); c.fillStyle = cell.on ? col('night-2') : col('tin'); c.fillText(cell.name, x + 18, y + cellH / 2 + 14);
+      c.textAlign = 'right'; c.font = disp(44); c.fillStyle = cell.on ? col('night-2') : col('paper'); c.fillText(cell.val, x + cw - 18, y + cellH / 2 + 16);
+    });
+    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(39); lines(c, cf.meta, w - 72).slice(0, 1).forEach(t => c.fillText(t, 540, metaY));
+  }
+  const cardOpts = () => {
+    const v = view(), cf = { badge: T.badge, corner: T.corner, label: T.label, meta: v.meta, cells: v.items.map((it, i) => ({ name: it.name, val: it.val, on: v.on.includes(i) })) };
+    return { inner: coffeeCard, cf, en, title: T.title, kicker: T.label, value: v.line, sub: '', url: 'monglebee-works.github.io/en/play', date: dateText(), txt: v.line + v.meta + v.items.map(i => i.name + i.val).join('') };
+  };
+  const paint = () => { if (st) mgCard.ready.then(() => mgCard.draw(canvas, cardOpts())); };
+
+  share.addEventListener('click', async () => {
+    if (!st) return;
+    await mgCard.ready; await mgCard.draw(canvas, cardOpts());
+    canvas.toBlob(async blob => {
+      if (!blob) { $('#saved').textContent = T.fail; return; }
+      const file = new File([blob], 'monglebee-coffee-left.png', { type: 'image/png' });
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.shared; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.closed; return; } }   // 아이폰 사파리는 공유 시트로 저장
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-coffee-left.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.saved;
+    }, 'image/png');
+  });
+  document.documentElement.lang = en ? 'en' : 'ko';
+  $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
+  if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
+  measure(); render();
+})();
+</script>
+</body>
+</html>

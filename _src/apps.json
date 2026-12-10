@@ -743,6 +743,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-coffee-left",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/coffee-left/",
+   "pic": "/img/play-coffee-left.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "퇴근까지 남은 커피 첫 화면",
+    "en": "Coffee Left Till Clock-Out start screen"
+   },
+   "name": {
+    "ko": "퇴근까지 남은 커피",
+    "en": "Coffee Left Till Clock-Out"
+   },
+   "one": {
+    "ko": "퇴근 시각을 고르면 남은 시간이 「커피 3.2잔·한숨 41번」으로 바뀌어요. 상상 잔수, 농담이에요.",
+    "en": "Pick your clock-out time and the time left becomes “Coffee 3.2 cups · Sighs 41”. Imaginary cups, just a joke."
+   },
+   "get": {
+    "url": "/play/coffee-left/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

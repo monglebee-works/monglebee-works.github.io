@@ -10,6 +10,7 @@
   ACCENT['agree-button'] = 'mint';
   ACCENT['silly-award'] = 'honey';
   ACCENT['sigh-meter'] = 'sky';
+  ACCENT['coffee-left'] = 'honey';
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
   const toy = (location.pathname.match(/play\/([^/]+)/) || [])[1];
