@@ -243,8 +243,8 @@ def toys(d, en, all_langs, site_pages):
     for f, rel in zip(files, pages):
         missing = set()
         s = f.read_text(encoding="utf-8")
-        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
-        s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<script src="/mg-image.js"></script>\n?|<script src="/mg-kakao.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
+        s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/mg-image.js"></script>\n<script src="/mg-kakao.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
         ko_name = re.search(r"<title>(.*?) · ", s).group(1)
         ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)

@@ -73,6 +73,8 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/backward-clock/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/backward-clock/">
@@ -306,9 +308,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
     await mgCard.ready; await drawCard();
     canvas.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'monglebee-backward-clock.png', { type: 'image/png' });
-      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: state.lang === 'ko' ? '거꾸로 가는 시계 기록' : 'Backward clock record' }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-backward-clock.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            await mgImage.send(blob, 'monglebee-backward-clock.png', { share: true });
     }, 'image/png');
   });
   render(); requestAnimationFrame(tick);

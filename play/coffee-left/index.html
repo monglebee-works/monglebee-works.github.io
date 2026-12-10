@@ -101,6 +101,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/coffee-left/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/coffee-left/">
@@ -360,9 +362,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     await mgCard.ready; await mgCard.draw(canvas, cardOpts());
     canvas.toBlob(async blob => {
       if (!blob) { $('#saved').textContent = T.fail; return; }
-      const file = new File([blob], 'monglebee-coffee-left.png', { type: 'image/png' });
-      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.shared; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.closed; return; } }   // 아이폰 사파리는 공유 시트로 저장
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-coffee-left.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.saved;
+            const r = await mgImage.send(blob, 'monglebee-coffee-left.png', { share: true }); $('#saved').textContent = r === 'shared' ? T.shared : r === 'closed' ? T.closed : r === 'saved' ? T.saved : '';
     }, 'image/png');
   });
   document.documentElement.lang = en ? 'en' : 'ko';

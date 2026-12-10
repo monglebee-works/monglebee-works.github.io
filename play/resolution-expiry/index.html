@@ -66,6 +66,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/resolution-expiry/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/resolution-expiry/">
@@ -285,12 +287,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     await mgCard.ready; await paint();
     card.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], T.fn, { type: 'image/png' });
-      try {   // 아이폰 사파리는 공유 시트로 저장
-        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.shareTitle }); return; }
-      } catch (e) { if (e.name === 'AbortError') return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = T.fn; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      await mgImage.send(blob, T.fn, { share: true });
     }, 'image/png');
   });
 

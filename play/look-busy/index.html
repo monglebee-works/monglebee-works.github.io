@@ -101,6 +101,8 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/look-busy/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/look-busy/">
@@ -399,9 +401,7 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
     if (total() === 0) return; await mgCard.ready; await drawCard();
     canvas.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'monglebee-look-busy.png', { type: 'image/png' });
-      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.sharedOk; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.sharedNo; return; } }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-look-busy.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.savedOk;
+            const r = await mgImage.send(blob, 'monglebee-look-busy.png', { share: true }); $('#saved').textContent = r === 'shared' ? T.sharedOk : r === 'closed' ? T.sharedNo : r === 'saved' ? T.savedOk : '';
     }, 'image/png');
   });
 

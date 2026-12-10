@@ -59,6 +59,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="canonical" href="https://monglebee-works.github.io/en/play/silly-award/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/silly-award/">
@@ -295,12 +297,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     await mgCard.ready; await paint();
     card.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'monglebee-silly-award.png', { type: 'image/png' });
-      try {
-        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.shareTitle }); return; }   // 아이폰 사파리는 공유 시트로 저장
-      } catch (e) { if (e.name === 'AbortError') return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-silly-award.png'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            await mgImage.send(blob, 'monglebee-silly-award.png', { share: true });
     }, 'image/png');
   });
   paint();

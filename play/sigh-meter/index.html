@@ -84,6 +84,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/sigh-meter/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/sigh-meter/">
@@ -386,9 +388,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     if (!last) return; await mgCard.ready; await drawCard();
     canvas.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'monglebee-sigh-meter.png', { type: 'image/png' });
-      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: T.share }); $('#saved').textContent = T.sharedOk; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = T.sharedNo; return; } }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-sigh-meter.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = T.savedOk;
+            const r = await mgImage.send(blob, 'monglebee-sigh-meter.png', { share: true }); $('#saved').textContent = r === 'shared' ? T.sharedOk : r === 'closed' ? T.sharedNo : r === 'saved' ? T.savedOk : '';
     }, 'image/png');
   });
   applyLang(); render();

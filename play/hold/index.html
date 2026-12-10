@@ -61,6 +61,8 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/hold/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/hold/">
@@ -190,4 +192,4 @@ const px=(1080-780)/2;for(let i=0;i<60;i++){c.fillStyle=i<o.secs%60?col('honey')
 c.fillStyle=col('tin');c.font=body(39);c.fillText(o.sub,540,ly+lh-24)}
 const cardEl=document.querySelector('#card');
 function drawCard(){const s=fmt(elapsed());return mgCard.draw(cardEl,{inner:stopwatch,secs:elapsed(),en:english,title:english?'Phone-Free Challenge':'폰 안 만지고 버티기',kicker:english?'Time you stayed hands-off':'손을 떼고 버틴 시간',value:s,sub:english?'Phone untouched for '+s:'폰 안 만지고 '+s+' 버텼어요',url:'monglebee-works.github.io/play',date:new Date().toLocaleDateString(english?'en-US':'ko-KR',{year:'numeric',month:'long',day:'numeric'})})}
-async function makeCard(){await mgCard.ready;await drawCard();let c=cardEl,b=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([b],english?'hold-record.png':'버티기-기록.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:english?'Phone-free record':'버티기 기록'})}catch(e){}}else{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}document.querySelector('#share').onclick=makeCard;</script></body></html>
+async function makeCard(){await mgCard.ready;await drawCard();let c=cardEl,b=await new Promise(r=>c.toBlob(r,'image/png'));if(b)await mgImage.send(b,'monglebee-hold.png',{share:true})}document.querySelector('#share').onclick=makeCard;</script></body></html>

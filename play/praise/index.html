@@ -32,6 +32,8 @@ body.toy-page .site-foot li a{min-height:44px;display:inline-flex;align-items:ce
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/praise/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/praise/">
@@ -153,4 +155,4 @@ c.save();c.translate(540,top+292);c.rotate(-0.035);c.fillStyle=n3;c.fillRect(-34
 c.fillStyle=col('ink');const room=190,[s,l]=fit(c,o.value,disp,56,40,620,0,room),vh=Math.round(s*1.25);l.forEach((t,i)=>c.fillText(t,0,-vh*l.length/2+s*0.95+i*vh));c.restore();
 c.fillStyle=col('night');c.fillRect(X+30,top+h-100,w-60,70);c.strokeStyle=col('tin');c.lineWidth=6;c.strokeRect(X+30,top+h-100,w-60,70);
 c.fillStyle=col('paper');c.font=body(39);g.lines(c,o.sub,w-100).slice(0,1).forEach(t=>c.fillText(t,540,top+h-51))}
-async function card(){const c=document.querySelector('#card');await mgCard.ready;await mgCard.draw(c,{en:english,inner:vending,sub:english?'No comparisons, no put-downs.':'누구도 비교하거나 깎아내리지 않아요.',title:english?'Ridiculously Kind Compliments':'과장 칭찬 자판기',kicker:english?'Today’s compliment from the machine':'오늘 자판기에서 나온 칭찬',value:document.querySelector('#result').textContent,url:'monglebee-works.github.io/play',date:new Date().toLocaleDateString(english?'en-US':'ko-KR',{year:'numeric',month:'long',day:'numeric'})});const b=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([b],english?'compliment-card.png':'칭찬-기록.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:english?'Ridiculously Kind Compliments':'과장 칭찬 자판기'})}catch(e){}}else download(b,f.name)}function download(b,n){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}document.querySelector('#share').onclick=card;</script></body></html>
+async function card(){const c=document.querySelector('#card');await mgCard.ready;await mgCard.draw(c,{en:english,inner:vending,sub:english?'No comparisons, no put-downs.':'누구도 비교하거나 깎아내리지 않아요.',title:english?'Ridiculously Kind Compliments':'과장 칭찬 자판기',kicker:english?'Today’s compliment from the machine':'오늘 자판기에서 나온 칭찬',value:document.querySelector('#result').textContent,url:'monglebee-works.github.io/play',date:new Date().toLocaleDateString(english?'en-US':'ko-KR',{year:'numeric',month:'long',day:'numeric'})});const b=await new Promise(r=>c.toBlob(r,'image/png'));if(b)await mgImage.send(b,'monglebee-praise.png',{share:true})}document.querySelector('#share').onclick=card;</script></body></html>

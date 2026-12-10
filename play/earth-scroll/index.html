@@ -124,6 +124,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
 <script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/earth-scroll/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/earth-scroll/">
@@ -454,9 +456,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     if (!(best > 0)) return; await mgCard.ready; await drawCard();
     canvas.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'monglebee-earth-scroll.png', { type: 'image/png' });
-      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: COPY.share }); $('#saved').textContent = COPY.sharedOk; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = COPY.sharedNo; return; } }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-earth-scroll.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = COPY.savedOk;
+            const r = await mgImage.send(blob, 'monglebee-earth-scroll.png', { share: true }); $('#saved').textContent = r === 'shared' ? COPY.sharedOk : r === 'closed' ? COPY.sharedNo : r === 'saved' ? COPY.savedOk : '';
     }, 'image/png');
   });
 

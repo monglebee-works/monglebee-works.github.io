@@ -1,6 +1,6 @@
 // 테스트·번역기 쪽 검수 캡처: node _build/qa_test_pages.mjs <slug> [포트]  (먼저 python3 -m http.server <포트> 로 이 폴더를 띄운다)
 // 하는 일: 한·영 쪽마다 1024 화면 캡처 + 카드 저장 단추로 내려받은 카드 실물, 390 휴대폰에서 공유 단추가 보이는 캡처,
-//   화면 값과 카드 값(window.__card)이 같은지, 공유 단추가 (1)navigator.share 있을 때 파일째 (2)없을 때 링크 복사로 넘어가는지 확인.
+//   화면 값과 카드 값(window.__card)이 같은지, 공유 단추가 (1)navigator.share 있을 때 파일째 (2)없을 때 컴퓨터는 영문 .png 내려받기 (3)카톡 안 브라우저 흉내는 그림 새 화면, 로 넘어가는지 확인.
 // 캡처는 ~/Claude연습/몽글비-브랜드/홍보/테스트/<slug>/ 에 둔다. 쪽마다 다른 입력은 아래 SCEN 한 곳.
 import { createRequire } from 'module';
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { fileURLToPath } from 'url';
@@ -46,14 +46,52 @@ for (const lang of ['ko', 'en']) {
   await page.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = async d => { window.__shared = { files: (d.files || []).map(f => f.name + ':' + f.type + ':' + f.size), title: d.title, text: d.text, url: d.url }; }; });
   await page.click('#shareBtn'); await page.waitForFunction(() => window.__shared, null, { timeout: 8000 }).catch(() => {});
   const sh = await page.evaluate(() => window.__shared);
-  const ok1 = sh && sh.files.length === 1 && /image\/png:\d{4,}/.test(sh.files[0]) && /^https:\/\/monglebee-works\.github\.io\//.test(sh.url);
-  log(`[${lang}] 기기 공유창(파일 포함): ${ok1 ? 'O' : 'X'} ${JSON.stringify(sh)}`); if (!ok1) bad++;
-  // (2) navigator.share 없음 → 링크 복사
-  await page.evaluate(() => { delete navigator.share; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
-  await page.click('#shareBtn'); await page.waitForFunction(() => /복사했어요|Copied|복사가 안|Could not/.test(document.querySelector('#shareNote').textContent), null, { timeout: 8000 }).catch(() => {});
-  const note = await page.textContent('#shareNote'), clip = await page.evaluate(() => navigator.clipboard.readText());
-  const ok2 = /복사했어요|Copied/.test(note) && /^https:\/\/monglebee-works\.github\.io\//.test(clip);
-  log(`[${lang}] 공유창 없을 때 링크 복사: ${ok2 ? 'O' : 'X'} (「${note}」, 복사된 주소 ${clip.slice(0, 90)})`); if (!ok2) bad++;
+  const ok1 = sh && sh.files.length === 1 && /^monglebee-[a-z-]+\.png:image\/png:\d{4,}/.test(sh.files[0]) && !sh.text && !sh.url && !sh.title;   // 파일만 보낸다(글·주소가 같이 가면 카카오톡이 그림으로 안 받는 일을 막음)
+  log(`[${lang}] 기기 공유창(파일만): ${ok1 ? 'O' : 'X'} ${JSON.stringify(sh)}`); if (!ok1) bad++;
+  // (2) navigator.share 없음(컴퓨터) → 영문 .png 파일 내려받기
+  await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
+  const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.click('#shareBtn')]);
+  const fn = dl2 ? dl2.suggestedFilename() : '';
+  const ok2 = /^monglebee-[a-z-]+\.png$/.test(fn);
+  log(`[${lang}] 공유창 없을 때 컴퓨터 내려받기: ${ok2 ? 'O' : 'X'} (파일 이름 「${fn}」)`); if (!ok2) bad++;
+  // (3) 카카오톡 안 브라우저·안드로이드 흉내(실기 아님): 내려받기 없이 그림이 새 화면에 뜨고 data 주소여야 한다
+  const kc = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'ko-KR', userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N Build/AP3A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 KAKAOTALK 2511340' });
+  const kp = await kc.newPage(); let kdl = false; kp.on('download', () => { kdl = true; }); await kp.goto(url, { waitUntil: 'networkidle' });
+  for (const st of sc[lang]) {
+    if (st.fill) await kp.fill(st.fill[0], st.fill[1]);
+    if (st.click) await kp.click(st.click);
+    if (st.clickText) await kp.getByRole('button', { name: st.clickText, exact: false }).first().click();
+    if (st.select) await kp.selectOption(st.select[0], st.select[1]);
+    if (st.wait) await kp.waitForTimeout(st.wait);
+  }
+  await kp.waitForSelector('#shareBox:not([hidden])'); await kp.click('#shareBtn');
+  const ov = await kp.waitForSelector('#mgImgView img[src^="data:image/png"]', { timeout: 8000 }).catch(() => null);
+  const ok3 = !!ov && !kdl;
+  log(`[${lang}] 카톡 안 브라우저 흉내: 그림 새 화면 ${ov ? 'O' : 'X'}, 내려받기 없음 ${kdl ? 'X' : 'O'}`); if (!ok3) bad++;
+  await kp.screenshot({ path: `${OUT}/${slug}-kakao-${lang}-overlay.png` }); await kc.close();
+  // (4) 카카오톡 공유 단추: 진짜 SDK(버전·integrity 고정)를 불러온 뒤 sendDefault 만 가로채 카드 내용을 본다(실제 카톡 열림은 실기에서만 확인 가능)
+  const fill = async (pg) => { for (const st of sc[lang]) { if (st.fill) await pg.fill(st.fill[0], st.fill[1]); if (st.click) await pg.click(st.click); if (st.clickText) await pg.getByRole('button', { name: st.clickText, exact: false }).first().click(); if (st.select) await pg.selectOption(st.select[0], st.select[1]); if (st.wait) await pg.waitForTimeout(st.wait); } await pg.waitForSelector('#shareBox:not([hidden])'); };
+  const k1 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'ko-KR' });
+  const kq = await k1.newPage(); await kq.goto(url, { waitUntil: 'networkidle' }); await fill(kq);
+  const sdkOk = await kq.waitForFunction(() => window.Kakao && Kakao.isInitialized && Kakao.isInitialized(), null, { timeout: 15000 }).then(() => true).catch(() => false);
+  await kq.evaluate(() => { window.__kk = null; Kakao.Share.sendDefault = o => { window.__kk = o; }; });
+  await kq.locator('.mg-kakao-btn').scrollIntoViewIfNeeded(); await kq.evaluate(() => window.scrollBy(0, 160)); await kq.waitForTimeout(300);
+  await kq.screenshot({ path: `${OUT}/${slug}-390-${lang}-kakao-button.png` });
+  const first = await kq.evaluate(() => { const b = document.querySelector('.mg-kakao-btn'); return b && b.nextElementSibling && b.nextElementSibling.id === 'shareBtn'; });
+  await kq.click('.mg-kakao-btn'); await kq.waitForFunction(() => window.__kk, null, { timeout: 15000 }).catch(() => {});
+  const kk = await kq.evaluate(() => window.__kk);
+  const okK = sdkOk && first && kk && kk.objectType === 'feed' && kk.content.title && /^https:\/\//.test(kk.content.imageUrl) && kk.buttons.length === 1 && (lang === 'en' ? kk.buttons[0].title === 'Try it too' : kk.buttons[0].title === '나도 해보기') && /\/test\/[a-z-]+\/\?(?:[^#]*&)?rec=/.test(kk.buttons[0].link.webUrl) && /^https:\/\/monglebee-works\.github\.io\//.test(kk.content.link.webUrl);
+  log(`[${lang}] 카톡 공유 단추(진짜 SDK, 가로챔): ${okK ? 'O' : 'X'} 단추 맨 앞 ${first ? 'O' : 'X'} ${JSON.stringify(kk ? { t: kk.content.title.slice(0, 40), img: kk.content.imageUrl.slice(0, 70), btn: kk.buttons[0].title, tryUrl: kk.buttons[0].link.webUrl, link: kk.content.link.webUrl } : null)}`); if (!okK) bad++;
+  await k1.close();
+  // SDK 를 못 불러올 때 → 안내 없이 기기 공유(파일만)로 넘어간다
+  const k2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'ko-KR' });
+  await k2.route('https://t1.kakaocdn.net/**', r => r.abort());
+  const k2p = await k2.newPage(); await k2p.addInitScript(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = async d => { window.__shared = Object.keys(d).join(','); }; });
+  await k2p.goto(url, { waitUntil: 'networkidle' }); await fill(k2p); await k2p.click('.mg-kakao-btn');
+  await k2p.waitForFunction(() => window.__shared, null, { timeout: 15000 }).catch(() => {});
+  const fb = await k2p.evaluate(() => window.__shared); const okF = fb === 'files';
+  log(`[${lang}] 카톡 SDK 못 불러옴 → 기기 공유(파일만): ${okF ? 'O' : 'X'} (${fb})`); if (!okF) bad++;
+  await k2.close();
   if (errs.length) { log(`[${lang}] 콘솔 오류: ${errs.join(' | ').slice(0, 300)}`); bad++; }
   await ctx.close();
   // 390 휴대폰: 공유 단추가 한 화면 안에 보이는 캡처 + 본문 글씨 14px 이상

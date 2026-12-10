@@ -35,10 +35,10 @@
   const resultKey = () => { const k = info && info.o && info.o.key, ok = (window.MG_TOY_RESULTS || {})[slug]; return k && ok && ok.includes(k) ? k : null; };
   const resultUrl = () => { const k = resultKey(); return `${ORIGIN}${pre()}/play/${slug}/${k ? `r/${k}/` : ''}`; };
   const startUrl = () => `${ORIGIN}${pre()}/play/${slug}/?rec=invite`;
-  // 같이 보내는 글 = 결과 + 질문 (예: 「한숨 측정기: 한숨 1.8초, 점심 메뉴 고민급! 너는 어때?」)
-  function shareText() {
-    const o = (info && info.o) || {}, T = TXT[lang()], res = [o.value, o.sub].filter(v => typeof v === 'string' && v).join(' · ').slice(0, 90);
-    return `${o.title || toyName()}${res ? ': ' + res + (/[.!?。]$/.test(res) ? '' : '.') : ''} ${T.ask}`;
+  // 카톡 카드 제목 = 결과 한 줄 (예: 「한숨 측정기: 한숨 1.8초, 점심 메뉴 고민급!」)
+  function resultLine() {
+    const o = (info && info.o) || {}, res = [o.value, o.sub].filter(v => typeof v === 'string' && v).join(' · ').slice(0, 90);
+    return `${o.title || toyName()}${res ? ': ' + res : ''}`;
   }
   const blobOf = async () => {
     if (window.mgCard) await window.mgCard.ready;
@@ -83,31 +83,22 @@
     new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     window.mgShare._sync = sync; sync();
 
-    // ① 기기 공유창: 그림 + 결과 글 + 결과 주소. 안 되면 링크 복사.
-    share.addEventListener('click', async e => {
-      e.stopImmediatePropagation(); e.preventDefault();
-      window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug});
+    // ① 기기 공유창: 그림 파일만(글·주소는 카드 그림 안 띠에 있고 「링크 복사」·「친구에게 보내기」가 따로 있다). 공통: /mg-image.js
+    const out = async share => {
       const blob = await blobOf(); if (!blob) return;
-      const T = TXT[lang()], url = resultUrl(), text = `${shareText()}\n${url}`;   // 파일과 같이 보내면 주소가 빠지는 곳이 있어 글에도 넣는다
-      const file = new File([blob], `monglebee-${slug}.png`, { type: 'image/png' });
-      if (navigator.share) {
-        try {
-          const withFile = !navigator.canShare || navigator.canShare({ files: [file] });
-          await navigator.share(withFile ? { files: [file], title: toyName(), text, url } : { title: toyName(), text, url });
-          note.textContent = T.shared; return;
-        } catch (err) { if (err && err.name === 'AbortError') { note.textContent = T.closed; return; } }
-      }
-      note.textContent = (await copy(url)) ? T.copied : T.copyFail + url;
-    }, true);
-    q('copy').addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',toy:slug}); const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
-    q('save').addEventListener('click', async () => {
-      window.mgTrack&&mgTrack('result_share',{method:'save',toy:slug});
+      const T = TXT[lang()], r = await mgImage.send(blob, `monglebee-${slug}.png`, { share });
+      note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
+    };
+    const kb = mgKakao.button(); box.insertBefore(kb, box.firstChild); kb.style.marginBottom = '10px';   // 카카오톡 공유(공유 줄 맨 앞)
+    kb.addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('kakao_share',{toy:slug});
       const blob = await blobOf(); if (!blob) return;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `monglebee-${slug}.png`; document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000); note.textContent = TXT[lang()].saved;
+      if (!(await mgKakao.share({ blob, name: `monglebee-${slug}.png`, title: resultLine(), description: toyName(), url: resultUrl(), tryUrl: startUrl() }))) out(true);
     });
-    q('invite').addEventListener('click', async () => {
-      window.mgTrack&&mgTrack('result_share',{method:'invite',toy:slug});   // 결과가 아니라 시작 주소(받은 친구가 처음부터 해 봄)
+    share.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug}); out(true); }, true);
+    q('copy').addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',toy:slug}); const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
+    q('save').addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'save',toy:slug}); out(false); });
+    q('invite').addEventListener('click', async () => {window.mgTrack&&mgTrack('result_share',{method:'invite',toy:slug});   // 결과가 아니라 시작 주소(받은 친구가 처음부터 해 봄)
       const T = TXT[lang()], url = startUrl(), text = `${T.inv(toyName())}\n${url}`;
       if (navigator.share) { try { await navigator.share({ title: toyName(), text, url }); note.textContent = T.shared; return; } catch (err) { if (err && err.name === 'AbortError') { note.textContent = T.closed; return; } } }
       note.textContent = (await copy(url)) ? T.copied : T.copyFail + url;

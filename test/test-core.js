@@ -1,7 +1,7 @@
 // 몽글비 테스트·번역기 공통 동작(/test/test-core.js): 언어(주소로 정함), 결과 아래 공유 줄, 다시 하기, 다른 테스트 카드.
 // 서버·외부 서비스 없음. 쪽 스크립트는 mgTest.setup({...}) 한 번만 부른다. 문구를 고치려면 아래 TXT 한 곳.
-// 결과 아래 차례(기준): ① 친구에게 공유할까요? (기기 공유창, 안 되면 링크 복사) ② 링크 복사 ③ 카드 이미지 저장(인스타 스토리에) ④ 친구에게 테스트 보내기 ⑤ 다시 하기 ⑥ 다른 테스트 3개(?rec=<이 테스트>)
-// 카카오 전용 단추·참여자 수·분포 퍼센트 같은 숫자는 넣지 않는다(가짜 숫자 금지).
+// 결과 아래 차례(기준): ⓪ 카카오톡 공유(노란 단추, /mg-kakao.js) ① 친구에게 공유할까요? (기기 공유창, 안 되면 링크 복사) ② 링크 복사 ③ 카드 이미지 저장(인스타 스토리에) ④ 친구에게 테스트 보내기 ⑤ 다시 하기 ⑥ 다른 테스트 3개(?rec=<이 테스트>)
+// 참여자 수·분포 퍼센트 같은 숫자는 넣지 않는다(가짜 숫자 금지). 카카오톡 공유 단추는 2026-12 부터 있다(/mg-kakao.js). 그림 내보내기는 /mg-image.js.
 (() => {
   const en = location.pathname.startsWith('/en/'), lang = en ? 'en' : 'ko', pre = en ? '/en' : '';
   const slug = (location.pathname.match(/\/test\/([^/]+)/) || [])[1];
@@ -37,27 +37,20 @@
     ib.textContent = TXT.invite; ab.textContent = TXT.again; $('#othersH').textContent = TXT.others;
     const blobOf = async () => { await mgCard.ready; await o.draw(); return toBlob(o.canvas); };
     const start = () => (o.invite ? o.invite() : home() + '?rec=invite');
-    sb.addEventListener('click', async () => {
-      window.mgTrack&&mgTrack('result_share',{method:'device',test:slug});
+    const out = async share => {   // 그림 파일만 보낸다(공통: /mg-image.js). 글·주소는 카드 그림 안 띠에 있고 「링크 복사」·「친구에게 보내기」가 따로 있다.
       const blob = await blobOf(); if (!blob) return;
-      const url = o.url(), text = `${o.text()}\n${url}`;   // 파일과 같이 보내면 주소가 빠지는 곳이 있어 글에도 넣는다
-      const file = new File([blob], `${o.file}.png`, { type: 'image/png' });
-      if (navigator.share) {
-        try {
-          const withFile = !navigator.canShare || navigator.canShare({ files: [file] });
-          await navigator.share(withFile ? { files: [file], title: o.title, text, url } : { title: o.title, text, url });
-          note.textContent = TXT.shared; return;
-        } catch (e) { if (e && e.name === 'AbortError') { note.textContent = TXT.closed; return; } }
-      }
-      note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url;
+      const r = await mgImage.send(blob, `${o.file}.png`, { share });
+      note.textContent = { shared: TXT.shared, closed: TXT.closed, saved: TXT.saved, opened: '' }[r];
+    };
+    sb.addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'device',test:slug}); out(true); });
+    const kb = mgKakao.button(); sb.before(kb);   // 카카오톡 공유(공유 줄 맨 앞). 안 되면 아무 안내 없이 기기 공유로 넘어간다.
+    kb.addEventListener('click', async () => {
+      window.mgTrack&&mgTrack('kakao_share',{test:slug});
+      const blob = await blobOf(); if (!blob) return;
+      if (!(await mgKakao.share({ blob, name: `${o.file}.png`, title: o.text(), description: o.title, url: o.url(), tryUrl: start() }))) out(true);
     });
     cb.addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',test:slug}); const url = o.url(); note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url; });
-    vb.addEventListener('click', async () => {
-      window.mgTrack&&mgTrack('result_share',{method:'save',test:slug});
-      const blob = await blobOf(); if (!blob) return;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${o.file}.png`; document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000); note.textContent = TXT.saved;
-    });
+    vb.addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'save',test:slug}); out(false); });
     // 친구에게 테스트 보내기: 결과가 아니라 시작 주소를 보낸다(받은 친구가 처음부터 해 봄)
     ib.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('result_share',{method:'invite',test:slug});
