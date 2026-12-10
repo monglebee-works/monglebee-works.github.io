@@ -2120,3 +2120,9 @@ The Sigh Meter
 
 ## toys.life-receipt
 Life Receipt
+
+## play.026
+<span class="toy-icon"><img class="px" src="/img/px/play-earth-scroll.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Scroll to the End of the Earth</strong><span class="toy-say">Scroll down through the layers, track your depth, and find 14 buried things from home. A joke.</span></span>
+
+## toys.earth-scroll
+Scroll to the End of the Earth

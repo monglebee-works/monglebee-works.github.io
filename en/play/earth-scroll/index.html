@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>Scroll to the End of the Earth · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, Scroll to the End of the Earth">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. 층 높이·물건 크기는 아래 :root 한곳. -->
+<style>
+*{box-sizing:border-box}
+:root{--layer-h:480px;--isz:48px;--box-h:min(68svh,520px)}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+/* 왼쪽(소개·스크롤 창)·오른쪽(결과·도감·카드) 묶음: 폰에서는 투명(display:contents)이라 한 줄 순서 그대로, 1024px 이상에서만 2열 */
+.col-a,.col-b{display:contents}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:10px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:2px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+.skip-box{position:absolute;left:-9999px;top:auto}
+.skip-box:focus{left:0;top:-50px;z-index:7;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:var(--night-2);border:2px solid var(--honey);color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+/* 깊이 표시줄: 폰에서는 스크롤 창 위에 붙어 따라온다 */
+.window{position:relative}
+.depthbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;padding:8px 12px 10px;border:2px solid var(--sky);border-bottom:0;background:var(--night-2);color:var(--paper)}
+.d-now{margin:0;display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--tin)}
+.d-now b{font:800 26px/1 var(--font-display);color:var(--honey);font-variant-numeric:tabular-nums}
+.d-now i{font:800 17px var(--font-display);font-style:normal;color:var(--paper)}
+.d-layer{margin:0;font:14px var(--font-pixel);color:var(--sky);text-align:right}
+.meter{grid-column:1/-1;height:12px;border:2px solid var(--night-3);background:var(--night)}
+.meter span{display:block;height:100%;width:0;background:var(--mint);background-image:repeating-linear-gradient(90deg,transparent 0 6px,var(--night-2) 6px 8px)}
+/* 스크롤 창(안쪽 스크롤 상자) */
+.scrollbox{height:var(--box-h);overflow-y:auto;overflow-x:hidden;position:relative;border:2px solid var(--sky);background:var(--night-2);box-shadow:5px 5px 0 var(--mint);scrollbar-color:var(--honey) var(--night-3);overscroll-behavior:auto}
+.scrollbox:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.strata{position:relative}
+.layer{position:relative;height:var(--layer-h);background:var(--bg);color:var(--fg);border-top:3px solid var(--night-2);background-image:var(--pat);background-size:var(--pat-s,16px 16px)}
+.layer:first-child{border-top:0}
+.layer::before{content:"";position:absolute;left:0;right:0;top:-11px;height:8px;pointer-events:none;background:linear-gradient(135deg,var(--bg) 50%,transparent 50%) 0 0/16px 8px,linear-gradient(225deg,var(--bg) 50%,transparent 50%) 0 0/16px 8px}
+.layer:first-child::before{display:none}
+.lname{position:absolute;left:0;top:0;margin:0;padding:3px 10px;font:14px/1.4 var(--font-pixel);background:var(--bg);color:var(--fg);border-right:2px solid var(--night-2);border-bottom:2px solid var(--night-2)}
+.layer:nth-child(1){--pat:radial-gradient(rgb(255 250 234/.13) 2px,transparent 2.2px)}
+.layer:nth-child(2){--pat:repeating-linear-gradient(0deg,rgb(255 250 234/.12) 0 2px,transparent 2px 24px);--pat-s:auto}
+.layer:nth-child(3){--pat:radial-gradient(rgb(255 250 234/.14) 4px,transparent 4.4px);--pat-s:28px 28px}
+.layer:nth-child(4){--pat:repeating-linear-gradient(135deg,rgb(255 250 234/.1) 0 2px,transparent 2px 18px);--pat-s:auto}
+.layer:nth-child(5){--pat:repeating-linear-gradient(90deg,rgb(19 26 53/.12) 0 2px,transparent 2px 36px);--pat-s:auto}
+.layer:nth-child(6){--pat:radial-gradient(rgb(255 250 234/.28) 2px,transparent 2.2px);--pat-s:22px 22px}
+.layer:nth-child(7){--pat:radial-gradient(rgb(255 250 234/.32) 3px,transparent 3.2px);--pat-s:26px 26px}
+.item{position:absolute;width:var(--isz);transform:translateX(-50%)}
+.art{display:block;width:var(--isz);height:var(--isz);filter:grayscale(1) opacity(.42)}
+.item.on .art{filter:none}
+.tag{position:absolute;left:50%;top:100%;width:124px;margin:6px 0 0 -62px;word-break:keep-all;padding:4px 6px 5px;text-align:center;background:var(--honey);color:var(--night-2);border:2px solid var(--night-2);box-shadow:3px 3px 0 var(--pink);font:14px/1.3 var(--font-pixel);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.tag b{display:block}
+.tag i{display:block;font-style:normal;font-family:var(--font-body)}
+.tag em{display:block;font-style:normal;color:var(--night-3);font-weight:700}
+.tag[hidden]{display:none}
+.item.on .tag{animation:pop .2s steps(3)}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.hint{font-size:14px;line-height:1.55;color:var(--tin);margin:10px 0 0;text-align:center}
+.endmark{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font:14px var(--font-pixel);color:var(--night-2)}
+.result{margin-top:14px;border:2px solid var(--night-3);background:var(--night-3);padding:14px 15px;box-shadow:4px 4px 0 var(--sky)}
+.result:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.result .kick{color:var(--sky);font:14px var(--font-pixel);margin:0 0 6px}
+.result .line{font:800 clamp(26px,8vw,34px)/1.25 var(--font-display);color:var(--honey);margin:0}
+.result .sub{font:800 clamp(18px,5vw,22px)/1.35 var(--font-display);color:var(--paper);margin:2px 0 8px}
+.result .quip{margin:0 0 6px;font-size:15px;line-height:1.5;color:var(--paper)}
+.result .note{margin:0;font-size:14px;line-height:1.5;color:var(--tin);min-height:21px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:12px}
+.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
+.btn-again{background:none;color:var(--paper);border:2px solid var(--tin)}
+.btn-share{background:var(--honey);box-shadow:0 3px 0 var(--night-2)}
+.btn-share:disabled{cursor:default;background:var(--night-2);color:var(--tin);border:2px solid var(--night-3);box-shadow:none}
+.saved{margin:8px 0 0;font-size:14px;color:var(--tin)}
+.saved:empty{display:none}
+.dex{margin-top:20px}
+.dex h2{display:flex;justify-content:space-between;gap:8px;font:800 18px/1.35 var(--font-display);margin:0 0 8px;color:var(--paper)}
+.dex h2 span{font:14px var(--font-pixel);color:var(--honey);align-self:center}
+.dex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.dex li{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--night-3);background:var(--night-2);padding:6px 4px 7px;min-height:76px;text-align:center;font-size:14px;line-height:1.3;color:var(--tin);overflow-wrap:anywhere}
+.dex li .art{width:36px;height:36px;filter:grayscale(1) opacity(.4)}
+.dex li:not(.seen){border-style:dashed}
+.dex li.seen{background:var(--night-3);color:var(--paper)}
+.dex li.seen .art{filter:none}
+.cardwrap{margin:20px 0 0;text-align:center}
+.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border:2px solid var(--night-3);box-shadow:5px 5px 0 var(--honey);background:var(--night)}
+.cardwrap figcaption{margin-top:12px;font-size:14px;color:var(--tin)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.item.on .tag{animation:none}}
+/* 1024px 이상: 왼쪽에 소개·깊이·스크롤 창, 오른쪽에 결과·도감·카드 미리보기. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
+@media(min-width:1024px){
+ :root{--isz:56px;--box-h:min(600px,calc(100dvh - 250px))}
+ body.toy-wide .shell{padding-top:28px;align-items:stretch}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;min-width:0}
+ body.toy-wide.toy-page .shell>.top{grid-column:1/-1;justify-content:flex-end}
+ body.toy-wide .col-a{grid-column:1}
+ body.toy-wide .col-b{grid-column:2}
+ body.toy-wide .eyebrow{margin-top:0}
+ body.toy-wide .title{font-size:clamp(34px,3.4vw,44px)}
+ body.toy-wide .intro{font-size:17px}
+ body.toy-wide .col-b .result{margin-top:0}
+ body.toy-wide .dex{margin-top:18px}
+ body.toy-wide .dex ol{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+ body.toy-wide .dex li{min-height:86px;padding-inline:2px}
+ body.toy-wide .cardview{max-width:340px}
+}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/earth-scroll/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/earth-scroll/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/earth-scroll/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/earth-scroll/">
+</head>
+<body class="toy-page toy-wide">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Scroll to the End of the Earth</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="col-a">
+<p class="eyebrow" data-ko="땅속 스크롤 · 장난" data-en="DIG DOWN · A JOKE">DIG DOWN · A JOKE</p>
+<h1 class="title" data-ko="지구 끝까지 스크롤" data-en="Scroll to the End of the Earth">Scroll to the End of the Earth</h1>
+<p class="intro" data-ko="손가락으로 쭉 내려가 보세요. 땅속 지층마다 우리 집 물건들이 기다리고 있어요." data-en="Just keep scrolling down. Every layer has a few things from your home waiting.">Just keep scrolling down. Every layer has a few things from your home waiting.</p>
+<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (a made-up shop, “Night Stationery”)">Just a joke (a made-up shop, “Night Stationery”)</strong><span data-ko="진짜 지질·위치 정보가 아니에요. 기록은 이 기기 안에만 남고 어디로도 보내지 않아요." data-en="This is not real geology or location info. Your record stays on this device and goes nowhere.">This is not real geology or location info. Your record stays on this device and goes nowhere.</span></div>
+<div class="window">
+<a class="skip-box" href="#result" data-ko="스크롤 창 건너뛰고 결과 보기" data-en="Skip the scroll window to the result">Skip the scroll window to the result</a>
+<div class="depthbar"><p class="d-now"><span data-ko="지금 깊이" data-en="Depth now">Depth now</span><b id="depthNow">0</b><i>m</i></p><p class="d-layer" id="layerNow"></p><div class="meter" aria-hidden="true"><span id="meterFill"></span></div></div>
+<div class="scrollbox" id="box" tabindex="0" role="region" aria-label="땅속 지층"><div class="strata" id="strata"></div></div>
+<p class="hint" id="hint" data-ko="손가락이나 휠로 아래로 쭉. 키보드는 방향키·PageDown." data-en="Swipe or wheel down. On a keyboard, use the arrow keys or PageDown.">Swipe or wheel down. On a keyboard, use the arrow keys or PageDown.</p>
+</div>
+</div>
+<div class="col-b">
+<p class="sr" id="status" role="status" aria-live="polite"></p>
+<section class="result" id="result" tabindex="-1" aria-labelledby="kick"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">MY DIG RECORD</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p>
+<div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 내려가기" data-en="Dig again">Dig again</button><button class="btn-share" id="share" type="button" data-ko="카드 저장·공유" data-en="Save or share card">Save or share card</button></div><p class="saved" id="saved"></p></section>
+<section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="발견 물건 도감" data-en="Things Found">Things Found</b><span id="dexCount"></span></h2><ol id="dex"></ol></section>
+<figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1350" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">Card preview · saving gives you this exact picture</figcaption></figure>
+</div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" id="sprite"></svg>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 서버·쿠키·주소 실음 없음. 최고 깊이와 발견한 물건 목록만 이 기기 브라우저(localStorage)에 남기고, 기록이 없어도 즐길 수 있다. 언어는 주소로만(/en/ 이면 영어).
+// 깊이(m)는 스크롤 위치 비율에서 계산만 한다(층 7장짜리 정해진 세로 그림). 바꾸고 싶은 숫자는 아래 상수·표 한곳씩.
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), box = $('#box'), strata = $('#strata'), canvas = $('#cardCanvas');
+  const lang = location.pathname.startsWith('/en/') ? 'en' : 'ko', en = lang === 'en';
+  const KEY = 'mg-earth-scroll', LAYER_M = 920, MAX = 7 * LAYER_M;   // 층마다 920m, 맨 아래 6,440m
+  const BAND = [0.35, 0.65];                                          // 상자 세로 35~65% 띠를 지나는 물건이 발견
+  const url = 'monglebee-works.github.io/en/play';                       // 영어판 주소는 build.py 가 바꾼다
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = parts => { const t = parts.reduce((a, p) => a + p[1], 0); return '#' + [0, 1, 2].map(k => Math.round(parts.reduce((a, [n, w]) => a + rgb(css(n))[k] * w, 0) / t).toString(16).padStart(2, '0')).join(''); };
+  const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+  // 층: [한국어, 영어, 들어설 때 한 줄(ko), (en), 색 섞기]
+  const LAYERS = [
+    ['화단 흙', 'Flowerbed Soil', '화단 흙. 장갑 한 짝은 늘 여기서 시작해요.', 'Flowerbed soil. Every lost glove starts here.', [['night-2', .65], ['honey', .35]]],
+    ['점토', 'Clay', '점토층. 우산은 대체로 여기 있어요.', 'Clay layer. Umbrellas mostly end up here.', [['night-2', .6], ['honey', .3], ['pink', .1]]],
+    ['자갈', 'Gravel', '자갈층. 열쇠는 늘 아래에서 나와요.', 'Gravel layer. Keys always turn up lower down.', [['night-2', .55], ['honey', .25], ['pink', .2]]],
+    ['돌', 'Stone', '돌층. 조용해서 이어폰이 필요 없어요.', 'Stone layer. Quiet enough to skip the earphones.', [['night-3', .75], ['tin', .25]]],
+    ['암반', 'Bedrock', '암반층. 슬리퍼도 여기선 단단해 보여요.', 'Bedrock. Even slippers look sturdy here.', [['tin', .7], ['pink', .3]]],
+    ['마그마 가장자리', 'Magma Edge', '마그마 가장자리. 컵라면 물은 안 데워도 될 듯해요.', 'Magma edge. You might skip boiling the noodle water.', [['pink', .7], ['honey', .3]]],
+    ['지구 속', 'Deep Earth', '지구 속. 택배는 여기도 오긴 와요.', 'Deep Earth. Parcels still find you here.', [['honey', .7], ['pink', .3]]]];
+  // 물건: id, 층(0~6), [한국어, 영어, 이름표 농담(ko), (en)], 세로 위치(층 높이 비율). 층마다 둘, 가로 칸은 열 때마다 바뀜.
+  const ITEMS = [
+    ['glove', 0, '장갑', 'Glove', '한 짝만 있는 게 정상', 'One of two is normal', .50],
+    ['coin', 0, '100원 동전', '100-won coin', '소파 밑 다음 행선지', 'Next stop: under the sofa', .84],
+    ['umbrella', 1, '우산', 'Umbrella', '비 그치면 다시 없음', 'Gone once the rain stops', .30],
+    ['remote', 1, '리모컨', 'Remote', '늘 방금 전까지 있었음', 'Was here a second ago', .68],
+    ['key', 2, '열쇠', 'Key', '나갈 때만 사라짐', 'Vanishes when you leave', .30],
+    ['sock', 2, '양말 한 짝', 'Single sock', '세탁기의 마지막 선물', 'The washer’s parting gift', .68],
+    ['chopsticks', 3, '젓가락', 'Chopsticks', '짝은 아직 서랍 안', 'Its pair is still in the drawer', .30],
+    ['earbuds', 3, '이어폰', 'Earbuds', '줄은 이미 꼬였음', 'Already tangled', .68],
+    ['slippers', 4, '슬리퍼', 'Slippers', '현관 앞 임시 신발', 'Temporary shoes by the door', .30],
+    ['glasses', 4, '안경', 'Glasses', '머리 위에 있을걸요', 'Check your forehead', .68],
+    ['lid', 5, '컵라면 뚜껑', 'Cup-noodle lid', '3분 동안 눌러 둠', 'Pinned down for three minutes', .30],
+    ['hairtie', 5, '머리끈', 'Hair tie', '손목에 없으면 여기', 'Not on your wrist? Here', .68],
+    ['parcel', 6, '택배 상자', 'Parcel box', '문 앞에 두고 갑니다', 'Left at your door', .30],
+    ['mask', 6, '마스크', 'Mask', '주머니 속 어제 것', 'Yesterday’s, from a pocket', .50]].map(a => ({ id: a[0], layer: a[1], name: a[en ? 3 : 2], joke: a[en ? 5 : 4], y: a[6] }));
+  const N = ITEMS.length;
+  // 물건 그림(직접 그린 도형, 32x32). 색 이름은 아래 STYLE 의 클래스.
+  const ART = {
+    glove: '<rect class="fp o" x="8" y="13" width="16" height="14"/><rect class="fp o" x="4" y="17" width="6" height="8"/><rect class="fp o" x="8" y="6" width="4" height="9"/><rect class="fp o" x="12" y="4" width="4" height="11"/><rect class="fp o" x="16" y="5" width="4" height="10"/><rect class="fp o" x="20" y="7" width="4" height="8"/><rect class="fh o" x="8" y="23" width="16" height="4"/>',
+    coin: '<circle class="ft o" cx="16" cy="16" r="12"/><circle class="fn ks" cx="16" cy="16" r="8" stroke-width="1.5"/><path class="l ks" stroke-width="2" d="M16 11V21"/>',
+    umbrella: '<path class="fs o" d="M3 17A13 13 0 0 1 29 17Z"/><path class="l ks" stroke-width="5" d="M16 17V26Q16 30 12 29"/><path class="l kh" stroke-width="2.5" d="M16 17V26Q16 30 12 29"/>',
+    remote: '<rect class="ft o" x="10" y="3" width="12" height="26"/><circle class="fp o" cx="16" cy="9" r="2.5"/><circle class="fh o" cx="16" cy="16" r="2.5"/><circle class="fm o" cx="16" cy="23" r="2.5"/>',
+    key: '<circle class="fh o" cx="9" cy="16" r="7"/><circle class="fk" cx="9" cy="16" r="2.5"/><rect class="fh o" x="15" y="14" width="15" height="4"/><rect class="fh o" x="22" y="18" width="3" height="5"/><rect class="fh o" x="27" y="18" width="3" height="4"/>',
+    sock: '<path class="fm o" d="M10 4H20V17L27 21V28H12V20H10Z"/><rect class="fw o" x="10" y="4" width="10" height="4"/>',
+    chopsticks: '<path class="l ks" stroke-width="6" d="M8 4L22 28M14 3L26 26"/><path class="l kh" stroke-width="3" d="M8 4L22 28M14 3L26 26"/>',
+    earbuds: '<path class="l ks" stroke-width="5" d="M10 14V22Q12 29 16 29Q20 29 22 22V14"/><path class="l kw" stroke-width="2.5" d="M10 14V22Q12 29 16 29Q20 29 22 22V14"/><circle class="fw o" cx="10" cy="9" r="5"/><circle class="fw o" cx="22" cy="9" r="5"/>',
+    slippers: '<ellipse class="fm o" cx="16" cy="19" rx="13" ry="8"/><path class="l ks" stroke-width="6.5" d="M8 18Q16 7 24 18"/><path class="l kp" stroke-width="3.5" d="M8 18Q16 7 24 18"/>',
+    glasses: '<circle class="fs kk" cx="9" cy="17" r="6" stroke-width="3" fill-opacity=".5"/><circle class="fs kk" cx="23" cy="17" r="6" stroke-width="3" fill-opacity=".5"/><path class="l kk" stroke-width="2.5" d="M15 16Q16 14 17 16M3 15L1 10M29 15L31 10"/>',
+    lid: '<circle class="fw o" cx="16" cy="17" r="12"/><path class="fh o" d="M21 4H29V12Z"/><path class="l ks" stroke-width="2" d="M8 14H17M8 19H22"/>',
+    hairtie: '<circle class="fn ks" cx="16" cy="17" r="9" stroke-width="9"/><circle class="fn kp" cx="16" cy="17" r="9" stroke-width="5"/><rect class="fh o" x="13" y="3" width="6" height="7"/>',
+    parcel: '<rect class="fh o" x="3" y="8" width="26" height="19"/><rect class="ft o" x="13" y="8" width="6" height="19"/><path class="l ks" stroke-width="2" d="M5 22H10"/>',
+    mask: '<path class="l ks" stroke-width="2" d="M7 12Q1 16 7 20M25 12Q31 16 25 20"/><rect class="fs o" x="7" y="9" width="18" height="14" rx="3"/><path class="l ks" stroke-width="1.5" d="M9 14H23M9 18H23"/>'
+  };
+  const STYLE = '.fp{fill:var(--pink)}.fh{fill:var(--honey)}.ft{fill:var(--tin)}.fs{fill:var(--sky)}.fm{fill:var(--mint)}.fw{fill:var(--paper)}.fk{fill:var(--night-2)}.fn{fill:none}.o{stroke:var(--night-2);stroke-width:2;stroke-linejoin:round}.ks{stroke:var(--night-2)}.kk{stroke:var(--night-2)}.kh{stroke:var(--honey)}.kp{stroke:var(--pink)}.kw{stroke:var(--paper)}.l{fill:none;stroke-linecap:round;stroke-linejoin:round}';
+  $('#sprite').innerHTML = `<style>${STYLE}</style>` + ITEMS.map(it => `<symbol id="i-${it.id}" viewBox="0 0 32 32">${ART[it.id]}</symbol>`).join('');
+  const icon = (id, cls = 'art') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
+
+  const COPY = en ? {
+    corner: 'Night Stationery · a joke', kicker: 'DIG RECORD', loc: 'en-US', title: 'Scroll to the End of the Earth', share: 'Earth scroll record',
+    val: d => `${d.toLocaleString('en-US')} m down`, found: (n, t) => `Found ${n}/${t}`, layer: i => `Layer ${i + 1} · ${LAYERS[i][1]}`, lname: i => `${i + 1} · ${LAYERS[i][1]}`, lline: i => LAYERS[i][3],
+    empty: 'No record yet. Scroll on down.', foundMsg: (n, fresh) => `${n} found${fresh ? ' · new!' : ''}`, fresh: 'NEW', end: 'You’ve reached the end. There’s nowhere lower.', endmark: 'THE END OF THE EARTH', dexFull: 'Collection complete! All 14 things found.',
+    saveFail: 'This device can’t save your record. It only lasts this visit.', savedOk: 'Card saved (check your downloads).', sharedOk: 'Share sheet opened.', sharedNo: 'Share closed.',
+    egg: 'This is the end. From here the only way is back up.', quip: ['You’ve just brushed off the dirt.', 'Below the umbrellas. Still light.', 'Quite deep now. Got your keys?', 'Almost there. A parcel may beat you to it.', 'The end of the Earth. A joke, but you came far.'],
+    cline: ['Back after a little dirt.', 'Made it down to the clay.', 'Made it down to the stone.', 'Visited the magma’s neighbor.', 'Went all the way down. A joke, but still.'],
+    box: 'Underground layers. Scroll down with arrow keys or PageDown.', card: (v, f) => `${v}. ${f}.`, none: '???'
+  } : {
+    corner: '밤의 문방구 · 장난', kicker: '땅속 탐험 기록', loc: 'ko-KR', title: '지구 끝까지 스크롤', share: '지구 끝까지 스크롤 기록',
+    val: d => `지하 ${d.toLocaleString('en-US')}m`, found: (n, t) => `발견 ${n}/${t}`, layer: i => `지층 ${i + 1} · ${LAYERS[i][0]}`, lname: i => `지층 ${i + 1} · ${LAYERS[i][0]}`, lline: i => LAYERS[i][2],
+    empty: '아직 기록이 없어요. 아래로 쭉 내려 보세요.', foundMsg: (n, fresh) => `${n} 발견${fresh ? ' · 새 물건!' : ''}`, fresh: '새 물건', end: '지구 끝에 닿았어요. 더 내려갈 곳이 없어요.', endmark: '지구 끝', dexFull: '도감 완성! 물건 열네 개를 다 찾았어요.',
+    saveFail: '이 기기에서는 기록을 저장할 수 없어요. 이번 방문 동안만 보여요.', savedOk: '카드를 저장했어요(내려받기 폴더 확인).', sharedOk: '공유창을 열었어요.', sharedNo: '공유를 닫았어요.',
+    egg: '여기가 끝이에요. 여기서부터는 올라가는 길뿐이에요.', quip: ['이제 막 흙을 털었어요.', '우산 아래쯤이에요. 아직 가벼워요.', '꽤 내려왔어요. 열쇠는 챙기셨죠?', '거의 다 왔어요. 택배가 먼저 와 있을지도요.', '지구 끝이에요. 장난이지만 꽤 멀리 오셨어요.'],
+    cline: ['흙만 털고 돌아왔어요.', '점토까지 다녀왔어요.', '돌까지 내려갔다 왔어요.', '마그마 옆까지 다녀왔어요.', '지구 끝까지 갔다 왔어요. 장난이지만요.'],
+    box: '땅속 지층. 방향키나 PageDown 으로 내려가요.', card: (v, f) => `${v}. ${f}.`, none: '???'
+  };
+
+  // 기록(localStorage): 최고 깊이, 발견한 물건 id. 읽고 쓰기가 막혀도 이번 방문 동안은 메모리로 동작.
+  let best = 0, seen = new Set(), noSave = false;
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (s.best > 0 && s.best <= MAX) best = Math.round(s.best); (s.seen || []).forEach(id => { if (ITEMS.some(it => it.id === id)) seen.add(id); }); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, best, seen: [...seen] })); } catch { noSave = true; } };
+  try { localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); } catch { noSave = true; }
+
+  // 층 색: 섞은 색과 그 위 글자색(대비가 더 큰 쪽)
+  const PAL = LAYERS.map(L => { const bg = mix(L[4]), p = css('paper'), k = css('night-2'); return { bg, fg: ratio(bg, p) >= ratio(bg, k) ? p : k }; });
+  let run = new Set(), cys = [], prev = 0, depth = 0, layerAt = -1, raf = 0, eggN = 0, eggShown = false, lastMsg = '', cardTimer = 0, atEnd = false, dexKey = null;
+
+  function build() {   // 지층 그림 한 장: 층마다 물건 둘, 가로 칸은 서로 다르게 열 때마다 새로 뽑음
+    const cols = [17, 50, 83];
+    strata.innerHTML = LAYERS.map((L, li) => {
+      const a = Math.floor(Math.random() * 3), b = (a + 1 + Math.floor(Math.random() * 2)) % 3, two = ITEMS.filter(it => it.layer === li);
+      return `<section class="layer" style="--bg:${PAL[li].bg};--fg:${PAL[li].fg}"><p class="lname">${COPY.lname(li)}</p>` + two.map((it, k) => {
+        const y = Math.min(.86, Math.max(.2, it.y + (Math.random() - .5) * .08));
+        return `<div class="item" data-id="${it.id}" style="left:${cols[k ? b : a]}%;top:${(y * 100).toFixed(1)}%" aria-hidden="true">${icon(it.id)}<span class="tag" hidden><b>${it.name}</b><i>${it.joke}</i><em></em></span></div>`;
+      }).join('') + (li === 6 ? `<p class="endmark">${COPY.endmark}</p>` : '') + '</section>';
+    }).join('');
+    run = new Set(); eggN = 0; eggShown = false; atEnd = false; layerAt = -1; prev = 0; box.scrollTop = 0;
+    measure(); tick(true);
+  }
+  function measure() {   // 물건 가운데 높이(상자 안 글 좌표). 크기가 바뀔 때마다 다시 잼.
+    const br = box.getBoundingClientRect();
+    cys = ITEMS.map(it => { const el = strata.querySelector(`[data-id="${it.id}"] .art`), r = el.getBoundingClientRect(); return r.top - br.top - box.clientTop + box.scrollTop + r.height / 2; });
+  }
+  const depthOf = () => { const max = box.scrollHeight - box.clientHeight; return max > 0 ? Math.min(MAX, Math.max(0, Math.round(box.scrollTop / max * MAX / 10) * 10)) : 0; };
+  function tick(first) {
+    raf = 0; const s = box.scrollTop, h = box.clientHeight, msgs = [];
+    // 아주 큰 점프(End 키·바 끌기)는 지나간 물건을 세지 않고, 지금 띠에 든 것만 센다.
+    const jump = Math.abs(s - prev) > h, lo = (jump ? s : Math.min(s, prev)) + BAND[0] * h, hi = (jump ? s : Math.max(s, prev)) + BAND[1] * h;
+    if (!first) ITEMS.forEach((it, i) => { if (!run.has(it.id) && cys[i] >= lo && cys[i] <= hi) found(it, msgs); });
+    prev = s; depth = depthOf(); if (depth > best) { best = depth; save(); }
+    const li = Math.min(LAYERS.length - 1, Math.max(0, Math.floor((s + h / 2) / strata.firstElementChild.offsetHeight)));
+    if (li !== layerAt) { layerAt = li; if (!first) msgs.push(COPY.lline(li)); }
+    const end = box.scrollHeight - box.clientHeight - s < 2 && s > 0;
+    if (end && !atEnd) msgs.push(COPY.end);
+    atEnd = end;
+    if (msgs.length) { lastMsg = msgs.join(' '); $('#status').textContent = lastMsg; }
+    render();
+  }
+  function found(it, msgs) {
+    run.add(it.id); const fresh = !seen.has(it.id); if (fresh) seen.add(it.id); save();
+    const el = strata.querySelector(`[data-id="${it.id}"]`); el.classList.add('on'); el.removeAttribute('aria-hidden');
+    const tag = el.querySelector('.tag'); tag.hidden = false; tag.querySelector('em').textContent = fresh ? COPY.fresh : ''; tag.querySelector('em').hidden = !fresh;
+    msgs.push(COPY.foundMsg(it.name, fresh));
+  }
+  function bandOf(b) { return b <= 1000 ? 0 : b <= 2500 ? 1 : b <= 4000 ? 2 : b < MAX ? 3 : 4; }
+  // 화면과 카드가 같은 값을 받는 곳
+  function snapshot() {
+    const n = seen.size, v = COPY.val(best), f = COPY.found(n, N), b = bandOf(best);
+    return { depth, best, n, v, f, quip: best ? COPY.quip[b] : COPY.empty, cline: COPY.cline[b], layer: layerAt < 0 ? 0 : layerAt };
+  }
+  function render() {
+    const S = snapshot();
+    $('#depthNow').textContent = depth.toLocaleString('en-US'); $('#meterFill').style.width = (depth / MAX * 100) + '%';
+    $('#layerNow').textContent = COPY.layer(Math.max(0, layerAt));
+    $('#bestLine').textContent = S.v; $('#foundLine').textContent = S.f; $('#quip').textContent = S.quip;
+    $('#note').textContent = noSave ? COPY.saveFail : eggShown ? COPY.egg : atEnd ? COPY.end : seen.size === N ? COPY.dexFull : lastMsg;
+    $('#share').disabled = !(best > 0); $('#dexCount').textContent = `${seen.size}/${N}`;
+    if (dexKey !== [...seen].join()) { dexKey = [...seen].join(); $('#dex').innerHTML = ITEMS.map(it => `<li class="${seen.has(it.id) ? 'seen' : ''}">${icon(it.id)}<span>${seen.has(it.id) ? it.name : COPY.none}</span></li>`).join(''); }
+    canvas.setAttribute('aria-label', COPY.card(S.v, S.f));
+    clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 120);
+  }
+
+  // 스크롤: 한 프레임에 한 번만 계산
+  box.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => tick()); }, { passive: true });
+  addEventListener('resize', () => { measure(); tick(true); });
+  // 맨 끝에서 더 내리려 하면 한 줄(글자만). 휠·키·손가락 한 번이 한 번.
+  const bump = () => { if (atEnd && !eggShown && ++eggN >= 3) { eggShown = true; $('#status').textContent = COPY.egg; render(); } };
+  box.addEventListener('wheel', e => { if (e.deltaY > 0) bump(); }, { passive: true });
+  box.addEventListener('touchstart', bump, { passive: true });
+  box.addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', 'End', ' '].includes(e.key)) bump(); });
+  $('#again').addEventListener('click', () => { $('#saved').textContent = ''; lastMsg = ''; build(); box.focus({ preventScroll: true }); });
+
+  // 이 장난감만의 카드: 왼쪽에 지층 단면(최고 깊이에 금), 오른쪽에 큰 깊이·발견 수·물건 줄. 값은 화면과 같은 snapshot().
+  const img = {};
+  const svgUrl = id => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96"><style>${STYLE.replace(/var\(--([a-z0-9-]+)\)/g, (_, n) => css(n))}</style>${ART[id]}</svg>`);
+  ITEMS.forEach(it => { const i = new Image(); i.onload = () => { img[it.id] = i; clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 60); }; i.src = svgUrl(it.id); });
+  function earthCard(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, H = bottom - top, S = o.snap;
+    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, R - X, H); c.fillStyle = col('night-3'); c.fillRect(X, top, R - X, H); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, R - X - 12, H - 12);
+    // 지층 단면
+    const sx = X + 36, sw = 190, sy = top + 36, sh = H - 72, bh = sh / LAYERS.length;
+    PAL.forEach((p, i) => { c.fillStyle = p.bg; c.fillRect(sx, sy + i * bh, sw, bh + 1); c.fillStyle = col('night-2'); c.fillRect(sx, sy + i * bh, sw, 3); });
+    c.strokeStyle = col('night-2'); c.lineWidth = 6; c.strokeRect(sx, sy, sw, sh);
+    const my = sy + sh * Math.min(1, S.best / MAX);
+    c.fillStyle = col('pink'); c.fillRect(sx - 4, my - 4, sw + 8, 8);
+    c.beginPath(); c.moveTo(sx - 8, my); c.lineTo(sx - 30, my - 14); c.lineTo(sx - 30, my + 14); c.closePath(); c.fill();
+    // 큰 글자
+    const tx = sx + sw + 44, tw = R - 30 - tx, tc = tx + tw / 2; c.textAlign = 'center';
+    c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, tc, top + 68);
+    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 104, 48, tw, 1); c.font = disp(vs); c.fillText(vl[0], tc, top + 68 + 22 + vs * .95);
+    c.fillStyle = col('paper'); const [fs, fl] = fit(c, o.sub, disp, 60, 44, tw, 1); c.font = disp(fs); c.fillText(fl[0], tc, top + 68 + 22 + vs * .95 + 22 + fs * .9);
+    c.fillStyle = col('tin'); c.font = body(40); const ln = g.lines(c, o.line, tw).slice(0, 2), ly = top + 68 + 22 + vs * .95 + 22 + fs * .9 + 56; ln.forEach((t, i) => c.fillText(t, tc, ly + i * 48));
+    // 물건 줄(7칸 x 2줄): 찾은 것은 그림, 못 찾은 것은 빈 칸
+    const cw = tw / 7, isz = Math.min(56, cw - 6), gy = bottom - 36 - 2 * (isz + 8) + 8;
+    ITEMS.forEach((it, i) => { const x = tx + (i % 7) * cw + (cw - isz) / 2, y = gy + Math.floor(i / 7) * (isz + 8);
+      if (seen.has(it.id) && img[it.id]) { c.imageSmoothingEnabled = false; c.drawImage(img[it.id], x, y, isz, isz); } else { c.save(); c.setLineDash([8, 6]); c.lineWidth = 4; c.strokeStyle = col('night-3'); c.strokeRect(x + 4, y + 4, isz - 8, isz - 8); c.restore(); } });
+    c.textAlign = 'left';
+    return true;
+  }
+  const dateText = () => new Intl.DateTimeFormat(COPY.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+  function drawCard() {
+    const S = snapshot();
+    const o = { inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
+    const p = mgCard.draw(canvas, o);
+    // 카드 구석 도장: 밤의 문방구 · 장난 (바닥 줄 아래, 글씨 40px)
+    const stamp = () => { const c = canvas.getContext('2d'); c.save(); c.fillStyle = css('night'); c.fillRect(60, 1266, 700, 56); c.textAlign = 'left'; c.font = '40px ' + css('font-body'); c.fillStyle = css('pink'); c.fillText(COPY.corner, 80, 1306); c.restore(); };
+    stamp(); return p.then(stamp);
+  }
+  $('#share').addEventListener('click', async () => {
+    if (!(best > 0)) return; await mgCard.ready; await drawCard();
+    canvas.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], 'monglebee-earth-scroll.png', { type: 'image/png' });
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { await navigator.share({ files: [file], title: COPY.share }); $('#saved').textContent = COPY.sharedOk; return; } } catch (e) { if (e.name === 'AbortError') { $('#saved').textContent = COPY.sharedNo; return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'monglebee-earth-scroll.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('#saved').textContent = COPY.savedOk;
+    }, 'image/png');
+  });
+
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset[lang]; if (t !== undefined) { if (el.tagName === 'A') el.textContent = t; else el.innerHTML = t; } });
+  $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기'); box.setAttribute('aria-label', COPY.box);
+  build();
+  window.__earth = { snapshot, ratioMin: PAL.map(p => ratio(p.bg, p.fg)) };   // 점검용(캡처 스크립트가 값 대조에 읽음)
+})();
+</script></body></html>
