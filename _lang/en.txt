@@ -2618,7 +2618,7 @@ Read ten short texts and pick human voice or AI voice. You see the answer after 
 How the texts were made
 
 ## test/human-or-ai.funB
-All ten were newly written by Monglebee Works for this quiz. The human side is everyday writing in a human voice; the AI side is in an AI voice (the AI texts were written by an AI). Nothing is copied from other people, articles or social media, and your answers never leave this device. Just for fun.
+The five human texts are word-for-word passages by authors whose copyright has expired (not translations, so the Korean and English versions use different texts), and the five AI texts were written by an AI. Sources are named in each answer. Your answers never leave this device. Just for fun.
 
 ## test/human-or-ai.study
 In one study, people spotted AI-written text only about 53% of the time (guessing is 50%). Source:

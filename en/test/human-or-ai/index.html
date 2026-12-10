@@ -76,7 +76,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p class="eyebrow">10 texts to guess · a test for fun</p>
 <h1 class="title">Human or AI: Who Wrote It?</h1>
 <p class="intro">Read ten short texts and pick human voice or AI voice. You see the answer after each one, and at the end you can send a card showing what percent you spotted.</p>
-<div class="fun"><strong>How the texts were made</strong><span>All ten were newly written by Monglebee Works for this quiz. The human side is everyday writing in a human voice; the AI side is in an AI voice (the AI texts were written by an AI). Nothing is copied from other people, articles or social media, and your answers never leave this device. Just for fun.</span></div>
+<div class="fun"><strong>How the texts were made</strong><span>The five human texts are word-for-word passages by authors whose copyright has expired (not translations, so the Korean and English versions use different texts), and the five AI texts were written by an AI. Sources are named in each answer. Your answers never leave this device. Just for fun.</span></div>
 <div id="quiz">
 <p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
 <h2 class="qtext" id="qtext"></h2>
@@ -172,36 +172,41 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 (() => {
   'use strict';
   const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
-  // 글 10개: [글 ko, 글 en, 정답(0 사람 말투 / 1 AI 말투), 단서 ko, 단서 en]. 모두 몽글비제작소가 이 퀴즈를 위해 새로 쓴 글이다(남의 글·기사·SNS 글 없음).
-  // 사람 쪽은 사람 말투의 일상 글로, AI 쪽은 이 작업에서 AI가 쓴 AI 말투 글로 썼다. 글을 바꾸려면 여기만 고친다. 사람 5·AI 5를 섞어 둔다.
+  // 글 10개: [글 ko, 글 en, 정답(0 사람 말투 / 1 AI 말투), 단서 ko, 단서 en]. 사람 글 5개는 저작권이 끝난 실제 작가 글(출처는 아래 각 글 위 주석. 한국어 판·영어 판 사람 글은 서로 다른 글이고 번역이 아님, 옛 맞춤법 그대로), AI 글 5개는 AI가 씀.
+  // 글을 바꾸려면 여기만 고친다. 사람 5·AI 5를 섞어 둔다.
   const Q = [
-    ['퇴근길에 우산을 회사에 두고 온 걸 지하철에서 알았다. 역에서 집까지 걸어서 십 분인데 비가 제법 와서 편의점에서 이천 원짜리 비닐우산을 샀다. 이번 달에만 세 번째다. 우산 부자 될 듯.',
-     'I realized on the subway that I’d left my umbrella at the office. The walk from the station is ten minutes and it was really coming down, so I bought a two-dollar plastic one at the convenience store. Third time this month. I’m basically building an umbrella collection.', 0,
-     '「이천 원」 「세 번째」 같은 구체적인 숫자와, 끝에 혼잣말처럼 붙인 농담이 단서예요.', 'Specifics like the price and “third time,” plus the throwaway joke at the end, are the clues.'],
+    // 사람 글 1번째. ko: 이효석(1942 사망) 수필 「낙엽을 태우면서」. https://ko.wikisource.org/wiki/낙엽을_태우면서 / en: Jerome K. Jerome(1927 사망) 『Three Men in a Boat』(1889). https://www.gutenberg.org/ebooks/308
+    ['벚나무 아래에 긁어모은 낙엽의 산더미를 모으고 불을 붙이면 속의 것부터 푸슥푸슥 타기 시작해서 가는 연기가 피어오르고 바람이나 없는 날이면 그 연기가 낮게 드리워서 어느덧 뜰 안에 가득히 담겨진다. 낙엽 타는 냄새 같이 좋은 것이 있을까. 가제 볶아낸 커피의 냄새가 난다. 잘 익은 개암 냄새가 난다.',
+     'It always does seem to me that I am doing more work than I should do. It is not that I object to the work, mind you; I like work: it fascinates me. I can sit and look at it for hours.', 0,
+     '「푸슥푸슥」 같은 소리 흉내와 커피·개암으로 이어지는 냄새 이야기가 그 사람만의 감각이에요. 이효석 수필 「낙엽을 태우면서」의 한 대목이에요.', 'A lazy man\'s joke told with a straight face: he loves work so much he can watch it for hours. From Jerome K. Jerome, Three Men in a Boat (1889).'],
     ['아침에 마시는 커피 한 잔은 하루를 여는 작은 의식과 같습니다. 은은한 산미의 원두는 가볍게 시작하고 싶은 날에, 묵직한 다크 로스트는 집중이 필요한 날에 잘 어울립니다. 오늘 하루도 향긋한 커피와 함께 활기차게 시작해 보세요!',
      'A cup of coffee in the morning is like a small ritual that opens the day. A light roast with gentle acidity suits days when you want an easy start, while a bold dark roast pairs well with days that call for focus. Begin today with a fragrant cup and a bright spirit!', 1,
      '「~와 같습니다」 같은 근사한 비유, 두 가지를 균형 있게 견주기, 느낌표로 끝나는 응원은 AI 글에서 흔한 모양이에요.', 'A tidy metaphor, two options weighed in balance, and a cheerful push at the end are a common AI shape.'],
     ['솔직히 이사는 누구에게나 쉽지 않은 일이에요. 하지만 걱정하지 마세요! 상자마다 방 이름을 적어 두고, 당장 쓸 물건은 따로 챙겨 두면 첫날 밤이 훨씬 편해질 거예요. 새로운 시작을 진심으로 응원합니다.',
      'Honestly, moving is hard for everyone. But don’t worry! Write the room name on every box and pack what you need tonight in a separate bag, and your first evening will feel so much easier. Wishing you a wonderful fresh start.', 1,
      '「걱정하지 마세요!」 같은 다독임, 깔끔하게 묶은 조언, 응원으로 닫는 끝맺음이 AI의 친절한 말투예요.', 'Reassurance (“don’t worry!”), neatly bundled advice and a supportive sign-off are the friendly AI voice.'],
-    ['야 미안 오늘 못 갈 것 같아ㅠ 아침부터 머리 아프더니 열도 좀 나는 듯. 약 먹고 누워 있을게. 다음 주에 내가 쏜다 진짜로. 고기 먹자 고기.',
-     'Hey sorry, I don’t think I can make it tonight :( Head’s been killing me since morning and I think I’ve got a bit of a fever. Gonna take some meds and lie down. Next week’s on me, for real. Let’s get barbecue.', 0,
-     '맞춤법과 문장 부호를 따지지 않는 말투(ㅠ, 「고기 먹자 고기」)와 즉흥적인 약속이 문자 보내는 사람 같아요.', 'Loose punctuation, a sad face, and the impulsive “let’s get barbecue” read like someone texting.'],
+    // 사람 글 4번째. ko: 윤동주(1945 사망) 산문 「달을 쏘다」(1939). https://ko.wikisource.org/wiki/달을_쏘다 / en: 같은 책(Jerome K. Jerome, 1889). https://www.gutenberg.org/ebooks/308
+    ['보던 책자를 책상머리에 밀어놓고 잠자리를 수습한 다음 잠옷을 걸치는 것이다. 『딱』스위치 소리와 함께 전등을 끄고 창녘의 침대에 드러 누우니 이때까지 밖은 휘양찬 달밤이었던 것을 감각치 못하였었다. 이것도 밝은 전등의 혜택이었을까.',
+     'I remember going to the British Museum one day to read up the treatment for some slight ailment of which I had a touch—hay fever, I fancy it was. I got down the book, and read all I came to read; and then, in an unthinking moment, I idly turned the leaves, and began to indolently study diseases, generally. I forget which was the first distemper I plunged into—some fearful, devastating scourge, I know—and, before I had glanced half down the list of “premonitory symptoms,” it was borne in upon me that I had fairly got it.', 0,
+     '「딱」 하는 스위치 소리, 불을 끄고서야 달밤인 걸 알았다는 작은 깨달음이 실제로 겪은 밤 같아요. 윤동주 산문 「달을 쏘다」의 한 대목이에요.', 'A real place, a half-remembered detail (“hay fever, I fancy it was”) and a silly panic anyone who has googled symptoms will know. From Three Men in a Boat (1889).'],
     ['지난 주말에 동네 공원에 다녀왔습니다. 햇살이 따뜻했고, 산책하는 사람들의 표정이 한결같이 여유로워 보였어요. 벤치에 앉아 책을 몇 쪽 읽었는데, 바람 소리와 어우러져 마음이 차분해지는 시간이었습니다. 이런 소소한 순간이 일상의 큰 위안이 되는 것 같습니다.',
      'Last weekend I visited the neighborhood park. The sunshine was warm, and everyone out for a walk seemed relaxed. I sat on a bench and read a few pages, and together with the sound of the wind it was a calming time. Small moments like these seem to bring great comfort to everyday life.', 1,
      '눈에 띄는 사건 없이 「여유로워 보였다」 「소소한 순간」 같은 두루뭉술한 느낌만 이어 가다가 교훈으로 닫아요.', 'No concrete event, just soft general feelings strung together and a lesson wrapped up at the end.'],
-    ['이 국밥집은 간판이 낡아서 처음엔 그냥 지나쳤다. 두 번째 갔을 때 국물을 한 숟갈 뜨고 나서야 왜 줄을 서는지 알았다. 깍두기가 조금 짜고 의자가 낮은 건 흠이지만, 육천오백 원에 이 정도면 다시 간다. 계산할 때 주인 할머니가 사탕을 한 줌 쥐어 주셨다.',
-     'The sign at this rice-soup place is so faded that I walked right past it the first time. On my second visit, one spoonful of the broth explained the line outside. The pickled radish is a bit salty and the chairs are too low, but at ₩6,500 I’m going back. When I paid, the old lady who owns it pressed a handful of candy into my hand.', 0,
-     '흠도 같이 적고(깍두기가 짜다, 의자가 낮다), 사탕 한 줌 같은 뜬금없고 작은 장면이 들어 있어요.', 'It admits flaws (salty radish, low chairs) and ends on an odd small scene: a handful of candy.'],
+    // 사람 글 6번째. ko: 이상(1937 사망) 수필 「권태」. https://ko.wikisource.org/wiki/권태 / en: Mark Twain(1910 사망) 『The Adventures of Tom Sawyer』(1876). https://www.gutenberg.org/ebooks/74
+    ['어서, 차라리 어두워버리기나 했으면 좋겠는데─벽촌의 여름날은 지리해서 죽겠을 만치 길다. 동에 팔봉산. 곡선은 왜 저리도 굴곡이 없이 단조로운고? 서를 보아도 벌판, 남을 보아도 벌판, 북을 보아도 벌판, 아─이 벌판은 어쩌라고 이렇게 한이 없이 늘어 놓였을꼬? 어쩌자고 저렇게까지 똑같이 초록색 하나로 돼먹었노?',
+     'Tom appeared on the sidewalk with a bucket of whitewash and a long-handled brush. He surveyed the fence, and all gladness left him and a deep melancholy settled down upon his spirit. Thirty yards of board fence nine feet high. Life to him seemed hollow, and existence but a burden. Sighing, he dipped his brush and passed it along the topmost plank; repeated the operation; did it again; compared the insignificant whitewashed streak with the far-reaching continent of unwhitewashed fence, and sat down on a tree-box discouraged.', 0,
+     '「지리해서 죽겠을 만치」 같은 투덜거림과, 어딜 봐도 벌판이라며 짜증을 세 번 되풀이하는 말버릇이 사람 냄새예요. 이상 수필 「권태」의 첫머리예요.', 'Grand words for a tiny tragedy, an exact fence size, and a boy who gives up after three strokes. From Mark Twain, The Adventures of Tom Sawyer (1876).'],
     ['겨울철 실내 습도를 지키는 방법은 세 가지입니다. 첫째, 가습기를 침대에서 1~2미터 떨어진 곳에 둡니다. 둘째, 젖은 수건을 널어 자연스럽게 습도를 올립니다. 셋째, 하루 두세 번 짧게 환기합니다. 이렇게 하면 건조한 겨울에도 쾌적한 실내를 유지할 수 있습니다.',
      'There are three ways to keep indoor air from getting too dry in winter. First, place a humidifier one to two meters from your bed. Second, hang a damp towel to raise humidity naturally. Third, air out the room briefly two or three times a day. Following these steps helps keep your home comfortable even in dry winters.', 1,
      '첫째·둘째·셋째로 깔끔하게 나누고 「쾌적한 실내를 유지할 수 있습니다」라는 반듯한 결론으로 맺는 틀이에요.', 'A clean first-second-third list that closes with a tidy, general conclusion.'],
-    ['오늘 조카가 자기 그림 보여주면서 이게 뭔지 맞혀 보래서 고양이라고 했더니 울었다. 자동차였단다. 그 뒤로 이십 분 동안 바퀴가 어디 있는지 열심히 설명해 줬다. 바퀴는 정말 있었다. 내 눈이 문제였다.',
-     'Today my niece showed me her drawing and asked me to guess what it was. I said a cat, and she cried. It was a car. For the next twenty minutes she carefully explained where the wheels were. The wheels were there. My eyes were the problem.', 0,
-     '이십 분 동안 바퀴를 설명했다는 장면과 「내 눈이 문제였다」처럼 웃기고 사적인 끝맺음이 단서예요.', 'The twenty-minute wheel explanation and “my eyes were the problem” are personal, funny details.'],
-    ['관리사무소에 말씀드립니다. 3동 엘리베이터가 일주일째 12층에서 서지 않고 지나칩니다. 지난번에 말씀드렸을 때는 점검하겠다고 하셨는데 그대로입니다. 아이 둘을 안고 계단으로 올라가는 건 이제 정말 힘듭니다. 이번 주 안에 답을 주셨으면 합니다.',
-     'To the management office: for a week now, the elevator in Building 3 has skipped the 12th floor. When I raised this last time, I was told it would be inspected, and nothing has changed. Carrying two children up the stairs is honestly too much now. I would like an answer within this week.', 0,
-     '말투는 딱딱해도 「일주일째」 「아이 둘을 안고」처럼 화난 사정이 구체적이에요. 딱딱하다고 AI 글은 아니에요.', 'Formal, yet the specifics are real and angry: a week of waiting, two children in arms. Stiff does not mean AI.'],
+    // 사람 글 8번째. ko: 김유정(1937 사망) 소설 「봄·봄」(1935). https://ko.wikisource.org/wiki/봄봄 / en: Henry David Thoreau(1862 사망) 『Walden』(1854). https://www.gutenberg.org/ebooks/205
+    ['“장인님! 인제 저…….” 내가 이렇게 뒤통수를 긁고, 나이가 찼으니 성례를 시켜줘야 하지 않겠느냐고 하면 대답이 늘, “이 자식아! 성례구 뭐구 미처 자라야지!”하고 만다. 이 자라야 한다는 것은 내가 아니라 내 아내가 될 점순이의 키 말이다.',
+     'I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.', 0,
+     '뒤통수를 긁으며 말을 꺼냈다가 한 소리 듣는 장면, 「자라야지」가 내 키가 아니라는 반전이 살아 있는 사람 이야기예요. 김유정 소설 「봄·봄」의 첫머리예요.', 'One long breathless sentence with a personal reason behind it, not a balanced list of tips. From Henry David Thoreau, Walden (1854).'],
+    // 사람 글 9번째. ko: 방정환(1931 사망) 「어린이 찬미」. https://ko.wikisource.org/wiki/어린이_찬미 / en: L. M. Montgomery(1942 사망) 『Anne of Green Gables』(1908). https://www.gutenberg.org/ebooks/45
+    ['어린이가 잠을 잔다. 내 무릎 앞에 편안히 누워서 낮잠을 달게 자고 있다. 볕 좋은 첫 여름 조용한 오후이다. 고요하다는 고요한 것을 모두 모아서, 그 중 고요한 것만 골라 가진 것이 어린이의 자는 얼굴이다. 평화라는 평화 중에 그 중 훌륭한 평화만을 골라 가진 것이 어린이의 자는 얼굴이다. 아니, 그래도 나는 고요한 자는 얼굴을 잘 말하지 못하였다.',
+     '“Marilla, isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?”', 0,
+     '한참 묘사해 놓고 「아니, 그래도 나는 고요한 자는 얼굴을 잘 말하지 못하였다」며 아쉬워하는 솔직함이 사람 글이에요. 방정환 「어린이 찬미」의 첫머리예요.', 'A child talking to one particular person by name, with a hope that comes from a bad day. From L. M. Montgomery, Anne of Green Gables (1908).'],
     ['저는 사람들이 더 쉽고 편하게 하루를 보낼 수 있도록 돕는 일에 관심이 많습니다. 새로운 것을 배우는 과정에서 즐거움을 느끼며, 팀과 함께 성장하는 순간을 소중히 여깁니다. 앞으로도 꾸준히 노력하는 모습을 보여드리겠습니다.',
      'I am passionate about helping people go through their day more easily and comfortably. I enjoy the process of learning new things and value moments of growing together with a team. I will continue to show steady effort going forward.', 1,
      '누가 써도 맞는 말만 있고 구체적인 사건이나 이름이 하나도 없어요.', 'Every line would be true for anyone, with no concrete event or name.']
@@ -221,10 +226,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   ];
   const T = {
     ko: { title: '사람이 썼을까, AI가 썼을까', kick: '글 맞히기 10문제', no: (i, n) => `${i} / ${n}번째 글`, ask: '이 글은 사람 말투일까요, AI 말투일까요?', human: '사람이 쓴 글 같아요', ai: 'AI가 쓴 글 같아요',
-      ok: '맞았어요!', bad: '아쉬워요.', isH: '사람 말투로 쓴 글이에요.', isA: 'AI 말투로 쓴 글이에요.', next: '다음 글', last: '결과 보기',
+      ok: '맞았어요!', bad: '아쉬워요.', isH: '사람이 쓴 글이에요.', isA: 'AI 말투로 쓴 글이에요.', next: '다음 글', last: '결과 보기',
       big: p => `나는 ${p}% 가려냈어요`, got: s => `10문제 중 ${s}문제 맞힘`, share: (p, nm) => `사람 글 vs AI 글 10문제에서 나는 ${p}% 가려냈어(${nm}). 너는 몇 % 가려내?`, inv: '사람이 썼을까 AI가 썼을까? 열 문제로 같이 맞혀 보자!', aria: (p, s) => `결과 카드: 10문제 중 ${s}문제, ${p}% 가려냄` },
     en: { title: 'Human or AI: Who Wrote It?', kick: '10 TEXTS TO GUESS', no: (i, n) => `Text ${i} of ${n}`, ask: 'Does this read like a person or an AI?', human: 'Sounds like a person', ai: 'Sounds like an AI',
-      ok: 'Correct!', bad: 'Not quite.', isH: 'This was written in a human voice.', isA: 'This was written in an AI voice.', next: 'Next text', last: 'See my result',
+      ok: 'Correct!', bad: 'Not quite.', isH: 'A person wrote this.', isA: 'This was written in an AI voice.', next: 'Next text', last: 'See my result',
       big: p => `I spotted ${p}%`, got: s => `${s} of 10 right`, share: (p, nm) => `I spotted ${p}% in Human or AI: Who Wrote It? (${nm}) How many can you spot?`, inv: 'Person or AI? Let’s guess together: just ten texts!', aria: (p, s) => `Result card: ${s} of 10 right, ${p}% spotted` }
   }[en ? 'en' : 'ko'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
