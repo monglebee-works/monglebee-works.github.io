@@ -38,8 +38,9 @@ def count_apps():
 
 
 def count_tests():
-    """/test/ 쪽(다른 작업자가 만듦)이 생기면 test/<이름>/index.html 개수. 아직 없으면 0 → 개수 표시를 뺀다."""
-    return len(list((ROOT / "_src/test").glob("*/index.html"))) + len(list(ROOT.glob("test/*/index.html"))) if (ROOT / "test").exists() or (ROOT / "_src/test").exists() else 0
+    """공개(live) 테스트 수. tests.json 이 없으면 0 → 개수 표시를 뺀다."""
+    f = ROOT / "_src/test/tests.json"
+    return sum(1 for t in json.loads(f.read_text()) if t.get("live")) if f.exists() else 0
 
 
 def door(cls, title, one, href, btn, n, d, extra=""):
