@@ -3002,6 +3002,9 @@ https://monglebee-works.github.io/img/og/diskone-battery-life.png
 ## play.029
 <span class="toy-icon"><img class="px" src="/img/px/play-late-snack.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>야식 참기 타이머</strong><span class="toy-say">「참기 시작」을 누르고 야식을 버텨요. 버틴 시간이 상상 치킨 조각으로 쌓여 픽셀 카드가 돼요. 농담이에요.</span></span>
 
+## play.030
+<span class="toy-icon"><img class="px" src="/img/px/play-handwriting-card.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>연말 손글씨 카드</strong><span class="toy-say">손가락이나 펜으로 크리스마스·새해 카드에 직접 글을 쓰고 그림으로 저장해요. 쓴 글씨는 이 기기 안에서만 그려져요.</span></span>
+
 ## kakao-channel.001
 몽글비제작소 카카오톡 채널 | 몽글비제작소
 

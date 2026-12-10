@@ -3057,6 +3057,12 @@ https://monglebee-works.github.io/img/og/diskone-battery-life-en.png
 ## toys.late-snack
 Late-Night Snack Hold-Out Timer
 
+## play.030
+<span class="toy-icon"><img class="px" src="/img/px/play-handwriting-card.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Handwritten Year-End Card</strong><span class="toy-say">Write your Christmas or New Year card by hand with a finger or a pen and save it as a picture. Your writing stays on this device.</span></span>
+
+## toys.handwriting-card
+Handwritten Year-End Card
+
 ## kakao-channel.001
 Monglebee Works KakaoTalk channel | Monglebee Works
 

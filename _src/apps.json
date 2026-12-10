@@ -882,6 +882,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-handwriting-card",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/handwriting-card/",
+   "pic": "/img/play-handwriting-card.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "연말 손글씨 카드 첫 화면",
+    "en": "Handwritten Year-End Card start screen"
+   },
+   "name": {
+    "ko": "연말 손글씨 카드",
+    "en": "Handwritten Year-End Card"
+   },
+   "one": {
+    "ko": "손가락이나 펜으로 크리스마스·새해 카드에 직접 글을 쓰고 그림으로 저장해요.",
+    "en": "Write your Christmas or New Year card by hand with a finger or a pen and save it as a picture."
+   },
+   "get": {
+    "url": "/play/handwriting-card/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }
