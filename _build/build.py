@@ -36,6 +36,10 @@ TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/ind
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
 TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
 RESULTS = json.loads((SRC / "test" / "results.json").read_text(encoding="utf-8")) if (SRC / "test" / "results.json").exists() else {}
+# 서랍: live 가 false 인 테스트는 쪽 파일만 두고 목록·sitemap 에서 빼며 noindex 를 넣는다(주소로 직접 오면 열림).
+DRAWER = {t["slug"] for t in TESTS if not t.get("live")}
+def drawer(rel): return rel.startswith("test/") and rel.split("/")[1] in DRAWER
+def noindex(s): return s.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
 RESULT_PAGES = sorted(f"test/{t}/r/{r['key']}/index.html" for t, v in RESULTS.items() for r in v)
 # 결과 유형이 정해진 장난감(_src/play-results.json): 결과별 주소 /play/<장난감>/r/<결과>/ 와 결과별 og 그림(play/<장난감>/r/<결과>/og.png, _build/play_og.py 가 만든다)
 PLAY_RESULTS = json.loads((SRC / "play-results.json").read_text(encoding="utf-8")) if (SRC / "play-results.json").exists() else {}
@@ -375,6 +379,7 @@ def test_results(all_langs, names, ko, en, pages):
                 alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
                 alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
                 s = s.replace("</head>", alt + "</head>", 1)
+                if slug in DRAWER: s = noindex(s)
                 out = ROOT / path.lstrip("/") / "index.html"
                 out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8"); count += 1
     return count
@@ -399,6 +404,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
     alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
     s = s.replace("</head>", alt + "</head>", 1)
+    if drawer(rel): s = noindex(s)
     out = ROOT / url_of(rel, lang).lstrip("/")
     out = out / "index.html" if str(out).endswith("/") or url_of(rel, lang).endswith("/") else out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -409,7 +415,7 @@ def sitemap(pages, all_langs):
     today = datetime.date.today().isoformat()
     rows = []
     for rel in sorted(pages):
-        if rel in ("404.html", "kakao-channel/index.html"):
+        if rel in ("404.html", "kakao-channel/index.html") or drawer(rel):
             continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
@@ -420,6 +426,7 @@ def sitemap(pages, all_langs):
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     for rel in RESULT_PAGES:   # 테스트 결과별 쪽
+        if drawer(rel): continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
