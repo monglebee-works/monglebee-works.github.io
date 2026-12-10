@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/stationery-type.title}}</title>
+<meta name="description" content="{{test/stationery-type.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/stationery-type/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/stationery-type.title}}">
+<meta property="og:description" content="{{test/stationery-type.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/stationery-type/">
+<meta property="og:image" content="{{test/stationery-type.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/stationery-type.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/stationery-type.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/stationery-type.eyebrow}}</p>
+<h1 class="title">{{test/stationery-type.h1}}</h1>
+<p class="intro">{{test/stationery-type.intro}}</p>
+<div class="fun"><strong>{{test/stationery-type.funT}}</strong><span>{{test/stationery-type.funB}}</span></div>
+<div id="quiz">
+<p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+<h2 class="qtext" id="qtext"></h2>
+<div id="opts" role="group" aria-labelledby="qtext"></div>
+<button class="btn-sub" id="back" type="button">{{test/stationery-type.back}}</button>
+</div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
+  // 결과 8종: 번호 = 속도(0 차근·1 번뜩)*4 + 마음(0 단단·1 말랑)*2 + 자리(0 혼자·1 함께). 문항 10개는 AXIS 로 세 축에 나눈다.
+  const RES = [{"key": "ruler", "name": ["반듯한 자", "The Straight Ruler"], "tag": ["줄 맞추고 약속 지키는 사람", "Keeps lines straight and promises"], "line": ["차근차근 줄을 맞추고 약속을 지키는 사람이에요. 시작하기 전에 선부터 긋고 보는 믿음직한 타입이라 곁에 있으면 마음이 놓여요.", "You line things up step by step and keep your promises. You draw the line before you begin, and people feel at ease around you."], "good": [["연필", "Pencil"], ["같이 선을 그으면 줄이 반듯해요", "Draw a line together and it comes out straight"]], "clash": [["형광펜", "Highlighter"], ["번지는 색은 조금 불편해요", "Spreading color makes you a little uneasy"]]}, {"key": "stapler", "name": ["든든한 스테이플러", "The Steady Stapler"], "tag": ["흩어진 사람을 모아 주는 사람", "Gathers scattered people"], "line": ["흩어진 사람들을 한데 모아 끝까지 책임지는 사람이에요. 한 번 찍으면 쉽게 빠지지 않는 단단한 약속을 해요.", "You gather scattered people and see things through. Once you commit, it holds firm."], "good": [["종이", "Paper"], ["모을 것이 많을수록 신나요", "The more there is to gather, the happier you are"]], "clash": [["포스트잇", "Sticky note"], ["붙였다 떼는 박자가 달라요", "Your rhythms of sticking and peeling differ"]]}, {"key": "eraser", "name": ["야무진 지우개", "The Tidy Eraser"], "tag": ["실수를 깔끔히 지우고 다시 쓰는 사람", "Erases slips and starts again"], "line": ["겉은 말랑해도 마무리는 야무진 사람이에요. 실수는 깔끔히 지우고 다시 쓰는 힘이 있어요.", "Soft on the outside, tidy at the finish. You wipe away a slip and write again with strength."], "good": [["연필", "Pencil"], ["쓰고 지우는 사이는 최고의 팀이에요", "Writing and erasing make the best team"]], "clash": [["볼펜", "Ballpoint pen"], ["지울 수 없는 건 서로 조심스러워요", "Things that cannot be erased make you both careful"]]}, {"key": "glue-stick", "name": ["다정한 딱풀", "The Friendly Glue Stick"], "tag": ["사람 사이를 붙여 주는 사람", "Sticks people together"], "line": ["사람과 사람 사이를 붙여 주는 다정한 사람이에요. 오래 곁에 두면 마음이 단단히 붙어요.", "You are the kind soul who sticks people together. Keep you close for a while and hearts bond firmly."], "good": [["색종이", "Origami paper"], ["붙일수록 모양이 생겨요", "Stick more and a shape appears"]], "clash": [["가위", "Scissors"], ["자르는 쪽과는 가끔 엇갈려요", "You sometimes cross paths with the one who cuts"]]}, {"key": "mechanical-pencil", "name": ["또렷한 샤프", "The Crisp Mechanical Pencil"], "tag": ["군더더기 없이 또박또박", "Clear and to the point"], "line": ["필요한 만큼만 또박또박, 군더더기 없이 해내는 사람이에요. 혼자 집중할 때 가장 빛나요.", "You do exactly what is needed, clearly and without extras. You shine brightest when you focus alone."], "good": [["샤프심", "Lead refill"], ["채워 주는 사이라 든든해요", "A refill makes you feel backed up"]], "clash": [["크레파스", "Crayon"], ["뭉툭한 쪽과는 결이 달라요", "Your grain differs from the chunky kind"]]}, {"key": "scissors", "name": ["시원한 가위", "The Brisk Scissors"], "tag": ["고민은 싹둑, 결정은 빨리", "Snip the worry, decide fast"], "line": ["고민은 싹둑, 결정은 빨리 내리는 사람이에요. 함께할 때 일이 시원하게 풀려요.", "You snip away worries and decide fast. Work moves along smoothly when you are in a group."], "good": [["색종이", "Origami paper"], ["자를수록 신나요", "The more you cut, the more fun it is"]], "clash": [["딱풀", "Glue stick"], ["붙이는 쪽과는 가끔 엇갈려요", "You sometimes cross paths with the one who sticks"]]}, {"key": "highlighter", "name": ["번지는 형광펜", "The Color-Spilling Highlighter"], "tag": ["마음 가는 곳을 꼭 칠하는 사람", "Always marks what matters to the heart"], "line": ["마음 가는 곳은 꼭 칠하고 보는 감성파예요. 혼자만의 세계에 색을 넓게 번지게 하는 매력이 있어요.", "You always mark whatever moves you. Your charm is letting color spill wide across your own world."], "good": [["공책", "Notebook"], ["칠할 곳이 많을수록 즐거워요", "The more there is to mark, the happier you are"]], "clash": [["자", "Ruler"], ["선 안에만 있으라는 말은 답답해요", "Being told to stay inside the lines feels stuffy"]]}, {"key": "sticky-note", "name": ["통통 튀는 포스트잇", "The Bouncy Sticky Note"], "tag": ["아이디어를 붙이고 다니는 사람", "Sticks ideas everywhere"], "line": ["아이디어가 떠오르면 여기저기 붙이고 다니는 사람이에요. 어디서든 분위기를 통통 띄워요.", "When an idea pops up, you stick it everywhere. You lift the mood wherever you are."], "good": [["다이어리", "Diary"], ["붙일 곳이 있으면 어디든 좋아요", "Anywhere with room to stick is fine"]], "clash": [["스테이플러", "Stapler"], ["한번 찍으면 못 뗀다는 게 낯설어요", "Never coming off once stamped feels foreign"]]}];
+  const Q = [[["새 공책을 샀어요. 첫 장에 무엇을 쓸까요?", "You bought a new notebook. What goes on the first page?"], ["날짜와 목차부터 적어 둔다", "The date and a table of contents"], ["떠오르는 말부터 일단 쓴다", "Whatever comes to mind first"]], [["여행 가기 전날 밤, 짐은 어떻게 싸나요?", "The night before a trip, how do you pack?"], ["목록을 만들어 하나씩 챙긴다", "Make a list and pack item by item"], ["느낌대로 싸고 필요하면 가서 산다", "Pack by feel and buy what is missing there"]], [["내 책상 위는 어떤 모습인가요?", "What does your desk usually look like?"], ["늘 같은 자리에 같은 물건", "The same things in the same places"], ["그때그때 필요한 것이 쌓여 있다", "Whatever I need right now, piled up"]], [["친구가 내 물건을 망가뜨렸어요.", "A friend broke something of yours."], ["괜찮다고 하지만 속으로 오래 기억한다", "Say it is fine, but remember it inside for a long time"], ["잠깐 속상해도 금방 웃어 넘긴다", "Feel bad for a moment, then laugh it off"]], [["칭찬을 들으면 어떤가요?", "How do you react to a compliment?"], ["짧게 고맙다고 하고 속으로 오래 간직한다", "Thank them briefly and treasure it inside"], ["얼굴에 다 드러나게 활짝 웃는다", "Beam with a smile that shows everything"]], [["한 번 정한 생각은 어떤가요?", "Once you have decided something, what then?"], ["쉽게 바꾸지 않는다", "You do not change it easily"], ["좋은 의견이 나오면 말랑하게 바꾼다", "You gently change it when a better idea appears"]], [["쉬는 날 기운을 채우는 방법은?", "How do you recharge on a day off?"], ["혼자 조용히 쉰다", "Rest quietly alone"], ["사람들을 만나 신나게 떠든다", "Meet people and chat happily"]], [["팀 과제를 받으면 어떻게 하나요?", "You get a team assignment. What do you do?"], ["내 몫을 먼저 끝내고 합친다", "Finish my part first, then combine"], ["모여서 이야기하며 같이 만든다", "Gather and build it together while talking"]], [["고민이 생기면 어떻게 하나요?", "When you have a worry, what do you do?"], ["혼자 정리해 본 뒤에 말한다", "Sort it out alone, then talk about it"], ["일단 누군가에게 털어놓는다", "Tell someone right away"]], [["문방구에 들어가면 가장 먼저 눈에 들어오는 것은?", "Walking into a stationery shop, what do you notice first?"], ["가격표와 쓰임새", "The price tag and what it is for"], ["눈에 띄는 예쁜 색", "A beautiful color that stands out"]]];
+  const AXIS = [0, 0, 0, 1, 1, 1, 2, 2, 2, 0];
+  const T = {
+    ko: { title: '나는 어떤 문방구 물건', kick: '나는 어떤 문방구 물건', no: (i, n) => `${i} / ${n}번 질문`, good: '잘 맞는 물건', clash: '안 맞는 물건', share: n => `나는 「${n}」래. 너는 어떤 문방구 물건이 나와?`, inv: '나는 어떤 문방구 물건인지 같이 해 보자. 열 문제면 끝나!', aria: n => `결과 카드: ${n}`, who: (n, w) => `${n}: ${w}` },
+    en: { title: 'Which Stationery Item Am I?', kick: 'WHICH STATIONERY ITEM AM I?', no: (i, n) => `Question ${i} of ${n}`, good: 'Suits you', clash: 'Clashes with you', share: n => `I got “${n}”. Which stationery item are you?`, inv: 'Let’s find out which stationery item we are. Just ten questions!', aria: n => `Result card: ${n}`, who: (n, w) => `${n}: ${w}` }
+  }[en ? 'en' : 'ko'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ans = [], qi = 0, res = null;
+  const canvas = $('#cardCanvas');
+  function pick(a) {   // 답(0/1 배열) → 결과 번호
+    const sum = [0, 0, 0], cnt = [0, 0, 0]; AXIS.forEach((ax, i) => { sum[ax] += a[i]; cnt[ax]++; });
+    const bit = ax => sum[ax] * 2 === cnt[ax] ? a[9] : (sum[ax] * 2 > cnt[ax] ? 1 : 0);   // 동점이면 10번 문항
+    return bit(0) * 4 + bit(1) * 2 + bit(2);
+  }
+  function ask() {
+    const q = Q[qi]; $('#qno').textContent = T.no(qi + 1, Q.length); $('#qfill').style.width = (qi / Q.length * 100) + '%';
+    $('#qtext').textContent = q[0][L];
+    $('#opts').innerHTML = [1, 2].map((k, v) => `<button class="opt" type="button" data-v="${v}" aria-pressed="${ans[qi] === v}">${q[k][L].replace(/&/g, '&amp;')}</button>`).join('');
+    $('#back').hidden = qi === 0;
+  }
+  $('#opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+  });
+  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], sub: res.tag[L], url: mgTest.shortUrl(), date: mgTest.date(),
+    pair: [T.good, res.good[0][L], T.clash, res.clash[0][L], '/'] });
+  const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], good: res.good[0][L], clash: res.clash[0][L], tag: res.tag[L] }; return mgCard.draw(canvas, o); };
+  function finish() {
+    res = RES[pick(ans)];
+    $('#quiz').hidden = true; $('#kick').textContent = T.kick; $('#big').textContent = res.name[L]; $('#mid').textContent = res.line[L];
+    $('#note').textContent = `${T.good}: ${res.good[0][L]} (${res.good[1][L]})\n${T.clash}: ${res.clash[0][L]} (${res.clash[1][L]})\n${mgTest.date()}`;
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(res.name[L])); draw();
+    $('#result').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function again() { ans = []; qi = 0; res = null; $('#quiz').hidden = false; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; ask(); }
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-stationery-type', title: T.title, again,
+    text: () => T.share(res.name[L]), url: () => mgTest.resultUrl(res.key), inviteText: () => T.inv });
+  ask(); mgCard.ready.then(() => { if (res) draw(); });
+})();
+</script>
+</body>
+</html>

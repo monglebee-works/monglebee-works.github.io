@@ -2300,3 +2300,69 @@ https://monglebee-works.github.io/test/gungham/og.png
 
 ## test/result.all
 테스트 전체 보기
+
+## test/stationery-type.og
+https://monglebee-works.github.io/test/stationery-type/og.png
+
+## test/stationery-type.title
+나는 어떤 문방구 물건 테스트 · 몽글비 테스트
+
+## test/stationery-type.desc
+열 가지 질문에 답하면 나와 닮은 문방구 물건 8종 가운데 하나와 잘 맞는·안 맞는 물건이 나와요. 가입 없이 무료.
+
+## test/stationery-type.crumbs
+테스트=/test/, 나는 어떤 문방구 물건
+
+## test/stationery-type.eyebrow
+문방구 성향 테스트 · 10문항
+
+## test/stationery-type.h1
+나는 어떤 문방구 물건
+
+## test/stationery-type.intro
+열 가지 질문에 골라 답하면 8가지 문방구 물건 가운데 나와 닮은 하나와, 잘 맞는 물건·안 맞는 물건이 나와요.
+
+## test/stationery-type.funT
+재미로만 봐 주세요
+
+## test/stationery-type.funB
+심리 검사가 아니라 가벼운 놀이예요. 답은 이 기기 안에서만 계산하고 어디로도 보내지 않아요.
+
+## test/stationery-type.back
+이전 질문
+
+## test/pangyo.og
+https://monglebee-works.github.io/test/pangyo/og.png
+
+## test/pangyo.title
+판교어 번역기 · 몽글비 테스트
+
+## test/pangyo.desc
+평범한 말을 「얼라인·싱크·애자일」 섞인 판교 말투로 바꿔 줘요. AI 없이 사전 150여 개와 말끝 규칙만 써서 이 기기 안에서 바꿔요. 가입 없이 무료.
+
+## test/pangyo.crumbs
+테스트=/test/, 판교어 번역기
+
+## test/pangyo.eyebrow
+번역기 · 직장인 놀이
+
+## test/pangyo.h1
+판교어 번역기
+
+## test/pangyo.intro
+평범한 말을 적으면 「싱크·얼라인·컨펌」이 섞인 판교 말투로 바꿔 줘요. 회사 단톡에 붙이면 바로 웃음이 나와요.
+
+## test/pangyo.funT
+AI를 쓰지 않아요
+
+## test/pangyo.funB
+사전 150여 개와 말끝 규칙만으로 이 기기 안에서 바꿔요. 입력은 100자까지, 어디로도 보내지 않아요. 한국어 문장 전용이에요.
+
+## test/pangyo.label
+바꿀 말 (100자까지)
+
+## test/pangyo.samples
+예시 문장
+
+## test/pangyo.go
+판교어로 바꾸기

@@ -420,5 +420,261 @@
     ]
    }
   }
+ ],
+ "stationery-type": [
+  {
+   "key": "ruler",
+   "name": {
+    "ko": "반듯한 자",
+    "en": "The Straight Ruler"
+   },
+   "line": {
+    "ko": "차근차근 줄을 맞추고 약속을 지키는 사람이에요. 시작하기 전에 선부터 긋고 보는 믿음직한 타입이라 곁에 있으면 마음이 놓여요.",
+    "en": "You line things up step by step and keep your promises. You draw the line before you begin, and people feel at ease around you."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 연필 — 같이 선을 그으면 줄이 반듯해요",
+     "안 맞는 물건: 형광펜 — 번지는 색은 조금 불편해요"
+    ],
+    "en": [
+     "Suits you: Pencil — Draw a line together and it comes out straight",
+     "Clashes with you: Highlighter — Spreading color makes you a little uneasy"
+    ]
+   }
+  },
+  {
+   "key": "stapler",
+   "name": {
+    "ko": "든든한 스테이플러",
+    "en": "The Steady Stapler"
+   },
+   "line": {
+    "ko": "흩어진 사람들을 한데 모아 끝까지 책임지는 사람이에요. 한 번 찍으면 쉽게 빠지지 않는 단단한 약속을 해요.",
+    "en": "You gather scattered people and see things through. Once you commit, it holds firm."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 종이 — 모을 것이 많을수록 신나요",
+     "안 맞는 물건: 포스트잇 — 붙였다 떼는 박자가 달라요"
+    ],
+    "en": [
+     "Suits you: Paper — The more there is to gather, the happier you are",
+     "Clashes with you: Sticky note — Your rhythms of sticking and peeling differ"
+    ]
+   }
+  },
+  {
+   "key": "eraser",
+   "name": {
+    "ko": "야무진 지우개",
+    "en": "The Tidy Eraser"
+   },
+   "line": {
+    "ko": "겉은 말랑해도 마무리는 야무진 사람이에요. 실수는 깔끔히 지우고 다시 쓰는 힘이 있어요.",
+    "en": "Soft on the outside, tidy at the finish. You wipe away a slip and write again with strength."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 연필 — 쓰고 지우는 사이는 최고의 팀이에요",
+     "안 맞는 물건: 볼펜 — 지울 수 없는 건 서로 조심스러워요"
+    ],
+    "en": [
+     "Suits you: Pencil — Writing and erasing make the best team",
+     "Clashes with you: Ballpoint pen — Things that cannot be erased make you both careful"
+    ]
+   }
+  },
+  {
+   "key": "glue-stick",
+   "name": {
+    "ko": "다정한 딱풀",
+    "en": "The Friendly Glue Stick"
+   },
+   "line": {
+    "ko": "사람과 사람 사이를 붙여 주는 다정한 사람이에요. 오래 곁에 두면 마음이 단단히 붙어요.",
+    "en": "You are the kind soul who sticks people together. Keep you close for a while and hearts bond firmly."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 색종이 — 붙일수록 모양이 생겨요",
+     "안 맞는 물건: 가위 — 자르는 쪽과는 가끔 엇갈려요"
+    ],
+    "en": [
+     "Suits you: Origami paper — Stick more and a shape appears",
+     "Clashes with you: Scissors — You sometimes cross paths with the one who cuts"
+    ]
+   }
+  },
+  {
+   "key": "mechanical-pencil",
+   "name": {
+    "ko": "또렷한 샤프",
+    "en": "The Crisp Mechanical Pencil"
+   },
+   "line": {
+    "ko": "필요한 만큼만 또박또박, 군더더기 없이 해내는 사람이에요. 혼자 집중할 때 가장 빛나요.",
+    "en": "You do exactly what is needed, clearly and without extras. You shine brightest when you focus alone."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 샤프심 — 채워 주는 사이라 든든해요",
+     "안 맞는 물건: 크레파스 — 뭉툭한 쪽과는 결이 달라요"
+    ],
+    "en": [
+     "Suits you: Lead refill — A refill makes you feel backed up",
+     "Clashes with you: Crayon — Your grain differs from the chunky kind"
+    ]
+   }
+  },
+  {
+   "key": "scissors",
+   "name": {
+    "ko": "시원한 가위",
+    "en": "The Brisk Scissors"
+   },
+   "line": {
+    "ko": "고민은 싹둑, 결정은 빨리 내리는 사람이에요. 함께할 때 일이 시원하게 풀려요.",
+    "en": "You snip away worries and decide fast. Work moves along smoothly when you are in a group."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 색종이 — 자를수록 신나요",
+     "안 맞는 물건: 딱풀 — 붙이는 쪽과는 가끔 엇갈려요"
+    ],
+    "en": [
+     "Suits you: Origami paper — The more you cut, the more fun it is",
+     "Clashes with you: Glue stick — You sometimes cross paths with the one who sticks"
+    ]
+   }
+  },
+  {
+   "key": "highlighter",
+   "name": {
+    "ko": "번지는 형광펜",
+    "en": "The Color-Spilling Highlighter"
+   },
+   "line": {
+    "ko": "마음 가는 곳은 꼭 칠하고 보는 감성파예요. 혼자만의 세계에 색을 넓게 번지게 하는 매력이 있어요.",
+    "en": "You always mark whatever moves you. Your charm is letting color spill wide across your own world."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 공책 — 칠할 곳이 많을수록 즐거워요",
+     "안 맞는 물건: 자 — 선 안에만 있으라는 말은 답답해요"
+    ],
+    "en": [
+     "Suits you: Notebook — The more there is to mark, the happier you are",
+     "Clashes with you: Ruler — Being told to stay inside the lines feels stuffy"
+    ]
+   }
+  },
+  {
+   "key": "sticky-note",
+   "name": {
+    "ko": "통통 튀는 포스트잇",
+    "en": "The Bouncy Sticky Note"
+   },
+   "line": {
+    "ko": "아이디어가 떠오르면 여기저기 붙이고 다니는 사람이에요. 어디서든 분위기를 통통 띄워요.",
+    "en": "When an idea pops up, you stick it everywhere. You lift the mood wherever you are."
+   },
+   "more": {
+    "ko": [
+     "잘 맞는 물건: 다이어리 — 붙일 곳이 있으면 어디든 좋아요",
+     "안 맞는 물건: 스테이플러 — 한번 찍으면 못 뗀다는 게 낯설어요"
+    ],
+    "en": [
+     "Suits you: Diary — Anywhere with room to stick is fine",
+     "Clashes with you: Stapler — Never coming off once stamped feels foreign"
+    ]
+   }
+  }
+ ],
+ "pangyo": [
+  {
+   "key": "lunch",
+   "name": {
+    "ko": "점심 같이 먹자",
+    "en": "Let’s have lunch together"
+   },
+   "line": {
+    "ko": "판교어로 바꾸면: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.",
+    "en": "In Pangyo-speak: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다."
+   },
+   "more": {
+    "ko": [
+     "원래 말: 점심 같이 먹자",
+     "판교어: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다."
+    ],
+    "en": [
+     "Original: Let’s have lunch together",
+     "Pangyo-speak (Korean): 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다."
+    ]
+   }
+  },
+  {
+   "key": "report",
+   "name": {
+    "ko": "내일까지 보고서 확인해 주세요",
+    "en": "Please check the report by tomorrow"
+   },
+   "line": {
+    "ko": "판교어로 바꾸면: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.",
+    "en": "In Pangyo-speak: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다."
+   },
+   "more": {
+    "ko": [
+     "원래 말: 내일까지 보고서 확인해 주세요",
+     "판교어: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다."
+    ],
+    "en": [
+     "Original: Please check the report by tomorrow",
+     "Pangyo-speak (Korean): 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다."
+    ]
+   }
+  },
+  {
+   "key": "meeting",
+   "name": {
+    "ko": "이번 주 회의 일정 공유할게요",
+    "en": "I’ll share this week’s meeting schedule"
+   },
+   "line": {
+    "ko": "판교어로 바꾸면: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.",
+    "en": "In Pangyo-speak: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다."
+   },
+   "more": {
+    "ko": [
+     "원래 말: 이번 주 회의 일정 공유할게요",
+     "판교어: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다."
+    ],
+    "en": [
+     "Original: I’ll share this week’s meeting schedule",
+     "Pangyo-speak (Korean): 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다."
+    ]
+   }
+  },
+  {
+   "key": "deadline",
+   "name": {
+    "ko": "마감이 너무 빨라요",
+    "en": "The deadline is much too early"
+   },
+   "line": {
+    "ko": "판교어로 바꾸면: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.",
+    "en": "In Pangyo-speak: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다."
+   },
+   "more": {
+    "ko": [
+     "원래 말: 마감이 너무 빨라요",
+     "판교어: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다."
+    ],
+    "en": [
+     "Original: The deadline is much too early",
+     "Pangyo-speak (Korean): 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다."
+    ]
+   }
+  }
  ]
 }

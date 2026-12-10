@@ -2352,3 +2352,69 @@ Other tests
 
 ## test/result.all
 See all tests
+
+## test/stationery-type.og
+https://monglebee-works.github.io/en/test/stationery-type/og.png
+
+## test/stationery-type.title
+Which Stationery Item Am I? · Monglebee Tests
+
+## test/stationery-type.desc
+Answer ten questions to find which of eight stationery items you are, plus the items that suit or clash with you. Free, no sign-up.
+
+## test/stationery-type.crumbs
+Tests=/test/, Which Stationery Item Am I
+
+## test/stationery-type.eyebrow
+STATIONERY PERSONALITY · 10 QUESTIONS
+
+## test/stationery-type.h1
+Which Stationery Item Am I?
+
+## test/stationery-type.intro
+Pick an answer to each of ten questions and find which of eight stationery items you are like, with one item that suits you and one that clashes.
+
+## test/stationery-type.funT
+Just for fun
+
+## test/stationery-type.funB
+This is a light game, not a psychological test. Answers are calculated on this device only and never sent anywhere.
+
+## test/stationery-type.back
+Previous question
+
+## test/pangyo.og
+https://monglebee-works.github.io/en/test/pangyo/og.png
+
+## test/pangyo.title
+Pangyo-speak Translator · Monglebee Tests
+
+## test/pangyo.desc
+Turn plain Korean sentences into startup-office jargon. No AI: just a word list of 150+ entries and sentence-ending rules, run on this device. Free, no sign-up.
+
+## test/pangyo.crumbs
+Tests=/test/, Pangyo-speak Translator
+
+## test/pangyo.eyebrow
+TRANSLATOR · OFFICE FUN
+
+## test/pangyo.h1
+Pangyo-speak Translator
+
+## test/pangyo.intro
+Type a plain Korean sentence and get it back in startup-office speak full of “sync”, “align” and “confirm”. Paste it into a work chat for an instant laugh.
+
+## test/pangyo.funT
+No AI involved
+
+## test/pangyo.funB
+It only applies a word list of about 150 entries and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+
+## test/pangyo.label
+Sentence to translate (up to 100 characters)
+
+## test/pangyo.samples
+Examples
+
+## test/pangyo.go
+Translate to Pangyo-speak

@@ -1,7 +1,189 @@
 {
-  "gungham": {
-    "ko": [ { "fill": ["#n1", "하늘"] }, { "fill": ["#n2", "바다"] }, { "click": "#go" } ],
-    "en": [ { "fill": ["#n1", "Sky"] }, { "fill": ["#n2", "Sea"] }, { "click": "#go" } ],
-    "compare": [["pct", "#big", "has"], ["line", "#mid", "eq"]]
-  }
+ "gungham": {
+  "ko": [
+   {
+    "fill": [
+     "#n1",
+     "하늘"
+    ]
+   },
+   {
+    "fill": [
+     "#n2",
+     "바다"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "en": [
+   {
+    "fill": [
+     "#n1",
+     "Sky"
+    ]
+   },
+   {
+    "fill": [
+     "#n2",
+     "Sea"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "compare": [
+   [
+    "pct",
+    "#big",
+    "has"
+   ],
+   [
+    "line",
+    "#mid",
+    "eq"
+   ]
+  ]
+ },
+ "stationery-type": {
+  "ko": [
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   }
+  ],
+  "en": [
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(2)",
+    "wait": 450
+   },
+   {
+    "click": "#opts button:nth-child(1)",
+    "wait": 450
+   }
+  ],
+  "compare": [
+   [
+    "name",
+    "#big",
+    "eq"
+   ],
+   [
+    "good",
+    "#note",
+    "has"
+   ],
+   [
+    "clash",
+    "#note",
+    "has"
+   ]
+  ]
+ },
+ "pangyo": {
+  "ko": [
+   {
+    "fill": [
+     "#src",
+     "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "en": [
+   {
+    "fill": [
+     "#src",
+     "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+    ]
+   },
+   {
+    "click": "#go"
+   }
+  ],
+  "compare": [
+   [
+    "src",
+    "#orig",
+    "has"
+   ],
+   [
+    "out",
+    "#out",
+    "eq"
+   ]
+  ]
+ }
 }

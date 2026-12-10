@@ -14,7 +14,7 @@
  },
  {
   "slug": "stationery-type",
-  "live": false,
+  "live": true,
   "color": "honey",
   "name": {
    "ko": "나는 어떤 문방구 물건",
@@ -27,7 +27,7 @@
  },
  {
   "slug": "pangyo",
-  "live": false,
+  "live": true,
   "color": "sky",
   "name": {
    "ko": "판교어 번역기",
