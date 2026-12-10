@@ -4,7 +4,7 @@
 //   저장 단추 → 1080x1350 그림 내려받기, 카톡 공유(진짜 SDK 불러오되 uploadImage·sendDefault 만 가로챔 → 카카오로 아무것도 안 올라감), 글씨 14px·단추 44px·가로 넘침 없음, 콘솔 오류,
 //   390·820·1180·1440 화면 캡처(한 화면씩). 캡처는 ~/Claude연습/몽글비-브랜드/홍보/연말손글씨카드/ 에 둔다.
 import { createRequire } from 'module';
-import fs from 'fs'; import os from 'os'; import path from 'path';
+import fs from 'fs'; import os from 'os'; import path from 'path'; import { fileURLToPath } from 'url';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW || '/private/tmp/pw/node_modules/playwright-core');
 const CHROME = process.env.CHROME || path.join(os.homedir(), 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
@@ -22,6 +22,19 @@ async function mouseWrite(page, pts) {
   await page.mouse.move(...P(pts[0])); await page.mouse.down();
   for (const p of pts.slice(1)) await page.mouse.move(...P(p), { steps: 4 });
   await page.mouse.up();
+}
+// 글자 모양 획: _build/qa_strokes.py 가 만든 점(글꼴 윤곽)을 마우스 포인터로 따라 긋는다
+const STROKES = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'qa_strokes.json')));
+async function letters(page, lang) {
+  await page.locator('#widths button').first().click();   // 얇은 펜: 글자 윤곽이 뭉개지지 않게
+  await page.evaluate(() => { const r = document.querySelector('#pad').getBoundingClientRect(); scrollBy(0, r.top - 70); }); await page.waitForTimeout(200);   // 글씨 쓸 자리가 화면 안에 오게
+  const r = await page.locator('#pad').boundingBox();
+  for (const s of STROKES[lang]) {
+    const P = ([x, y]) => [r.x + x * r.width, r.y + y * r.height], pts = s.length > 80 ? s.filter((_, i) => i % 2 === 0 || i === s.length - 1) : s;
+    await page.mouse.move(...P(pts[0])); await page.mouse.down();
+    for (const p of pts.slice(1)) await page.mouse.move(...P(p));
+    await page.mouse.up();
+  }
 }
 const wave = (y, x0 = 0.15, x1 = 0.85, a = 0.03, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [x0 + (x1 - x0) * t, y + a * Math.sin(t * 14)]; });
 // 펜(애플 펜슬 흉내): 진짜 PointerEvent(pointerType 'pen', pressure) 를 쏜다
@@ -56,7 +69,6 @@ for (const lang of ['ko', 'en']) {
     check(L('처음엔 저장 단추 꺼짐·되돌리기·지우기 꺼짐'), await page.locator('#share').isDisabled() && await page.locator('#undo').isDisabled() && await page.locator('#clear').isDisabled());
     const cols = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(), b = document.querySelector('.col-b').getBoundingClientRect(); return [a.left, a.right, b.left, b.right]; });
     check(L('1440 두 줄 틀(왼쪽 소개·오른쪽 카드)'), cols[1] <= cols[2] + 1, JSON.stringify(cols.map(Math.round)));
-    await page.screenshot({ path: `${OUT}/${lang}-1440-0-empty.png` });
     const base0 = await count(page, CREAM);
     await mouseWrite(page, wave(0.3)); await mouseWrite(page, wave(0.42, 0.2, 0.7));
     const n1 = await count(page, CREAM);
@@ -85,12 +97,9 @@ for (const lang of ['ko', 'en']) {
     // 마지막 모양: 글씨 몇 줄 + 캡처
     await mouseWrite(page, wave(0.66, 0.2, 0.75, 0.025));
     await page.waitForTimeout(500);
-    await page.screenshot({ path: `${OUT}/${lang}-1440-1-write.png` });
-    await page.locator('.mgshare').scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
-    await page.screenshot({ path: `${OUT}/${lang}-1440-2-share.png` });
     // 저장
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.locator('.mgshare [data-a="save"]').click()]);
-    const f = `${OUT}/${lang}-card-saved.png`; await dl.saveAs(f); const [w, h] = pngSize(f);
+    const f = path.join(os.tmpdir(), `qa-card-${lang}.png`); await dl.saveAs(f); const [w, h] = pngSize(f);
     check(L('이미지 저장: 영문 .png 1080x1350'), /^monglebee-handwriting-card\.png$/.test(dl.suggestedFilename()) && w === 1080 && h === 1350, `(${dl.suggestedFilename()} ${w}x${h})`);
     // 카톡 공유(진짜 SDK, 카카오로는 아무것도 안 올림)
     const sdk = await page.waitForFunction(() => window.Kakao && Kakao.isInitialized && Kakao.isInitialized(), null, { timeout: 15000 }).then(() => true).catch(() => false);
@@ -112,7 +121,6 @@ for (const lang of ['ko', 'en']) {
   {
     const [ctx, page] = await mk({ width: 390, height: 844 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     const cdp = await ctx.newCDPSession(page);
-    await page.screenshot({ path: `${OUT}/${lang}-390-0-empty.png` });
     const b0 = await count(page, CREAM);
     await page.locator('#padWrap').scrollIntoViewIfNeeded();
     await touchWrite(page, cdp, wave(0.32)); await touchWrite(page, cdp, wave(0.45, 0.2, 0.75));
@@ -126,11 +134,8 @@ for (const lang of ['ko', 'en']) {
     check(L('펜을 멈추고 2.5초 뒤엔 손가락으로 다시 씀'), later > afterPalm + 150, `(${afterPalm} → ${later})`);
     await page.waitForTimeout(400);
     await page.evaluate(() => window.scrollTo(0, 0)); await page.evaluate(() => document.querySelector('.col-a').scrollIntoView()); await page.waitForTimeout(200);
-    await page.screenshot({ path: `${OUT}/${lang}-390-1-write.png` });
     await page.locator('#undo').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 220)); await page.waitForTimeout(200);
-    await page.screenshot({ path: `${OUT}/${lang}-390-2-tools.png` });
     await page.locator('.mg-kakao-btn').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 260)); await page.waitForTimeout(300);
-    await page.screenshot({ path: `${OUT}/${lang}-390-3-share.png` });
     const m = await page.evaluate(() => {
       const small = [...document.querySelectorAll('main *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14 && e.getClientRects().length).map(e => e.tagName + ':' + getComputedStyle(e).fontSize + ':' + e.textContent.trim().slice(0, 16));
       const tiny = [...document.querySelectorAll('main button, main a:not(.mg-ch a)')].filter(e => e.getClientRects().length && getComputedStyle(e).display !== 'none').filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map(e => (e.id || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
@@ -142,15 +147,26 @@ for (const lang of ['ko', 'en']) {
     await ctx.close();
   }
 
-  // ---------- 820(아이패드 세로)·1180(아이패드 가로): 캡처만 + 펜 ----------
-  for (const [w, h] of [[820, 1180], [1180, 820]]) {
-    const [ctx, page] = await mk({ width: w, height: h }, { deviceScaleFactor: 2, hasTouch: true });
-    await penWrite(page, wave(0.3)); await penWrite(page, wave(0.45, 0.2, 0.7, 0.04, 40)); await page.waitForTimeout(400);
+  // ---------- 캡처: 실제 글자 모양 획(글꼴 윤곽 점)을 포인터 입력으로 긋고 한 화면씩 ----------
+  for (const [w, h, dpr] of [[1440, 900, 1], [820, 1180, 2], [1180, 820, 2], [390, 844, 2]]) {
+    const [ctx, page] = await mk({ width: w, height: h }, { deviceScaleFactor: dpr, isMobile: w < 500, hasTouch: w < 1200 });
+    await page.screenshot({ path: `${OUT}/${lang}-${w}-0-empty.png` });
+    await letters(page, lang);
+    await page.locator('.mgshare').waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { const r = document.querySelector('#padWrap').getBoundingClientRect(); scrollBy(0, Math.max(0, r.top - (innerWidth < 500 ? 70 : 90))); }); await page.waitForTimeout(300);
     await page.screenshot({ path: `${OUT}/${lang}-${w}-1-write.png` });
-    await page.locator('.mgshare').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 200)); await page.waitForTimeout(300);
+    await page.locator('.mgshare').scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, 160)); await page.waitForTimeout(300);
     await page.screenshot({ path: `${OUT}/${lang}-${w}-2-share.png` });
+    if (w === 1440) {
+      const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.locator('.mgshare [data-a="save"]').click()]);
+      await dl.saveAs(`${OUT}/${lang}-card-saved.png`);
+      const two = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(), b = document.querySelector('.col-b').getBoundingClientRect(); return a.right <= b.left + 1; }); check(L('1440 두 줄 틀'), two);
+    }
     if (w === 1180) { const two = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(), b = document.querySelector('.col-b').getBoundingClientRect(); return a.right <= b.left + 1; }); check(L('1180(아이패드 가로) 두 줄 틀'), two); }
-    else { const one = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(), b = document.querySelector('.col-b').getBoundingClientRect(); return a.bottom <= b.top + 1; }); check(L('820(아이패드 세로) 한 줄 틀'), one); }
+    if (w === 820) { const one = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(), b = document.querySelector('.col-b').getBoundingClientRect(); return a.bottom <= b.top + 1; }); check(L('820(아이패드 세로) 한 줄 틀'), one); }
+    const hdr = await page.evaluate(() => !!document.querySelector('.site-head .lang-pick') && !document.querySelector('#lang'));
+    if (w === 1440) check(L('머리줄 언어 고르기 있음·본문 English 단추 없음'), hdr);
     await ctx.close();
   }
   if (errs.length) log(L('오류 목록 ' + errs.join(' | ').slice(0, 400)));

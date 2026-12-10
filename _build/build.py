@@ -239,7 +239,7 @@ def toy_meta(slug, name, lang):
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{img}">\n')
 
 
-def toys(d, en, all_langs, site_pages):
+def toys(d, en, all_langs, site_pages, names):
     """놀이터 장난감 쪽(play/<장난감>/index.html)은 손으로 만든 한국어 쪽: 사이트 머리글·바닥글만 새로 끼운다.
     영어판(en/play/<장난감>/)은 같은 쪽에 영어 글을 끼워 만들고, 쪽 안의 EN 단추를 열 때 한 번 눌러 영어로 시작한다.
     영어 이름은 _lang/en.txt 의 toys.<폴더> 열쇠."""
@@ -252,7 +252,7 @@ def toys(d, en, all_langs, site_pages):
         s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/mg-image.js"></script>\n<script src="/mg-kakao.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
         ko_name = re.search(r"<title>(.*?) · ", s).group(1)
-        ko = frame(s, d, missing).replace("{{LANGS}}", "").replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)
+        ko = frame(s, d, missing).replace("{{LANGS}}", lang_menu(rel, "ko", all_langs, names, d)).replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko") + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
         name = en[f"toys.{f.parent.name}"]
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
@@ -260,7 +260,7 @@ def toys(d, en, all_langs, site_pages):
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
         e = e.replace("monglebee-works.github.io/play", "monglebee-works.github.io/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
-        e = frame(e, d_en, missing).replace("{{LANGS}}", "").replace('<html lang="ko">', '<html lang="en">', 1)
+        e = frame(e, d_en, missing).replace("{{LANGS}}", lang_menu(rel, "en", all_langs, names, d_en)).replace('<html lang="ko">', '<html lang="en">', 1)
         e = localize_links(e, "en", set(site_pages) | set(TOY_PAGES))
         e = e.replace("</head>", f'<link rel="canonical" href="{SITE}{url_of(rel, "en")}">\n' + toy_alts(rel, all_langs) + toy_meta(slug, name, "en") + "</head>", 1)
         out = ROOT / url_of(rel, "en").lstrip("/") / "index.html"
@@ -456,7 +456,7 @@ if __name__ == "__main__":
         print(f"[{lang}] {len(pages)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
-    print(f"놀이터 장난감 {toys(ko, en, all_langs, pages)}쪽에 머리글·바닥글 끼움")
+    print(f"놀이터 장난감 {toys(ko, en, all_langs, pages, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
