@@ -3083,3 +3083,18 @@ https://monglebee-works.github.io/img/og/diskone-battery-life-en.png
 
 ## toys.late-snack
 Late-Night Snack Hold-Out Timer
+
+## kakao-channel.001
+Monglebee Works KakaoTalk channel | Monglebee Works
+
+## kakao-channel.002
+Opens the Monglebee Works KakaoTalk channel.
+
+## kakao-channel.003
+Taking you to our KakaoTalk channel
+
+## kakao-channel.004
+Get a KakaoTalk note when new toys and tests come out. You will be sent there in a moment.
+
+## kakao-channel.005
+Not moving? Tap here: open the channel

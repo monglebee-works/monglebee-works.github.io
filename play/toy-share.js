@@ -89,7 +89,7 @@
       note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
     };
     const kb = mgKakao.button(); kb.style.marginBottom = '10px'; box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
-    kb.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
+    const ch = mgKakao.channel({ toy: slug }); kb.after(ch); ch.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{toy:slug});
       const blob = await blobOf(); if (!blob) return;

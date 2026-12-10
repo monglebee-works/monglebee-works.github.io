@@ -408,7 +408,7 @@ def sitemap(pages, all_langs):
     today = datetime.date.today().isoformat()
     rows = []
     for rel in sorted(pages):
-        if rel == "404.html":
+        if rel in ("404.html", "kakao-channel/index.html"):
             continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
         for l in all_langs:

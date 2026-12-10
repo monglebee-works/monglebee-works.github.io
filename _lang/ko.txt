@@ -3028,3 +3028,18 @@ https://monglebee-works.github.io/img/og/diskone-battery-life.png
 <a href="/diskone/battery-life/">맥북이라면 배터리 수명 계산기도 있어요</a>
 ## play.029
 <span class="toy-icon"><img class="px" src="/img/px/play-late-snack.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>야식 참기 타이머</strong><span class="toy-say">「참기 시작」을 누르고 야식을 버텨요. 버틴 시간이 상상 치킨 조각으로 쌓여 픽셀 카드가 돼요. 농담이에요.</span></span>
+
+## kakao-channel.001
+몽글비제작소 카카오톡 채널 | 몽글비제작소
+
+## kakao-channel.002
+몽글비제작소 카카오톡 채널로 이동해요.
+
+## kakao-channel.003
+카카오톡 채널로 가는 중이에요
+
+## kakao-channel.004
+새 장난감·테스트가 나오면 카톡으로 알려 드리는 채널이에요. 잠시 뒤 저절로 넘어가요.
+
+## kakao-channel.005
+넘어가지 않으면 눌러 주세요: 채널 열기

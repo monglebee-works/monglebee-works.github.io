@@ -7,7 +7,10 @@
 (() => {
   const CONF = { key: '5a8fe609109a962d8766061748c7b6d8', ver: '2.8.5', integrity: 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj' };
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'ko');
-  const TXT = { ko: { btn: '카카오톡 공유', cta: '나도 해보기' }, en: { btn: 'Share on KakaoTalk', cta: 'Try it too' } };
+  const TXT = { ko: { btn: '카카오톡 공유', cta: '나도 해보기', ch: '채널 소식 받기', chLine: '새 장난감·테스트가 나오면 카톡으로 알려 드려요 → ', chLink: '채널 친구 추가' },
+    en: { btn: 'Share on KakaoTalk', cta: 'Try it too', ch: 'Get channel news', chLine: 'Get a KakaoTalk note when new toys and tests come out → ', chLink: 'Add our channel' } };
+  const CHANNEL = 'https://pf.kakao.com/_hxeaeX';   // 카카오톡 채널(새 창으로 직접 연다)
+  const chPage = () => `https://monglebee-works.github.io${L() === 'en' ? '/en' : ''}/kakao-channel/`;   // 카드 단추는 등록한 도메인만 열려서 우리 쪽을 거쳐 채널로 넘긴다
   let loading = null;
   const load = () => loading || (loading = new Promise(done => {
     if (window.Kakao) return done(window.Kakao);
@@ -33,7 +36,7 @@
       } catch {}
       if (!img) return false;
       const t = TXT[L()], link = u => ({ mobileWebUrl: u, webUrl: u });
-      K.Share.sendDefault({ objectType: 'feed', content: { title: o.title, description: o.description || undefined, imageUrl: img, link: link(o.url) }, buttons: [{ title: t.cta, link: link(o.tryUrl) }] });
+      K.Share.sendDefault({ objectType: 'feed', content: { title: o.title, description: o.description || undefined, imageUrl: img, link: link(o.url) }, buttons: [{ title: t.cta, link: link(o.tryUrl) }, { title: t.ch, link: link(chPage()) }] });
       return true;
     } catch { return false; }
   }
@@ -47,6 +50,15 @@
     setTimeout(load, 1000);   // 누르기 전에 SDK 를 미리 받아 둔다
     return b;
   }
+  // 노란 단추 바로 아래 한 줄 안내(채널 친구 추가). track 은 눌렀을 때 mgTrack('kakao_channel_click', track) 에 넘길 값({test|toy: 이름}).
+  function channel(track) {
+    if (!document.getElementById('mgChCss')) document.head.insertAdjacentHTML('beforeend', `<style id="mgChCss">.mg-ch{margin:0 0 10px;font:14px/1.5 var(--font-body,system-ui,sans-serif);color:var(--paper,#fff);text-align:center}.mg-ch a{display:inline-block;padding:10px 4px;color:inherit;font-weight:700;text-decoration:underline;touch-action:manipulation}</style>`);
+    const p = document.createElement('p'); p.className = 'mg-ch'; p.innerHTML = '<span></span><a href="' + CHANNEL + '" target="_blank" rel="noopener"></a>';
+    const set = () => { const t = TXT[L()]; p.firstChild.textContent = t.chLine; p.lastChild.textContent = t.chLink; };
+    set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    p.lastChild.addEventListener('click', () => { window.mgTrack && mgTrack('kakao_channel_click', track); });
+    return p;
+  }
   // 노란 단추 아래 작은 글씨 줄 하나(다른 곳에 공유 · 링크 복사 · 이미지 저장). 글씨 15px, 누르는 칸 높이 44px 이상.
   function mini(btns) {
     if (!document.getElementById('mgMiniCss')) document.head.insertAdjacentHTML('beforeend', `<style id="mgMiniCss">.mg-mini{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.mg-mini>button.mg-m{flex:1 1 0;width:auto;margin:0;min-height:44px;padding:8px 6px;background:transparent;color:var(--paper,#fff);border:2px solid var(--tin,#9aa0c0);border-radius:0;box-shadow:none;font:700 15px/1.3 var(--font-body,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}.mg-mini>button.mg-m:focus-visible{outline:3px solid var(--sky,#6cf);outline-offset:3px}</style>`);
@@ -54,5 +66,5 @@
     btns.forEach(b => { b.classList.add('mg-m'); d.append(b); });
     return d;
   }
-  window.mgKakao = { button, share, mini };
+  window.mgKakao = { button, share, mini, channel };
 })();

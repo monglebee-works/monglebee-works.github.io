@@ -44,7 +44,7 @@
     };
     sb.addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'device',test:slug}); out(true); });
     const kb = mgKakao.button(); sb.before(kb);   // 카카오톡 공유(맨 앞 큰 단추). 안 되면 아무 안내 없이 기기 공유로 넘어간다.
-    kb.after(mgKakao.mini([sb, cb, vb]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
+    const ch = mgKakao.channel({ test: slug }); kb.after(ch); ch.after(mgKakao.mini([sb, cb, vb]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{test:slug});
       const blob = await blobOf(); if (!blob) return;
