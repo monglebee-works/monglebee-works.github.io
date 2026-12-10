@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Secret Letter Only AI Can Read · Monglebee Works</title>
+<meta name="description" content="Turn your message into a block of code. When the person who gets it pastes it into an AI, the AI can read it out. Nothing is sent to a server; it all happens on this screen.">
+<link rel="canonical" href="https://monglebee-works.github.io/en/test/ai-letter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A Secret Letter Only AI Can Read · Monglebee Works">
+<meta property="og:description" content="Turn your message into a block of code. When the person who gets it pastes it into an AI, the AI can read it out. Nothing is sent to a server; it all happens on this screen.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/test/ai-letter/">
+<meta property="og:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="Tests=/test/, A Secret Letter Only AI Can Read">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wghtai-letter800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuriai-letter2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+<link rel="stylesheet" href="/test/letter.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/ai-letter/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/ai-letter/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/ai-letter/">
+</head>
+<body class="toy-page test-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/test/ai-letter/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/test/ai-letter/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/friends/" data-sec="friends">Crew</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/test/">Tests</a></li><li aria-current="page">A Secret Letter Only AI Can Read</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">TRANSLATOR GAME · LETTER</p>
+<h1 class="title">A Secret Letter Only AI Can Read</h1>
+<p class="intro">A confession, a birthday wish, tonight's plans: turn them into text that human eyes can't read. Your friend pastes it into an AI and the original comes out.</p>
+<form id="f" novalidate>
+<div class="fun"><strong>Your letter is converted on this screen only</strong><span>What you type is not sent to any server, and no outside AI is called. This device just changes the letters.</span></div>
+<label class="fld" for="src"><span>What do you want to say? (up to 50 characters)</span></label>
+<textarea class="in" id="src" lang="en" rows="3" maxlength="50" placeholder="e.g. Let's get tteokbokki at the snack bar by school at seven tonight" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 50</p>
+<button class="btn-main" id="go" type="submit">Make the letter</button>
+<button class="btn-sub" id="sample" type="button">Use an example</button>
+<p class="errline" id="err" role="alert"></p>
+</form>
+<section class="back" aria-labelledby="backh"><h2 id="backh">Turn it back into plain words</h2>
+<p class="how">Paste a letter you received to get plain words back. You don't need an AI for this. The first line may be included or left out.</p>
+<label class="sr" for="back">Letter to turn back</label>
+<textarea class="in" id="back" rows="3" maxlength="600" placeholder="Paste the letter you received here" autocomplete="off" spellcheck="false"></textarea>
+<p class="errline" id="backErr" role="alert"></p>
+<p class="backout" id="backOut" aria-live="polite"></p></section>
+<p class="lnote">This only converts the text to UTF-8 Base64, so it is not real encryption. Humans just can't read it by eye; anyone can decode it. Claude and Gemini decoded it in our tests; we haven't tried ChatGPT yet. Any AI can make mistakes.</p>
+<div id="letter" hidden lang="en" data-mode="b64" data-slug="ai-letter" data-title="A Secret Letter Only AI Can Read" data-head="Hey AI, please decode this letter:" data-cardhead="Hey AI, decode this letter:" data-cardsub="Ask an AI" data-sharetext="I wrote a secret letter only AI can read. Can you read it without an AI?" data-friendtext="A game where you write a secret letter only an AI can read. Whoever gets it pastes it into an AI to decode it." data-sample="Let's get tteokbokki at the snack bar by school at seven tonight" data-empty="Please type what you want to send first." data-copied="Copied" data-copyfail="Could not copy. Please select the text and copy it yourself." data-cardalt="Share card picture with your letter" data-backfail="This can't be decoded. Please check that the letter wasn't cut off."></div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">Copy the whole letter</button></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/en/test/">More tests and translators</a> · <a href="/en/">Monglebee Works home</a></p>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress blog</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script src="/test/letter.js"></script>
+</body>
+</html>

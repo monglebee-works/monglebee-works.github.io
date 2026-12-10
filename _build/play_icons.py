@@ -391,6 +391,40 @@ TEST_ICONS = {
 .....K.....PPP..
 ............P...
 ................""",
+    "ai-letter": """
+................
+................
+................
+.KKKKKKKKKKKKKK.
+.KCKCCCCCCCCKCK.
+.KCCKCCCCCCKCCK.
+.KCCCKCCCCKCCCK.
+.KCCCCKKKKCCCCK.
+.KCCCCCSSCCCCCK.
+.KCCCCSSSSCCCCK.
+.KCCCCCSSCCCCCK.
+.KCCCCCCCCCCCCK.
+.KKKKKKKKKKKKKK.
+................
+................
+................""",
+    "wrong-keys": """
+................
+................
+................
+.KKKKKKKKKKKKKK.
+.KNNNNNNNNNNNNK.
+.KNTNTNTNTNTNNK.
+.KNNNNNNNNNNNNK.
+.KNTNTNTNTNTNNK.
+.KNNNNNNNNNNNNK.
+.KNPPNTTTTTTNNK.
+.KNPPNNNNNNNNNK.
+.KKKKKKKKKKKKKK.
+................
+................
+................
+................""",
 }
 
 

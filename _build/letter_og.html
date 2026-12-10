@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<!-- 편지 놀이 og 그림(1200x630) 틀. 쪽 주소 http://127.0.0.1:8801/_build/letter_og.html?slug=ai-letter&lang=ko 를 1200x630 으로 캡처해
+     test/<slug>/og-ko.png · og-en.png 로 저장한다. 글은 아래 T 한 곳. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--night-2)}
+.f{position:relative;width:1200px;height:630px;background:var(--night);border:24px solid var(--night-2);box-sizing:border-box;color:var(--paper);font-family:var(--font-body)}
+.brand{position:absolute;left:56px;top:40px;font:34px var(--font-pixel);color:var(--honey)}
+h1{position:absolute;left:56px;top:96px;margin:0;width:660px;font:800 62px/1.2 var(--font-display)}
+.p{position:absolute;left:56px;top:300px;width:690px;height:170px;background:var(--night-2);border:6px solid var(--night-3);box-shadow:12px 12px 0 var(--pink);box-sizing:border-box;padding:16px 24px;text-align:center}
+.p b{display:block;font:34px var(--font-body);color:var(--pink);font-weight:400}
+.p code{display:block;margin-top:10px;font:800 36px/1.25 var(--font-display);color:var(--honey);word-break:break-all}
+.ask{position:absolute;left:56px;top:488px;font:36px var(--font-body);color:var(--sky)}
+.url{position:absolute;left:56px;top:542px;font:30px var(--font-body);color:var(--tin)}
+.bee{position:absolute;right:56px;top:56px;width:300px;height:300px;background:url(/img/hero-night-stationery.png) -235px -300px/auto no-repeat;border:6px solid var(--night-3);box-shadow:12px 12px 0 var(--honey);box-sizing:border-box;image-rendering:pixelated}
+</style>
+<div class="f"><div class="brand" id="b"></div><h1 id="h"></h1><div class="p"><b id="k"></b><code id="c"></code></div><div class="ask" id="a"></div><div class="url" id="u"></div><div class="bee"></div></div>
+<script>
+const q = new URLSearchParams(location.search), slug = q.get("slug"), en = q.get("lang") === "en";
+const T = {
+  "ai-letter": { ko: ["AI만 읽는 비밀 편지", "AI야, 이 편지 풀어 줘:", "7Jik64qYIOyggOuFgSDsnbzqs7E…", "사람은 못 읽어요. AI에게 물어봐!"],
+                 en: ["A Secret Letter Only AI Can Read", "Hey AI, decode this letter:", "7Jik64qYIOyggOuFgSDsnbzqs7E…", "Humans can't read it. Ask an AI!"] },
+  "kbd-letter": { ko: ["한영키 깜빡 편지", "사람인 네가 먼저 풀어 봐, 못 풀면 AI에게", "dhsmf wjsur dlfrhq tldp…", "사람 대 AI, 누가 먼저 풀까?"],
+                  en: ["The Language-Key Slip-Up Letter", "Humans first. Then ask an AI.", "dhsmf wjsur dlfrhq tldp…", "Human vs AI: who decodes it first?"] } };
+const [h, k, c, a] = T[slug][en ? "en" : "ko"];
+b.textContent = en ? "Monglebee Works" : "몽글비제작소"; document.getElementById("h").textContent = h; document.getElementById("k").textContent = k;
+document.getElementById("c").textContent = c; document.getElementById("a").textContent = a;
+document.getElementById("u").textContent = "monglebee-works.github.io/test/" + slug + "/";
+</script>

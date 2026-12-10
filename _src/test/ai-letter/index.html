@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/ai-letter.title}}</title>
+<meta name="description" content="{{test/ai-letter.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/ai-letter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/ai-letter.title}}">
+<meta property="og:description" content="{{test/ai-letter.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/ai-letter/">
+<meta property="og:image" content="{{test/ai-letter.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/ai-letter.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/ai-letter.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wghtai-letter800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuriai-letter2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+<link rel="stylesheet" href="/test/letter.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/ai-letter.eyebrow}}</p>
+<h1 class="title">{{test/ai-letter.title1}}</h1>
+<p class="intro">{{test/ai-letter.intro}}</p>
+<form id="f" novalidate>
+<div class="fun"><strong>{{test/letter.privh}}</strong><span>{{test/ai-letter.priv}}</span></div>
+<label class="fld" for="src"><span>{{test/ai-letter.label}}</span></label>
+<textarea class="in" id="src" lang="{{test/ai-letter.inlang}}" rows="3" maxlength="50" placeholder="{{test/ai-letter.ph}}" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 50</p>
+<button class="btn-main" id="go" type="submit">{{test/letter.go}}</button>
+<button class="btn-sub" id="sample" type="button">{{test/letter.samplelabel}}</button>
+<p class="errline" id="err" role="alert"></p>
+</form>
+<section class="back" aria-labelledby="backh"><h2 id="backh">{{test/letter.backh}}</h2>
+<p class="how">{{test/ai-letter.backhow}}</p>
+<label class="sr" for="back">{{test/letter.backlabel}}</label>
+<textarea class="in" id="back" rows="3" maxlength="600" placeholder="{{test/ai-letter.backph}}" autocomplete="off" spellcheck="false"></textarea>
+<p class="errline" id="backErr" role="alert"></p>
+<p class="backout" id="backOut" aria-live="polite"></p></section>
+<p class="lnote">{{test/ai-letter.honest}}</p>
+<div id="letter" hidden lang="{{test/ai-letter.inlang}}" data-mode="b64" data-slug="ai-letter" data-title="{{test/ai-letter.title1}}" data-head="{{test/ai-letter.head}}" data-cardhead="{{test/ai-letter.cardhead}}" data-cardsub="{{test/ai-letter.cardsub}}" data-sharetext="{{test/ai-letter.sharetext}}" data-friendtext="{{test/ai-letter.friendtext}}" data-sample="{{test/ai-letter.sample}}" data-empty="{{test/letter.empty}}" data-copied="{{test/letter.copied}}" data-copyfail="{{test/letter.copyfail}}" data-cardalt="{{test/letter.cardalt}}" data-backfail="{{test/ai-letter.backfail}}"></div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">{{test/letter.copyletter}}</button></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script src="/test/letter.js"></script>
+</body>
+</html>

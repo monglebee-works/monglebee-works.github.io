@@ -1,0 +1,10 @@
+/* 편지 놀이 2개(/test/ai-letter/, /test/wrong-keys/) 전용 보탬. 틀은 /test/test.css. 글씨는 14px 이상. */
+.test-page textarea.in { font-size: 17px; }
+.test-page .cipher { margin: 0 0 10px; padding: 10px 12px; border: 2px solid var(--sky); background: var(--night); color: var(--honey); font: 800 20px/1.5 var(--font-body); letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; }
+.test-page .back { margin-top: 18px; border: 2px solid var(--night-3); background: var(--night-2); padding: 13px 14px; box-shadow: 4px 4px 0 var(--mint); }
+.test-page .back h2 { margin: 0 0 4px; font: 800 18px/1.35 var(--font-display); color: var(--paper); }
+.test-page .back .how { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: var(--tin); }
+.test-page .backout { margin: 10px 0 0; padding: 10px 12px; border: 2px solid var(--mint); background: var(--night); color: var(--honey); font: 800 18px/1.5 var(--font-display); white-space: pre-wrap; overflow-wrap: anywhere; }
+.test-page .backout:empty { display: none; }
+.test-page .errline { margin: 6px 0 0; min-height: 21px; font-size: 14px; line-height: 1.5; color: var(--pink); }
+.test-page .lnote { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: var(--tin); }

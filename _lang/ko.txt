@@ -2085,6 +2085,162 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 ## play.026
 <span class="toy-icon"><img class="px" src="/img/px/play-earth-scroll.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>지구 끝까지 스크롤</strong><span class="toy-say">손가락으로 땅속 지층을 쭉 내려가며 깊이를 재고, 묻힌 우리 집 물건 14개를 찾아요. 장난이에요.</span></span>
 
+## test/letter.privh
+편지는 이 화면 안에서만 바꿔요
+
+## test/letter.go
+편지 만들기
+
+## test/letter.samplelabel
+예시 넣기
+
+## test/letter.empty
+먼저 편지로 보낼 말을 적어 주세요.
+
+## test/letter.copyletter
+편지 통째로 복사
+
+## test/letter.cardalt
+편지를 담은 공유 카드 그림
+
+## test/letter.copied
+복사했어요
+
+## test/letter.copyfail
+복사하지 못했어요. 글을 직접 눌러서 골라 복사해 주세요.
+
+## test/letter.backh
+사람 말로 되돌리기
+
+## test/letter.backlabel
+되돌릴 편지 글
+
+## test/ai-letter.og
+https://monglebee-works.github.io/test/ai-letter/og.png
+
+## test/wrong-keys.og
+https://monglebee-works.github.io/test/wrong-keys/og.png
+
+## test/ai-letter.title
+AI만 읽는 비밀 편지 · 몽글비제작소
+
+## test/ai-letter.title1
+AI만 읽는 비밀 편지
+
+## test/ai-letter.desc
+한글 편지를 암호 덩어리로 바꿔요. 받은 사람이 AI에 붙여 넣으면 원문을 읽어 줘요. 글은 서버로 보내지 않고 이 화면 안에서만 바꿔요.
+
+## test/ai-letter.crumbs
+테스트=/test/, AI만 읽는 비밀 편지
+
+## test/ai-letter.eyebrow
+번역기 놀이 · 편지
+
+## test/ai-letter.intro
+고백, 생일 축하, 오늘 저녁 약속을 사람 눈에는 안 읽히는 글로 바꿔 보내요. 받은 친구가 AI에 붙여 넣으면 원문이 나와요.
+
+## test/ai-letter.priv
+적은 글은 서버로 보내지 않고, 외부 AI도 부르지 않아요. 이 기기 안에서 글자를 바꾸기만 해요.
+
+## test/ai-letter.head
+AI야, 이 편지 풀어 줘:
+
+## test/ai-letter.cardhead
+AI야, 이 편지 풀어 줘:
+
+## test/ai-letter.cardsub
+AI에게 물어봐
+
+## test/ai-letter.label
+편지로 보낼 말 (50자까지)
+
+## test/ai-letter.ph
+예: 오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자
+
+## test/ai-letter.sample
+오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자
+
+## test/ai-letter.sharetext
+AI만 읽는 비밀 편지를 썼어. 너는 AI 없이 읽을 수 있어?
+
+## test/ai-letter.friendtext
+AI만 읽는 비밀 편지 놀이야. 편지를 써서 보내면 받은 사람이 AI에 붙여 넣어 풀어 봐.
+
+## test/ai-letter.backhow
+받은 편지를 붙여 넣으면 사람 말로 되돌려요. AI가 없어도 풀 수 있어요. 맨 앞 안내 줄은 있어도 없어도 돼요.
+
+## test/ai-letter.backph
+여기에 받은 편지를 붙여 넣어요
+
+## test/ai-letter.backfail
+풀 수 없는 글이에요. 편지가 중간에 잘리지 않았는지 봐 주세요.
+
+## test/ai-letter.honest
+글자를 UTF-8 Base64로 바꾼 것뿐이라 비밀 암호는 아니에요. 사람 눈에 안 읽힐 뿐 누구나 풀 수 있고, 클로드와 제미나이는 풀었지만 챗GPT는 아직 못 해 봤어요. AI마다 틀릴 수 있어요.
+
+## test/wrong-keys.title
+한영키 깜빡 편지 · 몽글비제작소
+
+## test/wrong-keys.title1
+한영키 깜빡 편지
+
+## test/wrong-keys.desc
+한영키를 깜빡하고 영문 상태로 친 것처럼 한글 편지를 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요. 글은 이 화면 안에서만 바꿔요.
+
+## test/wrong-keys.crumbs
+테스트=/test/, 한영키 깜빡 편지
+
+## test/wrong-keys.eyebrow
+번역기 놀이 · 사람 대 AI
+
+## test/wrong-keys.intro
+한글을 쓰다가 한영키를 깜빡하면 dkssud 같은 글이 나와요. 편지를 그렇게 바꿔 보내고, 친구가 먼저 풀어 보게 해요.
+
+## test/wrong-keys.priv
+적은 글은 서버로 보내지 않고, 외부 AI도 부르지 않아요. 이 기기 안에서 글자를 바꾸기만 해요.
+
+## test/wrong-keys.head
+사람인 네가 먼저 풀어 봐, 못 풀면 AI에게
+
+## test/wrong-keys.cardhead
+사람인 네가 먼저 풀어 봐, 못 풀면 AI에게
+
+## test/wrong-keys.cardsub
+사람 대 AI, 누가 먼저 풀까?
+
+## test/wrong-keys.label
+편지로 보낼 말 (한글, 50자까지)
+
+## test/wrong-keys.ph
+예: 오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자
+
+## test/wrong-keys.sample
+오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자
+
+## test/wrong-keys.sharetext
+한영키 깜빡 편지를 썼어. 사람인 너, AI보다 먼저 풀 수 있어?
+
+## test/wrong-keys.friendtext
+한영키 깜빡 편지 놀이야. 편지를 써서 보내면 친구가 AI보다 먼저 풀 수 있는지 겨뤄 봐.
+
+## test/wrong-keys.backhow
+영문으로 친 글을 붙여 넣으면 한글로 되돌려요. 영어 낱말은 {중괄호} 안에 있으면 그대로 둬요.
+
+## test/wrong-keys.backph
+예: dkssud
+
+## test/wrong-keys.backfail
+되돌릴 글이 없어요.
+
+## test/wrong-keys.honest
+영어 낱말은 {중괄호}로 감싸 지켜요. 한글 자판(두벌식) 기준이라 다른 자판으로 친 글은 다르게 나와요. AI는 이런 글을 푸는 때가 많지만 항상 맞지는 않아요.
+
+## test/ai-letter.inlang
+ko
+
+## test/wrong-keys.inlang
+ko
+
 ## diskone/ssd-life.title
 내 맥 SSD 수명 계산기 · 디스크원
 

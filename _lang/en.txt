@@ -2137,6 +2137,162 @@ The Look-Busy Screen
 ## toys.earth-scroll
 Scroll to the End of the Earth
 
+## test/letter.privh
+Your letter is converted on this screen only
+
+## test/letter.go
+Make the letter
+
+## test/letter.samplelabel
+Use an example
+
+## test/letter.empty
+Please type what you want to send first.
+
+## test/letter.copyletter
+Copy the whole letter
+
+## test/letter.cardalt
+Share card picture with your letter
+
+## test/letter.copied
+Copied
+
+## test/letter.copyfail
+Could not copy. Please select the text and copy it yourself.
+
+## test/letter.backh
+Turn it back into plain words
+
+## test/letter.backlabel
+Letter to turn back
+
+## test/ai-letter.og
+https://monglebee-works.github.io/en/test/ai-letter/og.png
+
+## test/wrong-keys.og
+https://monglebee-works.github.io/en/test/wrong-keys/og.png
+
+## test/ai-letter.title
+A Secret Letter Only AI Can Read · Monglebee Works
+
+## test/ai-letter.title1
+A Secret Letter Only AI Can Read
+
+## test/ai-letter.desc
+Turn your message into a block of code. When the person who gets it pastes it into an AI, the AI can read it out. Nothing is sent to a server; it all happens on this screen.
+
+## test/ai-letter.crumbs
+Tests=/test/, A Secret Letter Only AI Can Read
+
+## test/ai-letter.eyebrow
+TRANSLATOR GAME · LETTER
+
+## test/ai-letter.intro
+A confession, a birthday wish, tonight's plans: turn them into text that human eyes can't read. Your friend pastes it into an AI and the original comes out.
+
+## test/ai-letter.priv
+What you type is not sent to any server, and no outside AI is called. This device just changes the letters.
+
+## test/ai-letter.head
+Hey AI, please decode this letter:
+
+## test/ai-letter.cardhead
+Hey AI, decode this letter:
+
+## test/ai-letter.cardsub
+Ask an AI
+
+## test/ai-letter.label
+What do you want to say? (up to 50 characters)
+
+## test/ai-letter.ph
+e.g. Let's get tteokbokki at the snack bar by school at seven tonight
+
+## test/ai-letter.sample
+Let's get tteokbokki at the snack bar by school at seven tonight
+
+## test/ai-letter.sharetext
+I wrote a secret letter only AI can read. Can you read it without an AI?
+
+## test/ai-letter.friendtext
+A game where you write a secret letter only an AI can read. Whoever gets it pastes it into an AI to decode it.
+
+## test/ai-letter.backhow
+Paste a letter you received to get plain words back. You don't need an AI for this. The first line may be included or left out.
+
+## test/ai-letter.backph
+Paste the letter you received here
+
+## test/ai-letter.backfail
+This can't be decoded. Please check that the letter wasn't cut off.
+
+## test/ai-letter.honest
+This only converts the text to UTF-8 Base64, so it is not real encryption. Humans just can't read it by eye; anyone can decode it. Claude and Gemini decoded it in our tests; we haven't tried ChatGPT yet. Any AI can make mistakes.
+
+## test/wrong-keys.title
+The Language-Key Slip-Up Letter · Monglebee Works
+
+## test/wrong-keys.title1
+The Language-Key Slip-Up Letter
+
+## test/wrong-keys.desc
+Turn Korean text into what you'd get by typing it with the language key forgotten. Try to read it yourself first; if you can't, ask an AI. It all happens on this screen.
+
+## test/wrong-keys.crumbs
+Tests=/test/, The Language-Key Slip-Up Letter
+
+## test/wrong-keys.eyebrow
+TRANSLATOR GAME · HUMAN VS AI
+
+## test/wrong-keys.intro
+Forget the language key while typing Korean and you get strings like dkssud. Turn your letter into that, and let your friend try to decode it first.
+
+## test/wrong-keys.priv
+What you type is not sent to any server, and no outside AI is called. This device just changes the letters.
+
+## test/wrong-keys.head
+Human, you try first. If you can't, ask an AI.
+
+## test/wrong-keys.cardhead
+Humans first. Then ask an AI.
+
+## test/wrong-keys.cardsub
+Human vs AI: who decodes it first?
+
+## test/wrong-keys.label
+What do you want to say? (Korean, up to 50 characters)
+
+## test/wrong-keys.ph
+e.g. 오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자 (type Korean, or press Use an example)
+
+## test/wrong-keys.sample
+오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자
+
+## test/wrong-keys.sharetext
+I wrote a letter with the language key forgotten. Can you, a human, decode it before an AI does?
+
+## test/wrong-keys.friendtext
+A game where you write a language-key slip-up letter and see whether your friend can decode it before an AI.
+
+## test/wrong-keys.backhow
+Paste text typed on an English keyboard to get Korean back. English words inside {braces} stay as they are.
+
+## test/wrong-keys.backph
+e.g. dkssud
+
+## test/wrong-keys.backfail
+Nothing to turn back.
+
+## test/wrong-keys.honest
+English words are wrapped in {braces} so they survive. This uses the standard Korean 2-set keyboard layout, so text typed on another layout comes out differently. AIs often decode this, but not always.
+
+## test/ai-letter.inlang
+en
+
+## test/wrong-keys.inlang
+ko
+
 ## diskone/ssd-life.title
 Mac SSD Lifespan Calculator · DiskOne
 

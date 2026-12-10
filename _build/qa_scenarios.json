@@ -1,275 +1,349 @@
 {
- "gungham": {
-  "ko": [
-   {
-    "fill": [
-     "#n1",
-     "하늘"
+  "gungham": {
+    "ko": [
+      {
+        "fill": [
+          "#n1",
+          "하늘"
+        ]
+      },
+      {
+        "fill": [
+          "#n2",
+          "바다"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "en": [
+      {
+        "fill": [
+          "#n1",
+          "Sky"
+        ]
+      },
+      {
+        "fill": [
+          "#n2",
+          "Sea"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "compare": [
+      [
+        "pct",
+        "#big",
+        "has"
+      ],
+      [
+        "line",
+        "#mid",
+        "eq"
+      ]
     ]
-   },
-   {
-    "fill": [
-     "#n2",
-     "바다"
+  },
+  "stationery-type": {
+    "ko": [
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      }
+    ],
+    "en": [
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(2)",
+        "wait": 450
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 450
+      }
+    ],
+    "compare": [
+      [
+        "name",
+        "#big",
+        "eq"
+      ],
+      [
+        "good",
+        "#note",
+        "has"
+      ],
+      [
+        "clash",
+        "#note",
+        "has"
+      ]
     ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "en": [
-   {
-    "fill": [
-     "#n1",
-     "Sky"
+  },
+  "pangyo": {
+    "ko": [
+      {
+        "fill": [
+          "#src",
+          "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "en": [
+      {
+        "fill": [
+          "#src",
+          "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "compare": [
+      [
+        "src",
+        "#orig",
+        "has"
+      ],
+      [
+        "out",
+        "#out",
+        "eq"
+      ]
     ]
-   },
-   {
-    "fill": [
-     "#n2",
-     "Sea"
+  },
+  "generation": {
+    "ko": [
+      {
+        "fill": [
+          "#src",
+          "오늘 정말 고마워. 같이 점심 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "en": [
+      {
+        "fill": [
+          "#src",
+          "오늘 정말 고마워. 같이 점심 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      }
+    ],
+    "compare": [
+      [
+        "src",
+        "#orig",
+        "has"
+      ],
+      [
+        "mz",
+        "#o0",
+        "eq"
+      ],
+      [
+        "geup",
+        "#o1",
+        "eq"
+      ],
+      [
+        "senior",
+        "#o2",
+        "eq"
+      ]
     ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "compare": [
-   [
-    "pct",
-    "#big",
-    "has"
-   ],
-   [
-    "line",
-    "#mid",
-    "eq"
-   ]
-  ]
- },
- "stationery-type": {
-  "ko": [
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   }
-  ],
-  "en": [
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(2)",
-    "wait": 450
-   },
-   {
-    "click": "#opts button:nth-child(1)",
-    "wait": 450
-   }
-  ],
-  "compare": [
-   [
-    "name",
-    "#big",
-    "eq"
-   ],
-   [
-    "good",
-    "#note",
-    "has"
-   ],
-   [
-    "clash",
-    "#note",
-    "has"
-   ]
-  ]
- },
- "pangyo": {
-  "ko": [
-   {
-    "fill": [
-     "#src",
-     "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+  },
+  "morning-card": {
+    "ko": [
+      {
+        "click": "#chips button:nth-child(5)"
+      },
+      {
+        "click": "#next",
+        "wait": 200
+      },
+      {
+        "click": "#next",
+        "wait": 600
+      }
+    ],
+    "en": [
+      {
+        "click": "#chips button:nth-child(5)"
+      },
+      {
+        "click": "#next",
+        "wait": 200
+      },
+      {
+        "click": "#next",
+        "wait": 600
+      }
+    ],
+    "compare": [
+      [
+        "greet",
+        "#greetText",
+        "eq"
+      ],
+      [
+        "date",
+        "#dateText",
+        "eq"
+      ]
     ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "en": [
-   {
-    "fill": [
-     "#src",
-     "내일 회의 자료 확인해 주세요. 점심 같이 먹자"
+  },
+  "ai-letter": {
+    "ko": [
+      {
+        "fill": [
+          "#src",
+          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      },
+      {
+        "wait": 2200
+      }
+    ],
+    "en": [
+      {
+        "fill": [
+          "#src",
+          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      },
+      {
+        "wait": 2200
+      }
+    ],
+    "compare": [
+      [
+        "c",
+        "#big",
+        "has"
+      ]
     ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "compare": [
-   [
-    "src",
-    "#orig",
-    "has"
-   ],
-   [
-    "out",
-    "#out",
-    "eq"
-   ]
-  ]
- },
- "generation": {
-  "ko": [
-   {
-    "fill": [
-     "#src",
-     "오늘 정말 고마워. 같이 점심 먹자"
+  },
+  "wrong-keys": {
+    "ko": [
+      {
+        "fill": [
+          "#src",
+          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      },
+      {
+        "wait": 2200
+      }
+    ],
+    "en": [
+      {
+        "fill": [
+          "#src",
+          "오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자"
+        ]
+      },
+      {
+        "click": "#go"
+      },
+      {
+        "wait": 2200
+      }
+    ],
+    "compare": [
+      [
+        "c",
+        "#big",
+        "has"
+      ]
     ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "en": [
-   {
-    "fill": [
-     "#src",
-     "오늘 정말 고마워. 같이 점심 먹자"
-    ]
-   },
-   {
-    "click": "#go"
-   }
-  ],
-  "compare": [
-   [
-    "src",
-    "#orig",
-    "has"
-   ],
-   [
-    "mz",
-    "#o0",
-    "eq"
-   ],
-   [
-    "geup",
-    "#o1",
-    "eq"
-   ],
-   [
-    "senior",
-    "#o2",
-    "eq"
-   ]
-  ]
- },
- "morning-card": {
-  "ko": [
-   {
-    "click": "#chips button:nth-child(5)"
-   },
-   {
-    "click": "#next",
-    "wait": 200
-   },
-   {
-    "click": "#next",
-    "wait": 600
-   }
-  ],
-  "en": [
-   {
-    "click": "#chips button:nth-child(5)"
-   },
-   {
-    "click": "#next",
-    "wait": 200
-   },
-   {
-    "click": "#next",
-    "wait": 600
-   }
-  ],
-  "compare": [
-   [
-    "greet",
-    "#greetText",
-    "eq"
-   ],
-   [
-    "date",
-    "#dateText",
-    "eq"
-   ]
-  ]
- }
+  }
 }

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한영키 깜빡 편지 · 몽글비제작소</title>
+<meta name="description" content="한영키를 깜빡하고 영문 상태로 친 것처럼 한글 편지를 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요. 글은 이 화면 안에서만 바꿔요.">
+<link rel="canonical" href="https://monglebee-works.github.io/test/wrong-keys/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한영키 깜빡 편지 · 몽글비제작소">
+<meta property="og:description" content="한영키를 깜빡하고 영문 상태로 친 것처럼 한글 편지를 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요. 글은 이 화면 안에서만 바꿔요.">
+<meta property="og:url" content="https://monglebee-works.github.io/test/wrong-keys/">
+<meta property="og:image" content="https://monglebee-works.github.io/test/wrong-keys/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/test/wrong-keys/og.png">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="테스트=/test/, 한영키 깜빡 편지">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wghtwrong-keys800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuriwrong-keys2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+<link rel="stylesheet" href="/test/letter.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/wrong-keys/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/wrong-keys/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/wrong-keys/">
+</head>
+<body class="toy-page test-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/test/wrong-keys/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/test/wrong-keys/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/friends/" data-sec="friends">친구들</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/test/">테스트</a></li><li aria-current="page">한영키 깜빡 편지</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">번역기 놀이 · 사람 대 AI</p>
+<h1 class="title">한영키 깜빡 편지</h1>
+<p class="intro">한글을 쓰다가 한영키를 깜빡하면 dkssud 같은 글이 나와요. 편지를 그렇게 바꿔 보내고, 친구가 먼저 풀어 보게 해요.</p>
+<form id="f" novalidate>
+<div class="fun"><strong>편지는 이 화면 안에서만 바꿔요</strong><span>적은 글은 서버로 보내지 않고, 외부 AI도 부르지 않아요. 이 기기 안에서 글자를 바꾸기만 해요.</span></div>
+<label class="fld" for="src"><span>편지로 보낼 말 (한글, 50자까지)</span></label>
+<textarea class="in" id="src" lang="ko" rows="3" maxlength="50" placeholder="예: 오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 50</p>
+<button class="btn-main" id="go" type="submit">편지 만들기</button>
+<button class="btn-sub" id="sample" type="button">예시 넣기</button>
+<p class="errline" id="err" role="alert"></p>
+</form>
+<section class="back" aria-labelledby="backh"><h2 id="backh">사람 말로 되돌리기</h2>
+<p class="how">영문으로 친 글을 붙여 넣으면 한글로 되돌려요. 영어 낱말은 {중괄호} 안에 있으면 그대로 둬요.</p>
+<label class="sr" for="back">되돌릴 편지 글</label>
+<textarea class="in" id="back" rows="3" maxlength="600" placeholder="예: dkssud" autocomplete="off" spellcheck="false"></textarea>
+<p class="errline" id="backErr" role="alert"></p>
+<p class="backout" id="backOut" aria-live="polite"></p></section>
+<p class="lnote">영어 낱말은 {중괄호}로 감싸 지켜요. 한글 자판(두벌식) 기준이라 다른 자판으로 친 글은 다르게 나와요. AI는 이런 글을 푸는 때가 많지만 항상 맞지는 않아요.</p>
+<div id="letter" hidden lang="ko" data-mode="kbd" data-slug="wrong-keys" data-title="한영키 깜빡 편지" data-head="사람인 네가 먼저 풀어 봐, 못 풀면 AI에게" data-cardhead="사람인 네가 먼저 풀어 봐, 못 풀면 AI에게" data-cardsub="사람 대 AI, 누가 먼저 풀까?" data-sharetext="한영키 깜빡 편지를 썼어. 사람인 너, AI보다 먼저 풀 수 있어?" data-friendtext="한영키 깜빡 편지 놀이야. 편지를 써서 보내면 친구가 AI보다 먼저 풀 수 있는지 겨뤄 봐." data-sample="오늘 저녁 일곱 시에 학교 앞 분식집에서 떡볶이 먹자" data-empty="먼저 편지로 보낼 말을 적어 주세요." data-copied="복사했어요" data-copyfail="복사하지 못했어요. 글을 직접 눌러서 골라 복사해 주세요." data-cardalt="편지를 담은 공유 카드 그림" data-backfail="되돌릴 글이 없어요."></div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">편지 통째로 복사</button></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">다른 테스트·번역기 보기</a> · <a href="/">몽글비제작소 홈</a></p>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_hxeaeX/chat">카카오톡 채널</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/test/test-core.js"></script>
+<script src="/test/letter.js"></script>
+</body>
+</html>

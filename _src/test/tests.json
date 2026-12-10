@@ -63,5 +63,31 @@
    "ko": "꽃 테두리와 글귀를 고르면 날짜가 든 큰 글씨 아침 인사 그림이 나와요. 단톡방에 바로 보내세요.",
    "en": "Pick a flower border and a greeting for a large-print good morning picture with today’s date, ready to send."
   }
+ },
+ {
+  "slug": "ai-letter",
+  "live": true,
+  "color": "sky",
+  "name": {
+   "ko": "AI만 읽는 비밀 편지",
+   "en": "A Secret Letter Only AI Can Read"
+  },
+  "desc": {
+   "ko": "한글 편지를 사람 눈에는 안 읽히는 글로 바꿔요. 받은 친구가 AI에 붙여 넣으면 원문이 나와요.",
+   "en": "Turn a letter into text human eyes can't read. Your friend pastes it into an AI and the original comes out."
+  }
+ },
+ {
+  "slug": "wrong-keys",
+  "live": true,
+  "color": "mint",
+  "name": {
+   "ko": "한영키 깜빡 편지",
+   "en": "The Language-Key Slip-Up Letter"
+  },
+  "desc": {
+   "ko": "한영키를 깜빡하고 친 글처럼 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요.",
+   "en": "Turn Korean into what you get when you forget the language key. Try to read it first; if you can't, ask an AI."
+  }
  }
 ]
