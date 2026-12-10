@@ -2355,6 +2355,9 @@ AI가 원문을 보여 주는 대신 바로 답장할 때도 있어요.
 ## test/ai-letter.back.fail
 되돌릴 수 없는 글이에요. 16진수가 두 자리씩 맞는지 봐 주세요.
 
+## test/ai-letter.modes
+convert,compress,mixed
+
 ## test/ai-letter.inlang
 ko
 

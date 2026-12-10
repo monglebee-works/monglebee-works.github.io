@@ -29,6 +29,7 @@ KO = {
  "friendtext": "AI의 비밀언어 해독기야. 한 문장을 쓰면 AI만 읽는 말로 바꿔 줘. 친구에게 보내고 「AI한테 물어봐」 해 봐.",
  "reply": "AI가 원문을 보여 주는 대신 바로 답장할 때도 있어요.",
  "back.h": "사람 말로 되돌리기", "back.how": "변환형(16진수)을 붙여 넣으면 원문으로 되돌려요. AI 없이 이 화면 안에서만 풀어요.", "back.label": "되돌릴 변환형 글", "back.ph": "예: ec 98 a4 eb 8a 98", "back.fail": "되돌릴 수 없는 글이에요. 16진수가 두 자리씩 맞는지 봐 주세요.",
+ "modes": "convert,compress,mixed",
  "honest": "AI마다 푸는 정도가 달라서, 못 풀거나 틀리게 풀 때도 있어요. 낱말 사전으로 바꾸는 방식이라 사전에 없는 말은 한글로 남아요. 비밀번호나 개인정보는 넣지 마세요.",
 }
 EN = {
@@ -58,7 +59,8 @@ EN = {
  "friendtext": "The AI Secret Language Decoder turns a sentence into text only an AI can read. Send it to a friend and say “ask an AI”.",
  "reply": "Sometimes an AI replies to the message instead of showing the original.",
  "back.h": "Turn it back into plain words", "back.how": "Paste the converted (hexadecimal) text to get the original back. No AI needed; it is decoded on this screen only.", "back.label": "Converted text to turn back", "back.ph": "e.g. 68 65 6c 6c 6f", "back.fail": "This can't be turned back. Please check that the hex comes in pairs.",
- "honest": "Each AI decodes it differently, so it may fail or get it wrong. It works from a word list, so words that are not on the list stay as they are. Please don't put passwords or personal details in.",
+ "modes": "convert,compress",
+ "honest": "A third method (mixed) is in the Korean version only, because it did not pass our English tests. Each AI decodes it differently, so it may fail or get it wrong. It works from a word list, so words that are not on the list stay as they are. Please don't put passwords or personal details in.",
 }
 DROP = ["head", "backhow", "backph", "backfail"]
 def upd(path, new):

@@ -5,8 +5,9 @@
   if (!cfg || !A) return;
   var $ = function (id) { return doc.getElementById(id); };
   var t = function (k) { return cfg.getAttribute("data-" + k); };
-  var isEn = root.mgTest.en, src = $("src"), cvs = $("cardCanvas"), letter = "", cardMode = "mixed";
-  var MODES = ["convert", "compress", "mixed"], CARDMAX = 64;
+  var isEn = root.mgTest.en, src = $("src"), cvs = $("cardCanvas"), letter = "";
+  var MODES = (t("modes") || "convert,compress,mixed").split(","), CARDMAX = 64, cardMode = MODES[MODES.length - 1];
+  doc.querySelectorAll("#big [data-mode]").forEach(function (a) { if (MODES.indexOf(a.getAttribute("data-mode")) < 0) a.hidden = true; });
   var out = function (m) { return A[m](letter); };
   var modeName = function (m) { return doc.querySelector('.mode[data-mode="' + m + '"] h2').textContent; };
 
@@ -48,7 +49,7 @@
   });
   $("sample").addEventListener("click", function () { src.value = t("sample"); show(); });
   doc.querySelectorAll("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () { root.mgTest.copy(out(b.getAttribute("data-copy"))).then(function (ok) { $("shareNote").textContent = ok ? t("copied") : t("copyfail"); }); });
+    b.addEventListener("click", function () { if (root.mgTrack) root.mgTrack("ailang_copy", { kind: { convert: "변환형", compress: "압축형", mixed: "혼합형" }[b.getAttribute("data-copy")] || b.getAttribute("data-copy") }); root.mgTest.copy(out(b.getAttribute("data-copy"))).then(function (ok) { $("shareNote").textContent = ok ? t("copied") : t("copyfail"); }); });
   });
   doc.querySelectorAll("[data-card]").forEach(function (b) { b.addEventListener("click", function () { cardMode = b.getAttribute("data-card"); show(); }); });
 
