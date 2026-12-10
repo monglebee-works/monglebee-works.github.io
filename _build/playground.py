@@ -8,6 +8,7 @@ import newmark
 import apps as appdata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SHOW_TEST = False  # /test/ 목록 쪽이 생기면 True 로 바꾸고 build.py 를 다시 돌린다: 위쪽 메뉴·휴대폰 아래 줄·홈 세 칸의 「테스트」가 같이 켜진다
 SHOW = 6  # 「지금 많이 하는 것」 띠에 보이는 카드 수(휴대폰은 CSS가 앞 4개만)
 MINI = 3  # 놀이터 바로가기 칸에 보이는 오늘의 놀이터 수
 TOY = re.compile(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: ([^"]+)">\s*\{\{(play\.\d+)\}\}')
@@ -67,9 +68,9 @@ def section(d, today):
           f"mix(document.querySelector('.pg-grid'),{SHOW},1);mix(document.querySelector('.pg-mini'),{MINI},0)}})();{newmark.JS}")
     doors = (door("d-apps", d["home.057"], d["home.058"], "/apps/", d["home.059"], count_apps(), d)
              + door("d-play", d["home.060"], d["home.061"], "/play/", d["home.054"], len(rows), d, f'<ul class="pg-mini">{"".join(mini)}</ul>')
-             + door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d))
+             + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
             f'<p class="pg-intro">{d["home.055"]}</p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>'
-            f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors">{doors}</ul></div><script>{js}</script></section>')
+            f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors{"" if SHOW_TEST else " two"}">{doors}</ul></div><script>{js}</script></section>')

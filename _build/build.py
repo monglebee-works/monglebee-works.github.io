@@ -87,6 +87,10 @@ def frame(s, d, missing):
     if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
         head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     head += crumbs(spec, d)
+    if not playground.SHOW_TEST:  # 테스트 칸 숨김(설정은 playground.py 의 SHOW_TEST 한 줄)
+        head = re.sub(r"<!--test-->.*?<!--/test-->", "", head, flags=re.S)
+    else:
+        head = head.replace("<!--test-->", "").replace("<!--/test-->", "")
     foot = fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing)
     s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
     return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
