@@ -57,7 +57,6 @@
     canvas: cvs, draw: function () { return draw(); }, file: "monglebee-" + t("slug"), title: t("title"),
     text: function () { return t("sharetext"); },
     url: function () { return root.mgTest.home(); },               /* 글은 주소에 싣지 않는다: 시작 쪽 주소 */
-    inviteText: function () { return t("friendtext"); },
     again: function () { src.value = ""; $("back").value = ""; $("err").textContent = ""; show(); restore(); src.focus(); }
   });
   root.mgCard.ready.then(function () { if (letter.trim()) draw(); });
