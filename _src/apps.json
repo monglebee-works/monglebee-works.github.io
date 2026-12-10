@@ -813,6 +813,41 @@
      "en": "Play now"
     }
    }
+  },
+  {
+   "slug": "play-earth-scroll",
+   "status": "out",
+   "free": true,
+   "toy": true,
+   "released": "",
+   "devices": [
+    "web"
+   ],
+   "page": "/play/earth-scroll/",
+   "pic": "/img/play-earth-scroll.jpg",
+   "pic_size": [
+    390,
+    293
+   ],
+   "alt": {
+    "ko": "지구 끝까지 스크롤 첫 화면",
+    "en": "Scroll to the End of the Earth start screen"
+   },
+   "name": {
+    "ko": "지구 끝까지 스크롤",
+    "en": "Scroll to the End of the Earth"
+   },
+   "one": {
+    "ko": "땅속 지층을 쭉 내려가며 깊이를 재고, 묻힌 우리 집 물건 14개를 찾아요.",
+    "en": "Scroll down through the layers, track your depth, and find 14 buried things from home."
+   },
+   "get": {
+    "url": "/play/earth-scroll/",
+    "label": {
+     "ko": "바로 해 보기",
+     "en": "Play now"
+    }
+   }
   }
  ]
 }

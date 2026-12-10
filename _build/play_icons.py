@@ -294,6 +294,23 @@ ICONS = {
 ................
 ................
 ................""",
+    "earth-scroll": """
+................
+..KKKKKKKKKKKK..
+..KMMMMMMMMMMK..
+..KHHHHHHHHHHK..
+..KHHHPHHHHHHK..
+..KPPPPPPPPPPK..
+..KPPPPSPPPPPK..
+..KTTTTTTTTTTK..
+..KTTTTTTTTTTK..
+..KNNNNNNNNNNK..
+..KNNNNNNCNNNK..
+..KKKKKKKKKKKK..
+.......KK.......
+......KKKK......
+.......KK.......
+................""",
 }
 
 
