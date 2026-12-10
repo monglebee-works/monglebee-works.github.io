@@ -2496,6 +2496,51 @@ https://monglebee-works.github.io/test/gungham/og.png
 ## test/index.start
 첫 테스트 해 보기
 
+## test/human-or-ai.og
+https://monglebee-works.github.io/test/human-or-ai/og.png
+
+## test/human-or-ai.title
+사람이 썼을까, AI가 썼을까 글 맞히기 · 몽글비 테스트
+
+## test/human-or-ai.desc
+짧은 글 10개를 읽고 사람 말투인지 AI 말투인지 맞혀 보세요. 맞힌 수로 「나는 ○% 가려냄」 카드가 나와요. 가입 없이 무료.
+
+## test/human-or-ai.crumbs
+테스트=/test/, 사람이 썼을까 AI가 썼을까
+
+## test/human-or-ai.eyebrow
+글 맞히기 10문제 · 재미로 보는 테스트
+
+## test/human-or-ai.h1
+사람이 썼을까, AI가 썼을까
+
+## test/human-or-ai.intro
+짧은 글 열 개를 읽고 사람 말투인지 AI 말투인지 골라 보세요. 한 문제씩 답이 바로 나오고, 끝나면 몇 %를 가려냈는지 카드로 보내 볼 수 있어요.
+
+## test/human-or-ai.funT
+글은 이렇게 만들었어요
+
+## test/human-or-ai.funB
+열 개 모두 몽글비제작소가 이 퀴즈를 위해 새로 쓴 글이에요. 사람 쪽은 사람 말투의 일상 글로, AI 쪽은 AI 말투로 썼어요(AI 글은 AI로 썼어요). 남의 글·기사·SNS 글은 가져오지 않았고, 답은 서버로 보내지 않아요. 재미로만 봐 주세요.
+
+## test/human-or-ai.study
+연구에선 사람이 AI 글을 약 53%만 가려냈어요(찍기는 50%). 출처:
+
+## test/human-or-ai.studysrc
+펜실베이니아 주립대 연구팀 인터뷰
+
+## test/human-or-ai.studyc
+이 퀴즈와 글·조건이 달라서 점수를 곧바로 견줄 수는 없어요.
+
+## test/human-or-ai.hankanT
+손으로 쓴 글씨는 진짜 사람의 증거
+
+## test/human-or-ai.hankanB
+글은 AI도 쓰지만 손글씨는 쓴 사람의 흔적이에요. 아이패드로 한글 손글씨를 연습하는 앱이 궁금하면
+
+## test/human-or-ai.hankanGo
+한칸 문방구 보러 가기
+
 ## test/result.suffix
 몽글비 테스트
 

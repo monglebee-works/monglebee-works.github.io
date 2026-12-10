@@ -2548,6 +2548,51 @@ List of tests and translators
 ## test/index.start
 Try the first test
 
+## test/human-or-ai.og
+https://monglebee-works.github.io/en/test/human-or-ai/og.png
+
+## test/human-or-ai.title
+Human or AI: Who Wrote It? Guess 10 Texts | Monglebee Tests
+
+## test/human-or-ai.desc
+Read 10 short texts and guess whether each is in a human voice or an AI voice. Your score becomes an “I spotted ○%” card. Free, no sign-up.
+
+## test/human-or-ai.crumbs
+Tests=/en/test/, Human or AI: Who Wrote It?
+
+## test/human-or-ai.eyebrow
+10 texts to guess · a test for fun
+
+## test/human-or-ai.h1
+Human or AI: Who Wrote It?
+
+## test/human-or-ai.intro
+Read ten short texts and pick human voice or AI voice. You see the answer after each one, and at the end you can send a card showing what percent you spotted.
+
+## test/human-or-ai.funT
+How the texts were made
+
+## test/human-or-ai.funB
+All ten were newly written by Monglebee Works for this quiz. The human side is everyday writing in a human voice; the AI side is in an AI voice (the AI texts were written by an AI). Nothing is copied from other people, articles or social media, and your answers never leave this device. Just for fun.
+
+## test/human-or-ai.study
+In one study, people spotted AI-written text only about 53% of the time (guessing is 50%). Source:
+
+## test/human-or-ai.studysrc
+Penn State researcher Q&A
+
+## test/human-or-ai.studyc
+The texts and conditions differ from this quiz, so the scores can’t be compared directly.
+
+## test/human-or-ai.hankanT
+Handwriting is proof of a real person
+
+## test/human-or-ai.hankanB
+AI can write text, but handwriting carries the writer’s own trace. Curious about an iPad app for practicing Hangul handwriting?
+
+## test/human-or-ai.hankanGo
+See Hankan Stationery
+
 ## test/result.suffix
 Monglebee Tests
 

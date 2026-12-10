@@ -345,5 +345,188 @@
         "has"
       ]
     ]
+  },
+  "human-or-ai": {
+    "ko": [
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      }
+    ],
+    "en": [
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      },
+      {
+        "click": "#opts button:nth-child(1)",
+        "wait": 150
+      },
+      {
+        "click": "#next",
+        "wait": 150
+      }
+    ],
+    "compare": [
+      [
+        "kicker",
+        "#kick",
+        "has"
+      ],
+      [
+        "value",
+        "#big",
+        "has"
+      ],
+      [
+        "sub",
+        "#note",
+        "has"
+      ]
+    ]
   }
 }

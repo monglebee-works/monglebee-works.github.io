@@ -1,0 +1,9 @@
+/* 「사람이 썼을까, AI가 썼을까」 글 맞히기 전용(/test/human-or-ai/). 공통 틀은 test.css. 글씨는 14px 이상. */
+.test-page .sample { margin: 0 0 14px; padding: 14px 16px; background: var(--night-2); border: 2px solid var(--night-3); border-left: 6px solid var(--sky); color: var(--paper); font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; }
+.test-page .fb { margin: 4px 0 8px; box-shadow: 4px 4px 0 var(--sky); }
+.test-page .fb[hidden], .test-page .hankan[hidden], .test-page #next[hidden] { display: none; }
+.test-page .opt:disabled { cursor: default; }
+.test-page .opt:disabled[aria-pressed="false"] { opacity: .6; }
+.test-page .study { margin-top: 10px; }
+.test-page .study a, .test-page .hankan a { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; display: inline-block; min-height: 24px; }
+.test-page .hankan { margin: 16px 0 0; }

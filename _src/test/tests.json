@@ -89,5 +89,18 @@
    "ko": "한영키를 깜빡하고 친 글처럼 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요.",
    "en": "Turn Korean into what you get when you forget the language key. Try to read it first; if you can't, ask an AI."
   }
+ },
+ {
+  "slug": "human-or-ai",
+  "live": true,
+  "color": "pink",
+  "name": {
+   "ko": "사람이 썼을까, AI가 썼을까",
+   "en": "Human or AI: Who Wrote It?"
+  },
+  "desc": {
+   "ko": "짧은 글 열 개를 읽고 사람 말투인지 AI 말투인지 맞혀요. 맞힌 수로 「나는 ○% 가려냄」 카드가 나와요.",
+   "en": "Read ten short texts and guess human voice or AI voice. Your score becomes an “I spotted ○%” card."
+  }
  }
 ]

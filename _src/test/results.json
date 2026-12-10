@@ -930,5 +930,115 @@
     ]
    }
   }
+ ],
+ "human-or-ai": [
+  {
+   "key": "fooled",
+   "name": {
+    "ko": "AI 글에 자주 속았어요",
+    "en": "Often fooled by AI text"
+   },
+   "line": {
+    "ko": "맞힌 수 0~3개 (0~30%): AI 말투가 사람 글처럼 읽히는 시대예요. 속는 게 이상한 일이 아니에요.",
+    "en": "Score 0–3 right (0–30%): AI voice can read like a person these days, so being fooled is nothing odd."
+   },
+   "more": {
+    "ko": [
+     "10문제 중 0~3개를 맞히면 이 결과예요.",
+     "연구에선 사람이 AI 글을 약 53%만 가려냈어요(찍기는 50%, 펜실베이니아 주립대).",
+     "글만 보고 사람과 AI를 가리는 건 원래 어려워요. 나는 몇 %를 가려내는지 해 보세요."
+    ],
+    "en": [
+     "This is the result for getting 0–3 of 10 right.",
+     "In one study, people spotted AI-written text only about 53% of the time (guessing is 50%; Penn State).",
+     "Telling person from AI by the words alone is hard for everyone. See what percent you can spot."
+    ]
+   },
+   "desc": {
+    "ko": "사람 글 vs AI 글 10문제에서 0~3개 (0~30%)를 맞혔어요. AI 말투가 사람 글처럼 읽히는 시대예요. 속는 게 이상한 일이 아니에요.",
+    "en": "Human or AI quiz: 0–3 right (0–30%) of 10. AI voice can read like a person these days, so being fooled is nothing odd."
+   }
+  },
+  {
+   "key": "half",
+   "name": {
+    "ko": "반쯤 가려냈어요",
+    "en": "About half right"
+   },
+   "line": {
+    "ko": "맞힌 수 4~6개 (40~60%): 찍는 것과 크게 다르지 않은 점수, 글만으로 가리기가 그만큼 어려워요.",
+    "en": "Score 4–6 right (40–60%): Close to guessing, which shows how hard it is to tell from the words alone."
+   },
+   "more": {
+    "ko": [
+     "10문제 중 4~6개를 맞히면 이 결과예요.",
+     "연구에선 사람이 AI 글을 약 53%만 가려냈어요(찍기는 50%, 펜실베이니아 주립대).",
+     "글만 보고 사람과 AI를 가리는 건 원래 어려워요. 나는 몇 %를 가려내는지 해 보세요."
+    ],
+    "en": [
+     "This is the result for getting 4–6 of 10 right.",
+     "In one study, people spotted AI-written text only about 53% of the time (guessing is 50%; Penn State).",
+     "Telling person from AI by the words alone is hard for everyone. See what percent you can spot."
+    ]
+   },
+   "desc": {
+    "ko": "사람 글 vs AI 글 10문제에서 4~6개 (40~60%)를 맞혔어요. 찍는 것과 크게 다르지 않은 점수, 글만으로 가리기가 그만큼 어려워요.",
+    "en": "Human or AI quiz: 4–6 right (40–60%) of 10. Close to guessing, which shows how hard it is to tell from the words alone."
+   }
+  },
+  {
+   "key": "sharp",
+   "name": {
+    "ko": "눈썰미가 좋아요",
+    "en": "Sharp eyes"
+   },
+   "line": {
+    "ko": "맞힌 수 7~9개 (70~90%): 사람 글의 사소한 흠과 AI 글의 반듯함을 꽤 잘 읽어요.",
+    "en": "Score 7–9 right (70–90%): You read the small flaws of human voice and the polish of AI voice quite well."
+   },
+   "more": {
+    "ko": [
+     "10문제 중 7~9개를 맞히면 이 결과예요.",
+     "연구에선 사람이 AI 글을 약 53%만 가려냈어요(찍기는 50%, 펜실베이니아 주립대).",
+     "글만 보고 사람과 AI를 가리는 건 원래 어려워요. 나는 몇 %를 가려내는지 해 보세요."
+    ],
+    "en": [
+     "This is the result for getting 7–9 of 10 right.",
+     "In one study, people spotted AI-written text only about 53% of the time (guessing is 50%; Penn State).",
+     "Telling person from AI by the words alone is hard for everyone. See what percent you can spot."
+    ]
+   },
+   "desc": {
+    "ko": "사람 글 vs AI 글 10문제에서 7~9개 (70~90%)를 맞혔어요. 사람 글의 사소한 흠과 AI 글의 반듯함을 꽤 잘 읽어요.",
+    "en": "Human or AI quiz: 7–9 right (70–90%) of 10. You read the small flaws of human voice and the polish of AI voice quite well."
+   }
+  },
+  {
+   "key": "perfect",
+   "name": {
+    "ko": "전부 가려냈어요",
+    "en": "Caught every one"
+   },
+   "line": {
+    "ko": "맞힌 수 10개 (100%): 구체적인 장면과 두루뭉술한 말을 정확히 구분하는 눈이에요.",
+    "en": "Score 10 right (100%): You can tell a concrete scene from a vague phrase every time."
+   },
+   "more": {
+    "ko": [
+     "10문제 중 10개 전부를 맞히면 이 결과예요.",
+     "연구에선 사람이 AI 글을 약 53%만 가려냈어요(찍기는 50%, 펜실베이니아 주립대).",
+     "글만 보고 사람과 AI를 가리는 건 원래 어려워요. 나는 몇 %를 가려내는지 해 보세요."
+    ],
+    "en": [
+     "This is the result for getting all 10 of 10 right.",
+     "In one study, people spotted AI-written text only about 53% of the time (guessing is 50%; Penn State).",
+     "Telling person from AI by the words alone is hard for everyone. See what percent you can spot."
+    ]
+   },
+   "desc": {
+    "ko": "사람 글 vs AI 글 10문제에서 10개 (100%)를 맞혔어요. 구체적인 장면과 두루뭉술한 말을 정확히 구분하는 눈이에요.",
+    "en": "Human or AI quiz: 10 right (100%) of 10. You can tell a concrete scene from a vague phrase every time."
+   }
+  }
  ]
 }
