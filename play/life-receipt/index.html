@@ -81,6 +81,18 @@
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/life-receipt/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/life-receipt/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/life-receipt/">
+<meta name="description" content="인생 영수증 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인생 영수증 · 몽글비 놀이터">
+<meta property="og:description" content="인생 영수증 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta property="og:url" content="https://monglebee-works.github.io/play/life-receipt/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-life-receipt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-life-receipt.png">
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -264,7 +276,7 @@
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
-  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
+  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
   // 구글 글꼴은 글자 묶음별 조각이라, 그릴 글자가 든 조각을 먼저 받아야 캔버스가 다른 글꼴로 바꿔 그리지 않는다.
   const fontsFor = text => document.fonts ? Promise.all([`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`].map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
   const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; }), fontsFor(cardText())]);
@@ -284,7 +296,7 @@
     c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
     c.fillStyle = honey; c.font = pix(42); c.textAlign = 'left';
     if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 62, 64, 64); }
-    c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 168, 110);
+    c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', 168, 110);
     const L = rc ? rc.lines : [], n = L.length;
     // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
     const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;

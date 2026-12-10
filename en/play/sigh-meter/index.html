@@ -79,6 +79,18 @@
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/sigh-meter/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/sigh-meter/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/sigh-meter/">
+<meta name="description" content="The Sigh Meter - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Sigh Meter · Monglebee Playground">
+<meta property="og:description" content="The Sigh Meter - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/sigh-meter/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-sigh-meter-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-sigh-meter-en.png">
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -308,7 +320,7 @@
     const v = last.v, name = gname(last.i), line = T.line(v, name);
     c.save(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
-    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', X, 112);
+    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', X, 112);
     c.textAlign = 'right'; c.fillStyle = pink; c.font = body(40); c.fillText(T.ckick, R, 112); c.textAlign = 'left';
     c.fillStyle = paper; const [ts, tl] = fitText(c, T.title, disp, 84, 56, 920, 1); c.font = disp(ts); c.fillText(tl[0], X, 214);
     // 기록지: 방눈 + 한숨 파형
@@ -354,7 +366,7 @@
   function drawCard() {
     if (!last) return Promise.resolve();
     paintCard();
-    const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 0123456789';
+    const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789';
     const fonts = [`800 64px ${css('font-display')}`, `40px ${css('font-body')}`, `40px ${css('font-pixel')}`];
     return Promise.all(fonts.map(f => document.fonts.load(f, [...new Set(txt)].join('')).catch(() => {}))).then(() => { if (last) paintCard(); });
   }
