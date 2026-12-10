@@ -226,11 +226,11 @@ def test_results(all_langs, names, ko, en, pages):
                 esc = html.escape
                 more = ""
                 if r.get("more"):
-                    more = "<ul class=\"more\">" + "".join(f"<li>{esc(x)}</li>" for x in L(r["more"], lang)) + "</ul>\n"
+                    more = "<ul class=\"more\">" + "".join("<li>" + re.sub(r"§(.*?)§", r'<span lang="ko">\1</span>', esc(x)) + "</li>" for x in L(r["more"], lang)) + "</ul>\n"
                 s = RESULT_PAGE.format(
-                    title=esc(f"{nm} · {tn} · {d['test/result.suffix']}"), desc=esc(L(r["line"], lang)), site=SITE, path=path, site_name=esc(d["404.007"]),
+                    title=esc(f"{nm} · {tn} · {d['test/result.suffix']}"), desc=esc(L(r.get("desc") or r["line"], lang)), site=SITE, path=path, site_name=esc(d["404.007"]),
                     locale=d["_lang.locale"], ogtitle=esc(f"{tn}: {nm}"), crumbs=esc(f"{d['test/result.crumb']}={pre}/test/, {tn}={pre}/test/{slug}/, {nm}"),
-                    testname=esc(tn), name=esc(nm), line=esc(L(r["line"], lang)), alt=esc(d["test/result.alt"].replace("{n}", nm)), more=more, pre=pre, slug=slug,
+                    testname=esc(tn), name=esc(nm), line=re.sub(r"§(.*?)§", r'<span lang="ko">\1</span>', esc(L(r["line"], lang))), alt=esc(d["test/result.alt"].replace("{n}", nm)), more=more, pre=pre, slug=slug,
                     try_=esc(d["test/result.try"]), others_h=esc(d["test/result.others"]), others=others(slug, lang), all_=esc(d["test/result.all"]), home=esc(d["test/common.home"]))
                 missing = set()
                 s = frame(s, d, missing)

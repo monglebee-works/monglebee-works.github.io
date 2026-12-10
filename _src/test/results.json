@@ -600,7 +600,7 @@
    },
    "line": {
     "ko": "판교어로 바꾸면: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.",
-    "en": "In Pangyo-speak: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다."
+    "en": "In Pangyo-speak: §런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.§"
    },
    "more": {
     "ko": [
@@ -609,8 +609,12 @@
     ],
     "en": [
      "Original: Let’s have lunch together",
-     "Pangyo-speak (Korean): 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다."
+     "Pangyo-speak (Korean): §런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.§"
     ]
+   },
+   "desc": {
+    "ko": "판교어로 바꾸면: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.",
+    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -621,7 +625,7 @@
    },
    "line": {
     "ko": "판교어로 바꾸면: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.",
-    "en": "In Pangyo-speak: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다."
+    "en": "In Pangyo-speak: §투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.§"
    },
    "more": {
     "ko": [
@@ -630,8 +634,12 @@
     ],
     "en": [
      "Original: Please check the report by tomorrow",
-     "Pangyo-speak (Korean): 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다."
+     "Pangyo-speak (Korean): §투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.§"
     ]
+   },
+   "desc": {
+    "ko": "판교어로 바꾸면: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.",
+    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -642,7 +650,7 @@
    },
    "line": {
     "ko": "판교어로 바꾸면: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.",
-    "en": "In Pangyo-speak: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다."
+    "en": "In Pangyo-speak: §디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.§"
    },
    "more": {
     "ko": [
@@ -651,8 +659,12 @@
     ],
     "en": [
      "Original: I’ll share this week’s meeting schedule",
-     "Pangyo-speak (Korean): 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다."
+     "Pangyo-speak (Korean): §디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.§"
     ]
+   },
+   "desc": {
+    "ko": "판교어로 바꾸면: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.",
+    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -663,7 +675,7 @@
    },
    "line": {
     "ko": "판교어로 바꾸면: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.",
-    "en": "In Pangyo-speak: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다."
+    "en": "In Pangyo-speak: §데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.§"
    },
    "more": {
     "ko": [
@@ -672,8 +684,12 @@
     ],
     "en": [
      "Original: The deadline is much too early",
-     "Pangyo-speak (Korean): 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다."
+     "Pangyo-speak (Korean): §데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.§"
     ]
+   },
+   "desc": {
+    "ko": "판교어로 바꾸면: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.",
+    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
    }
   }
  ]

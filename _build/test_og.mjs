@@ -55,7 +55,7 @@ for (const lang of ['ko', 'en']) {
     const base = `${SITE}${pre}/test/${t.slug}/`;
     await shoot(`${ROOT}${pre}/test/${t.slug}/og.png`, { lang, slug: t.slug, color: t.color, small: LABEL[lang].free, big: t.name[lang], line: t.desc[lang], url: base });
     for (const r of results[t.slug] || []) {
-      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], line: r.line[lang].replace(/^[^:]*:\s*/, ''), url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
+      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], line: r.line[lang].replace(/^[^:]*:\s*/, '').replace(/§/g, ''), url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
     }
   }
 }
