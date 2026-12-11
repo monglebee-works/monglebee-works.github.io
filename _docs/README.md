@@ -19,3 +19,7 @@
 - 새 언어(일본어·베트남어): `_lang/ja.txt`를 만들고 맨 위에 `## _lang.name`(日本語), `## _lang.locale`(ja_JP)을 적는다. 빠진 열쇠는 영어로 대신 채우고 build.py가 「번역 빠짐」으로 알려 준다.
 - 루트의 `index.html`, `en/` 같은 결과 파일은 손으로 고치지 않는다 (build.py가 다시 만든다).
 - 홈 `<head>`에 네이버 서치어드바이저 확인 태그 자리가 주석으로 있다 (`_src/index.html`).
+
+## 디스크원 결과 아래 앱 연결 한 줄
+
+수명·배터리·불량화소 결과 아래 「매일 자동으로 보려면 디스크원 앱」 한 줄은 이미 켜져 있고, 앱스토어 단추만 숨겨 두었다. 심사 통과 날 `_src/diskone/appstore.json` 의 `url` 에 앱스토어 주소 한 줄만 넣고 `python3 _build/build.py` 를 돌리면 세 쪽(한·영)에 「앱스토어에서 받기」가 켜진다. 글은 `_lang/*.txt` 의 `diskone.appline`·`applink`·`appstore`.

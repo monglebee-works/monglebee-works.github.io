@@ -685,6 +685,15 @@ DiskOne Help (Korean)
 ## diskone.007
 The installer is notarized by Apple. Not available for iPhone or iPad.
 
+## diskone.appline
+To check it automatically every day, try the DiskOne app.
+
+## diskone.applink
+Download the website version (free)
+
+## diskone.appstore
+Get it on the App Store
+
 ## diskone.009
 Exactly what the drive records
 

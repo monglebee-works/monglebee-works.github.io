@@ -68,3 +68,9 @@
 .page-head .tag { font-size: max(14px, var(--text-sm)); }
 #err { color: var(--ink); background: var(--paper); border-left: 8px solid var(--honey); padding: var(--s2) var(--s3); }
 #err[hidden] { display: none; }
+
+/* 결과 아래 앱 연결 한 줄: 결과가 나온 뒤에만 보임. 앱스토어 단추는 _src/diskone/appstore.json 의 url 이 있을 때만 생김 */
+.res-app { order: 2; display: none; margin-top: var(--s3); font-size: var(--text-md); }
+.res.has + .res-app { display: block; }
+.res-app a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.res-app .res-store { margin-left: var(--s3); }

@@ -679,6 +679,15 @@ macOS 14 이상
 ## diskone.007
 애플 공증을 받은 설치 파일이에요. 아이폰·아이패드에서는 받아지지 않아요.
 
+## diskone.appline
+매일 자동으로 보려면 디스크원 앱을 써 보세요.
+
+## diskone.applink
+홈페이지판 내려받기 (무료)
+
+## diskone.appstore
+앱스토어에서 받기
+
 ## diskone.009
 디스크가 기록한 그대로 보여 줘요
 
