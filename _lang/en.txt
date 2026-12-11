@@ -3819,3 +3819,6 @@ Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Battery service
 
 ## diskone/help.nav-battery-service
 Battery “Service Recommended”
+
+## diskone/battery-life.refnote
+For reference only. Check the final numbers in <a href="https://support.apple.com/en-us/108376" target="_blank" rel="noopener">System Settings → Battery</a> on your Mac.

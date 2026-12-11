@@ -3793,3 +3793,6 @@ Mac 노트북에서 배터리 「서비스가 권장됨」이 표시되는 경�
 
 ## diskone/help.nav-battery-service
 배터리 「서비스 권장」
+
+## diskone/battery-life.refnote
+참고용이에요. 최종 확인은 맥의 <a href="https://support.apple.com/ko-kr/108376" target="_blank" rel="noopener">시스템 설정 → 배터리</a> 화면에서 하세요.
