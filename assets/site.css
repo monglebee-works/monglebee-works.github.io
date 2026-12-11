@@ -279,13 +279,10 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s7); align-items: center; }
 .contact h2 { margin-bottom: var(--s3); }
 .contact .art { width: 140px; }
-/* 연락 단추 다섯 개를 600px 이상에서 한 줄로: 여백·벌 그림 칸을 줄임(휴대폰은 아래 599px 규칙대로 세로) */
-@media (min-width: 600px) {
-  .contact { gap: var(--s5); }
-  .contact .art { width: 96px; }
-  .contact .actions { flex-wrap: nowrap; gap: var(--s2); }
-  .contact .actions .btn { padding: 0 var(--s3); font-size: 0.9rem; white-space: nowrap; }
-}
+/* 연락 단추 묶음: 첫 줄(한글 3개)·둘째 줄(영어 2개)을 따로 묶어 한글·영어가 한 줄에 섞이지 않게 함. 휴대폰은 세로 한 줄씩 */
+.btn-rows { display: grid; gap: var(--s3); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+@media (max-width: 599px) { .btn-row { flex-direction: column; } .btn-rows .btn { width: 100%; } }
 
 /* ── 바닥글 ───────────────────────── */
 .site-foot { background: var(--night-2); color: var(--paper); padding-block: var(--s8) var(--s6); }

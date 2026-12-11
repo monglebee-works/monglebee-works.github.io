@@ -641,10 +641,10 @@ These picks were chosen separately from any test result. DiskOne's verdicts are 
 If DiskOne helped you
 
 ## diskone/help.030
-DiskOne is free to use right now. If you'd simply like to cheer us on, you can send support below. Supporting doesn't change which features you get.
+DiskOne is free to use right now. If you have a question, or you'd simply like to cheer us on, use the buttons below. Supporting doesn't change which features you get.
 
 ## diskone/help.031
-<a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a> <a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">Naver Blog</a> <a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a> <a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a> <a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a>
+<span class="btn-rows"><span class="btn-row"><a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a><a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">Naver Blog</a><a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></span><span class="btn-row"><a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a><a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a></span></span>
 
 ## diskone/help.033
 Privacy Policy
