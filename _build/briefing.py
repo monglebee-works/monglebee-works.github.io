@@ -1,5 +1,6 @@
 """몽글브리핑(/briefing/): _src/briefing/posts.json(번호: 공개일) + _src/briefing/<번호>.md 로 목록과 글 쪽을 만든다. 한국어만(영어 원고 없음).
 - 글 틀(.md): 첫 줄 「**몽글브리핑 N호** · …」, `# 제목`, `**한 줄 요약**: …`, `## 소제목`, 문단, 마지막 줄 장난감 주소. 글자는 고치지 않고 그대로 쓴다.
+- 하루 두 판: posts.json 값을 "2026-12-12 오전" / "2026-12-12 오후" 로 쓰면 목록 날짜 옆에 표시(없으면 표시 없음).
 - 새 호: N.md 와 posts.json 한 줄을 더하고 python3 _build/build.py. 호마다 따로 커밋해 두면 그날 그 커밋까지만 올려 공개할 수 있다.
 - 모양은 briefing/briefing.css 한 곳. build.py 가 main 에서 build() 를 한 번 부르고, sitemap 에 PAGES 를 더한다."""
 import html, json, pathlib, re
@@ -15,9 +16,10 @@ def posts():
     dates = json.loads((DIR / "posts.json").read_text(encoding="utf-8"))
     dates.pop("_설명", None)
     out = []
-    for n, day in sorted(dates.items(), key=lambda kv: -int(kv[0])):
+    for n, val in sorted(dates.items(), key=lambda kv: -int(kv[0])):
+        day, _, ed = val.partition(" ")   # 값: "2026-12-12" 또는 "2026-12-12 오전"/"오후"(하루 두 판일 때)
         if (DIR / f"{n}.md").exists():
-            out.append(parse(int(n), day, (DIR / f"{n}.md").read_text(encoding="utf-8")))
+            out.append(dict(parse(int(n), day, (DIR / f"{n}.md").read_text(encoding="utf-8")), ed=ed))
     return out
 
 
@@ -81,11 +83,15 @@ HEAD = """<!DOCTYPE html>
 """
 
 
+def ed_tag(p):
+    return ' <b class="brf-ed">' + esc(p["ed"]) + '</b>' if p["ed"] else ""
+
+
 def list_body(ps, d):
     rows = "".join(
         f'<li><a class="brf-row" href="/briefing/{p["n"]}/"><span class="brf-no">{p["n"]}호</span>'
         f'<span class="brf-rowbody"><strong>{esc(p["title"])}</strong><span>{esc(p["sum"])}</span>'
-        f'<time datetime="{p["day"]}">{ymd(p["day"])}</time></span></a></li>' for p in ps)
+        f'<time datetime="{p["day"]}">{ymd(p["day"])}{ed_tag(p)}</time></span></a></li>' for p in ps)
     return (f'<header class="brf-head"><h1>{esc(d["briefing.h1"])}</h1><p class="brf-lead">{esc(d["briefing.lead"])}</p></header>\n'
             f'<ol class="brf-list" reversed>{rows}</ol>')
 

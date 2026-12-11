@@ -27,6 +27,7 @@ body.brf-page { background: var(--brf-bg); color: var(--brf-ink); font-family: v
 .brf-rowbody { display: grid; gap: 8px; min-width: 0; }
 .brf-rowbody strong { font-family: var(--brf-title); font-weight: 400; font-size: 22px; line-height: 1.35; overflow-wrap: break-word; }
 .brf-rowbody span { color: var(--brf-ink-soft); }
+.brf-wrap .brf-ed { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--brf-hair); border-radius: 10px; font-weight: 400; color: var(--brf-ink); }
 .brf-row:hover strong { text-decoration: underline; text-decoration-color: var(--brf-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .brf-row:focus-visible { outline: 3px solid var(--brf-ink); outline-offset: 2px; }
 
