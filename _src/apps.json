@@ -28,10 +28,10 @@
     "en": "DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"
    },
    "get": {
-    "url": "https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg",
+    "url": "https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg",
     "label": {
-     "ko": "맥용 내려받기 (1.0.2)",
-     "en": "Download for Mac (1.0.2)"
+     "ko": "맥용 내려받기 (1.0.4)",
+     "en": "Download for Mac (1.0.4)"
     }
    }
   },

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>DiskOne</title>
+    <link>https://monglebee-works.github.io/diskone/appcast.xml</link>
+    <item>
+      <title>1.0.4</title>
+      <pubDate>Fri, 11 Dec 2026 04:20:32 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li>새 버전이 나오면 알려 주고 바로 설치해 줘요(자동 업데이트, 메뉴의 "업데이트 확인…"). 속도 측정 결과 아래에 광고 한 칸이 생겼어요.</li></ul><ul><li>DiskOne now offers new versions automatically (menu: "Check for Updates…"). A small ad slot appears below the speed test results.</li></ul>]]></description>
+      <enclosure url="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg" type="application/x-apple-diskimage" sparkle:edSignature="fQuBBmsC0NVgprJpIPlimkD8CvdIZa8TvQLNj+wSPl7S/iNbs6JrVnc0IGp+QBTFoyHc+/tv31igd7EDxKPvBA==" length="4675211"/>
+    </item>
+  </channel>
+</rss>

@@ -569,7 +569,7 @@ ko_KR
 디스크원이 「가짜 용량」이나 「느린 연결」이라고 했다면
 
 ## diskone/help.007
-<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">맥용 내려받기 (1.0.2)</a>
+<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">맥용 내려받기 (1.0.4)</a>
 
 ## diskone/help.008
 맥 전용(macOS 14 이상) · 아이폰·아이패드에서는 받아지지 않아요
@@ -671,7 +671,7 @@ macOS 14 이상
 외장 SSD의 남은 수명과 실제 속도, 맥의 포트와 충전기 전력까지 한 앱에서 확인해요. 홈페이지에서 받으면 모든 기능 무료예요.
 
 ## diskone.005
-맥용 내려받기 (1.0.2)
+맥용 내려받기 (1.0.4)
 
 ## diskone.006
 디스크원 도움말
@@ -3350,3 +3350,6 @@ https://support.apple.com/ko-kr/102888
 ## coffee.note
 휴대폰에서 누르면 카카오페이로 열려요. 후원은 자유이며 돌려드리지 않습니다.
 
+
+## diskone/help.040
+DiskOne 1.0.2 이하(1.0·1.0.1·1.0.2)를 쓰고 계신 분은 이번 한 번만 홈페이지에서 새 버전(1.0.4)을 내려받아 설치해 주세요. 지금 쓰시는 버전에는 업데이트 기능이 들어 있지 않아서 직접 바꿔 주셔야 해요. 1.0.4부터는 새 버전이 나오면 앱이 알아서 알려 드리고, 「업데이트 설치」만 누르시면 바뀌어요. 메뉴의 「업데이트 확인…」으로 직접 확인하실 수도 있어요. 1.0.4부터 결과 화면 아래에 작은 광고 칸이 생겼어요. 기능은 지금처럼 모두 무료예요.

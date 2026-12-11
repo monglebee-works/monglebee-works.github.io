@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "play",
+      "title": "몽글비 놀이터",
+      "text": "심리테스트·웹 장난감이 가득한 곳, 놀러 오세요",
+      "title_en": "Monglebee Playground",
+      "text_en": "Psychology tests and web toys. Come play",
+      "url": "https://monglebee-works.github.io/play/"
+    },
+    {
+      "id": "hankan",
+      "title": "한칸 문방구",
+      "text": "아이패드로 한글 손글씨를 연습하는 앱",
+      "title_en": "Hankan Stationery",
+      "text_en": "An iPad app for practicing Korean handwriting",
+      "url": "https://monglebee-works.github.io/hankan/"
+    },
+    {
+      "id": "coffee",
+      "title": "커피 한 잔 사 주기",
+      "text": "DiskOne이 도움이 됐다면 만든 사람에게 커피 한 잔을",
+      "title_en": "Buy me a coffee",
+      "text_en": "If DiskOne helped you, buy its maker a coffee",
+      "url": "https://monglebee-works.github.io/diskone/help/#support",
+      "url_en": "https://www.buymeacoffee.com/monglebee"
+    }
+  ]
+}

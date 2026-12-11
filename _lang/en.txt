@@ -569,7 +569,7 @@ Support and refunds
 If DiskOne says “fake capacity” or “slow connection”
 
 ## diskone/help.007
-<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.2/DiskOne-1.0.2.dmg">Download for Mac (1.0.2)</a>
+<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">Download for Mac (1.0.4)</a>
 
 ## diskone/help.008
 Mac only (macOS 14 or later) · Not available for iPhone or iPad
@@ -677,7 +677,7 @@ Apple silicon & Intel
 Check your external SSD's remaining life and real speed, plus your Mac's ports and charger power, in one app. Every feature is free when you download it from this site.
 
 ## diskone.005
-Download for Mac (1.0.2)
+Download for Mac (1.0.4)
 
 ## diskone.006
 DiskOne Help (Korean)
@@ -3384,3 +3384,6 @@ Works in your browser
 ## briefing.menu
 <a href="/briefing/" data-sec="briefing">Briefing (Korean)</a>
 
+
+## diskone/help.040
+If you use DiskOne 1.0.2 or earlier (1.0, 1.0.1 or 1.0.2), please download the new version (1.0.4) from this website and install it, just this once. The version you have now does not include the update feature, so it has to be replaced by hand. From 1.0.4 on, the app tells you by itself when a new version is out, and you only need to click "Install Update". You can also check yourself with "Check for Updates…" in the menu. Starting with 1.0.4, a small ad slot appears below the result screen. All features stay free, just as they are now.
