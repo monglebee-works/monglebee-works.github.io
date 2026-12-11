@@ -3343,3 +3343,9 @@ https://support.apple.com/ko-kr/102888
 
 ## briefing.navlabel
 몽글브리핑 이동
+
+## coffee.btn
+커피 한 잔 사 주기
+
+## coffee.note
+카카오페이로 열립니다. 후원은 자유이며 돌려드리지 않습니다.
