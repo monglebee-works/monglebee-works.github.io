@@ -651,3 +651,9 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .rv-text { white-space: pre-line; overflow-wrap: anywhere; }
 .rv-empty { margin-bottom: var(--s5); }
 @media (max-width: 899px) { .reviews .rv-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* 디스크원 도움말 후원 큐알: 넓은 화면에서만(휴대폰은 위 단추) */
+.doc .support-qr { display: none; margin: var(--s4) 0 var(--s3); }
+.doc .support-qr img { display: block; border: var(--line); border-radius: var(--radius); background: #fff; }
+.doc .support-qr figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
+@media (min-width: 768px) { .doc .support-qr { display: block; } }
