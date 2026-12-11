@@ -3464,7 +3464,7 @@ If you can’t find the files with the steps above, don’t delete items inside 
 4. Check disk health with DiskOne
 
 ## diskone/help/system-data.026
-While you’re tidying up, you can also look at the condition of your drive. <a href="/diskone/">DiskOne</a> is a disk checking app for Mac. It shows the remaining life and power-on time the disk reports, its real speed, and whether its capacity is real.
+While you’re tidying up, you can also look at the condition of your drive. <a href="/diskone/">DiskOne</a> is a disk checking app for Mac. It shows the remaining life and power-on time the disk reports, and its real speed.
 
 ## diskone/help/system-data.027
 DiskOne can’t show folder sizes or delete files. For tidying files, follow Apple’s guide above.
