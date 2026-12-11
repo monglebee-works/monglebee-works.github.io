@@ -641,7 +641,7 @@ ko_KR
 디스크원은 지금 무료로 쓸 수 있어요. 그냥 응원하고 싶다면 아래 후원으로 마음을 전해 주세요. 후원해도 받는 기능이 달라지지는 않아요.
 
 ## diskone/help.031
-<a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">커피 한 잔으로 응원하기(Buy Me a Coffee)</a>
+<a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 사 주기</a>
 
 ## diskone/help.032
 <a class="kakao" href="https://pf.kakao.com/_hxeaeX/chat" target="_blank" rel="noopener">카카오톡 문의</a>
@@ -1340,7 +1340,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 네이버 블로그
 
 ## home.043
-커피 한 잔 후원
+커피 한 잔 사 주기
 
 ## home.044
 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만드는 곳. 디스크원(DiskOne)은 맥 SSD·외장 디스크 속도와 수명을 재고, 한칸 문방구(베타)는 아이패드 한글 손글씨 연습 앱이에요.
@@ -3348,4 +3348,7 @@ https://support.apple.com/ko-kr/102888
 커피 한 잔 사 주기
 
 ## coffee.note
-카카오페이로 열립니다. 후원은 자유이며 돌려드리지 않습니다.
+휴대폰에서 누르면 카카오페이로 열려요. 후원은 자유이며 돌려드리지 않습니다.
+
+## home.043a
+href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener"

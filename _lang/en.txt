@@ -3383,3 +3383,6 @@ Works in your browser
 
 ## briefing.menu
 <a href="/briefing/" data-sec="briefing">Briefing (Korean)</a>
+
+## home.043a
+href="https://buymeacoffee.com/monglebee"
