@@ -109,7 +109,7 @@ for (const lang of ['ko', 'en']) {
     const okK = sdk && kk && kk.objectType === 'feed' && kk.content.title === (en ? 'A handwritten year-end card has arrived' : '손으로 쓴 연말 카드가 도착했어요') && kk.buttons.length === 2
       && kk.buttons[0].link.webUrl.includes('/play/handwriting-card/?rec=invite') && kk.content.link.webUrl === `https://monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;
     check(L('카톡 공유 단추(진짜 SDK, 가로챔)'), !!okK, JSON.stringify(kk ? { t: kk.content.title, b: kk.buttons.map(x => x.title).join('|'), link: kk.content.link.webUrl } : null));
-    const ch = await page.evaluate(() => { const b = document.querySelector('.mg-kakao-btn'), c = b.nextElementSibling, a = c && c.querySelector('a'); return !!(c && c.classList.contains('mg-ch') && a && a.href === 'https://pf.kakao.com/_hxeaeX' && a.target === '_blank'); });
+    const ch = await page.evaluate(() => { const b = document.querySelector('.mg-kakao-btn'), c = b.nextElementSibling, a = c && c.querySelector('a'); return !!(c && c.classList.contains('mg-ch') && a && a.href === 'https://pf.kakao.com/_fnmxmX' && a.target === '_blank'); });
     check(L('노란 단추 아래 카톡 채널 안내 줄'), ch);
     // 다른 장난감 3개·다시 하기
     const rec = await page.evaluate(() => document.querySelectorAll('.mgshare .mgs-others a').length);

@@ -83,7 +83,7 @@ Monglebee
 Contact
 
 ## common.024
-<a href="https://pf.kakao.com/_hxeaeX/chat">KakaoTalk channel</a>
+<a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk channel</a>
 
 ## common.025
 <a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a>
@@ -128,7 +128,7 @@ Main menu (collapsed)
 <a href="/shop/" data-sec="shop">Shop</a>
 
 ## common.038
-<a class="menu-kakao" href="https://pf.kakao.com/_hxeaeX/chat">Contact</a>
+<a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a>
 
 ## 404.001
 Page not found | Monglebee Works
@@ -590,7 +590,7 @@ Ask the seller for a refund or exchange right away. A screenshot of DiskOne help
 Next time, buy from a clearly identified seller and choose a product with the maker's genuine-product label.
 
 ## diskone/help.014
-Still stuck? <a href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a> or visit <a href="/diskone/support.html">Support</a>
+Still stuck? <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a> or visit <a href="/diskone/support.html">Support</a>
 
 ## diskone/help.015
 If it says slow connection
@@ -644,7 +644,7 @@ DiskOne is free to use right now. If you'd simply like to cheer us on, you can s
 <a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Cheer us on with a coffee (Buy Me a Coffee)</a>
 
 ## diskone/help.032
-<a class="kakao" href="https://pf.kakao.com/_hxeaeX/chat" target="_blank" rel="noopener">Ask on KakaoTalk</a>
+<a class="kakao" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">Ask on KakaoTalk</a>
 
 ## diskone/help.033
 Privacy Policy
@@ -1064,7 +1064,7 @@ Need help?
 <a href="/hankan/terms.html">Terms of Use</a>
 
 ## hankan.047
-<a href="https://pf.kakao.com/_hxeaeX/chat">Ask on KakaoTalk</a>
+<a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
 Hankan is an iPad app whose own scoring engine and AI point out what to fix in your Hangul handwriting. Beta testers wanted now.
