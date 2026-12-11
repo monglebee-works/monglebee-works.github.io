@@ -256,7 +256,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     year: { ko: { app: '연말 손글씨 카드', shareTitle: '손으로 쓴 연말 카드가 도착했어요' }, en: { app: 'Handwritten Year-End Card', shareTitle: 'A handwritten year-end card has arrived' } },
     newyear: {
       ko: { app: '새해 다짐 한 줄', shareTitle: '손으로 쓴 새해 다짐이 도착했어요', intro: '2027년에 지키고 싶은 한 가지를 손으로 써 보세요. 다 쓰면 그림으로 저장하거나 카톡으로 보낼 수 있어요.', eg: '예: 「매일 30분 걷기」 「한 달 10만 원 모으기」', hint: '카드 위에 새해 다짐을 한 줄 써 보세요', desc: '2027년에 지키고 싶은 한 가지를 손으로 써서 카드로 저장해요 - 몽글비제작소 놀이터' },
-      en: { app: 'One-Line New Year Resolution', band: 'New Year Resolution', shareTitle: 'A handwritten New Year resolution has arrived', intro: 'Write by hand the one thing you want to keep in 2027. When you are done, save it as a picture or send it on KakaoTalk.', eg: 'e.g. “Walk 30 minutes a day” “Save ₩100,000 a month”', hint: 'Write one line for your New Year resolution', desc: 'Write the one thing you want to keep in 2027 by hand and save it as a card - Monglebee Works Playground' }
+      en: { app: 'One-Line New Year Resolution', band: 'New Year Resolution', shareTitle: 'A handwritten New Year resolution has arrived', intro: 'Write by hand the one thing you want to keep in 2027. When you are done, save it as a picture or send it on KakaoTalk.', eg: 'e.g. “Walk 30 minutes a day” “Save $100 a month”', hint: 'Write one line for your New Year resolution', desc: 'Write the one thing you want to keep in 2027 by hand and save it as a card - Monglebee Works Playground' }
     },
     plain: {
       ko: { app: '손글씨 카드', shareTitle: '손으로 쓴 카드가 도착했어요', intro: '손가락이나 애플 펜슬로 카드에 직접 글을 써 보세요. 다 쓰면 그림으로 저장하거나 카톡으로 보낼 수 있어요.', hint: '카드 위에 손가락이나 펜으로 써 보세요', desc: '손가락이나 펜으로 카드에 직접 글을 쓰고 그림으로 저장해요 - 몽글비제작소 놀이터' },
@@ -277,17 +277,20 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;   // 카드 그림 띠에 찍히는 이 장난감 바로 주소
   // 카드 그림에만 쓰는 색: 사이트 틀 색이 바뀌어도 카드 그림은 그대로이도록 여기서만 정한다(밤 색·연말 색은 카드 그림 안에서만).
   const X = { paper: '#F8F0DA', 'night-2': '#131A35', night: '#22305C', tin: '#CDD5DC', honey: '#E6BD55', pink: '#E290A6', sky: '#A9D0DE', red: '#C8324B', green: '#2F7D5B', pine: '#1F4D3F', blush: '#F6D5DC', snow: '#FFFFFF', xred: '#A4262C', frost: '#F2F6FA', ice: '#9FB6C8', coal: '#23262D', ash: '#8E96A3', bark: '#3A2A26' };
-  const ALL_CARDS = [   // ny: 새해 철에만 나오고 맨 앞에 선다  art: tree 나무·holly 호랑가시·star 별  bg: 바탕색  line: 테두리색  dot: 눈송이색  ink: 이 카드에서 처음 잡히는 펜
-    { k: 'red', ko: '크리스마스 빨강', en: 'Christmas red', bg: 'xred', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
-    { k: 'snow', ko: '흰 눈', en: 'White snow', bg: 'frost', line: 'ice', dot: 'ice', art: 'holly', ink: 'night-2' },
-    { k: 'pine', ko: '소나무 숲', en: 'Pine forest', bg: 'pine', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
+  const ALL_CARDS = [   // only: ny·plain 은 그 철에만 나오고 맨 앞에 선다  xmas: 일반 철엔 뺀다  art: tree 나무·holly 호랑가시·star 별  bg: 바탕색  line: 테두리색  dot: 눈송이색  ink: 이 카드에서 처음 잡히는 펜
+    { k: 'red', xmas: 1, ko: '크리스마스 빨강', en: 'Christmas red', bg: 'xred', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
+    { k: 'snow', xmas: 1, ko: '흰 눈', en: 'White snow', bg: 'frost', line: 'ice', dot: 'ice', art: 'holly', ink: 'night-2' },
+    { k: 'pine', xmas: 1, ko: '소나무 숲', en: 'Pine forest', bg: 'pine', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
     { k: 'blush', ko: '분홍 눈', en: 'Pink snow', bg: 'blush', line: 'pink', dot: 'snow', art: 'star', ink: 'night-2' },
-    { k: 'ice', ko: '얼음 하늘', en: 'Ice sky', bg: 'sky', line: 'night', dot: 'snow', art: 'holly', ink: 'night-2' },
+    { k: 'ice', xmas: 1, ko: '얼음 하늘', en: 'Ice sky', bg: 'sky', line: 'night', dot: 'snow', art: 'holly', ink: 'night-2' },
     { k: 'coal', ko: '석탄 밤', en: 'Coal night', bg: 'coal', line: 'ash', dot: 'snow', art: 'star', ink: 'paper' },
-    { k: 'sunrise', ko: '새해 첫 해', en: 'First sunrise', ny: 1, bg: 'honey', line: 'night-2', dot: 'snow', art: 'star', ink: 'night-2' },
-    { k: 'newnight', ko: '새해 밤하늘', en: 'New Year night', ny: 1, bg: 'night', line: 'honey', dot: 'snow', art: 'star', ink: 'paper' }
+    { k: 'paper', ko: '흰 종이', en: 'White paper', only: 'plain', bg: 'frost', line: 'ice', dot: 'ice', art: 'none', ink: 'night-2' },
+    { k: 'honey', ko: '꿀색 종이', en: 'Honey paper', only: 'plain', bg: 'honey', line: 'night-2', dot: 'snow', art: 'none', ink: 'night-2' },
+    { k: 'sunrise', ko: '새해 첫 해', en: 'First sunrise', only: 'ny', bg: 'honey', line: 'night-2', dot: 'snow', art: 'star', ink: 'night-2' },
+    { k: 'newnight', ko: '새해 밤하늘', en: 'New Year night', only: 'ny', bg: 'night', line: 'honey', dot: 'snow', art: 'star', ink: 'paper' }
   ];
-  const CARDS = mode === 'newyear' ? [...ALL_CARDS.filter(c => c.ny), ...ALL_CARDS.filter(c => !c.ny)] : ALL_CARDS.filter(c => !c.ny);
+  const by = o => ALL_CARDS.filter(c => c.only === o), common = ALL_CARDS.filter(c => !c.only);   // 새해·일반 철 카드와 연말·사철 카드를 갈라 둔다
+  const CARDS = mode === 'newyear' ? [...by('ny'), ...common] : mode === 'plain' ? [...by('plain'), ...common.filter(c => !c.xmas)] : common;   // 1/7부터는 크리스마스 나무·호랑가시 카드를 뺀다
   const PENS = [{ k: 'paper', ko: '크림', en: 'Cream' }, { k: 'night-2', ko: '먹색', en: 'Ink' }, { k: 'red', ko: '빨강', en: 'Red' }, { k: 'green', ko: '초록', en: 'Green' }, { k: 'honey', ko: '꿀색', en: 'Honey' }, { k: 'pink', ko: '분홍', en: 'Pink' }];
   const WIDTHS = [{ w: 8, dot: 6, n: T.thin }, { w: 14, dot: 12, n: T.mid }, { w: 24, dot: 20, n: T.thick }];   // w: 카드 그림(1080 기준) 안 굵기
 
