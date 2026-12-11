@@ -3797,7 +3797,7 @@ Apple’s One-Year Limited Warranty covers replacing a defective battery. If you
 3. Check charger power with DiskOne
 
 ## diskone/help/battery-service.014
-DiskOne doesn’t measure battery performance. <a href="/diskone/">DiskOne</a> can show the power your charger actually delivers and the state of your Mac’s ports, and it offers menu bar alerts and a one-page report.
+DiskOne doesn’t test the battery itself. Its Power screen reads and shows the maximum capacity and cycle count your Mac has recorded. Make the final call in System Settings → Battery. <a href="/diskone/">DiskOne</a> can also show the power your charger actually delivers and the state of your Mac’s ports, and it offers menu bar alerts and a one-page report.
 
 ## diskone/help/battery-service.015
 If you’d like a rough idea of how many more years the battery may last, try the <a href="/diskone/battery-life/">Battery Life Calculator</a> for reference. Its numbers are for reference only. Check the final numbers in System Settings → Battery on your Mac.
@@ -3875,7 +3875,7 @@ Battery and disk
 Enter the cycle count and maximum capacity from System Information in the <a href="/diskone/battery-life/">Battery Life Calculator</a> and it estimates the cycles left. The numbers are for reference only. Check the final numbers in System Settings → Battery on your Mac.
 
 ## diskone/new-mac-first-day.s3q
-<a href="/diskone/">DiskOne</a> shows the remaining life and power-on hours the Mac’s disk has recorded, and its real speed.
+<a href="/diskone/">DiskOne</a> shows the remaining life and power-on hours the Mac’s disk has recorded, and its real speed. You can also see the battery’s maximum capacity and cycle count on DiskOne’s Power screen.
 
 ## diskone/new-mac-first-day.h_end
 If you spot a problem
