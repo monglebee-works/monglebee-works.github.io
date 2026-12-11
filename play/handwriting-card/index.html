@@ -273,7 +273,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     pad: '카드에 글씨를 쓰는 칸: 손가락이나 펜으로 쓰세요', shareTitle: '손으로 쓴 연말 카드가 도착했어요', undo: '마지막 획을 되돌렸어요.', clear: '카드를 지웠어요.', back: '지운 글씨를 되돌렸어요.',
     thin: '얇은 펜', mid: '보통 펜', thick: '굵은 펜'
   };
-  T.title = SE.app; T.app = SE.band || SE.app;   // band: 카드 그림 띠에 한 줄로 들어가게 짧게 T.shareTitle = SE.shareTitle;
+  T.title = SE.app; T.app = SE.band || SE.app; T.shareTitle = SE.shareTitle;   // band: 카드 그림 띠에 한 줄로 들어가게 짧게
   const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;   // 카드 그림 띠에 찍히는 이 장난감 바로 주소
   // 카드 그림에만 쓰는 색: 사이트 틀 색이 바뀌어도 카드 그림은 그대로이도록 여기서만 정한다(밤 색·연말 색은 카드 그림 안에서만).
   const X = { paper: '#F8F0DA', 'night-2': '#131A35', night: '#22305C', tin: '#CDD5DC', honey: '#E6BD55', pink: '#E290A6', sky: '#A9D0DE', red: '#C8324B', green: '#2F7D5B', pine: '#1F4D3F', blush: '#F6D5DC', snow: '#FFFFFF', xred: '#A4262C', frost: '#F2F6FA', ice: '#9FB6C8', coal: '#23262D', ash: '#8E96A3', bark: '#3A2A26' };
@@ -290,7 +290,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     { k: 'newnight', ko: '새해 밤하늘', en: 'New Year night', only: 'ny', bg: 'night', line: 'honey', dot: 'snow', art: 'star', ink: 'paper' }
   ];
   const by = o => ALL_CARDS.filter(c => c.only === o), common = ALL_CARDS.filter(c => !c.only);   // 새해·일반 철 카드와 연말·사철 카드를 갈라 둔다
-  const CARDS = mode === 'newyear' ? [...by('ny'), ...common] : mode === 'plain' ? [...by('plain'), ...common.filter(c => !c.xmas)] : common;   // 1/7부터는 크리스마스 나무·호랑가시 카드를 뺀다
+  const CARDS = mode === 'newyear' ? [...by('ny'), ...by('plain'), ...common.filter(c => !c.xmas)] : mode === 'plain' ? [...by('plain'), ...common.filter(c => !c.xmas)] : common;   // 12/26부터는 크리스마스 나무·호랑가시 카드를 뺀다(새해 철엔 새해 카드+계절 없는 카드)
   const PENS = [{ k: 'paper', ko: '크림', en: 'Cream' }, { k: 'night-2', ko: '먹색', en: 'Ink' }, { k: 'red', ko: '빨강', en: 'Red' }, { k: 'green', ko: '초록', en: 'Green' }, { k: 'honey', ko: '꿀색', en: 'Honey' }, { k: 'pink', ko: '분홍', en: 'Pink' }];
   const WIDTHS = [{ w: 8, dot: 6, n: T.thin }, { w: 14, dot: 12, n: T.mid }, { w: 24, dot: 20, n: T.thick }];   // w: 카드 그림(1080 기준) 안 굵기
 
@@ -447,6 +447,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     $('.title').textContent = SE.app; document.title = SE.app + (en ? ' · Monglebee Playground' : ' · 몽글비 놀이터');
     $('.intro').textContent = SE.intro; $('#hint').textContent = SE.hint;
     if (SE.eg) { const p = document.createElement('span'); p.className = 'eg'; p.textContent = SE.eg; $('.intro').append(p); }
+    const toy = (window.MG_TOYS || []).find(x => x.slug === 'handwriting-card'); if (toy) toy.name[en ? 'en' : 'ko'] = SE.app;   // 카톡 공유 카드 설명줄(장난감 이름)도 철에 맞게
     const crumb = document.querySelector('.crumbs [aria-current]'); if (crumb) crumb.textContent = SE.app;
     const meta = (q, v) => { const m = document.querySelector(q); if (m) m.setAttribute('content', v); };
     meta('meta[property="og:title"]', document.title); meta('meta[property="og:description"]', SE.desc); meta('meta[name="description"]', SE.desc);
