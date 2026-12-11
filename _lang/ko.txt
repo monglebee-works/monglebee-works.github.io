@@ -83,16 +83,19 @@ ko_KR
 연락
 
 ## common.024
-<a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 채널</a>
+<a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a>
 
 ## common.025
 <a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a>
 
 ## common.026
-<a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a>
+<a href="https://monglebeeworks.wordpress.com">WordPress</a>
 
 ## common.027
-<a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 사 주기</a>
+<a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a>
+
+## common.042
+<a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a>
 
 ## common.028
 © 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.
@@ -641,10 +644,7 @@ ko_KR
 디스크원은 지금 무료로 쓸 수 있어요. 그냥 응원하고 싶다면 아래 후원으로 마음을 전해 주세요. 후원해도 받는 기능이 달라지지는 않아요.
 
 ## diskone/help.031
-<a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 사 주기</a>
-
-## diskone/help.032
-<a class="kakao" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 문의</a>
+<a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 문의</a> <a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a> <a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a> <a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a> <a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a>
 
 ## diskone/help.033
 개인정보 처리방침
@@ -1334,7 +1334,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 네이버 블로그
 
 ## home.043
-커피 한 잔 후원
+커피 한 잔 후원 (카카오페이)
 
 ## home.044
 몽글비 제작소(몽글비제작소)는 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만드는 곳. 디스크원(DiskOne)은 맥 SSD·외장 디스크 속도와 수명을 재고, 한칸 문방구(베타)는 아이패드 한글 손글씨 연습 앱이에요.
@@ -2797,6 +2797,12 @@ https://monglebee-works.github.io/test/morning-card/og.png
 ## home.068
 유튜브
 
+## home.069
+WordPress
+
+## home.070
+Buy me a coffee
+
 ## reviews.title
 이용 후기
 
@@ -3460,9 +3466,6 @@ command 키는 혼자 눌러 보세요. ⌘W·⌘Q 같은 조합은 브라우저
 ## briefing.navlabel
 몽글브리핑 이동
 
-## coffee.btn
-커피 한 잔 사 주기
-
 ## coffee.note
 휴대폰에서 누르면 카카오페이로 열려요. 후원은 자유이며 돌려드리지 않습니다.
 
@@ -3474,7 +3477,7 @@ DiskOne 1.0.2 이하(1.0·1.0.1·1.0.2)를 쓰고 계신 분은 이번 한 번�
 휴대폰 카메라로 찍으면 카카오페이가 열려요
 
 ## diskone/help.042
-카카오페이 커피 한 잔 사 주기 큐알 코드
+카카오페이 후원 큐알 코드
 
 ## diskone/help/system-data.001
 맥 저장 공간의 「시스템 데이터」가 클 때 | 몽글비제작소

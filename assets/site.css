@@ -400,7 +400,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 /* 바닥글: 묶음 다섯 개, 간격 넓게 */
 .foot-top { grid-template-columns: minmax(0, 3fr) repeat(4, minmax(0, 2fr)); column-gap: var(--s6); row-gap: var(--s6); }
 .site-foot .foot-sub { margin-top: var(--s5); }
-.site-foot li a { min-height: 36px; }
+.site-foot li a { min-height: 44px; }
 @media (max-width: 1023px) { .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* 길 표시: 홈 / 앱 / 앱 이름 / 지금 문서, 두 줄로 접혀도 간격 유지 */
 .crumbs ol { row-gap: 0; column-gap: var(--s2); line-height: 1.4; }

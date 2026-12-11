@@ -83,16 +83,19 @@ Monglebee
 Contact
 
 ## common.024
-<a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk channel</a>
+<a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a>
 
 ## common.025
-<a href="https://blog.naver.com/monglebeeworks">Naver blog (Korean)</a>
+<a href="https://blog.naver.com/monglebeeworks">Naver Blog</a>
 
 ## common.026
-<a href="https://monglebeeworks.wordpress.com">WordPress blog</a>
+<a href="https://monglebeeworks.wordpress.com">WordPress</a>
 
 ## common.027
-<a href="https://buymeacoffee.com/monglebee">Buy us a coffee</a>
+<a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a>
+
+## common.042
+<a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a>
 
 ## common.028
 © 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
@@ -641,10 +644,7 @@ If DiskOne helped you
 DiskOne is free to use right now. If you'd simply like to cheer us on, you can send support below. Supporting doesn't change which features you get.
 
 ## diskone/help.031
-<a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Cheer us on with a coffee (Buy Me a Coffee)</a>
-
-## diskone/help.032
-<a class="kakao" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">Ask on KakaoTalk</a>
+<a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a> <a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">Naver Blog</a> <a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a> <a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a> <a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a>
 
 ## diskone/help.033
 Privacy Policy
@@ -1343,13 +1343,13 @@ Questions? Ask on KakaoTalk
 App questions, bug reports and academy system enquiries all go to our KakaoTalk channel, “<span lang="ko">몽글비 제작소</span>” (Monglebee Works).
 
 ## home.041
-Ask on KakaoTalk
+KakaoTalk
 
 ## home.042
-Naver blog (Korean)
+Naver Blog
 
 ## home.043
-Buy us a coffee
+Buy a coffee (KakaoPay)
 
 ## home.044
 Free personality tests, text translators and web toys, plus Mac and iPad apps. DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
@@ -2843,6 +2843,12 @@ Try it now
 
 ## home.068
 YouTube
+
+## home.069
+WordPress
+
+## home.070
+Buy me a coffee
 
 ## reviews.title
 User reviews
