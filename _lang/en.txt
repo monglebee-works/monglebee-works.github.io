@@ -706,12 +706,6 @@ Real speed
 ## diskone.014
 Measures write and read speed against the official spec and your connection's limit.
 
-## diskone.015
-Fake-capacity check
-
-## diskone.016
-Does it really store what the label says? Your files stay untouched.
-
 ## diskone.017
 Ports and charger power
 
