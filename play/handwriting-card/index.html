@@ -29,6 +29,7 @@ body.toy-page .fun{border:0;padding:0;margin:0;color:var(--ink-soft)}
 .fun strong{display:block;color:var(--ink);font:400 16px/1.5 var(--font-body)}
 .fun span{display:block;font-size:14px;line-height:1.6;color:var(--ink-soft)}
 .lbl{margin:0;font-size:14px;color:var(--ink-soft)}
+body.toy-page .intro .eg{display:block;margin-top:var(--gap-s);color:var(--ink)}
 .picker{display:flex;flex-direction:column;gap:var(--gap-s)}
 .chips,.pens,.tool-row{display:flex;flex-wrap:wrap;gap:var(--gap-s);align-items:center}
 .chip,.pen{width:48px;height:48px;padding:0;border:1px solid var(--hair);cursor:pointer;touch-action:manipulation;position:relative}
@@ -240,6 +241,29 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   'use strict';
   const en = location.pathname.startsWith('/en/');                  // 언어는 주소로만 정한다
   const W = 1080, H = 1350, BAND = 150, PH = H - BAND;               // 카드 그림 크기(1080x1350), 아래 제작소 띠 높이, 쓰는 칸 높이. 띠는 쓰는 칸 밖이라 획이 닿지 않는다
+  // ---- 철 바꾸기: 날짜 판단은 이 SEASON 한 곳만 고친다(한국 시각 기준). 주소 뒤 ?date=2026-12-26 으로 미리 볼 수 있다 ----
+  // newYearFrom~newYearTo(양 끝 포함) = 「새해 다짐 한 줄」. 그 전 = 연말 카드(예전 그대로), 그 뒤 = 일반 「손글씨 카드」.
+  // shortcut: 1/7 뒤엔 다음 해 12월에도 일반 카드 그대로, 다음 연말엔 여기 날짜만 새로 적는다.
+  const SEASON = { tz: 'Asia/Seoul', newYearFrom: '2026-12-26', newYearTo: '2027-01-06', param: 'date' };
+  const today = () => {
+    const q = new URLSearchParams(location.search).get(SEASON.param);
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: SEASON.tz }); } catch { return new Date().toISOString().slice(0, 10); }
+  };
+  const d0 = today(), mode = d0 < SEASON.newYearFrom ? 'year' : d0 <= SEASON.newYearTo ? 'newyear' : 'plain';
+  // 철마다 바뀌는 글(한·영). year 는 예전 글 그대로. 새 철을 더하려면 여기 한 덩어리만 더한다.
+  const SEASONS = {
+    year: { ko: { app: '연말 손글씨 카드', shareTitle: '손으로 쓴 연말 카드가 도착했어요' }, en: { app: 'Handwritten Year-End Card', shareTitle: 'A handwritten year-end card has arrived' } },
+    newyear: {
+      ko: { app: '새해 다짐 한 줄', shareTitle: '손으로 쓴 새해 다짐이 도착했어요', intro: '2027년에 지키고 싶은 한 가지를 손으로 써 보세요. 다 쓰면 그림으로 저장하거나 카톡으로 보낼 수 있어요.', eg: '예: 「매일 30분 걷기」 「한 달 10만 원 모으기」', hint: '카드 위에 새해 다짐을 한 줄 써 보세요', desc: '2027년에 지키고 싶은 한 가지를 손으로 써서 카드로 저장해요 - 몽글비제작소 놀이터' },
+      en: { app: 'One-Line New Year Resolution', band: 'New Year Resolution', shareTitle: 'A handwritten New Year resolution has arrived', intro: 'Write by hand the one thing you want to keep in 2027. When you are done, save it as a picture or send it on KakaoTalk.', eg: 'e.g. “Walk 30 minutes a day” “Save ₩100,000 a month”', hint: 'Write one line for your New Year resolution', desc: 'Write the one thing you want to keep in 2027 by hand and save it as a card - Monglebee Works Playground' }
+    },
+    plain: {
+      ko: { app: '손글씨 카드', shareTitle: '손으로 쓴 카드가 도착했어요', intro: '손가락이나 애플 펜슬로 카드에 직접 글을 써 보세요. 다 쓰면 그림으로 저장하거나 카톡으로 보낼 수 있어요.', hint: '카드 위에 손가락이나 펜으로 써 보세요', desc: '손가락이나 펜으로 카드에 직접 글을 쓰고 그림으로 저장해요 - 몽글비제작소 놀이터' },
+      en: { app: 'Handwritten Card', shareTitle: 'A handwritten card has arrived', intro: 'Write on the card with a finger or an Apple Pencil. When you are done, save it as a picture or send it on KakaoTalk.', hint: 'Write on the card with a finger or a pen', desc: 'Write on a card by hand with a finger or a pen and save it as a picture - Monglebee Works Playground' }
+    }
+  };
+  const SE = SEASONS[mode][en ? 'en' : 'ko'];
   const T = en ? {
     title: 'Handwritten Year-End Card', app: 'Handwritten Year-End Card', mark: 'Written by hand', works: 'Monglebee Works',
     pad: 'Card writing area: write with a finger or a pen', shareTitle: 'A handwritten year-end card has arrived', undo: 'Undid the last stroke.', clear: 'Cleared the card.', back: 'Brought your writing back.',
@@ -249,17 +273,21 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     pad: '카드에 글씨를 쓰는 칸: 손가락이나 펜으로 쓰세요', shareTitle: '손으로 쓴 연말 카드가 도착했어요', undo: '마지막 획을 되돌렸어요.', clear: '카드를 지웠어요.', back: '지운 글씨를 되돌렸어요.',
     thin: '얇은 펜', mid: '보통 펜', thick: '굵은 펜'
   };
+  T.title = SE.app; T.app = SE.band || SE.app;   // band: 카드 그림 띠에 한 줄로 들어가게 짧게 T.shareTitle = SE.shareTitle;
   const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;   // 카드 그림 띠에 찍히는 이 장난감 바로 주소
   // 카드 그림에만 쓰는 색: 사이트 틀 색이 바뀌어도 카드 그림은 그대로이도록 여기서만 정한다(밤 색·연말 색은 카드 그림 안에서만).
   const X = { paper: '#F8F0DA', 'night-2': '#131A35', night: '#22305C', tin: '#CDD5DC', honey: '#E6BD55', pink: '#E290A6', sky: '#A9D0DE', red: '#C8324B', green: '#2F7D5B', pine: '#1F4D3F', blush: '#F6D5DC', snow: '#FFFFFF', xred: '#A4262C', frost: '#F2F6FA', ice: '#9FB6C8', coal: '#23262D', ash: '#8E96A3', bark: '#3A2A26' };
-  const CARDS = [   // art: tree 나무·holly 호랑가시·star 별  bg: 바탕색  line: 테두리색  dot: 눈송이색  ink: 이 카드에서 처음 잡히는 펜
+  const ALL_CARDS = [   // ny: 새해 철에만 나오고 맨 앞에 선다  art: tree 나무·holly 호랑가시·star 별  bg: 바탕색  line: 테두리색  dot: 눈송이색  ink: 이 카드에서 처음 잡히는 펜
     { k: 'red', ko: '크리스마스 빨강', en: 'Christmas red', bg: 'xred', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
     { k: 'snow', ko: '흰 눈', en: 'White snow', bg: 'frost', line: 'ice', dot: 'ice', art: 'holly', ink: 'night-2' },
     { k: 'pine', ko: '소나무 숲', en: 'Pine forest', bg: 'pine', line: 'snow', dot: 'snow', art: 'tree', ink: 'paper' },
     { k: 'blush', ko: '분홍 눈', en: 'Pink snow', bg: 'blush', line: 'pink', dot: 'snow', art: 'star', ink: 'night-2' },
     { k: 'ice', ko: '얼음 하늘', en: 'Ice sky', bg: 'sky', line: 'night', dot: 'snow', art: 'holly', ink: 'night-2' },
-    { k: 'coal', ko: '석탄 밤', en: 'Coal night', bg: 'coal', line: 'ash', dot: 'snow', art: 'star', ink: 'paper' }
+    { k: 'coal', ko: '석탄 밤', en: 'Coal night', bg: 'coal', line: 'ash', dot: 'snow', art: 'star', ink: 'paper' },
+    { k: 'sunrise', ko: '새해 첫 해', en: 'First sunrise', ny: 1, bg: 'honey', line: 'night-2', dot: 'snow', art: 'star', ink: 'night-2' },
+    { k: 'newnight', ko: '새해 밤하늘', en: 'New Year night', ny: 1, bg: 'night', line: 'honey', dot: 'snow', art: 'star', ink: 'paper' }
   ];
+  const CARDS = mode === 'newyear' ? [...ALL_CARDS.filter(c => c.ny), ...ALL_CARDS.filter(c => !c.ny)] : ALL_CARDS.filter(c => !c.ny);
   const PENS = [{ k: 'paper', ko: '크림', en: 'Cream' }, { k: 'night-2', ko: '먹색', en: 'Ink' }, { k: 'red', ko: '빨강', en: 'Red' }, { k: 'green', ko: '초록', en: 'Green' }, { k: 'honey', ko: '꿀색', en: 'Honey' }, { k: 'pink', ko: '분홍', en: 'Pink' }];
   const WIDTHS = [{ w: 8, dot: 6, n: T.thin }, { w: 14, dot: 12, n: T.mid }, { w: 24, dot: 20, n: T.thick }];   // w: 카드 그림(1080 기준) 안 굵기
 
@@ -412,6 +440,15 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   document.documentElement.lang = en ? 'en' : 'ko';
   if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
   pad.setAttribute('aria-label', T.pad);
+  if (mode !== 'year') {   // 철 글 덮어쓰기(year 는 화면에 이미 있는 글 그대로)
+    $('.title').textContent = SE.app; document.title = SE.app + (en ? ' · Monglebee Playground' : ' · 몽글비 놀이터');
+    $('.intro').textContent = SE.intro; $('#hint').textContent = SE.hint;
+    if (SE.eg) { const p = document.createElement('span'); p.className = 'eg'; p.textContent = SE.eg; $('.intro').append(p); }
+    const crumb = document.querySelector('.crumbs [aria-current]'); if (crumb) crumb.textContent = SE.app;
+    const meta = (q, v) => { const m = document.querySelector(q); if (m) m.setAttribute('content', v); };
+    meta('meta[property="og:title"]', document.title); meta('meta[property="og:description"]', SE.desc); meta('meta[name="description"]', SE.desc);
+  }
+  if (location.search) document.querySelectorAll('.lang-pick a').forEach(a => { a.href += location.search; });   // 언어를 바꿔도 미리보기 날짜 유지
   wrap.style.aspectRatio = `${W} / ${PH}`; bandC.style.aspectRatio = `${W} / ${BAND}`;
   new ResizeObserver(draw).observe(wrap);
   draw(); state();
