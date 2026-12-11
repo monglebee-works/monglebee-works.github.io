@@ -685,15 +685,6 @@ DiskOne Help (Korean)
 ## diskone.007
 The installer is notarized by Apple. Not available for iPhone or iPad.
 
-## diskone.appline
-To check it automatically every day, try the DiskOne app.
-
-## diskone.appline_battery
-To see your MacBook's exact battery capacity and cycle count, try the DiskOne app.
-
-## diskone.applink
-Download the website version (free)
-
 ## diskone.appstore
 Get it on the App Store
 
@@ -2498,7 +2489,7 @@ TBW is the total amount of data the maker warrants you can write (in TB). We tre
 For the exact value, measure it with DiskOne
 
 ## diskone/ssd-life.ctap
-This is only an estimate. DiskOne shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only). Every feature is free when you download it from this website.
+This is only an estimate, so to check it automatically every day, try the DiskOne app. It shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only). Every feature is free when you download it from this website.
 
 ## diskone/ssd-life.srch
 Sources
@@ -3041,7 +3032,7 @@ Apple says a battery is designed to retain up to 80% of its original charge capa
 For the exact values, check with DiskOne
 
 ## diskone/battery-life.ctap
-This is only an estimate. DiskOne shows your MacBook's battery maximum capacity and cycle count. Every feature is free when you download it from this website.
+This is only an estimate, so to see your MacBook's exact battery capacity and cycle count, try the DiskOne app. It shows your MacBook's battery maximum capacity and cycle count. Every feature is free when you download it from this website.
 
 ## diskone/battery-life.srch
 Sources

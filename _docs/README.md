@@ -22,4 +22,4 @@
 
 ## 디스크원 결과 아래 앱 연결 한 줄
 
-수명·배터리 결과 아래 디스크원 앱 한 줄(SSD는 「매일 자동으로 보려면」, 배터리는 「최대 용량과 사이클을 정확히 보려면」)은 이미 켜져 있고, 앱스토어 단추만 숨겨 두었다. 심사 통과 날 `_src/diskone/appstore.json` 의 `url` 에 앱스토어 주소 한 줄만 넣고 `python3 _build/build.py` 를 돌리면 두 쪽(한·영, 불량화소 검사는 앱에 없어 뺌)에 「앱스토어에서 받기」가 켜진다. 글은 `_lang/*.txt` 의 `diskone.appline`·`appline_battery`·`applink`·`appstore`.
+수명·배터리 쪽 「맥용 내려받기」 카드 하나만 둔다(결과 아래 따로 앱 줄은 없음). 카드 첫 문장은 `_lang/*.txt` 의 `diskone/ssd-life.ctap`·`diskone/battery-life.ctap`. 앱스토어 단추는 숨겨 두었다가, 심사 통과 날 `_src/diskone/appstore.json` 의 `url` 에 앱스토어 주소 한 줄만 넣고 `python3 _build/build.py` 를 돌리면 카드 안 내려받기 단추 옆에 「앱스토어에서 받기」(`diskone.appstore`)가 켜진다.
