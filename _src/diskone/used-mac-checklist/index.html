@@ -56,7 +56,30 @@
         <ul>
           <li><label><input type="checkbox"><span>{{diskone/used-mac-checklist.b1}}</span></label></li>
           <li><label><input type="checkbox"><span>{{diskone/used-mac-checklist.b2}}</span></label> <a class="ref" href="/diskone/dead-pixel/" data-print="{{diskone/used-mac-checklist.pxurl}}">{{diskone/used-mac-checklist.pxlink}}</a></li>
-          <li><label><input type="checkbox"><span>{{diskone/used-mac-checklist.b3}}</span></label></li>
+          <li><label><input type="checkbox"><span>{{diskone/used-mac-checklist.b3}}</span></label>
+            <div class="ck-test" id="ck-test" data-l="{{diskone/used-mac-checklist.ktL}}" data-r="{{diskone/used-mac-checklist.ktR}}" data-space="{{diskone/used-mac-checklist.ktSpace}}" data-count="{{diskone/used-mac-checklist.ktCount}}" data-ok="{{diskone/used-mac-checklist.ktOk}}" data-left="{{diskone/used-mac-checklist.ktLeft}}">
+              <h4>{{diskone/used-mac-checklist.ktTitle}}</h4>
+              <p class="ck-phone note">{{diskone/used-mac-checklist.ktPhone}}</p>
+              <div class="ck-test-body" hidden>
+                <p class="note">{{diskone/used-mac-checklist.ktIntro}}</p>
+                <div class="ck-kb-bar">
+                  <button class="btn ck-small" type="button" id="kb-start">{{diskone/used-mac-checklist.ktStart}}</button>
+                  <button class="btn ck-small" type="button" id="kb-done" hidden>{{diskone/used-mac-checklist.ktDone}}</button>
+                  <button class="btn ck-small" type="button" id="kb-again" hidden>{{diskone/used-mac-checklist.ktAgain}}</button>
+                  <span class="ck-count" id="kb-count" role="status"></span>
+                </div>
+                <div class="ck-kb" data-impeccable-ignore="nested-cards" id="kb" tabindex="-1" aria-hidden="true"></div>
+                <div class="ck-kb-result" id="kb-result" role="status"></div>
+                <p class="note">{{diskone/used-mac-checklist.ktNote}}</p>
+                <p class="note">{{diskone/used-mac-checklist.ktOpt}}</p>
+                <h4>{{diskone/used-mac-checklist.ktTpH}}</h4>
+                <div class="ck-pad" data-impeccable-ignore="nested-cards" id="tp-pad" aria-label="{{diskone/used-mac-checklist.ktPad}}"><span>{{diskone/used-mac-checklist.ktPad}}</span></div>
+                <ul class="ck-tp" id="tp-list">
+                  <li data-tp="click">{{diskone/used-mac-checklist.ktTp1}}</li><li data-tp="scroll">{{diskone/used-mac-checklist.ktTp2}}</li><li data-tp="zoom">{{diskone/used-mac-checklist.ktTp3}}</li>
+                </ul>
+                <p class="note">{{diskone/used-mac-checklist.ktTpNote}}</p>
+              </div>
+            </div></li>
           <li><label><input type="checkbox"><span>{{diskone/used-mac-checklist.b4}}</span></label></li>
         </ul></section>
       <section class="ck-sec"><h3>{{diskone/used-mac-checklist.sec3}}</h3>
@@ -153,5 +176,6 @@
 </main>
 <!--#footer--><!--/footer-->
 <script src="/assets/used-mac-checklist.js" defer></script>
+<script src="/assets/used-mac-keytest.js" defer></script>
 </body>
 </html>

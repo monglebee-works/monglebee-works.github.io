@@ -3364,6 +3364,66 @@ https://support.apple.com/ko-kr/102773
 ## diskone/used-mac-checklist.sellsn
 위 순서는 이 애플 문서(2026년 9월 19일 게시)를 따랐어요. 화면 이름과 단계는 macOS 버전마다 달라질 수 있으니 지우기 전에 문서를 한 번 열어 보세요.
 
+## diskone/used-mac-checklist.ktTitle
+키보드·트랙패드 바로 눌러 보기
+
+## diskone/used-mac-checklist.ktPhone
+이 칸은 키보드와 트랙패드가 있는 맥에서 쓰는 칸이에요. 맥에서 열어 주세요.
+
+## diskone/used-mac-checklist.ktIntro
+「눌러 보기 시작」을 누른 뒤 키를 하나씩 눌러 보세요. 눌린 키는 초록색으로 바뀌어요. 잘 되는지 판정은 직접 하세요.
+
+## diskone/used-mac-checklist.ktStart
+눌러 보기 시작
+
+## diskone/used-mac-checklist.ktDone
+다 눌렀어요
+
+## diskone/used-mac-checklist.ktAgain
+다시 하기
+
+## diskone/used-mac-checklist.ktCount
+눌린 키 {n} / {m}
+
+## diskone/used-mac-checklist.ktOk
+눌러 볼 키가 모두 초록으로 바뀌었어요.
+
+## diskone/used-mac-checklist.ktLeft
+안 바뀐 키가 있어요. 판매자에게 이 키를 물어보세요:
+
+## diskone/used-mac-checklist.ktNote
+command 키는 혼자 눌러 보세요. ⌘W·⌘Q 같은 조합은 브라우저가 먼저 가져가서 이 페이지가 막을 수 없어요(⌘W는 닫기 전에 한 번 물어보게 해 뒀어요). 마우스로 「다 눌렀어요」를 누르거나 esc 키를 빠르게 두 번 누르면 끝나요.
+
+## diskone/used-mac-checklist.ktOpt
+흐린 키(fn, F1~F12)는 눌리면 초록이 되지만, fn 키는 브라우저가 받지 못하고 F1~F12는 fn과 같이 눌러야 해서 남은 키 목록에는 넣지 않아요.
+
+## diskone/used-mac-checklist.ktTpH
+트랙패드
+
+## diskone/used-mac-checklist.ktPad
+여기 위에서 클릭하고, 두 손가락으로 위아래로 밀고, 두 손가락을 벌려 보세요
+
+## diskone/used-mac-checklist.ktTp1
+클릭
+
+## diskone/used-mac-checklist.ktTp2
+두 손가락 스크롤
+
+## diskone/used-mac-checklist.ktTp3
+확대(두 손가락 벌리기)
+
+## diskone/used-mac-checklist.ktTpNote
+칸이 채워지면 맥이 그 동작을 보냈다는 뜻이에요. 마우스 휠도 스크롤 칸을 채우니, 손에 걸리는 느낌이 괜찮은지는 직접 판단하세요. 채워지지 않는 동작은 판매자에게 물어보세요.
+
+## diskone/used-mac-checklist.ktL
+왼쪽
+
+## diskone/used-mac-checklist.ktR
+오른쪽
+
+## diskone/used-mac-checklist.ktSpace
+스페이스
+
 ## diskone.pixlink
 <a href="/diskone/dead-pixel/">화면에 죽은 점이 있을까? 화면 불량화소 검사</a>
 

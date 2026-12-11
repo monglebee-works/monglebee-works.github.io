@@ -3417,6 +3417,66 @@ https://support.apple.com/en-us/102773
 ## diskone/used-mac-checklist.sellsn
 These steps follow this Apple page (published September 19, 2026). Screen names and steps can change between macOS versions, so open the page once before you erase.
 
+## diskone/used-mac-checklist.ktTitle
+Try the keyboard and trackpad right here
+
+## diskone/used-mac-checklist.ktPhone
+This box is for a Mac with a keyboard and trackpad. Please open this page on a Mac.
+
+## diskone/used-mac-checklist.ktIntro
+Press “Start pressing keys”, then press each key once. A pressed key turns green. You decide whether they work.
+
+## diskone/used-mac-checklist.ktStart
+Start pressing keys
+
+## diskone/used-mac-checklist.ktDone
+I pressed them all
+
+## diskone/used-mac-checklist.ktAgain
+Start over
+
+## diskone/used-mac-checklist.ktCount
+Keys pressed {n} / {m}
+
+## diskone/used-mac-checklist.ktOk
+Every key to try has turned green.
+
+## diskone/used-mac-checklist.ktLeft
+Some keys did not change. Ask the seller about these keys:
+
+## diskone/used-mac-checklist.ktNote
+Press the command key on its own. Combinations such as ⌘W or ⌘Q are taken by the browser first and this page cannot block them (⌘W asks before it closes). Click “I pressed them all”, or press esc twice quickly, to finish.
+
+## diskone/used-mac-checklist.ktOpt
+The faded keys (fn, F1–F12) turn green when pressed, but the browser cannot receive the fn key and F1–F12 need fn held down, so they are not in the list of remaining keys.
+
+## diskone/used-mac-checklist.ktTpH
+Trackpad
+
+## diskone/used-mac-checklist.ktPad
+On this box, click, slide two fingers up and down, and spread two fingers apart
+
+## diskone/used-mac-checklist.ktTp1
+Click
+
+## diskone/used-mac-checklist.ktTp2
+Two-finger scroll
+
+## diskone/used-mac-checklist.ktTp3
+Zoom (spread two fingers)
+
+## diskone/used-mac-checklist.ktTpNote
+A filled box means the Mac sent that action. A mouse wheel also fills the scroll box, so judge by feel whether it works well. Ask the seller about any action that stays empty.
+
+## diskone/used-mac-checklist.ktL
+left
+
+## diskone/used-mac-checklist.ktR
+right
+
+## diskone/used-mac-checklist.ktSpace
+space
+
 ## diskone.pixlink
 <a href="/diskone/dead-pixel/">Any dead pixels on your screen? Try the screen test</a>
 

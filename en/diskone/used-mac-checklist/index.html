@@ -98,7 +98,30 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
         <ul>
           <li><label><input type="checkbox"><span>No dents, bends or gaps</span></label></li>
           <li><label><input type="checkbox"><span>I went through all six solid colors and saw no dots or stains</span></label> <a class="ref" href="/en/diskone/dead-pixel/" data-print="monglebee-works.github.io/en/diskone/dead-pixel/">Screen dead pixel test</a></li>
-          <li><label><input type="checkbox"><span>Every key and the trackpad work</span></label></li>
+          <li><label><input type="checkbox"><span>Every key and the trackpad work</span></label>
+            <div class="ck-test" id="ck-test" data-l="left" data-r="right" data-space="space" data-count="Keys pressed {n} / {m}" data-ok="Every key to try has turned green." data-left="Some keys did not change. Ask the seller about these keys:">
+              <h4>Try the keyboard and trackpad right here</h4>
+              <p class="ck-phone note">This box is for a Mac with a keyboard and trackpad. Please open this page on a Mac.</p>
+              <div class="ck-test-body" hidden>
+                <p class="note">Press “Start pressing keys”, then press each key once. A pressed key turns green. You decide whether they work.</p>
+                <div class="ck-kb-bar">
+                  <button class="btn ck-small" type="button" id="kb-start">Start pressing keys</button>
+                  <button class="btn ck-small" type="button" id="kb-done" hidden>I pressed them all</button>
+                  <button class="btn ck-small" type="button" id="kb-again" hidden>Start over</button>
+                  <span class="ck-count" id="kb-count" role="status"></span>
+                </div>
+                <div class="ck-kb" data-impeccable-ignore="nested-cards" id="kb" tabindex="-1" aria-hidden="true"></div>
+                <div class="ck-kb-result" id="kb-result" role="status"></div>
+                <p class="note">Press the command key on its own. Combinations such as ⌘W or ⌘Q are taken by the browser first and this page cannot block them (⌘W asks before it closes). Click “I pressed them all”, or press esc twice quickly, to finish.</p>
+                <p class="note">The faded keys (fn, F1–F12) turn green when pressed, but the browser cannot receive the fn key and F1–F12 need fn held down, so they are not in the list of remaining keys.</p>
+                <h4>Trackpad</h4>
+                <div class="ck-pad" data-impeccable-ignore="nested-cards" id="tp-pad" aria-label="On this box, click, slide two fingers up and down, and spread two fingers apart"><span>On this box, click, slide two fingers up and down, and spread two fingers apart</span></div>
+                <ul class="ck-tp" id="tp-list">
+                  <li data-tp="click">Click</li><li data-tp="scroll">Two-finger scroll</li><li data-tp="zoom">Zoom (spread two fingers)</li>
+                </ul>
+                <p class="note">A filled box means the Mac sent that action. A mouse wheel also fills the scroll box, so judge by feel whether it works well. Ask the seller about any action that stays empty.</p>
+              </div>
+            </div></li>
           <li><label><input type="checkbox"><span>Camera, speakers, microphone and the charging and connection ports work</span></label></li>
         </ul></section>
       <section class="ck-sec"><h3>3. Info inside the Mac</h3>
@@ -252,5 +275,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </footer>
 <!--/footer-->
 <script src="/assets/used-mac-checklist.js" defer></script>
+<script src="/assets/used-mac-keytest.js" defer></script>
 </body>
 </html>
