@@ -338,7 +338,7 @@ DiskOne
 Is your external SSD still healthy, and really fast? One app tells you.
 
 ## apps.007
-Remaining life, real speed, fake capacity, plus your Mac's ports and charger power. Shows only what the drive reports, and says when it can't read a value.
+Remaining life, real speed, plus your Mac's ports and charger power. Shows only what the drive reports, and says when it can't read a value.
 
 ## apps.008
 Download DiskOne
