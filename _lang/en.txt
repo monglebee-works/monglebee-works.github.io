@@ -3822,3 +3822,78 @@ Battery “Service Recommended”
 
 ## diskone/battery-life.refnote
 For reference only. Check the final numbers in <a href="https://support.apple.com/en-us/108376" target="_blank" rel="noopener">System Settings → Battery</a> on your Mac.
+
+## diskone/new-mac-first-day.title
+First check on the day you get a new Mac as a gift | Monglebee Works
+
+## diskone/new-mac-first-day.desc
+A step-by-step first check for a gifted new Mac: dead pixel test, keyboard and trackpad, then battery and DiskOne, plus Apple’s 14-day return window in Korea
+
+## diskone/new-mac-first-day.crumbs
+Apps=/apps/, DiskOne=/diskone/, First check for a new Mac
+
+## diskone/new-mac-first-day.h1
+The day a new Mac arrives as a gift: a first check
+
+## diskone/new-mac-first-day.lead
+Turn the new Mac on the day you get it and look at three things, in this order.<br>Nothing here is a new tool. We just lined up tools already on this site in the order you’d use them on day one.
+
+## diskone/new-mac-first-day.h_ret
+First, the return window is 14 days
+
+## diskone/new-mac-first-day.ret1
+For eligible products, Apple says you must start a return within 14 days of receiving the product. See <a href="https://www.apple.com/kr/shop/help/returns_refund" target="_blank" rel="noopener">Apple Korea’s returns and refunds page</a> (in Korean) for the conditions. If the gift was bought somewhere else, that seller’s rules apply.
+
+## diskone/new-mac-first-day.ret2
+That’s why it’s best to look at it right away. Try the three checks below in order.
+
+## diskone/new-mac-first-day.h_steps
+Three checks, in order
+
+## diskone/new-mac-first-day.s1h
+Dead pixel test
+
+## diskone/new-mac-first-day.s1p
+The <a href="/diskone/dead-pixel/">dead pixel test</a> fills the screen with one color at a time. Look for a dot stuck in a different color.
+
+## diskone/new-mac-first-day.s1n
+This is not an automatic dead pixel verdict. The seller decides on exchanges. Apple’s document says <a href="https://support.apple.com/en-us/102187" target="_blank" rel="noopener">a small number of pixel anomalies can occur on LCD screens</a>. We don’t set how many count for an exchange.
+
+## diskone/new-mac-first-day.s2h
+Keyboard and trackpad
+
+## diskone/new-mac-first-day.s2p
+Press keys in the <a href="/diskone/used-mac-checklist/#ck-keys">keyboard and trackpad box of the used Mac checklist</a>. Keys that don’t change color stay on a list, and for the trackpad you try clicking, two-finger scrolling and zooming.
+
+## diskone/new-mac-first-day.s2n
+Open it on the Mac. Deciding whether it’s fine is up to the person trying it.
+
+## diskone/new-mac-first-day.s3h
+Battery and disk
+
+## diskone/new-mac-first-day.s3p
+Enter the cycle count and maximum capacity from System Information in the <a href="/diskone/battery-life/">Battery Life Calculator</a> and it estimates the cycles left. The numbers are for reference only. Check the final numbers in System Settings → Battery on your Mac.
+
+## diskone/new-mac-first-day.s3q
+<a href="/diskone/">DiskOne</a> shows the remaining life and power-on hours the Mac’s disk has recorded, and its real speed.
+
+## diskone/new-mac-first-day.h_end
+If you spot a problem
+
+## diskone/new-mac-first-day.end1
+Take a photo of the screen or the keys, and tell the seller (or ask the person who gave the gift where it was bought). This is not an automatic dead pixel verdict. The seller decides on exchanges.
+
+## diskone/new-mac-first-day.h_ref
+Pages we opened
+
+## diskone/new-mac-first-day.r1
+Apple Korea: returns and refunds (in Korean)
+
+## diskone/new-mac-first-day.r2
+About LCD pixel anomalies · Apple Support
+
+## diskone/new-mac-first-day.r2url
+https://support.apple.com/en-us/102187
+
+## diskone/help.nav-new-mac
+First check for a gifted new Mac
