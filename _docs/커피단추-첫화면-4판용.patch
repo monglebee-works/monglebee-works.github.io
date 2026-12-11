@@ -1,0 +1,44 @@
+diff --git b/_lang/en.txt a/_lang/en.txt
+index e55cc59..04147da 100644
+--- b/_lang/en.txt
++++ a/_lang/en.txt
+@@ -3384,3 +3384,5 @@ Works in your browser
+ ## briefing.menu
+ <a href="/briefing/" data-sec="briefing">Briefing (Korean)</a>
+ 
++## home.043a
++href="https://buymeacoffee.com/monglebee"
+diff --git b/_lang/ko.txt a/_lang/ko.txt
+index 9fef556..229122b 100644
+--- b/_lang/ko.txt
++++ a/_lang/ko.txt
+@@ -1340,7 +1340,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
+ 네이버 블로그
+ 
+ ## home.043
+-커피 한 잔 후원
++커피 한 잔 사 주기
+ 
+ ## home.044
+ 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만드는 곳. 디스크원(DiskOne)은 맥 SSD·외장 디스크 속도와 수명을 재고, 한칸 문방구(베타)는 아이패드 한글 손글씨 연습 앱이에요.
+@@ -3350,3 +3350,5 @@ https://support.apple.com/ko-kr/102888
+ ## coffee.note
+ 휴대폰에서 누르면 카카오페이로 열려요. 후원은 자유이며 돌려드리지 않습니다.
+ 
++## home.043a
++href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener"
+diff --git b/_src/index.html a/_src/index.html
+index f2fa0bf..f9f88e4 100644
+--- b/_src/index.html
++++ a/_src/index.html
+@@ -166,8 +166,9 @@
+       <div class="actions" style="margin-top: var(--s5)">
+         <a class="btn kakao" href="https://pf.kakao.com/_hxeaeX/chat">{{home.041}}</a>
+         <a class="btn paper" href="https://blog.naver.com/monglebeeworks">{{home.042}}</a>
+-        <a class="btn paper" href="https://buymeacoffee.com/monglebee">{{home.043}}</a>
++        <a class="btn paper" {{home.043a}}>{{home.043}}</a>
+       </div>
++      <!--ko-only--><p style="font-size: 16px; margin-top: var(--s2)">{{coffee.note}}</p><!--/ko-only-->
+     </div>
+     <img class="art px" src="/img/px/jellybee.svg" width="140" height="140" alt="">
+   </div>

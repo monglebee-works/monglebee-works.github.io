@@ -1340,7 +1340,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 네이버 블로그
 
 ## home.043
-커피 한 잔 사 주기
+커피 한 잔 후원
 
 ## home.044
 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만드는 곳. 디스크원(DiskOne)은 맥 SSD·외장 디스크 속도와 수명을 재고, 한칸 문방구(베타)는 아이패드 한글 손글씨 연습 앱이에요.
@@ -3350,5 +3350,3 @@ https://support.apple.com/ko-kr/102888
 ## coffee.note
 휴대폰에서 누르면 카카오페이로 열려요. 후원은 자유이며 돌려드리지 않습니다.
 
-## home.043a
-href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener"
