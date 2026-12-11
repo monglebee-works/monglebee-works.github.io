@@ -22,4 +22,4 @@
 
 ## 디스크원 결과 아래 앱 연결 한 줄
 
-수명·배터리·불량화소 결과 아래 「매일 자동으로 보려면 디스크원 앱」 한 줄은 이미 켜져 있고, 앱스토어 단추만 숨겨 두었다. 심사 통과 날 `_src/diskone/appstore.json` 의 `url` 에 앱스토어 주소 한 줄만 넣고 `python3 _build/build.py` 를 돌리면 세 쪽(한·영)에 「앱스토어에서 받기」가 켜진다. 글은 `_lang/*.txt` 의 `diskone.appline`·`applink`·`appstore`.
+수명·배터리 결과 아래 「매일 자동으로 보려면 디스크원 앱」 한 줄은 이미 켜져 있고, 앱스토어 단추만 숨겨 두었다. 심사 통과 날 `_src/diskone/appstore.json` 의 `url` 에 앱스토어 주소 한 줄만 넣고 `python3 _build/build.py` 를 돌리면 두 쪽(한·영, 불량화소 검사는 앱에 없어 뺌)에 「앱스토어에서 받기」가 켜진다. 글은 `_lang/*.txt` 의 `diskone.appline`·`applink`·`appstore`.
