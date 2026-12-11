@@ -688,6 +688,9 @@ The installer is notarized by Apple. Not available for iPhone or iPad.
 ## diskone.appline
 To check it automatically every day, try the DiskOne app.
 
+## diskone.appline_battery
+To see your MacBook's exact battery capacity and cycle count, try the DiskOne app.
+
 ## diskone.applink
 Download the website version (free)
 

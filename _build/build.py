@@ -386,12 +386,13 @@ def test_results(all_langs, names, ko, en, pages):
     return count
 
 
-def diskone_app():
+def diskone_app(rel):
     """디스크원 무료 도구 결과 아래 앱 연결 한 줄. 앱스토어 단추는 _src/diskone/appstore.json 의 url 이 있을 때만 켜진다."""
     dmg = next(a for a in APPS if a["slug"] == "diskone")["get"]["url"]
     store = json.loads((SRC / "diskone" / "appstore.json").read_text(encoding="utf-8")).get("url", "").strip()
     btn = f' <a class="res-store" href="{html.escape(store)}" rel="noopener">{{{{diskone.appstore}}}}</a>' if store else ""
-    return f'<p class="res-app">{{{{diskone.appline}}}} <a href="{dmg}">{{{{diskone.applink}}}}</a>{btn}</p>'
+    key = "diskone.appline_battery" if "battery" in rel else "diskone.appline"
+    return f'<p class="res-app">{{{{{key}}}}} <a href="{dmg}">{{{{diskone.applink}}}}</a>{btn}</p>'
 
 
 def build_page(rel, lang, d, all_langs, names, pages, missing):
@@ -400,7 +401,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
     # 한국어판에만 있는 덩어리(앱스토어용 영어 병기)는 다른 언어판에서 뺀다.
     s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
-    s = s.replace("<!--#diskone-app-->", diskone_app()) if "<!--#diskone-app-->" in s else s
+    s = s.replace("<!--#diskone-app-->", diskone_app(rel)) if "<!--#diskone-app-->" in s else s
     s = fill(s, d, missing)
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang))

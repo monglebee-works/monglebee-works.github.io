@@ -682,6 +682,9 @@ macOS 14 이상
 ## diskone.appline
 매일 자동으로 보려면 디스크원 앱을 써 보세요.
 
+## diskone.appline_battery
+맥북 배터리 최대 용량과 사이클을 정확히 보려면 디스크원 앱을 써 보세요.
+
 ## diskone.applink
 홈페이지판 내려받기 (무료)
 
