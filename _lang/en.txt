@@ -3360,6 +3360,63 @@ https://support.apple.com/en-us/102888
 ## diskone/used-mac-checklist.srcnote
 The items are a general list put together by Monglebee Works. Battery cycles follow the Apple page above. No number that could not be checked is used.
 
+## diskone/used-mac-checklist.sellh
+Selling? Wipe it before you hand it over
+
+## diskone/used-mac-checklist.sellp
+What to do before you sell or hand over a Mac. This page and the DiskOne app do not erase anything for you. Do the steps yourself and tick only what you finished.
+
+## diskone/used-mac-checklist.sell0
+First
+
+## diskone/used-mac-checklist.sell0a
+I backed up the files I need (erasing removes all data on this Mac)
+
+## diskone/used-mac-checklist.sellpick
+Follow only the side that matches your Mac.
+
+## diskone/used-mac-checklist.sellAh
+Mac with Apple silicon or an Apple T2 Security Chip (macOS 12 or later)
+
+## diskone/used-mac-checklist.sellA1
+I reset the Mac to factory settings with Erase All Content and Settings
+
+## diskone/used-mac-checklist.sellAn
+According to Apple, if you can use this feature you do not need the other steps below.
+
+## diskone/used-mac-checklist.sellBh
+Any other Mac (no Erase All Content and Settings)
+
+## diskone/used-mac-checklist.sellB1
+I deauthorized this computer in iTunes (skip if the Mac runs macOS Catalina 10.15 or later)
+
+## diskone/used-mac-checklist.sellB2
+I signed out of iCloud
+
+## diskone/used-mac-checklist.sellB3
+I signed out of iMessage
+
+## diskone/used-mac-checklist.sellB4
+Optional: I unpaired Bluetooth accessories such as a keyboard or mouse, or removed personal info from their names
+
+## diskone/used-mac-checklist.sellB5
+I started up from macOS Recovery, erased the Mac with Disk Utility and reinstalled macOS
+
+## diskone/used-mac-checklist.sellB6
+After reinstalling, I did not continue setup and quit with command-Q
+
+## diskone/used-mac-checklist.sellB7
+If it is an Intel-based Mac, I reset NVRAM
+
+## diskone/used-mac-checklist.sellsrc
+Apple Support: What to do before you sell, give away, trade in or recycle your Mac
+
+## diskone/used-mac-checklist.sellurl
+https://support.apple.com/en-us/102773
+
+## diskone/used-mac-checklist.sellsn
+These steps follow this Apple page (published September 19, 2026). Screen names and steps can change between macOS versions, so open the page once before you erase.
+
 ## diskone.pixlink
 <a href="/diskone/dead-pixel/">Any dead pixels on your screen? Try the screen test</a>
 

@@ -3307,6 +3307,63 @@ https://support.apple.com/ko-kr/102888
 ## diskone/used-mac-checklist.srcnote
 점검 항목은 몽글비제작소가 정리한 일반적인 확인 목록이에요. 배터리 사이클은 애플 문서를 참고했고, 확인하지 못한 숫자는 넣지 않았어요.
 
+## diskone/used-mac-checklist.sellh
+파는 사람이라면: 넘기기 전에 지우기
+
+## diskone/used-mac-checklist.sellp
+맥을 팔거나 넘기기 전에 할 일이에요. 이 페이지와 디스크원 앱은 지우기를 대신해 주지 않아요. 직접 하고, 끝낸 것만 체크하세요.
+
+## diskone/used-mac-checklist.sell0
+먼저
+
+## diskone/used-mac-checklist.sell0a
+필요한 파일을 백업했다 (지우면 이 맥의 데이터가 모두 사라져요)
+
+## diskone/used-mac-checklist.sellpick
+맥 종류에 맞는 쪽 하나만 따라 하세요.
+
+## diskone/used-mac-checklist.sellAh
+애플 실리콘 맥 · Apple T2 보안 칩 맥 (macOS 12 이후)
+
+## diskone/used-mac-checklist.sellA1
+「모든 콘텐츠 및 설정 지우기」로 맥을 초기 설정값으로 재설정했다
+
+## diskone/used-mac-checklist.sellAn
+애플 문서에 따르면 이 기능을 쓸 수 있으면 아래 다른 단계는 하지 않아도 돼요.
+
+## diskone/used-mac-checklist.sellBh
+그 밖의 맥 (「모든 콘텐츠 및 설정 지우기」가 없는 맥)
+
+## diskone/used-mac-checklist.sellB1
+iTunes에서 이 컴퓨터의 인증을 해제했다 (macOS Catalina 10.15 이후라면 건너뛴다)
+
+## diskone/used-mac-checklist.sellB2
+iCloud에서 로그아웃했다
+
+## diskone/used-mac-checklist.sellB3
+iMessage에서 로그아웃했다
+
+## diskone/used-mac-checklist.sellB4
+선택: 블루투스 키보드·마우스 같은 액세서리의 페어링을 풀었거나, 이름에 든 개인 정보를 바꿨다
+
+## diskone/used-mac-checklist.sellB5
+macOS 복구로 시동해 디스크 유틸리티로 맥을 지우고 macOS를 다시 설치했다
+
+## diskone/used-mac-checklist.sellB6
+다시 설치한 뒤 설정을 이어가지 않고 command-Q로 종료했다
+
+## diskone/used-mac-checklist.sellB7
+Intel 기반 맥이라면 NVRAM을 재설정했다
+
+## diskone/used-mac-checklist.sellsrc
+애플 지원: Mac을 팔거나 선물로 주거나 보상 판매하거나 재활용하기 전에 수행할 작업
+
+## diskone/used-mac-checklist.sellurl
+https://support.apple.com/ko-kr/102773
+
+## diskone/used-mac-checklist.sellsn
+위 순서는 이 애플 문서(2026년 9월 19일 게시)를 따랐어요. 화면 이름과 단계는 macOS 버전마다 달라질 수 있으니 지우기 전에 문서를 한 번 열어 보세요.
+
 ## diskone.pixlink
 <a href="/diskone/dead-pixel/">화면에 죽은 점이 있을까? 화면 불량화소 검사</a>
 

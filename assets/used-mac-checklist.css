@@ -41,3 +41,12 @@ a.ref { text-decoration: underline; }
   .ck-foot { color: #000; margin-top: 3mm; font-size: 8pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* 파는 사람 칸: 화면 전용(인쇄는 사는 사람 점검표 한 장만). 맥 종류 두 갈래는 나란히 보여 주고 하나만 따라 하게 한다. */
+.ck-main { display: grid; gap: var(--s6); min-width: 0; }
+.ck-sell h2 { font-size: var(--text-h3); margin-bottom: var(--s3); }
+.ck-pick { margin-top: var(--s4); font-weight: 700; }
+.ck-two { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .ck-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+.ck-two .note { margin-top: var(--s2); }
+@media print { .ck-sell { display: none !important; } }

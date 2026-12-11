@@ -83,6 +83,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <section class="band cream-2 calc-band" aria-label="Used Mac checklist">
   <div class="container ck-grid">
+  <div class="ck-main">
     <article class="calc-card ck-sheet" aria-labelledby="ck-title">
       <h2 id="ck-title">Used Mac checklist</h2>
       <div class="ck-top">
@@ -136,6 +137,35 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       </section>
       <p class="ck-foot">This is a general list and will not catch every problem. If something feels wrong, stop and look further.</p>
     </article>
+    <article class="calc-card ck-sell" aria-labelledby="ck-sell-h">
+      <h2 id="ck-sell-h">Selling? Wipe it before you hand it over</h2>
+      <p>What to do before you sell or hand over a Mac. This page and the DiskOne app do not erase anything for you. Do the steps yourself and tick only what you finished.</p>
+      <section class="ck-sec"><h3>First</h3>
+        <ul>
+          <li><label><input type="checkbox"><span>I backed up the files I need (erasing removes all data on this Mac)</span></label></li>
+        </ul></section>
+      <p class="ck-pick">Follow only the side that matches your Mac.</p>
+      <div class="ck-two">
+        <section class="ck-sec"><h3>Mac with Apple silicon or an Apple T2 Security Chip (macOS 12 or later)</h3>
+          <ul>
+            <li><label><input type="checkbox"><span>I reset the Mac to factory settings with Erase All Content and Settings</span></label></li>
+          </ul>
+          <p class="note">According to Apple, if you can use this feature you do not need the other steps below.</p></section>
+        <section class="ck-sec"><h3>Any other Mac (no Erase All Content and Settings)</h3>
+          <ul>
+            <li><label><input type="checkbox"><span>I deauthorized this computer in iTunes (skip if the Mac runs macOS Catalina 10.15 or later)</span></label></li>
+            <li><label><input type="checkbox"><span>I signed out of iCloud</span></label></li>
+            <li><label><input type="checkbox"><span>I signed out of iMessage</span></label></li>
+            <li><label><input type="checkbox"><span>Optional: I unpaired Bluetooth accessories such as a keyboard or mouse, or removed personal info from their names</span></label></li>
+            <li><label><input type="checkbox"><span>I started up from macOS Recovery, erased the Mac with Disk Utility and reinstalled macOS</span></label></li>
+            <li><label><input type="checkbox"><span>After reinstalling, I did not continue setup and quit with command-Q</span></label></li>
+            <li><label><input type="checkbox"><span>If it is an Intel-based Mac, I reset NVRAM</span></label></li>
+          </ul></section>
+      </div>
+      <p class="note"><a class="ref" href="https://support.apple.com/en-us/102773" rel="noopener">Apple Support: What to do before you sell, give away, trade in or recycle your Mac</a></p>
+      <p class="note">These steps follow this Apple page (published September 19, 2026). Screen names and steps can change between macOS versions, so open the page once before you erase.</p>
+    </article>
+  </div>
     <div class="ck-side">
       <div class="calc-card c-how">
         <h2>Related tools</h2>
