@@ -92,7 +92,7 @@ ko_KR
 <a href="https://monglebeeworks.wordpress.com">워드프레스 블로그</a>
 
 ## common.027
-<a href="https://buymeacoffee.com/monglebee">커피 한 잔 후원</a>
+<a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 사 주기</a>
 
 ## common.028
 © 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.
