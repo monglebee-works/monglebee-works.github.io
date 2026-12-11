@@ -3595,3 +3595,227 @@ Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, System Data
 ## diskone/help.043
 Mac storage “System Data”
 
+## diskone/help/trash-space.001
+Mac storage didn’t change after emptying the Trash | Monglebee Works
+
+## diskone/help/trash-space.002
+When Mac storage didn’t change after you emptied the Trash
+
+## diskone/help/trash-space.003
+Sometimes your Mac’s free space doesn’t grow right away after you empty the Trash.<br>Moving files to the Trash doesn’t free their space by itself.<br>Even after you empty it, the change can look small because of how macOS refreshes storage information and handles purgeable space and caches.
+
+## diskone/help/trash-space.004
+Where to look, and what Apple suggests, when your Mac’s free space stays the same after emptying the Trash
+
+## diskone/help/trash-space.005
+Trash and storage
+
+## diskone/help/trash-space.006
+1. Available space and purgeable space
+
+## diskone/help/trash-space.007
+On macOS Ventura 13 and later, open the Apple menu, choose System Settings, then click General and Storage. On earlier versions, open the Apple menu, choose About This Mac, then click Storage. After you clear space, the storage information updates automatically.
+
+## diskone/help/trash-space.008
+For more detail, open the Disk Utility app. In the menu bar choose View, then Show All Devices. Select an item in the sidebar, then click the Info button in the toolbar. The “Available” space shown there includes both free space and “purgeable” space. Apple explains that you can’t delete designated purgeable files by hand, but macOS removes them on its own when storage is needed.
+
+## diskone/help/trash-space.009
+2. Clear system caches with Safe Mode
+
+## diskone/help/trash-space.010
+If you need more space for a short while, try starting your Mac in Safe Mode. Apple’s document says that starting in Safe Mode clears certain system caches, and that these caches are rebuilt automatically when needed. When you’re done, restart your Mac the usual way.
+
+## diskone/help/trash-space.011
+3. Clean up what’s left
+
+## diskone/help/trash-space.012
+In the Finder menu bar, choose Go, open Downloads, and delete files you no longer need.
+
+## diskone/help/trash-space.013
+Clear out music, movies and podcasts that you can download again.
+
+## diskone/help/trash-space.014
+In the Mail app’s Mailbox menu, choose Erase Junk Mail and Erase Deleted Items.
+
+## diskone/help/trash-space.015
+Also check old iPhone and iPad backups and apps you no longer use.
+
+## diskone/help/trash-space.016
+4. If you moved files to an external SSD, check it with DiskOne
+
+## diskone/help/trash-space.017
+If you moved the files you cleaned up to an external SSD, <a href="/diskone/">DiskOne</a> can show that SSD’s remaining life, power-on hours, amount written and temperature, plus its write and read speed. It also offers menu bar alerts and a one-page report.
+
+## diskone/help/trash-space.018
+DiskOne has no feature that shows folder sizes or deletes files. For cleaning up files and freeing space, follow Apple’s guidance above.
+
+## diskone/help/trash-space.019
+Pages we opened
+
+## diskone/help/trash-space.020
+Free up storage space on your Mac · Apple Support
+
+## diskone/help/trash-space.021
+View detailed information about a disk in Disk Utility on Mac · Apple Support
+
+## diskone/help/trash-space.022
+https://support.apple.com/en-us/102624
+
+## diskone/help/trash-space.023
+Free up storage space on your Mac · Apple Support
+
+## diskone/help/trash-space.024
+https://support.apple.com/en-us/guide/disk-utility/dskutl1005/mac
+
+## diskone/help/trash-space.025
+View detailed information about a disk in Disk Utility on Mac · Apple Support
+
+## diskone/help/trash-space.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Trash and storage
+
+## diskone/help.nav-trash-space
+Trash emptied, storage unchanged
+
+## diskone/help/update-space.001
+When macOS says there isn’t enough space to update | Monglebee Works
+
+## diskone/help/update-space.002
+When macOS says there isn’t enough space to update
+
+## diskone/help/update-space.003
+When you start a macOS update, a message may say there isn’t enough storage.<br>The free space an update needs differs from one macOS version to the next.<br>First check how much space you have now, then clean up unneeded files in order.
+
+## diskone/help/update-space.004
+What to check, in order, when a macOS update says storage is short, and the cleanup steps Apple describes
+
+## diskone/help/update-space.005
+Not enough space to update
+
+## diskone/help/update-space.006
+1. Software Update versus iCloud storage
+
+## diskone/help/update-space.007
+Apple says Software Update is the fastest and easiest way to update macOS, and that it uses less storage than other methods. If a disk image (.dmg) downloaded in a web browser is still in your Downloads folder, or an old installer is in your Applications folder, it may be taking up space, so check for those.
+
+## diskone/help/update-space.008
+Also, buying a larger iCloud storage plan doesn’t add space to your Mac itself. Saving files to iCloud only grows the storage of your cloud plan. To free space on the Mac itself, use the Optimize Storage feature or clean up local files by hand.
+
+## diskone/help/update-space.009
+2. The order for freeing space before an update
+
+## diskone/help/update-space.010
+Open the Apple menu, choose System Settings, then click General and Storage to see your usage first. On earlier versions, open About This Mac, then Storage. Then clean up in this order.
+
+## diskone/help/update-space.011
+Empty the Trash. Space can’t be used while files are still in the Trash.
+
+## diskone/help/update-space.012
+Open the Downloads folder from the Finder sidebar or the Go menu and delete files you don’t need.
+
+## diskone/help/update-space.013
+Delete media you can download again, and the junk mail and deleted items in the Mail app.
+
+## diskone/help/update-space.014
+Clean up old iPhone and iPad backups and apps you don’t use.
+
+## diskone/help/update-space.015
+If you need more space for a short while during the update, start your Mac in Safe Mode to clear certain system caches, then restart the usual way.
+
+## diskone/help/update-space.016
+3. If you’re moving files to an external SSD, use DiskOne
+
+## diskone/help/update-space.017
+If you make room by moving big files to an external SSD, <a href="/diskone/">DiskOne</a> can show that SSD’s remaining life, power-on hours, amount written and temperature, plus its write and read speed. It also covers your Mac’s ports and charger power, menu bar alerts and a one-page report.
+
+## diskone/help/update-space.018
+DiskOne doesn’t show folder sizes, clean up files or free space, so follow Apple’s guidance above for cleanup.
+
+## diskone/help/update-space.019
+Pages we opened
+
+## diskone/help/update-space.020
+Free up storage space on your Mac · Apple Support
+
+## diskone/help/update-space.021
+How to download and install macOS · Apple Support
+
+## diskone/help/update-space.022
+https://support.apple.com/en-us/102624
+
+## diskone/help/update-space.023
+Free up storage space on your Mac · Apple Support
+
+## diskone/help/update-space.024
+https://support.apple.com/en-us/102662
+
+## diskone/help/update-space.025
+How to download and install macOS · Apple Support
+
+## diskone/help/update-space.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Not enough space to update
+
+## diskone/help.nav-update-space
+Not enough space to update
+
+## diskone/help/battery-service.001
+When your MacBook battery says “Service Recommended” | Monglebee Works
+
+## diskone/help/battery-service.002
+When your MacBook battery says “Service Recommended”
+
+## diskone/help/battery-service.003
+If Battery settings on your MacBook show “Service Recommended,” the battery’s charging capacity has dropped below that of a new battery, or it isn’t working normally.<br>Apple’s document says you can keep using the Mac safely, and can get service when it starts to affect your experience.
+
+## diskone/help/battery-service.004
+What “Service Recommended” on a MacBook battery means, where to check, and what to know when looking into a replacement
+
+## diskone/help/battery-service.005
+Battery service
+
+## diskone/help/battery-service.006
+1. Check the battery condition
+
+## diskone/help/battery-service.007
+Open the Apple menu, choose System Settings (or System Preferences), then select Battery. “Normal” means it is working normally. “Service Recommended” means its charging capacity is lower than when it was new.
+
+## diskone/help/battery-service.008
+On older Macs or macOS versions that don’t show this item, hold the <kbd>option</kbd> key and click the battery status menu in the menu bar. The condition may read “Soon Replace,” “Replace Now,” or “Service Battery.”
+
+## diskone/help/battery-service.009
+Apple says apps from other companies that report battery condition may not be accurate, and that they are not conclusive evidence of shorter usage time. It’s better to go by the information macOS shows.
+
+## diskone/help/battery-service.010
+2. Charging checks and when to replace the battery
+
+## diskone/help/battery-service.011
+If charging is slow or unstable, check that the power adapter’s rated wattage meets the minimum your Mac needs. You can shut down the Mac, close the lid, wait 30 seconds and charge again, or, on an Intel-based Mac, reset the SMC and run Apple Diagnostics.
+
+## diskone/help/battery-service.012
+Apple’s One-Year Limited Warranty covers replacing a defective battery. If you have the AppleCare Protection Plan and the battery holds less than 80% of its original capacity, Apple replaces it at no charge. Outside warranty, a paid replacement is possible. Have the built-in battery replaced by an Apple Authorized Service Provider, an Apple Store, or an independent repair provider that uses genuine Apple parts.
+
+## diskone/help/battery-service.013
+3. Check charger power with DiskOne
+
+## diskone/help/battery-service.014
+DiskOne doesn’t measure battery performance. <a href="/diskone/">DiskOne</a> can show the power your charger actually delivers and the state of your Mac’s ports, and it offers menu bar alerts and a one-page report.
+
+## diskone/help/battery-service.015
+If you’d like a rough idea of how many more years the battery may last, try the <a href="/diskone/battery-life/">Battery Life Calculator</a> for reference. Its numbers are for reference only. Check the final numbers in System Settings → Battery on your Mac.
+
+## diskone/help/battery-service.016
+Pages we opened
+
+## diskone/help/battery-service.017
+If your Mac notebook shows “Service Recommended” for the battery · Apple Support
+
+## diskone/help/battery-service.018
+https://support.apple.com/en-us/108376
+
+## diskone/help/battery-service.019
+If your Mac notebook shows “Service Recommended” for the battery · Apple Support
+
+## diskone/help/battery-service.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Battery service
+
+## diskone/help.nav-battery-service
+Battery “Service Recommended”

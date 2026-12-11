@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When macOS says there isn’t enough space to update | Monglebee Works</title>
+<meta name="description" content="What to check, in order, when a macOS update says storage is short, and the cleanup steps Apple describes">
+<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/help/update-space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="When macOS says there isn’t enough space to update | Monglebee Works">
+<meta property="og:description" content="What to check, in order, when a macOS update says storage is short, and the cleanup steps Apple describes">
+<meta property="og:url" content="https://monglebee-works.github.io/en/diskone/help/update-space/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Not enough space to update">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/help/update-space/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/help/update-space/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/help/update-space/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/diskone/help/update-space/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/diskone/help/update-space/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/apps/">Apps</a></li><li><a href="/en/diskone/">DiskOne</a></li><li><a href="/en/diskone/help/">Help</a></li><li aria-current="page">Not enough space to update</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">When macOS says there isn’t enough space to update</h1>
+      <p class="lead">When you start a macOS update, a message may say there isn’t enough storage.<br>The free space an update needs differs from one macOS version to the next.<br>First check how much space you have now, then clean up unneeded files in order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band recover" aria-labelledby="s1">
+  <div class="container">
+    <div class="band-head"><h2 id="s1">1. Software Update versus iCloud storage</h2></div>
+    <p>Apple says Software Update is the fastest and easiest way to update macOS, and that it uses less storage than other methods. If a disk image (.dmg) downloaded in a web browser is still in your Downloads folder, or an old installer is in your Applications folder, it may be taking up space, so check for those.</p>
+    <p>Also, buying a larger iCloud storage plan doesn’t add space to your Mac itself. Saving files to iCloud only grows the storage of your cloud plan. To free space on the Mac itself, use the Optimize Storage feature or clean up local files by hand.</p>
+  </div>
+</section>
+
+<section class="band cream-2 recover" aria-labelledby="s2">
+  <div class="container">
+    <div class="band-head"><h2 id="s2">2. The order for freeing space before an update</h2></div>
+    <p>Open the Apple menu, choose System Settings, then click General and Storage to see your usage first. On earlier versions, open About This Mac, then Storage. Then clean up in this order.</p>
+    <ol class="plain-list"><li>Empty the Trash. Space can’t be used while files are still in the Trash.</li><li>Open the Downloads folder from the Finder sidebar or the Go menu and delete files you don’t need.</li><li>Delete media you can download again, and the junk mail and deleted items in the Mail app.</li><li>Clean up old iPhone and iPad backups and apps you don’t use.</li><li>If you need more space for a short while during the update, start your Mac in Safe Mode to clear certain system caches, then restart the usual way.</li></ol>
+  </div>
+</section>
+
+<section class="band recover" aria-labelledby="s3">
+  <div class="container">
+    <div class="band-head"><h2 id="s3">3. If you’re moving files to an external SSD, use DiskOne</h2></div>
+    <p>If you make room by moving big files to an external SSD, <a href="/en/diskone/">DiskOne</a> can show that SSD’s remaining life, power-on hours, amount written and temperature, plus its write and read speed. It also covers your Mac’s ports and charger power, menu bar alerts and a one-page report.</p>
+    <p>DiskOne doesn’t show folder sizes, clean up files or free space, so follow Apple’s guidance above for cleanup.</p>
+  </div>
+</section>
+
+<section class="band cream-2 recover" aria-labelledby="s4">
+  <div class="container">
+    <div class="band-head"><h2 id="s4">Pages we opened</h2></div>
+    <ul class="plain-list"><li><a href="https://support.apple.com/en-us/102624" target="_blank" rel="noopener">Free up storage space on your Mac · Apple Support</a></li><li><a href="https://support.apple.com/en-us/102662" target="_blank" rel="noopener">How to download and install macOS · Apple Support</a></li></ul>
+  </div>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver Blog</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>

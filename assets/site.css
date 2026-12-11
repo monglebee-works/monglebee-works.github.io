@@ -663,3 +663,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .doc .support-qr img { display: block; border: var(--line); border-radius: var(--radius); background: #fff; }
 .doc .support-qr figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
 @media (min-width: 768px) { .doc .support-qr { display: block; } }
+.recover .plain-list { padding-left: 1.4em; margin-top: var(--s3); }
+.recover .plain-list li + li { margin-top: var(--s2); }
+.recover p + .plain-list { margin-top: var(--s3); }
+.recover kbd { font-family: var(--font-pixel); font-size: .9em; padding: 0 .35em; background: var(--paper-2); border: var(--line); border-radius: 4px; }

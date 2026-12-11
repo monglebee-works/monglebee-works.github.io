@@ -3569,3 +3569,227 @@ Mail 앱을 쓴다면 메뉴 막대의 「메일상자」에서 「정크 메일
 ## diskone/help.043
 맥 저장 공간 「시스템 데이터」
 
+## diskone/help/trash-space.001
+휴지통을 비웠는데 맥 용량이 그대로일 때 | 몽글비제작소
+
+## diskone/help/trash-space.002
+휴지통을 비웠는데 맥 용량이 그대로일 때
+
+## diskone/help/trash-space.003
+휴지통을 비웠는데도 맥의 남은 공간이 바로 늘지 않을 때가 있습니다.<br>파일을 휴지통으로 옮기기만 해서는 공간이 비워지지 않습니다.<br>비운 뒤에도 macOS가 저장 공간 정보를 갱신하거나 제거 가능한 공간·캐시를 다루는 방식 때문에 변화가 적게 보일 수 있습니다.
+
+## diskone/help/trash-space.004
+휴지통을 비운 뒤에도 맥의 남은 공간이 그대로일 때 확인할 곳과 애플이 안내하는 방법
+
+## diskone/help/trash-space.005
+휴지통·용량
+
+## diskone/help/trash-space.006
+1. 사용 가능한 공간과 제거 가능한 공간
+
+## diskone/help/trash-space.007
+macOS Ventura 13 및 이후 버전에서는 Apple 메뉴에서 「시스템 설정」을 열고 「일반」과 「저장 공간」을 차례로 누르세요. 이전 버전에서는 Apple 메뉴에서 「이 맥에 관하여」를 연 뒤 「저장 공간」을 선택합니다. 정리를 마치면 저장 공간 정보가 자동으로 업데이트됩니다.
+
+## diskone/help/trash-space.008
+더 자세히 보려면 「디스크 유틸리티」 앱을 여세요. 메뉴 막대에서 「보기」 다음 「모든 기기 보기」를 고르고, 사이드바에서 항목을 선택한 뒤 도구 막대의 「정보」 버튼을 누르면 됩니다. 여기에 표시되는 「사용 가능한 공간」에는 여유 공간과 「제거 가능한 공간」이 모두 포함됩니다. 애플은 지정된 제거 가능 파일을 사용자가 수동으로 지울 수는 없지만, 저장 공간이 필요해지면 macOS가 알아서 제거한다고 설명합니다.
+
+## diskone/help/trash-space.009
+2. 안전 모드로 시스템 캐시 비우기
+
+## diskone/help/trash-space.010
+일시적으로 더 많은 저장 공간이 필요하다면 Mac을 안전 모드로 시동해 보세요. 애플 문서는 안전 모드로 시동하면 Mac에서 특정 시스템 캐시를 지우며, 이 캐시는 필요할 때 자동으로 다시 생성된다고 안내합니다. 작업을 마친 뒤에는 Mac을 원래 방식으로 재시동하면 됩니다.
+
+## diskone/help/trash-space.011
+3. 남은 파일 정리
+
+## diskone/help/trash-space.012
+Finder 메뉴 막대의 「이동」에서 「다운로드」를 열어 필요 없는 파일을 지우세요.
+
+## diskone/help/trash-space.013
+다시 내려받을 수 있는 음악·영화·팟캐스트를 정리하세요.
+
+## diskone/help/trash-space.014
+Mail 앱 「메일상자」 메뉴에서 「정크 메일 지우기」와 「삭제된 항목 지우기」를 실행하세요.
+
+## diskone/help/trash-space.015
+오래된 iPhone·iPad 백업과 쓰지 않는 앱도 함께 확인하세요.
+
+## diskone/help/trash-space.016
+4. 외장 SSD로 옮겼다면 디스크원으로
+
+## diskone/help/trash-space.017
+정리한 파일을 외장 SSD로 옮긴다면 그 SSD의 남은 수명·사용 시간·쓴 양·온도와 쓰기·읽기 속도는 <a href="/diskone/">디스크원</a>으로 확인할 수 있습니다. 메뉴 막대 알림과 한 장짜리 진단서도 제공합니다.
+
+## diskone/help/trash-space.018
+디스크원에는 폴더별 크기를 보여 주거나 파일을 지워 주는 기능이 없습니다. 파일 정리나 용량 확보는 위의 애플 안내를 따르세요.
+
+## diskone/help/trash-space.019
+참고한 주소
+
+## diskone/help/trash-space.020
+Mac에서 저장 공간 확보하기 · Apple 지원
+
+## diskone/help/trash-space.021
+Mac용 디스크 유틸리티에서 디스크에 대한 자세한 정보 보기 · Apple 지원
+
+## diskone/help/trash-space.022
+https://support.apple.com/ko-kr/102624
+
+## diskone/help/trash-space.023
+Mac에서 저장 공간 확보하기 · Apple 지원
+
+## diskone/help/trash-space.024
+https://support.apple.com/ko-kr/guide/disk-utility/dskutl1005/mac
+
+## diskone/help/trash-space.025
+Mac용 디스크 유틸리티에서 디스크에 대한 자세한 정보 보기 · Apple 지원
+
+## diskone/help/trash-space.crumbs
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 휴지통·용량
+
+## diskone/help.nav-trash-space
+휴지통을 비웠는데 용량 그대로
+
+## diskone/help/update-space.001
+macOS 업데이트할 공간이 부족하다고 나올 때 | 몽글비제작소
+
+## diskone/help/update-space.002
+macOS 업데이트할 공간이 부족하다고 나올 때
+
+## diskone/help/update-space.003
+macOS 업데이트를 시작할 때 저장 공간이 부족하다는 안내가 뜰 수 있습니다.<br>업데이트에 필요한 여유 공간은 macOS 버전마다 다릅니다.<br>먼저 현재 사용 가능한 공간을 확인하고, 불필요한 파일부터 순서대로 정리해 보세요.
+
+## diskone/help/update-space.004
+macOS 업데이트 때 저장 공간이 부족하다고 나올 때 확인할 순서와 애플이 안내하는 정리 방법
+
+## diskone/help/update-space.005
+업데이트 공간 부족
+
+## diskone/help/update-space.006
+1. 소프트웨어 업데이트와 iCloud 공간의 차이
+
+## diskone/help/update-space.007
+애플은 「소프트웨어 업데이트」가 macOS를 업데이트하는 가장 빠르고 쉬운 방법이며, 다른 방법보다 저장 공간도 적게 사용한다고 안내합니다. 웹 브라우저로 받은 디스크 이미지(.dmg) 파일이 「다운로드」 폴더에 남았거나, 이전 설치 프로그램이 「응용 프로그램」 폴더에 있다면 공간을 차지할 수 있으니 확인해 보세요.
+
+## diskone/help/update-space.008
+한편 iCloud 저장 공간 요금제를 늘려도 맥 본체의 공간은 늘어나지 않습니다. iCloud에 파일을 저장하면 클라우드 요금제의 저장 공간만 커집니다. 본체 공간을 확보하려면 「저장 공간 최적화」 기능을 쓰거나 로컬 파일을 직접 정리해야 합니다.
+
+## diskone/help/update-space.009
+2. 업데이트 전 저장 공간 비우는 순서
+
+## diskone/help/update-space.010
+Apple 메뉴에서 「시스템 설정」을 열고 「일반」과 「저장 공간」을 차례로 클릭해 사용량을 먼저 확인하세요. 이전 버전은 「이 맥에 관하여」 다음 「저장 공간」을 엽니다. 그다음 아래 순서로 정리하세요.
+
+## diskone/help/update-space.011
+휴지통을 비우세요. 휴지통에 넣은 상태에서는 공간을 쓸 수 없습니다.
+
+## diskone/help/update-space.012
+Finder 사이드바나 「이동」 메뉴에서 「다운로드」 폴더를 열어 필요 없는 파일을 삭제하세요.
+
+## diskone/help/update-space.013
+다시 내려받을 수 있는 미디어와 Mail 앱의 정크 메일·삭제된 항목을 지우세요.
+
+## diskone/help/update-space.014
+오래된 iPhone·iPad 백업과 안 쓰는 앱을 정리하세요.
+
+## diskone/help/update-space.015
+업데이트 중 일시적으로 공간이 더 필요하면 Mac을 안전 모드로 시동해 특정 시스템 캐시를 비운 뒤, 원래 방식으로 재시동해 보세요.
+
+## diskone/help/update-space.016
+3. 외장 SSD로 옮길 때는 디스크원으로
+
+## diskone/help/update-space.017
+큰 파일을 외장 SSD로 옮겨 공간을 마련한다면, <a href="/diskone/">디스크원</a>으로 그 SSD의 남은 수명·사용 시간·쓴 양·온도와 쓰기·읽기 속도를 확인할 수 있습니다. 맥의 포트와 충전기 전력, 메뉴 막대 알림, 한 장짜리 진단서도 지원합니다.
+
+## diskone/help/update-space.018
+디스크원은 폴더 크기 보기·파일 정리·용량 확보를 하지 않으므로 정리는 위의 애플 안내를 따르세요.
+
+## diskone/help/update-space.019
+참고한 주소
+
+## diskone/help/update-space.020
+Mac에서 저장 공간 확보하기 · Apple 지원
+
+## diskone/help/update-space.021
+macOS를 다운로드하고 설치하는 방법 · Apple 지원
+
+## diskone/help/update-space.022
+https://support.apple.com/ko-kr/102624
+
+## diskone/help/update-space.023
+Mac에서 저장 공간 확보하기 · Apple 지원
+
+## diskone/help/update-space.024
+https://support.apple.com/ko-kr/102662
+
+## diskone/help/update-space.025
+macOS를 다운로드하고 설치하는 방법 · Apple 지원
+
+## diskone/help/update-space.crumbs
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 업데이트 공간 부족
+
+## diskone/help.nav-update-space
+업데이트할 공간이 부족할 때
+
+## diskone/help/battery-service.001
+맥북 배터리 「서비스 권장」이 뜰 때 | 몽글비제작소
+
+## diskone/help/battery-service.002
+맥북 배터리 「서비스 권장」이 뜰 때
+
+## diskone/help/battery-service.003
+맥북 배터리 설정에 「서비스가 권장됨」이 표시되면 배터리의 충전 성능이 새 배터리일 때보다 떨어졌거나 정상 작동하지 않는 상태입니다.<br>다만 애플 문서는 Mac을 계속 안전하게 쓸 수 있으며, 사용 경험에 불편이 생길 때 서비스를 받으면 된다고 안내합니다.
+
+## diskone/help/battery-service.004
+맥북 배터리에 「서비스가 권장됨」이 뜰 때 뜻과 확인할 곳, 교체를 알아볼 때 알아 둘 점
+
+## diskone/help/battery-service.005
+배터리 서비스 권장
+
+## diskone/help/battery-service.006
+1. 배터리 성능 상태 확인하기
+
+## diskone/help/battery-service.007
+Apple 메뉴에서 「시스템 설정」(또는 「시스템 환경설정」)을 열고 「배터리」를 선택하세요. 「정상」이면 정상 작동 중이고, 「서비스가 권장됨」이면 충전 성능이 새것보다 줄어든 상태입니다.
+
+## diskone/help/battery-service.008
+이 항목이 보이지 않는 구형 Mac이나 macOS에서는 <kbd>option</kbd> 키를 누른 채 메뉴 막대의 「배터리 상태 메뉴」를 클릭하세요. 상태가 「곧 교체」, 「지금 교체」, 「배터리 수리 서비스」로 표시될 수 있습니다.
+
+## diskone/help/battery-service.009
+애플은 배터리 성능 상태를 보여 주는 다른 회사 앱이 정확하지 않을 수 있고, 사용 시간이 줄어든 결정적 증거가 되지 않는다고 안내합니다. macOS가 보여 주는 정보를 참고하는 편이 좋습니다.
+
+## diskone/help/battery-service.010
+2. 충전 점검과 배터리 교체 기준
+
+## diskone/help/battery-service.011
+충전이 느리거나 불안정하다면 전원 어댑터의 정격 전력이 Mac에 필요한 최소 와트 수에 맞는지 확인하세요. Mac을 끄고 덮개를 닫은 뒤 30초 기다렸다가 다시 충전하거나, Intel 기반 Mac에서는 SMC 재설정과 Apple 진단을 해 볼 수 있습니다.
+
+## diskone/help/battery-service.012
+Apple 1년 제한 보증에 따라 결함 배터리는 교체 보증이 적용됩니다. AppleCare Protection Plan에 가입했고 원래 용량의 80% 미만으로 충전되면 Apple에서 무상으로 교체해 줍니다. 보증 대상 밖이면 유상 교체가 가능하며, 내장 배터리는 Apple 공인 서비스 제공업체·Apple Store·Apple 정품 부품을 쓰는 독립 수리 제공업체에서 교체하세요.
+
+## diskone/help/battery-service.013
+3. 충전기 전력은 디스크원으로
+
+## diskone/help/battery-service.014
+디스크원은 배터리 성능을 측정하지 않습니다. 충전기가 실제로 주는 전력과 맥의 포트 상태는 <a href="/diskone/">디스크원</a>으로 볼 수 있고, 메뉴 막대 알림과 한 장짜리 진단서도 제공합니다.
+
+## diskone/help/battery-service.015
+앞으로 몇 해쯤 더 쓸 수 있을지 어림해 보고 싶다면 참고용 <a href="/diskone/battery-life/">배터리 수명 계산기</a>를 이용해 보세요. 계산기의 숫자는 참고용이며, 최종 확인은 맥의 시스템 설정 → 배터리 화면에서 하세요.
+
+## diskone/help/battery-service.016
+참고한 주소
+
+## diskone/help/battery-service.017
+Mac 노트북에서 배터리 「서비스가 권장됨」이 표시되는 경우 · Apple 지원
+
+## diskone/help/battery-service.018
+https://support.apple.com/ko-kr/108376
+
+## diskone/help/battery-service.019
+Mac 노트북에서 배터리 「서비스가 권장됨」이 표시되는 경우 · Apple 지원
+
+## diskone/help/battery-service.crumbs
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 배터리 서비스 권장
+
+## diskone/help.nav-battery-service
+배터리 「서비스 권장」
