@@ -2130,8 +2130,10 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 
 ## play.021
 <span class="toy-icon"><img class="px" src="/img/px/play-agree-button.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>절대 못 누르는 「동의합니다」 단추</strong><span class="toy-say">누르려 하면 단추가 도망가고 약관이 애원해요. 장난 약관이에요.</span></span>
+
 ## play.022
 <span class="toy-icon"><img class="px" src="/img/px/play-silly-award.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>오늘의 엉뚱 상장</strong><span class="toy-say">이름을 적으면 엉뚱한 부문의 장난 상장 한 장이 나와요.</span></span>
+
 ## play.023
 <span class="toy-icon"><img class="px" src="/img/px/play-slowest-loading.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>세상에서 가장 느린 로딩</strong><span class="toy-say">99%에서 멈춘 막대를 보며 얼마나 버티는지 재요. 핑계 40가지를 모아 보세요.</span></span>
 
@@ -2143,8 +2145,10 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 
 ## play.027
 <span class="toy-icon"><img class="px" src="/img/px/play-coffee-left.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>퇴근까지 남은 커피</strong><span class="toy-say">퇴근 시각을 고르면 남은 시간이 「커피 3.2잔·한숨 41번」으로 바뀌어요. 상상 잔수, 농담이에요.</span></span>
+
 ## play.028
 <span class="toy-icon"><img class="px" src="/img/px/play-look-busy.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>회사에서 바쁜 척 화면</strong><span class="toy-say">단추 하나로 화면이 문방구 장부 표로 가득 차요. 켜 둔 시간은 「오늘 바쁜 척」으로 쌓여요. 농담이에요.</span></span>
+
 ## play.026
 <span class="toy-icon"><img class="px" src="/img/px/play-earth-scroll.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>지구 끝까지 스크롤</strong><span class="toy-say">손가락으로 땅속 지층을 쭉 내려가며 깊이를 재고, 묻힌 우리 집 물건 14개를 찾아요. 장난이에요.</span></span>
 
@@ -2738,6 +2742,7 @@ https://monglebee-works.github.io/test/morning-card/og.png
 
 ## test/morning-card.next
 다른 글귀
+
 ## common.039
 <a href="/play/" data-sec="play">놀이터</a>
 
@@ -2818,7 +2823,6 @@ https://monglebee-works.github.io/test/morning-card/og.png
 
 ## reviews.btnplay
 놀이터 후기 남기기
-
 
 ## diskone/battery-life.title
 맥북 배터리 수명 계산기 · 디스크원
@@ -3002,6 +3006,7 @@ https://monglebee-works.github.io/img/og/diskone-battery-life.png
 
 ## diskone/ssd-life.batlink
 <a href="/diskone/battery-life/">맥북이라면 배터리 수명 계산기도 있어요</a>
+
 ## play.029
 <span class="toy-icon"><img class="px" src="/img/px/play-late-snack.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>야식 참기 타이머</strong><span class="toy-say">「참기 시작」을 누르고 야식을 버텨요. 버틴 시간이 상상 치킨 조각으로 쌓여 픽셀 카드가 돼요. 농담이에요.</span></span>
 
@@ -3359,3 +3364,94 @@ DiskOne 1.0.2 이하(1.0·1.0.1·1.0.2)를 쓰고 계신 분은 이번 한 번�
 
 ## diskone/help.042
 카카오페이 커피 한 잔 사 주기 큐알 코드
+
+## diskone/help/system-data.001
+맥 저장 공간의 「시스템 데이터」가 클 때 | 몽글비제작소
+
+## diskone/help/system-data.002
+맥 저장 공간에서 「시스템 데이터」가 크게 보일 때
+
+## diskone/help/system-data.003
+「시스템 데이터」는 어느 범주에도 들지 않는 파일을 한데 묶어 보여 주는 항목입니다.<br>표시된 크기만으로는 무엇이 차지하는지 알기 어렵습니다.<br>저장 공간 화면을 확인한 다음, 애플이 안내하는 방법을 하나씩 해 보세요.
+
+## diskone/help/system-data.004
+1. 저장 공간 확인하기
+
+## diskone/help/system-data.005
+macOS Ventura 13 이후 버전에서는 Apple 메뉴에서 「시스템 설정」을 열고, 사이드바의 「일반」과 「저장 공간」을 차례로 누르세요. 이전 버전에서는 Apple 메뉴에서 「이 Mac에 관하여」를 연 다음 「저장 공간」을 누릅니다.
+
+## diskone/help/system-data.006
+카테고리별 사용량이 보입니다. 아래 방법으로 공간을 확보하면 이 정보도 자동으로 바뀝니다.
+
+## diskone/help/system-data.007
+애플은 「시스템 데이터」(또는 「기타」)를 Apple 및 타사 파일 중 특정한 범주에 속하지 않는 모든 파일이 쓰는 공간을 재는 일반 항목이라고 설명합니다.
+
+## diskone/help/system-data.008
+2. 하나씩 살펴보기
+
+## diskone/help/system-data.009
+애플 안내에 나온 방법 중 맥에서 바로 해 볼 수 있는 것들입니다. 쉬운 것부터 해 보세요.
+
+## diskone/help/system-data.010
+휴지통 비우기
+
+## diskone/help/system-data.011
+파일을 휴지통에 넣기만 해서는 공간이 늘지 않습니다. 휴지통을 비워야 그 공간을 쓸 수 있습니다.
+
+## diskone/help/system-data.012
+다운로드 폴더 보기
+
+## diskone/help/system-data.013
+다시 필요하지 않은 파일을 지우세요. Dock에서 열거나, Finder 사이드바의 「다운로드」를 누르거나, 메뉴 막대에서 「이동」 다음 「다운로드」를 고르면 열립니다.
+
+## diskone/help/system-data.014
+미디어 정리하기
+
+## diskone/help/system-data.015
+다시 스트리밍하거나 받을 수 있는 음악·영화·팟캐스트를 지우세요. 사진 보관함처럼 큰 보관함은 외장 드라이브로 옮기는 방법도 있습니다.
+
+## diskone/help/system-data.016
+Mail 비우기
+
+## diskone/help/system-data.017
+Mail 앱을 쓴다면 메뉴 막대의 「메일상자」에서 「정크 메일 지우기」와 「삭제된 항목 지우기」를 고르세요.
+
+## diskone/help/system-data.018
+오래된 기기 백업
+
+## diskone/help/system-data.019
+맥으로 iPhone이나 iPad를 백업했다면 이전 백업을 지울 수 있습니다. 남겨 둘 백업인지 먼저 확인하세요.
+
+## diskone/help/system-data.020
+안 쓰는 앱 지우기
+
+## diskone/help/system-data.021
+더 이상 쓰지 않는 앱을 삭제하거나 제거하세요.
+
+## diskone/help/system-data.022
+이 밖의 방법은 <a href="https://support.apple.com/ko-kr/102624" target="_blank" rel="noopener">Mac에서 저장 공간 확보하기 · Apple 지원</a>에서 볼 수 있습니다.
+
+## diskone/help/system-data.023
+3. 시스템·라이브러리 폴더는 그대로 두세요
+
+## diskone/help/system-data.024
+위 방법으로 찾지 못한 파일을 정리하려고 시스템이나 라이브러리 폴더 안의 항목을 직접 지우지는 마세요. 위 애플 안내에는 특정 폴더의 파일을 골라 지우는 방법이 나오지 않습니다. 무엇인지 확실하지 않은 파일은 그대로 두세요.
+
+## diskone/help/system-data.025
+4. 디스크 상태는 디스크원으로
+
+## diskone/help/system-data.026
+공간을 정리한 김에 저장장치 상태도 살펴볼 수 있습니다. <a href="/diskone/">디스크원</a>은 맥용 디스크 확인 앱입니다. 디스크가 기록한 남은 수명과 사용 시간, 실제 속도, 가짜 용량 여부를 보여 줍니다.
+
+## diskone/help/system-data.027
+디스크원에는 폴더별 크기를 보여 주거나 파일을 지워 주는 기능이 없습니다. 파일 정리는 위 애플 안내를 따라 주세요.
+
+## diskone/help/system-data.028
+맥 저장 공간에서 「시스템 데이터」가 크게 보일 때 확인할 곳과 애플이 안내하는 정리 방법
+
+## diskone/help/system-data.029
+디스크원=/diskone/, 도움말=/diskone/help/, 시스템 데이터
+
+## diskone/help.043
+맥 저장 공간 「시스템 데이터」
+

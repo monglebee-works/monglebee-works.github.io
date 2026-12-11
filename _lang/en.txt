@@ -3387,3 +3387,94 @@ Works in your browser
 
 ## diskone/help.040
 If you use DiskOne 1.0.2 or earlier (1.0, 1.0.1 or 1.0.2), please download the new version (1.0.4) from this website and install it, just this once. The version you have now does not include the update feature, so it has to be replaced by hand. From 1.0.4 on, the app tells you by itself when a new version is out, and you only need to click "Install Update". You can also check yourself with "Check for Updates…" in the menu. Starting with 1.0.4, a small ad slot appears below the result screen. All features stay free, just as they are now.
+
+## diskone/help/system-data.001
+What to do when “System Data” looks large in Mac storage | Monglebee Works
+
+## diskone/help/system-data.002
+When “System Data” looks large in Mac storage
+
+## diskone/help/system-data.003
+“System Data” groups together files that don’t fit any other category.<br>The size shown alone doesn’t tell you what is using the space.<br>Check the Storage screen first, then try the steps Apple describes, one at a time.
+
+## diskone/help/system-data.004
+1. Check your storage
+
+## diskone/help/system-data.005
+In macOS Ventura 13 or later, open the Apple menu, choose System Settings, then click General in the sidebar and Storage. In earlier versions, choose About This Mac from the Apple menu, then click Storage.
+
+## diskone/help/system-data.006
+You will see usage by category. As you free up space with the steps below, this information updates automatically.
+
+## diskone/help/system-data.007
+Apple describes System Data (or Other) as a general category that measures the space used by all Apple and third-party files that don’t belong to a more specific category.
+
+## diskone/help/system-data.008
+2. Go through them one by one
+
+## diskone/help/system-data.009
+These are the steps from Apple’s guide that you can try right on your Mac. Start with the easy ones.
+
+## diskone/help/system-data.010
+Empty the Trash
+
+## diskone/help/system-data.011
+Moving a file to the Trash doesn’t free up space. The space becomes available only after you empty the Trash.
+
+## diskone/help/system-data.012
+Check the Downloads folder
+
+## diskone/help/system-data.013
+Delete files you no longer need. Open it from the Dock, by clicking Downloads in the Finder sidebar, or by choosing Go, then Downloads, in the menu bar.
+
+## diskone/help/system-data.014
+Tidy up media
+
+## diskone/help/system-data.015
+Delete music, movies and podcasts you can stream or download again. For large libraries such as Photos, you can also move them to an external drive.
+
+## diskone/help/system-data.016
+Empty Mail
+
+## diskone/help/system-data.017
+If you use the Mail app, choose Erase Junk Mail and Erase Deleted Items from the Mailbox menu in the menu bar.
+
+## diskone/help/system-data.018
+Old device backups
+
+## diskone/help/system-data.019
+If you back up your iPhone or iPad to this Mac, you can delete old backups. Check first that it isn’t one you want to keep.
+
+## diskone/help/system-data.020
+Remove apps you don’t use
+
+## diskone/help/system-data.021
+Delete or uninstall apps you no longer use.
+
+## diskone/help/system-data.022
+For more steps, see <a href="https://support.apple.com/en-us/102624" target="_blank" rel="noopener">Free up storage space on Mac · Apple Support</a>.
+
+## diskone/help/system-data.023
+3. Leave system and Library folders alone
+
+## diskone/help/system-data.024
+If you can’t find the files with the steps above, don’t delete items inside the system or Library folders yourself. Apple’s guide above doesn’t describe picking files to delete in particular folders. If you aren’t sure what a file is, leave it where it is.
+
+## diskone/help/system-data.025
+4. Check disk health with DiskOne
+
+## diskone/help/system-data.026
+While you’re tidying up, you can also look at the condition of your drive. <a href="/diskone/">DiskOne</a> is a disk checking app for Mac. It shows the remaining life and power-on time the disk reports, its real speed, and whether its capacity is real.
+
+## diskone/help/system-data.027
+DiskOne can’t show folder sizes or delete files. For tidying files, follow Apple’s guide above.
+
+## diskone/help/system-data.028
+Where to look when “System Data” looks large in Mac storage, and the cleanup steps Apple describes
+
+## diskone/help/system-data.029
+DiskOne=/diskone/, Help=/diskone/help/, System Data
+
+## diskone/help.043
+Mac storage “System Data”
+

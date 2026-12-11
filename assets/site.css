@@ -535,6 +535,8 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 
 /* ── 디스크원 도움말: 복구 전 할 일 (/diskone/help/before-recovery/) ───────────────────────── */
 .recover .band-head { margin-bottom: var(--s5); }
+.recover .after-steps { margin-top: var(--s5); }
+.recover .container > p + p { margin-top: var(--s3); }
 .recover-alert { margin-bottom: var(--s6); border: var(--line); border-left: 8px solid var(--pink); background: var(--paper-2); box-shadow: var(--shadow); border-radius: 0 var(--radius) var(--radius) 0; padding: var(--s4) var(--s5); font-size: var(--text-lg); }
 .step-cards { list-style: none; counter-reset: sc; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
 .step-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
