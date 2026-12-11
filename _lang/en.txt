@@ -3473,7 +3473,7 @@ DiskOne can’t show folder sizes or delete files. For tidying files, follow App
 Where to look when “System Data” looks large in Mac storage, and the cleanup steps Apple describes
 
 ## diskone/help/system-data.029
-DiskOne=/diskone/, Help=/diskone/help/, System Data
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, System Data
 
 ## diskone/help.043
 Mac storage “System Data”

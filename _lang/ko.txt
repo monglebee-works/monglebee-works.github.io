@@ -3450,7 +3450,7 @@ Mail 앱을 쓴다면 메뉴 막대의 「메일상자」에서 「정크 메일
 맥 저장 공간에서 「시스템 데이터」가 크게 보일 때 확인할 곳과 애플이 안내하는 정리 방법
 
 ## diskone/help/system-data.029
-디스크원=/diskone/, 도움말=/diskone/help/, 시스템 데이터
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 시스템 데이터
 
 ## diskone/help.043
 맥 저장 공간 「시스템 데이터」
