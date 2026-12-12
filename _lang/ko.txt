@@ -1057,6 +1057,9 @@ USB-C 애플 펜슬은 누르는 힘 코칭이 없고, 손가락으로 쓰면 �
 ## hankan.049
 앱=/apps/, 한칸 문방구
 
+## hankan.heroimg
+/img/hankan-story-06.jpg
+
 ## hankan.050
 한칸 문방구 첫 연습 장면: 칸, 견본, 신호등
 

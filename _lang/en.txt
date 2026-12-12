@@ -1072,6 +1072,9 @@ Hankan is an iPad app whose own scoring engine and AI point out what to fix in y
 ## hankan.049
 Apps=/apps/, Hankan
 
+## hankan.heroimg
+/img/hankan-story-06-en.jpg
+
 ## hankan.050
 Hankan first practice scene: squares, model, signal light
 
