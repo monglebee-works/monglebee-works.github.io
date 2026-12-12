@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부르지 않아도 알아서 꺼내 쓰는 크롬 AI 스킬 · 몽글브리핑</title>
+<meta name="description" content="크롬 안의 제미나이가 저장해 둔 스킬을 보고 있는 페이지와 하려는 일에 맞춰 자동으로 적용합니다. 참고 파일을 붙여 말로 만들고, 안전 검사와 실행 전 확인까지 거치도록 다듬었습니다.">
+<link rel="canonical" href="https://monglebee-works.github.io/briefing/6/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부르지 않아도 알아서 꺼내 쓰는 크롬 AI 스킬">
+<meta property="og:description" content="크롬 안의 제미나이가 저장해 둔 스킬을 보고 있는 페이지와 하려는 일에 맞춰 자동으로 적용합니다. 참고 파일을 붙여 말로 만들고, 안전 검사와 실행 전 확인까지 거치도록 다듬었습니다.">
+<meta property="og:url" content="https://monglebee-works.github.io/briefing/6/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="briefing">
+<meta name="mg-crumbs" content="몽글브리핑=/briefing/, 6호">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/briefing/briefing.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/briefing/6/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/briefing/6/">
+</head>
+<body class="brf-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing" aria-current="page">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/briefing/6/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing" aria-current="page">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/briefing/">몽글브리핑</a></li><li aria-current="page">6호</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="brf-wrap">
+<article class="brf-post"><header><p class="brf-issue">몽글브리핑 6호 · 몽글비제작소</p><h1>부르지 않아도 알아서 꺼내 쓰는 크롬 AI 스킬</h1><time datetime="2026-12-13">2026년 12월 13일</time><p class="brf-sum"><strong>한 줄 요약</strong>크롬 안의 제미나이가 저장해 둔 스킬을 보고 있는 페이지와 하려는 일에 맞춰 자동으로 적용합니다. 참고 파일을 붙여 말로 만들고, 안전 검사와 실행 전 확인까지 거치도록 다듬었습니다.</p></header>
+<h2>골라 부르던 스킬, 이제는 알아서</h2>
+<p>스킬은 AI에게 맡길 일의 지침과 참고 자료를 한데 담아 둔 묶음입니다. 자주 하는 부탁을 저장해 두었다가 클릭 한 번으로 다시 실행하는 기능으로 시작했습니다.</p>
+<p>구글이 크롬 안의 제미나이(제미나이 인 크롬) 스킬 기능을 새로 손봤습니다. 지난 4월 크롬에 처음 들어온 뒤로, 사람들은 제품 비교나 자료 조사 같은 반복 작업용 스킬을 지금까지 수백만 개 만들었습니다.</p>
+<p>이제는 매번 스킬을 골라 부르지 않아도 됩니다. 크롬 안의 제미나이가 지금 보고 있는 페이지와 하려는 일을 살펴보고, 저장해 둔 스킬 가운데 상황에 맞는 것이 있으면 자동으로 적용합니다. 예를 들어 내 글 견본으로 만든 스킬을 저장해 두었다면, 다음에 메일 초안을 부탁할 때 따로 말하지 않아도 평소 내 문체를 반영해 써 줍니다.</p>
+<h2>말로 만들고 파일로 주고받는다</h2>
+<p>스킬 만드는 방법도 쉬워졌습니다. 하고 싶은 일을 말로 설명하면 제미나이가 알맞은 스킬을 만들어 줍니다. 팀 문체 안내나 체크리스트, 개인 양식 같은 참고 파일도 함께 붙일 수 있습니다.</p>
+<p>만든 스킬은 열린 형식인 「SKILL.md」로 가져오고 내려받을 수 있어, 이 형식을 읽는 다른 도구에서도 쓸 수 있습니다.</p>
+<h2>저장할 때와 실행할 때의 확인</h2>
+<p>자동으로 적용되는 기능이 늘어난 만큼 안전장치도 챙겼습니다. 스킬을 저장하기 전에는 바이러스토털이 먼저 검사합니다. 프롬프트 인젝션 같은 악성 행동이 없는지, 악성코드나 피싱 사이트로 연결되는 부분은 없는지 살핍니다.</p>
+<p>자동 적용 여부는 스킬마다 켜고 끌 수 있고, 원할 때는 직접 실행할 수도 있습니다. 메일을 보내거나 일정을 추가하는 것처럼 민감한 작업은 실행하기 전에 사용자에게 확인을 받습니다.</p>
+<h2>어디까지 맡길지는 내가 정한다</h2>
+<p>같은 부탁을 매번 처음부터 설명하던 수고는 줄어듭니다. 그렇다고 스킬을 전부 자동으로 둘 필요는 없습니다. 자주 쓰는 글 양식처럼 틀려도 고치기 쉬운 일은 자동 적용을 켜 두고, 남에게 바로 닿는 일은 직접 부르는 쪽으로 남겨 두면 됩니다.</p>
+<p>확인 창이 뜨면 그냥 넘기지 말고 받는 사람과 날짜를 한 번 읽어 보세요.</p>
+<p>이번 기능은 데스크톱 크롬에 차례로 퍼지는 중이라, 오늘 크롬을 열었을 때 아직 보이지 않을 수도 있습니다.</p>
+<h2>몽글비 한마디</h2>
+<p>내 말투를 그대로 닮은 AI에게 딱 한 가지 일만 맡긴다면 무엇을 넘기고 싶으신가요? 며칠째 첫 문장을 못 쓰고 묵혀 둔 메일이 있다면 그것부터 맡겨 봐도 좋겠습니다. 첫머리만 받아 두고 나머지는 천천히 이어 써도 됩니다.</p>
+<h2>오늘 해 볼 것: 절대 못 누르는 「동의합니다」 단추</h2>
+<p>제미나이는 민감한 일 앞에서 멈춰 서서 확인을 받지만, 이 놀이터에서는 반대로 단추가 사람 손을 피해 달아납니다. 동의 단추를 누르려 하면 도망가고, 장난 약관은 점점 애원하는 말투로 바뀝니다. 몇 번 쫓으면 단추가 지쳐서 잡힙니다. 진짜 약관이나 동의 창이 아니고, 누른 기록은 저장하거나 전송하지 않습니다.</p>
+<p><a class="brf-go" href="https://monglebee-works.github.io/play/agree-button/">https://monglebee-works.github.io/play/agree-button/</a></p>
+</article>
+<nav class="brf-nav" aria-label="몽글브리핑 이동"><a href="/briefing/5/"><span>이전 호</span>겨울 저녁에 고르는 작은 것들</a><a class="all" href="/briefing/">몽글브리핑 목록</a></nav>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <!-- -->
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>
