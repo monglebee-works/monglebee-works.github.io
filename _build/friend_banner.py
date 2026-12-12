@@ -29,6 +29,6 @@ def render(s, d, fill):
         part = (PARTS / "friend-banner.html").read_text(encoding="utf-8").strip()
         part = part.replace("{{FACE}}", face()).replace("{{YT}}", YOUTUBE).replace("{{REL}}", REL)
         banner = fill(part, d, set())
-        foot = (f'<p class="foot-bottom foot-friend"><a href="{YOUTUBE}" target="_blank" rel="{REL}">{d["friend.foot"]}</a></p>')
+        foot = (f'<p class="foot-bottom foot-friend"><a href="{YOUTUBE}" target="_blank" rel="{REL}">{d["friend.foot"]} <span class="foot-ad">{d["friend.ad"]}</span></a></p>')
     s = s.replace("<!--#friend-banner-->", banner).replace("<!--#friend-foot-->", foot)
     return s

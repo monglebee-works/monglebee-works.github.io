@@ -680,3 +680,4 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .foot-friend { margin-top: var(--s2); padding-top: 0; border-top: 0; }
 .foot-friend a { color: var(--tin); text-decoration: underline; }
 .foot-friend a:hover { color: var(--honey); }
+.foot-ad { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 13px; line-height: 20px; text-decoration: none; vertical-align: 1px; } /* 띠의 「광고」 표시와 같은 모양 */
