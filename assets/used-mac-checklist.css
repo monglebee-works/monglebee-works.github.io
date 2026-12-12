@@ -83,3 +83,9 @@ a.ref { text-decoration: underline; }
 .ck-test .ck-tp li.on { background: var(--ck-ok); color: #fff; border-color: var(--ck-ok); }
 .ck-test .ck-tp li.on::before { content: "☑ "; }
 @media print { .ck-test { display: none !important; } }
+
+/* 중고 아이패드 점검표(/diskone/used-ipad-checklist/)가 같은 틀을 쓴다: 애플 문서의 모델 목록 칸. 안내 한 줄(.ck-nopr)은 화면 전용. */
+.ck-models { list-style: disc !important; padding-left: 1.5rem !important; margin: var(--s2) 0; gap: 0 !important; display: block !important; }
+.ck-models li { display: list-item; }
+.ck-models-h { color: var(--ink); margin-top: var(--s3); }
+@media print { .ck-nopr { display: none !important; } .ck-models { margin: 0; padding-left: 5mm !important; } .ck-sec .note { font-size: 8.5pt; margin: 0; } }

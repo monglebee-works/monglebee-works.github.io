@@ -3380,6 +3380,9 @@ Battery life calculator
 ## diskone/used-mac-checklist.ssdlink
 SSD lifespan calculator
 
+## diskone/used-mac-checklist.ipadlink
+Used iPad checklist before you buy
+
 ## diskone/used-mac-checklist.v1
 Okay to buy
 
@@ -3547,6 +3550,198 @@ space
 
 ## diskone/ssd-life.chklink
 <a href="/diskone/used-mac-checklist/">Buying a used Mac? There is a printable checklist too</a>
+
+## diskone/used-ipad-checklist.title
+Used iPad checklist before you buy (printable) · DiskOne
+
+## diskone/used-ipad-checklist.desc
+What to check yourself before buying a used iPad, on one A4 sheet. It has lines for battery health, screen and touch, buttons, turning off Find My, and Apple Pencil. Print it and take it along. Free.
+
+## diskone/used-ipad-checklist.crumbs
+Apps=/apps/, DiskOne=/diskone/, Used iPad checklist
+
+## diskone/used-ipad-checklist.tag
+Checklist · Free
+
+## diskone/used-ipad-checklist.h1
+Used iPad checklist before you buy
+
+## diskone/used-ipad-checklist.lead
+Everything to check before you hand over money, on one page. Print it, take it with you and tick each box.
+
+## diskone/used-ipad-checklist.print
+Print (one A4 sheet)
+
+## diskone/used-ipad-checklist.sheet
+Used iPad checklist before you buy
+
+## diskone/used-ipad-checklist.t1
+Model · year
+
+## diskone/used-ipad-checklist.t2
+Serial number
+
+## diskone/used-ipad-checklist.t3
+Seller
+
+## diskone/used-ipad-checklist.t4
+Date
+
+## diskone/used-ipad-checklist.sec1
+1. Before you meet
+
+## diskone/used-ipad-checklist.sec2
+2. Body, screen and touch
+
+## diskone/used-ipad-checklist.sec3
+3. Buttons and port
+
+## diskone/used-ipad-checklist.sec4
+4. Battery health
+
+## diskone/used-ipad-checklist.sec5
+5. Find My and locks
+
+## diskone/used-ipad-checklist.sec6
+6. Apple Pencil handwriting check
+
+## diskone/used-ipad-checklist.sec7
+7. The deal
+
+## diskone/used-ipad-checklist.sec8
+Verdict
+
+## diskone/used-ipad-checklist.a1
+I got the model, year, storage and whether it has cellular, in writing or in a photo
+
+## diskone/used-ipad-checklist.a2
+I wrote down the serial number (check it against the one on the iPad when we meet)
+
+## diskone/used-ipad-checklist.b1
+No dents, bends or gaps
+
+## diskone/used-ipad-checklist.b2
+I looked at all six solid colors and saw no dots or stains
+
+## diskone/used-ipad-checklist.b3
+I swiped a finger over every part of the screen and nothing skips or taps by itself
+
+## diskone/used-ipad-checklist.c1
+The power and volume buttons click and respond (and the Home button, if the model has one)
+
+## diskone/used-ipad-checklist.c2
+It charges when I plug a charger into the port
+
+## diskone/used-ipad-checklist.c3
+The camera, speakers, microphone, Wi-Fi and Bluetooth work
+
+## diskone/used-ipad-checklist.d1
+I opened Settings > Battery > Battery Health and wrote down the cycle count and the manufacture date
+
+## diskone/used-ipad-checklist.cyc
+Cycles
+
+## diskone/used-ipad-checklist.mfg
+Made
+
+## diskone/used-ipad-checklist.dnote
+According to Apple, you can check battery health and history with these iPad models:
+
+## diskone/used-ipad-checklist.m1
+iPad Pro (M4 and M5)
+
+## diskone/used-ipad-checklist.m2
+iPad Air (M2, M3, and M4)
+
+## diskone/used-ipad-checklist.m3
+iPad mini (A17 Pro and A20 Pro)
+
+## diskone/used-ipad-checklist.m4
+iPad (A16)
+
+## diskone/used-ipad-checklist.dnote2
+A model that is not in this list is not covered on the Apple page. Open Settings and see whether the item shows up, and ask the seller if it does not.
+
+## diskone/used-ipad-checklist.e1
+The seller signed out of their Apple account, turned off Find My (Activation Lock) and erased it, and I saw the first setup screen myself
+
+## diskone/used-ipad-checklist.e2
+No message says the iPad is managed by a company or school
+
+## diskone/used-ipad-checklist.f1
+I connected the Apple Pencil to this iPad and lines draw on the screen without breaking up
+
+## diskone/used-ipad-checklist.f2
+I wrote out to the edges and corners of the screen and nothing comes out crooked or fails to write
+
+## diskone/used-ipad-checklist.f3
+Try writing one line with Hankan
+
+## diskone/used-ipad-checklist.hklink
+About Hankan
+
+## diskone/used-ipad-checklist.hkurl
+monglebee-works.github.io/en/hankan/
+
+## diskone/used-ipad-checklist.hknote
+Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). It is still in beta, installed through TestFlight.
+
+## diskone/used-ipad-checklist.hkbeta
+Read the beta notice
+
+## diskone/used-ipad-checklist.g1
+I checked the things we agreed to include, such as the charger, Pencil and case
+
+## diskone/used-ipad-checklist.g2
+I can see the purchase receipt or a record
+
+## diskone/used-ipad-checklist.g3
+We agreed what to do if there is a problem, and wrote it down
+
+## diskone/used-ipad-checklist.pxurl
+monglebee-works.github.io/en/diskone/dead-pixel/
+
+## diskone/used-ipad-checklist.pxlink
+Screen dead pixel test
+
+## diskone/used-ipad-checklist.v1
+Okay to buy
+
+## diskone/used-ipad-checklist.v2
+Ask more, then decide
+
+## diskone/used-ipad-checklist.v3
+Do not buy
+
+## diskone/used-ipad-checklist.memo
+Notes
+
+## diskone/used-ipad-checklist.foot
+This is a general list and will not catch every problem. If something feels wrong, stop and look further.
+
+## diskone/used-ipad-checklist.linkh
+Keep going
+
+## diskone/used-ipad-checklist.maclink
+Used Mac checklist before you buy
+
+## diskone/used-ipad-checklist.note
+The screen line connects to the dead pixel test. When printed, the address appears next to the line. Ticks made on screen are not saved.
+
+## diskone/used-ipad-checklist.macq
+Buying a Mac too? See the used Mac checklist as well.
+
+## diskone/used-ipad-checklist.srch
+Sources
+
+## diskone/used-ipad-checklist.src1
+Apple Support: How to check battery health and history on your iPad
+
+## diskone/used-ipad-checklist.srcurl
+https://support.apple.com/en-us/117759
+
+## diskone/used-ipad-checklist.srcnote
+The items are a general list put together by Monglebee Works. The list of models that show battery health is copied as it is from this Apple page (published November 5, 2026). No number that could not be checked is used.
 
 ## diskone/dead-pixel.web
 Works in your browser

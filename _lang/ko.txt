@@ -3326,6 +3326,9 @@ monglebee-works.github.io/diskone/ssd-life/
 ## diskone/used-mac-checklist.ssdlink
 SSD 수명 계산기
 
+## diskone/used-mac-checklist.ipadlink
+중고 아이패드 사기 전 점검표
+
 ## diskone/used-mac-checklist.v1
 사도 되겠다
 
@@ -3493,6 +3496,198 @@ command 키는 혼자 눌러 보세요. ⌘W·⌘Q 같은 조합은 브라우저
 
 ## diskone/ssd-life.chklink
 <a href="/diskone/used-mac-checklist/">중고 맥을 살 거라면 사기 전 점검표도 있어요</a>
+
+## diskone/used-ipad-checklist.title
+중고 아이패드 사기 전 점검표 (인쇄용) · 디스크원
+
+## diskone/used-ipad-checklist.desc
+중고 아이패드를 사기 전에 직접 볼 것을 A4 한 장에 모았어요. 배터리 성능 상태, 화면·터치, 버튼, 나의 찾기 해제, 애플 펜슬 칸이 있고, 인쇄해서 들고 가면 돼요. 무료예요.
+
+## diskone/used-ipad-checklist.crumbs
+앱=/apps/, 디스크원=/diskone/, 중고 아이패드 사기 전 점검표
+
+## diskone/used-ipad-checklist.tag
+점검표 · 무료
+
+## diskone/used-ipad-checklist.h1
+중고 아이패드 사기 전 점검표
+
+## diskone/used-ipad-checklist.lead
+거래하기 전에 직접 확인할 것을 한 장에 모았어요. 인쇄해서 가져가 칸마다 체크하세요.
+
+## diskone/used-ipad-checklist.print
+인쇄하기 (A4 한 장)
+
+## diskone/used-ipad-checklist.sheet
+중고 아이패드 사기 전 점검표
+
+## diskone/used-ipad-checklist.t1
+모델·연식
+
+## diskone/used-ipad-checklist.t2
+시리얼 번호
+
+## diskone/used-ipad-checklist.t3
+판매자
+
+## diskone/used-ipad-checklist.t4
+날짜
+
+## diskone/used-ipad-checklist.sec1
+1. 만나기 전에
+
+## diskone/used-ipad-checklist.sec2
+2. 겉모습과 화면·터치
+
+## diskone/used-ipad-checklist.sec3
+3. 버튼과 단자
+
+## diskone/used-ipad-checklist.sec4
+4. 배터리 성능 상태
+
+## diskone/used-ipad-checklist.sec5
+5. 나의 찾기와 잠금
+
+## diskone/used-ipad-checklist.sec6
+6. 애플 펜슬 필기 확인
+
+## diskone/used-ipad-checklist.sec7
+7. 거래
+
+## diskone/used-ipad-checklist.sec8
+판정
+
+## diskone/used-ipad-checklist.a1
+모델·연식·저장 용량·셀룰러 여부를 글이나 사진으로 받았다
+
+## diskone/used-ipad-checklist.a2
+시리얼 번호를 받아 적었다 (만나서 본체의 번호와 맞는지 본다)
+
+## diskone/used-ipad-checklist.b1
+찍힘·휘어짐·벌어진 틈이 없다
+
+## diskone/used-ipad-checklist.b2
+단색 여섯 가지를 모두 보고 점·얼룩이 없다
+
+## diskone/used-ipad-checklist.b3
+손가락으로 화면 구석구석을 쓸어 보며 끊기거나 멋대로 눌리는 곳이 없다
+
+## diskone/used-ipad-checklist.c1
+전원·음량 버튼이 눌리고 반응한다 (홈 버튼이 있는 모델이라면 홈 버튼도)
+
+## diskone/used-ipad-checklist.c2
+충전 단자에 충전기를 꽂으면 충전이 된다
+
+## diskone/used-ipad-checklist.c3
+카메라·스피커·마이크와 와이파이·블루투스가 된다
+
+## diskone/used-ipad-checklist.d1
+「설정 > 배터리 > 배터리 성능 상태」를 열어 보고 사이클 수와 제조일을 적었다
+
+## diskone/used-ipad-checklist.cyc
+사이클
+
+## diskone/used-ipad-checklist.mfg
+제조일
+
+## diskone/used-ipad-checklist.dnote
+애플 문서에 따르면 배터리 성능 상태와 기록은 다음 iPad 모델에서 확인할 수 있어요.
+
+## diskone/used-ipad-checklist.m1
+iPad Pro(M4 및 M5 모델)
+
+## diskone/used-ipad-checklist.m2
+iPad Air(M2, M3 및 M4 모델)
+
+## diskone/used-ipad-checklist.m3
+iPad mini(A17 Pro 및 A20 Pro)
+
+## diskone/used-ipad-checklist.m4
+iPad(A16)
+
+## diskone/used-ipad-checklist.dnote2
+이 목록에 없는 모델은 애플 문서에 적혀 있지 않아요. 설정에 이 항목이 보이는지 직접 열어 보고, 안 보이면 판매자에게 물어보세요.
+
+## diskone/used-ipad-checklist.e1
+판매자가 Apple 계정에서 로그아웃하고 「나의 찾기」(활성화 잠금)를 끈 뒤 초기화해서, 처음 설정 화면이 뜨는 것을 직접 봤다
+
+## diskone/used-ipad-checklist.e2
+회사·학교가 관리하는 기기라는 안내가 뜨지 않는다
+
+## diskone/used-ipad-checklist.f1
+애플 펜슬을 이 아이패드에 연결해 화면에 선이 끊기지 않고 그려진다
+
+## diskone/used-ipad-checklist.f2
+화면 가장자리와 구석까지 글씨를 써 보고 삐뚤어지거나 안 써지는 곳이 없다
+
+## diskone/used-ipad-checklist.f3
+한칸 문방구로 한 줄 써 보기
+
+## diskone/used-ipad-checklist.hklink
+한칸 문방구 소개
+
+## diskone/used-ipad-checklist.hkurl
+monglebee-works.github.io/hankan/
+
+## diskone/used-ipad-checklist.hknote
+한칸 문방구는 아이패드용 한글 손글씨 앱이에요(iPadOS 17.0 이상). 아직 베타 테스트 중이라 테스트플라이트로 설치해요.
+
+## diskone/used-ipad-checklist.hkbeta
+베타 공지 읽기
+
+## diskone/used-ipad-checklist.g1
+충전기·펜슬·케이스 등 같이 받기로 한 것을 확인했다
+
+## diskone/used-ipad-checklist.g2
+구매 영수증이나 기록을 볼 수 있다
+
+## diskone/used-ipad-checklist.g3
+문제가 있을 때 어떻게 할지 판매자와 말을 맞추고 글로 남겼다
+
+## diskone/used-ipad-checklist.pxurl
+monglebee-works.github.io/diskone/dead-pixel/
+
+## diskone/used-ipad-checklist.pxlink
+화면 불량화소 검사
+
+## diskone/used-ipad-checklist.v1
+사도 되겠다
+
+## diskone/used-ipad-checklist.v2
+더 물어보고 정한다
+
+## diskone/used-ipad-checklist.v3
+사지 않는다
+
+## diskone/used-ipad-checklist.memo
+메모
+
+## diskone/used-ipad-checklist.foot
+참고용 목록이에요. 모든 문제를 가려내 주지는 못하니, 이상하다 싶으면 거래를 멈추고 더 알아보세요.
+
+## diskone/used-ipad-checklist.linkh
+이어서 보기
+
+## diskone/used-ipad-checklist.maclink
+중고 맥 사기 전 점검표
+
+## diskone/used-ipad-checklist.note
+화면 칸은 불량화소 검사와 이어져 있어요. 인쇄하면 주소가 칸 옆에 같이 찍혀요. 화면에서 누른 체크는 저장하지 않아요.
+
+## diskone/used-ipad-checklist.macq
+맥도 살 거라면 중고 맥 사기 전 점검표를 같이 보세요.
+
+## diskone/used-ipad-checklist.srch
+참고
+
+## diskone/used-ipad-checklist.src1
+애플 지원: iPad에서 배터리 성능 상태 및 기록을 확인하는 방법
+
+## diskone/used-ipad-checklist.srcurl
+https://support.apple.com/ko-kr/117759
+
+## diskone/used-ipad-checklist.srcnote
+점검 항목은 몽글비제작소가 정리한 일반적인 확인 목록이에요. 배터리 성능 상태를 볼 수 있는 모델 목록은 이 애플 문서(2026년 11월 20일 게시)에서 그대로 옮겼고, 확인하지 못한 숫자는 넣지 않았어요.
 
 ## diskone/dead-pixel.web
 웹에서 바로
