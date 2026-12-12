@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use an external drive on Mac and Windows | Monglebee Works</title>
+<meta name="description" content="How to check NTFS and exFAT formats, back up files before erasing, use Disk Utility, and troubleshoot saving problems">
+<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/help/external-disk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Use an external drive on Mac and Windows | Monglebee Works">
+<meta property="og:description" content="How to check NTFS and exFAT formats, back up files before erasing, use Disk Utility, and troubleshoot saving problems">
+<meta property="og:url" content="https://monglebee-works.github.io/en/diskone/help/external-disk/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Use an external drive on Mac and Windows">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/help/external-disk/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/help/external-disk/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/help/external-disk/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/diskone/help/external-disk/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/diskone/help/external-disk/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps" aria-current="page">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/apps/">Apps</a></li><li><a href="/en/diskone/">DiskOne</a></li><li><a href="/en/diskone/help/">Help</a></li><li aria-current="page">Use an external drive on Mac and Windows</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t"><div class="container"><div><article class="doc"><p class="ask" style="color:var(--ink)"><strong>Formatting erases every file on the drive. Back up your files first.</strong></p></article><h1 id="t">Use an external drive on Mac and Windows</h1><p class="lead">If you can’t copy files to an external drive on your Mac, check its format. You can format a drive as exFAT to use it with both Mac and Windows.</p></div></div></section>
+<section class="band recover" aria-labelledby="s1"><div class="container">
+  <div class="band-head"><h2 id="s1">Why you can’t copy files to an NTFS drive on Mac</h2></div>
+  <p>A Mac can read files on an NTFS-formatted drive, but it can’t save or copy files to it. The drive may be fine; macOS doesn’t support writing to NTFS by default. See <a href="https://support.apple.com/en-us/guide/mac-help/mchlp1770/mac" target="_blank" rel="noopener">Apple’s guide to using a Windows-formatted drive on Mac</a>.</p>
+  <p>In Finder, select the external drive and press Command-I to open Get Info. Check the Format field. If it says NTFS, you can’t copy files from your Mac to that drive.</p>
+  <p>You can reformat a drive as exFAT to use it on both Mac and Windows. Copy any files you want to keep somewhere else before you start.</p>
+</div></section>
+<section class="band cream-2 recover" aria-labelledby="s2"><div class="container">
+  <div class="band-head"><h2 id="s2">Reformat as exFAT</h2></div>
+  <p>Open Disk Utility and choose View, then Show All Devices. Select the external drive in the sidebar, click Erase, choose exFAT as the format, then start erasing. If you’re not sure which item to select, first check <a href="https://support.apple.com/en-us/guide/disk-utility/dskutl1010/mac" target="_blank" rel="noopener">Apple’s guide to formatting a drive for Windows computers</a>.</p>
+  <p>If the drive is exFAT but you still can’t save or copying keeps failing, check the connection and drive, then see Apple’s guide for <a href="https://support.apple.com/en-us/101830">when you can’t save to an external storage device</a>. If the drive contains files you need, don’t reformat it while troubleshooting.</p>
+</div></section>
+<section class="band recover" aria-labelledby="s3"><div class="container">
+  <div class="band-head"><h2 id="s3">When an external drive suddenly disappears</h2></div>
+  <p>Reconnect the cable and try another port. In Finder Settings, check that external disks are enabled under General and Sidebar. If it still doesn’t appear, open Disk Utility, choose View, then Show All Devices, and see whether the drive is listed.</p>
+  <p style="color:var(--ink)">Reconnect the drive, then use <a href="/en/diskone/">DiskOne</a> to check its status information and actual speed.</p>
+  <article class="doc"><p class="ask">If you use DiskOne 1.0.2 or earlier (1.0, 1.0.1 or 1.0.2), please download the new version (1.0.4) from this website and install it, just this once. The version you have now does not include the update feature, so it has to be replaced by hand. From 1.0.4 on, the app tells you by itself when a new version is out, and you only need to click "Install Update". You can also check yourself with "Check for Updates…" in the menu. Starting with 1.0.4, a small ad slot appears below the result screen. All features stay free, just as they are now.</p></article>
+  <h2>Best sellers (Coupang rankings)</h2><p>Popular products in Coupang's sales rankings (as of 2026-12-09). We have not measured these with DiskOne.</p><ul><li><a href="https://link.coupang.com/a/jjS2usTH40" target="_blank" rel="sponsored noopener">External SSD: Samsung Portable SSD T9 1TB</a></li><li><a href="https://link.coupang.com/a/jjS4bW8sOi" target="_blank" rel="sponsored noopener">NVMe SSD: Samsung 990 EVO Plus 1TB (MZ-V9V1T0BW)</a></li></ul><p><span lang="ko">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span> (This post is part of the Coupang Partners program, and we receive a commission from it.)</p>
+</div></section>
+<section class="band cream-2 recover"><div class="container"><p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">Download for Mac (1.0.4)</a></p><p class="note">The installer is notarized by Apple. Not available for iPhone or iPad.</p></div></section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver Blog</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>

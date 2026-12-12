@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>외장 디스크를 맥과 윈도우에서 같이 쓰기 | 몽글비제작소</title>
+<meta name="description" content="NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순서와 저장 문제 해결 안내">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/help/external-disk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="외장 디스크를 맥과 윈도우에서 같이 쓰기 | 몽글비제작소">
+<meta property="og:description" content="NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순서와 저장 문제 해결 안내">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/help/external-disk/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 외장 디스크를 맥과 윈도우에서 같이 쓰기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/help/external-disk/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/help/external-disk/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/help/external-disk/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/diskone/help/external-disk/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/diskone/help/external-disk/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/apps/">앱</a></li><li><a href="/diskone/">디스크원</a></li><li><a href="/diskone/help/">도움말</a></li><li aria-current="page">외장 디스크를 맥과 윈도우에서 같이 쓰기</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t"><div class="container"><div><article class="doc"><p class="ask" style="color:var(--ink)"><strong>포맷하면 디스크 안 파일이 모두 지워지니 먼저 백업하세요.</strong></p></article><h1 id="t">외장 디스크를 맥과 윈도우에서 같이 쓰기</h1><p class="lead">맥에서 외장 디스크로 파일이 복사되지 않는다면 포맷을 확인해 보세요. 맥과 윈도우에서 함께 쓰려면 exFAT로 포맷할 수 있습니다.</p></div></div></section>
+<section class="band recover" aria-labelledby="s1"><div class="container">
+  <div class="band-head"><h2 id="s1">맥에서 NTFS 디스크에 복사할 수 없는 이유</h2></div>
+  <p>NTFS로 포맷된 디스크는 맥에서 파일을 읽을 수 있지만 저장하거나 복사해 넣을 수는 없습니다. 디스크가 고장 난 것이 아니라, 맥이 기본으로 NTFS 쓰기를 지원하지 않기 때문입니다. <a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp1770/mac" target="_blank" rel="noopener">애플 안내 · Mac에서 Windows 컴퓨터용 디스크 사용하기</a></p>
+  <p>현재 포맷은 Finder에서 외장 디스크를 선택하고 command-I를 눌러 「정보 가져오기」를 열면 확인할 수 있습니다. 창의 「포맷」 항목을 살펴보세요. NTFS라고 나오면 맥에서 파일을 디스크로 복사할 수 없습니다.</p>
+  <p>맥과 윈도우 양쪽에서 쓸 디스크라면 exFAT로 다시 포맷할 수 있습니다. 디스크에 남겨 둘 파일을 다른 곳에 복사해 둔 뒤 진행하세요.</p>
+</div></section>
+<section class="band cream-2 recover" aria-labelledby="s2"><div class="container">
+  <div class="band-head"><h2 id="s2">exFAT로 다시 포맷하기</h2></div>
+  <p>「디스크 유틸리티」를 열고 「보기」 메뉴에서 「모든 기기 보기」를 선택하세요. 왼쪽 목록에서 외장 디스크를 고른 다음 「지우기」를 누르고, 포맷으로 exFAT를 선택해 지우기를 시작합니다. 어떤 항목을 골라야 할지 확실하지 않다면 <a href="https://support.apple.com/ko-kr/guide/disk-utility/dskutl1010/mac" target="_blank" rel="noopener">애플 안내 · Windows 컴퓨터용 디스크 포맷하기</a>의 화면과 설명을 먼저 확인하세요.</p>
+  <p>exFAT인데도 저장할 수 없거나 복사가 계속 실패하면 연결과 디스크 상태를 확인하고, 애플의 <a href="https://support.apple.com/ko-kr/101830" target="_blank" rel="noopener">애플 안내 · 외장 저장 장치에 저장할 수 없을 때</a>를 살펴보세요. 중요한 파일이 있다면 문제를 해결하기 전까지 포맷하지 마세요.</p>
+</div></section>
+<section class="band recover" aria-labelledby="s3"><div class="container">
+  <div class="band-head"><h2 id="s3">외장 디스크가 갑자기 안 보일 때</h2></div>
+  <p>케이블을 다시 연결하고 다른 포트도 사용해 보세요. Finder의 「설정」에서 「일반」과 「사이드바」의 외장 디스크 표시가 꺼져 있지 않은지 확인하세요. 그래도 나타나지 않으면 「디스크 유틸리티」에서 「보기」 다음 「모든 기기 보기」를 선택해 디스크가 목록에 있는지 살펴보세요.</p>
+  <p style="color:var(--ink)">디스크를 다시 연결한 뒤 상태와 속도를 살펴보려면 <a href="/diskone/">디스크원</a>을 사용할 수 있습니다. 디스크원이 표시하는 상태 정보와 실제 속도를 확인해 보세요.</p>
+  <article class="doc"><p class="ask">DiskOne 1.0.2 이하(1.0·1.0.1·1.0.2)를 쓰고 계신 분은 이번 한 번만 홈페이지에서 새 버전(1.0.4)을 내려받아 설치해 주세요. 지금 쓰시는 버전에는 업데이트 기능이 들어 있지 않아서 직접 바꿔 주셔야 해요. 1.0.4부터는 새 버전이 나오면 앱이 알아서 알려 드리고, 「업데이트 설치」만 누르시면 바뀌어요. 메뉴의 「업데이트 확인…」으로 직접 확인하실 수도 있어요. 1.0.4부터 결과 화면 아래에 작은 광고 칸이 생겼어요. 기능은 지금처럼 모두 무료예요.</p></article>
+  <h2>많이 팔리는 제품(쿠팡 판매 순위)</h2><p>쿠팡 판매 순위에서 많이 팔리는 제품이에요(2026-12-09 기준). 저희가 디스크원으로 재 본 제품은 아니에요.</p><ul><li><a href="https://link.coupang.com/a/jjS2usTH40" target="_blank" rel="sponsored noopener">외장 SSD: 삼성 포터블 SSD T9 1TB</a></li><li><a href="https://link.coupang.com/a/jjS4bW8sOi" target="_blank" rel="sponsored noopener">NVMe SSD: 삼성 990 EVO Plus 1TB(MZ-V9V1T0BW)</a></li></ul><p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div></section>
+<section class="band cream-2 recover"><div class="container"><p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">맥용 내려받기 (1.0.4)</a></p><p class="note">애플 공증을 받은 설치 파일이에요. 아이폰·아이패드에서는 받아지지 않아요.</p></div></section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>

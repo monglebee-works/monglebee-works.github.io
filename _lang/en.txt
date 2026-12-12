@@ -3917,3 +3917,102 @@ https://support.apple.com/en-us/102187
 
 ## diskone/help.nav-new-mac
 First check for a gifted new Mac
+
+## diskone/help.nav-external-disk
+Use an external drive on Mac and Windows
+
+## diskone/help.nav-time-machine
+Choose a Time Machine backup drive
+
+## diskone/help/external-disk.001
+Use an external drive on Mac and Windows | Monglebee Works
+
+## diskone/help/external-disk.002
+Use an external drive on Mac and Windows
+
+## diskone/help/external-disk.003
+If you can’t copy files to an external drive on your Mac, check its format. You can format a drive as exFAT to use it with both Mac and Windows.
+
+## diskone/help/external-disk.004
+Formatting erases every file on the drive. Back up your files first.
+
+## diskone/help/external-disk.005
+Why you can’t copy files to an NTFS drive on Mac
+
+## diskone/help/external-disk.006
+A Mac can read files on an NTFS-formatted drive, but it can’t save or copy files to it. The drive may be fine; macOS doesn’t support writing to NTFS by default. See <a href="https://support.apple.com/en-us/guide/mac-help/mchlp1770/mac" target="_blank" rel="noopener">Apple’s guide to using a Windows-formatted drive on Mac</a>.
+
+## diskone/help/external-disk.007
+In Finder, select the external drive and press Command-I to open Get Info. Check the Format field. If it says NTFS, you can’t copy files from your Mac to that drive.
+
+## diskone/help/external-disk.008
+You can reformat a drive as exFAT to use it on both Mac and Windows. Copy any files you want to keep somewhere else before you start.
+
+## diskone/help/external-disk.009
+Reformat as exFAT
+
+## diskone/help/external-disk.010
+Open Disk Utility and choose View, then Show All Devices. Select the external drive in the sidebar, click Erase, choose exFAT as the format, then start erasing. If you’re not sure which item to select, first check <a href="https://support.apple.com/en-us/guide/disk-utility/dskutl1010/mac" target="_blank" rel="noopener">Apple’s guide to formatting a drive for Windows computers</a>.
+
+## diskone/help/external-disk.011
+If the drive is exFAT but you still can’t save or copying keeps failing, check the connection and drive, then see Apple’s guide for <a href="https://support.apple.com/en-us/101830">when you can’t save to an external storage device</a>. If the drive contains files you need, don’t reformat it while troubleshooting.
+
+## diskone/help/external-disk.012
+How to check NTFS and exFAT formats, back up files before erasing, use Disk Utility, and troubleshoot saving problems
+
+## diskone/help/external-disk.013
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Use an external drive on Mac and Windows
+
+## diskone/help/external-disk.014
+When an external drive suddenly disappears
+
+## diskone/help/external-disk.015
+Reconnect the cable and try another port. In Finder Settings, check that external disks are enabled under General and Sidebar. If it still doesn’t appear, open Disk Utility, choose View, then Show All Devices, and see whether the drive is listed.
+
+## diskone/help/external-disk.016
+Reconnect the drive, then use <a href="/diskone/">DiskOne</a> to check its status information and actual speed.
+
+## diskone/help/time-machine.001
+How many terabytes for a Time Machine backup drive? | Monglebee Works
+
+## diskone/help/time-machine.002
+How many terabytes should a Time Machine backup drive have?
+
+## diskone/help/time-machine.003
+Choose a drive with at least twice your Mac’s storage. Use this table to find the minimum size for your Mac.
+
+## diskone/help/time-machine.004
+Choose at least twice your Mac’s storage
+
+## diskone/help/time-machine.005
+Apple recommends a Time Machine backup drive with at least twice the storage of your Mac. For example, if your Mac has 1TB of storage, choose a backup drive with at least 2TB. See <a href="https://support.apple.com/en-us/104984" target="_blank" rel="noopener">Apple’s guide to choosing a backup disk for Time Machine</a>.
+
+## diskone/help/time-machine.006
+Mac storage
+
+## diskone/help/time-machine.007
+Backup drive
+
+## diskone/help/time-machine.008
+or more
+
+## diskone/help/time-machine.009
+When the backup drive is full, Time Machine deletes older backups first to make room.
+
+## diskone/help/time-machine.010
+Use this drive only for backups. Saving other files on it leaves less room for backups.
+
+## diskone/help/time-machine.011
+A table for choosing a Time Machine backup drive at least twice the size of your Mac’s storage
+
+## diskone/help/time-machine.012
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Time Machine backup drive
+
+## diskone/help/time-machine.013
+Check its status with DiskOne
+
+## diskone/help/time-machine.014
+After connecting your new external drive to your Mac, use DiskOne to check the drive’s status. DiskOne shows status information reported by connected drives and their actual speed.
+
+## diskone/help/time-machine.015
+For help formatting a drive to use with Mac and Windows, see <a href="/diskone/help/external-disk/">Use an external drive on Mac and Windows</a>.
