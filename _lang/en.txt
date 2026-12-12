@@ -935,7 +935,7 @@ iPadOS 17.0 or later
 Beta testers wanted
 
 ## hankan.004
-Our own scoring engine and AI point out what to fix in your Hangul handwriting. It started on a day Captain Bee didn't like his own handwriting.
+Our own scoring engine checks your strokes, from stroke order to pen pressure. Keep practicing, and your font ingredients gather in the honeycomb.
 
 ## hankan.005
 Join the beta (TestFlight)
