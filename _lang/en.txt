@@ -998,7 +998,7 @@ Swipe for more. These are development sketches; the final screens may differ.
 1. Jellybee says hi when you open the app
 
 ## hankan.025
-2. Captain Bee: “This is annoying.”
+2. Captain Bee: “This is a hassle.”
 
 ## hankan.026
 3. The Jellybees transform: “Shall we build it?”
@@ -1136,7 +1136,7 @@ Hankan day-one story in 16 panels
 Jellybee says hi when you open the app
 
 ## hankan.054
-Captain Bee: “This is annoying.”
+Captain Bee: “This is a hassle.”
 
 ## hankan.055
 The Jellybees transform: “Shall we build it?”

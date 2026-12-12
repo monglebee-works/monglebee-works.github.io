@@ -44,7 +44,7 @@
     "ipad"
    ],
    "page": "/hankan/",
-   "pic": "/img/hankan-story-06.jpg",
+   "pic": {"ko": "/img/hankan-story-06.jpg", "en": "/img/hankan-story-06-en.jpg"},
    "pic_size": [
     999,
     750

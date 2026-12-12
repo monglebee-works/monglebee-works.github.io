@@ -63,7 +63,7 @@ def only_line(a, lang, d):
 def pic(a, lang, d):
     if a.get("pic"):
         w, h = a["pic_size"]
-        return f'<img src="{a["pic"]}" width="{w}" height="{h}" loading="lazy" alt="{E(pick(a["alt"], lang))}">'
+        return f'<img src="{E(pick(a["pic"], lang)) if isinstance(a["pic"], dict) else a["pic"]}" width="{w}" height="{h}" loading="lazy" alt="{E(pick(a["alt"], lang))}">'
     return f'<span class="ph" role="img" aria-label="{d["apps.043"]}"><img class="px" src="/img/px/jellybee-shift-honey.svg" width="96" height="96" alt=""></span>'
 
 
