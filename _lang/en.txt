@@ -4099,7 +4099,7 @@ If the problem continues after mounting, run First Aid in Disk Utility. In the s
 If Disk Utility says the disk is about to fail, it can’t be repaired. Back up your data and replace the disk.
 
 ## diskone/help/disk-not-showing.017
-Still stuck? Check its health with DiskOne
+Once it shows up, check its health with DiskOne
 
 ## diskone/help/disk-not-showing.018
 Once the drive shows up again, use <a href="/diskone/" style="color:#22305c;font-weight:700">DiskOne</a> to check its status information and actual speed. The values DiskOne shows can help you decide whether to keep using it.
