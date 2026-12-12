@@ -1060,6 +1060,54 @@ USB-C 애플 펜슬은 누르는 힘 코칭이 없고, 손가락으로 쓰면 �
 ## hankan.heroimg
 /img/hankan-story-06.jpg
 
+## hankan.img01
+/img/hankan-story-01.jpg
+
+## hankan.img02
+/img/hankan-story-02.jpg
+
+## hankan.img03
+/img/hankan-story-03.jpg
+
+## hankan.img04
+/img/hankan-story-04.jpg
+
+## hankan.img05
+/img/hankan-story-05.jpg
+
+## hankan.img06
+/img/hankan-story-06.jpg
+
+## hankan.img07
+/img/hankan-story-07.jpg
+
+## hankan.img08
+/img/hankan-story-08.jpg
+
+## hankan.img09
+/img/hankan-story-09.jpg
+
+## hankan.img10
+/img/hankan-story-10.jpg
+
+## hankan.img11
+/img/hankan-story-11.jpg
+
+## hankan.img12
+/img/hankan-story-12.jpg
+
+## hankan.img13
+/img/hankan-story-13.jpg
+
+## hankan.img14
+/img/hankan-story-14.jpg
+
+## hankan.img15
+/img/hankan-story-15.jpg
+
+## hankan.img16
+/img/hankan-story-16.jpg
+
 ## hankan.050
 한칸 문방구 첫 연습 장면: 칸, 견본, 신호등
 

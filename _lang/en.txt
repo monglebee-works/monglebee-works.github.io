@@ -1075,6 +1075,54 @@ Apps=/apps/, Hankan
 ## hankan.heroimg
 /img/hankan-story-06-en.jpg
 
+## hankan.img01
+/img/hankan-story-01-en.jpg
+
+## hankan.img02
+/img/hankan-story-02-en.jpg
+
+## hankan.img03
+/img/hankan-story-03-en.jpg
+
+## hankan.img04
+/img/hankan-story-04-en.jpg
+
+## hankan.img05
+/img/hankan-story-05-en.jpg
+
+## hankan.img06
+/img/hankan-story-06-en.jpg
+
+## hankan.img07
+/img/hankan-story-07-en.jpg
+
+## hankan.img08
+/img/hankan-story-08-en.jpg
+
+## hankan.img09
+/img/hankan-story-09-en.jpg
+
+## hankan.img10
+/img/hankan-story-10-en.jpg
+
+## hankan.img11
+/img/hankan-story-11-en.jpg
+
+## hankan.img12
+/img/hankan-story-12-en.jpg
+
+## hankan.img13
+/img/hankan-story-13-en.jpg
+
+## hankan.img14
+/img/hankan-story-14-en.jpg
+
+## hankan.img15
+/img/hankan-story-15-en.jpg
+
+## hankan.img16
+/img/hankan-story-16-en.jpg
+
 ## hankan.050
 Hankan first practice scene: squares, model, signal light
 
