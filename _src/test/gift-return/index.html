@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/gift-return.title}}</title>
+<meta name="description" content="{{test/gift-return.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/gift-return/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/gift-return.title}}">
+<meta property="og:description" content="{{test/gift-return.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/gift-return/">
+<meta property="og:image" content="{{test/gift-return.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/gift-return.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/gift-return.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/gift-return.eyebrow}}</p>
+<div class="titlerow"><h1 class="title">{{test/gift-return.h1}}</h1><img class="px dogmark" src="/img/px/test-gift-return.svg" width="16" height="16" alt=""></div>
+<p class="intro">{{test/gift-return.intro}}</p>
+<div class="fun"><strong>{{test/gift-return.funT}}</strong><span>{{test/gift-return.funB}}</span></div>
+<div id="quiz">
+<p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+<h2 class="qtext" id="qtext"></h2>
+<div id="opts" role="group" aria-labelledby="qtext"></div>
+<button class="btn-sub" id="back" type="button">{{test/gift-return.back}}</button>
+</div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><img class="px dogpic" id="dogPic" width="16" height="16" alt=""><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
+  // 결과 4유형: 0 칼같은 정산형, 1 더 주고 마는 형, 2 물건보다 편지형, 3 같이 고르기형 (_src/test/results.json 과 같은 열쇠·이름).
+  const RES = [
+    { key: "even-steven", name: ["칼같은 정산형", "Keeps It Even"],
+      line: ["받은 만큼 비슷하게 돌려줘야 마음이 편한 편이에요. 서로 부담이 한쪽에만 쌓이지 않게 균형을 맞추려는 사람이에요.",
+             "You feel at ease when what you give roughly matches what you got. You look out for balance so the weight never piles up on one side."],
+      signs: ["좋은 점: 주고받는 사이가 오래 편하도록 균형을 챙겨요",
+              "The good side: you keep giving and getting even, so the friendship stays comfortable for a long time"] },
+    { key: "give-extra", name: ["더 주고 마는 형", "Gives a Little Extra"],
+      line: ["받은 것보다 조금 더 주고 싶어 하는 편이에요. 상대가 반갑게 받는 모습을 보면 그게 곧 내 기쁨이 되는 사람이에요.",
+             "You like to give a little more than you got. Seeing the other person light up is your own reward."],
+      signs: ["좋은 점: 받는 사람이 환영받는다고 느끼게 해 줘요",
+              "The good side: people feel welcome and cared for around you"] },
+    { key: "letter-first", name: ["물건보다 편지형", "A Letter Over a Thing"],
+      line: ["값보다 마음이 닿는 쪽을 먼저 챙기는 편이에요. 작은 선물에도 쪽지나 편지를 곁들여 오래 남는 기억을 만들어요.",
+             "You care more about whether the feeling lands than about the price. Even a small gift comes with a note that people keep."],
+      signs: ["좋은 점: 선물이 사라진 뒤에도 마음이 남게 해요",
+              "The good side: the feeling stays long after the gift is gone"] },
+    { key: "pick-together", name: ["같이 고르기형", "Let’s Pick Together"],
+      line: ["혼자 정하기보다 같이 고르면 더 즐겁다고 느끼는 편이에요. 서로 원하는 것을 미리 나눠서 선물이 헛걸음이 되지 않게 해요.",
+             "You would rather choose together than guess alone. Sharing wishes up front means no gift misses the mark."],
+      signs: ["좋은 점: 서로 필요한 것을 맞춰서 선물이 헛걸음이 되지 않게 해요",
+              "The good side: gifts land because you match what each person actually wants"] }
+  ];
+  // 8문항 × 4보기 (각 유형이 정확히 8번씩 짝지어짐): [질문 [ko, en], [[보기 글 [ko, en], 유형번호], ...]]
+  const Q = [
+    [["크리스마스 아침, 포장된 상자를 받았어요. 열어 보기 전에 머릿속에 먼저 떠오르는 건?", "Christmas morning: you are handed a wrapped box. What crosses your mind before opening it?"],
+      [["얼마쯤 하는 걸까, 비슷한 선으로 돌려줘야겠다", "Roughly what it costs. I should give something in the same range back"], 0],
+      [["내가 준비한 건 더 크게 해 뒀으니 마음이 놓여요", "I made mine a bit bigger, so I feel easy about it"], 1],
+      [["포장지 사이에 쪽지가 끼어 있나 먼저 살펴봐요", "Whether there is a note tucked in the wrapping"], 2],
+      [["다음엔 같이 고르러 가자고 말해야겠다", "Next time we should shop for it together"], 3]],
+    [["상대가 정성껏 고른 목도리를 받았어요. 답례를 고를 때 나는?", "Someone gave you a scarf they clearly picked with care. How do you choose your return gift?"],
+      [["물건은 작게 사고 대신 긴 편지를 써요", "Keep the item small and write a long letter instead"], 2],
+      [["뭘 갖고 싶은지 먼저 물어보고 같이 골라요", "Ask what they would like and pick it together"], 3],
+      [["받은 것과 비슷한 선에서 고르고 끝내요", "Pick something in a similar range and call it even"], 0],
+      [["받은 것보다 조금 더 좋은 걸 찾아 두고 싶어요", "Look for something a little nicer than what I got"], 1]],
+    [["연말 모임에서 한도를 정해 놓고 선물을 교환하기로 했어요. 나는?", "Your year-end group agrees to swap gifts under a set limit. What do you do?"],
+      [["한도 안에서 꽉 채우고 작은 간식을 슬쩍 덧붙여요", "Use the whole limit and slip in a small snack on top"], 1],
+      [["받을 사람이 뭘 쓸지 미리 슬쩍 물어봐요", "Quietly ask what the person could actually use"], 3],
+      [["한도에 딱 맞춰서 사요. 넘지도 모자라지도 않게요", "Match the limit exactly, neither over nor under"], 0],
+      [["한도 안에서 사고 카드에 한 줄을 정성껏 써요", "Buy within the limit and write one careful line on the card"], 2]],
+    [["상대가 내가 준비한 것보다 훨씬 큰 선물을 줬어요. 그 순간 마음은?", "They gave you something much bigger than what you prepared. How do you feel?"],
+      [["값보다 이 마음이 고마워서 말로 길게 전해요", "Grateful for the thought more than the price, so I tell them at length"], 2],
+      [["고맙지만 차이가 마음에 걸려서 나중에 메워야겠다 싶어요", "Thankful, but the gap nags at me. I will even it out later"], 0],
+      [["이런 건 미리 서로 말해 두면 좋겠다고 가볍게 얘기해요", "Lightly say it would be nice to agree on this beforehand"], 3],
+      [["고마워요. 다음엔 내가 더 크게 보답해야지 싶어요", "Thank them and plan to do something bigger next time"], 1]],
+    [["내가 준비한 것보다 상대 선물이 소박했어요. 나는?", "Their gift turns out simpler than the one you prepared. What do you do?"],
+      [["내가 더 주고 싶어서 한 일이니 괜찮아요", "That is fine, I gave more because I wanted to"], 1],
+      [["쪽지가 함께 들어 있으면 그걸로 충분해요", "A short note inside is more than enough"], 2],
+      [["마음은 같으니 다음엔 비슷한 선으로 맞춰 보자고 해요", "The feeling is the same. I suggest keeping it in a similar range next time"], 0],
+      [["어떤 걸 기대했는지 서로 편하게 물어봐요", "Ask each other easily what we were hoping for"], 3]],
+    [["선물을 사러 갔는데 상대가 좋아할 만한 두 가지를 놓고 고민이에요. 나는?", "You are shopping and stuck between two things they might like. What do you do?"],
+      [["부담이 덜한 값 쪽으로 정해요. 받는 사람도 편하도록요", "Go with the lighter price so the other person feels at ease too"], 0],
+      [["한 가지를 사고 나머지는 같이 가서 고르자고 해요", "Buy one and suggest choosing the other together later"], 3],
+      [["마음이 더 가는 쪽으로 사고, 모자란 값은 내가 감당해요", "Buy the one I love more and cover the difference myself"], 1],
+      [["값이 비슷하면 편지 쓸 이야기가 있는 쪽으로 해요", "If the prices are close, pick the one with a story I can write about"], 2]],
+    [["선물을 건네는 순간, 내 입에서 나오는 말은?", "The moment you hand over the gift, what do you say?"],
+      [["“집에 가서 편지부터 읽어 봐.”", "“Read the letter first when you get home.”"], 2],
+      [["“비슷한 선에서 골랐어. 부담 갖지 마!”", "“I kept it in a similar range, so no pressure!”"], 0],
+      [["“마음에 안 들면 같이 바꾸러 가자.”", "“If it is not your thing, let’s go swap it together.”"], 3],
+      [["“하나 더 있어. 별거 아니야.”", "“There is one more. It is nothing much.”"], 1]],
+    [["연말이 지나고 선물 이야기가 나왔어요. 서로 얼마나 썼는지가 화제가 되면?", "After the holidays, gifts come up. What if the talk turns to who spent what?"],
+      [["얼마 썼는지는 굳이 세지 않고 즐거웠으면 됐다고 해요", "Not worth counting. Enjoying it is what matters"], 1],
+      [["값 얘기보다 받은 편지 중 어느 문장이 좋았는지 얘기해요", "Skip the prices and talk about which line in the letter I liked"], 2],
+      [["내년엔 미리 상의해서 같이 정하자고 해요", "Suggest deciding together in advance next year"], 3],
+      [["있는 그대로 말하고 차이가 나면 깔끔하게 맞춰요", "Say it plainly and settle any gap cleanly"], 0]]
+  ];
+  const T = {
+    ko: { title: '선물, 받은 만큼만 돌려줘도 될까?', kick: '가까운 선물 유형', no: (i, n) => `${i} / ${n}번 질문`,
+      fun: "재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요.",
+      share: n => `나는 선물 앞에서 「${n}」래요. 너는 어느 쪽이야?`,
+      inv: '선물, 받은 만큼만 돌려줘도 될까? 같이 해 봐요. 여덟 문항이면 금방 나와요!',
+      aria: n => `결과 카드: ${n}` },
+    en: { title: 'Gifts: Is It Okay to Give Back Only What You Got?', kick: 'CLOSEST GIFT TYPE', no: (i, n) => `Question ${i} of ${n}`,
+      fun: "Just for fun — there is no right or wrong side.",
+      share: n => `Around gifts I am “${n}”. Which one are you?`,
+      inv: 'Let’s try “Is It Okay to Give Back Only What You Got?” Just eight quick questions!',
+      aria: n => `Result card: ${n}` }
+  }[en ? 'en' : 'ko'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ans = [], qi = 0, res = null;
+  const canvas = $('#cardCanvas');
+  function pick(a) {
+    const score = [0, 0, 0, 0], last = [-1, -1, -1, -1];
+    a.forEach((v, i) => { const t = Q[i][v + 1][1]; score[t]++; last[t] = i; });
+    let best = 0;
+    for (let t = 1; t < 4; t++) {
+      if (score[t] > score[best] || (score[t] === score[best] && last[t] > last[best])) best = t;
+    }
+    return best;
+  }
+  function ask() {
+    const q = Q[qi]; $('#qno').textContent = T.no(qi + 1, Q.length); $('#qfill').style.width = (qi / Q.length * 100) + '%';
+    $('#qtext').textContent = q[0][L];
+    $('#opts').innerHTML = [1, 2, 3, 4].map((k, v) => `<button class="opt" type="button" data-v="${v}" aria-pressed="${ans[qi] === v}">${q[k][0][L].replace(/&/g, '&amp;')}</button>`).join('');
+    $('#back').hidden = qi === 0;
+  }
+  $('#opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+  });
+  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  // 카드 기록 칸: 유형별 픽셀 그림(코드로 그린 선물 상자·편지 등)를 가운데 크게 놓고 이름·재미용 줄을 아래에 둔다.
+  const typeImgs = {}; const typeReady = Promise.all(RES.map(r => new Promise(ok => { const i = new Image(); i.onload = () => { typeImgs[r.key] = i; ok(); }; i.onerror = ok; i.src = `/img/px/test-gift-return-${r.key}.svg`; })));
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
+    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
+    const im = typeImgs[res.key], sz = 136;
+    c.fillStyle = '#354779'; c.fillRect(540 - sz / 2 - 8, top + 84, sz + 16, sz + 16);   // 그림 외곽선(남색)이 안 묻히게 받침을 깐다
+    if (im) { c.imageSmoothingEnabled = false; c.drawImage(im, 540 - sz / 2, top + 92, sz, sz); }
+    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 100, 1); c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, top + 92 + sz + 14 + vs + i * vs * 1.2));
+    c.fillStyle = col('tin'); c.font = body(36); c.fillText(o.sub, 540, bottom - 36);
+    return true;
+  }
+  const cardOpts = () => ({ inner, en, title: T.title, kicker: T.kick, value: res.name[L], sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() });
+  const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], disclaimer: T.fun }; return mgCard.draw(canvas, o); };
+  function finish() {
+    res = RES[pick(ans)];
+    $('#quiz').hidden = true; $('#kick').textContent = T.kick; $('#big').textContent = res.name[L]; $('#mid').textContent = res.line[L];
+    $('#note').textContent = res.signs[L]; $('#dogPic').src = `/img/px/test-gift-return-${res.key}.svg`;
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(res.name[L])); draw();
+    $('#result').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function again() { ans = []; qi = 0; res = null; $('#quiz').hidden = false; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; ask(); }
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-gift-return', title: T.title, again,
+    text: () => T.share(res.name[L]), url: () => mgTest.resultUrl(res.key), inviteText: () => T.inv });
+  ask(); Promise.all([mgCard.ready, typeReady]).then(() => { if (res) draw(); });
+})();
+</script>
+</body>
+</html>

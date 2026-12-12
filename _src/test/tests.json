@@ -104,6 +104,19 @@
   }
  },
  {
+  "slug": "gift-return",
+  "live": true,
+  "color": "pink",
+  "name": {
+   "ko": "선물, 받은 만큼만 돌려줘도 될까?",
+   "en": "Is It Okay to Give Back Only What You Got?"
+  },
+  "desc": {
+   "ko": "크리스마스 선물 장면 여덟 개로 네 가지 유형 가운데 가까운 쪽을 봐요. 재미용이에요.",
+   "en": "Eight Christmas gift scenes match you with one of four types. Just for fun."
+  }
+ },
+ {
   "slug": "human-or-ai",
   "live": false,
   "color": "pink",

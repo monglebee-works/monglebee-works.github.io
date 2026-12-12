@@ -4124,3 +4124,33 @@ When an external drive suddenly disappears on Mac
 
 ## diskone/help/external-disk.017
 For a step-by-step order, see <a href="/diskone/help/disk-not-showing/">When an external drive suddenly disappears on Mac</a>.
+
+## test/gift-return.og
+https://monglebee-works.github.io/en/test/gift-return/og.png
+
+## test/gift-return.title
+Is It Okay to Give Back Only What You Got? · Monglebee Tests
+
+## test/gift-return.desc
+Pick your move in eight Christmas gift scenes and see which of four types you match: Keeps It Even, Gives a Little Extra, A Letter Over a Thing, or Let’s Pick Together. Just for fun. Free, no sign-up.
+
+## test/gift-return.crumbs
+Tests=/test/, Give Back Only What You Got?
+
+## test/gift-return.eyebrow
+CHRISTMAS GIFT TEST · 8 QUESTIONS
+
+## test/gift-return.h1
+Gifts: Is It Okay to Give Back Only What You Got?
+
+## test/gift-return.intro
+What do you do when a Christmas gift lands in your hands? Pick your move in eight scenes and we will point to the closest of four types. Every type has its own good side.
+
+## test/gift-return.funT
+Just for fun — there is no right or wrong side.
+
+## test/gift-return.funB
+All four are ways of caring for each other. Your answers are worked out on this device only and never sent anywhere.
+
+## test/gift-return.back
+Previous question

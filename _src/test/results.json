@@ -1157,5 +1157,91 @@
     ]
    }
   }
+ ],
+ "gift-return": [
+  {
+   "key": "even-steven",
+   "name": {
+    "ko": "칼같은 정산형",
+    "en": "Keeps It Even"
+   },
+   "line": {
+    "ko": "받은 만큼 비슷하게 돌려줘야 마음이 편한 편이에요. 서로 부담이 한쪽에만 쌓이지 않게 균형을 맞추려는 사람이에요.",
+    "en": "You feel at ease when what you give roughly matches what you got. You look out for balance so the weight never piles up on one side."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 주고받는 사이가 오래 편하도록 균형을 챙겨요",
+     "재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요."
+    ],
+    "en": [
+     "The good side: you keep giving and getting even, so the friendship stays comfortable for a long time",
+     "Just for fun — there is no right or wrong side."
+    ]
+   }
+  },
+  {
+   "key": "give-extra",
+   "name": {
+    "ko": "더 주고 마는 형",
+    "en": "Gives a Little Extra"
+   },
+   "line": {
+    "ko": "받은 것보다 조금 더 주고 싶어 하는 편이에요. 상대가 반갑게 받는 모습을 보면 그게 곧 내 기쁨이 되는 사람이에요.",
+    "en": "You like to give a little more than you got. Seeing the other person light up is your own reward."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 받는 사람이 환영받는다고 느끼게 해 줘요",
+     "재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요."
+    ],
+    "en": [
+     "The good side: people feel welcome and cared for around you",
+     "Just for fun — there is no right or wrong side."
+    ]
+   }
+  },
+  {
+   "key": "letter-first",
+   "name": {
+    "ko": "물건보다 편지형",
+    "en": "A Letter Over a Thing"
+   },
+   "line": {
+    "ko": "값보다 마음이 닿는 쪽을 먼저 챙기는 편이에요. 작은 선물에도 쪽지나 편지를 곁들여 오래 남는 기억을 만들어요.",
+    "en": "You care more about whether the feeling lands than about the price. Even a small gift comes with a note that people keep."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 선물이 사라진 뒤에도 마음이 남게 해요",
+     "재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요."
+    ],
+    "en": [
+     "The good side: the feeling stays long after the gift is gone",
+     "Just for fun — there is no right or wrong side."
+    ]
+   }
+  },
+  {
+   "key": "pick-together",
+   "name": {
+    "ko": "같이 고르기형",
+    "en": "Let’s Pick Together"
+   },
+   "line": {
+    "ko": "혼자 정하기보다 같이 고르면 더 즐겁다고 느끼는 편이에요. 서로 원하는 것을 미리 나눠서 선물이 헛걸음이 되지 않게 해요.",
+    "en": "You would rather choose together than guess alone. Sharing wishes up front means no gift misses the mark."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 서로 필요한 것을 맞춰서 선물이 헛걸음이 되지 않게 해요",
+     "재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요."
+    ],
+    "en": [
+     "The good side: gifts land because you match what each person actually wants",
+     "Just for fun — there is no right or wrong side."
+    ]
+   }
+  }
  ]
 }

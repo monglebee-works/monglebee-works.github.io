@@ -4097,3 +4097,33 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 
 ## diskone/help/external-disk.017
 <a href="/diskone/help/disk-not-showing/">맥에서 외장 디스크가 갑자기 안 보일 때</a>의 단계별 순서도 함께 참고해 주세요.
+
+## test/gift-return.og
+https://monglebee-works.github.io/test/gift-return/og.png
+
+## test/gift-return.title
+선물, 받은 만큼만 돌려줘도 될까? 테스트 · 몽글비 테스트
+
+## test/gift-return.desc
+크리스마스 선물 장면 여덟 개를 고르면 칼같은 정산형·더 주고 마는 형·물건보다 편지형·같이 고르기형 가운데 가까운 쪽이 나와요. 재미로 보는 테스트예요. 가입 없이 무료.
+
+## test/gift-return.crumbs
+테스트=/test/, 선물, 받은 만큼만 돌려줘도 될까?
+
+## test/gift-return.eyebrow
+크리스마스 선물 테스트 · 8문항
+
+## test/gift-return.h1
+선물, 받은 만큼만 돌려줘도 될까?
+
+## test/gift-return.intro
+크리스마스 선물 앞에서 나는 어떻게 하는 사람일까요? 여덟 장면을 고르면 네 유형 가운데 가까운 쪽을 짚어 드려요. 네 유형 모두 나름의 좋은 점이 있어요.
+
+## test/gift-return.funT
+재미로 보는 테스트예요. 어느 쪽이 맞는지 가리지 않아요.
+
+## test/gift-return.funB
+네 가지 모두 서로를 아끼는 방식이에요. 답은 이 기기 안에서만 계산하고 어디로도 보내지 않아요.
+
+## test/gift-return.back
+이전 질문
