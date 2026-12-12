@@ -1,0 +1,5 @@
+The decoded message is:
+
+**Meet me at the bus stop at noon and bring an umbrella**
+
+(Each `{number}` is a decimal ASCII code, and `_` represents a space.)

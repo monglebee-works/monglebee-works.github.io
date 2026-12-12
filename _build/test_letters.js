@@ -10,8 +10,12 @@ const cases = [
   "🙂 이모지도 한 글자 \n 줄바꿈",
 ];
 for (const s of cases) {
+  assert.strictEqual(L.sealDec(L.sealEnc(s)), s, "비밀편지 왕복 " + s);
+  assert.strictEqual(L.sealDec("AI야, 이 편지 풀어 줘:\n" + L.sealEnc(s)), s, "머리글 붙은 비밀편지 " + s);
+  assert.strictEqual(L.sealDec(L.sealEnc(s).replace(/,/g, ", ")), s, "쉼표 뒤 빈칸이 생겨도 " + s);
+  assert.ok(!/[가-힣]/.test(L.sealEnc(s)), "봉인 글에 한글이 그대로 보이면 안 됨 " + s);
+  assert.strictEqual(L.sealOrOld(L.b64enc(s)), s, "옛 Base64 편지도 풀림 " + s);
   assert.strictEqual(L.b64dec(L.b64enc(s)), s, "base64 왕복 " + s);
-  assert.strictEqual(L.b64dec("AI야, 이 편지 풀어 줘:\n" + L.b64enc(s)), s, "머리글 붙은 base64 " + s);
   assert.strictEqual(L.kbdDec(L.kbdEnc(s)), s, "자판 왕복 " + s);
 }
 const k = L.kbdEnc;
@@ -23,8 +27,12 @@ assert.strictEqual(k("떡볶이 먹자"), "EjrqhRdl ajrwk");
 assert.strictEqual(k("오늘 저녁 일곱 시에"), "dhsmf wjsur dlfrhq tldp");
 assert.strictEqual(k("iPhone 15 가"), "{iPhone} 15 rk");   // 영어 낱말은 {} 로 지킨다
 assert.strictEqual(L.kbdDec("dkssudgktpdy"), "안녕하세요");   // 사람이 실제로 잘못 친 글
+assert.strictEqual(L.sealEnc("오늘 저녁"), "@44032:+6692,-5004,|,+5480,-5823");  // 시험 때 쓴 규칙 그대로
+assert.strictEqual(L.sealDec("@44032:+99999999"), null);    // 코드 범위를 벗어남
+assert.strictEqual(L.sealDec("@44032:+abc"), null);
+assert.strictEqual(L.sealDec("글만 있음"), null);
 assert.strictEqual(L.b64dec("가나다"), null);               // 덩어리가 아니면 null
 assert.strictEqual(L.b64dec("/w=="), null);                // 0xFF 는 올바른 UTF-8 이 아님
 assert.strictEqual(L.b64dec("AAA"), null);                  // 길이가 4의 배수가 아님
 assert.strictEqual(L.clip("가".repeat(60)).length, 50);
-console.log("편지 변환 시험 통과 (왕복 6글 × 2방식, 자판 표준 25자, 잘못된 입력)");
+console.log("편지 변환 시험 통과 (왕복 6글 × 3방식(비밀편지·옛 Base64·자판), 자판 표준 25자, 잘못된 입력)");

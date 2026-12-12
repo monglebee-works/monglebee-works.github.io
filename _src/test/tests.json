@@ -4,12 +4,12 @@
   "live": true,
   "color": "sky",
   "name": {
-   "ko": "AI만 읽는 비밀편지",
-   "en": "Secret Letter Only AI Can Read"
+   "ko": "AI만 읽는 비밀 편지",
+   "en": "A Secret Letter Only AI Can Read"
   },
   "desc": {
-   "ko": "받는 사람 이름과 짧은 편지를 쓰면 AI만 읽을 수 있는 글로 봉인해 줘요. 봉투 카드를 보내 챗GPT·제미나이에 붙여 보게 해 보세요.",
-   "en": "Write a name and a short letter and seal it into text only an AI can read. Send the envelope card and let them paste it into ChatGPT or Gemini."
+   "ko": "한글 편지를 사람 눈에는 알아보기 힘든 글로 바꿔요. 받은 친구가 AI에 붙여 넣어 보세요.",
+   "en": "Turn a letter into text that's hard for human eyes to read. Your friend pastes it into an AI."
   }
  },
  {

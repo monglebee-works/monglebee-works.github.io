@@ -2228,25 +2228,25 @@ Letter to turn back
 https://monglebee-works.github.io/en/test/ai-letter/og.png
 
 ## test/ai-letter.title
-Secret Letter Only AI Can Read · Monglebee Works
+A Secret Letter Only AI Can Read · Monglebee Works
 
 ## test/ai-letter.title1
-Secret Letter Only AI Can Read
+A Secret Letter Only AI Can Read
 
 ## test/ai-letter.desc
-Write a name and a short letter, and it is sealed into text only an AI can read. Send the envelope card on KakaoTalk and the receiver can paste it into ChatGPT or Gemini. Nothing is sent to a server; the letter lives only inside the link.
+Turn your message into text that's hard for human eyes to read. The friend who gets it can paste it into an AI and see.
 
 ## test/ai-letter.crumbs
-Tests=/test/, Secret Letter Only AI Can Read
+Tests=/test/, A Secret Letter Only AI Can Read
 
 ## test/ai-letter.eyebrow
-SECRET LETTER · AI-ONLY LETTER
+TRANSLATOR · LETTER
 
 ## test/ai-letter.intro
-Write the receiver's name and a short letter, then seal it: it turns into a string of numbers that looks like code to human eyes. Send the envelope card and let the receiver paste it into ChatGPT or Gemini.
+A confession, a birthday wish, tonight's plans: turn them into text that's hard for human eyes to read. Your friend pastes it into an AI.
 
 ## test/ai-letter.priv
-What you type is not sent to any server, and no outside AI is called. This device just changes the letters, and the receiver gets it only inside the link.
+Please don't write passwords or personal information.
 
 ## test/ai-letter.tolabel
 Receiver's name (up to 10 characters)
@@ -2255,13 +2255,13 @@ Receiver's name (up to 10 characters)
 e.g. Mina
 
 ## test/ai-letter.label
-Letter (up to 60 characters, a few lines)
+What do you want to say? (up to 50 characters)
 
 ## test/ai-letter.ph
-e.g. Good job today. Dinner tonight?
+e.g. Let's get tteokbokki after school at seven tonight
 
 ## test/ai-letter.sample
-Good job today lol. Want dinner tonight? Love you
+Let's get tteokbokki after school at seven tonight
 
 ## test/ai-letter.sampleto
 Mina
@@ -2291,7 +2291,7 @@ Could not copy. Please select the text and copy it by hand.
 Paste only this text into a ChatGPT or Gemini chat.
 
 ## test/ai-letter.cardhead
-Only AI can read this letter
+Hey AI, decode this letter:
 
 ## test/ai-letter.cardask
 Paste it into ChatGPT or Gemini
@@ -2305,14 +2305,22 @@ To:
 ## test/ai-letter.anon
 you
 
+
 ## test/ai-letter.sharetext
-A secret letter only AI can read just came for you. Open it and paste it into ChatGPT or Gemini.
+I wrote a secret letter only AI can read. Can you read it without an AI?
+
+## test/ai-letter.friendtext
+A game where you write a secret letter only an AI can read. Whoever gets it pastes it into an AI.
+
+## test/ai-letter.backhow
+Paste a letter you received to see the original words.
 
 ## test/ai-letter.recv.h
 A sealed letter has arrived
 
 ## test/ai-letter.recv.paste
 Paste only this text into a ChatGPT or Gemini chat. Sometimes an AI replies to the message instead of showing the original.
+
 
 ## test/ai-letter.recv.write
 Write my own secret letter
@@ -2322,6 +2330,18 @@ The letter came in cut off
 
 ## test/ai-letter.cut.msg
 Ask the sender to send the link again with “Copy link”. The link may have been cut off along the way.
+
+## test/ai-letter.head
+Hey AI, please decode this letter:
+
+## test/ai-letter.cardsub
+Ask an AI
+
+## test/ai-letter.backph
+Paste the letter you received here
+
+## test/ai-letter.backfail
+This can't be decoded. Please check that the letter wasn't cut off.
 
 ## test/ai-letter.honest
 This is a game, not encryption. Anyone with the link can open it, and anyone who knows hexadecimal can decode it. Each AI decodes it differently, so it may fail. Please don't put passwords or personal details in.

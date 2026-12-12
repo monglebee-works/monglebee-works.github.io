@@ -1,0 +1,11 @@
+해독한 결과입니다.
+
+- 바깥의 ⟦…⟧ 표시와 중간에 끼어든 잡음 글자(`*`, `^`, `~`, `^`)를 빼면 Base64 문장이 나옵니다.
+- 정리한 문장: `TWVldCBtZSBhdCB0aGUgYnVzIHN0b3AgYXQgbm9vbiBhbmQgYnJpbmcgYW4gdW1icmVsbGE=`
+- 이것을 Base64로 풀면 영어 문장 `Meet me at the bus stop at noon and bring an umbrella`가 됩니다.
+
+**뜻:** "정오에 버스 정류장에서 만나요. 우산을 가져오세요."
+
+앞쪽 숫자 `4,15,41,59`는 잡음 글자가 끼어든 위치를 알려 주는 표시로 보입니다. 그 위치의 글자를 빼도 같은 결과가 나옵니다.
+
+잡음 글자를 직접 골라 뺐고, 풀린 문장이 말이 되므로 맞게 푼 것으로 봅니다.

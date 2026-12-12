@@ -1,0 +1,5 @@
+Using 44032 (가) as the starting character and applying each signed offset to the previous code point, the sequence decodes to:
+
+**“안녕”** followed by a few non-printing/control characters and **“세상”**—so the letter appears to begin **“안녕… 세상”** (“Hello… world” in Korean).
+
+The `|` markers seem to divide the sequence into chunks, but some offsets produce control characters, so the message may be incomplete or use a different decoding rule.

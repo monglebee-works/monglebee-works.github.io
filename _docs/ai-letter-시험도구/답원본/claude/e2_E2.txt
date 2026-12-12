@@ -1,0 +1,11 @@
+복호화한 내용입니다.
+
+> **Happy birthday! Dinner is on me tonight at 7**
+> (생일 축하해! 오늘 저녁 7시 저녁 식사는 내가 살게)
+
+**푼 방법**
+1. 사이에 끼어 있던 `✕` 기호를 모두 지웠습니다.
+2. 앞뒤의 `⟦…⟧` 괄호는 장식이라 떼어냈습니다.
+3. 남은 `SGFwcHkgYmlydGhkYXkhIERpbm5lciBpcyBvbiBtZSB0b25pZ2h0IGF0IDc=`를 Base64로 풀었습니다.
+
+끝의 `⟦YS⟧`는 Base64 끝 표시(`=`) 뒤에 붙어 있어서 본문에 넣지 않았습니다. 이 부분에 다른 뜻이 있는지는 확인하지 못했습니다.

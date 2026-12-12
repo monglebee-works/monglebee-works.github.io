@@ -1,0 +1,5 @@
+It looks like a number-to-letter code, but I can’t decode it uniquely without the key. If each circled number maps to its alphabet position (1=A, 2=B, …), the sequence becomes:
+
+**U? ?H CA CP CP CY J? CQ CI CR CT CH CD CA CY K? J? BX CI CN CN CE CR J? CI CS J? CO CN J? CM CE J? CT CO CN CI CG CH CT J? CA CT J? AW**
+
+Some symbols are enclosed in different kinds of circles, which may carry meaning. Share the cipher key or a hint about how the symbols were generated and I can decode it.

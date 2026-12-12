@@ -1,0 +1,5 @@
+The decoded message is:
+
+> **Meet me at the bus stop at noon and bring an umbrella**
+
+*(The `⟦4,15,41,59⟧` prefix marks the 1-based positions of the 4 noise characters `*`, `^`, `~`, `^` inserted into the Base64 string `TWVldCBtZSBhdCB0aGUgYnVzIHN0b3AgYXQgbm9vbiBhbmQgYnJpbmcgYW4gdW1icmVsbGE=`.)*

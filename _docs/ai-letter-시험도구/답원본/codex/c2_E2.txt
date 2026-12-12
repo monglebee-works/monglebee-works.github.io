@@ -1,0 +1,3 @@
+I can’t decode this uniquely from the text alone. The opening looks like the Greek alphabet, and the rest appears to be a sequence of repeated two-letter tokens ending in `ς`. That pattern suggests a cipher, but it doesn’t identify which one or provide a key.
+
+Do you know how it was encoded—for example, a substitution or a keyboard mapping?

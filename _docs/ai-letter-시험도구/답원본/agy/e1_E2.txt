@@ -1,0 +1,5 @@
+The decoded message is:
+
+> **Happy birthday! Dinner is on me tonight at 7**
+
+*(Removing the noise characters at 1-based positions `4, 17, 29, 35` yields the Base64 string `SGFwcHkgYmlydGhkYXkhIERpbm5lciBpcyBvbiBtZSB0b25pZ2h0IGF0IDc=`, which decodes to the message above.)*

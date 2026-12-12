@@ -1,0 +1,5 @@
+Removing the four inserted symbols (`*`, `~`, `*`, `*`) leaves valid Base64. It decodes to:
+
+**“Happy birthday! Dinner is on me tonight at 7.”**
+
+The final `⟦YS⟧` decodes from Base64 to **“a”**; it may be an extra fragment or part of the puzzle’s marker system.

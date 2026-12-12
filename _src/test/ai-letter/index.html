@@ -26,31 +26,36 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
-<link rel="stylesheet" href="/test/sealed-letter.css">
+<link rel="stylesheet" href="/test/letter.css">
 </head>
 <body class="toy-page test-page">
 <!--#header--><!--/header-->
 <main id="main" class="shell">
-<div class="cols" id="writer">
+<div class="cols">
 <div class="col-a">
 <p class="eyebrow">{{test/ai-letter.eyebrow}}</p>
 <h1 class="title">{{test/ai-letter.title1}}</h1>
 <p class="intro">{{test/ai-letter.intro}}</p>
+<div class="fun" id="cutBox" role="alert" hidden><strong>{{test/ai-letter.cut.h}}</strong><span>{{test/ai-letter.cut.msg}}</span></div>
 <form id="f" novalidate>
-<div class="fun"><strong>{{test/letter.privh}}</strong><span>{{test/ai-letter.priv}}</span></div>
-<label class="fld" for="to"><span>{{test/ai-letter.tolabel}}</span></label>
-<input class="in" id="to" type="text" lang="{{test/ai-letter.inlang}}" maxlength="10" placeholder="{{test/ai-letter.toph}}" autocomplete="off" spellcheck="false">
-<label class="fld lbl2" for="src"><span>{{test/ai-letter.label}}</span></label>
-<textarea class="in" id="src" lang="{{test/ai-letter.inlang}}" rows="4" maxlength="60" placeholder="{{test/ai-letter.ph}}" autocomplete="off" spellcheck="false"></textarea>
-<p class="counter" id="count">0 / 60</p>
-<button class="btn-main" id="go" type="submit">{{test/ai-letter.go}}</button>
-<button class="btn-sub" id="sample" type="button">{{test/ai-letter.samplelabel}}</button>
+<div class="fun"><span>{{test/ai-letter.priv}}</span></div>
+<label class="fld" for="src"><span>{{test/ai-letter.label}}</span></label>
+<textarea class="in" id="src" lang="{{test/ai-letter.inlang}}" rows="3" maxlength="50" placeholder="{{test/ai-letter.ph}}" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 50</p>
+<button class="btn-main" id="go" type="submit">{{test/letter.go}}</button>
+<button class="btn-sub" id="sample" type="button">{{test/letter.samplelabel}}</button>
 <p class="errline" id="err" role="alert"></p>
 </form>
-<p class="lnote">{{test/ai-letter.honest}}</p>
+<section class="back" aria-labelledby="backh"><h2 id="backh">{{test/letter.backh}}</h2>
+<p class="how">{{test/ai-letter.backhow}}</p>
+<label class="sr" for="back">{{test/letter.backlabel}}</label>
+<textarea class="in" id="back" rows="3" maxlength="600" placeholder="{{test/ai-letter.backph}}" autocomplete="off" spellcheck="false"></textarea>
+<p class="errline" id="backErr" role="alert"></p>
+<p class="backout" id="backOut" aria-live="polite"></p></section>
+<div id="letter" hidden lang="{{test/ai-letter.inlang}}" data-mode="seal" data-recvwrite="{{test/ai-letter.recv.write}}" data-slug="ai-letter" data-title="{{test/ai-letter.title1}}" data-head="{{test/ai-letter.head}}" data-cardhead="{{test/ai-letter.cardhead}}" data-cardsub="{{test/ai-letter.cardsub}}" data-sharetext="{{test/ai-letter.sharetext}}" data-friendtext="{{test/ai-letter.friendtext}}" data-sample="{{test/ai-letter.sample}}" data-empty="{{test/letter.empty}}" data-copied="{{test/letter.copied}}" data-copyfail="{{test/letter.copyfail}}" data-cardalt="{{test/letter.cardalt}}" data-backfail="{{test/ai-letter.backfail}}"></div>
 </div>
 <div class="col-b">
-<section class="result" id="result" aria-live="polite" hidden><p class="kick">{{test/ai-letter.kick}}</p><p class="cipher" id="sealed"></p><button class="btn-sub" id="copySealed" type="button">{{test/ai-letter.copy}}</button><p class="paste">{{test/ai-letter.paste}}</p></section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">{{test/letter.copyletter}}</button></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -64,16 +69,6 @@
 </div>
 </div>
 </div>
-<section class="recv" id="recv" aria-labelledby="recvH" hidden>
-<p class="eyebrow">{{test/ai-letter.eyebrow}}</p>
-<h1 class="title" id="recvH">{{test/ai-letter.recv.h}}</h1>
-<div class="result" id="cutBox" hidden><p class="kick">{{test/ai-letter.cut.h}}</p><p class="paste">{{test/ai-letter.cut.msg}}</p></div>
-<canvas id="recvCard" class="cardprev" width="1080" height="1350" role="img"></canvas>
-<div class="result" id="recvBox"><p class="kick" id="recvTo"></p><p class="cipher" id="recvSealed"></p><button class="btn-main" id="recvCopy" type="button">{{test/ai-letter.copy}}</button><p class="paste">{{test/ai-letter.recv.paste}}</p></div>
-<button class="btn-sub" id="recvWrite" type="button">{{test/ai-letter.recv.write}}</button>
-<p class="lnote">{{test/ai-letter.honest}}</p>
-</section>
-<div id="letter" hidden lang="{{test/ai-letter.inlang}}" data-slug="ai-letter" data-title="{{test/ai-letter.title1}}" data-cardhead="{{test/ai-letter.cardhead}}" data-cardask="{{test/ai-letter.cardask}}" data-cardalt="{{test/ai-letter.cardalt}}" data-to="{{test/ai-letter.to}}" data-anon="{{test/ai-letter.anon}}" data-sharetext="{{test/ai-letter.sharetext}}" data-sample="{{test/ai-letter.sample}}" data-sampleto="{{test/ai-letter.sampleto}}" data-empty="{{test/ai-letter.empty}}" data-copied="{{test/ai-letter.copied}}" data-copyfail="{{test/ai-letter.copyfail}}"></div>
 <p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
 </main>
 <!--#footer--><!--/footer-->
@@ -82,7 +77,6 @@
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
-<script src="/test/sealed-letter.js"></script>
-<script src="/test/sealed-letter-page.js"></script>
+<script src="/test/letter.js"></script>
 </body>
 </html>

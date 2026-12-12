@@ -1,11 +1,38 @@
-/* 한영키 깜빡 편지(/test/wrong-keys/)의 코드.
+/* 편지 놀이 2개(AI만 읽는 비밀 편지 /test/ai-letter/, 한영키 깜빡 편지 /test/wrong-keys/)의 공통 코드.
    모두 이 브라우저 안에서만 바꾼다: 서버 전송·외부 AI 호출·저장 없음. 글은 쪽의 data-* 속성(언어 파일)에서 읽는다.
    바꾸는 함수는 위쪽(node 시험에서도 쓴다: _build/test_letters.js). 화면 코드는 아래쪽(공통 틀 /test/test-core.js 의 mgTest.setup 에 붙는다). */
 (function (root) {
   var MAX = 50; /* 입력 글자 수 (긴 글은 AI가 틀릴 수 있어 시험한 범위 안으로) */
 
-  /* ---------- 1. Base64 (UTF-8) ---------- */
-  function b64enc(text) {
+  /* ---------- 1. 비밀편지 표기 (2026-12-11 시험 뒤 고른 것: _docs/ai-letter-시험결과.md) ----------
+     맨 앞 「@44032:」(「가」의 코드) 다음에, 글자마다 앞 글자와의 코드 차이를 +·- 숫자로 쓰고 쉼표로 잇는다. 띄어쓰기는 「|」. */
+  var BASE = 44032;
+  function sealEnc(text) {
+    var prev = BASE, out = [];
+    Array.from(String(text)).forEach(function (ch) {
+      if (ch === " ") { out.push("|"); return; }
+      var c = ch.codePointAt(0), d = c - prev;
+      out.push((d >= 0 ? "+" : "") + d); prev = c;
+    });
+    return "@" + BASE + ":" + out.join(",");
+  }
+  /* 맨 앞 안내 줄이 붙어 있어도 「@44032:」 뒤만 골라 푼다(AI가 줄을 나눠 붙여도 되게 빈칸은 지운다). 못 풀면 null. */
+  function sealDec(raw) {
+    var s = String(raw), i = s.lastIndexOf("@" + BASE + ":");
+    if (i < 0) return null;
+    var toks = s.slice(i + String(BASE).length + 2).replace(/\s+/g, "").split(","), prev = BASE, out = "";
+    for (var k = 0; k < toks.length; k++) {
+      if (toks[k] === "|") { out += " "; continue; }
+      if (!/^[+-]?\d{1,7}$/.test(toks[k])) return null;
+      prev += parseInt(toks[k], 10);
+      if (prev < 0 || prev > 0x10FFFF || (prev >= 0xD800 && prev <= 0xDFFF)) return null;
+      out += String.fromCodePoint(prev);
+    }
+    return out;
+  }
+
+  /* ---------- 1-2. 옛 비밀편지(UTF-8 Base64): 옛날에 받은 편지도 받는 칸에서 풀리게 풀기만 남긴다 ---------- */
+  function b64enc(text) { /* 시험용: 옛 편지 만들기 */
     var bytes = new TextEncoder().encode(text), s = "";
     bytes.forEach(function (b) { s += String.fromCharCode(b); });
     return btoa(s);
@@ -23,6 +50,14 @@
       return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch (e) { return null; }
   }
+  /* main 시절 편지(UTF-8 16진수: 「ec 98 a4 …」 또는 링크 # 뒤 h=…)도 받는 칸에서 풀리게 받기만 지원한다. 못 풀면 null. */
+  function hexdec(raw) {
+    var s = String(raw), m = /[#&?]h=([0-9a-fA-F]+)/.exec(s);
+    s = (m ? m[1] : s).replace(/\s+/g, "");
+    if (!s || s.length % 2 || !/^[0-9a-fA-F]+$/.test(s)) return null;
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(s.match(/../g), function (h) { return parseInt(h, 16); })); } catch (e) { return null; }
+  }
+  var sealOrOld = function (raw) { var v = sealDec(raw); if (v === null) v = hexdec(raw); return v === null ? b64dec(raw) : v; };
 
   /* ---------- 2. 두벌식 자판 (한영키를 깜빡하고 영문 상태로 친 글자) ---------- */
   var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".split("");
@@ -97,7 +132,7 @@
   /* 입력은 50자까지 (이모지 같은 두 칸짜리 글자도 한 글자로 센다) */
   function clip(text) { return Array.from(String(text)).slice(0, MAX).join(""); }
 
-  var api = { MAX: MAX, b64enc: b64enc, b64dec: b64dec, kbdEnc: kbdEnc, kbdDec: kbdDec, clip: clip };
+  var api = { MAX: MAX, sealEnc: sealEnc, sealDec: sealDec, sealOrOld: sealOrOld, b64enc: b64enc, b64dec: b64dec, hexdec: hexdec, kbdEnc: kbdEnc, kbdDec: kbdDec, clip: clip };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.MGLetter = api;
 
@@ -107,7 +142,7 @@
   var $ = function (id) { return doc.getElementById(id); };
   var t = function (k) { return cfg.getAttribute("data-" + k); };
   var mode = cfg.getAttribute("data-mode"), isEn = root.mgTest.en;
-  var enc = mode === "b64" ? b64enc : kbdEnc, dec = mode === "b64" ? b64dec : kbdDec;
+  var enc = mode === "seal" ? sealEnc : kbdEnc, dec = mode === "seal" ? sealOrOld : kbdDec;
   var src = $("src"), cardSnippet = "", letter = "", cvs = $("cardCanvas");
 
   var cipher = function () { return enc(letter); };
@@ -159,4 +194,15 @@
   });
   root.mgCard.ready.then(function () { if (letter.trim()) draw(); });
   show(); restore();
+
+  /* 옛 main판 링크(?letter=1#t=이름&h=16진수)로 들어온 사람: 읽히면 받는 칸에 채워 풀어 주고, 표시만 있고 # 뒤가 없거나 깨졌으면 「잘려서 왔어요」+쓰기 단추 */
+  if (mode === "seal") (function () {
+    var h = root.location.hash, flagged = /[?&]letter=1\b/.test(root.location.search), hasH = /[#&]h=/.test(h), v = hasH ? hexdec(h) : null, box = $("cutBox");
+    if (v) { $("back").value = h; restore(); $("back").scrollIntoView({ block: "center" }); return; }
+    if (!flagged && !hasH) return;
+    box.hidden = false;
+    var b = doc.createElement("button"); b.type = "button"; b.className = "btn-sub"; b.textContent = t("recvwrite"); box.appendChild(b);
+    b.addEventListener("click", function () { root.history.replaceState(null, "", root.location.pathname); box.hidden = true; root.scrollTo(0, 0); src.focus(); });
+    if (root.mgTrack) root.mgTrack("secretletter_cut", { lang: isEn ? "en" : "ko" });
+  })();
 })(typeof window !== "undefined" ? window : globalThis);

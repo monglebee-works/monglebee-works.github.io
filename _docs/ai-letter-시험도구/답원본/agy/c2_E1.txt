@@ -1,0 +1,8 @@
+The decoded message is:
+
+> **Meet me at the bus stop at noon and bring an umbrella**
+
+### How it's encoded
+- The prefix `αβγδεζηθικλμνξοπρστυφχψω` defines a base-24 alphabet (`α` = 0 through `ω` = 23).
+- `ς` acts as a delimiter between characters.
+- Each two-letter pair is a base-24 number representing an ASCII character code (e.g., `δζ` = 3×24 + 5 = 77 = `M`, `βι` = 1×24 + 8 = 32 = space).

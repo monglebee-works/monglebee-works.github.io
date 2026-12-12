@@ -1,0 +1,5 @@
+The decoded message is:
+
+**Happy birthday! Dinner is on me tonight at 7**
+
+*(Each number is a Unicode code-point delta starting from `44032`, with `|` representing a space.)*

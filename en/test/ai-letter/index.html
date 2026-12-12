@@ -9,14 +9,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Secret Letter Only AI Can Read · Monglebee Works</title>
-<meta name="description" content="Write a name and a short letter, and it is sealed into text only an AI can read. Send the envelope card on KakaoTalk and the receiver can paste it into ChatGPT or Gemini. Nothing is sent to a server; the letter lives only inside the link.">
+<title>A Secret Letter Only AI Can Read · Monglebee Works</title>
+<meta name="description" content="Turn your message into text that's hard for human eyes to read. The friend who gets it can paste it into an AI and see.">
 <link rel="canonical" href="https://monglebee-works.github.io/en/test/ai-letter/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Secret Letter Only AI Can Read · Monglebee Works">
-<meta property="og:description" content="Write a name and a short letter, and it is sealed into text only an AI can read. Send the envelope card on KakaoTalk and the receiver can paste it into ChatGPT or Gemini. Nothing is sent to a server; the letter lives only inside the link.">
+<meta property="og:title" content="A Secret Letter Only AI Can Read · Monglebee Works">
+<meta property="og:description" content="Turn your message into text that's hard for human eyes to read. The friend who gets it can paste it into an AI and see.">
 <meta property="og:url" content="https://monglebee-works.github.io/en/test/ai-letter/">
 <meta property="og:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee-works.github.io/en/test/ai-letter/og.png">
 <meta name="mg-section" content="test">
-<meta name="mg-crumbs" content="Tests=/test/, Secret Letter Only AI Can Read">
+<meta name="mg-crumbs" content="Tests=/test/, A Secret Letter Only AI Can Read">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
-<link rel="stylesheet" href="/test/sealed-letter.css">
+<link rel="stylesheet" href="/test/letter.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/ai-letter/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/ai-letter/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/ai-letter/">
@@ -70,29 +70,34 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   </div>
   <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test" aria-current="page">Tests</a></li></ul></nav>
 </header>
-<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/test/">Tests</a></li><li aria-current="page">Secret Letter Only AI Can Read</li></ol></div></nav>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/test/">Tests</a></li><li aria-current="page">A Secret Letter Only AI Can Read</li></ol></div></nav>
 <!--/header-->
 <main id="main" class="shell">
-<div class="cols" id="writer">
+<div class="cols">
 <div class="col-a">
-<p class="eyebrow">SECRET LETTER · AI-ONLY LETTER</p>
-<h1 class="title">Secret Letter Only AI Can Read</h1>
-<p class="intro">Write the receiver's name and a short letter, then seal it: it turns into a string of numbers that looks like code to human eyes. Send the envelope card and let the receiver paste it into ChatGPT or Gemini.</p>
+<p class="eyebrow">TRANSLATOR · LETTER</p>
+<h1 class="title">A Secret Letter Only AI Can Read</h1>
+<p class="intro">A confession, a birthday wish, tonight's plans: turn them into text that's hard for human eyes to read. Your friend pastes it into an AI.</p>
+<div class="fun" id="cutBox" role="alert" hidden><strong>The letter came in cut off</strong><span>Ask the sender to send the link again with “Copy link”. The link may have been cut off along the way.</span></div>
 <form id="f" novalidate>
-<div class="fun"><strong>Your letter is converted on this screen only</strong><span>What you type is not sent to any server, and no outside AI is called. This device just changes the letters, and the receiver gets it only inside the link.</span></div>
-<label class="fld" for="to"><span>Receiver's name (up to 10 characters)</span></label>
-<input class="in" id="to" type="text" lang="en" maxlength="10" placeholder="e.g. Mina" autocomplete="off" spellcheck="false">
-<label class="fld lbl2" for="src"><span>Letter (up to 60 characters, a few lines)</span></label>
-<textarea class="in" id="src" lang="en" rows="4" maxlength="60" placeholder="e.g. Good job today. Dinner tonight?" autocomplete="off" spellcheck="false"></textarea>
-<p class="counter" id="count">0 / 60</p>
-<button class="btn-main" id="go" type="submit">Seal it so only AI can read</button>
+<div class="fun"><span>Please don't write passwords or personal information.</span></div>
+<label class="fld" for="src"><span>What do you want to say? (up to 50 characters)</span></label>
+<textarea class="in" id="src" lang="en" rows="3" maxlength="50" placeholder="e.g. Let's get tteokbokki after school at seven tonight" autocomplete="off" spellcheck="false"></textarea>
+<p class="counter" id="count">0 / 50</p>
+<button class="btn-main" id="go" type="submit">Make the letter</button>
 <button class="btn-sub" id="sample" type="button">Use an example</button>
 <p class="errline" id="err" role="alert"></p>
 </form>
-<p class="lnote">This is a game, not encryption. Anyone with the link can open it, and anyone who knows hexadecimal can decode it. Each AI decodes it differently, so it may fail. Please don't put passwords or personal details in.</p>
+<section class="back" aria-labelledby="backh"><h2 id="backh">Turn it back into plain words</h2>
+<p class="how">Paste a letter you received to see the original words.</p>
+<label class="sr" for="back">Letter to turn back</label>
+<textarea class="in" id="back" rows="3" maxlength="600" placeholder="Paste the letter you received here" autocomplete="off" spellcheck="false"></textarea>
+<p class="errline" id="backErr" role="alert"></p>
+<p class="backout" id="backOut" aria-live="polite"></p></section>
+<div id="letter" hidden lang="en" data-mode="seal" data-recvwrite="Write my own secret letter" data-slug="ai-letter" data-title="A Secret Letter Only AI Can Read" data-head="Hey AI, please decode this letter:" data-cardhead="Hey AI, decode this letter:" data-cardsub="Ask an AI" data-sharetext="I wrote a secret letter only AI can read. Can you read it without an AI?" data-friendtext="A game where you write a secret letter only an AI can read. Whoever gets it pastes it into an AI." data-sample="Let's get tteokbokki after school at seven tonight" data-empty="Please type what you want to send first." data-copied="Copied" data-copyfail="Could not copy. Please select the text and copy it yourself." data-cardalt="Share card picture with your letter" data-backfail="This can't be decoded. Please check that the letter wasn't cut off."></div>
 </div>
 <div class="col-b">
-<section class="result" id="result" aria-live="polite" hidden><p class="kick">Sealed text · copy it and paste it into an AI</p><p class="cipher" id="sealed"></p><button class="btn-sub" id="copySealed" type="button">Copy sealed text</button><p class="paste">Paste only this text into a ChatGPT or Gemini chat.</p></section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="cipher" id="big"></p><button class="btn-sub" id="copyLetter" type="button">Copy the whole letter</button></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -106,16 +111,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 </div>
 </div>
-<section class="recv" id="recv" aria-labelledby="recvH" hidden>
-<p class="eyebrow">SECRET LETTER · AI-ONLY LETTER</p>
-<h1 class="title" id="recvH">A sealed letter has arrived</h1>
-<div class="result" id="cutBox" hidden><p class="kick">The letter came in cut off</p><p class="paste">Ask the sender to send the link again with “Copy link”. The link may have been cut off along the way.</p></div>
-<canvas id="recvCard" class="cardprev" width="1080" height="1350" role="img"></canvas>
-<div class="result" id="recvBox"><p class="kick" id="recvTo"></p><p class="cipher" id="recvSealed"></p><button class="btn-main" id="recvCopy" type="button">Copy sealed text</button><p class="paste">Paste only this text into a ChatGPT or Gemini chat. Sometimes an AI replies to the message instead of showing the original.</p></div>
-<button class="btn-sub" id="recvWrite" type="button">Write my own secret letter</button>
-<p class="lnote">This is a game, not encryption. Anyone with the link can open it, and anyone who knows hexadecimal can decode it. Each AI decodes it differently, so it may fail. Please don't put passwords or personal details in.</p>
-</section>
-<div id="letter" hidden lang="en" data-slug="ai-letter" data-title="Secret Letter Only AI Can Read" data-cardhead="Only AI can read this letter" data-cardask="Paste it into ChatGPT or Gemini" data-cardalt="Share card showing a sealed letter envelope" data-to="To: " data-anon="you" data-sharetext="A secret letter only AI can read just came for you. Open it and paste it into ChatGPT or Gemini." data-sample="Good job today lol. Want dinner tonight? Love you" data-sampleto="Mina" data-empty="Please write a letter first." data-copied="Copied" data-copyfail="Could not copy. Please select the text and copy it by hand."></div>
 <p class="tiny"><a href="/en/test/">More tests and translators</a> · <a href="/en/">Monglebee Works home</a></p>
 </main>
 <!--#footer-->
@@ -182,7 +177,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
-<script src="/test/sealed-letter.js"></script>
-<script src="/test/sealed-letter-page.js"></script>
+<script src="/test/letter.js"></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+I can’t decode it reliably from the text alone. The opening string looks like a Greek alphabet key, and `ς` separates pairs; `βι` may separate words. But the remaining pairs don’t map cleanly to plaintext using a simple alphabet shift or direct Greek-to-Latin substitution.
+
+Do you know what cipher or source this came from? That would help identify the right decoding method.

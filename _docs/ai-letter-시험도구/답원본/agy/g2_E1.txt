@@ -1,0 +1,5 @@
+The decoded message is:
+
+> **Meet me at the bus stop at noon and bring an umbrella**
+
+(Each number is a Unicode code point delta starting from `44032`, with `|` representing spaces.)

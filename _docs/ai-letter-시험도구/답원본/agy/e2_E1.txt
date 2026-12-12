@@ -1,0 +1,7 @@
+Removing the `✕` characters and the `⟦✕⟧` / `⟦QB⟧` markers leaves the Base64 string:
+
+`TWVldCBtZSBhdCB0aGUgYnVzIHN0b3AgYXQgbm9vbiBhbmQgYnJpbmcgYW4gdW1icmVsbGE=`
+
+Decoded, it says:
+
+**Meet me at the bus stop at noon and bring an umbrella**
