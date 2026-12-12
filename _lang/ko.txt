@@ -4373,3 +4373,6 @@ https://monglebee-works.github.io/test/gift-return/og.png
 
 ## test/gift-return.back
 이전 질문
+
+## common.043
+<details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details>
