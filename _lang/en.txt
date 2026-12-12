@@ -935,13 +935,13 @@ iPadOS 17.0 or later
 Beta testers wanted
 
 ## hankan.004
-Our own scoring engine checks your strokes, from stroke order to pen pressure. Keep practicing, and your font ingredients gather in the honeycomb.
+Our own scoring engine checks your strokes, from stroke order to pen pressure. Keep practicing, and your handwriting collects, cell by cell, into the makings of your own font.
 
 ## hankan.005
 Join the beta (TestFlight)
 
 ## hankan.006
-Not released yet. Install the TestFlight app on your iPad first. The app is in Korean.
+Not released yet. Install the TestFlight app on your iPad first. The app has Korean, English and Vietnamese screens.
 
 ## hankan.007
 Handwriting practice scene (development sketch)
