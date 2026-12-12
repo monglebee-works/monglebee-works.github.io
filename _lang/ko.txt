@@ -4376,3 +4376,21 @@ https://monglebee-works.github.io/test/gift-return/og.png
 
 ## common.043
 <details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details>
+
+## friend.head
+벤츠의 모든 것 [이일 팀장]
+
+## friend.line
+광고 맞아요. 근데 진짜 벤츠 잘 아는 형이에요
+
+## friend.btn
+유튜브 보기 →
+
+## friend.ad
+광고
+
+## friend.foot
+이일 팀장의 벤츠 이야기 · 유튜브 보기
+
+## friend.aria
+광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)

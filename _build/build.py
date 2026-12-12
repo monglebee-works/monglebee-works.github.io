@@ -19,6 +19,7 @@ from extract import read_lang  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
+import friend_banner  # noqa: E402
 
 GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
 
@@ -111,7 +112,7 @@ def frame(s, d, missing):
         head = re.sub(r"<!--test-->.*?<!--/test-->", "", head, flags=re.S)
     else:
         head = head.replace("<!--test-->", "").replace("<!--/test-->", "")
-    foot = fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing)
+    foot = friend_banner.render(fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing), d, fill)
     s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
     return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
 
@@ -403,7 +404,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang))
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = gtm(frame(s, d, missing))
+    s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
     s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
