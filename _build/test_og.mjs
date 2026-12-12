@@ -17,7 +17,16 @@ const LABEL = { ko: { brand: '몽글비제작소', free: '무료 테스트 · �
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const COLORS = { pink: '#E290A6', honey: '#E6BD55', sky: '#A9D0DE', mint: '#63B0AA' };
 
-function html({ lang, slug, color, small, big, line, url, icon }) {
+// 결과 그림에 한 줄 설명(SHORT)과 재미용 줄(FUN)을 따로 넣는 테스트. 설명이 길면 「…」로 잘려서 한 줄로 줄였다. 사이트 글(결과 쪽 fun)과 같은 문구.
+const FUN = { 'dog-type': { ko: '재미로 보는 테스트예요. 행동 진단이 아니에요.', en: 'Just for fun — not a behavioral diagnosis.' } };
+const SHORT = { 'dog-type': {
+  'excited-attached': { ko: '신나고 보호자 곁에 바짝 붙어 있는 편이에요.', en: 'Easily excited and happiest right beside you.' },
+  'anxious-fearful': { ko: '낯선 자리와 큰 소리에 먼저 긴장하는 편이에요.', en: 'Tense around new places and loud noises.' },
+  'aloof-predatory': { ko: '자기만의 거리를 지키는 독립적인 편이에요.', en: 'Keeps a bit of independence and personal space.' },
+  'reactive-assertive': { ko: '자기 기준이 뚜렷한 순간에 강하게 반응해요.', en: 'Reacts strongly when boundaries matter.' },
+  'calm-gentle': { ko: '주변 소란에도 차분하고 금방 익히는 편이에요.', en: 'Stays composed and picks up new cues quickly.' } } };
+
+function html({ lang, slug, color, small, big, line, url, icon, fun }) {
   let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const stars = Array.from({ length: 34 }, (_, i) => `<i style="left:${Math.floor(rnd() * 1150) + 20}px;top:${Math.floor(rnd() * 580) + 20}px;width:${i % 5 ? 6 : 12}px;height:${i % 5 ? 6 : 12}px;background:${['#E6BD55', '#F8F0DA', '#A9D0DE', '#354779'][i % 4]}"></i>`).join('');
   const bigSize = big.length > 18 ? 66 : big.length > 10 ? 82 : 100;
@@ -30,12 +39,13 @@ function html({ lang, slug, color, small, big, line, url, icon }) {
 .panel{position:absolute;right:70px;top:90px;width:300px;height:300px;background:#354779;border:6px solid #131A35;box-shadow:14px 14px 0 ${COLORS[color]};display:flex;align-items:center;justify-content:center}.panel img{width:224px;height:224px;image-rendering:pixelated}
 .small{position:absolute;left:64px;top:150px;font:40px "Galmuri11";color:${COLORS[color]};width:700px}
 .big{position:absolute;left:64px;top:210px;width:740px;font:800 ${bigSize}px/1.15 "Hahmlet",serif;color:#F8F0DA;overflow-wrap:anywhere}
-.line{position:absolute;left:64px;bottom:118px;width:1060px;font-size:36px;line-height:1.4;color:#CDD5DC;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.line{position:absolute;left:64px;bottom:${fun ? 206 : 118}px;width:1060px;font-size:36px;line-height:1.4;color:#CDD5DC;display:-webkit-box;-webkit-line-clamp:${fun ? 1 : 2};-webkit-box-orient:vertical;overflow:hidden}
+.fun{position:absolute;left:64px;bottom:152px;font-size:32px;color:#F8F0DA}
 .url{position:absolute;left:64px;bottom:50px;font:32px "Galmuri11";color:#A9D0DE}</style></head>
 <body><div class="in"></div>${stars}
 <div class="brand"><img src="/img/px/jellybee-honey.svg" alt="">${esc(LABEL[lang].brand)}</div>
 <div class="panel"><img src="${icon || `/img/px/test-${slug}.svg`}" alt=""></div>
-<div class="small">${esc(small)}</div><div class="big">${esc(big)}</div><div class="line">${esc(line)}</div><div class="url">${esc(url)}</div></body></html>`;
+<div class="small">${esc(small)}</div><div class="big">${esc(big)}</div><div class="line">${esc(line)}</div>${fun ? `<div class="fun">${esc(fun)}</div>` : ''}<div class="url">${esc(url)}</div></body></html>`;
 }
 
 const browser = await chromium.launch({ executablePath: CHROME });
@@ -55,7 +65,7 @@ for (const lang of ['ko', 'en']) {
     const base = `${SITE}${pre}/test/${t.slug}/`;
     await shoot(`${ROOT}${pre}/test/${t.slug}/og.png`, { lang, slug: t.slug, color: t.color, small: LABEL[lang].free, big: t.name[lang], line: t.desc[lang], url: base });
     for (const r of results[t.slug] || []) {
-      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], icon: fs.existsSync(`${ROOT}/img/px/test-${t.slug}-${r.key}.svg`) ? `/img/px/test-${t.slug}-${r.key}.svg` : undefined, line: r.line[lang].replace(/^[^:]*:\s*/, '').replace(/§/g, ''), url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
+      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], icon: fs.existsSync(`${ROOT}/img/px/test-${t.slug}-${r.key}.svg`) ? `/img/px/test-${t.slug}-${r.key}.svg` : undefined, line: SHORT[t.slug]?.[r.key]?.[lang] ?? r.line[lang].replace(/^[^:]*:\s*/, '').replace(/§/g, ''), fun: FUN[t.slug]?.[lang], url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
     }
   }
 }
