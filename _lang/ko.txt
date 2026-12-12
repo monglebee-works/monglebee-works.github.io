@@ -4022,3 +4022,78 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 
 ## diskone/help/time-machine.015
 타임머신용 디스크는 맥에서 백업용으로 따로 포맷해요. 그래서 윈도우와 함께 쓸 디스크와는 나눠서 사용해 주세요. 맥과 윈도우에서 함께 쓸 디스크는 <a href="/diskone/help/external-disk/">외장 디스크를 맥과 윈도우에서 같이 쓰기</a>를 참고해 주세요.
+
+## diskone/help/disk-not-showing.001
+맥에서 외장 디스크가 갑자기 안 보일 때 | 몽글비제작소
+
+## diskone/help/disk-not-showing.002
+맥에서 외장 디스크가 갑자기 안 보일 때
+
+## diskone/help/disk-not-showing.003
+파인더에 외장 디스크가 안 뜨면 아래 순서대로 하나씩 확인해 보세요. 앞쪽일수록 간단해요.
+
+## diskone/help/disk-not-showing.004
+중요한 파일이 들어 있다면 이 순서를 마칠 때까지 디스크를 지우거나 포맷하지 마세요.
+
+## diskone/help/disk-not-showing.005
+1. 케이블과 포트 바꿔 보기
+
+## diskone/help/disk-not-showing.006
+케이블을 뺐다가 다시 꽂고, 맥의 다른 포트에도 꽂아 보세요. 허브나 어댑터를 쓰고 있다면 빼고 맥에 바로 연결해 보세요. 애플도 외장 저장 장치는 케이블, 연결, 전원을 확인하라고 안내해요.
+
+## diskone/help/disk-not-showing.007
+2. 파인더 설정에서 「외장 디스크」 확인하기
+
+## diskone/help/disk-not-showing.008
+파인더에서 「Finder」 메뉴 > 「설정」을 열고 「일반」을 눌러요. 「데스크탑에서 보려는 항목」 가운데 「외장 디스크」에 체크가 되어 있는지 봐요. 「사이드바」 탭에서도 같은 항목을 고를 수 있어요.
+
+## diskone/help/disk-not-showing.009
+3. 디스크 유틸리티에서 모든 기기 보기
+
+## diskone/help/disk-not-showing.010
+「디스크 유틸리티」를 열고 「보기 > 모든 기기 보기」를 선택해요. 왼쪽 사이드바에 외장 디스크가 보이는지 확인해요.
+
+## diskone/help/disk-not-showing.011
+여기에도 보이지 않으면 아래 단계를 하기 전에 1번을 다시 해 보세요. 애플은 사이드바에 장치가 나타나지 않으면 맥이나 저장 장치에 서비스가 필요할 수 있다고 안내해요.
+
+## diskone/help/disk-not-showing.012
+4. 흐리게 보이는 볼륨은 「마운트」
+
+## diskone/help/disk-not-showing.013
+사이드바에 디스크는 있는데 볼륨 이름이 흐리게 보이면, 그 볼륨을 선택하고 「마운트」를 눌러요. 볼륨을 추출했다면 이렇게 다시 불러올 수 있어요. 외장 기기를 맥에서 뺐다가 다시 연결해도 돼요.
+
+## diskone/help/disk-not-showing.014
+5. 「검사/복구」 실행하기
+
+## diskone/help/disk-not-showing.015
+볼륨을 마운트해도 문제가 이어지면 디스크 유틸리티의 「검사/복구」를 실행해요. 사이드바에서 볼륨, 컨테이너, 저장 장치 순서로 하나씩 선택해서 「검사/복구」를 누르고 「실행」을 눌러요. 영어 화면에서는 「First Aid」라고 나와요.
+
+## diskone/help/disk-not-showing.016
+디스크 유틸리티가 디스크가 곧 고장 난다고 알려 주면 복구할 수 없어요. 데이터를 먼저 백업하고 디스크를 바꿔야 해요.
+
+## diskone/help/disk-not-showing.017
+그래도 안 되면 디스크원으로 상태 보기
+
+## diskone/help/disk-not-showing.018
+디스크가 다시 보이면 <a href="/diskone/" style="color:#22305c;font-weight:700">디스크원</a>으로 상태 정보와 실제 속도를 확인해 보세요. 디스크원이 보여 주는 값을 보고 바꿀지 더 쓸지 정할 수 있어요.
+
+## diskone/help/disk-not-showing.019
+디스크가 어떤 단계에서도 보이지 않으면 다른 맥에 연결해 보세요. 거기서도 보이지 않으면 디스크 자체에 서비스가 필요할 수 있어요.
+
+## diskone/help/disk-not-showing.020
+<a href="https://support.apple.com/ko-kr/guide/disk-utility/dskutl1040/mac" target="_blank" rel="noopener">애플 안내 · 디스크 유틸리티로 Mac 저장 장치 복구하기</a>
+
+## diskone/help/disk-not-showing.021
+파인더 설정 변경, 디스크 유틸리티 모든 기기 보기, 볼륨 마운트, 검사/복구까지 외장 디스크가 안 보일 때 확인할 순서
+
+## diskone/help/disk-not-showing.022
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 맥에서 외장 디스크가 갑자기 안 보일 때
+
+## diskone/help/disk-not-showing.023
+포맷이나 파일 복사 문제는 <a href="/diskone/help/external-disk/">외장 디스크를 맥과 윈도우에서 같이 쓰기</a>를 참고해 주세요.
+
+## diskone/help.nav-disk-not-showing
+맥에서 외장 디스크가 갑자기 안 보일 때
+
+## diskone/help/external-disk.017
+<a href="/diskone/help/disk-not-showing/">맥에서 외장 디스크가 갑자기 안 보일 때</a>의 단계별 순서도 함께 참고해 주세요.

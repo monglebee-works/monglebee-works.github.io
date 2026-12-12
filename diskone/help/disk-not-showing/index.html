@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맥에서 외장 디스크가 갑자기 안 보일 때 | 몽글비제작소</title>
+<meta name="description" content="파인더 설정 변경, 디스크 유틸리티 모든 기기 보기, 볼륨 마운트, 검사/복구까지 외장 디스크가 안 보일 때 확인할 순서">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/help/disk-not-showing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="맥에서 외장 디스크가 갑자기 안 보일 때 | 몽글비제작소">
+<meta property="og:description" content="파인더 설정 변경, 디스크 유틸리티 모든 기기 보기, 볼륨 마운트, 검사/복구까지 외장 디스크가 안 보일 때 확인할 순서">
+<meta property="og:url" content="https://monglebee-works.github.io/diskone/help/disk-not-showing/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 맥에서 외장 디스크가 갑자기 안 보일 때">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/help/disk-not-showing/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/help/disk-not-showing/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/help/disk-not-showing/">
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/diskone/help/disk-not-showing/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/diskone/help/disk-not-showing/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/apps/">앱</a></li><li><a href="/diskone/">디스크원</a></li><li><a href="/diskone/help/">도움말</a></li><li aria-current="page">맥에서 외장 디스크가 갑자기 안 보일 때</li></ol></div></nav>
+<!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t"><div class="container"><div><article class="doc"><p class="ask" style="color:var(--ink)"><strong>중요한 파일이 들어 있다면 이 순서를 마칠 때까지 디스크를 지우거나 포맷하지 마세요.</strong></p></article><h1 id="t">맥에서 외장 디스크가 갑자기 안 보일 때</h1><p class="lead">파인더에 외장 디스크가 안 뜨면 아래 순서대로 하나씩 확인해 보세요. 앞쪽일수록 간단해요.</p></div></div></section>
+<section class="band  recover" aria-labelledby="s1"><div class="container">
+  <div class="band-head"><h2 id="s1">1. 케이블과 포트 바꿔 보기</h2></div>
+  <p>케이블을 뺐다가 다시 꽂고, 맥의 다른 포트에도 꽂아 보세요. 허브나 어댑터를 쓰고 있다면 빼고 맥에 바로 연결해 보세요. 애플도 외장 저장 장치는 케이블, 연결, 전원을 확인하라고 안내해요.</p>
+</div></section>
+<section class="band cream-2 recover" aria-labelledby="s2"><div class="container">
+  <div class="band-head"><h2 id="s2">2. 파인더 설정에서 「외장 디스크」 확인하기</h2></div>
+  <p>파인더에서 「Finder」 메뉴 > 「설정」을 열고 「일반」을 눌러요. 「데스크탑에서 보려는 항목」 가운데 「외장 디스크」에 체크가 되어 있는지 봐요. 「사이드바」 탭에서도 같은 항목을 고를 수 있어요.</p>
+</div></section>
+<section class="band  recover" aria-labelledby="s3"><div class="container">
+  <div class="band-head"><h2 id="s3">3. 디스크 유틸리티에서 모든 기기 보기</h2></div>
+  <p>「디스크 유틸리티」를 열고 「보기 > 모든 기기 보기」를 선택해요. 왼쪽 사이드바에 외장 디스크가 보이는지 확인해요.</p>
+  <p>여기에도 보이지 않으면 아래 단계를 하기 전에 1번을 다시 해 보세요. 애플은 사이드바에 장치가 나타나지 않으면 맥이나 저장 장치에 서비스가 필요할 수 있다고 안내해요.</p>
+</div></section>
+<section class="band cream-2 recover" aria-labelledby="s4"><div class="container">
+  <div class="band-head"><h2 id="s4">4. 흐리게 보이는 볼륨은 「마운트」</h2></div>
+  <p>사이드바에 디스크는 있는데 볼륨 이름이 흐리게 보이면, 그 볼륨을 선택하고 「마운트」를 눌러요. 볼륨을 추출했다면 이렇게 다시 불러올 수 있어요. 외장 기기를 맥에서 뺐다가 다시 연결해도 돼요.</p>
+</div></section>
+<section class="band  recover" aria-labelledby="s5"><div class="container">
+  <div class="band-head"><h2 id="s5">5. 「검사/복구」 실행하기</h2></div>
+  <p>볼륨을 마운트해도 문제가 이어지면 디스크 유틸리티의 「검사/복구」를 실행해요. 사이드바에서 볼륨, 컨테이너, 저장 장치 순서로 하나씩 선택해서 「검사/복구」를 누르고 「실행」을 눌러요. 영어 화면에서는 「First Aid」라고 나와요.</p>
+  <p>디스크 유틸리티가 디스크가 곧 고장 난다고 알려 주면 복구할 수 없어요. 데이터를 먼저 백업하고 디스크를 바꿔야 해요.</p>
+</div></section>
+<section class="band cream-2 recover" aria-labelledby="s6"><div class="container">
+  <div class="band-head"><h2 id="s6">그래도 안 되면 디스크원으로 상태 보기</h2></div>
+  <p>디스크가 다시 보이면 <a href="/diskone/" style="color:#22305c;font-weight:700">디스크원</a>으로 상태 정보와 실제 속도를 확인해 보세요. 디스크원이 보여 주는 값을 보고 바꿀지 더 쓸지 정할 수 있어요.</p>
+  <p>디스크가 어떤 단계에서도 보이지 않으면 다른 맥에 연결해 보세요. 거기서도 보이지 않으면 디스크 자체에 서비스가 필요할 수 있어요.</p>
+  <p><a href="https://support.apple.com/ko-kr/guide/disk-utility/dskutl1040/mac" target="_blank" rel="noopener">애플 안내 · 디스크 유틸리티로 Mac 저장 장치 복구하기</a></p>
+  <p>포맷이나 파일 복사 문제는 <a href="/diskone/help/external-disk/">외장 디스크를 맥과 윈도우에서 같이 쓰기</a>를 참고해 주세요.</p>
+</div></section>
+<section class="band recover"><div class="container"><p><a class="btn" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">맥용 내려받기 (1.0.4)</a></p><p class="note">애플 공증을 받은 설치 파일이에요. 아이폰·아이패드에서는 받아지지 않아요.</p></div></section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+<!--/footer-->
+</body>
+</html>

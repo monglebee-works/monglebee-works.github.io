@@ -4049,3 +4049,78 @@ After connecting your new external drive to your Mac, use DiskOne to check the d
 
 ## diskone/help/time-machine.015
 A Time Machine drive is formatted separately for backups on your Mac, so keep it separate from a drive you use with Windows. For a drive shared with Mac and Windows, see <a href="/diskone/help/external-disk/">Use an external drive on Mac and Windows</a>.
+
+## diskone/help/disk-not-showing.001
+When an external drive suddenly disappears on Mac | Monglebee Works
+
+## diskone/help/disk-not-showing.002
+When an external drive suddenly disappears on Mac
+
+## diskone/help/disk-not-showing.003
+If an external drive stops showing up in Finder, check these steps one at a time. The earlier steps are the simplest.
+
+## diskone/help/disk-not-showing.004
+If the drive holds important files, don’t erase or format it until you’ve finished these steps.
+
+## diskone/help/disk-not-showing.005
+1. Try another cable and port
+
+## diskone/help/disk-not-showing.006
+Unplug the cable and plug it back in, then try another port on your Mac. If you use a hub or adapter, remove it and connect the drive directly. Apple also advises checking the cable, connection, and power for an external storage device.
+
+## diskone/help/disk-not-showing.007
+2. Check “External disks” in Finder Settings
+
+## diskone/help/disk-not-showing.008
+In the Finder, choose Finder > Settings and click General. Under the items to show on the desktop, check that “External disks” is selected. You can pick the same item on the Sidebar tab.
+
+## diskone/help/disk-not-showing.009
+3. Choose Show All Devices in Disk Utility
+
+## diskone/help/disk-not-showing.010
+Open Disk Utility and choose View > Show All Devices. Check whether the external drive appears in the sidebar.
+
+## diskone/help/disk-not-showing.011
+If it isn’t listed there either, try step 1 again before moving on. Apple says that if a device doesn’t appear in the sidebar, the Mac or the storage device may need service.
+
+## diskone/help/disk-not-showing.012
+4. Mount a dimmed volume
+
+## diskone/help/disk-not-showing.013
+If the drive is in the sidebar but its volume name looks dimmed, select that volume and click Mount. This brings back a volume that was ejected. You can also disconnect the external device from your Mac and reconnect it.
+
+## diskone/help/disk-not-showing.014
+5. Run First Aid
+
+## diskone/help/disk-not-showing.015
+If the problem continues after mounting, run First Aid in Disk Utility. In the sidebar, select the volume, then the container, then the storage device in turn, click First Aid, and click Run. In Korean, the same button is named “<span lang="ko">검사/복구</span>.”
+
+## diskone/help/disk-not-showing.016
+If Disk Utility says the disk is about to fail, it can’t be repaired. Back up your data and replace the disk.
+
+## diskone/help/disk-not-showing.017
+Still stuck? Check its health with DiskOne
+
+## diskone/help/disk-not-showing.018
+Once the drive shows up again, use <a href="/diskone/" style="color:#22305c;font-weight:700">DiskOne</a> to check its status information and actual speed. The values DiskOne shows can help you decide whether to keep using it.
+
+## diskone/help/disk-not-showing.019
+If the drive doesn’t appear at any step, try connecting it to another Mac. If it doesn’t show up there either, the drive itself may need service.
+
+## diskone/help/disk-not-showing.020
+<a href="https://support.apple.com/en-us/guide/disk-utility/dskutl1040/mac" target="_blank" rel="noopener">Apple guide · Repair a storage device in Disk Utility on Mac</a>
+
+## diskone/help/disk-not-showing.021
+Steps to check when an external drive disappears: Finder Settings, Show All Devices, Mount, and First Aid
+
+## diskone/help/disk-not-showing.022
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, When an external drive suddenly disappears on Mac
+
+## diskone/help/disk-not-showing.023
+For formatting or copy problems, see <a href="/diskone/help/external-disk/">Use an external drive on Mac and Windows</a>.
+
+## diskone/help.nav-disk-not-showing
+When an external drive suddenly disappears on Mac
+
+## diskone/help/external-disk.017
+For a step-by-step order, see <a href="/diskone/help/disk-not-showing/">When an external drive suddenly disappears on Mac</a>.
