@@ -941,7 +941,7 @@ Our own scoring engine checks your strokes, from stroke order to pen pressure. K
 Join the beta (TestFlight)
 
 ## hankan.006
-Not released yet. Install the TestFlight app on your iPhone or iPad first. The app is in Korean.
+Not released yet. Install the TestFlight app on your iPad first. The app is in Korean.
 
 ## hankan.007
 Handwriting practice scene (development sketch)
