@@ -76,6 +76,7 @@ body.toy-page #mgOthers .toy-icon{width:48px;border:1px solid var(--hair);border
 body.toy-page #mgOthers .toy strong{font:400 16px/1.3 var(--font-body)}
 body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
 @media(max-width:599px){body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}}
+@media(max-width:420px){.chips{gap:6px}.chip{width:44px;height:44px}.chip i{left:7px;bottom:7px}}   /* 카드가 7장이라 폰 폭에서 한 줄에 들어가게 */
 /* 1024px 이상: 왼쪽 열 = 제목·소개·카드 고르기·펜·저장 단추들, 오른쪽 열 = 카드(쓰는 칸+띠)가 주인공. 두 열 아래 한 줄로 다른 장난감·안내. 바닥글 짧게는 toy-wide.css(body.toy-wide) */
 @media(min-width:1024px){
  body.toy-wide.toy-page{display:flex;flex-direction:column}
@@ -269,11 +270,11 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   const T = en ? {
     title: 'Handwritten Year-End Card', app: 'Handwritten Year-End Card', mark: 'Written by hand', works: 'Monglebee Works',
     pad: 'Card writing area: write with a finger or a pen', shareTitle: 'A handwritten year-end card has arrived', undo: 'Undid the last stroke.', clear: 'Cleared the card.', back: 'Brought your writing back.',
-    thin: 'Thin pen', mid: 'Medium pen', thick: 'Thick pen'
+    thin: 'Thin pen', mid: 'Medium pen', thick: 'Thick pen', conf: 'What made me fall for you was', confHint: 'Keep writing from the second line'
   } : {
     title: '연말 손글씨 카드', app: '연말 손글씨 카드', mark: '손으로 썼어요', works: '몽글비제작소',
     pad: '카드에 글씨를 쓰는 칸: 손가락이나 펜으로 쓰세요', shareTitle: '손으로 쓴 연말 카드가 도착했어요', undo: '마지막 획을 되돌렸어요.', clear: '카드를 지웠어요.', back: '지운 글씨를 되돌렸어요.',
-    thin: '얇은 펜', mid: '보통 펜', thick: '굵은 펜'
+    thin: '얇은 펜', mid: '보통 펜', thick: '굵은 펜', conf: '내가 너를 좋아하게 된 계기는', confHint: '둘째 줄부터 이어서 써 보세요'
   };
   T.title = SE.app; T.app = SE.band || SE.app; T.shareTitle = SE.shareTitle;   // band: 카드 그림 띠에 한 줄로 들어가게 짧게
   const ADDR = `monglebee-works.github.io${en ? '/en' : ''}/play/handwriting-card/`;   // 카드 그림 띠에 찍히는 이 장난감 바로 주소
@@ -286,6 +287,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     { k: 'blush', ko: '분홍 눈', en: 'Pink snow', bg: 'blush', line: 'pink', dot: 'snow', art: 'star', ink: 'night-2' },
     { k: 'ice', xmas: 1, ko: '얼음 하늘', en: 'Ice sky', bg: 'sky', line: 'night', dot: 'snow', art: 'holly', ink: 'night-2' },
     { k: 'coal', ko: '석탄 밤', en: 'Coal night', bg: 'coal', line: 'ash', dot: 'snow', art: 'star', ink: 'paper' },
+    { k: 'confess', xmas: 1, ko: '고백 편지지', en: 'Confession paper', bg: 'paper', line: 'pink', dot: 'blush', art: 'letter', ink: 'night-2' },   // 첫 줄은 인쇄, 나머지는 손으로. xmas: 12/26 새해 철 전환 때 같이 빠진다
     { k: 'paper', ko: '흰 종이', en: 'White paper', only: 'plain', bg: 'frost', line: 'ice', dot: 'ice', art: 'none', ink: 'night-2' },
     { k: 'honey', ko: '꿀색 종이', en: 'Honey paper', only: 'plain', bg: 'honey', line: 'night-2', dot: 'snow', art: 'none', ink: 'night-2' },
     { k: 'sunrise', ko: '새해 첫 해', en: 'First sunrise', only: 'ny', bg: 'honey', line: 'night-2', dot: 'snow', art: 'star', ink: 'night-2' },
@@ -313,7 +315,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   function paintArt(c, d) {
     const r = rnd(7), bg = col(d.bg), line = col(d.line), dot = col(d.dot);
     c.fillStyle = bg; c.fillRect(0, 0, W, PH);
-    for (let i = 0; i < 70; i++) { const z = i % 5 ? 8 : 14; c.fillStyle = dot; c.globalAlpha = .75; c.fillRect(Math.floor(r() * (W - 80)) + 40, Math.floor(r() * (PH - 120)) + 50, z, z); }
+    for (let i = 0; i < (d.art === 'letter' ? 0 : 70); i++) { const z = i % 5 ? 8 : 14; c.fillStyle = dot; c.globalAlpha = .75; c.fillRect(Math.floor(r() * (W - 80)) + 40, Math.floor(r() * (PH - 120)) + 50, z, z); }
     c.globalAlpha = 1;
     c.strokeStyle = line; c.lineWidth = 8; c.strokeRect(30, 30, W - 60, PH - 60);
     c.lineWidth = 3; c.setLineDash([10, 10]); c.strokeRect(56, 56, W - 112, PH - 112); c.setLineDash([]);
@@ -322,6 +324,10 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     if (d.art === 'holly') {
       [[120, 130], [W - 120, by - 20]].forEach(([x, y]) => { [[-26, 0], [26, 0]].forEach(([dx]) => { c.fillStyle = col('green'); c.fillRect(x + dx - 18, y - 30, 36, 22); c.fillRect(x + dx - 12, y - 8, 24, 16); });
         c.fillStyle = col('red'); [[-14, 8], [14, 8], [0, 28]].forEach(([dx, dy]) => c.fillRect(x + dx - 12, y + dy - 12, 24, 24)); });
+    }
+    if (d.art === 'letter') {   // 고백 틀: 줄 쳐진 편지지, 첫 줄 문장만 인쇄(나머지는 손으로)
+      c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = col('night-2'); fitText(c, T.conf, FONT.b, 64, W - 200); c.fillText(T.conf, 100, 176);
+      c.strokeStyle = col('pink'); c.globalAlpha = .6; c.lineWidth = 3; for (let y = 196; y < PH - 170; y += 96) { c.beginPath(); c.moveTo(100, y); c.lineTo(W - 100, y); c.stroke(); } c.restore();
     }
     if (d.art === 'star') { star(c, 120, 140, 16, col('pink')); star(c, W - 330, 120, 10, col('paper')); star(c, 130, by, 18, col('paper')); star(c, W - 130, by - 10, 16, col('pink')); star(c, 300, by + 20, 10, col('paper')); star(c, W - 300, by + 10, 10, col('paper')); }
   }
@@ -339,9 +345,9 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   }
   function tail(c, s) { const p = s.pts, n = p.length, a = mid(p[n - 2], p[n - 1]); c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = p[n - 1][2]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(p[n - 1][0] * W, p[n - 1][1] * PH); c.stroke(); }
   const FONT = { d: s => `400 ${s}px "Galmuri11", "Gowun Dodum", sans-serif`, b: s => `400 ${s}px "Gowun Dodum", "Apple SD Gothic Neo", sans-serif` };   // 카드 그림 글꼴(사이트 틀 글꼴과 따로)
-  function stamp(c) {   // 「손으로 썼어요」 구석 도장(획 아래에 깔려 획이 가려지지 않는다)
+  function stamp(c, low) {   // 「손으로 썼어요」 구석 도장(획 아래에 깔려 획이 가려지지 않는다)
     c.save(); c.textBaseline = 'alphabetic';
-    c.font = FONT.d(44); const tw = c.measureText(T.mark).width, bw = tw + 110, bh = 88, bx = W - 62 - bw, by = 66;
+    c.font = FONT.d(44); const tw = c.measureText(T.mark).width, bw = tw + 110, bh = 88, bx = W - 62 - bw, by = low ? PH - 92 - bh : 66;   // low: 고백 틀은 도장이 아래 구석(첫 줄 글 위를 안 가린다)
     c.translate(bx + bw / 2, by + bh / 2); c.rotate(-0.05); c.translate(-bw / 2, -bh / 2);
     c.fillStyle = col('snow'); c.fillRect(0, 0, bw, bh); c.strokeStyle = col('night-2'); c.lineWidth = 5; c.strokeRect(2.5, 2.5, bw - 5, bh - 5);
     c.save(); c.translate(48, 46); c.rotate(.785);   // 연필 그림
@@ -357,7 +363,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     fitText(c, ADDR, FONT.b, 40, maxW); c.fillStyle = col('tin'); c.fillText(ADDR, 40, y0 + 116);
     c.restore();
   }
-  function paintAll(c) { paintArt(c, CARDS[cardI]); stamp(c); strokes.forEach(s => paintStroke(c, s)); paintBand(c, PH); }
+  function paintAll(c) { paintArt(c, CARDS[cardI]); stamp(c, CARDS[cardI].art === 'letter'); strokes.forEach(s => paintStroke(c, s)); paintBand(c, PH); }
 
   // ---- 화면 카드: 쓰는 칸(그림·도장·획) 한 장 + 그 아래 띠 한 장(획이 닿지 않는다) ----
   function fit() {
@@ -368,7 +374,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   }
   function draw() {
     const s = fit();
-    ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, PH); paintArt(ctx, CARDS[cardI]); stamp(ctx); strokes.forEach(st => paintStroke(ctx, st));
+    ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, PH); paintArt(ctx, CARDS[cardI]); stamp(ctx, CARDS[cardI].art === 'letter'); strokes.forEach(st => paintStroke(ctx, st));
     bctx.setTransform(s, 0, 0, s, 0, 0); bctx.clearRect(0, 0, W, BAND); paintBand(bctx, 0);
   }
   const pt = e => { const r = pad.getBoundingClientRect(), pen = e.pointerType === 'pen' && e.pressure > 0; return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, Math.round(WIDTHS[widthI].w * (pen ? 0.55 + e.pressure * 0.9 : 1) * 10) / 10]; };
@@ -419,7 +425,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   CARDS.forEach((d, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.background = col(d.bg); b.setAttribute('aria-pressed', String(i === 0));
     b.setAttribute('aria-label', en ? d.en : d.ko); b.title = en ? d.en : d.ko; b.innerHTML = '<i style="--c2:' + col(d.line) + '"></i>';
-    b.addEventListener('click', () => { cardI = i; if (!strokes.length) { penK = d.ink; pick($('#pens'), x => x.dataset.k === penK); } pick($('#chips'), x => x === b); draw(); window.mgTrack && mgTrack('hwcard_card', { card: d.k }); });
+    b.addEventListener('click', () => { cardI = i; if (!strokes.length) { penK = d.ink; pick($('#pens'), x => x.dataset.k === penK); } pick($('#chips'), x => x === b); const h = $('#hint'); if (mode === 'year') { h.dataset.h0 = h.dataset.h0 || h.textContent; h.textContent = d.art === 'letter' ? T.confHint : h.dataset.h0; } draw(); window.mgTrack && mgTrack('hwcard_card', { card: d.k }); });
     $('#chips').append(b);
   });
   PENS.forEach(p => {
@@ -436,7 +442,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   });
 
   // ---- 저장·공유용 카드 그림: 공유 줄(toy-share.js)이 저장·공유 직전에 이 함수를 부른다 ----
-  const fontsFor = () => document.fonts ? Promise.all([FONT.d(46), FONT.d(44), FONT.b(40)].map(f => document.fonts.load(f, T.mark + T.works + T.app + ADDR).catch(() => {}))) : Promise.resolve();
+  const fontsFor = () => document.fonts ? Promise.all([FONT.d(46), FONT.d(44), FONT.b(40), FONT.b(64)].map(f => document.fonts.load(f, T.mark + T.works + T.app + ADDR + T.conf).catch(() => {}))) : Promise.resolve();
   async function exportCard() { await fontsFor(); const c = card.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); paintAll(c); }
   share.addEventListener('click', async () => {   // 공유 줄이 안 붙었을 때를 위한 대비(보통은 공유 줄이 이 단추를 대신한다)
     await exportCard(); card.toBlob(async blob => { if (blob) await mgImage.send(blob, 'monglebee-handwriting-card.png', { share: true }); }, 'image/png');
