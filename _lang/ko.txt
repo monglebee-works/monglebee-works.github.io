@@ -3904,31 +3904,31 @@ https://support.apple.com/ko-kr/102187
 외장 디스크를 맥과 윈도우에서 같이 쓰기
 
 ## diskone/help/external-disk.003
-맥에서 외장 디스크로 파일이 복사되지 않는다면 포맷을 확인해 보세요. 맥과 윈도우에서 함께 쓰려면 exFAT로 포맷할 수 있습니다.
+맥에서 외장 디스크로 파일이 복사되지 않으면 포맷을 확인해 보세요. 맥과 윈도우에서 함께 쓰려면 exFAT로 포맷하면 돼요.
 
 ## diskone/help/external-disk.004
-포맷하면 디스크 안 파일이 모두 지워지니 먼저 백업하세요.
+포맷하면 디스크 안 파일이 모두 지워져요. 먼저 백업해 주세요.
 
 ## diskone/help/external-disk.005
 맥에서 NTFS 디스크에 복사할 수 없는 이유
 
 ## diskone/help/external-disk.006
-NTFS로 포맷된 디스크는 맥에서 파일을 읽을 수 있지만 저장하거나 복사해 넣을 수는 없습니다. 디스크가 고장 난 것이 아니라, 맥이 기본으로 NTFS 쓰기를 지원하지 않기 때문입니다. <a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp1770/mac" target="_blank" rel="noopener">애플 안내 · Mac에서 Windows 컴퓨터용 디스크 사용하기</a>
+NTFS로 포맷한 디스크는 맥에서 파일을 읽을 수 있지만 저장하거나 복사해 넣을 수는 없어요. 디스크 고장이 아니라 맥이 기본으로 NTFS 쓰기를 지원하지 않기 때문이에요. <a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp1770/mac" target="_blank" rel="noopener">애플 안내 · Mac에서 Windows 컴퓨터용 디스크 사용하기</a>
 
 ## diskone/help/external-disk.007
-현재 포맷은 Finder에서 외장 디스크를 선택하고 command-I를 눌러 「정보 가져오기」를 열면 확인할 수 있습니다. 창의 「포맷」 항목을 살펴보세요. NTFS라고 나오면 맥에서 파일을 디스크로 복사할 수 없습니다.
+현재 포맷은 Finder에서 외장 디스크를 선택하고 command-I를 눌러 「정보 가져오기」를 열어 확인해요. 창에서 「포맷」 항목을 살펴보세요. NTFS라면 맥에서 디스크로 파일을 복사할 수 없어요.
 
 ## diskone/help/external-disk.008
-맥과 윈도우 양쪽에서 쓸 디스크라면 exFAT로 다시 포맷할 수 있습니다. 디스크에 남겨 둘 파일을 다른 곳에 복사해 둔 뒤 진행하세요.
+맥과 윈도우 양쪽에서 쓸 디스크라면 exFAT로 다시 포맷할 수 있어요. 디스크에 남길 파일을 다른 곳에 복사한 다음 진행해 주세요.
 
 ## diskone/help/external-disk.009
 exFAT로 다시 포맷하기
 
 ## diskone/help/external-disk.010
-「디스크 유틸리티」를 열고 「보기」 메뉴에서 「모든 기기 보기」를 선택하세요. 왼쪽 목록에서 외장 디스크를 고른 다음 「지우기」를 누르고, 포맷으로 exFAT를 선택해 지우기를 시작합니다. 어떤 항목을 골라야 할지 확실하지 않다면 <a href="https://support.apple.com/ko-kr/guide/disk-utility/dskutl1010/mac" target="_blank" rel="noopener">애플 안내 · Windows 컴퓨터용 디스크 포맷하기</a>의 화면과 설명을 먼저 확인하세요.
+「디스크 유틸리티」를 열고 「보기」 메뉴에서 「모든 기기 보기」를 선택해요. 왼쪽 목록에서 외장 디스크를 고르고 「지우기」를 누른 다음 포맷으로 exFAT를 선택해 지우기를 시작해요. 어떤 항목을 골라야 할지 확실하지 않으면 <a href="https://support.apple.com/ko-kr/guide/disk-utility/dskutl1010/mac" target="_blank" rel="noopener">애플 안내 · Windows 컴퓨터용 디스크 포맷하기</a>의 화면과 설명을 먼저 확인해 보세요.
 
 ## diskone/help/external-disk.011
-exFAT인데도 저장할 수 없거나 복사가 계속 실패하면 연결과 디스크 상태를 확인하고, 애플의 <a href="https://support.apple.com/ko-kr/101830" target="_blank" rel="noopener">애플 안내 · 외장 저장 장치에 저장할 수 없을 때</a>를 살펴보세요. 중요한 파일이 있다면 문제를 해결하기 전까지 포맷하지 마세요.
+exFAT인데도 저장할 수 없거나 복사가 계속 실패하면 연결과 디스크 상태를 확인한 뒤 애플의 <a href="https://support.apple.com/ko-kr/101830" target="_blank" rel="noopener">애플 안내 · 외장 저장 장치에 저장할 수 없을 때</a>를 살펴보세요. 중요한 파일이 있다면 문제를 해결하기 전까지 포맷하지 마세요.
 
 ## diskone/help/external-disk.012
 NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순서와 저장 문제 해결 안내
@@ -3940,10 +3940,10 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 외장 디스크가 갑자기 안 보일 때
 
 ## diskone/help/external-disk.015
-케이블을 다시 연결하고 다른 포트도 사용해 보세요. Finder의 「설정」에서 「일반」과 「사이드바」의 외장 디스크 표시가 꺼져 있지 않은지 확인하세요. 그래도 나타나지 않으면 「디스크 유틸리티」에서 「보기」 다음 「모든 기기 보기」를 선택해 디스크가 목록에 있는지 살펴보세요.
+케이블을 다시 연결하고 다른 포트도 사용해 보세요. Finder의 「설정」에서 「일반」과 「사이드바」의 외장 디스크 표시가 켜져 있는지 확인해요. 그래도 나타나지 않으면 「디스크 유틸리티」에서 「보기」 다음 「모든 기기 보기」를 선택해 디스크가 목록에 있는지 살펴보세요.
 
 ## diskone/help/external-disk.016
-디스크를 다시 연결한 뒤 상태와 속도를 살펴보려면 <a href="/diskone/">디스크원</a>을 사용할 수 있습니다. 디스크원이 표시하는 상태 정보와 실제 속도를 확인해 보세요.
+디스크를 다시 연결한 뒤 상태와 속도를 살펴보려면 <a href="/diskone/" style="color:#22305c;font-weight:700">디스크원</a>을 사용할 수 있어요. 디스크원이 보여 주는 상태 정보와 실제 속도를 확인해 보세요.
 
 ## diskone/help/time-machine.001
 타임머신 백업 디스크는 몇 TB를 사야 하나 | 몽글비제작소
@@ -3952,13 +3952,13 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 타임머신 백업 디스크는 몇 TB를 사야 하나
 
 ## diskone/help/time-machine.003
-맥 저장 용량의 두 배 이상인 디스크를 고르면 됩니다. 맥 용량에 맞는 최소 기준을 표로 확인하세요.
+맥 저장 용량의 두 배 이상인 디스크를 고르면 돼요. 맥 용량에 맞는 최소 기준을 표에서 확인해 보세요.
 
 ## diskone/help/time-machine.004
 맥 용량의 두 배 이상으로 고르기
 
 ## diskone/help/time-machine.005
-애플은 타임머신 백업 디스크를 맥 저장 용량의 두 배 이상으로 고르도록 안내합니다. 예를 들어 맥이 1TB라면 백업 디스크는 2TB 이상을 선택하세요. <a href="https://support.apple.com/ko-kr/104984" target="_blank" rel="noopener">애플 안내 · Time Machine 백업 디스크 선택하기</a>
+애플은 타임머신 백업 디스크를 맥 저장 용량의 두 배 이상으로 고르도록 안내해요. 예를 들어 맥이 1TB라면 백업 디스크는 2TB 이상으로 선택해 주세요. <a href="https://support.apple.com/ko-kr/104984" target="_blank" rel="noopener">애플 안내 · Time Machine 백업 디스크 선택하기</a>
 
 ## diskone/help/time-machine.006
 맥 저장 용량
@@ -3970,10 +3970,10 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 이상
 
 ## diskone/help/time-machine.009
-백업 디스크가 가득 차면 타임머신은 공간을 만들기 위해 오래된 백업부터 지웁니다.
+백업 디스크가 가득 차면 타임머신은 공간을 만들려고 오래된 백업부터 지워요.
 
 ## diskone/help/time-machine.010
-이 디스크는 백업용으로만 사용하세요. 다른 파일을 함께 넣으면 백업에 쓸 공간이 줄어듭니다.
+이 디스크는 백업용으로만 사용해 주세요. 다른 파일을 함께 넣으면 백업 공간이 줄어들어요.
 
 ## diskone/help/time-machine.011
 맥 저장 용량의 두 배를 기준으로 타임머신 백업 디스크 용량을 고르는 표
@@ -3985,7 +3985,7 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 디스크원으로 상태 확인하기
 
 ## diskone/help/time-machine.014
-새로 산 외장 디스크를 맥에 연결한 다음 디스크원으로 디스크 상태를 확인해 보세요. 디스크원은 연결된 디스크의 상태 정보와 실제 속도를 보여 줍니다.
+새로 산 외장 디스크를 맥에 연결한 다음 디스크원으로 상태를 확인해 보세요. 디스크원은 연결된 디스크의 상태 정보와 실제 속도를 보여 줘요.
 
 ## diskone/help/time-machine.015
-맥과 윈도우에서 함께 쓰려고 포맷하는 방법은 <a href="/diskone/help/external-disk/">외장 디스크를 맥과 윈도우에서 같이 쓰기</a>를 참고하세요.
+타임머신용 디스크는 맥에서 백업용으로 따로 포맷해요. 그래서 윈도우와 함께 쓸 디스크와는 나눠서 사용해 주세요. 맥과 윈도우에서 함께 쓸 디스크는 <a href="/diskone/help/external-disk/">외장 디스크를 맥과 윈도우에서 같이 쓰기</a>를 참고해 주세요.

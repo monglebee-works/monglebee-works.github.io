@@ -4015,4 +4015,4 @@ Check its status with DiskOne
 After connecting your new external drive to your Mac, use DiskOne to check the drive’s status. DiskOne shows status information reported by connected drives and their actual speed.
 
 ## diskone/help/time-machine.015
-For help formatting a drive to use with Mac and Windows, see <a href="/diskone/help/external-disk/">Use an external drive on Mac and Windows</a>.
+A Time Machine drive is formatted separately for backups on your Mac, so keep it separate from a drive you use with Windows. For a drive shared with Mac and Windows, see <a href="/diskone/help/external-disk/">Use an external drive on Mac and Windows</a>.
