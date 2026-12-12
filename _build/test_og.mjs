@@ -17,7 +17,7 @@ const LABEL = { ko: { brand: '몽글비제작소', free: '무료 테스트 · �
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const COLORS = { pink: '#E290A6', honey: '#E6BD55', sky: '#A9D0DE', mint: '#63B0AA' };
 
-function html({ lang, slug, color, small, big, line, url }) {
+function html({ lang, slug, color, small, big, line, url, icon }) {
   let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const stars = Array.from({ length: 34 }, (_, i) => `<i style="left:${Math.floor(rnd() * 1150) + 20}px;top:${Math.floor(rnd() * 580) + 20}px;width:${i % 5 ? 6 : 12}px;height:${i % 5 ? 6 : 12}px;background:${['#E6BD55', '#F8F0DA', '#A9D0DE', '#354779'][i % 4]}"></i>`).join('');
   const bigSize = big.length > 18 ? 66 : big.length > 10 ? 82 : 100;
@@ -34,7 +34,7 @@ function html({ lang, slug, color, small, big, line, url }) {
 .url{position:absolute;left:64px;bottom:50px;font:32px "Galmuri11";color:#A9D0DE}</style></head>
 <body><div class="in"></div>${stars}
 <div class="brand"><img src="/img/px/jellybee-honey.svg" alt="">${esc(LABEL[lang].brand)}</div>
-<div class="panel"><img src="/img/px/test-${slug}.svg" alt=""></div>
+<div class="panel"><img src="${icon || `/img/px/test-${slug}.svg`}" alt=""></div>
 <div class="small">${esc(small)}</div><div class="big">${esc(big)}</div><div class="line">${esc(line)}</div><div class="url">${esc(url)}</div></body></html>`;
 }
 
@@ -55,7 +55,7 @@ for (const lang of ['ko', 'en']) {
     const base = `${SITE}${pre}/test/${t.slug}/`;
     await shoot(`${ROOT}${pre}/test/${t.slug}/og.png`, { lang, slug: t.slug, color: t.color, small: LABEL[lang].free, big: t.name[lang], line: t.desc[lang], url: base });
     for (const r of results[t.slug] || []) {
-      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], line: r.line[lang].replace(/^[^:]*:\s*/, '').replace(/§/g, ''), url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
+      await shoot(`${ROOT}${pre}/test/${t.slug}/r/${r.key}/og.png`, { lang, slug: t.slug, color: t.color, small: t.name[lang], big: r.name[lang], icon: fs.existsSync(`${ROOT}/img/px/test-${t.slug}-${r.key}.svg`) ? `/img/px/test-${t.slug}-${r.key}.svg` : undefined, line: r.line[lang].replace(/^[^:]*:\s*/, '').replace(/§/g, ''), url: `${SITE}${pre}/test/${t.slug}/r/${r.key}/` });
     }
   }
 }

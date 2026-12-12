@@ -495,6 +495,95 @@ TEST_ICONS = {
 ..KKKK....KKKK..""",
 }
 
+# 강아지 성격 5유형 결과 그림(/img/px/test-dog-type-<결과열쇠>.svg): 유형마다 귀·눈·입·꼬리가 다르다. 16×16, 글자 하나 = 한 칸.
+DOG_TYPES = {
+    "excited-attached": """
+................
+..KK........KK..
+.KHHK......KHHK.
+.KHHKKKKKKKKHHK.
+.KHCCKCCCCKCCHK.
+.KHCCKCCCCKCCHK.
+.KHCCCCCCCCCCHK.
+..KCCCCKKCCCCK..
+..KCCCKPPKCCCK..
+...KKKKPPKKKK...
+...KPPPPPPPPK.K.
+...KCCCHHCCCK.KH
+..KCCCCCCCCCCK.K
+..KCCKCCCCKCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
+    "anxious-fearful": """
+................
+.............S..
+...KKKKKKKKKK.S.
+.KHKCCCCCCCCKHK.
+.KHKCKCCCCKCKHK.
+.KHKCKCCCCKCKHK.
+.KHKCCCCCCCCKHK.
+..KKCCCCKKCCKK..
+..KCCCCCKKCCCK..
+..KCCCKCCKCCCK..
+...KKKKKKKKKK...
+...KPPPPPPPPK...
+..KCCCCHHCCCCK..
+..KCCCCCCCCCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
+    "aloof-predatory": """
+..K..........K..
+..KK........KK..
+.KHHK......KHHK.
+.KHHKKKKKKKKHHK.
+.KHCKKCCCCKKCHK.
+.KHCCKCCCCKCCHK.
+.KHCCCCCCCCCCHK.
+..KCCCCKKCCCCK..
+..KCCCCCCCCCCK..
+...KKKKKKKKKK...
+...KPPPPPPPPK...
+...KCCCHHCCCK...
+..KCCCCCCCCCCK..
+..KCCKCCCCKCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
+    "reactive-assertive": """
+................
+..KK........KK..
+.KHHK......KHHK.
+.KHHKKKKKKKKHHK.
+.KHCKCCCCCCKCHK.
+.KHCCKCCCCKCCHK.
+.KHCCCCCCCCCCHK.
+..KCCKKKKKKCCK..
+..KCCKCPPCKCCK..
+...KKKKKKKKKK...
+...KPPPPPPPPK...
+...KCCCHHCCCK...
+..KCCCCCCCCCCK..
+..KCCKCCCCKCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
+    "calm-gentle": """
+................
+..KK........KK..
+.KHHK......KHHK.
+.KHHKKKKKKKKHHK.
+.KHCCCCCCCCCCHK.
+.KHCKKCCCCKKCHK.
+.KHCPCCCCCCPCHK.
+..KCCCCKKCCCCK..
+..KCCCPKKPCCCK..
+...KKKKKKKKKK...
+...KPPPPPPPPK...
+...KCCCHHCCCK...
+..KCCCCCCCCCCK..
+..KCCKCCCCKCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
+}
+
 
 def svg(grid):
     rows = grid.strip("\n").split("\n")
@@ -520,6 +609,10 @@ if __name__ == "__main__":
         grid = "\n".join(rows)
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
         (ROOT / "img" / "px" / f"test-{name}.svg").write_text(svg(grid), encoding="utf-8")
+    for name, grid in DOG_TYPES.items():
+        rows = grid.strip("\n").split("\n")
+        assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+        (ROOT / "img" / "px" / f"test-dog-type-{name}.svg").write_text(svg(grid), encoding="utf-8")
     for name, grid in ICONS.items():
         rows = grid.strip("\n").split("\n")
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name  # 16×16 격자인지 확인

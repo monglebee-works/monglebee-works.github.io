@@ -75,3 +75,6 @@
 .test-page .bigh { font: 800 22px/1.35 var(--font-display); color: var(--paper); margin: 14px 0 8px; }
 .test-page .bigchips .chip { min-height: 56px; min-width: 104px; font-size: 20px; padding: 10px 16px; }
 .test-page .greetbox { font: 800 24px/1.5 var(--font-display); color: var(--honey); background: var(--night-2); border: 2px solid var(--night-3); padding: 14px 16px; margin: 0 0 12px; min-height: 120px; }
+.test-page .titlerow { display: flex; align-items: center; gap: 12px; }
+.test-page .dogmark { width: 56px; height: 56px; flex: none; image-rendering: pixelated; }
+.test-page .result .dogpic { display: block; width: 112px; height: 112px; margin: 6px 0 8px; image-rendering: pixelated; }

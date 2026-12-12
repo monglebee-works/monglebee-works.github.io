@@ -75,7 +75,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="cols">
 <div class="col-a">
 <p class="eyebrow">반려견 성격 테스트 · 10문항</p>
-<h1 class="title">우리 강아지 성격 5유형</h1>
+<div class="titlerow"><h1 class="title">우리 강아지 성격 5유형</h1><img class="px dogmark" src="/img/px/test-dog-type-excited-attached.svg" width="16" height="16" alt=""></div>
 <p class="intro">강아지 행동은 견종만으로 설명되지 않곤 해요. 일상 속 열 가지 장면을 고르면 5가지 유형 가운데 가장 가까운 쪽을 짚어 드려요.</p>
 <div class="fun"><strong>재미로 보는 테스트예요. 행동 진단이 아니에요.</strong><span>가벼운 놀이용으로만 봐 주세요. 답은 이 기기 안에서만 계산하고 어디로도 보내지 않아요.</span></div>
 <div id="quiz">
@@ -86,7 +86,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 </div>
 <div class="col-b">
-<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p><p class="note funline" id="funLine">재미로 보는 테스트예요. 행동 진단이 아니에요.</p><p class="note study" id="study">근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · <a href="https://zdnet.co.kr/view/?no=20261211172125" rel="noopener" target="_blank">https://zdnet.co.kr/view/?no=20261211172125</a></p></section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><img class="px dogpic" id="dogPic" width="16" height="16" alt=""><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p><p class="note study" id="study">근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · <a href="https://zdnet.co.kr/view/?no=20261211172125" rel="noopener" target="_blank">https://zdnet.co.kr/view/?no=20261211172125</a></p></section>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -277,19 +277,31 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
   });
   $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
-  const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() });
+  // 카드 기록 칸: 유형별 픽셀 강아지(코드로 그린 그림)를 가운데 크게 놓고 이름·재미용 줄을 아래에 둔다.
+  const dogImgs = {}; const dogReady = Promise.all(RES.map(r => new Promise(ok => { const i = new Image(); i.onload = () => { dogImgs[r.key] = i; ok(); }; i.onerror = ok; i.src = `/img/px/test-dog-type-${r.key}.svg`; })));
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
+    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
+    const im = dogImgs[res.key], sz = 200;
+    if (im) { c.imageSmoothingEnabled = false; c.drawImage(im, 540 - sz / 2, top + 92, sz, sz); }
+    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 80, 44, w - 100, 1); c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, top + 92 + sz + 14 + vs + i * vs * 1.2));
+    c.fillStyle = col('tin'); c.font = body(36); c.fillText(o.sub, 540, bottom - 36);
+    return true;
+  }
+  const cardOpts = () => ({ inner, en, title: T.title, kicker: T.kick, value: res.name[L], sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() });
   const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], disclaimer: T.fun }; return mgCard.draw(canvas, o); };
   function finish() {
     res = RES[pick(ans)];
     $('#quiz').hidden = true; $('#kick').textContent = T.kick; $('#big').textContent = res.name[L]; $('#mid').textContent = res.line[L];
-    $('#note').textContent = `${res.signs[L]}\n${mgTest.date()}`;
+    $('#note').textContent = res.signs[L]; $('#dogPic').src = `/img/px/test-dog-type-${res.key}.svg`;
     $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(res.name[L])); draw();
     $('#result').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
   function again() { ans = []; qi = 0; res = null; $('#quiz').hidden = false; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; ask(); }
   mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-dog-type', title: T.title, again,
     text: () => T.share(res.name[L]), url: () => mgTest.resultUrl(res.key), inviteText: () => T.inv });
-  ask(); mgCard.ready.then(() => { if (res) draw(); });
+  ask(); Promise.all([mgCard.ready, dogReady]).then(() => { if (res) draw(); });
 })();
 </script>
 </body>

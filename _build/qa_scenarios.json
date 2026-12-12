@@ -634,7 +634,7 @@
       ],
       [
         "disclaimer",
-        "#funLine",
+        ".fun strong",
         "has"
       ]
     ]
