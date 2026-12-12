@@ -1040,5 +1040,122 @@
     "en": "Human or AI quiz: 10 right (100%) of 10. You can tell a concrete scene from a vague phrase every time."
    }
   }
+ ],
+ "dog-type": [
+  {
+   "key": "excited-attached",
+   "name": {
+    "ko": "흥분·애착형",
+    "en": "Excited & Attached"
+   },
+   "line": {
+    "ko": "산책·초인종·가족 귀가 앞에서 금방 신이 나고, 보호자 곁에 바짝 붙어 있으려 하는 편이에요. 낯선 사람에겐 두려움이 적은 대신 혼자 남으면 허전함을 크게 느끼기도 해요.",
+    "en": "Easily excited by walks, doorbells, and family coming home, and happiest right beside you. Usually comfortable with strangers, though being left alone can feel lonely."
+   },
+   "more": {
+    "ko": [
+     "잘 보이는 모습: 가족과 놀 때 넘치는 에너지, 보호자 곁 밀착, 혼자 있을 때 불안해하는 모습",
+     "재미로 보는 테스트예요. 행동 진단이 아니에요.",
+     "근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · https://zdnet.co.kr/view/?no=20261211172125"
+    ],
+    "en": [
+     "Common signs: high energy during play, staying right beside you, uneasiness when left alone",
+     "Just for fun — not a behavioral diagnosis.",
+     "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
+    ]
+   }
+  },
+  {
+   "key": "anxious-fearful",
+   "name": {
+    "ko": "불안·두려움형",
+    "en": "Anxious & Fearful"
+   },
+   "line": {
+    "ko": "낯선 손님이나 익숙하지 않은 자리, 큰 소리에 먼저 긴장하는 편이에요. 병원처럼 낯선 곳은 어려워하지만 그만큼 보호자에게 더 많은 관심과 다정한 손길을 기대해요.",
+    "en": "Tends to feel tense around unfamiliar visitors, new places, or loud noises, and dislikes vet visits. Often looks to you for extra reassurance and affection."
+   },
+   "more": {
+    "ko": [
+     "잘 보이는 모습: 큰 소음에 민감함, 동물병원 방문을 꺼림, 보호자의 관심과 애정을 더 자주 찾음",
+     "재미로 보는 테스트예요. 행동 진단이 아니에요.",
+     "근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · https://zdnet.co.kr/view/?no=20261211172125"
+    ],
+    "en": [
+     "Common signs: sensitivity to loud noises, reluctance at vet visits, seeking extra comfort from you",
+     "Just for fun — not a behavioral diagnosis.",
+     "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
+    ]
+   }
+  },
+  {
+   "key": "aloof-predatory",
+   "name": {
+    "ko": "냉담·사냥형",
+    "en": "Aloof & Hunting-Driven"
+   },
+   "line": {
+    "ko": "방마다 보호자를 따라다니기보다 자기만의 거리를 지키는 독립적인 편이에요. 사람에겐 비교적 무던하지만 빠르게 지나가는 바퀴나 낯선 개 앞에서는 본능적으로 반응하곤 해요.",
+    "en": "Prefers keeping a bit of independence rather than following you from room to room. Usually calm toward people, yet quick to react to passing wheels or unfamiliar dogs."
+   },
+   "more": {
+    "ko": [
+     "잘 보이는 모습: 독립적인 성향, 사람에겐 무던함, 자전거·스케이트보드나 낯선 개에 반응",
+     "재미로 보는 테스트예요. 행동 진단이 아니에요.",
+     "근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · https://zdnet.co.kr/view/?no=20261211172125"
+    ],
+    "en": [
+     "Common signs: strong independence, calm toward people, quick reaction to bikes, skateboards, or unfamiliar dogs",
+     "Just for fun — not a behavioral diagnosis.",
+     "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
+    ]
+   }
+  },
+  {
+   "key": "reactive-assertive",
+   "name": {
+    "ko": "반응·자기주장형",
+    "en": "Reactive & Assertive"
+   },
+   "line": {
+    "ko": "목욕·빗질이나 밥그릇 앞처럼 자기 기준이 뚜렷한 순간에 강하게 반응할 수 있어요. 큰 소리나 지나가는 사람에 예민하게 반응할 때도 있어요.",
+    "en": "Can react strongly during grooming, baths, or around food, and tends to assert clear boundaries. Can also be sensitive to loud noises or passersby."
+   },
+   "more": {
+    "ko": [
+     "잘 보이는 모습: 목욕·빗질 시 강한 반응, 음식 소유욕, 큰 소음이나 움직이는 빛·그림자에 예민함",
+     "재미로 보는 테스트예요. 행동 진단이 아니에요.",
+     "근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · https://zdnet.co.kr/view/?no=20261211172125"
+    ],
+    "en": [
+     "Common signs: strong reactions during baths or brushing, food guarding, sensitivity to loud sounds or shadows and light",
+     "Just for fun — not a behavioral diagnosis.",
+     "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
+    ]
+   }
+  },
+  {
+   "key": "calm-gentle",
+   "name": {
+    "ko": "차분·온순형",
+    "en": "Calm & Gentle"
+   },
+   "line": {
+    "ko": "초인종이나 주변 소란에도 차분함을 유지하고, 새로운 재주나 규칙을 비교적 금방 익히는 편이에요. 다른 동물을 봐도 크게 흔들리지 않아 어디서든 안정적인 인상을 줘요.",
+    "en": "Stays composed through doorbells and everyday bustle, and picks up new cues fairly quickly. Rarely rattled by other animals, bringing a calm presence wherever you go."
+   },
+   "more": {
+    "ko": [
+     "잘 보이는 모습: 새 재주를 빠르게 익힘, 초인종 등 외부 자극에 안정적, 다른 동물에 질투·추격이 적음",
+     "재미로 보는 테스트예요. 행동 진단이 아니에요.",
+     "근거: 지디넷 2026-12-12, 이스트런던대·펜실베이니아대 보호자 7,807명 설문(연구진도 추가 검증이 필요하다고 밝힘) · https://zdnet.co.kr/view/?no=20261211172125"
+    ],
+    "en": [
+     "Common signs: learns new cues quickly, calm around doorbells and bustle, low chasing or jealousy toward other animals",
+     "Just for fun — not a behavioral diagnosis.",
+     "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
+    ]
+   }
+  }
  ]
 }

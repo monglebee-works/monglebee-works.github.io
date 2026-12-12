@@ -476,6 +476,23 @@ TEST_ICONS = {
 ................
 ................
 ................""",
+    "dog-type": """
+................
+..KK........KK..
+.KHHK......KHHK.
+.KHHKKKKKKKKHHK.
+.KHCCCCCCCCCCHK.
+.KHCCKCCCCKCCHK.
+.KHCCCCCCCCCCHK.
+..KCCCCKKCCCCK..
+..KCCCPKKPCCCK..
+...KKKKKKKKKK...
+...KPPPPPPPPK...
+...KCCCHHCCCK...
+..KCCCCCCCCCCK..
+..KCCKCCCCKCCK..
+..KCCK....KCCK..
+..KKKK....KKKK..""",
 }
 
 

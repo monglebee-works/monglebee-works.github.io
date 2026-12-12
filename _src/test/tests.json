@@ -91,6 +91,19 @@
   }
  },
  {
+  "slug": "dog-type",
+  "live": true,
+  "color": "honey",
+  "name": {
+   "ko": "우리 강아지 성격 5유형",
+   "en": "5 Dog Personality Types"
+  },
+  "desc": {
+   "ko": "열 가지 일상 질문으로 강아지 성격 5유형 가운데 가까운 쪽을 봐요. 재미용이고 행동 진단은 아니에요.",
+   "en": "Ten everyday questions match your dog with one of five personality types. Just for fun — not a behavioral diagnosis."
+  }
+ },
+ {
   "slug": "human-or-ai",
   "live": false,
   "color": "pink",

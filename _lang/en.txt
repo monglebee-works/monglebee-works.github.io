@@ -2804,6 +2804,39 @@ Greeting
 
 ## test/morning-card.next
 Another greeting
+
+## test/dog-type.og
+https://monglebee-works.github.io/en/test/dog-type/og.png
+
+## test/dog-type.title
+5 Dog Personality Types Test · Monglebee Tests
+
+## test/dog-type.desc
+Answer ten everyday questions to match your dog with one of five personality types. Just for fun — not a behavioral diagnosis. Free, no sign-up.
+
+## test/dog-type.crumbs
+Tests=/test/, 5 Dog Personality Types
+
+## test/dog-type.eyebrow
+DOG PERSONALITY TEST · 10 QUESTIONS
+
+## test/dog-type.h1
+5 Dog Personality Types
+
+## test/dog-type.intro
+A dog’s behavior is not decided by breed alone. Pick ten everyday moments to see which of five personality types fits best.
+
+## test/dog-type.funT
+Just for fun — not a behavioral diagnosis.
+
+## test/dog-type.funB
+Please enjoy this as a light game. Answers stay on this device and are never sent anywhere.
+
+## test/dog-type.back
+Previous question
+
+## test/dog-type.study
+Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) ·
 ## common.039
 <a href="/play/" data-sec="play">Playground</a>
 

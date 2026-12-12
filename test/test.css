@@ -31,6 +31,9 @@
 .test-page .result .big { font: 800 clamp(26px, 7vw, 34px)/1.3 var(--font-display); color: var(--honey); margin: 0 0 6px; overflow-wrap: anywhere; }
 .test-page .result .mid { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: var(--paper); }
 .test-page .result .note { white-space: pre-line; margin: 0; font-size: 14px; line-height: 1.55; color: var(--tin); }
+.test-page .result .funline { margin-top: 8px; color: var(--honey); font-weight: 800; }
+.test-page .result .study { margin-top: 8px; }
+.test-page .result .study a { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .test-page .cardprev { display: block; width: 100%; height: auto; margin-top: 14px; border: 2px solid var(--night-3); background: var(--night-2); box-shadow: 4px 4px 0 var(--honey); }
 .test-page .sharebox { margin-top: 16px; }
 .test-page .sharebox h2 { font: 800 18px/1.35 var(--font-display); color: var(--paper); margin: 0 0 8px; }

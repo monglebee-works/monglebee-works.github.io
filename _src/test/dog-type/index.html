@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/dog-type.title}}</title>
+<meta name="description" content="{{test/dog-type.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/dog-type/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/dog-type.title}}">
+<meta property="og:description" content="{{test/dog-type.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/dog-type/">
+<meta property="og:image" content="{{test/dog-type.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/dog-type.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/dog-type.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/dog-type.eyebrow}}</p>
+<h1 class="title">{{test/dog-type.h1}}</h1>
+<p class="intro">{{test/dog-type.intro}}</p>
+<div class="fun"><strong>{{test/dog-type.funT}}</strong><span>{{test/dog-type.funB}}</span></div>
+<div id="quiz">
+<p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+<h2 class="qtext" id="qtext"></h2>
+<div id="opts" role="group" aria-labelledby="qtext"></div>
+<button class="btn-sub" id="back" type="button">{{test/dog-type.back}}</button>
+</div>
+</div>
+<div class="col-b">
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p><p class="note funline" id="funLine">{{test/dog-type.funT}}</p><p class="note study" id="study">{{test/dog-type.study}} <a href="https://zdnet.co.kr/view/?no=20261211172125" rel="noopener" target="_blank">https://zdnet.co.kr/view/?no=20261211172125</a></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
+  // 결과 5유형: 0 흥분·애착형, 1 불안·두려움형, 2 냉담·사냥형, 3 반응·자기주장형, 4 차분·온순형 (_src/test/results.json 과 같은 열쇠·이름).
+  const RES = [
+    { key: 'excited-attached', name: ['흥분·애착형', 'Excited & Attached'],
+      line: ['산책·초인종·가족 귀가 앞에서 금방 신이 나고, 보호자 곁에 바짝 붙어 있으려 하는 편이에요. 낯선 사람에겐 두려움이 적은 대신 혼자 남으면 허전함을 크게 느끼기도 해요.',
+             'Easily excited by walks, doorbells, and family coming home, and happiest right beside you. Usually comfortable with strangers, though being left alone can feel lonely.'],
+      signs: ['잘 보이는 모습: 가족과 놀 때 넘치는 에너지, 보호자 곁 밀착, 혼자 있을 때 불안해하는 모습',
+              'Common signs: high energy during play, staying right beside you, uneasiness when left alone'] },
+    { key: 'anxious-fearful', name: ['불안·두려움형', 'Anxious & Fearful'],
+      line: ['낯선 손님이나 익숙하지 않은 자리, 큰 소리에 먼저 긴장하는 편이에요. 병원처럼 낯선 곳은 어려워하지만 그만큼 보호자에게 더 많은 관심과 다정한 손길을 기대해요.',
+             'Tends to feel tense around unfamiliar visitors, new places, or loud noises, and dislikes vet visits. Often looks to you for extra reassurance and affection.'],
+      signs: ['잘 보이는 모습: 큰 소음에 민감함, 동물병원 방문을 꺼림, 보호자의 관심과 애정을 더 자주 찾음',
+              'Common signs: sensitivity to loud noises, reluctance at vet visits, seeking extra comfort from you'] },
+    { key: 'aloof-predatory', name: ['냉담·사냥형', 'Aloof & Hunting-Driven'],
+      line: ['방마다 보호자를 따라다니기보다 자기만의 거리를 지키는 독립적인 편이에요. 사람에겐 비교적 무던하지만 빠르게 지나가는 바퀴나 낯선 개 앞에서는 본능적으로 반응하곤 해요.',
+             'Prefers keeping a bit of independence rather than following you from room to room. Usually calm toward people, yet quick to react to passing wheels or unfamiliar dogs.'],
+      signs: ['잘 보이는 모습: 독립적인 성향, 사람에겐 무던함, 자전거·스케이트보드나 낯선 개에 반응',
+              'Common signs: strong independence, calm toward people, quick reaction to bikes, skateboards, or unfamiliar dogs'] },
+    { key: 'reactive-assertive', name: ['반응·자기주장형', 'Reactive & Assertive'],
+      line: ['목욕·빗질이나 밥그릇 앞처럼 자기 기준이 뚜렷한 순간에 강하게 반응할 수 있어요. 큰 소리나 지나가는 사람에 예민하게 반응할 때도 있어요.',
+             'Can react strongly during grooming, baths, or around food, and tends to assert clear boundaries. Can also be sensitive to loud noises or passersby.'],
+      signs: ['잘 보이는 모습: 목욕·빗질 시 강한 반응, 음식 소유욕, 큰 소음이나 움직이는 빛·그림자에 예민함',
+              'Common signs: strong reactions during baths or brushing, food guarding, sensitivity to loud sounds or shadows and light'] },
+    { key: 'calm-gentle', name: ['차분·온순형', 'Calm & Gentle'],
+      line: ['초인종이나 주변 소란에도 차분함을 유지하고, 새로운 재주나 규칙을 비교적 금방 익히는 편이에요. 다른 동물을 봐도 크게 흔들리지 않아 어디서든 안정적인 인상을 줘요.',
+             'Stays composed through doorbells and everyday bustle, and picks up new cues fairly quickly. Rarely rattled by other animals, bringing a calm presence wherever you go.'],
+      signs: ['잘 보이는 모습: 새 재주를 빠르게 익힘, 초인종 등 외부 자극에 안정적, 다른 동물에 질투·추격이 적음',
+              'Common signs: learns new cues quickly, calm around doorbells and bustle, low chasing or jealousy toward other animals'] }
+  ];
+  // 10문항 × 3보기 (각 유형이 정확히 6번씩 짝지어짐): [질문 [ko, en], [[보기 글 [ko, en], 유형번호], ...]]
+  const Q = [
+    [['초인종이 울리거나 현관문이 열릴 때, 강아지는 어떻게 반응하나요?', 'When the doorbell rings or the front door opens, how does your dog react?'],
+      [['꼬리를 흔들며 문 앞으로 달려가 반갑게 맞이해요', 'Rushes to the door wagging its tail with excitement'], 0],
+      [['낯선 소리인지 살피며 보호자 뒤나 구석에서 긴장해요', 'Tenses up behind you or in a corner to check the sound'], 1],
+      [['고개만 잠깐 들거나 크게 놀라지 않고 차분히 있어요', 'Barely flinches, maybe looks over calmly and settles back down'], 4]],
+    [['가족이 집 안 다른 방으로 건너가면 강아지는 보통 어디에 있나요?', 'When you walk into another room at home, where does your dog usually go?'],
+      [['발걸음을 따라 방마다 바짝 붙어 다녀요', 'Follows right at your heels from room to room'], 0],
+      [['자기 자리나 창가에서 혼자만의 시간을 보내요', 'Stays in its own spot or by the window, doing its own thing'], 2],
+      [['눈치를 보다가 슬그머니 곁으로 와 손길을 찾아요', 'Watches uneasily, then slips over for reassurance and pets'], 1]],
+    [['산책할 때 자전거, 스케이트보드나 낯선 개가 휙 지나가면요?', 'On a walk, a bike, skateboard, or unfamiliar dog zooms past. What happens?'],
+      [['눈길이 딱 꽂히면서 본능적으로 쫓거나 반응하려 해요', 'Locks eyes right onto it and tries to chase or react'], 2],
+      [['한 번 쳐다보고는 지나가면 곧바로 다시 냄새를 맡아요', 'Glances once, lets it pass, and goes right back to sniffing'], 4],
+      [['기분이 거슬린 듯 짖거나 몸을 세우며 강하게 반응해요', 'Barks or stiffens up strongly as if its space was crossed'], 3]],
+    [['집에 낯선 손님이 찾아왔을 때 강아지의 첫 반응은 어떤가요?', 'When an unfamiliar visitor comes to your home, what is your dog’s first move?'],
+      [['겁내지 않고 먼저 다가가 냄새를 맡고 반겨요', 'Walks right up without fear to sniff and say hello'], 0],
+      [['거리를 두고 경계하거나 몸을 낮추고 낯설어해요', 'Keeps a careful distance, lowers down, and stays wary'], 1],
+      [['딱히 반기지도 피하지도 않고 제 할 일을 해요', 'Neither greets nor hides — just minds its own business'], 2]],
+    [['동물병원이나 처음 가 보는 낯선 곳에 들어가면 어떨까요?', 'At the vet clinic or an unfamiliar place, how does your dog act?'],
+      [['들어가기 전부터 긴장하고 보호자 품에 파고들려 해요', 'Gets tense right at the door and tries to tuck into your arms'], 1],
+      [['주변 냄새를 차분히 살피며 비교적 무난하게 버텨요', 'Sniffs around steadily and handles the visit without much fuss'], 4],
+      [['만지려 하면 예민하게 몸을 빼거나 싫다는 티를 내요', 'Pulls away sharply if touched and makes its protest clear'], 3]],
+    [['목욕이나 빗질, 발 닦기처럼 몸을 손질할 때는 어떤가요?', 'When it is time for a bath, brushing, or wiping paws, what happens?'],
+      [['싫은 곳을 건드리면 강하게 빼거나 으르렁거려요', 'Strongly pulls away or grumbles when sensitive spots are touched'], 3],
+      [['잠깐 주춤해도 곧 얌전히 몸을 맡기고 잘 따라와요', 'Hesitates for a second, then settles and lets you finish'], 4],
+      [['무서운지 몸을 바짝 움츠리고 끝날 때까지 긴장해요', 'Crouches tightly as if scared and stays tense until it is over'], 1]],
+    [['맛있는 간식이나 밥그릇 앞에 있을 때 모습은 어떤가요?', 'Around a food bowl or a favorite treat, what is your dog like?'],
+      [['먹는 중에 누가 가까이 오면 밥그릇을 지키려 해요', 'Clearly guards the bowl if anyone comes close while it eats'], 3],
+      [['먹다가도 보호자가 부르면 신이 나서 꼬리부터 흔들어요', 'Happily wags its tail the moment you call, even mid-snack'], 0],
+      [['자기 몫만 조용히 먹고 나면 미련 없이 자리를 떠요', 'Finishes its share quietly and walks off without lingering'], 2]],
+    [['천둥소리나 공사 소리, 벽에 어른거리는 빛·그림자를 보면요?', 'When there is thunder, loud construction, or moving light and shadows on the wall?'],
+      [['깜짝 놀라 숨거나 안아 달라고 곁을 파고들어요', 'Startles, hides, or presses against you asking to be held'], 1],
+      [['작은 소리나 그림자에도 예민하게 짖으며 바로 반응해요', 'Barks right back and reacts sharply to the noise or shadow'], 3],
+      [['잠깐 귀만 쫑긋하고는 곧 평소처럼 편하게 쉬어요', 'Perks an ear briefly, then goes right back to resting'], 4]],
+    [['집에 혼자 있거나 보호자가 외출할 때는 어떤 편인가요?', 'Before or during time left alone at home, how does your dog usually behave?'],
+      [['현관 앞을 서성이며 낑낑대거나 돌아오면 격하게 반겨요', 'Paces or whimpers by the door, then greets you wildly when you return'], 0],
+      [['크게 보채지 않고 제 자리에 누워 조용히 시간을 보내요', 'Hardly makes a fuss and spends the time quietly in its spot'], 2],
+      [['바깥 발소리나 작은 기척에도 예민하게 짖으며 반응해요', 'Reacts sharply and barks even at small footsteps outside'], 3]],
+    [['새 재주를 배우거나 다른 동물과 마주치는 자리에서는요?', 'When learning a new cue, or around other animals, what stands out most?'],
+      [['새 규칙도 금방 익히고 다른 동물에게 질투나 추격이 적어요', 'Picks up new cues quickly and rarely chases or gets jealous of other pets'], 4],
+      [['사람 말엔 무덤덤한데 움직이는 작은 동물엔 눈이 번쩍해요', 'Not clingy with people, yet locks right onto small moving animals'], 2],
+      [['가족과 함께 노는 것만으로도 에너지가 넘쳐서 금방 들떠요', 'Gets excited just playing with the family, bursting with energy'], 0]]
+  ];
+  const T = {
+    ko: { title: '우리 강아지 성격 5유형', kick: '가까운 성격 유형', no: (i, n) => `${i} / ${n}번 질문`,
+      fun: '재미로 보는 테스트예요. 행동 진단이 아니에요.',
+      share: n => `우리 강아지는 「${n}」에 가깝대요. 너희 강아지는 어떤 유형이야?`,
+      inv: '우리 강아지 성격 5유형 같이 해 봐요. 열 문항이면 금방 나와요!',
+      aria: n => `결과 카드: ${n}` },
+    en: { title: '5 Dog Personality Types', kick: 'CLOSEST PERSONALITY TYPE', no: (i, n) => `Question ${i} of ${n}`,
+      fun: 'Just for fun — not a behavioral diagnosis.',
+      share: n => `My dog matched “${n}”. Which type does your dog match?`,
+      inv: 'Let’s try 5 Dog Personality Types! Just ten quick questions.',
+      aria: n => `Result card: ${n}` }
+  }[en ? 'en' : 'ko'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ans = [], qi = 0, res = null;
+  const canvas = $('#cardCanvas');
+  function pick(a) {
+    const score = [0, 0, 0, 0, 0], last = [-1, -1, -1, -1, -1];
+    a.forEach((v, i) => { const t = Q[i][v + 1][1]; score[t]++; last[t] = i; });
+    let best = 0;
+    for (let t = 1; t < 5; t++) {
+      if (score[t] > score[best] || (score[t] === score[best] && last[t] > last[best])) best = t;
+    }
+    return best;
+  }
+  function ask() {
+    const q = Q[qi]; $('#qno').textContent = T.no(qi + 1, Q.length); $('#qfill').style.width = (qi / Q.length * 100) + '%';
+    $('#qtext').textContent = q[0][L];
+    $('#opts').innerHTML = [1, 2, 3].map((k, v) => `<button class="opt" type="button" data-v="${v}" aria-pressed="${ans[qi] === v}">${q[k][0][L].replace(/&/g, '&amp;')}</button>`).join('');
+    $('#back').hidden = qi === 0;
+  }
+  $('#opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+  });
+  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() });
+  const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], disclaimer: T.fun }; return mgCard.draw(canvas, o); };
+  function finish() {
+    res = RES[pick(ans)];
+    $('#quiz').hidden = true; $('#kick').textContent = T.kick; $('#big').textContent = res.name[L]; $('#mid').textContent = res.line[L];
+    $('#note').textContent = `${res.signs[L]}\n${mgTest.date()}`;
+    $('#result').hidden = false; canvas.hidden = false; $('#shareBox').hidden = false; canvas.setAttribute('aria-label', T.aria(res.name[L])); draw();
+    $('#result').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function again() { ans = []; qi = 0; res = null; $('#quiz').hidden = false; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; ask(); }
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-dog-type', title: T.title, again,
+    text: () => T.share(res.name[L]), url: () => mgTest.resultUrl(res.key), inviteText: () => T.inv });
+  ask(); mgCard.ready.then(() => { if (res) draw(); });
+})();
+</script>
+</body>
+</html>

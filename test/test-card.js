@@ -6,7 +6,7 @@
   const HERO = '/img/hero-night-stationery.png';
   const BEE = [235, 300, 290, 300];      // 대표 그림 속 젤리비 자리 (x, y, 너비, 높이)
   const CAPTAIN = [950, 80, 270, 590];   // 대표 그림 속 꿀단지 소장 자리
-  const ACCENT = { gungham: 'pink', 'stationery-type': 'honey', pangyo: 'sky', generation: 'mint', 'morning-card': 'honey', 'ai-letter': 'sky', 'wrong-keys': 'mint', 'human-or-ai': 'pink' }; // 테스트별 그림자 색
+  const ACCENT = { gungham: 'pink', 'stationery-type': 'honey', pangyo: 'sky', generation: 'mint', 'morning-card': 'honey', 'ai-letter': 'sky', 'wrong-keys': 'mint', 'human-or-ai': 'pink', 'dog-type': 'honey' }; // 테스트별 그림자 색
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
   const toy = (location.pathname.match(/test\/([^/]+)/) || [])[1];
