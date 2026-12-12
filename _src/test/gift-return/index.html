@@ -75,23 +75,23 @@
     { key: "even-steven", name: ["칼같은 정산형", "Keeps It Even"],
       line: ["받은 만큼 비슷하게 돌려줘야 마음이 편한 편이에요. 서로 부담이 한쪽에만 쌓이지 않게 균형을 맞추려는 사람이에요.",
              "You feel at ease when what you give roughly matches what you got. You look out for balance so the weight never piles up on one side."],
-      signs: ["좋은 점: 주고받는 사이가 오래 편하도록 균형을 챙겨요",
-              "The good side: you keep giving and getting even, so the friendship stays comfortable for a long time"] },
+      signs: ["좋은 점: 주고받는 사이가 오래 편하도록 균형을 챙겨요.",
+              "The good side: you keep giving and getting even, so the friendship stays comfortable for a long time."] },
     { key: "give-extra", name: ["더 주고 마는 형", "Gives a Little Extra"],
       line: ["받은 것보다 조금 더 주고 싶어 하는 편이에요. 상대가 반갑게 받는 모습을 보면 그게 곧 내 기쁨이 되는 사람이에요.",
              "You like to give a little more than you got. Seeing the other person light up is your own reward."],
-      signs: ["좋은 점: 받는 사람이 환영받는다고 느끼게 해 줘요",
-              "The good side: people feel welcome and cared for around you"] },
+      signs: ["좋은 점: 받는 사람이 환영받는다고 느끼게 해 줘요.",
+              "The good side: people feel welcome and cared for around you."] },
     { key: "letter-first", name: ["물건보다 편지형", "A Letter Over a Thing"],
       line: ["값보다 마음이 닿는 쪽을 먼저 챙기는 편이에요. 작은 선물에도 쪽지나 편지를 곁들여 오래 남는 기억을 만들어요.",
              "You care more about whether the feeling lands than about the price. Even a small gift comes with a note that people keep."],
-      signs: ["좋은 점: 선물이 사라진 뒤에도 마음이 남게 해요",
-              "The good side: the feeling stays long after the gift is gone"] },
+      signs: ["좋은 점: 선물이 사라진 뒤에도 마음이 남게 해요.",
+              "The good side: the feeling stays long after the gift is gone."] },
     { key: "pick-together", name: ["같이 고르기형", "Let’s Pick Together"],
       line: ["혼자 정하기보다 같이 고르면 더 즐겁다고 느끼는 편이에요. 서로 원하는 것을 미리 나눠서 선물이 헛걸음이 되지 않게 해요.",
              "You would rather choose together than guess alone. Sharing wishes up front means no gift misses the mark."],
-      signs: ["좋은 점: 서로 필요한 것을 맞춰서 선물이 헛걸음이 되지 않게 해요",
-              "The good side: gifts land because you match what each person actually wants"] }
+      signs: ["좋은 점: 서로 필요한 것을 맞춰서 선물이 헛걸음이 안 돼요.",
+              "The good side: gifts land because you match what each person actually wants."] }
   ];
   // 8문항 × 4보기 (각 유형이 정확히 8번씩 짝지어짐): [질문 [ko, en], [[보기 글 [ko, en], 유형번호], ...]]
   const Q = [
@@ -178,10 +178,12 @@
     const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
     c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
     c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
-    const im = typeImgs[res.key], sz = 136;
+    const im = typeImgs[res.key], sz = bottom - top > 470 ? 136 : 72;   // 영어는 제목이 세 줄이라 상자가 낮다: 그림을 줄여 좋은 점 두 줄이 들어갈 자리를 만든다
     c.fillStyle = '#354779'; c.fillRect(540 - sz / 2 - 8, top + 84, sz + 16, sz + 16);   // 그림 외곽선(남색)이 안 묻히게 받침을 깐다
     if (im) { c.imageSmoothingEnabled = false; c.drawImage(im, 540 - sz / 2, top + 92, sz, sz); }
     c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 100, 1); c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, top + 92 + sz + 14 + vs + i * vs * 1.2));
+    const nb = top + 92 + sz + 14 + vs;   // 이름 글줄 아래: 그 유형의 좋은 점 한 줄(두 줄까지)을 먼저 보여 준다
+    c.fillStyle = col('paper'); const [gs, gl] = fit(c, res.signs[L], body, 32, 26, w - 56, 2); c.font = body(gs); gl.forEach((t, i) => c.fillText(t, 540, nb + 40 + i * gs * 1.3));
     c.fillStyle = col('tin'); c.font = body(36); c.fillText(o.sub, 540, bottom - 36);
     return true;
   }
