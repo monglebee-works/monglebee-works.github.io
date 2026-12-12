@@ -95,7 +95,7 @@ Contact
 <a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a>
 
 ## common.042
-<a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a>
+<li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
 
 ## common.028
 © 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
@@ -2952,7 +2952,7 @@ YouTube
 WordPress
 
 ## home.070
-Buy me a coffee
+<a class="btn paper" href="https://buymeacoffee.com/monglebee">Buy me a coffee</a>
 
 ## reviews.title
 User reviews

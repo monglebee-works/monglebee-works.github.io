@@ -95,7 +95,7 @@ ko_KR
 <a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a>
 
 ## common.042
-<a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a>
+<!-- -->
 
 ## common.028
 © 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.
@@ -644,7 +644,7 @@ ko_KR
 디스크원은 지금 무료로 쓸 수 있어요. 그냥 응원하고 싶다면 아래 단추로 문의하거나 마음을 전해 주세요. 후원해도 받는 기능이 달라지지는 않아요.
 
 ## diskone/help.031
-<span class="btn-rows"><span class="btn-row"><a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></span><span class="btn-row"><a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a><a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a></span></span>
+<span class="btn-rows"><span class="btn-row"><a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></span><span class="btn-row"><a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a></span></span>
 
 ## diskone/help.033
 개인정보 처리방침
@@ -2904,7 +2904,7 @@ https://monglebee-works.github.io/test/dog-type/og.png
 WordPress
 
 ## home.070
-Buy me a coffee
+<!-- -->
 
 ## reviews.title
 이용 후기
