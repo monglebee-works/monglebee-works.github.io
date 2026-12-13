@@ -60,7 +60,7 @@ html{scroll-behavior:smooth}
 .cell{color:var(--night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
 .cell small{font-size:14px;line-height:1.2;opacity:.85}
 .cell b{font:700 18px/1.25 var(--font-body)}
-.l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}
+.l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}.lg{background:var(--tin);color:var(--night-2)}
 .alt{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--tin)}
 .alt strong{color:var(--honey);font-weight:400}
 .box{margin:16px 0 0;border:2px solid var(--honey);background:var(--night-2);padding:12px 16px}
@@ -283,7 +283,7 @@ html{scroll-behavior:smooth}
       li.append(hd);
       if (!n) { li.append(el('p', 'alt', T.none)); list.append(li); return; }
       const cells = el('div', 'cells'), fs = [1, 2].map(i => n.fc.find(f => f.h === i)), flat = fs.every(f => f && f.lvl === n.lvl);
-      if (stale) { const c = cell(T.then, n); c.classList.add('one'); cells.append(c); }
+      if (stale) { const c = cell(T.then, n); c.className = 'cell one lg'; cells.append(c); }   // 오래된 값은 단계 색 없이 회색: 훑어볼 때 「여유」로 읽히지 않게
       else if (!(flat && allSame)) {   // 모두 같은 단계면 위 띠가 이미 말했으니 칸 없이 변화만
         if (flat) { const c = cell(T.span(fs[1].t), n); c.classList.add('one'); cells.append(c); }
         else cells.append(cell(T.now, n), ...fs.map(f => cell(f ? T.after(f.t) : '-', f)));
