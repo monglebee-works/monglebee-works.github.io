@@ -40,3 +40,16 @@
 2. 맥 예약 실행(launchd): 같은 스크립트를 맥이 정해진 간격으로 돌리고 자동 푸시. 키는 맥 안. 맥이 켜져 있어야 하고, 자동 푸시를 허락해야 함.
 3. 깃허브 액션 + 비밀값: 키를 깃허브에 맡겨 15~30분마다 갱신. 맥이 꺼져도 됨. 키를 밖에 두는 일이라 결재 필요.
 4. 작은 서버(클라우드플레어 워커 등)가 키를 들고 브라우저 대신 호출: 늘 최신. 바깥 서비스 가입·키 맡김이 필요해 결재 필요.
+
+## 갱신 예약 (만들어 둠, 꺼져 있음 — 공개 뒤 켠다)
+- 예약 이름: `works.monglebee.countdown-refresh` (사용자 LaunchAgent)
+- 스크립트: `_build/countdown_schedule/run.sh` (켤 때 `~/.monglebee-countdown/run.sh` 로 복사해 그 사본이 돈다)
+- plist: `_build/countdown_schedule/works.monglebee.countdown-refresh.plist` (켤 때 `~/Library/LaunchAgents/` 로 복사. 미리 복사해 두면 다음 로그인 때 저절로 켜지므로 저장소에만 둔다)
+- 일하는 곳: 별도 클론 `~/.monglebee-countdown/site` (홈페이지 원본 저장소 main). 기록: `~/.monglebee-countdown/run.log`, 가져오기 기록 `fetch.log`
+- 시간표(launchd 는 매 10분 정각에 부르고 run.sh 가 거른다): 12/30까지 08~23시와 밤 12시(자정) 시간대마다 한 번(그 시에 처음 불렸을 때), 12/31 01~18시 쉼, 12/31 18:00~1/1 01:00 10분마다, 1/1 01:00 뒤 첫 호출에서 예약을 스스로 내리고 plist 를 지움.
+- 한 번 할 일: fetch → origin/main 그대로 맞춤 → `_build/countdown_fetch.py` → 바뀐 파일이 `play/countdown/data.json` 하나뿐인지 확인 → 키체인 키 글자가 data.json 에 없는지 확인(못 읽어도 실패) → 그 파일만 커밋 → monglebee-works 토큰으로 푸시(토큰은 GIT_ASKPASS 로만 넘김). 다른 커밋과 부딪히면 다시 얹고 한 번 더, 그래도 안 되면 실패.
+- 두 번 연속 실패(클론·fetch·가져오기·확인·커밋·푸시 어느 것이든)하면 `orca orchestration send --to "bot:콕콕이(앱개발본부장)" --type question` 한 줄 알림(연속 두 번째에 한 번).
+- 켜기: `mkdir -p ~/.monglebee-countdown && cp _build/countdown_schedule/run.sh ~/.monglebee-countdown/ && cp _build/countdown_schedule/works.monglebee.countdown-refresh.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/works.monglebee.countdown-refresh.plist`
+- 끄기: `launchctl bootout gui/$(id -u)/works.monglebee.countdown-refresh; rm -f ~/Library/LaunchAgents/works.monglebee.countdown-refresh.plist`
+- 주의: 켜기 전에 이 일의 커밋(`_build/countdown_fetch.py`, `play/countdown/`)이 main 에 올라가 있어야 한다(클론이 main 의 가져오기 스크립트를 쓴다). 맥이 잠자면 그 시간은 건너뛰고 깨어난 뒤 다음 10분 정각에 한다.
+- 시험(12/13, 모두 DRY_RUN = 푸시·알림 없음, 가짜 키를 시험용 키체인 이름에 잠깐 넣었다가 지움): 키가 섞인 data.json → 커밋 전에 멈춤(1·2번째 연속 실패로 셈), 다른 파일도 바뀜 → 멈춤, 키를 못 읽음 → 멈춤, 정상 → 커밋까지 하고 푸시 안 함, 시간표 7가지 시각(12/14 10시 일함, 3시 쉼, 0시 일함, 12/31 12시 쉼, 18:10·23:50·1/1 00:40 일함), 같은 시 두 번째 호출 쉼, 1/1 01:10 스스로 내림. 실제 푸시와 콕콕이 알림 보내기는 시험하지 않았다.
