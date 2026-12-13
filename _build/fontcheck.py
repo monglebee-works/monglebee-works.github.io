@@ -8,9 +8,9 @@ import io, pathlib, re, sys, urllib.request, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "_build" / ".font-cache"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"  # woff2 조각을 받으려면 요즘 브라우저 이름이 필요
-GOOGLE = "https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Gowun+Dodum&display=swap"  # 장난감 쪽 <link> 와 같은 주소
+GOOGLE = "https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"  # 장난감 쪽 <link> 와 같은 주소
 GALMURI = "https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/"
-# 카드에서 글꼴마다 그리는 글: 큰 글씨(Hahmlet)·작은 글씨(Gowun Dodum)는 모든 글 조각, 도트 글씨(Galmuri11)는 머리 이름과 VS 만
+# 카드에서 글꼴마다 그리는 글: 큰 글씨·도트 글씨(--font-display = Galmuri11)와 작은 글씨(Gowun Dodum) 모두 모든 글 조각
 PIXEL_TEXT = "몽글비 놀이터 Monglebee Playground VS 몽글비제작소 Monglebee Works &"
 
 
@@ -65,7 +65,7 @@ def main():
     need = needed()
     pixel = {c for c in PIXEL_TEXT if not c.isspace()}
     bad = 0
-    for fam, chars in (("Hahmlet", need), ("Gowun Dodum", need), ("Galmuri11", pixel)):
+    for fam, chars in (("Galmuri11", need | pixel), ("Gowun Dodum", need)):
         miss = sorted(c for c in chars if ord(c) not in have.get(fam, set()))
         bad += len(miss)
         print(f"글꼴 {fam}: 점검 글자 {len(chars)}자, 빠진 글자 {len(miss)}자" + (f" → {''.join(miss)}" if miss else ""))

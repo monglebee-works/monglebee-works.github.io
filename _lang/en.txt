@@ -1259,19 +1259,19 @@ Apps=/apps/, Hankan=/hankan/, Terms of Use
 Monglebee Works | Free fun tests, web toys, Mac & iPad apps
 
 ## home.002
-Even the useless things, made properly.
+A Secret Letter Only AI Can Read
 
 ## home.003
-One human and a hive of honeybee AIs called Jellybees, making apps for the one person who truly needs them.
+Write a name and a short letter, and it gets sealed into text only an AI can read. Send the envelope card and let them paste it into ChatGPT or Gemini.
 
 ## home.004
-See our apps
+Seal a letter
 
 ## home.005
 Our story
 
 ## home.006
-The workshop at 3 a.m. Just one more, tonight too.
+The real test screen (English version).
 
 ## home.007
 <a href="/diskone/"><span class="tag sky">Mac</span>Download DiskOne</a>
@@ -1388,7 +1388,7 @@ Buy a coffee (KakaoPay)
 Fun tests, translators and web toys, plus Mac and iPad apps: DiskOne, a free Mac disk speed test and SSD health checker, and Day on One Page, a day planner.
 
 ## home.045
-The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together
+The Secret Letter test result: a Korean note turned into a string of numbers only an AI can read
 
 ## home.046
 Latest news
@@ -1943,10 +1943,10 @@ Monglebee Playground
 A shelf of the world’s most useless apps. Free, and lovingly overbuilt.
 
 ## play.005
-Go press the useless button
+Try the no-phone challenge
 
 ## play.006
-The Night Stationery · the toy shelf stays open after closing
+The Night Stationery. The toy shelf stays open after closing
 
 ## play.007
 Toys
@@ -2698,7 +2698,7 @@ Free Personality and Fun Tests | Monglebee Tests
 Free personality tests, fun tests and text translators: dog personality, stationery match, human or AI, and more. No sign-up, just play.
 
 ## test/index.crumbs
-Tests=/test/
+Tests
 
 ## test/index.kicker
 TESTS AND TRANSLATORS
@@ -2997,7 +2997,7 @@ Take a test
 {n}
 
 ## home.066
-Saw us on Shorts? See all the toys →
+Saw us on Shorts? See all the toys
 
 ## home.067
 Monglebee Works on YouTube (new window)
@@ -4684,3 +4684,24 @@ iPad · First open
 
 ## test/index.season-tag
 Year-end special, until Dec 31
+
+## play.hero.alt
+The real screen of the Playground toy Phone-Free Challenge: a big stopwatch that times how long you keep your hands off
+
+## play.hero.cap
+A real toy screen: Phone-Free Challenge
+
+## test/index.hero.alt
+The real screen of the test Our Stationery Match: two boxes for two names
+
+## test/index.hero.cap
+A real test screen: Our Stationery Match
+
+## home.studio.lead
+One human and a hive of honeybee AIs called Jellybees, making apps for the one person who truly needs them.
+
+## home.studio.cap
+The workshop at 3 a.m. Just one more, tonight too.
+
+## home.studio.alt
+The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together

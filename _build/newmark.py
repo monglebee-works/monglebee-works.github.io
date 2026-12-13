@@ -5,7 +5,7 @@
 import datetime
 
 NEW_DAYS = 3  # 공개일부터 이 날수 안일 때만 「새로 나옴」
-MAX_NEW = 6  # 한 목록에서 많아도 최신 이 개수까지만 붙인다(한꺼번에 다 붙으면 뜻이 없다)
+MAX_NEW = 1  # 한 목록에서 가장 새것 하나에만 붙인다(약속서 5장 「새로 나옴」은 한 곳)
 JS = f"document.querySelectorAll('.tag.new[data-released]').forEach(function(t){{if((Date.now()-new Date(t.dataset.released))/864e5>={NEW_DAYS})t.remove()}});"
 
 

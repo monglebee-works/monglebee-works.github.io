@@ -95,11 +95,15 @@ def card(a, lang, d, today):
         f'<div class="actions">{get_btn(a, lang, d)}</div></div></li>')
 
 
-def featured(apps, lang, d, today):
+def feat_app(apps):
     cand = [a for a in apps if a["status"] == "out" and a.get("free") and a.get("released") and not a.get("toy")]
-    if not cand:
+    return max(cand, key=lambda x: x["released"]) if cand else None
+
+
+def featured(apps, lang, d, today):
+    a = feat_app(apps)
+    if not a:
         return ""
-    a = max(cand, key=lambda x: x["released"])
     return (
         f'<section class="app-new" aria-labelledby="new-t"><h2 id="new-t">{d["apps.031"]}</h2>'
         f'<article class="app-feat"><figure class="app-pic">{pic(a, lang, d)}</figure>'
@@ -112,18 +116,25 @@ def featured(apps, lang, d, today):
 JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button'),c=document.querySelectorAll('.app-card');"
       "b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;"
       "b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});"
-      "c.forEach(function(k){k.hidden=f!=='all'&&(' '+k.dataset.dev+' ').indexOf(' '+f+' ')<0})})});"
+      "c.forEach(function(k){k.hidden=f==='all'?k.hasAttribute('data-feat'):(' '+k.dataset.dev+' ').indexOf(' '+f+' ')<0})})});"
       "document.querySelectorAll('.tag.new').forEach(function(t){if((Date.now()-new Date(t.dataset.released))/864e5>=14)t.remove()})})();</script>")
 
 
 def grid(apps, lang, d, today):
     real = [a for a in apps if not a.get("toy")]  # 진짜 앱 먼저, 웹 장난감(toy)은 맨 뒤
+    fa = feat_app(apps)
     order = [a for st in ("out", "beta", "soon") for a in real if a["status"] == st] + [a for a in apps if a.get("toy")]
     chips = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{d[v]}</button>'
                     for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037"), ("web", "apps.049")))
     return (f'{featured(apps, lang, d, today)}<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["apps.040"]}</h2>'
             f'<div class="app-filter" role="group" aria-label="{d["apps.039"]}">{chips}</div>'
-            f'<ul class="app-grid">{"".join(card(a, lang, d, today) for a in order)}</ul></section>{JS}')
+            f'<ul class="app-grid">{"".join(feat_card(a, lang, d, today, fa) for a in order)}</ul></section>{JS}')
+
+
+def feat_card(a, lang, d, today, fa):
+    """큰 칸에 나온 앱은 「전체」 목록 줄에서 숨기고, 기기 거르기를 누르면 보인다."""
+    c = card(a, lang, d, today)
+    return c.replace('<li class="app-card', '<li data-feat hidden class="app-card', 1) if a is fa else c
 
 
 def detail(a, lang, d, today):
@@ -154,7 +165,7 @@ def detail(a, lang, d, today):
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>

@@ -1,0 +1,6 @@
+1440 / "글자:14pxx70 15pxx30 16pxx16 18pxx16 22pxx9 30pxx1 33pxx10 44pxx1 | 4배수아님:1x26 6x1 | 둥근값:6x16 10x32 16x6"
+1440 /play/coin/ "글자:14pxx23 15pxx11 16pxx5 17pxx3 22pxx3 26pxx1 28pxx1 44pxx1 | 4배수아님:2x1 6x1 | 둥근값:6x3 10x7 12x2 16x2 50x2"
+1440 /test/mouth-weight/r/safe/ "글자:14pxx20 15pxx30 16pxx5 17pxx1 18pxx4 22pxx3 44pxx1 | 4배수아님:6x1 | 둥근값:6x3 10x9 16x1"
+390 / "글자:14pxx71 15pxx21 16pxx29 17pxx16 22pxx19 33pxx1 | 4배수아님:1x26 6x1 | 둥근값:6x16 10x33 16x6"
+390 /play/coin/ "글자:14pxx34 15pxx21 16pxx17 19pxx1 20pxx1 22pxx2 33pxx1 | 4배수아님:6x1 | 둥근값:6x3 10x8 12x2 16x1 50x2"
+390 /test/mouth-weight/r/safe/ "글자:14pxx24 15pxx22 16pxx18 17pxx3 18pxx1 22pxx2 33pxx1 | 4배수아님:6x1 | 둥근값:6x3 10x10"

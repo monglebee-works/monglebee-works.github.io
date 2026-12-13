@@ -17,8 +17,8 @@
 .calc-form .btn { width: 100%; }
 .res { min-height: 8rem; display: grid; align-content: center; }
 .res-empty { font-size: var(--text-lg); color: var(--ink-soft); }
-.res-say { font-family: var(--font-display); font-weight: 800; font-size: var(--text-h3); }
-.res-big { font-family: var(--font-display); font-weight: 800; font-size: var(--text-hero); line-height: 1.1; margin-block: var(--s2); }
+.res-say { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); }
+.res-big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-hero); line-height: 1.1; margin-block: var(--s2); }
 .res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius); padding: var(--s3); overflow-wrap: anywhere; }
 .calc-formula-line { font-family: var(--font-pixel); font-size: var(--text-sm); }
 .calc-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }

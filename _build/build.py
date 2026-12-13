@@ -90,6 +90,13 @@ def localize_links(s, lang, pages):
     return re.sub(r'(href|content)="(%s)?(/[^"#?]*)([^"]*)"' % re.escape(SITE), one, s)
 
 
+def localize_img(s, lang):
+    """화면 그림(.jpg)은 img/<언어>/ 에 같은 이름이 있으면 그 언어 화면 그림으로 바꾼다(없으면 한국어 그림 그대로)."""
+    if lang == "ko":
+        return s
+    return re.sub(r'src="/img/([\w-]+\.jpg)"', lambda m: f'src="/img/{lang}/{m.group(1)}"' if (ROOT / "img" / lang / m.group(1)).exists() else m.group(0), s)
+
+
 def lang_menu(rel, lang, all_langs, names, d):
     cur = ' aria-current="true"'
     items = "".join(
@@ -169,7 +176,7 @@ RESULT_PAGE = """<!DOCTYPE html>
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/play/toy-result.css">
@@ -363,7 +370,7 @@ TEST_RESULT_PAGE = """<!DOCTYPE html>
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
@@ -447,6 +454,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = localize_links(s, lang, set(pages) | set(TOY_PAGES))
     if rel in ("play/index.html", "test/index.html"):
         s = og_cards(s, lang)
+    s = localize_img(s, lang)
     # 아래 둘은 언어마다 주소가 달라서 링크 바꾸기 뒤에 넣는다.
     s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)

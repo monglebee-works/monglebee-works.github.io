@@ -1,0 +1,12 @@
+[
+  {
+    "antipattern": "script-error",
+    "name": "Uncaught script error on load",
+    "description": "A script threw an uncaught exception or failed to parse while the page loaded. Broken JavaScript silently kills reveals, interactions, and dynamic content, and can leave most of a page invisible. Fix the error before judging anything else.",
+    "severity": "error",
+    "category": "quality",
+    "file": "http://localhost:8731/play/coin/",
+    "line": 0,
+    "snippet": "Uncaught ReferenceError: mgCard is not defined (at drawCard, http://localhost:8731/play/coin/:253:163)"
+  }
+]

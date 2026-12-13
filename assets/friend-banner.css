@@ -6,17 +6,17 @@
 .fb *, .fb *::before, .fb *::after { box-sizing: border-box; }
 .fb img { max-width: none; flex: none; }
 /* 한 줄 띠: 별 · 얼굴 · 문구 · 채널 이름 · 젤리비 · 단추 · 광고 */
-.fb-a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px 6px 16px; background: var(--fb-surface); border: 1px solid var(--fb-hair); border-radius: 12px; color: var(--fb-ink); text-decoration: none; transition: border-color 160ms ease-out; }
+.fb-a { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 16px; background: var(--fb-surface); border: 1px solid var(--fb-hair); border-radius: 8px; color: var(--fb-ink); text-decoration: none; transition: border-color 160ms ease-out; }
 .fb-a:hover { border-color: var(--fb-soft); }
 .fb-a:focus-visible { outline: 3px solid var(--fb-ink); outline-offset: 2px; }
 .fb-star { width: 40px; height: 40px; }
 .fb-face { width: 30px; height: 44px; object-fit: contain; }
-.fb-line { font: 700 20px/1.3 var(--font-pixel, sans-serif); white-space: nowrap; }
-.fb-name { color: var(--fb-soft); font: 15px/1.4 var(--font-body, sans-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fb-line { font: 600 20px/1.3 var(--font-head, sans-serif); white-space: nowrap; }
+.fb-name { color: var(--fb-soft); font: 14px/1.4 var(--font-body, sans-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .fb-bee { width: 28px; height: 28px; }
-.fb-btn { margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; background: var(--fb-honey); font: 15px/1 var(--font-pixel, sans-serif); white-space: nowrap; transition: background-color 160ms ease-out; }
-.fb-a:hover .fb-btn { background: var(--fb-honey-2); }
-.fb-ad { flex: none; padding: 0 6px; border: 1px solid var(--fb-hair); border-radius: 6px; color: var(--fb-soft); font: 13px/20px var(--font-body, sans-serif); }
+.fb-btn { margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; background: transparent; border: 1px solid var(--fb-ink); font: 600 14px/1 var(--font-head, sans-serif); white-space: nowrap; transition: background-color 160ms ease-out; }
+.fb-a:hover .fb-btn { background: var(--fb-bg); }
+.fb-ad { flex: none; padding: 0 8px; border: 1px solid var(--fb-hair); border-radius: 8px; color: var(--fb-soft); font: 14px/20px var(--font-body, sans-serif); }
 
 /* 휴대폰: 문구가 한 줄에 다 들어가게 채널 이름·단추를 빼고 별은 작게, 글자는 화면 폭에 맞춘다 */
 @media (max-width: 760px) {
@@ -26,7 +26,7 @@
   .fb-star { width: 22px; height: 22px; }
   .fb-face { width: 20px; height: 30px; }
   .fb-bee { width: 22px; height: 22px; }
-  .fb-line { flex: 1 1 auto; min-width: 0; font: 700 min(12.6px, calc((100vw - 164px) / 18.6))/1.3 var(--font-body, sans-serif); letter-spacing: -0.02em; } /* 문구 ≈18.6글자 폭, 164px = 문구 밖 고정 폭(여백·별·얼굴·젤리비·광고) */
+  .fb-line { flex: 1 1 auto; min-width: 0; font: 600 min(12.6px, calc((100vw - 164px) / 18.6))/1.3 var(--font-body, sans-serif); letter-spacing: -0.02em; } /* 문구 ≈18.6글자 폭, 164px = 문구 밖 고정 폭(여백·별·얼굴·젤리비·광고) */
   .fb-ad { font-size: 11px; line-height: 18px; padding: 0 4px; }
 }
 /* 좁은 휴대폰(320~380px): 띠를 화면 끝까지 넓히고 그림을 조금 줄여 문구 글자를 지킨다 */

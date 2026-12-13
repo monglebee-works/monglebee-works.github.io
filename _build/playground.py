@@ -138,12 +138,9 @@ def section(d, today):
               f'<a class="btn line" href="/apps/" hidden>{d["home.072"]}</a></div>') if fid else ""
     big = season_feature(d, rows)
     big += feature(d, SEASON[1] if big else "")
-    doors = (door("d-apps", d["home.057"], d["home.058"], "/apps/", d["home.059"], count_apps(), d)
-             + door("d-play", d["home.060"], d["home.061"], "/play/", d["home.054"], len(rows), d, f'<ul class="pg-mini">{"".join(mini)}</ul>')
-             + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
             f'{big}<p class="pg-intro">{d["home.055"]}</p>'
             f'<p class="pg-shorts"><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a><a class="yt wp" href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener"><span>{d["home.069"]}</span></a></p>'
-            f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
+            f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="pg-all" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>{fidget}'
-            f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors{"" if SHOW_TEST else " two"}">{doors}</ul></div><script>{js}</script></section>')
+            f'</div><script>{js}</script></section>')  # 앱·놀이터·테스트 색인 세 줄은 머리줄 메뉴와 같은 길이라 뺌(12/13 hallmark·critique)

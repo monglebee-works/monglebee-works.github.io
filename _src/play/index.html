@@ -19,7 +19,7 @@
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/entry.css">
@@ -27,18 +27,17 @@
 <body>
 <!--#header--><!--/header-->
 <main id="main">
-<section class="hero on-night play-hero" aria-labelledby="t">
+<section class="hero play-hero" aria-labelledby="t">
   <div class="container">
     <div>
-      <p class="kicker">{{play.002}}</p>
       <h1 id="t">{{play.003}}</h1>
       <p class="lead">{{play.004}}</p>
-      <div class="actions"><a class="btn" href="/play/useless/">{{play.005}}</a></div>
+      <div class="actions"><a class="btn" href="/play/hold/">{{play.005}}</a></div>
     </div>
     <figure class="screen">
-      <img class="px" src="/img/hero-night-stationery.png" width="1320" height="738" alt="{{home.045}}">
+      <img src="/img/screen-play-hold.jpg" width="1560" height="867" alt="{{play.hero.alt}}">
       <img class="buddy px" src="/img/px/jellybee-honey.svg" width="96" height="96" alt="">
-      <figcaption>{{play.006}}</figcaption>
+      <figcaption>{{play.hero.cap}}</figcaption>
     </figure>
   </div>
 </section>
@@ -47,29 +46,29 @@
     <h2 id="toys-t" class="visually-hidden">{{play.007}}</h2>
     <a data-until="2027-01-01" class="toy toy-big season" href="/play/resolution-expiry/" style="--c: var(--honey)">{{play.season}}</a>
     <a class="toy toy-big" href="/play/useless/" style="--c: var(--honey)">
-      {{play.008}}
+      {{play.008}}<img class="toy-shot" src="/img/play-useless.jpg" width="390" height="293" alt="" loading="lazy">
     </a>
     <div class="toy-grid">
-      <a class="toy" href="/play/hold/" style="--c: var(--sky)">{{play.009}}</a>
-      <a class="toy" href="/play/praise/" style="--c: var(--pink)">{{play.010}}</a>
-      <a class="toy" href="/play/words/" style="--c: var(--mint)">{{play.011}}</a>
-      <a class="toy" href="/play/once/" style="--c: var(--pink)">{{play.012}}</a>
-      <a class="toy" href="/play/thumb/" style="--c: var(--sky)">{{play.013}}</a>
-      <a class="toy" href="/play/coin/" style="--c: var(--honey)">{{play.014}}</a>
-      <a class="toy" href="/play/backward-clock/" style="--c: var(--sky)">{{play.017}}</a>
-      <a class="toy" href="/play/handwriting-fortune/" style="--c: var(--sky)">{{play.018}}</a>
-      <a class="toy" href="/play/resolution-expiry/" style="--c: var(--honey)">{{play.020}}</a>
-      <a class="toy" href="/play/agree-button/" style="--c: var(--mint)">{{play.021}}</a>
-      <a class="toy" href="/play/silly-award/" style="--c: var(--honey)">{{play.022}}</a>
-      <a class="toy" href="/play/slowest-loading/" style="--c: var(--sky)">{{play.023}}</a>
-      <a class="toy" href="/play/sigh-meter/" style="--c: var(--sky)">{{play.024}}</a>
-      <a class="toy" href="/play/life-receipt/" style="--c: var(--sky)">{{play.025}}</a>
-      <a class="toy" href="/play/coffee-left/" style="--c: var(--honey)">{{play.027}}</a>
-      <a class="toy" href="/play/look-busy/" style="--c: var(--honey)">{{play.028}}</a>
-      <a class="toy" href="/play/earth-scroll/" style="--c: var(--honey)">{{play.026}}</a>
-      <a class="toy" href="/play/late-snack/" style="--c: var(--honey)">{{play.029}}</a>
-      <a class="toy" href="/play/handwriting-card/" style="--c: var(--pink)">{{play.030}}</a>
-      <a class="toy" href="/play/room-check/" style="--c: var(--honey)">{{play.031}}</a>
+      <a class="toy" href="/play/hold/" style="--c: var(--sky)">{{play.009}}<img class="toy-shot" src="/img/play-hold.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/praise/" style="--c: var(--pink)">{{play.010}}<img class="toy-shot" src="/img/play-praise.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/words/" style="--c: var(--mint)">{{play.011}}<img class="toy-shot" src="/img/play-words.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/once/" style="--c: var(--pink)">{{play.012}}<img class="toy-shot" src="/img/play-once.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/thumb/" style="--c: var(--sky)">{{play.013}}<img class="toy-shot" src="/img/play-thumb.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/coin/" style="--c: var(--honey)">{{play.014}}<img class="toy-shot" src="/img/play-coin.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/backward-clock/" style="--c: var(--sky)">{{play.017}}<img class="toy-shot" src="/img/play-backward-clock.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/handwriting-fortune/" style="--c: var(--sky)">{{play.018}}<img class="toy-shot" src="/img/play-handwriting-fortune.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/resolution-expiry/" style="--c: var(--honey)">{{play.020}}<img class="toy-shot" src="/img/play-resolution-expiry.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/agree-button/" style="--c: var(--mint)">{{play.021}}<img class="toy-shot" src="/img/play-agree-button.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/silly-award/" style="--c: var(--honey)">{{play.022}}<img class="toy-shot" src="/img/play-silly-award.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/slowest-loading/" style="--c: var(--sky)">{{play.023}}<img class="toy-shot" src="/img/play-slowest-loading.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/sigh-meter/" style="--c: var(--sky)">{{play.024}}<img class="toy-shot" src="/img/play-sigh-meter.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/life-receipt/" style="--c: var(--sky)">{{play.025}}<img class="toy-shot" src="/img/play-life-receipt.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/coffee-left/" style="--c: var(--honey)">{{play.027}}<img class="toy-shot" src="/img/play-coffee-left.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/look-busy/" style="--c: var(--honey)">{{play.028}}<img class="toy-shot" src="/img/play-look-busy.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/earth-scroll/" style="--c: var(--honey)">{{play.026}}<img class="toy-shot" src="/img/play-earth-scroll.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/late-snack/" style="--c: var(--honey)">{{play.029}}<img class="toy-shot" src="/img/play-late-snack.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/handwriting-card/" style="--c: var(--pink)">{{play.030}}<img class="toy-shot" src="/img/play-handwriting-card.jpg" width="390" height="293" alt="" loading="lazy"></a>
+      <a class="toy" href="/play/room-check/" style="--c: var(--honey)">{{play.031}}<img class="toy-shot" src="/img/play-room-check.jpg" width="390" height="293" alt="" loading="lazy"></a>
     </div>
     <p class="actions" style="margin-top: var(--s6)"><a class="btn line" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform?usp=pp_url&entry.2143790938=%EB%86%80%EC%9D%B4%ED%84%B0">{{reviews.btnplay}}</a></p>
   </div>

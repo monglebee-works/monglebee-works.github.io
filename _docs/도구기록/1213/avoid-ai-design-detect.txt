@@ -1,0 +1,48 @@
+avoid-ai-design detect v0.6.0 · 10 files scanned
+
+index.html  P0 0 · P1 2 · P2 0 · stack 2
+  P1  CP3  Arrow glyph welded to a CTA  L85
+        A '→' appended to button or link text is a reflex flourish.
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+
+play/index.html  P0 0 · P1 1 · P2 0 · stack 1
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+
+test/index.html  P0 0 · P1 1 · P2 0 · stack 1
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+
+play/coin/index.html  P0 0 · P1 0 · P2 1 · stack 1
+  P2  SD4d Template chrome: meta strings joined with middle dots  L13, L114, L234
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+test/mouth-weight/r/safe/index.html  P0 0 · P1 1 · P2 1 · stack 2
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+  P2  SD4d Template chrome: meta strings joined with middle dots  L12, L143
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+diskone/index.html  P0 0 · P1 2 · P2 1 · stack 3
+  P1  I2   Emoji as interface icons  L138
+        Emoji standing in for iconography in features, nav, or footers.
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+  P2  SD4d Template chrome: meta strings joined with middle dots  L138, L199
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+hankan/index.html  P0 0 · P1 1 · P2 0 · stack 1
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+
+assets/site.css  P0 0 · P1 1 · P2 1 · stack 2
+  P1  SD9  A palette the vendors now name as a default  L51  · beige / sand / cream ground (#f6f6f3)
+        OpenAI's GPT-5.5 frontend guide lists dark blue/slate, brown/espresso with orange, and beige/sand/cream grounds as the palettes models fall back on.
+  P2  SD4d Template chrome: meta strings joined with middle dots  L1, L3
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+13 findings  P0 0 · P1 9 · P2 4
+Stack = distinct tells per file; 6 or more reads as a template (57 of 120 AI-built pages in a 2026 count).
+Code-certain signals only. Palette weight, rhythm, and hierarchy need a render (SKILL.md, step 2).
+A finding is a default nobody chose, not proof an AI made it. If the brief asked for it, keep it: avoid-ai-design-ignore: <ID>.
