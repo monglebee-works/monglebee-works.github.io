@@ -4688,3 +4688,15 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## home.studio.alt
 밤의 문방구: 불 켜진 문방구 안에서 젤리비, 호랑이 옷 입은 친구, 주먹을 든 꿀단지 소장이 함께 서 있다
+
+## home.village.title
+꿀벌 임원들이 일하는 도트 마을
+
+## home.village.say
+걸어 다니며 건물을 둘러보고 임원을 만나 보세요.
+
+## home.village.go
+몽글비 마을 구경하기
+
+## home.village.alt
+몽글비 마을 도트 그림: 가운데 분수 광장과 색색 지붕 집들

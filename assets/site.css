@@ -802,3 +802,21 @@ body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; 
 .toy-shelf .toy-big .toy-tag { display: none; }
 .toy-shelf .toy-big .btn { background: transparent; border-color: var(--ink); }
 .toy-shelf .toy-big:hover .btn { background: var(--surface-2); }
+
+/* 홈 「몽글비 마을 구경하기」 카드(12/13): 쇼츠 줄 아래 첫 화면 자리. 그림 · 제목 · 한 줄 · 꿀색 단추 하나 */
+.vlg { padding-block: 8px; }
+.vlg-a { display: flex; align-items: center; gap: 16px; padding: 8px 16px 8px 8px; background: var(--surface); border: var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; transition: border-color 160ms ease-out; }
+.vlg-a:hover { border-color: var(--ink-soft); }
+.vlg-art { flex: none; width: 160px; height: 96px; border-radius: 4px; image-rendering: pixelated; object-fit: cover; }
+.vlg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vlg-t { font: 600 20px/1.3 var(--font-head, sans-serif); }
+.vlg-say { color: var(--ink-soft); font-size: var(--text-sm); }
+.vlg-btn { margin-left: auto; flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius); background: var(--accent); color: var(--ink); font: 600 16px/1 var(--font-head, sans-serif); white-space: nowrap; transition: background-color 160ms ease-out; }
+.vlg-a:hover .vlg-btn { background: var(--accent-2); }
+@media (max-width: 760px) {
+  .vlg-a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 12px; padding: 8px; }
+  .vlg-art { width: 112px; height: 68px; }
+  .vlg-t { font-size: 16px; }
+  .vlg-btn { grid-column: 1 / -1; justify-content: center; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vlg-a, .vlg-btn { transition: none; } }

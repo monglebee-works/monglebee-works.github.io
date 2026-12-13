@@ -4703,3 +4703,15 @@ The workshop at 3 a.m. Just one more, tonight too.
 
 ## home.studio.alt
 The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together
+
+## home.village.title
+A pixel village run by our bee crew
+
+## home.village.say
+Walk around, peek into the buildings, and meet the crew.
+
+## home.village.go
+Explore Monglebee Village
+
+## home.village.alt
+Monglebee Village in pixel art: a fountain plaza with colorful roofed houses
