@@ -120,7 +120,7 @@ def section(d, today):
         if slug in by:
             body = by[slug][4]
             name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)
-            fid.append(f'<li><a href="/play/{slug}/" style="--c: {by[slug][3]}"><img class="px" src="/img/px/play-{slug}.svg" width="16" height="16" alt="">{name}</a></li>')
+            fid.append(f'<li><a href="/play/{slug}/" style="--c: {by[slug][3]}"><span class="fd-icon"><img class="px" src="/img/px/play-{slug}.svg" width="16" height="16" alt=""></span><span class="fd-name">{name}</span></a></li>')
     # 끝 단추는 말랑벌 출시 뒤 켬(hidden 만 지우면 된다)
     fidget = (f'<div class="pg-fidget"><h3>{d["home.071"]}</h3><ul>{"".join(fid)}</ul>'
               f'<a class="btn line" href="/apps/" hidden>{d["home.072"]}</a></div>') if fid else ""
