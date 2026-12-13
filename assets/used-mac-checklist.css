@@ -3,7 +3,7 @@
 .ck-side { display: grid; gap: var(--s5); }
 @media (min-width: 1024px) { .ck-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s7); } .ck-side { position: sticky; top: 5rem; } }
 .ck-sheet h2 { font-size: var(--text-h3); margin-bottom: var(--s4); }
-.ck-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s3); margin-bottom: var(--s4); font-weight: 700; }
+.ck-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s2); margin-bottom: var(--s4); font-weight: 700; }
 .ck-top span { display: flex; align-items: flex-end; gap: var(--s2); }
 .ck-top i, .ck-blank i, .ck-memo i { flex: 1; display: inline-block; min-width: 3rem; border-bottom: 1px solid var(--ink); height: 1.2em; }
 .ck-sec { margin-top: var(--s4); }
@@ -14,7 +14,7 @@
 .ck-sec input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin-top: .15em; flex: none; accent-color: var(--night); }
 .ck-blank { display: inline-flex; align-items: flex-end; gap: var(--s2); min-width: 16rem; }
 .ck-row { grid-auto-flow: column; justify-content: start; gap: var(--s5) !important; }
-.ck-memo { display: flex; align-items: flex-end; gap: var(--s2); margin-top: var(--s3); }
+.ck-memo { display: flex; align-items: flex-end; gap: var(--s2); margin-top: var(--s2); }
 .ck-foot { margin-top: var(--s4); font-size: var(--text-sm); color: var(--ink-soft); }
 .ck-links { list-style: none; padding: 0; display: grid; gap: var(--s2); }
 .ck-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
@@ -44,7 +44,7 @@ a.ref { text-decoration: underline; }
 
 /* 파는 사람 칸: 화면 전용(인쇄는 사는 사람 점검표 한 장만). 맥 종류 두 갈래는 나란히 보여 주고 하나만 따라 하게 한다. */
 .ck-main { display: grid; gap: var(--s6); min-width: 0; }
-.ck-sell h2 { font-size: var(--text-h3); margin-bottom: var(--s3); }
+.ck-sell h2 { font-size: var(--text-h3); margin-bottom: var(--s2); }
 .ck-pick { margin-top: var(--s4); font-weight: 700; }
 .ck-two { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .ck-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
@@ -53,13 +53,13 @@ a.ref { text-decoration: underline; }
 @media print { .ck-sell { display: none !important; } }
 
 /* 키보드·트랙패드 바로 눌러 보기: 화면 전용(인쇄엔 안 나옴). 눌린 키는 초록 바탕+흰 글자로 바뀐다. */
-.ck-test { flex-basis: 100%; margin: var(--s2) 0 var(--s3) 1.75rem; padding: var(--s2) 0 var(--s2) var(--s4); border-left: 4px solid var(--honey); --ck-ok: #1B6B43; }
-.ck-test h4 { font-size: var(--text-md); margin: var(--s3) 0 var(--s2); }
+.ck-test { flex-basis: 100%; margin: var(--s2) 0 var(--s2) 1.75rem; padding: var(--s2) 0 var(--s2) var(--s4); border-left: 4px solid var(--honey); --ck-ok: #1B6B43; }
+.ck-test h4 { font-size: var(--text-md); margin: var(--s2) 0 var(--s2); }
 .ck-test h4:first-child { margin-top: 0; }
 .ck-test .note { margin: var(--s2) 0; color: var(--ink); }
 .ck-test [hidden] { display: none !important; }
 .ck-small { min-height: 44px; padding: 0 var(--s4); font-size: var(--text-sm); }
-.ck-kb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin: var(--s3) 0; }
+.ck-kb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0; }
 .ck-count { font-weight: 700; }
 .ck-kb { display: grid; gap: 4px; padding: var(--s2); background: var(--tin); border: var(--line); border-radius: var(--radius); outline: none; }
 .ck-kb.live { box-shadow: inset 0 0 0 3px var(--honey); }
@@ -70,15 +70,15 @@ a.ref { text-decoration: underline; }
 .k.on, .k-ud > .k.on { background: var(--ck-ok); color: #fff; border-color: var(--ck-ok); opacity: 1; }
 .k-ud { grid-column: span 4; display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
 .k-ud > .k { min-height: 0; }
-.ck-kb-result { margin-top: var(--s3); }
+.ck-kb-result { margin-top: var(--s2); }
 .ck-kb-result p { font-weight: 700; margin: 0 0 var(--s2); }
-.ck-kb-result.warn { padding-left: var(--s3); border-left: 4px solid var(--honey); }
+.ck-kb-result.warn { padding-left: var(--s2); border-left: 4px solid var(--honey); }
 .ck-test .ck-left { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .ck-test .ck-left li { padding: 2px 10px; border: 1px solid var(--ink); border-radius: 4px; background: var(--honey); }
 .ck-pad { display: flex; align-items: center; justify-content: center; min-height: 8rem; padding: var(--s4); text-align: center; border: var(--line); border-radius: 12px; background: var(--paper-2); color: var(--ink-soft); cursor: pointer; user-select: none; touch-action: none; }
 .ck-pad:active { background: var(--tin); }
-.ck-test .ck-tp { list-style: none; padding: 0; margin: var(--s3) 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
-.ck-test .ck-tp li { padding: var(--s2) var(--s3); border: 1px solid var(--ink); border-radius: 4px; background: var(--paper-2); }
+.ck-test .ck-tp { list-style: none; padding: 0; margin: var(--s2) 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.ck-test .ck-tp li { padding: var(--s2) var(--s2); border: 1px solid var(--ink); border-radius: 4px; background: var(--paper-2); }
 .ck-test .ck-tp li::before { content: "☐ "; }
 .ck-test .ck-tp li.on { background: var(--ck-ok); color: #fff; border-color: var(--ck-ok); }
 .ck-test .ck-tp li.on::before { content: "☑ "; }
@@ -87,5 +87,5 @@ a.ref { text-decoration: underline; }
 /* 중고 아이패드 점검표(/diskone/used-ipad-checklist/)가 같은 틀을 쓴다: 애플 문서의 모델 목록 칸. 안내 한 줄(.ck-nopr)은 화면 전용. */
 .ck-models { list-style: disc !important; padding-left: 1.5rem !important; margin: var(--s2) 0; gap: 0 !important; display: block !important; }
 .ck-models li { display: list-item; }
-.ck-models-h { color: var(--ink); margin-top: var(--s3); }
+.ck-models-h { color: var(--ink); margin-top: var(--s2); }
 @media print { .ck-nopr { display: none !important; } .ck-models { margin: 0; padding-left: 5mm !important; } .ck-sec .note { font-size: 8.5pt; margin: 0; } }

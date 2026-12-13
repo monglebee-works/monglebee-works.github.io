@@ -88,7 +88,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
 @media(min-width:1024px){
  body.toy-wide.toy-page{display:flex;flex-direction:column}
  body.toy-wide .site-foot{margin-top:auto}
- body.toy-wide.toy-page .shell{width:min(100% - 48px,1040px);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto 1fr auto auto auto;column-gap:var(--pad);row-gap:var(--gap)}
+ body.toy-wide.toy-page .shell{width:min(100%,var(--container));padding-inline:var(--gutter);border:0;background:none;border-radius:0;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto 1fr auto auto auto;column-gap:var(--pad);row-gap:var(--gap)}
  body.toy-wide .col-a,body.toy-wide .col-b{display:contents}
  body.toy-wide.toy-page .shell>.col-a>*,body.toy-wide.toy-page .shell>.picker,body.toy-wide.toy-page .shell>.col-b .tools,body.toy-wide.toy-page .shell>.btn-share,body.toy-wide.toy-page .shell>.col-b .mgshare{grid-column:1;margin-inline:0;width:auto}
  body.toy-wide.toy-page .shell>.col-a>.title{grid-row:1}

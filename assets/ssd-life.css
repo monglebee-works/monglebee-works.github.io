@@ -9,26 +9,26 @@
   .calc-col { display: grid; gap: var(--s5); align-content: start; }
 }
 .calc-card { background: var(--paper-2); border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s5); }
-.calc-card h2 { font-size: var(--text-h3); margin-bottom: var(--s3); }
+.calc-card h2 { font-size: var(--text-h3); margin-bottom: var(--s2); }
 .calc-form { display: grid; gap: var(--s4); margin: 0; min-width: 0; }
 .calc-form label { display: grid; gap: var(--s1); font-weight: 700; }
 .calc-form .hint { font-weight: 400; font-size: var(--text-sm); color: var(--ink-soft); }
-.calc-form input, .calc-form select { width: 100%; min-height: 48px; padding: 0 var(--s3); font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius); }
+.calc-form input, .calc-form select { width: 100%; min-height: 48px; padding: 0 var(--s2); font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius); }
 .calc-form .btn { width: 100%; }
 .res { min-height: 8rem; display: grid; align-content: center; }
 .res-empty { font-size: var(--text-lg); color: var(--ink-soft); }
 .res-say { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); }
 .res-big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-hero); line-height: 1.1; margin-block: var(--s2); }
-.res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius); padding: var(--s3); overflow-wrap: anywhere; }
+.res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius); padding: var(--s2); overflow-wrap: anywhere; }
 .calc-formula-line { font-family: var(--font-pixel); font-size: var(--text-sm); }
 .calc-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.calc-table th, .calc-table td { border-bottom: 1px solid var(--tin); padding: var(--s3); text-align: left; }
+.calc-table th, .calc-table td { border-bottom: 1px solid var(--tin); padding: var(--s2); text-align: left; }
 .calc-table td:last-child, .calc-table th:last-child { text-align: right; }
 .calc-src { padding-left: 1.25em; display: grid; gap: var(--s2); }
 .calc-src a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .calc-cta { background: var(--night); color: var(--paper); box-shadow: var(--shadow); }
 .calc-cta .btn { border-color: var(--night-2); }
-.calc-cta p + p { margin-top: var(--s3); }
+.calc-cta p + p { margin-top: var(--s2); }
 @media (max-width: 599px) { .calc-card { padding: var(--s4); } .band.calc-band { padding-block: var(--s7); } }
 
 /* ── 2단계 다듬기: 결과를 가장 센 색으로, 빈 결과는 점선 자리로, 입력칸은 도트 느낌으로 ── */
@@ -55,8 +55,8 @@
 
 /* ── 3단계: 젤리비 한 마리 (이미 있는 도트 그림, 처음 한 번만 통통) ── */
 .bee { image-rendering: pixelated; width: 48px; height: 48px; flex: none; }
-.res-empty { display: flex; align-items: center; gap: var(--s3); }
-.res-bee { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+.res-empty { display: flex; align-items: center; gap: var(--s2); }
+.res-bee { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); }
 .res-quip { font-size: var(--text-sm); }
 @media (prefers-reduced-motion: no-preference) {
   .bee.hop { animation: bee-hop 0.6s steps(4, end) 1; }
@@ -66,7 +66,7 @@
 
 /* ── 5단계: 접근성 ── */
 .page-head .tag { font-size: max(14px, var(--text-sm)); }
-#err { color: var(--ink); background: var(--paper); border-left: 8px solid var(--honey); padding: var(--s2) var(--s3); }
+#err { color: var(--ink); background: var(--paper); border-left: 8px solid var(--honey); padding: var(--s2) var(--s2); }
 #err[hidden] { display: none; }
 
 /* 내려받기 카드 안 앱스토어 단추: _src/diskone/appstore.json 의 url 이 있을 때만 생김 */
