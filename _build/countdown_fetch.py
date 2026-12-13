@@ -9,20 +9,24 @@ import datetime, json, pathlib, subprocess, sys, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "play/countdown/data.json"
 API = "http://openapi.seoul.go.kr:8088/{key}/json/citydata_ppltn/1/5/{area}"
-RANK = {"여유": 1, "보통": 2, "약간 붐빔": 3, "붐빔": 4}
 EN = {"보신각": "Bosingak Bell", "인사동": "Insadong", "익선동": "Ikseon-dong", "광화문광장": "Gwanghwamun Square",
       "광화문·덕수궁": "Gwanghwamun & Deoksugung", "서촌": "Seochon", "북촌한옥마을": "Bukchon Hanok Village",
       "명동 관광특구": "Myeong-dong", "남산공원": "Namsan Park", "DDP(동대문디자인플라자)": "DDP",
       "홍대 관광특구": "Hongdae", "연남동": "Yeonnam-dong", "합정역": "Hapjeong Stn.", "망원한강공원": "Mangwon Hangang Park",
       "성수카페거리": "Seongsu Cafe Street", "서울숲공원": "Seoul Forest", "뚝섬한강공원": "Ttukseom Hangang Park",
       "잠실 관광특구": "Jamsil", "잠실한강공원": "Jamsil Hangang Park"}
-# 연말에 사람이 몰리는 곳과 걸어서 옮길 만한 옆 장소(서울시 도시데이터에 있는 장소 이름만)
+# 연말에 사람이 몰리는 곳과 옆 장소(서울시 도시데이터에 있는 장소 이름만, 지도에서 본 가까운 순; 도보 시간 근거는 없음)
 VENUES = [("보신각", ["인사동", "익선동"]),
           ("광화문광장", ["광화문·덕수궁", "서촌", "북촌한옥마을"]),
           ("명동 관광특구", ["남산공원", "DDP(동대문디자인플라자)"]),
           ("홍대 관광특구", ["연남동", "합정역", "망원한강공원"]),
           ("성수카페거리", ["서울숲공원", "뚝섬한강공원"]),
           ("잠실 관광특구", ["잠실한강공원"])]
+
+
+def next_two(fcst, now):
+    """자료 시각보다 늦은 예측 가운데 이른 두 개. 시각 글자("2026-12-13 11:00")는 그대로 견줄 수 있다."""
+    return sorted((f for f in fcst if f["FCST_TIME"] > now), key=lambda f: f["FCST_TIME"])[:2]
 
 
 def fetch(key, area):
@@ -33,32 +37,30 @@ def fetch(key, area):
         return None  # 서울시 쪽 오류(ERROR-500 등): 이 장소는 빈칸
     x = rows[0]
     now = x["PPLTN_TIME"]  # "2026-12-13 10:00"
-    t0 = datetime.datetime.strptime(now, "%Y-%m-%d %H:%M")
-    want = {(t0 + datetime.timedelta(hours=h)).strftime("%Y-%m-%d %H:%M"): h for h in (1, 2)}
-    fc = sorted(({"h": want[f["FCST_TIME"]], "t": f["FCST_TIME"][11:], "lvl": f["FCST_CONGEST_LVL"],
-                  "min": int(f["FCST_PPLTN_MIN"]), "max": int(f["FCST_PPLTN_MAX"])}
-                 for f in x.get("FCST_PPLTN") or [] if f["FCST_TIME"] in want), key=lambda f: f["h"])
+    # 예측은 정각마다 온다. 자료 시각(예 10:10) 뒤의 첫 두 정각을 1·2번 칸으로(「11시」「12시」).
+    fc = [{"h": i + 1, "t": f["FCST_TIME"][11:], "lvl": f["FCST_CONGEST_LVL"],
+           "min": int(f["FCST_PPLTN_MIN"]), "max": int(f["FCST_PPLTN_MAX"])}
+          for i, f in enumerate(next_two(x.get("FCST_PPLTN") or [], now))]
     return {"ko": area, "en": EN.get(area, area), "lvl": x["AREA_CONGEST_LVL"], "min": int(x["AREA_PPLTN_MIN"]),
             "max": int(x["AREA_PPLTN_MAX"]), "time": now, "fc": fc}
 
 
 def pick_alt(venue, near):
-    """옆 장소 중 가장 덜 붐비는 곳(같으면 사람 적은 곳). 본 장소보다 덜 붐비지 않으면(단계·사람 수) 추천하지 않는다."""
-    near = [n for n in near if n and n["lvl"] in RANK]
-    if not venue or not near:
+    """본 장소가 「붐빔」일 때만: 옆 장소 목록(가까운 순으로 적어 둠) 가운데 첫 「여유」 장소. 걸어서 몇 분은 근거 자료가 없어 넣지 않는다."""
+    if not venue or venue["lvl"] != "붐빔":
         return None
-    best = min(near, key=lambda n: (RANK[n["lvl"]], n["max"]))
-    return best if (RANK[best["lvl"]], best["max"]) < (RANK.get(venue["lvl"], 4), venue["max"]) else None
+    return next((n for n in near if n and n["lvl"] == "여유"), None)
 
 
 def self_test():
-    v = {"lvl": "붐빔", "max": 9}
-    a, b = {"ko": "a", "lvl": "보통", "max": 5}, {"ko": "b", "lvl": "보통", "max": 3}
-    assert pick_alt(v, [a, b])["ko"] == "b"
-    assert pick_alt({"lvl": "여유", "max": 1}, [a]) is None
-    assert pick_alt({"lvl": "보통", "max": 4}, [a]) is None and pick_alt({"lvl": "보통", "max": 6}, [a])["ko"] == "a"
-    assert pick_alt(v, [None]) is None and pick_alt(None, [a]) is None
-    print("추천 규칙 확인 끝")
+    far, near_ok, mid = {"ko": "far", "lvl": "여유"}, {"ko": "near", "lvl": "여유"}, {"ko": "mid", "lvl": "보통"}
+    assert pick_alt({"lvl": "붐빔"}, [mid, near_ok, far])["ko"] == "near"  # 보통은 건너뛰고 가까운 여유
+    assert pick_alt({"lvl": "약간 붐빔"}, [near_ok]) is None  # 붐빔 아래면 추천 없음
+    assert pick_alt({"lvl": "붐빔"}, [None, mid]) is None and pick_alt(None, [near_ok]) is None
+    fc = [{"FCST_TIME": t} for t in ("2026-12-13 12:00", "2026-12-13 10:00", "2026-12-13 11:00", "2026-12-13 13:00")]
+    assert [f["FCST_TIME"][11:] for f in next_two(fc, "2026-12-13 10:10")] == ["11:00", "12:00"]
+    assert [f["FCST_TIME"][11:] for f in next_two(fc, "2026-12-13 11:00")] == ["12:00", "13:00"]
+    print("추천·예측 규칙 확인 끝")
 
 
 def main():
@@ -81,7 +83,7 @@ def main():
         v = get(name)
         alt = pick_alt(v, [get(n) for n in near])
         out.append({"id": name, "ko": name, "en": EN[name], "now": v,
-                    "alt": alt and {k: alt[k] for k in ("ko", "en", "lvl", "min", "max")}})
+                    "alt": alt and {k: alt[k] for k in ("ko", "en", "lvl")}})
         print(f"  {name}: {v and v['lvl']} → 옆 {alt and alt['ko']}")
     data = {"fetched": datetime.datetime.now().astimezone().isoformat(timespec="minutes"), "venues": out}
     text = json.dumps(data, ensure_ascii=False, indent=1)
