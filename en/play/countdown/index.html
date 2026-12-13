@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>Seoul NYE Countdown Guide · Monglebee Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="Playground=/play/, Seoul NYE Countdown Guide">
+<style>
+/* Hallmark · shape: app screen · theme: house site.css (by request: 놀이터 틀) · genre: playful · posture: committed · hero: counter · nav: site · footer: site · signature: 장소마다 지금과 1·2시간 뒤 혼잡 세 칸, 덜 붐비는 옆 장소 */
+/* critique: 한 화면에 여섯 장소를 다 보여 주는 대신 글은 줄이고 색 칸으로 읽게 했다. 숫자는 서울시 값만 쓴다. */
+/* 색은 사이트 색 변수(site.css :root)만, 아래 단계 색도 그 변수를 다시 이름 붙인 것. 글씨는 14px 이상. */
+:root{--lv1:var(--mint);--lv2:var(--sky);--lv3:var(--honey);--lv4:var(--pink);--lv0:var(--night-3)}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:16px;padding-right:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cd-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:8px 0}
+.dday{font:400 clamp(34px,11vw,48px)/1 var(--font-pixel);color:var(--night-2);background:var(--honey);padding:12px 12px 8px;box-shadow:4px 4px 0 var(--pink);white-space:nowrap}
+.dday small{display:block;font:400 14px/1.3 var(--font-body);margin-top:4px}
+.best{margin:0 0 12px;padding:8px 12px;background:var(--paper);color:var(--night-2);font-size:15px;line-height:1.45}
+.best strong{font:800 18px/1.3 var(--font-display)}
+.lang{padding:8px 16px;font-size:14px;cursor:pointer}
+.lang:active{transform:translateY(1px)}
+.lang:disabled{opacity:.5;cursor:default}
+.lang:focus-visible,.cd a:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.title{text-wrap:balance;font-size:clamp(24px,6.6vw,34px);line-height:1.2;margin:0;overflow-wrap:break-word;min-width:0}
+.intro{font-size:15px;line-height:1.55;margin:0 0 12px}
+.stamp{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--tin);margin:0 0 8px}
+.stamp b{font-weight:400;color:var(--paper)}
+.old{font-size:14px;color:var(--night-2);background:var(--honey);padding:8px 12px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.legend li{font-size:14px;color:var(--night-2);padding:2px 8px}
+.list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+
+.v{border:2px solid var(--night-3);background:var(--night-2);padding:8px 12px}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
+.v h2{font:800 18px/1.25 var(--font-display);color:var(--paper);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.vh span{font-size:14px;color:var(--tin);white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cell{color:var(--night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
+.cell small{font-size:14px;line-height:1.2}
+.cell b{font:400 15px/1.2 var(--font-pixel)}
+.l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}
+.alt{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--tin)}
+.alt strong{color:var(--honey);font-weight:400}
+.box{margin:16px 0 0;border:2px solid var(--honey);background:var(--night-2);padding:12px 16px;box-shadow:4px 4px 0 var(--pink)}
+.box h2{font:800 18px/1.3 var(--font-display);color:var(--honey);margin:0 0 8px;text-wrap:balance}
+.box p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--paper)}
+.box p span{color:var(--tin)}
+.box .wait{display:inline-block;font:400 14px/1 var(--font-pixel);color:var(--night-2);background:var(--tin);padding:4px 8px}
+.cd a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.src{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--tin)}
+.tiny{margin-top:12px;text-align:center;font-size:14px}
+@media(min-width:1024px){.shell{padding-top:28px}}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/play/toy-share.js"></script>
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/countdown/">
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/countdown/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/countdown/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/countdown/">
+<meta name="description" content="Seoul NYE Countdown Guide - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Seoul NYE Countdown Guide · Monglebee Playground">
+<meta property="og:description" content="Seoul NYE Countdown Guide - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:url" content="https://monglebee-works.github.io/en/play/countdown/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-countdown-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-countdown-en.png">
+</head>
+<body class="toy-page">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/countdown/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/countdown/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
+  <li><a href="/en/play/" data-sec="play">Playground</a></li>
+  <li><a href="/en/test/" data-sec="test">Tests</a></li>
+  <li><a href="/briefing/" data-sec="briefing">Briefing (Korean)</a></li>
+  <li><a href="/en/notice/" data-sec="notice">News</a></li>
+  <li><a href="/en/story/" data-sec="story">Story</a></li>
+  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
+  <li><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Seoul NYE Countdown Guide</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell cd">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="cd-hero"><p class="dday" id="dday"></p><h1 class="title" data-ko="12/31 서울 카운트다운 길잡이" data-en="Seoul NYE Countdown Guide">Seoul NYE Countdown Guide</h1></div>
+<p class="intro" data-ko="새해 보러 가기 전에, 어디가 덜 붐비는지 먼저 보세요." data-en="Before you head out for midnight, see which spot is less packed.">Before you head out for midnight, see which spot is less packed.</p>
+<p class="best" id="best" hidden></p>
+<p class="stamp" id="stamp"></p>
+<p class="old" id="old" hidden></p>
+<ul class="legend" aria-label="혼잡 단계" id="legend"></ul>
+<ol class="list" id="list"><li><noscript><span data-ko="이 화면은 자바스크립트를 켜야 장소별 값이 보여요." data-en="Turn on JavaScript to see each spot.">Turn on JavaScript to see each spot.</span></noscript></li></ol>
+
+<section class="box" aria-labelledby="lastTitle">
+<h2 id="lastTitle" data-ko="12/31 막차" data-en="Last rides on Dec 31">Last rides on Dec 31</h2>
+<p><span data-ko="지하철 연장" data-en="Subway extension">Subway extension</span> <b class="wait" data-ko="발표 전" data-en="Not announced">Not announced</b></p>
+<p data-ko="시내버스 87개 노선은 12/17~31 다음 날 새벽 1시까지 연장돼요(홍대입구·종로2가·명동 등 11곳)." data-en="87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).">87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).</p>
+<p><a href="https://mediahub.seoul.go.kr/archives/2020321" target="_blank" rel="noopener" data-ko="서울시 발표 보기 (12/10)" data-en="Seoul City notice (Dec 10, Korean)">Seoul City notice (Dec 10, Korean)</a></p>
+</section>
+
+<p class="src"><span data-ko="이 화면은 서울특별시가 공공누리 제1유형으로 개방한 「서울시 실시간 도시데이터」를 이용했어요. 원본은 서울 열린데이터광장에서 무료로 받을 수 있어요. 서울시와 관계없는 몽글비제작소의 비공식 화면이며, 값의 정확성은 보장되지 않아요." data-en="This page uses Seoul Metropolitan Government's “Seoul Real-time City Data”, released under KOGL Type 1 (attribution). The original is free at Seoul Open Data Plaza. Unofficial page by Monglebee Works, not affiliated with Seoul City; values are not guaranteed.">This page uses Seoul Metropolitan Government's “Seoul Real-time City Data”, released under KOGL Type 1 (attribution). The original is free at Seoul Open Data Plaza. Unofficial page by Monglebee Works, not affiliated with Seoul City; values are not guaranteed.</span><br><a href="https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do" target="_blank" rel="noopener" data-ko="서울 열린데이터광장 원본" data-en="Seoul Open Data Plaza (source)">Seoul Open Data Plaza (source)</a></p>
+<footer class="tiny"><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a></footer>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+        </ul>
+        <h2 class="foot-sub">Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monglebee</h2>
+        <ul>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/friends/">Crew</a></li>
+          <li><a href="/en/brand/">Brand book</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">Naver Blog</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
+    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+    
+  </div>
+</footer>
+<!--/footer-->
+<script>
+(() => {
+  const en = location.pathname.startsWith('/en/');
+  const T = en
+    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', after: h => `+${h}h`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
+        alt: (n, l) => [`Less crowded nearby: `, `${n} (${l})`], stay: 'Nothing nearby is quieter right now.', none: 'No data from Seoul City for this spot.',
+        base: 'Seoul data as of', got: 'fetched', old: h => `This data is ${h} hours old. It changes when we fetch again.`, d: n => `D-${n}`, dsub: 'to midnight', today: 'Tonight', over: 'See you next year', best: 'Least crowded now: ', fail: 'Could not load the data.' }
+    : { lv: null, now: '지금', after: h => `${h}시간 뒤`, ppl: (a, b) => `${a.toLocaleString('ko')}~${b.toLocaleString('ko')}명`,
+        alt: (n, l) => ['덜 붐비는 옆: ', `${n} (${l})`], stay: '지금은 옆보다 여기가 한산해요.', none: '서울시 자료가 비어 있어요.',
+        base: '서울시 자료', got: '받은 시각', old: h => `${h}시간 전 자료예요. 새로 받으면 바뀌어요.`, d: n => `D-${n}`, dsub: '새해 타종까지', today: '오늘 밤', over: '내년에 또 만나요', best: '지금 가장 여유로운 곳: ', fail: '자료를 불러오지 못했어요.' };
+  const RANK = { '여유': 1, '보통': 2, '약간 붐빔': 3, '붐빔': 4 };
+  const lv = s => (T.lv ? T.lv[s] : s) || s;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // 12/31 까지 남은 날(한국 시각 기준)
+  const k = new Date(Date.now() + 9 * 3600e3), y = k.getUTCFullYear();
+  const left = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, k.getUTCMonth(), k.getUTCDate())) / 864e5);
+  const dd = document.getElementById('dday'); dd.textContent = left > 0 ? T.d(left) : left === 0 ? T.today : T.over; if (left >= 0) dd.append(el('small', '', T.dsub));
+
+  const legend = document.getElementById('legend');
+  Object.keys(RANK).forEach(s => legend.append(el('li', 'l' + RANK[s], lv(s))));
+
+  const cell = (label, d) => { const c = el('div', 'cell l' + (d ? RANK[d.lvl] || 0 : 0)); c.append(el('small', '', label), el('b', '', d ? lv(d.lvl) : '-')); return c; };
+  fetch('/play/countdown/data.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
+    const list = document.getElementById('list'); list.textContent = '';
+    let base = '';
+    data.venues.forEach(v => {
+      const li = el('li', 'v'), hd = el('div', 'vh'), n = v.now;
+      hd.append(el('h2', '', en ? v.en : v.ko));
+      if (n) { base = n.time; hd.append(el('span', '', T.ppl(n.min, n.max))); }
+      li.append(hd);
+      if (n) {
+        const cells = el('div', 'cells');
+        cells.append(cell(T.now, n), ...[1, 2].map(i => cell(T.after(i), n.fc.find(f => f.h === i))));
+        li.append(cells);
+        const p = el('p', 'alt');
+        if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko, lv(v.alt.lvl)); p.append(a, el('strong', '', b)); } else p.textContent = T.stay;
+        li.append(p);
+      } else li.append(el('p', 'alt', T.none));
+      list.append(li);
+    });
+    // 지금 단계가 가장 낮고, 같으면 1시간 뒤 단계가 낮고, 같으면 사람이 적은 곳
+    const sc = v => { const f = v.now.fc.find(x => x.h === 1); return [RANK[v.now.lvl] || 9, f ? RANK[f.lvl] || 9 : 9, v.now.max]; };
+    const top = data.venues.filter(v => v.now).sort((a, b) => { const x = sc(a), y = sc(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; })[0];
+    if (top) { const b = document.getElementById('best'); b.append(T.best, el('strong', '', en ? top.en : top.ko)); b.hidden = false; }
+    const st = document.getElementById('stamp'), got = new Date(data.fetched);
+    const hm = d => d.toLocaleString(en ? 'en' : 'ko', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+    const s1 = el('span', '', T.base + ' '), s2 = el('span', '', T.got + ' ');
+    s1.append(el('b', '', base ? hm(new Date(base.replace(' ', 'T') + ':00+09:00')) : '-')); s2.append(el('b', '', hm(got)));
+    st.append(s1, s2);
+    const hours = Math.floor((Date.now() - got) / 3600e3);
+    if (hours >= 3) { const o = document.getElementById('old'); o.textContent = T.old(hours); o.hidden = false; }
+  }).catch(() => { document.getElementById('list').textContent = T.fail; });
+})();
+</script>
+</body>
+</html>
