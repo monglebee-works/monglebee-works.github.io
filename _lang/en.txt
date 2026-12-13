@@ -647,7 +647,7 @@ DiskOne · Monglebee Works
 © 2026 Monglebee Works
 
 ## diskone.001
-DiskOne — Mac disk speed test & SSD health check (free)
+DiskOne: Mac storage, SSD health & disk speed check (free)
 
 ## diskone.002
 macOS 14 or later
@@ -722,7 +722,7 @@ Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent fail
 Download and install (multiple languages)
 
 ## diskone.028
-DiskOne is a free Mac disk speed test and SSD health checker: SSD and external drive read/write speed, remaining SSD life (SMART) and port speed in one app.
+DiskOne is a free Mac app to check storage, SSD health (SMART), external drive read/write speed and port speed in one place, with help for low Mac storage.
 
 ## diskone.029
 Apps=/apps/, DiskOne
@@ -908,7 +908,7 @@ Artwork coming soon
 Bobby the hologram human: a translucent sky-blue body flickering with scan lines
 
 ## hankan.001
-Hankan — AI Hangul handwriting coach for iPad
+Hankan: Hangul handwriting practice and correction for iPad
 
 ## hankan.002
 iPadOS 17.0 or later
@@ -1049,7 +1049,7 @@ Need help?
 <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
-Hankan is an iPad app whose own scoring engine and AI point out what to fix in your Hangul handwriting. Beta testers wanted now.
+Hankan is an iPad app for Apple Pencil: its own scoring engine and AI point out what to fix in your Hangul handwriting. Beta testers wanted now.
 
 ## hankan.049
 Apps=/apps/, Hankan
@@ -1851,6 +1851,30 @@ Web
 
 ## apps.050
 Play now
+
+## diskone.space.title
+When your Mac is low on storage
+
+## diskone.space.lead
+If your MacBook says storage is almost full, here is where to look first, by situation. DiskOne checks and shows disk status; it does not delete files.
+
+## diskone.space.1t
+When “System Data” looks large
+
+## diskone.space.1p
+Where to look when System Data looks large in Mac storage settings, and the steps Apple suggests.
+
+## diskone.space.2t
+Space unchanged after emptying the Trash
+
+## diskone.space.2p
+Where to look when free space stays the same after you empty the Trash.
+
+## diskone.space.3t
+Not enough space to update
+
+## diskone.space.3p
+What to check, in order, when a macOS update says there isn't enough space.
 
 ## seo.agree-button.desc
 An “I Agree” button that runs away while the terms beg. A free joke web toy, no install.
