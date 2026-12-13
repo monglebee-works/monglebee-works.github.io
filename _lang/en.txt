@@ -112,6 +112,9 @@ Monglebee Works YouTube
 ## common.052
 Monglebee Works KakaoTalk Channel
 
+## common.053
+Monglebee Works X
+
 ## common.027
 <a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a>
 
