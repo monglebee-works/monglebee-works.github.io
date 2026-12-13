@@ -2,4 +2,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
 window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("link.coupang.com")>-1){p.partner="coupang";mgTrack("partner_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>

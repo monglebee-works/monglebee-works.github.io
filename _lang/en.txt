@@ -1960,6 +1960,21 @@ The Backward Clock
 ## diskone.037
 <a href="/diskone/help/before-recovery/">What to do before recovery when a disk is reported as at risk</a>
 
+## diskone.ssd-title
+An external SSD to consider after you test your speed
+
+## diskone.ssd-intro
+If DiskOne shows you need faster storage, these are for reference. They are popular in Coupang's sales rankings (as of 2026-12-09). We have not measured these with DiskOne. The picks were made separately from any test result.
+
+## diskone.ssd-1
+<a href="https://link.coupang.com/a/jjS2usTH40" target="_blank" rel="sponsored noopener">External SSD: Samsung Portable SSD T9 1TB</a>
+
+## diskone.ssd-2
+<a href="https://link.coupang.com/a/jjS4bW8sOi" target="_blank" rel="sponsored noopener">NVMe SSD: Samsung 990 EVO Plus 1TB (MZ-V9V1T0BW)</a>
+
+## diskone.ssd-fee
+<span lang="ko">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span> (This post is part of the Coupang Partners program, and we receive a commission from it.)
+
 ## diskone/help.039
 When a disk is reported as at risk
 
