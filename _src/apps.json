@@ -6,6 +6,7 @@
    "status": "out",
    "free": true,
    "released": "2026-12-01",
+   "version": "1.0.4",
    "devices": [
     "mac"
    ],
@@ -28,10 +29,13 @@
     "en": "DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"
    },
    "get": {
-    "url": "https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg",
+    "url": {
+     "ko": "https://apps.apple.com/kr/app/id6840704845",
+     "en": "https://apps.apple.com/us/app/id6840704845"
+    },
     "label": {
-     "ko": "맥용 내려받기 (1.0.4)",
-     "en": "Download for Mac (1.0.4)"
+     "ko": "앱스토어에서 받기",
+     "en": "Get on the App Store"
     }
    }
   },

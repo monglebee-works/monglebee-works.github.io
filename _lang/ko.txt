@@ -596,7 +596,7 @@ AI가 내 글씨를 교정해 줘요. 자체 AI 채점 엔진이 고칠 곳을 �
 디스크원이 「가짜 용량」이나 「느린 연결」이라고 했다면
 
 ## diskone/help.007
-<a class="mail" href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg">맥용 내려받기 (1.0.4)</a>
+<a class="btn" href="https://apps.apple.com/kr/app/id6840704845" target="_blank" rel="noopener">앱스토어에서 받기</a>
 
 ## diskone/help.008
 맥 전용(macOS 14 이상) · 아이폰·아이패드에서는 받아지지 않아요

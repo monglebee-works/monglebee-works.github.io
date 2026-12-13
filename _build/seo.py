@@ -48,7 +48,12 @@ def ld_for(rel, s, apps, live_tests):
         if a.get("pic"): d["screenshot"] = SITE + pick(a["pic"], lang)
         if a.get("get", {}).get("url"): d["downloadUrl"] = pick(a["get"]["url"], lang)
         if a.get("free"): d["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "KRW" if lang == "ko" else "USD"}
-        if slug == "diskone": d["softwareVersion"] = re.search(r"diskone-([\d.]+)/", d["downloadUrl"]).group(1)
+        if slug == "diskone":
+            version = a.get("version")
+            if not version and d.get("downloadUrl"):
+                match = re.search(r"diskone-([\d.]+)/", d["downloadUrl"])
+                version = match.group(1) if match else ""
+            if version: d["softwareVersion"] = version
         return [org, d]
     m = re.fullmatch(r"(play|test)/([\w-]+)/index\.html", path)
     if m and (m[1] == "play" or m[2] in live_tests):

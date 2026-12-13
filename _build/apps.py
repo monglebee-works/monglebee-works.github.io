@@ -75,7 +75,8 @@ def get_btn(a, lang, d, cls="btn"):
     u = a["get"]["url"]
     u = pick(u, lang) if isinstance(u, dict) else u  # 주소도 {"ko":…,"en":…} 로 언어별 가능
     if a["status"] in ("out", "beta") and u:
-        return f'<a class="{cls}" href="{E(u)}">{E(pick(a["get"]["label"], lang))}</a>'
+        external = ' target="_blank" rel="noopener"' if u.startswith("https://apps.apple.com/") else ""
+        return f'<a class="{cls}" href="{E(u)}"{external}>{E(pick(a["get"]["label"], lang))}</a>'
     label = pick(a["get"].get("label") or {}, lang)
     if not u and a["status"] != "soon" and label:  # 주소 없이 글만: 「곧 나와요」와 같은 회색 단추 모양, 글만 다름
         return f'<span class="{cls} soon-btn" aria-disabled="true">{E(label)}</span>'
