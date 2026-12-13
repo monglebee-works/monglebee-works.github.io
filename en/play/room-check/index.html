@@ -61,14 +61,14 @@ button{font-family:var(--font-body)}
 .cmp-s{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--tin)}
 .cmp{overflow-x:auto;border:2px solid var(--night-3);background:var(--night-2);box-shadow:6px 6px 0 var(--honey)}
 .cmp table{border-collapse:collapse;width:100%;min-width:100%}
-.cmp td{min-width:132px}
-.cmp th,.cmp td{border:1px solid var(--night-3);padding:8px;vertical-align:top;text-align:left;font-size:14px;line-height:1.45}
-.cmp thead th{color:var(--honey);font:800 15px/1.35 var(--font-body);min-width:132px;background:var(--night)}
-.cmp tbody th{color:var(--tin);font-weight:700;min-width:84px;background:var(--night)}
-.cmp span.tag{display:inline-block;padding:1px 8px;font:800 14px/1.5 var(--font-body);background:var(--night);border:2px solid var(--paper);color:var(--paper)}
+.cmp td{min-width:108px}
+.cmp th,.cmp td{border:1px solid var(--night-3);padding:8px 6px;vertical-align:top;text-align:left;font-size:14px;line-height:1.45}
+.cmp thead th{color:var(--honey);font:800 15px/1.35 var(--font-body);min-width:108px;background:var(--night)}
+.cmp tbody th{color:var(--tin);font-weight:700;min-width:64px;width:64px;background:var(--night)}
+.cmp span.tag{display:inline-block;padding:1px 6px;overflow-wrap:anywhere;font:800 14px/1.5 var(--font-body);background:var(--night);border:2px solid var(--paper);color:var(--paper)}
 .cmp span.tag.w{background:var(--honey);border-color:var(--honey);color:var(--night-2)}
 .cmp span.tag.u{background:var(--night);border:2px dashed var(--tin);color:var(--paper)}
-.cmp img{display:block;width:100%;max-width:120px;height:80px;object-fit:cover;margin-top:6px;border:2px solid var(--tin)}
+.cmp img{display:block;width:100%;max-width:100%;height:72px;object-fit:cover;margin-top:6px;border:2px solid var(--tin)}
 .cmp .nt{display:block;margin-top:4px;color:var(--paper);overflow-wrap:anywhere}
 .cmp tfoot td{font-weight:800;color:var(--honey);background:var(--night)}
 .btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:10px;cursor:pointer;touch-action:manipulation;color:var(--night-2);display:flex;align-items:center;justify-content:center;background:var(--honey);box-shadow:0 3px 0 var(--night-2);width:100%;margin-top:14px}
@@ -163,6 +163,7 @@ button{font-family:var(--font-body)}
 <p class="intro" data-ko="냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥. 네 곳을 차례로 누르고 사진을 붙여 두면 계약 전에 방 여러 개를 나란히 비교할 수 있어요." data-en="Fridge interior, under-sink cabinet, ground-floor shop, wallpaper and floor. Tap through the four spots and attach photos, then compare several rooms side by side before you sign.">Fridge interior, under-sink cabinet, ground-floor shop, wallpaper and floor. Tap through the four spots and attach photos, then compare several rooms side by side before you sign.</p>
 <div class="rooms" id="rooms" role="group" aria-label="방 고르기"></div>
 <div class="rname"><input id="rname" type="text" maxlength="14" autocomplete="off" aria-label="방 이름"><button id="rdel" type="button" data-ko="이 방 지우기" data-en="Delete room">Delete room</button></div>
+<p class="msg" id="msg0" role="alert"></p>
 <div id="steps"></div>
 <p class="msg" id="msg" role="status"></p>
 </div>
@@ -261,7 +262,7 @@ button{font-family:var(--font-body)}
       wall: ['Wallpaper and floor', 'Press the wallpaper corners and walk the floor. Look for peeling, mold marks, dents.', 'Anything to note'] },
     short: { fridge: 'Fridge', sink: 'Sink', shop: 'Shop', wall: 'Wall/floor' },
     cmps0: 'Mark any spot and the rooms line up here.', cmps: (r, w) => `${r} room(s). Worth a second look: ${w} spot(s) in total.`,
-    row: n => `Second looks ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', bad: 'Could not read that photo.',
+    row: n => `Second looks ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', saveFail: 'Storage is full, so this change was not saved. Remove some photos and try again.', bad: 'Could not read that photo.',
     shared: 'Share sheet opened.', closed: 'Share closed.', saved: 'Card saved (check your downloads).', fail: 'Could not save the card.', photo: 'Photo',
     fun: 'A memo for your own eyes', cardTitle: '30-Second Studio Checklist' }
   : {
@@ -274,7 +275,7 @@ button{font-family:var(--font-body)}
       wall: ['벽지·바닥', '벽지 모서리를 눌러 보고 바닥을 걸어 봐요. 들뜸·곰팡이 자국·꺼진 곳을 봐요.', '적어 둘 것'] },
     short: { fridge: '냉장고', sink: '싱크대', shop: '1층 가게', wall: '벽·바닥' },
     cmps0: '한 곳이라도 표시하면 방이 여기 나란히 놓여요.', cmps: (r, w) => `방 ${r}개. 걸려요로 표시한 곳은 모두 ${w}군데예요.`,
-    row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
+    row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', saveFail: '저장 공간이 가득 차서 이 변경은 저장되지 않았어요. 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
     shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', saved: '카드를 저장했어요(내려받기 폴더 확인).', fail: '카드를 저장하지 못했어요.', photo: '사진',
     fun: '내 눈으로 확인하는 메모예요', cardTitle: '원룸 30초 점검표' };
   const blank = n => ({ name: '', items: Object.fromEntries(STEPS.map(k => [k, { s: -1, note: '', ph: [] }])) });
@@ -283,9 +284,9 @@ button{font-family:var(--font-body)}
   if (!S || !Array.isArray(S.rooms) || !S.rooms.length) S = { cur: 0, rooms: [blank()] };
   S.rooms.forEach(r => STEPS.forEach(k => { r.items[k] = r.items[k] || { s: -1, note: '', ph: [] }; }));
   if (!(S.cur >= 0 && S.cur < S.rooms.length)) S.cur = 0;
-  const msg = t => { $('#msg').textContent = t || ''; };
+  const msg = t => { $('#msg').textContent = t || ''; $('#msg0').textContent = t || ''; };
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { msg(T.full); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); if ($('#msg0').textContent === T.saveFail) msg(''); return true; } catch { msg(T.saveFail); return false; }
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rname = (r, i) => (r.name || '').trim() || T.roomN(i + 1);
@@ -328,13 +329,14 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
     const rt = t.closest('.rtab'); if (rt) {
       if (rt.dataset.add) { if (S.rooms.length < MAXR && save()) { S.rooms.push(blank()); S.cur = S.rooms.length - 1; save(); render(); } }
       else { S.cur = +rt.dataset.r; save(); render(); }
+      const on = document.querySelector('.rtab[aria-pressed=true]'); if (on) on.focus();
       return;
     }
-    if (t.closest('#rdel')) { if (S.rooms.length > 1 && confirm(T.delAsk)) { S.rooms.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); save(); render(); } return; }
+    if (t.closest('#rdel')) { if (S.rooms.length > 1 && confirm(T.delAsk)) { S.rooms.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); save(); render(); const on = document.querySelector('.rtab[aria-pressed=true]'); if (on) on.focus(); } return; }
     const sec = t.closest('.step'); if (!sec) return;
     const it = cur().items[sec.dataset.k];
     const sb = t.closest('.st button'); if (sb) { const s = +sb.dataset.s; it.s = it.s === s ? -1 : s; save(); [...sec.querySelectorAll('.st button')].forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === it.s)); drawCmp(); return; }
-    const rm = t.closest('[data-rm]'); if (rm) { it.ph.splice(+rm.dataset.rm, 1); save(); drawSteps(); drawCmp(); return; }
+    const rm = t.closest('[data-rm]'); if (rm) { const kk = sec.dataset.k; it.ph.splice(+rm.dataset.rm, 1); save(); drawSteps(); drawCmp(); const nb = document.querySelector(`.step[data-k="${kk}"] [data-cam]`); if (nb) nb.focus(); return; }
     if (t.closest('[data-cam]') || t.closest('[data-gal]')) {
       if (it.ph.length >= MAXP) { msg(en ? `Up to ${MAXP} photos per spot.` : `한 곳에 사진은 ${MAXP}장까지예요.`); return; }
       msg(''); pend = sec.dataset.k; (t.closest('[data-cam]') ? $('#fcam') : $('#fgal')).click();
