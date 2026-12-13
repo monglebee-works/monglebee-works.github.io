@@ -49,8 +49,10 @@
   const css = `.mgshare{margin:16px 0 0;padding:14px;background:var(--night-2);border:2px solid var(--night-3);box-shadow:4px 4px 0 var(--honey);color:var(--paper);text-align:left}
 .mgshare[hidden]{display:none}
 .mgshare .mgs-btn{display:block;width:100%;margin:10px 0 0;min-height:48px;padding:11px 10px;background:var(--night-3);color:var(--paper);border:2px solid var(--tin);border-radius:0;box-shadow:none;font:800 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
+.mgshare [hidden]{display:none}
 .mgshare .mgs-btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .mgshare .mgs-hint{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0}
+.mgshare .mgs-kn{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0;text-align:center}
 .mgshare .mgs-note{font-size:14px;line-height:1.5;color:var(--honey);margin:8px 0 0;min-height:21px}
 .mgshare .mgs-h{font:800 20px/1.35 var(--font-display);color:var(--paper);margin:22px 0 10px}
 .mgshare .mgs-others{display:grid;grid-template-columns:1fr;gap:12px}
@@ -92,7 +94,8 @@
       note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
     };
     const kb = mgKakao.button(); kb.style.marginBottom = '10px'; box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
-    const ch = mgKakao.channel({ toy: slug }); kb.after(ch); ch.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
+    const ch = mgKakao.channel({ toy: slug }); kb.after(ch); ch.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));
+    if (window.mgKakaoNote) { const kn = document.createElement('p'); kn.className = 'mgs-kn'; kn.textContent = window.mgKakaoNote[lang()]; kb.after(kn); }   // 쪽이 알림 글을 정하면 카카오 단추 바로 아래 한 줄   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{toy:slug});
       const blob = await blobOf(); if (!blob) return;

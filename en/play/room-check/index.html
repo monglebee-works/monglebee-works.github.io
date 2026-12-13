@@ -56,15 +56,15 @@ button{font-family:var(--font-body)}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .thumb button{position:absolute;right:-8px;top:-8px;width:44px;height:44px;padding:0;background:transparent;border:0;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-end}
 .thumb button i{display:block;width:24px;height:24px;background:var(--night-2);color:var(--paper);border:2px solid var(--paper);font:800 14px/20px var(--font-body);font-style:normal;text-align:center}
+.rhint{margin:-6px 0 10px;font-size:14px;line-height:1.5;color:var(--tin)}
 .msg{min-height:22px;margin:4px 0;font-size:14px;line-height:1.5;color:var(--honey)}
 .cmp-h{font:800 22px/1.35 var(--font-display);color:var(--paper);margin:22px 0 4px}
 .cmp-s{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--tin)}
 .cmp{overflow-x:auto;border:2px solid var(--night-3);background:var(--night-2);box-shadow:6px 6px 0 var(--honey)}
-.cmp table{border-collapse:collapse;width:100%;min-width:100%}
-.cmp td{min-width:108px}
+.cmp table{border-collapse:collapse;width:100%;table-layout:fixed}
 .cmp th,.cmp td{border:1px solid var(--night-3);padding:8px 6px;vertical-align:top;text-align:left;font-size:14px;line-height:1.45}
-.cmp thead th{color:var(--honey);font:800 15px/1.35 var(--font-body);min-width:108px;background:var(--night)}
-.cmp tbody th{color:var(--tin);font-weight:700;min-width:64px;width:64px;background:var(--night)}
+.cmp thead th{color:var(--honey);font:800 15px/1.35 var(--font-body);overflow-wrap:anywhere;background:var(--night)}
+.cmp tbody th{color:var(--tin);font-weight:700;overflow-wrap:anywhere;background:var(--night)}
 .cmp span.tag{display:inline-block;padding:1px 6px;overflow-wrap:anywhere;font:800 14px/1.5 var(--font-body);background:var(--night);border:2px solid var(--paper);color:var(--paper)}
 .cmp span.tag.w{background:var(--honey);border-color:var(--honey);color:var(--night-2)}
 .cmp span.tag.u{background:var(--night);border:2px dashed var(--tin);color:var(--paper)}
@@ -163,6 +163,7 @@ button{font-family:var(--font-body)}
 <p class="intro" data-ko="냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥. 네 곳을 차례로 누르고 사진을 붙여 두면 계약 전에 방 여러 개를 나란히 비교할 수 있어요." data-en="Fridge interior, under-sink cabinet, ground-floor shop, wallpaper and floor. Tap through the four spots and attach photos, then compare several rooms side by side before you sign.">Fridge interior, under-sink cabinet, ground-floor shop, wallpaper and floor. Tap through the four spots and attach photos, then compare several rooms side by side before you sign.</p>
 <div class="rooms" id="rooms" role="group" aria-label="방 고르기"></div>
 <div class="rname"><input id="rname" type="text" maxlength="14" autocomplete="off" aria-label="방 이름"><button id="rdel" type="button" data-ko="이 방 지우기" data-en="Delete room">Delete room</button></div>
+<p class="rhint" id="rhint"></p>
 <p class="msg" id="msg0" role="alert"></p>
 <div id="steps"></div>
 <p class="msg" id="msg" role="status"></p>
@@ -170,7 +171,7 @@ button{font-family:var(--font-body)}
 <div class="col-b">
 <h2 class="cmp-h" data-ko="방 나란히 비교" data-en="Rooms side by side">Rooms side by side</h2>
 <p class="cmp-s" id="cmps"></p>
-<div class="cmp" id="cmp" tabindex="0" role="region" aria-label="방 나란히 비교"></div>
+<div class="cmp" id="cmp" tabindex="0" role="region"></div>
 <button class="btn-share" id="share" type="button" data-ko="비교 카드 저장·공유" data-en="Save or share my comparison card" hidden>Save or share my comparison card</button>
 <p class="saved" id="saved" role="status"></p>
 <p class="note" data-ko="사진과 메모는 이 기기 브라우저 안에만 저장되고 서버로 보내지 않아요. 비교 카드 그림에도 사진은 들어가지 않고 방 이름과 표시만 담겨요." data-en="Photos and notes stay in this browser on your device and are never sent to a server. The share card holds room names and marks only, never photos.">Photos and notes stay in this browser on your device and are never sent to a server. The share card holds room names and marks only, never photos.</p>
@@ -261,8 +262,8 @@ button{font-family:var(--font-body)}
       shop: ['Ground-floor shop', 'See what kind of shop is below, and where its trash sits.', 'Type of shop'],
       wall: ['Wallpaper and floor', 'Press the wallpaper corners and walk the floor. Look for peeling, mold marks, dents.', 'Anything to note'] },
     short: { fridge: 'Fridge', sink: 'Sink', shop: 'Shop', wall: 'Wall/floor' },
-    cmps0: 'Mark any spot and the rooms line up here.', cmps: (r, w) => `${r} room(s). Worth a second look: ${w} spot(s) in total.`,
-    row: n => `Second looks ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', saveFail: 'Storage is full, so this change was not saved. Remove some photos and try again.', bad: 'Could not read that photo.',
+    cmps0: 'Mark any spot and the rooms line up here.', cmps: (r, w) => `${r} ${r === 1 ? 'room' : 'rooms'}. Worth a second look: ${w} ${w === 1 ? 'spot' : 'spots'} in total.`, rhint: n => `Room names can be up to 14 characters (${n}/14)`, aRooms: 'Choose a room', aCmp: 'Rooms side by side',
+    row: n => `${n === 1 ? 'Second look' : 'Second looks'} ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', saveFail: 'Storage is full, so this change was not saved. Remove some photos and try again.', bad: 'Could not read that photo.',
     shared: 'Share sheet opened.', closed: 'Share closed.', saved: 'Card saved (check your downloads).', fail: 'Could not save the card.', photo: 'Photo',
     fun: 'A memo for your own eyes', cardTitle: '30-Second Studio Checklist' }
   : {
@@ -274,7 +275,7 @@ button{font-family:var(--font-body)}
       shop: ['1층 가게 업종', '건물 1층에 어떤 가게가 있는지, 쓰레기를 어디에 내놓는지 봐요.', '가게 종류'],
       wall: ['벽지·바닥', '벽지 모서리를 눌러 보고 바닥을 걸어 봐요. 들뜸·곰팡이 자국·꺼진 곳을 봐요.', '적어 둘 것'] },
     short: { fridge: '냉장고', sink: '싱크대', shop: '1층 가게', wall: '벽·바닥' },
-    cmps0: '한 곳이라도 표시하면 방이 여기 나란히 놓여요.', cmps: (r, w) => `방 ${r}개. 걸려요로 표시한 곳은 모두 ${w}군데예요.`,
+    rhint: n => `방 이름은 14자까지 쓸 수 있어요 (${n}/14)`, aRooms: '방 고르기', aCmp: '방 나란히 비교', cmps0: '한 곳이라도 표시하면 방이 여기 나란히 놓여요.', cmps: (r, w) => `방 ${r}개. 걸려요로 표시한 곳은 모두 ${w}군데예요.`,
     row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', saveFail: '저장 공간이 가득 차서 이 변경은 저장되지 않았어요. 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
     shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', saved: '카드를 저장했어요(내려받기 폴더 확인).', fail: '카드를 저장하지 못했어요.', photo: '사진',
     fun: '내 눈으로 확인하는 메모예요', cardTitle: '원룸 30초 점검표' };
@@ -297,6 +298,7 @@ button{font-family:var(--font-body)}
   function drawRooms() {
     $('#rooms').innerHTML = S.rooms.map((r, i) => `<button class="rtab" type="button" data-r="${i}" aria-pressed="${i === S.cur}">${esc(rname(r, i))}</button>`).join('')
       + (S.rooms.length < MAXR ? `<button class="rtab add" type="button" data-add="1">${T.add}</button>` : '');
+    $('#rhint').textContent = T.rhint(cur().name.length);
     const inp = $('#rname'); if (document.activeElement !== inp) inp.value = cur().name; inp.placeholder = T.roomN(S.cur + 1);
     $('#rdel').hidden = S.rooms.length < 2; $('#rdel').textContent = T.del;
   }
@@ -315,9 +317,9 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
     const rs = S.rooms, tot = rs.reduce((n, r) => n + warns(r), 0), on = touched();
     $('#cmps').textContent = on ? T.cmps(rs.length, tot) : T.cmps0;
     const tag = it => `<span class="tag ${it.s === 1 ? 'w' : it.s === 2 || it.s < 0 ? 'u' : ''}">${it.s < 0 ? '–' : T.st[it.s]}</span>`;
-    $('#cmp').innerHTML = `<table><thead><tr><th scope="col"></th>${rs.map((r, i) => `<th scope="col">${esc(rname(r, i))}</th>`).join('')}</tr></thead><tbody>`
+    $('#cmp').innerHTML = `<table style="min-width:${64 + 108 * rs.length}px"><colgroup><col style="width:64px"></colgroup><thead><tr><th scope="col"></th>${rs.map((r, i) => `<th scope="col">${esc(rname(r, i))}</th>`).join('')}</tr></thead><tbody>`
       + STEPS.map(k => `<tr><th scope="row">${T.short[k]}</th>${rs.map(r => { const it = r.items[k]; return `<td>${tag(it)}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}${it.ph[0] ? `<img src="${it.ph[0]}" alt="${T.short[k]} ${T.photo}">` : ''}</td>`; }).join('')}</tr>`).join('')
-      + `</tbody><tfoot><tr><td></td>${rs.map(r => `<td>${T.row(warns(r))}</td>`).join('')}</tr></tfoot></table>`;
+      + `</tbody><tfoot><tr><th scope="row"></th>${rs.map(r => `<td>${T.row(warns(r))}</td>`).join('')}</tr></tfoot></table>`;
     $('#share').hidden = !on;
     if (on) paintCard();
   }
@@ -369,20 +371,21 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
   function inner(c, g, o) {
     const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X, rs = o.rooms;
     c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('tin'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, bottom - top - 16);
-    const nameW = 250, cw = (w - 40 - nameW) / 4, x0 = X + 20;
+    const nameW = 300, cw = (w - 40 - nameW) / 4, x0 = X + 20;
     c.textAlign = 'center'; c.fillStyle = col('honey'); c.font = body(34);
     STEPS.forEach((k, i) => c.fillText(T.short[k], x0 + nameW + cw * i + cw / 2, top + 66));
     const rh = Math.min(120, (bottom - top - 130) / rs.length);
     rs.forEach((r, i) => {
-      const y = top + 90 + i * rh;
+      const y = top + 90 + i * rh, mid = y + (rh - 10) / 2;
       c.fillStyle = col('night-3'); c.fillRect(x0, y, w - 40, rh - 10);
-      c.textAlign = 'left'; c.fillStyle = col('paper'); const [s, l] = fit(c, rname(r, S.rooms.indexOf(r)), disp, 40, 26, nameW - 24, 1); c.font = disp(s); c.fillText(l[0], x0 + 14, y + (rh - 10) / 2 + s * 0.35);
+      c.textAlign = 'left'; c.fillStyle = col('paper'); const [s, l] = fit(c, rname(r, S.rooms.indexOf(r)), disp, 38, 24, nameW - 28, 2); c.font = disp(s);
+      l.slice(0, 2).forEach((t, j, a) => c.fillText(t, x0 + 14, mid + s * 0.35 - (a.length - 1) * s * 0.6 + j * s * 1.2));
       STEPS.forEach((k, j) => {
-        const it = r.items[k], cx = x0 + nameW + cw * j + cw / 2, cy = y + (rh - 10) / 2;
+        const it = r.items[k], cx = x0 + nameW + cw * j + cw / 2;
         c.textAlign = 'center';
-        if (it.s === 1) { c.fillStyle = col('honey'); c.fillRect(cx - 40, cy - 22, 80, 44); c.fillStyle = col('night-2'); c.font = body(32); c.fillText(T.st[1].length > 6 ? '!' : T.st[1], cx, cy + 11); }
-        else if (it.s === 0) { c.fillStyle = col('paper'); c.font = body(40); c.fillText('○', cx, cy + 14); }
-        else { c.fillStyle = col('tin'); c.font = body(40); c.fillText('–', cx, cy + 14); }
+        if (it.s === 1) { c.font = body(30); const tw = Math.min(cw - 8, c.measureText(T.st[1]).width + 24); c.fillStyle = col('honey'); c.fillRect(cx - tw / 2, mid - 24, tw, 48); c.fillStyle = col('night-2'); c.fillText(T.st[1], cx, mid + 10, tw - 12); }
+        else if (it.s === 0) { c.fillStyle = col('paper'); c.font = body(40); c.fillText('○', cx, mid + 14); }
+        else { c.fillStyle = col('tin'); c.font = body(40); c.fillText('–', cx, mid + 14); }
       });
     });
     c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(32);
@@ -404,6 +407,8 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
   $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
   if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
   $('#rname').setAttribute('aria-label', en ? 'Room name' : '방 이름');
+  $('#rooms').setAttribute('aria-label', T.aRooms); $('#cmp').setAttribute('aria-label', T.aCmp);
+  window.mgKakaoNote = { ko: '카카오톡으로 보내면 카드 그림이 카카오로 전달돼요.', en: 'Sending via KakaoTalk passes the card picture to Kakao.' };
   render();
 })();
 </script>

@@ -79,13 +79,13 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p class="eyebrow">A secret-keeping test · 8 questions</p>
 <div class="titlerow"><h1 class="title">How Heavy Is My Mouth?</h1><img class="px dogmark" src="/img/px/test-mouth-weight.svg" width="16" height="16" alt=""></div>
 <p class="intro">A friend’s confession, the family group chat, lunch at work. Eight scenes place you in one of four types of secret keeper. Every type has a good side.</p>
-<div class="fun"><strong>Just for fun — a light mouth or a heavy one is not right or wrong.</strong><span>Your answers are worked out on this device only and are never sent anywhere.</span></div>
 <div id="quiz">
 <p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
 <h2 class="qtext" id="qtext"></h2>
 <div id="opts" role="group" aria-labelledby="qtext"></div>
 <button class="btn-sub" id="back" type="button">Previous question</button>
 </div>
+<div class="fun"><strong>Just for fun — a light mouth or a heavy one is not right or wrong.</strong><span>Your answers are worked out on this device only and are never sent anywhere.</span></div>
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><img class="px dogpic" id="dogPic" width="16" height="16" alt=""><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p><p class="hk"><a href="/en/play/sigh-meter/">Can’t say it out loud? Measure the sigh instead · Playground</a></p></section>
@@ -288,7 +288,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     if (im) { c.imageSmoothingEnabled = false; c.drawImage(im, 540 - sz / 2, top + 92, sz, sz); }
     c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 100, 1); c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, top + 92 + sz + 14 + vs + i * vs * 1.2));
     const nb = top + 92 + sz + 14 + vs;   // 이름 글줄 아래: 그 유형의 좋은 점 한 줄(두 줄까지)을 먼저 보여 준다
-    c.fillStyle = col('paper'); const [gs, gl] = fit(c, res.signs[L], body, 32, 26, w - 56, 2); c.font = body(gs); gl.forEach((t, i) => c.fillText(t, 540, nb + 40 + i * gs * 1.3));
+    c.fillStyle = col('paper'); const [gs, gl] = fit(c, res.signs[L], body, 32, 26, w - 56, 2); c.font = body(gs); gl.forEach((t, i) => c.fillText(t, 540, nb + 70 + i * gs * 1.3));
     c.fillStyle = col('tin'); c.font = body(36); c.fillText(o.sub, 540, bottom - 36);
     return true;
   }
