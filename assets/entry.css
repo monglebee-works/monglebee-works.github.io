@@ -49,8 +49,11 @@
 /* 쇼츠 바로가기(12/13, 할 일 666): 홈 맨 위와 /shorts/ 둘 다 셋. 만지작 칸(.pg-fidget) 틀·간격 그대로, 열 수만 칸 수에 맞춘다 */
 .shorts-nav .pg-fidget { margin-top: 0; }
 .shorts-nav h1, .shorts-nav h2 { font-size: var(--text-md); color: var(--paper); }
+/* 중립 바탕 맞춤(5차): 제목은 먹색(밤 바탕용 --paper는 회백 바탕에서 안 보임), 홈 맨 위 칸은 위아래 32 */
+.shorts-nav h1, .shorts-nav h2 { color: var(--ink); }
+section.shorts-nav[aria-labelledby="sn-t"] { padding-block: var(--s6); }
 .shorts-nav .pg-fidget ul.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shorts-nav .sn-lead { color: var(--tin); font-size: var(--text-sm); }
+.shorts-nav .sn-lead { color: var(--ink-soft); font-size: var(--text-sm); }
 @media (max-width: 1023px) {
   .shorts-nav .pg-fidget ul.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
