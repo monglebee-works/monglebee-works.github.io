@@ -917,13 +917,13 @@ iPadOS 17.0 or later
 Beta testers wanted
 
 ## hankan.004
-AI corrects your Hangul handwriting. Our own AI scoring engine shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
+AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
 
 ## hankan.005
-Join the beta (TestFlight)
+Coming soon to the App Store
 
 ## hankan.006
-Not released yet. Install the TestFlight app on your iPad first. The app has Korean, English and Vietnamese screens.
+Not released yet.
 
 ## hankan.007
 Handwriting practice scene (development sketch)
