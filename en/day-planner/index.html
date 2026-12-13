@@ -28,7 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
-<style>.shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
+<style>.app-head .app-pic-big { aspect-ratio: auto; justify-self: center; width: min(100%, 300px); } @media (min-width: 900px) { .feats { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/day-planner/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/day-planner/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/day-planner/">
@@ -79,15 +79,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       
       <p class="lead">A daily planner app you write in with a pen. As an iPad planner or on iPhone, your page shows up on the Home Screen widget just as you wrote it.</p>
       <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6845081324">Get it on the App Store</a><a class="btn line" href="/en/apps/">All apps</a></div>
-      <p class="note rate">Tried it? A star rating would mean a lot. <a href="https://apps.apple.com/app/id6845081324?action=write-review">Write a review on the App Store</a></p>
     </div>
-    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" alt="Day on One Page today screen"></figure>
+    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner/iphone-1-en.jpg" width="506" height="1100" alt="Day on One Page today screen"></figure>
   </div>
 </section>
 
 <section class="band accent-sky" aria-labelledby="f">
   <div class="container">
-    <div class="band-head"><h2 id="f">What it does</h2></div>
+    <div class="band-head"><h2 id="f">One pen, one page a day, one widget</h2></div>
     <ul class="feats">
       <li><h3>Write with a pen</h3><p>Write your plan with a pen on an hour-by-hour grid, stamp checkboxes and stars, and highlight what matters. Works with Apple Pencil or your finger.</p></li>
       <li><h3>Flip one page a day</h3><p>One page is saved per date; open any past day from the overview.</p></li>
@@ -98,7 +97,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <section class="band cream-2" aria-labelledby="s">
   <div class="container">
-    <div class="band-head"><h2 id="s">Screens</h2><p>The same screens as on the App Store. Swipe sideways.</p></div>
+    <div class="band-head"><h2 id="s">The screens on the App Store</h2><p>Four for iPhone, two for iPad.</p></div>
     <div class="shots phone" tabindex="0" aria-label="iPhone screens">
       <figure><img src="/img/day-planner/iphone-1-en.jpg" width="506" height="1100" loading="lazy" alt="iPhone · Today's page"><figcaption>iPhone · Today's page</figcaption></figure>
       <figure><img src="/img/day-planner/iphone-2-en.jpg" width="506" height="1100" loading="lazy" alt="iPhone · Home Screen widget"><figcaption>iPhone · Home Screen widget</figcaption></figure>
@@ -109,6 +108,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       <figure><img src="/img/day-planner/ipad-1-en.jpg" width="900" height="1200" loading="lazy" alt="iPad · Today's page"><figcaption>iPad · Today's page</figcaption></figure>
       <figure><img src="/img/day-planner/ipad-2-en.jpg" width="900" height="1200" loading="lazy" alt="iPad · First open"><figcaption>iPad · First open</figcaption></figure>
     </div>
+    <div class="actions" style="margin-top: var(--s7)"><a class="btn" href="https://apps.apple.com/app/id6845081324">Get it on the App Store</a></div>
+    <p class="note rate">Tried it? A star rating would mean a lot. <a href="https://apps.apple.com/app/id6845081324?action=write-review">Write a review on the App Store</a></p>
   </div>
 </section>
 </main>

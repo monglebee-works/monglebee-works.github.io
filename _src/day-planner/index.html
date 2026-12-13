@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
-<style>.shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
+<style>.app-head .app-pic-big { aspect-ratio: auto; justify-self: center; width: min(100%, 300px); } @media (min-width: 900px) { .feats { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
 </head>
 <body>
 <!--#header--><!--/header-->
@@ -35,9 +35,8 @@
       <!--ko-only--><p class="en-name">Day on One Page</p><!--/ko-only-->
       <p class="lead">{{day-planner.lead}}</p>
       <div class="actions"><a class="btn" href="{{day-planner.store}}">{{day-planner.get}}</a><a class="btn line" href="/apps/">{{apps.047}}</a></div>
-      <p class="note rate">{{day-planner.rate}}</p>
     </div>
-    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" alt="{{day-planner.alt}}"></figure>
+    <figure class="screen app-shot app-pic-big"><img src="{{day-planner.img}}iphone-1{{day-planner.imgsuf}}" width="506" height="1100" alt="{{day-planner.alt}}"></figure>
   </div>
 </section>
 
@@ -65,6 +64,8 @@
       <figure><img src="{{day-planner.img}}ipad-1{{day-planner.imgsuf}}" width="900" height="1200" loading="lazy" alt="{{day-planner.p1}}"><figcaption>{{day-planner.p1}}</figcaption></figure>
       <figure><img src="{{day-planner.img}}ipad-2{{day-planner.imgsuf}}" width="900" height="1200" loading="lazy" alt="{{day-planner.p2}}"><figcaption>{{day-planner.p2}}</figcaption></figure>
     </div>
+    <div class="actions" style="margin-top: var(--s7)"><a class="btn" href="{{day-planner.store}}">{{day-planner.get}}</a></div>
+    <p class="note rate">{{day-planner.rate}}</p>
   </div>
 </section>
 </main>

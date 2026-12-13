@@ -19,3 +19,12 @@
   .toy-shelf .toy-big strong { font-size: 1.375rem; }
   .toy-shelf .toy-big .toy-say { font-size: var(--text-md); }
 }
+/* 철 맞춤 칸이 보이는 동안 같은 장난감·테스트가 아래 목록에 또 나오지 않게(1/1 철 맞춤 칸이 숨으면 저절로 다시 보임) */
+.toy-shelf:has(.season:not([hidden])) .toy-grid a[href$="/resolution-expiry/"],
+.toy-shelf:has(.season:not([hidden])) .toy-grid a[href$="/morning-card/"] { display: none; }
+.toy-shelf .toy:hover .toy-og { border-color: var(--c); }
+@media (min-width: 600px) {
+  .toy-shelf .toy-big { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .toy-shelf .toy-big strong { font-size: 1.75rem; }
+}
+@media (max-width: 599px) { .pg-shorts { flex-wrap: wrap; } .pg-shorts a:not(.yt) { flex-basis: 100%; } }

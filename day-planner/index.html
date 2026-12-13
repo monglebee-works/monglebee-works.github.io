@@ -28,7 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
-<style>.shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
+<style>.app-head .app-pic-big { aspect-ratio: auto; justify-self: center; width: min(100%, 300px); } @media (min-width: 900px) { .feats { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/day-planner/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/day-planner/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/day-planner/">
@@ -77,17 +77,16 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       <div class="facts"><span class="tag sky">아이폰</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div>
       <h1 id="t" style="margin-top: var(--s4)">하루 한 장</h1>
       <p class="en-name">Day on One Page</p>
-      <p class="lead">펜으로 쓰는 하루 계획표 앱. 아이패드 플래너로도, 아이폰에서도 쓴 그대로 홈 화면 위젯에 보여요.</p>
+      <p class="lead">펜으로 쓰는 하루 계획표 앱이에요. 아이폰에서도, 아이패드 플래너로도 손으로 쓴 계획을 홈 화면 위젯에서 그대로 봐요.</p>
       <div class="actions"><a class="btn" href="https://apps.apple.com/kr/app/id6845081324">앱스토어에서 받기</a><a class="btn line" href="/apps/">앱 전체 보기</a></div>
-      <p class="note rate">써 보셨다면 별점 하나 부탁해요. <a href="https://apps.apple.com/app/id6845081324?action=write-review">앱스토어에 후기 쓰기</a></p>
     </div>
-    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" alt="하루 한 장 오늘의 장 화면"></figure>
+    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner/iphone-1.jpg" width="506" height="1100" alt="하루 한 장 오늘의 장 화면"></figure>
   </div>
 </section>
 
 <section class="band accent-sky" aria-labelledby="f">
   <div class="container">
-    <div class="band-head"><h2 id="f">이런 걸 해요</h2></div>
+    <div class="band-head"><h2 id="f">펜 하나, 하루 한 장, 위젯 하나</h2></div>
     <ul class="feats">
       <li><h3>펜으로 쓰기</h3><p>시간이 세로로 적힌 줄 위에 펜으로 계획을 쓰고, 체크칸과 별을 찍고, 형광펜으로 표시하세요. 애플 펜슬과 손가락 모두 돼요.</p></li>
       <li><h3>하루 한 장 넘기기</h3><p>날짜마다 한 장씩 저장되고, 모아 보기에서 지난 날을 바로 열어요.</p></li>
@@ -98,7 +97,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <section class="band cream-2" aria-labelledby="s">
   <div class="container">
-    <div class="band-head"><h2 id="s">앱 화면</h2><p>앱스토어에 올린 화면 그대로예요. 옆으로 넘겨 보세요.</p></div>
+    <div class="band-head"><h2 id="s">앱스토어에 올린 화면 6장</h2><p>아이폰 4장, 아이패드 2장이에요.</p></div>
     <div class="shots phone" tabindex="0" aria-label="아이폰 화면 모음">
       <figure><img src="/img/day-planner/iphone-1.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 오늘의 장"><figcaption>아이폰 · 오늘의 장</figcaption></figure>
       <figure><img src="/img/day-planner/iphone-2.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 홈 화면 위젯"><figcaption>아이폰 · 홈 화면 위젯</figcaption></figure>
@@ -109,6 +108,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       <figure><img src="/img/day-planner/ipad-1.jpg" width="900" height="1200" loading="lazy" alt="아이패드 · 오늘의 장"><figcaption>아이패드 · 오늘의 장</figcaption></figure>
       <figure><img src="/img/day-planner/ipad-2.jpg" width="900" height="1200" loading="lazy" alt="아이패드 · 처음 열었을 때"><figcaption>아이패드 · 처음 열었을 때</figcaption></figure>
     </div>
+    <div class="actions" style="margin-top: var(--s7)"><a class="btn" href="https://apps.apple.com/kr/app/id6845081324">앱스토어에서 받기</a></div>
+    <p class="note rate">써 보셨다면 별점 하나 부탁해요. <a href="https://apps.apple.com/app/id6845081324?action=write-review">앱스토어에 후기 쓰기</a></p>
   </div>
 </section>
 </main>

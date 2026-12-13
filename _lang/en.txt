@@ -674,7 +674,7 @@ macOS 14 or later
 Apple silicon & Intel
 
 ## diskone.004
-Check your external SSD's remaining life and real speed, plus your Mac's ports and charger power, in one app. Every feature is free when you download it from this site.
+Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app. Every feature is free when you download it from this site.
 
 ## diskone.005
 Download for Mac (1.0.4)
@@ -740,7 +740,7 @@ Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent fail
 Download and install (multiple languages)
 
 ## diskone.028
-DiskOne is a Mac-only app that measures SSD and external drive read/write speed, remaining life (SMART) and port connection speed in one go. Every feature is free in the version from this site.
+DiskOne is a Mac-only app to check your Mac SSD life (SMART) and measure SSD and external drive read/write speed and port connection speed in one go. Every feature is free in the version from this site.
 
 ## diskone.029
 Apps=/apps/, DiskOne
@@ -4510,7 +4510,7 @@ Tried it? A star rating would mean a lot. <a href="https://apps.apple.com/app/id
 Day on One Page today screen
 
 ## day-planner.feat-h
-What it does
+One pen, one page a day, one widget
 
 ## day-planner.f1
 Write with a pen
@@ -4531,10 +4531,10 @@ Home Screen widget
 Small and medium widgets show today's page exactly as drawn, with the current hour highlighted.
 
 ## day-planner.shots-h
-Screens
+The screens on the App Store
 
 ## day-planner.shots-p
-The same screens as on the App Store. Swipe sideways.
+Four for iPhone, two for iPad.
 
 ## day-planner.phone
 iPhone screens
@@ -4574,3 +4574,9 @@ iPad · First open
 
 ## common.045
 <a href="/sticker-maker/">Sticker Maker</a>
+
+## play.season
+<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><span class="toy-tag">Year-end special, until Dec 31</span><strong>New Year Resolution Expiry Calculator</strong><span class="toy-say">Type a New Year’s goal and get a milk-carton use-by label. Just a joke.</span><span class="btn">Try it now</span></span>
+
+## test/index.season-tag
+Year-end special, until Dec 31

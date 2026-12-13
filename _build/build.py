@@ -306,7 +306,7 @@ def tests_season(lang, d):
         return ""
     pre = "" if lang == "ko" else f"/{lang}"
     return (f'    <a data-until="{until}" class="toy toy-big season" href="{pre}/test/{slug}/" style="--c: var(--{t["color"]})"><span class="toy-icon"><img class="px" src="/img/px/test-{slug}.svg" width="16" height="16" alt=""></span>'
-            f'<span class="toy-body"><strong>{html.escape(L(t["name"], lang))}</strong><span class="toy-say">{d["test/index.season"]}</span></span></a>')
+            f'<span class="toy-body"><span class="toy-tag">{d["test/index.season-tag"]}</span><strong>{html.escape(L(t["name"], lang))}</strong><span class="toy-say">{d["test/index.season"]}</span><span class="btn">{d["home.feat.btn"]}</span></span></a>')
 
 
 # 놀이터·테스트 목록 카드 위에 이미 있는 결과 카드 그림(og)을 크게 붙인다(12/13 첫인상). 장난감: /img/og/play-<이름>[-en].png, 테스트: /[en/]test/<이름>/og.png
@@ -317,7 +317,8 @@ def og_cards(s, lang):
     def one(m):
         pre, kind, slug = m[2], m[3], m[4]
         src = f"/img/og/play-{slug}{'-en' if lang == 'en' else ''}.png" if kind == "play" else f"{pre}/test/{slug}/og.png"
-        return m[1] + f'<img class="toy-og" src="{src}" width="1200" height="630" loading="lazy" alt="">'
+        lazy = "" if "season" in m[1] else ' loading="lazy"'   # 맨 위 철 맞춤 칸 그림은 바로 불러온다
+        return m[1] + f'<img class="toy-og" src="{src}" width="1200" height="630"{lazy} alt="">'
     return OG_CARD.sub(one, s)
 
 

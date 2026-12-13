@@ -668,7 +668,7 @@ macOS 14 이상
 애플 실리콘·인텔
 
 ## diskone.004
-외장 SSD의 남은 수명과 실제 속도, 맥의 포트와 충전기 전력까지 한 앱에서 확인해요. 홈페이지에서 받으면 모든 기능 무료예요.
+맥 SSD 수명 확인부터 외장 SSD의 실제 속도, 맥의 포트와 충전기 전력까지 한 앱에서 봐요. 홈페이지에서 받으면 모든 기능 무료예요.
 
 ## diskone.005
 맥용 내려받기 (1.0.4)
@@ -734,7 +734,7 @@ macOS 14 이상
 내려받기와 설치 (여러 언어)
 
 ## diskone.028
-맥에서 SSD와 외장 디스크의 읽기·쓰기 속도, 남은 수명(SMART), 포트 연결 속도를 한 번에 재는 맥 전용 앱 디스크원(DiskOne). 홈페이지판은 모든 기능 무료.
+맥 SSD 수명 확인부터 외장 디스크의 읽기·쓰기 속도, 포트 연결 속도까지 한 번에 재는 맥 전용 앱 디스크원(DiskOne). 홈페이지판은 모든 기능 무료.
 
 ## diskone.029
 앱=/apps/, 디스크원
@@ -4480,7 +4480,7 @@ https://monglebee-works.github.io/test/mouth-weight/og.png
 하루 한 장
 
 ## day-planner.lead
-펜으로 쓰는 하루 계획표 앱. 아이패드 플래너로도, 아이폰에서도 쓴 그대로 홈 화면 위젯에 보여요.
+펜으로 쓰는 하루 계획표 앱이에요. 아이폰에서도, 아이패드 플래너로도 손으로 쓴 계획을 홈 화면 위젯에서 그대로 봐요.
 
 ## day-planner.store
 https://apps.apple.com/kr/app/id6845081324
@@ -4495,7 +4495,7 @@ https://apps.apple.com/kr/app/id6845081324
 하루 한 장 오늘의 장 화면
 
 ## day-planner.feat-h
-이런 걸 해요
+펜 하나, 하루 한 장, 위젯 하나
 
 ## day-planner.f1
 펜으로 쓰기
@@ -4516,10 +4516,10 @@ https://apps.apple.com/kr/app/id6845081324
 작은 위젯, 중간 위젯에 오늘 장이 그림 그대로 나와요. 지금 시각 줄은 노랗게 표시돼요.
 
 ## day-planner.shots-h
-앱 화면
+앱스토어에 올린 화면 6장
 
 ## day-planner.shots-p
-앱스토어에 올린 화면 그대로예요. 옆으로 넘겨 보세요.
+아이폰 4장, 아이패드 2장이에요.
 
 ## day-planner.phone
 아이폰 화면 모음
@@ -4559,3 +4559,10 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## common.045
 <a href="/sticker-maker/">스티커 만들기</a>
+
+## play.season
+<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><span class="toy-tag">12/31까지 연말 한정</span><strong>새해 결심 유통기한 계산기</strong><span class="toy-say">새해 목표를 적으면 우유팩 라벨에 작심삼일 유통기한이 찍혀요. 장난이에요.</span><span class="btn">바로 해 보기</span></span>
+
+## test/index.season-tag
+12/31까지 연말 한정
+
