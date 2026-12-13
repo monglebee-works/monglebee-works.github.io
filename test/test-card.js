@@ -119,7 +119,7 @@
     c.textAlign = 'left'; const fw = 812 - X - 40;
     c.fillStyle = tin; c.font = body(39); c.fillText(o.date, X, 960);
     c.fillStyle = paper; c.font = disp(48); c.fillText(o.en ? 'Monglebee Works' : '몽글비제작소', X, 1036);
-    c.fillStyle = sky; let us = 39; c.font = body(us); while (us > 26 && c.measureText(o.url).width > fw) c.font = body(--us); c.fillText(o.url, X, 1104);   // 주소가 길면 소장 그림 앞까지만 오게 줄인다
+    c.fillStyle = sky; let us = 33; c.font = pix(us); while (us > 24 && c.measureText(o.url).width > fw) c.font = pix(--us); c.fillText(o.url, X, 1104);   // 주소는 도트 글꼴로: 본문 글꼴(고운돋움)의 붙임표(-)는 가늘고 낮아서 그림에서 빈칸처럼 보인다   // 주소가 길면 소장 그림 앞까지만 오게 줄인다
     c.fillStyle = honey; c.font = body(39);
     lines(c, o.en ? 'Even the useless things, made properly.' : '쓸모없는 것까지 제대로 만듭니다.', fw).slice(0, 2).forEach((t, i) => c.fillText(t, X, 1180 + i * 52));
     c.restore();

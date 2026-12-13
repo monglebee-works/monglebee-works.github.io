@@ -4435,7 +4435,7 @@ Your answers are worked out on this device only and are never sent anywhere.
 Previous question
 
 ## test/mouth-weight.hk
-What you can’t say out loud, write it by hand, just for yourself · Hankan
+Can’t say it out loud? Measure the sigh instead · Playground
 
 ## play.031
 <span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>30-Second Checklist Before You Sign a Studio Lease</strong><span class="toy-say">Tap through the fridge, under-sink cabinet, ground-floor shop and wall/floor, attach photos and compare rooms side by side. Photos stay on this device.</span></span>
