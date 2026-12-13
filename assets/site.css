@@ -776,17 +776,7 @@ body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; 
 .screen > .buddy, .screen > .hero-bee, .play-hero .buddy, .app-shot .buddy { position: static; order: -1; align-self: flex-end; width: 64px; height: 64px; margin: 0 0 var(--s2); }
 .screen > figcaption { order: 2; }
 @media (max-width: 599px) { .screen > .buddy, .screen > .hero-bee, .play-hero .buddy, .app-shot .buddy { width: 56px; height: 56px; } }
-/* 놀이터 목록: 알아보기 힘든 작은 화면 조각 대신 홈·테스트와 같은 픽셀 아이콘(쪽마다 목록 모양 하나) */
-.toy-shelf .toy-shot { display: none; }
-.toy-shelf .toy:has(.toy-shot) { grid-template-columns: 64px minmax(0, 1fr); }
-.toy-shelf .toy:has(.toy-shot) .toy-icon, .toy-shelf .toy-icon { display: grid; width: 64px; }
-/* 대표 장난감: 흐리게 늘어나던 390px 조각 대신 큰 픽셀 아이콘, 눈썹 글 숨김 */
-.toy-shelf .toy-big, .toy-shelf .toy-big:has(.toy-shot) { grid-template-columns: 160px minmax(0, 1fr); gap: var(--s6); }
-.toy-shelf .toy-big .toy-icon { width: 160px; border-radius: var(--radius-lg); }
+/* 놀이터·테스트 목록 그림은 main 의 결과 카드 그림(entry.css, 12/13 들어오는 길)을 따른다. 대표 칸 눈썹 글은 숨김 */
 .toy-shelf .toy-big .toy-tag { display: none; }
-@media (max-width: 599px) { .toy-shelf .toy-big, .toy-shelf .toy-big:has(.toy-shot) { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s4); } .toy-shelf .toy-big .toy-icon { width: 96px; } }
-.toy-shelf .toy-big:has(.toy-shot) .toy-icon, .toy-shelf .toy-big .toy-icon { width: 160px; }
-.toy-shelf .toy-big .toy-icon img { width: 60%; }
 .toy-shelf .toy-big .btn { background: transparent; border-color: var(--ink); }
 .toy-shelf .toy-big:hover .btn { background: var(--surface-2); }
-@media (max-width: 599px) { .toy-shelf .toy-big:has(.toy-shot) .toy-icon, .toy-shelf .toy-big .toy-icon { width: 96px; } }
