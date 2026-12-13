@@ -100,7 +100,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .btn.paper { background: var(--paper-2); }
 .btn[aria-disabled="true"] { background: var(--tin); cursor: default; box-shadow: none; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.actions .soon { flex-basis: 100%; font-size: var(--text-md); font-weight: 700; }  /* 출시 전 받기 단추 자리의 링크 없는 한 줄 */
+.actions .soon { flex-basis: 100%; margin: 0 0 var(--s2); font-size: var(--text-md); font-weight: 700; }  /* 출시 전 받기 단추 자리의 링크 없는 한 줄 */
 .note { font-size: var(--text-sm); color: var(--ink-soft); }
 .on-night .note { color: var(--tin); }
 .tag { display: inline-block; font-family: var(--font-pixel); font-size: 0.8125rem; padding: 2px var(--s2); border: var(--line); border-radius: var(--radius); background: var(--paper-2); color: var(--ink); line-height: 1.6; }

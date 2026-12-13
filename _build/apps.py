@@ -77,8 +77,8 @@ def get_btn(a, lang, d, cls="btn"):
     if a["status"] in ("out", "beta") and u:
         return f'<a class="{cls}" href="{E(u)}">{E(pick(a["get"]["label"], lang))}</a>'
     label = pick(a["get"].get("label") or {}, lang)
-    if not u and a["status"] != "soon" and label:  # 주소 없이 글만: 링크 없는 한 줄(예: 「곧 앱스토어에 나와요」)
-        return f'<p class="soon">{E(label)}</p>'
+    if not u and a["status"] != "soon" and label:  # 주소 없이 글만: 「곧 나와요」와 같은 회색 단추 모양, 글만 다름
+        return f'<span class="{cls} soon-btn" aria-disabled="true">{E(label)}</span>'
     return f'<span class="{cls} soon-btn" aria-disabled="true">{d["apps.034"]}</span>'
 
 

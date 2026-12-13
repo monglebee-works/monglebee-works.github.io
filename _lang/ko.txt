@@ -1262,7 +1262,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 <a href="/diskone/"><span class="tag sky">맥</span>디스크원 내려받기</a>
 
 ## home.008
-<a href="/notice/hankan-beta.html"><span class="tag pink">아이패드</span>한칸 문방구 베타 모집</a>
+<a href="/notice/hankan-beta.html"><span class="tag pink">아이패드</span>한칸 문방구 출시 준비 중</a>
 
 ## home.009
 <a href="/apps/academy.html"><span class="tag mint">학원</span>학원관리 프로그램 도입 상담</a>
@@ -1436,7 +1436,7 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 대상: 만 14세 이상 (초등학생 아이 글씨를 보고 싶은 보호자분은 어른이 직접 써 보시고 아이에게 맞을지 알려 주세요)
 
 ## notice/hankan-beta.014
-기기: 아이패드 (iPadOS 17.0 이상, 애플 펜슬 권장, 테스트플라이트(TestFlight) 앱 필요)
+기기: 아이패드 (iPadOS 17.0 이상, 애플 펜슬 권장)
 
 ## notice/hankan-beta.015
 베타 설치: 베타 모집은 끝났어요. 곧 앱스토어에 나와요
@@ -3785,7 +3785,7 @@ iPad(A16)
 monglebee-works.github.io/hankan/
 
 ## diskone/used-ipad-checklist.hknote
-한칸 문방구는 아이패드용 한글 손글씨 앱이에요(iPadOS 17.0 이상). 아직 베타 테스트 중이라 테스트플라이트로 설치해요.
+한칸 문방구는 아이패드용 한글 손글씨 앱이에요(iPadOS 17.0 이상). 곧 앱스토어에 나와요.
 
 ## diskone/used-ipad-checklist.hkbeta
 베타 공지 읽기
