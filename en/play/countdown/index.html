@@ -30,17 +30,20 @@ html,body{overflow-x:clip}
 .dday small{display:block;font:400 14px/1.3 var(--font-body);margin-top:4px}
 .best{margin:0 0 12px;padding:8px 12px;background:var(--paper);color:var(--night-2);font-size:15px;line-height:1.45}
 .best strong{font:800 18px/1.3 var(--font-display)}
-.lang{padding:8px 16px;font-size:14px;cursor:pointer}
-.lang:active{transform:translateY(1px)}
-.lang:disabled{opacity:.5;cursor:default}
-.lang:focus-visible,.cd a:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.best small{display:block;font-size:14px;margin-top:4px}
+.cd a:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 .title{text-wrap:balance;font-size:clamp(24px,6.6vw,34px);line-height:1.2;margin:0;overflow-wrap:break-word;min-width:0}
 .intro{font-size:15px;line-height:1.55;margin:0 0 12px}
-.stamp{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--tin);margin:0 0 8px}
+.stamp{font-size:14px;color:var(--tin);margin:0 0 8px}
 .stamp b{font-weight:400;color:var(--paper)}
 .old{font-size:14px;color:var(--night-2);background:var(--honey);padding:8px 12px;margin:0 0 8px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
-.legend li{font-size:14px;color:var(--night-2);padding:2px 8px}
+.jump{display:flex;gap:12px;margin:0 0 16px}
+.cd .jump a{font:400 15px/1 var(--font-pixel);color:var(--night-2);text-decoration:none;border:2px solid var(--night-2);box-shadow:4px 4px 0 var(--night-2);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
+.jump a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--night-2)}
+.jump a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.one{grid-column:1/-1}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jump a:active{transform:none}}
 .list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
 
 .v{border:2px solid var(--night-3);background:var(--night-2);padding:8px 12px}
@@ -49,8 +52,8 @@ html,body{overflow-x:clip}
 .vh span{font-size:14px;color:var(--tin);white-space:nowrap}
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .cell{color:var(--night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
-.cell small{font-size:14px;line-height:1.2}
-.cell b{font:400 15px/1.2 var(--font-pixel)}
+.cell small{font-size:14px;line-height:1.2;opacity:.85}
+.cell b{font:700 18px/1.25 var(--font-body)}
 .l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}
 .alt{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--tin)}
 .alt strong{color:var(--honey);font-weight:400}
@@ -126,16 +129,15 @@ html,body{overflow-x:clip}
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Seoul NYE Countdown Guide</li></ol></div></nav>
 <!--/header-->
 <main id="main" class="shell cd">
-<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
 <div class="cd-hero"><p class="dday" id="dday"></p><h1 class="title" data-ko="12/31 서울 카운트다운 길잡이" data-en="Seoul NYE Countdown Guide">Seoul NYE Countdown Guide</h1></div>
-<p class="intro" data-ko="새해 보러 가기 전에, 어디가 덜 붐비는지 먼저 보세요." data-en="Before you head out for midnight, see which spot is less packed.">Before you head out for midnight, see which spot is less packed.</p>
+<p class="intro" data-ko="6곳 혼잡과 막차, 한 화면에" data-en="6 spots and last rides, on one screen">6 spots and last rides, on one screen</p>
 <p class="best" id="best" hidden></p>
 <p class="stamp" id="stamp"></p>
 <p class="old" id="old" hidden></p>
-<ul class="legend" aria-label="혼잡 단계" id="legend"></ul>
+<nav class="jump" aria-label="바로 가기"><a class="l1" href="#list" data-ko="혼잡 6곳" data-en="6 spots">6 spots</a><a class="l3" href="#last" data-ko="12/31 막차" data-en="Last rides">Last rides</a></nav>
 <ol class="list" id="list"><li><noscript><span data-ko="이 화면은 자바스크립트를 켜야 장소별 값이 보여요." data-en="Turn on JavaScript to see each spot.">Turn on JavaScript to see each spot.</span></noscript></li></ol>
 
-<section class="box" aria-labelledby="lastTitle">
+<section class="box" id="last" aria-labelledby="lastTitle">
 <h2 id="lastTitle" data-ko="12/31 막차" data-en="Last rides on Dec 31">Last rides on Dec 31</h2>
 <p><span data-ko="지하철 연장" data-en="Subway extension">Subway extension</span> <b class="wait" data-ko="발표 전" data-en="Not announced">Not announced</b></p>
 <p data-ko="시내버스 87개 노선은 12/17~31 다음 날 새벽 1시까지 연장돼요(홍대입구·종로2가·명동 등 11곳)." data-en="87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).">87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).</p>
@@ -208,13 +210,18 @@ html,body{overflow-x:clip}
 <script>
 (() => {
   const en = location.pathname.startsWith('/en/');
+  const NUM = { 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯' }, ro = l => (l === '여유' ? '로' : '으로'), hr = t => `${+t.slice(0, 2)}시`;
   const T = en
-    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', after: h => `+${h}h`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
-        alt: (n, l) => [`Less crowded nearby: `, `${n} (${l})`], stay: 'Nothing nearby is quieter right now.', none: 'No data from Seoul City for this spot.',
-        base: 'Seoul data as of', got: 'fetched', old: h => `This data is ${h} hours old. It changes when we fetch again.`, d: n => `D-${n}`, dsub: 'to midnight', today: 'Tonight', over: 'See you next year', best: 'Least crowded now: ', fail: 'Could not load the data.' }
-    : { lv: null, now: '지금', after: h => `${h}시간 뒤`, ppl: (a, b) => `${a.toLocaleString('ko')}~${b.toLocaleString('ko')}명`,
-        alt: (n, l) => ['덜 붐비는 옆: ', `${n} (${l})`], stay: '지금은 옆보다 여기가 한산해요.', none: '서울시 자료가 비어 있어요.',
-        base: '서울시 자료', got: '받은 시각', old: h => `${h}시간 전 자료예요. 새로 받으면 바뀌어요.`, d: n => `D-${n}`, dsub: '새해 타종까지', today: '오늘 밤', over: '내년에 또 만나요', best: '지금 가장 여유로운 곳: ', fail: '자료를 불러오지 못했어요.' };
+    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', span: t => `Now through ${t}`, after: t => `${t}`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
+        alt: n => ['Packed. Nearest relaxed spot: ', n], up: (t, l) => `Turns ${l} by ${t}.`, down: (t, l) => `Eases to ${l} by ${t}.`,
+        same: (t, d) => d > 0 ? `About ${d.toLocaleString('en')} more people by ${t}.` : d < 0 ? `About ${(-d).toLocaleString('en')} fewer people by ${t}.` : `About the same crowd by ${t}.`,
+        all: (n, l) => `All ${n} spots are ${l} right now.`, fewest: 'Fewest people: ', tie: n => `Same level as ${n - 1} other spot${n > 2 ? 's' : ''}, so ranked by fewest people.`, none: 'No data from Seoul City for this spot.',
+        base: 'Seoul data as of', got: t => ` (fetched ${t})`, old: h => `This data is ${h} hour${h > 1 ? 's' : ''} old. Crowds may have changed.`, d: n => `D-${n}`, dsub: 'to midnight', today: 'Tonight', over: 'See you next year', best: 'Least crowded now: ', fail: 'Could not load the data.' }
+    : { lv: null, now: '지금', span: t => `지금부터 ${hr(t)}까지`, after: t => `${hr(t)} 예측`, ppl: (a, b) => `${a.toLocaleString('ko')}~${b.toLocaleString('ko')}명`,
+        alt: n => ['붐벼요. 가까운 여유 장소: ', n], up: (t, l) => `${hr(t)}엔 ${l}${ro(l)} 바뀌어요.`, down: (t, l) => `${hr(t)}엔 ${l}${ro(l)} 풀려요.`,
+        same: (t, d) => d > 0 ? `${hr(t)}엔 사람이 약 ${d.toLocaleString('ko')}명 늘어요.` : d < 0 ? `${hr(t)}엔 사람이 약 ${(-d).toLocaleString('ko')}명 줄어요.` : `${hr(t)}에도 사람 수가 비슷해요.`,
+        all: (n, l) => `지금은 ${NUM[n] || n} 곳 모두 ${l}예요.`, fewest: '사람이 가장 적은 곳: ', tie: n => `같은 단계 ${n}곳 가운데 사람이 가장 적은 곳이에요.`, none: '서울시 자료가 비어 있어요.',
+        base: '서울시 자료', got: t => ` 기준, ${t}에 받음`, old: h => `${h}시간 전 자료예요. 지금은 달라졌을 수 있어요.`, d: n => `D-${n}`, dsub: '새해 타종까지', today: '오늘 밤', over: '내년에 또 만나요', best: '지금 가장 여유로운 곳: ', fail: '자료를 불러오지 못했어요.' };
   const RANK = { '여유': 1, '보통': 2, '약간 붐빔': 3, '붐빔': 4 };
   const lv = s => (T.lv ? T.lv[s] : s) || s;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -224,39 +231,49 @@ html,body{overflow-x:clip}
   const left = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, k.getUTCMonth(), k.getUTCDate())) / 864e5);
   const dd = document.getElementById('dday'); dd.textContent = left > 0 ? T.d(left) : left === 0 ? T.today : T.over; if (left >= 0) dd.append(el('small', '', T.dsub));
 
-  const legend = document.getElementById('legend');
-  Object.keys(RANK).forEach(s => legend.append(el('li', 'l' + RANK[s], lv(s))));
 
   const cell = (label, d) => { const c = el('div', 'cell l' + (d ? RANK[d.lvl] || 0 : 0)); c.append(el('small', '', label), el('b', '', d ? lv(d.lvl) : '-')); return c; };
   fetch('/play/countdown/data.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
     const list = document.getElementById('list'); list.textContent = '';
     let base = '';
-    data.venues.forEach(v => {
+    // 지금 단계가 낮은 순, 같으면 사람이 적은 순
+    const key = v => v.now ? [RANK[v.now.lvl] || 9, v.now.max] : [99, 0];
+    const vs = data.venues.slice().sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1]; });
+    const note = n => {
+      const f2 = n.fc.find(f => f.h === 2), r0 = RANK[n.lvl];
+      const ch = n.fc.find(f => RANK[f.lvl] !== r0);
+      if (ch) return (RANK[ch.lvl] > r0 ? T.up : T.down)(ch.t, lv(ch.lvl));
+      return f2 ? T.same(f2.t, f2.max - n.max) : '';
+    };
+    vs.forEach(v => {
       const li = el('li', 'v'), hd = el('div', 'vh'), n = v.now;
       hd.append(el('h2', '', en ? v.en : v.ko));
       if (n) { base = n.time; hd.append(el('span', '', T.ppl(n.min, n.max))); }
       li.append(hd);
       if (n) {
         const cells = el('div', 'cells');
-        cells.append(cell(T.now, n), ...[1, 2].map(i => cell(T.after(i), n.fc.find(f => f.h === i))));
+        const fs = [1, 2].map(i => n.fc.find(f => f.h === i));
+        if (fs.every(f => f && f.lvl === n.lvl)) { const c = cell(T.span(fs[1].t), n); c.classList.add('one'); cells.append(c); }
+        else cells.append(cell(T.now, n), ...fs.map(f => cell(f ? T.after(f.t) : '-', f)));
         li.append(cells);
         const p = el('p', 'alt');
-        if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko, lv(v.alt.lvl)); p.append(a, el('strong', '', b)); } else p.textContent = T.stay;
+        if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko); p.append(a, el('strong', '', b)); } else p.textContent = note(n);
         li.append(p);
       } else li.append(el('p', 'alt', T.none));
       list.append(li);
     });
-    // 지금 단계가 가장 낮고, 같으면 1시간 뒤 단계가 낮고, 같으면 사람이 적은 곳
-    const sc = v => { const f = v.now.fc.find(x => x.h === 1); return [RANK[v.now.lvl] || 9, f ? RANK[f.lvl] || 9 : 9, v.now.max]; };
-    const top = data.venues.filter(v => v.now).sort((a, b) => { const x = sc(a), y = sc(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; })[0];
-    if (top) { const b = document.getElementById('best'); b.append(T.best, el('strong', '', en ? top.en : top.ko)); b.hidden = false; }
+    const live = vs.filter(v => v.now), top = live[0];
+    if (top) {
+      const b = document.getElementById('best'), same = live.filter(v => v.now.lvl === top.now.lvl).length;
+      if (same === live.length && live.length > 1) b.append(T.all(live.length, lv(top.now.lvl)), el('br'), T.fewest, el('strong', '', en ? top.en : top.ko));
+      else { b.append(T.best, el('strong', '', en ? top.en : top.ko)); if (same > 1) b.append(el('small', '', T.tie(same))); }
+      b.hidden = false;
+    }
     const st = document.getElementById('stamp'), got = new Date(data.fetched);
     const hm = d => d.toLocaleString(en ? 'en' : 'ko', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
-    const s1 = el('span', '', T.base + ' '), s2 = el('span', '', T.got + ' ');
-    s1.append(el('b', '', base ? hm(new Date(base.replace(' ', 'T') + ':00+09:00')) : '-')); s2.append(el('b', '', hm(got)));
-    st.append(s1, s2);
+    st.append(T.base + ' ', el('b', '', base ? hm(new Date(base.replace(' ', 'T') + ':00+09:00')) : '-'), T.got(hm(got).split(' ').pop()));
     const hours = Math.floor((Date.now() - got) / 3600e3);
-    if (hours >= 3) { const o = document.getElementById('old'); o.textContent = T.old(hours); o.hidden = false; }
+    if (hours >= 1) { const o = document.getElementById('old'); o.textContent = T.old(hours); o.hidden = false; }
   }).catch(() => { document.getElementById('list').textContent = T.fail; });
 })();
 </script>
