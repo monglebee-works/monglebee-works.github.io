@@ -395,7 +395,7 @@ More apps are on the workbench. We'll put them here when they're released. If th
 Send an app idea
 
 ## apps.025
-Apps by Monglebee Works: DiskOne (Mac disk speed test, SSD health), Day on One Page (handwritten day planner), Hankan (Hangul handwriting for iPad) and more.
+Apps by Monglebee Works: DiskOne (Mac disk speed test, SSD health), Day on One Page (day planner), Hankan (AI handwriting correction & font) and more.
 
 ## apps.026
 App list
@@ -908,7 +908,7 @@ Artwork coming soon
 Bobby the hologram human: a translucent sky-blue body flickering with scan lines
 
 ## hankan.001
-Hankan: Hangul handwriting practice and correction for iPad
+Hankan: AI Handwriting Correction & Font
 
 ## hankan.002
 iPadOS 17.0 or later
@@ -1049,7 +1049,7 @@ Need help?
 <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
-Hankan is an iPad app for Apple Pencil: its own scoring engine and AI point out what to fix in your Hangul handwriting. Beta testers wanted now.
+AI handwriting correction for Hangul with Apple Pencil on iPad: our own AI scoring engine shows what to fix, and practice builds the makings of your own font.
 
 ## hankan.049
 Apps=/apps/, Hankan
@@ -1856,25 +1856,28 @@ Play now
 When your Mac is low on storage
 
 ## diskone.space.lead
-If your MacBook says storage is almost full, here is where to look first, by situation. DiskOne checks and shows disk status; it does not delete files.
+If your MacBook says storage is almost full, here is where to look first, by situation.
+
+## diskone.space.note
+DiskOne checks and shows disk status; it does not delete files.
 
 ## diskone.space.1t
 When “System Data” looks large
 
 ## diskone.space.1p
-Where to look when System Data looks large in Mac storage settings, and the steps Apple suggests.
+How to look through what's large in Storage settings, one item at a time, and which system folders to leave alone
 
 ## diskone.space.2t
 Space unchanged after emptying the Trash
 
 ## diskone.space.2p
-Where to look when free space stays the same after you empty the Trash.
+What “Available” and “Purgeable” space mean, and why the number may not change
 
 ## diskone.space.3t
 Not enough space to update
 
 ## diskone.space.3p
-What to check, in order, when a macOS update says there isn't enough space.
+How the space an update needs differs from iCloud storage, and what to check before updating
 
 ## seo.agree-button.desc
 An “I Agree” button that runs away while the terms beg. A free joke web toy, no install.

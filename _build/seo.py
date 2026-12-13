@@ -16,6 +16,8 @@ ORG = {"ko": "몽글비제작소", "en": "Monglebee Works"}
 # 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
 APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
             "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
+# 앱스토어 확정 이름이 카드 이름(apps.json)과 다른 앱
+APP_NAME = {"hankan": {"ko": "한칸 문방구: AI 악필 교정·손글씨 폰트", "en": "Hankan: AI Handwriting Correction & Font"}}
 
 
 def url_of(rel):
@@ -43,7 +45,7 @@ def ld_for(rel, s, apps, live_tests):
     if path == f"{slug}/index.html" and slug in APP_KIND:
         a = next(x for x in apps if x["slug"] == slug)
         cat, os_ = APP_KIND[slug]
-        d = {"@type": "SoftwareApplication", "name": pick(a["name"], lang), "description": desc, "url": url, "operatingSystem": os_,
+        d = {"@type": "SoftwareApplication", "name": pick(APP_NAME.get(slug) or a["name"], lang), "description": desc, "url": url, "operatingSystem": os_,
              "applicationCategory": cat, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}
         if a.get("pic"): d["screenshot"] = SITE + pick(a["pic"], lang)
         if a.get("get", {}).get("url"): d["downloadUrl"] = pick(a["get"]["url"], lang)
