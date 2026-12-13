@@ -72,13 +72,13 @@
    "get": {
     "url": "",
     "label": {
-     "ko": "앱스토어 출시 준비 중이에요",
-     "en": "In preparation for the App Store"
+     "ko": "새 디자인으로 준비하고 있어요",
+     "en": "New design in progress"
     }
    },
    "stage": {
-    "ko": "출시 준비 중",
-    "en": "In preparation for the App Store"
+    "ko": "새 디자인 준비 중",
+    "en": "New design in progress"
    }
   },
   {
