@@ -91,6 +91,27 @@ ko_KR
 ## common.026
 <a href="https://monglebeeworks.wordpress.com">WordPress</a>
 
+## common.046
+소셜 채널
+
+## common.047
+몽글비제작소 인스타그램
+
+## common.048
+몽글비제작소 스레드
+
+## common.049
+몽글비제작소 네이버 블로그
+
+## common.050
+몽글비제작소 워드프레스
+
+## common.051
+몽글비제작소 유튜브
+
+## common.052
+몽글비제작소 카카오톡 채널
+
 ## common.027
 <a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a>
 
