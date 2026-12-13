@@ -113,7 +113,7 @@ ko_KR
 몽글비제작소 카카오톡 채널
 
 ## common.053
-몽글비웍스 X
+몽글비제작소 X
 
 ## common.027
 <a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a>

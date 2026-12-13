@@ -365,7 +365,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .site-foot ul { list-style: none; }
 .site-foot li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: var(--text-sm); }
 .site-foot li a:hover { text-decoration: underline; }
-.foot-socials { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-top: var(--s6); }
+.foot-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: var(--s6); }
 .foot-socials a { display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; border-radius: 8px; }
 .foot-socials a:hover { background: var(--surface); }
 .foot-socials img { display: block; width: 24px; height: 24px; object-fit: contain; }
