@@ -2231,16 +2231,16 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 https://monglebee-works.github.io/test/ai-letter/og.png
 
 ## test/ai-letter.title
-AI만 읽는 비밀 편지 · 몽글비제작소
+AI만 읽는 비밀편지 · 몽글비제작소
 
 ## test/ai-letter.title1
-AI만 읽는 비밀 편지
+AI만 읽는 비밀편지
 
 ## test/ai-letter.desc
 한글 편지를 사람 눈에는 알아보기 힘든 글로 바꿔요. 받은 친구가 AI에 붙여 넣어 보면 돼요.
 
 ## test/ai-letter.crumbs
-테스트=/test/, AI만 읽는 비밀 편지
+테스트=/test/, AI만 읽는 비밀편지
 
 ## test/ai-letter.eyebrow
 번역기 · 편지
@@ -2309,10 +2309,10 @@ To.
 당신
 
 ## test/ai-letter.sharetext
-AI만 읽는 비밀 편지를 썼어. 너는 AI 없이 읽을 수 있어?
+AI만 읽는 비밀편지를 썼어. 너는 AI 없이 읽을 수 있어?
 
 ## test/ai-letter.friendtext
-AI만 읽는 비밀 편지 놀이야. 편지를 써서 보내면 받은 사람이 AI에 붙여 넣어 봐.
+AI만 읽는 비밀편지 놀이야. 편지를 써서 보내면 받은 사람이 AI에 붙여 넣어 봐.
 
 ## test/ai-letter.backhow
 받은 편지를 붙여 넣으면 원래 말이 나와요.
@@ -2905,6 +2905,12 @@ WordPress
 
 ## home.070
 <!-- -->
+
+## home.071
+손이 심심할 때 만지작
+
+## home.072
+아이폰에서는 진동까지 → 말랑벌 받기
 
 ## reviews.title
 이용 후기

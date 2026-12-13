@@ -38,8 +38,8 @@ function html({ lang, slug, color, small, big, line, url, icon, fun }) {
 .brand{position:absolute;left:64px;top:46px;display:flex;align-items:center;gap:16px;font:44px "Galmuri11";color:#E6BD55}.brand img{width:64px;height:64px;image-rendering:pixelated}
 .panel{position:absolute;right:70px;top:90px;width:300px;height:300px;background:#354779;border:6px solid #131A35;box-shadow:14px 14px 0 ${COLORS[color]};display:flex;align-items:center;justify-content:center}.panel img{width:224px;height:224px;image-rendering:pixelated}
 .small{position:absolute;left:64px;top:150px;font:40px "Galmuri11";color:${COLORS[color]};width:700px}
-.big{position:absolute;left:64px;top:210px;width:740px;font:800 ${bigSize}px/1.15 "Hahmlet",serif;color:#F8F0DA;overflow-wrap:anywhere}
-.line{position:absolute;left:64px;bottom:${fun ? 206 : 118}px;width:1060px;font-size:36px;line-height:1.4;color:#CDD5DC;display:-webkit-box;-webkit-line-clamp:${fun ? 1 : 2};-webkit-box-orient:vertical;overflow:hidden}
+.big{position:absolute;left:64px;top:210px;width:740px;font:800 ${bigSize}px/1.15 "Hahmlet",serif;color:#F8F0DA;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.line{position:absolute;left:64px;bottom:${fun ? 206 : 118}px;width:1060px;font-size:36px;line-height:1.4;color:#CDD5DC;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:${fun ? 1 : 2};-webkit-box-orient:vertical;overflow:hidden}
 .fun{position:absolute;left:64px;bottom:152px;font-size:32px;color:#F8F0DA}
 .url{position:absolute;left:64px;bottom:50px;font:32px "Galmuri11";color:#A9D0DE}</style></head>
 <body><div class="in"></div>${stars}
@@ -54,6 +54,8 @@ let n = 0;
 async function shoot(dest, spec) {
   await page.setContent(html(spec), { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+  // 제목은 낱말 단위로 끊고 두 줄 안에 들게 글씨를 줄인다(아래 설명 줄과 겹치지 않게)
+  await page.evaluate(() => { const b = document.querySelector('.big'); let z = parseFloat(getComputedStyle(b).fontSize); while (b.scrollHeight > z * 1.15 * 2 + 4 && z > 40) { z -= 2; b.style.fontSize = z + 'px'; } const l = document.querySelector('.line'); if (l) { let y = 36; while (l.scrollHeight > l.clientHeight + 1 && y > 26) { y -= 1; l.style.fontSize = y + 'px'; } } });
   const tmp = `${os.tmpdir()}/og-${process.pid}.png`; await page.screenshot({ path: tmp, clip: { x: 0, y: 0, width: 1200, height: 630 } });
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   const r = spawnSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").quantize(colors=48,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).save(sys.argv[2],optimize=True)', tmp, dest]);

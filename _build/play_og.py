@@ -12,6 +12,8 @@ en = read_lang(ROOT / "_lang" / "en.txt")
 cards = []
 for p in sorted(ROOT.glob("play/*/index.html")):
     slug = p.parent.name
+    if not (ROOT / "img" / "px" / f"play-{slug}.svg").exists():
+        continue  # 도트 아이콘이 없는 쪽(카운트다운 길잡이 등)은 og 그림을 따로 만든다
     ko_name = re.search(r"<title>(.*?) · ", p.read_text(encoding="utf-8")).group(1)
     icon = base64.b64encode((ROOT / "img" / "px" / f"play-{slug}.svg").read_bytes()).decode()
     for lang, name, works, play in (("ko", ko_name, "몽글비제작소", "놀이터"), ("en", en[f"toys.{slug}"], "Monglebee Works", "Playground")):
@@ -33,7 +35,7 @@ css = """body{margin:0;background:#22305C}.og{width:1200px;height:630px;box-sizi
 display:flex;align-items:center;gap:56px;padding:0 70px;position:relative;overflow:hidden}
 .og img{width:300px;height:300px;image-rendering:pixelated;flex:none;background:#22305C;border:8px solid #354779;box-shadow:12px 12px 0 #E290A6}
 .w{font:400 38px 'Galmuri11',sans-serif;color:#E6BD55;margin:0 0 22px}
-h1{word-break:keep-all;font:800 60px/1.2 'Hahmlet',serif;color:#F8F0DA;margin:0 0 28px}.t{font:400 30px 'Gowun Dodum',sans-serif;color:#E290A6;margin:0 0 14px}.res h1{font-size:54px;margin:0 0 24px}.res .u{white-space:normal;overflow-wrap:anywhere;font-size:26px;line-height:1.3}.u{white-space:nowrap;font:400 30px 'Gowun Dodum',sans-serif;color:#A9D0DE;margin:0}"""
+h1{word-break:keep-all;text-wrap:balance;font:800 60px/1.2 'Hahmlet',serif;color:#F8F0DA;margin:0 0 28px}.t{font:400 30px 'Gowun Dodum',sans-serif;color:#E290A6;margin:0 0 14px}.res h1{font-size:54px;margin:0 0 24px}.res .u{white-space:normal;overflow-wrap:anywhere;font-size:26px;line-height:1.3}.u{white-space:nowrap;font:400 30px 'Gowun Dodum',sans-serif;color:#A9D0DE;margin:0}"""
 (ROOT / "_build" / ".og-sheet.html").write_text(
     f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Gowun+Dodum&display=swap">'
     f'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><style>{css}</style>' + "".join(cards), encoding="utf-8")

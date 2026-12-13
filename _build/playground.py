@@ -15,6 +15,8 @@ TOP = ["resolution-expiry", "late-snack", "backward-clock", "silly-award"]  # �
 SHOW = 3
 # 철 맞춤 맨 위 큰 칸: (장난감, 이 날 0시부터 원래 대표 칸으로). 그동안 세 칸에서는 이 장난감을 빼고 다음 것을 보인다. 날짜가 지나면 쪽 안 스크립트가 저절로 바꾼다.
 SEASON = ("resolution-expiry", "2027-01-01")
+# 만지작 칸: 손으로 만지는 장난감만 한 줄. 새로 만들지 않고 기존 것만, 순서는 반응표 방문 순(12/13: 쓸모없는 앱 3·동의 단추 1·지구 스크롤 1·엄지 0·한숨 0, 같은 수는 반응표에 적힌 순)
+FIDGET = ["useless", "agree-button", "earth-scroll", "thumb", "sigh-meter"]
 MINI = 3  # 놀이터 바로가기 칸에 보이는 오늘의 놀이터 수
 TOY = re.compile(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: ([^"]+)">\s*\{\{(play\.\d+)\}\}')
 
@@ -113,6 +115,15 @@ def section(d, today):
           "for(i=l.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[j];l[j]=t}"
           "l.forEach(function(x,k){x.hidden=k>=n;g.appendChild(x)})}"
           f"mix(document.querySelector('.pg-mini'),{MINI})}})();{SEASON_JS}{newmark.JS}")
+    fid = []
+    for slug in FIDGET:
+        if slug in by:
+            body = by[slug][4]
+            name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)
+            fid.append(f'<li><a href="/play/{slug}/" style="--c: {by[slug][3]}"><img class="px" src="/img/px/play-{slug}.svg" width="16" height="16" alt="">{name}</a></li>')
+    # 끝 단추는 말랑벌 출시 뒤 켬(hidden 만 지우면 된다)
+    fidget = (f'<div class="pg-fidget"><h3>{d["home.071"]}</h3><ul>{"".join(fid)}</ul>'
+              f'<a class="btn line" href="/apps/" hidden>{d["home.072"]}</a></div>') if fid else ""
     big = season_feature(d, rows)
     big += feature(d, SEASON[1] if big else "")
     doors = (door("d-apps", d["home.057"], d["home.058"], "/apps/", d["home.059"], count_apps(), d)
@@ -122,5 +133,5 @@ def section(d, today):
             f'{big}<p class="pg-intro">{d["home.055"]}</p>'
             f'<p class="pg-shorts"><a href="/play/">{d["home.066"]}</a><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a><a class="yt wp" href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener"><span>{d["home.069"]}</span></a></p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
-            f'<ul class="pg-grid">{"".join(cards)}</ul>'
+            f'<ul class="pg-grid">{"".join(cards)}</ul>{fidget}'
             f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors{"" if SHOW_TEST else " two"}">{doors}</ul></div><script>{js}</script></section>')

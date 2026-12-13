@@ -28,3 +28,12 @@
   .toy-shelf .toy-big strong { font-size: 1.75rem; }
 }
 @media (max-width: 599px) { .pg-shorts { flex-wrap: wrap; } .pg-shorts a:not(.yt) { flex-basis: 100%; } }
+
+/* 홈 만지작 칸(12/13): 손으로 만지는 장난감 다섯 개 한 줄. 좁은 화면에선 줄을 바꿔 다 보이게 */
+.pg-fidget { margin-top: var(--s5); display: grid; gap: var(--s3); }
+.pg-fidget h3 { font-size: var(--text-md); color: var(--paper); }
+.pg-fidget ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.pg-fidget a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: var(--s2) var(--s3); line-height: 1.3; font-size: var(--text-sm); color: var(--paper); text-decoration: none; border: 2px solid var(--night-3); border-radius: var(--radius); background: var(--night); }
+.pg-fidget a:hover, .pg-fidget a:focus-visible { border-color: var(--c); }
+.pg-fidget img { width: 16px; height: 16px; flex-shrink: 0; }
+.pg-fidget .btn[hidden] { display: none; }
