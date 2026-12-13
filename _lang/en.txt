@@ -656,7 +656,7 @@ macOS 14 or later
 Apple silicon & Intel
 
 ## diskone.004
-Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app. Every feature is free when you download it from this site.
+Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app. Every feature is free right now when you download it from this site.
 
 ## diskone.005
 Download for Mac (1.0.4)
