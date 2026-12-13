@@ -15,6 +15,8 @@
     <dict><key>Minute</key><integer>40</integer></dict>
     <dict><key>Minute</key><integer>50</integer></dict>
   </array>
+  <!-- run.sh 가 띄운 caffeinate 가 작업이 끝나도 살아 있게 -->
+  <key>AbandonProcessGroup</key><true/>
   <key>StandardOutPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
   <key>StandardErrorPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
 </dict>

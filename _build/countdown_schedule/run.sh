@@ -3,10 +3,11 @@
 #  - 지금 ~ 12/30: 08~23시와 밤 12시(자정) 시간대마다 한 번(그 시에 처음 불렸을 때. 맥이 자다 깨도 그 시에 한 번)
 #  - 12/31 18:00 ~ 1/1 01:00: 10분마다
 #  - 1/1 01:00 이후: 예약을 스스로 내리고 끝
+#  - 12/31 17:50 ~ 1/1 01:10: caffeinate 로 맥 잠자기를 막는다(시간이 되면 스스로 꺼짐)
 # 한 번 할 일: 별도 클론에서 fetch → origin/main 위에 data.json 만 바꿔 커밋 → 푸시(monglebee-works 토큰).
 # 키는 키체인에서만 읽고 어디에도 찍지 않는다. 키가 data.json 에 섞였으면 푸시하지 않는다.
 # 시험: DRY_RUN=1(푸시·알림 안 함, 커밋까지만) FORCE=1(시간표 무시) NOW=YYYYmmddHHMM(시각 흉내)
-#       FETCH_CMD=<명령>(가져오기 대신) KEY_SERVICE=<키체인 이름>(확인에 쓸 키)
+#       FETCH_CMD=<명령>(가져오기 대신) KEY_SERVICE=<키체인 이름>(확인에 쓸 키) BRANCH=<가지>(올릴 가지, 기본 main)
 set -u
 export TZ=Asia/Seoul PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 LABEL=works.monglebee.countdown-refresh
@@ -14,6 +15,7 @@ HOME_DIR="$HOME/.monglebee-countdown"
 CLONE="$HOME_DIR/site"
 REPO=https://github.com/monglebee-works/monglebee-works.github.io.git
 FILE=play/countdown/data.json
+BRANCH="${BRANCH:-main}"
 KEY_SERVICE="${KEY_SERVICE:-seoul-opendata-key}"
 ORCA=/Applications/Orca.app/Contents/Resources/bin/orca
 mkdir -p "$HOME_DIR"
@@ -21,10 +23,19 @@ log() { echo "$(date '+%m-%d %H:%M') $*"; }
 
 # 시간표
 now=${NOW:-$(date +%Y%m%d%H%M)}; hh=${now:8:2}; hour_tag=${now:0:10}
+# 잠자기 막기: 12/31 17:50 ~ 1/1 01:10. 이미 돌고 있으면 그대로 둔다(-t 로 01:10 에 스스로 끝남)
+if [ "$now" -ge 202612311750 ] && [ "$now" -lt 202701010110 ]; then
+  if ! { [ -f "$HOME_DIR/caffeinate.pid" ] && kill -0 "$(cat "$HOME_DIR/caffeinate.pid")" 2>/dev/null; }; then
+    secs=$(( $(date -j -f %Y%m%d%H%M 202701010110 +%s) - $(date -j -f %Y%m%d%H%M "$now" +%s) ))
+    if [ "${DRY_RUN:-0}" = 1 ]; then log "시험: 잠자기 막기 ${secs}초 켤 자리"
+    else nohup caffeinate -dims -t "$secs" >/dev/null 2>&1 & echo $! > "$HOME_DIR/caffeinate.pid"; log "잠자기 막기 켬(${secs}초)"; fi
+  fi
+fi
 if [ "$now" -ge 202701010100 ]; then
   log "1/1 01시가 지나 예약을 내립니다"
-  launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null
+  [ "${DRY_RUN:-0}" = 1 ] && { log "시험: 예약 내리기 자리"; exit 0; }
   rm -f "$HOME/Library/LaunchAgents/$LABEL.plist"
+  launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null   # 이 줄에서 이 스크립트도 끝날 수 있어 맨 뒤에 둔다
   exit 0
 fi
 if [ "${FORCE:-0}" != 1 ]; then
@@ -51,7 +62,7 @@ fail() {
 # 저장소 준비: 늘 origin/main 그대로에서 시작
 [ -d "$CLONE/.git" ] || git clone -q "$REPO" "$CLONE" || fail "클론 실패"
 cd "$CLONE" || fail "클론 폴더 없음"
-git fetch -q origin main && git reset -q --hard origin/main && git clean -qfd || fail "fetch 실패"
+git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH" && git clean -qfd || fail "fetch 실패($BRANCH)"
 
 # 가져오기(키는 스크립트가 키체인에서 읽는다)
 eval "${FETCH_CMD:-python3 _build/countdown_fetch.py}" >> "$HOME_DIR/fetch.log" 2>&1 || fail "가져오기 실패"
@@ -62,18 +73,19 @@ changed=$(git status --porcelain -uall | awk '{print $2}')
 [ "$changed" = "$FILE" ] || fail "data.json 말고 다른 파일이 바뀜: $(echo $changed | tr '\n' ' ')"
 key_ok=$(security find-generic-password -s "$KEY_SERVICE" -w 2>/dev/null | { read -r k; [ -n "$k" ] && ! grep -qF -- "$k" "$FILE" && echo ok; })
 [ "$key_ok" = ok ] || fail "키 없음 확인 실패(키가 섞였거나 키를 못 읽음), 푸시 안 함"
+log "키 없음 확인 통과, 바뀐 파일: $FILE"
 
 git add -- "$FILE" && git -c user.name="몽글비 갱신 예약" -c user.email="monglebee-works@users.noreply.github.com" \
   commit -q -m "카운트다운 길잡이 자료 갱신 $(date '+%m/%d %H:%M')" -- "$FILE" || fail "커밋 실패"
-if [ "${DRY_RUN:-0}" = 1 ]; then log "시험(DRY_RUN): 커밋까지 했고 푸시는 안 함"; git reset -q --hard origin/main; exit 0; fi
+if [ "${DRY_RUN:-0}" = 1 ]; then log "시험(DRY_RUN): 커밋까지 했고 푸시는 안 함"; git reset -q --hard "origin/$BRANCH"; exit 0; fi
 
 # 푸시: monglebee-works 토큰을 GIT_ASKPASS 로만 넘긴다(명령 줄·로그에 안 남음)
 GH_PUSH_TOKEN=$(gh auth token --user monglebee-works 2>/dev/null) || fail "토큰 못 읽음"
 export GH_PUSH_TOKEN GIT_ASKPASS="$HOME_DIR/askpass.sh" GIT_TERMINAL_PROMPT=0
 printf '#!/bin/sh\ncase "$1" in Username*) echo x-access-token ;; *) echo "$GH_PUSH_TOKEN" ;; esac\n' > "$GIT_ASKPASS"; chmod 700 "$GIT_ASKPASS"
-push() { git -c credential.helper= push -q origin HEAD:main 2>/dev/null; }
+push() { git -c credential.helper= push -q origin "HEAD:$BRANCH" 2>/dev/null; }
 if ! push; then   # 다른 커밋과 부딪힘: 다시 얹고 한 번 더
-  git fetch -q origin main && git rebase -q origin/main && push || { git rebase --abort 2>/dev/null; fail "푸시 실패(다시 얹어도 안 됨)"; }
+  git fetch -q origin "$BRANCH" && git rebase -q "origin/$BRANCH" && push || { git rebase --abort 2>/dev/null; fail "푸시 실패(다시 얹어도 안 됨)"; }
 fi
 echo 0 > "$HOME_DIR/fails"; echo "$hour_tag" > "$HOME_DIR/last_hour"
-log "푸시함 $(git rev-parse --short HEAD)"
+log "푸시함 $BRANCH $(git rev-parse HEAD)"
