@@ -4700,3 +4700,60 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## home.village.alt
 몽글비 마을 도트 그림: 가운데 분수 광장과 색색 지붕 집들
+
+## test/couple-trip.og
+https://monglebee-works.github.io/test/couple-trip/og.png
+
+## test/couple-trip.title
+커플 첫 여행 맞춰보기 · 몽글비 테스트
+
+## test/couple-trip.desc
+둘이 따로 돈 나누기·일정·아침·쉬는 법·사진 같은 열 문항에 답하고 링크로 합치면, 맞은 개수와 떠나기 전 먼저 말해 둘 것 한 줄이 나와요. 가입 없이 무료.
+
+## test/couple-trip.crumbs
+테스트=/test/, 커플 첫 여행 맞춰보기
+
+## test/couple-trip.eyebrow
+둘이 하는 테스트 · 10문항
+
+## test/couple-trip.h1
+커플 첫 여행 맞춰보기
+
+## test/couple-trip.intro
+첫 여행 가기 전에, 둘이 따로 열 문항에 답해 보세요. 먼저 답한 사람이 받은 링크를 보내고 상대가 그 링크로 답하면, 몇 개가 맞았는지와 떠나기 전 먼저 말해 둘 것이 나와요.
+
+## test/couple-trip.pair
+상대가 먼저 답하고 보낸 링크예요. 같은 열 문항에 답하면 둘이 몇 개 맞았는지 바로 나와요. 상대의 답은 끝날 때까지 보이지 않아요.
+
+## test/couple-trip.funT
+재미로 보는 테스트예요. 맞은 개수로 사이를 가리지 않아요.
+
+## test/couple-trip.funB
+답은 링크 주소 안에만 담기고 어디에도 저장하지 않아요. 링크를 받은 사람만 볼 수 있어요.
+
+## test/couple-trip.back
+이전 질문
+
+## test/couple-trip.lkick
+내 답 끝
+
+## test/couple-trip.lh
+이 링크를 상대에게 보내 주세요
+
+## test/couple-trip.lb
+상대가 이 링크로 열 문항에 답하면 둘이 맞은 개수가 나와요. 결과는 상대 화면에 먼저 나오고, 상대가 결과 링크를 보내 주면 나도 같이 볼 수 있어요.
+
+## test/couple-trip.llabel
+내 답이 담긴 링크
+
+## test/couple-trip.lshare
+다른 곳에 공유
+
+## test/couple-trip.lcopy
+링크 복사
+
+## test/couple-trip.lhint
+링크를 열면 내 답이 보이지 않게 질문부터 나와요.
+
+## test/couple-trip.redo
+처음부터 다시 답하기

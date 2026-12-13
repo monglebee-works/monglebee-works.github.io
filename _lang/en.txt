@@ -4715,3 +4715,60 @@ Explore Monglebee Village
 
 ## home.village.alt
 Monglebee Village in pixel art: a fountain plaza with colorful roofed houses
+
+## test/couple-trip.og
+https://monglebee-works.github.io/en/test/couple-trip/og.png
+
+## test/couple-trip.title
+Our First Trip Together: Do We Match? · Monglebee Tests
+
+## test/couple-trip.desc
+Each of you answers ten everyday trip questions (money, schedule, mornings, rest, photos) on your own, then one link brings them together: see how many matched and one thing to talk about before you go. Free, no sign-up.
+
+## test/couple-trip.crumbs
+Tests=/test/, Our First Trip Together
+
+## test/couple-trip.eyebrow
+A TEST FOR TWO · 10 QUESTIONS
+
+## test/couple-trip.h1
+Our First Trip Together: Do We Match?
+
+## test/couple-trip.intro
+Before your first trip, answer ten questions separately. Whoever finishes first sends the link they get; when the other person answers through it, you see how many answers matched and what to talk about before you go.
+
+## test/couple-trip.pair
+Your partner answered first and sent you this link. Answer the same ten questions and you will see right away how many matched. Their answers stay hidden until you finish.
+
+## test/couple-trip.funT
+Just for fun. The number does not judge your relationship.
+
+## test/couple-trip.funB
+Your answers live only inside the link and are never saved anywhere. Only people with the link can see them.
+
+## test/couple-trip.back
+Previous question
+
+## test/couple-trip.lkick
+MY ANSWERS ARE IN
+
+## test/couple-trip.lh
+Send this link to your partner
+
+## test/couple-trip.lb
+When your partner answers the ten questions through this link, you both get the number of matches. The result shows on their screen first; when they send the result link back, you can see it too.
+
+## test/couple-trip.llabel
+Link with my answers
+
+## test/couple-trip.lshare
+Share elsewhere
+
+## test/couple-trip.lcopy
+Copy link
+
+## test/couple-trip.lhint
+The link opens on the questions, so your answers stay hidden.
+
+## test/couple-trip.redo
+Start my answers over

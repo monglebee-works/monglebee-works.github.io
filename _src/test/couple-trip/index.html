@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{test/couple-trip.title}}</title>
+<meta name="description" content="{{test/couple-trip.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/test/couple-trip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{test/couple-trip.title}}">
+<meta property="og:description" content="{{test/couple-trip.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/test/couple-trip/">
+<meta property="og:image" content="{{test/couple-trip.og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{test/couple-trip.og}}">
+<meta name="mg-section" content="test">
+<meta name="mg-crumbs" content="{{test/couple-trip.crumbs}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/test/test.css">
+</head>
+<body class="toy-page test-page">
+<!--#header--><!--/header-->
+<main id="main" class="shell">
+<div class="cols">
+<div class="col-a">
+<p class="eyebrow">{{test/couple-trip.eyebrow}}</p>
+<div class="titlerow"><h1 class="title">{{test/couple-trip.h1}}</h1><img class="px dogmark" src="/img/px/test-couple-trip.svg" width="16" height="16" alt=""></div>
+<p class="intro" id="intro">{{test/couple-trip.intro}}</p>
+<p class="pairnote" id="pairNote" hidden>{{test/couple-trip.pair}}</p>
+<div id="quiz">
+<p class="qno" id="qno"></p><div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+<h2 class="qtext" id="qtext"></h2>
+<div id="opts" role="group" aria-labelledby="qtext"></div>
+<button class="btn-sub" id="back" type="button">{{test/couple-trip.back}}</button>
+</div>
+<div class="fun"><strong>{{test/couple-trip.funT}}</strong><span>{{test/couple-trip.funB}}</span></div>
+</div>
+<div class="col-b">
+<section class="linkbox" id="linkBox" aria-live="polite" hidden>
+<p class="kick">{{test/couple-trip.lkick}}</p>
+<h2>{{test/couple-trip.lh}}</h2>
+<p class="mid">{{test/couple-trip.lb}}</p>
+<label class="fld"><span>{{test/couple-trip.llabel}}</span><input class="in" id="linkOut" type="text" readonly></label>
+<div id="linkBtns"><button class="btn-sub" id="linkShare" type="button">{{test/couple-trip.lshare}}</button><button class="btn-sub" id="linkCopy" type="button">{{test/couple-trip.lcopy}}</button></div>
+<p class="sharenote" id="linkNote" role="status" aria-live="polite"></p>
+<p class="savehint">{{test/couple-trip.lhint}}</p>
+<button class="btn-sub" id="redo" type="button">{{test/couple-trip.redo}}</button>
+</section>
+<section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p>
+<div class="talk"><p class="bn" id="talkH"></p><p class="talkline" id="talk"></p></div>
+<details class="cmpbox"><summary id="cmpSum"></summary><ol class="cmp" id="cmp"></ol></details><p class="note sendback" id="sendBack"></p></section>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<div class="sharebox" id="shareBox" hidden>
+<button class="btn-share" id="shareBtn" type="button"></button>
+<button class="btn-sub" id="copyBtn" type="button"></button>
+<button class="btn-sub" id="saveBtn" type="button"></button>
+<p class="savehint" id="saveHint"></p>
+<p class="sharenote" id="shareNote" role="status" aria-live="polite"></p>
+<button class="btn-sub" id="inviteBtn" type="button"></button>
+<button class="btn-sub" id="againBtn" type="button"></button>
+<div class="othersbox" id="othersBox"><h2 id="othersH"></h2><div class="others" id="others"></div></div>
+</div>
+</div>
+</div>
+<p class="tiny"><a href="/test/">{{test/common.more}}</a> · <a href="/">{{test/common.home}}</a></p>
+</main>
+<!--#footer--><!--/footer-->
+<script src="/test/tests-data.js"></script>
+<script src="/test/test-card.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/test/test-core.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), en = mgTest.en, L = en ? 1 : 0;
+  // 둘이 따로 답하고 링크로 합친다. 서버 없음: 답(문항마다 보기 번호 0~2)을 주소 # 뒤에 담는다(#a=첫 사람 10자리, &b=둘째 사람). # 뒤는 서버로 가지 않는다.
+  // 10문항 × 보기 3개: [주제 [ko, en], 질문 [ko, en], 보기 3개 [[ko, en] ...], 다를 때 「떠나기 전 먼저 말해 둘 것」 [ko, en]]
+  const Q = [
+    [["돈 나누기", "Splitting money"], ["여행에서 쓰는 돈, 어떻게 나눌까요?", "How do you split the money on the trip?"],
+      [["처음부터 끝까지 반반", "Half and half, start to finish"], ["같이 쓸 돈을 미리 모아 두고 거기서 쓴다", "Pool some money first and pay from that"], ["그때그때 번갈아 낸다", "Take turns paying as we go"]],
+      ["돈 나누는 법부터 하나로 정해 두세요. 여행 중에 꺼내면 작은 일도 서운해져요.", "Settle on one way to split money first. Brought up mid-trip, even small sums can sting."]],
+    [["일정", "The schedule"], ["하루 일정은 어느 정도가 좋아요?", "How full should each day be?"],
+      [["가고 싶은 곳으로 꽉 채운다", "Pack it with every place I want to see"], ["두세 곳만 정하고 나머지는 그때 정한다", "Pick two or three places and decide the rest there"], ["거의 안 정하고 발길 닿는 대로", "Plan almost nothing and wander"]],
+      ["하루에 몇 곳을 갈지 미리 맞춰 두세요. 한 사람은 지치고 한 사람은 심심해지기 쉬워요.", "Agree on how many places a day. Otherwise one of you gets worn out and the other gets bored."]],
+    [["아침", "Mornings"], ["여행지에서 아침은요?", "What about mornings on the trip?"],
+      [["일찍 일어나 아침부터 움직인다", "Up early and out the door"], ["느긋하게 자고 점심 무렵부터", "Sleep in and start around lunch"], ["그날 기분에 따라", "Depends on the day"]],
+      ["몇 시에 일어날지 첫날 밤 전에 정해 두세요. 늦잠 하나로 하루 기분이 갈려요.", "Decide what time to get up before the first night. One lie-in can set the mood for the whole day."]],
+    [["쉬는 법", "Taking a break"], ["다니다 지치면 어떻게 쉬어요?", "When you get tired, how do you rest?"],
+      [["숙소에 들어가 잠깐 눕는다", "Go back to the room and lie down"], ["카페에 앉아서 쉰다", "Sit down in a café"], ["조금 더 걷다 보면 풀린다", "Keep walking; it passes"]],
+      ["지쳤을 때 어디서 쉴지 말해 두세요. 「힘들어」 한마디를 서로 다르게 알아듣기 쉬워요.", "Say where you like to rest when tired. “I’m tired” can mean very different things."]],
+    [["혼자 있는 시간", "Time alone"], ["여행 중에 혼자 있는 시간은요?", "What about time alone during the trip?"],
+      [["잠깐이라도 있으면 좋겠다", "A little would be nice"], ["처음부터 끝까지 같이 있고 싶다", "I want to be together the whole time"], ["있어도 없어도 괜찮다", "Either way is fine"]],
+      ["혼자 쉬고 싶은 시간이 있다면 미리 웃으며 말해 두세요. 그 자리에서 말하면 서운하게 들려요.", "If you want some time alone, say so with a smile beforehand. Said on the spot, it can sound cold."]],
+    [["숙소", "Where to stay"], ["숙소를 고를 때 가장 먼저 보는 것은?", "What do you look at first when choosing where to stay?"],
+      [["값", "The price"], ["깨끗함과 후기", "Cleanliness and reviews"], ["다니기 편한 위치", "A handy location"]],
+      ["숙소에서 무엇을 먼저 볼지 맞춰 두세요. 고르다 지쳐서 여행 전부터 다투기 쉬워요.", "Agree on what matters most in a place to stay. Choosing can wear you out before you even leave."]],
+    [["밥", "Meals"], ["밥은 어떻게 먹을까요?", "How should we eat?"],
+      [["미리 찾아 둔 맛집, 줄 서도 간다", "The places I looked up, even with a line"], ["가까운 데 아무 데나", "Whatever is close"], ["시장이나 편의점에서 간단히", "Something quick from a market or shop"]],
+      ["밥을 어디서 먹을지 한 끼만이라도 미리 정해 두세요. 배고플 때 고르면 말이 날카로워져요.", "Pick at least one meal ahead. Choosing while hungry makes words sharp."]],
+    [["다니는 법", "Getting around"], ["어디로 옮길 때는요?", "How do we get from place to place?"],
+      [["버스·지하철", "Bus or subway"], ["택시나 차로 편하게", "Taxi or car, the easy way"], ["웬만하면 걷는다", "Walk whenever we can"]],
+      ["다니는 방법과 거기 드는 돈을 미리 맞춰 두세요. 택시 한 번에도 생각이 갈려요.", "Agree on how you’ll get around and what it costs. Even one taxi ride can split you."]],
+    [["사진", "Photos"], ["사진은 얼마나 찍어요?", "How many photos do you take?"],
+      [["많이, 서로 찍어 준다", "Lots, and we take them of each other"], ["좋은 곳에서 몇 장만", "Just a few at the best spots"], ["거의 안 찍고 눈으로 본다", "Hardly any; I’d rather just look"]],
+      ["사진을 얼마나 찍을지 가볍게 말해 두세요. 찍어 달라는 쪽과 기다리는 쪽 모두 지칠 수 있어요.", "Mention how many photos you want. Both the one asking and the one waiting can get tired."]],
+    [["계획이 틀어지면", "When plans fall through"], ["비가 오거나 가려던 곳이 닫았으면?", "It rains, or the place you wanted is closed. Then what?"],
+      [["미리 정해 둔 다른 곳으로", "Go to the backup we planned"], ["그 자리에서 같이 새로 찾는다", "Find something new together right there"], ["숙소에서 쉬어도 괜찮다", "Resting at the room is fine too"]],
+      ["계획이 틀어졌을 때 어떻게 할지 하나만 정해 두세요. 그때 정하려면 둘 다 기운이 없어요.", "Decide one thing to do if plans fall through. By then neither of you will have the energy to choose."]]
+  ];
+  // 맞은 개수 세 갈래(이름은 판정이 아니라 어디서부터 말할지 정도): 8개 이상, 5~7개, 4개 이하
+  const BAND = [
+    { min: 8, name: ["말 안 해도 통하는 편", "In sync without saying it"], line: ["생활 습관이 많이 닮았어요. 다른 두세 개만 미리 말하면 돼요.", "Your habits line up a lot. Just talk through the two or three that differ."] },
+    { min: 5, name: ["반쯤 맞는 편", "About half in step"], line: ["닮은 것도 다른 것도 반쯤이에요. 다른 것 가운데 하나만 먼저 정해도 여행이 편해져요.", "Half alike, half different. Settling just one of the differences first makes the trip easier."] },
+    { min: 0, name: ["미리 말해 두면 좋은 편", "Worth a talk before you go"], line: ["다른 점이 많은 건 나쁜 게 아니에요. 떠나기 전에 서로 알게 됐으니 오히려 다행이에요.", "Lots of differences isn't a bad sign. Finding out before you leave is the lucky part."] }
+  ];
+  const T = {
+    ko: { title: '커플 첫 여행 맞춰보기', kick: '둘이 맞은 개수', no: (i, n) => `${i} / ${n}번 질문`, score: n => `${n} / 10`, talkH: '떠나기 전 먼저 말해 둘 것',
+      all: '다 맞았어요. 그래도 돈 나누는 법만은 떠나기 전에 소리 내어 한 번 정해 두세요.', same: '같음', diff: '다름', p1: '첫 사람', p2: '둘째 사람', both: '둘 다', sum: d => `열 문항 같음·다름 보기 (다른 것 ${d}개)`, back: '아래 「링크 복사」로 이 결과를 상대에게 보내면 같은 화면이 열려요.',
+      fun: '재미로 보는 테스트예요. 맞은 개수로 사이를 가리지 않아요.',
+      share: n => `우리 둘 첫 여행 맞춰보기, 10개 중 ${n}개 맞았어요.`, kakaoInv: '커플 첫 여행 맞춰보기: 내 답은 끝났어요. 이 링크로 답해 줘요.',
+      shareInv: '내 답은 끝났어요. 이 링크로 너도 답해 줘. 둘이 몇 개 맞는지 나와요.', copied: '복사했어요. 상대에게 붙여 넣어 보내 주세요.', aria: n => `결과 카드: 10개 중 ${n}개 맞음` },
+    en: { title: 'Our First Trip Together: Do We Match?', card: 'Our First Trip: Do We Match?',   // 카드 제목은 두 줄 안에(세 줄이면 기록 칸이 낮아져 글이 겹친다)
+      kick: 'ANSWERS THAT MATCHED', no: (i, n) => `Question ${i} of ${n}`, score: n => `${n} / 10`, talkH: 'Talk about this before you go',
+      all: 'Every answer matched. Still, say out loud how you will split money before you leave.', same: 'Same', diff: 'Different', p1: 'Person 1', p2: 'Person 2', both: 'Both', sum: d => `See all ten answers side by side (${d} different)`, back: 'Send this result to your partner with “Copy link” below; it opens this same screen.',
+      fun: 'Just for fun. The number does not judge your relationship.',
+      share: n => `Our first trip together: we matched ${n} out of 10.`, kakaoInv: 'Our First Trip Together: I’m done. Answer with this link.',
+      shareInv: 'I’m done with my answers. Answer with this link and see how many we match.', copied: 'Copied. Paste it to your partner.', aria: n => `Result card: ${n} out of 10 matched` }
+  }[en ? 'en' : 'ko'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ok = s => /^[0-2]{10}$/.test(s || '');
+  const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { a: ok(h.get('a')) ? h.get('a') : '', b: ok(h.get('b')) ? h.get('b') : '' }; };
+  const linkOf = q => `${mgTest.home()}#${q}`;
+  let first = read().a, ans = [], qi = 0, res = null;
+  const canvas = $('#cardCanvas');
+  // 맞은 개수와 「먼저 말해 둘 것」: 다른 문항 가운데 Q 순서(돈→일정→아침…)로 가장 앞의 것 하나.
+  function judge(a, b) {
+    const same = [...a].map((v, i) => v === b[i]), n = same.filter(Boolean).length, d = same.indexOf(false);
+    return { a, b, n, same, band: BAND.find(x => n >= x.min), talk: d < 0 ? T.all : Q[d][3][L] };
+  }
+  function ask() {
+    const q = Q[qi]; $('#qno').textContent = T.no(qi + 1, Q.length); $('#qfill').style.width = (qi / Q.length * 100) + '%';
+    $('#qtext').textContent = q[1][L];
+    $('#opts').innerHTML = q[2].map((o, v) => `<button class="opt" type="button" data-v="${v}" aria-pressed="${ans[qi] === v}">${o[L]}</button>`).join('');
+    $('#back').hidden = qi === 0;
+  }
+  $('#opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+  });
+  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  const show = (quiz, link, result) => {
+    $('#quiz').hidden = !quiz; $('#linkBox').hidden = !link; $('#result').hidden = !result; canvas.hidden = !result; $('#shareBox').hidden = !result;
+  };
+  function finish() {
+    const mine = ans.join('');
+    if (!first) {   // 첫 사람: 내 답이 든 링크를 받는다
+      $('#linkOut').value = linkOf('a=' + mine); show(false, true, false);
+      $('#linkBox').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); return;
+    }
+    history.replaceState(null, '', '#a=' + first + '&b=' + mine);   // 이 주소가 그대로 둘의 결과 링크
+    result(judge(first, mine));
+  }
+  function result(r) {
+    res = r; $('#pairNote').hidden = true;
+    $('#kick').textContent = T.kick; $('#big').textContent = T.score(r.n); $('#mid').textContent = `${r.band.name[L]}. ${r.band.line[L]}`;
+    $('#talkH').textContent = T.talkH; $('#talk').textContent = r.talk;
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    $('#cmp').innerHTML = Q.map((q, i) => `<li class="${r.same[i] ? 'same' : 'diff'}"><strong>${esc(q[0][L])} · ${r.same[i] ? T.same : T.diff}</strong>`
+      + `<span>${r.same[i] ? T.both : T.p1}: ${esc(q[2][+r.a[i]][L])}</span>${r.same[i] ? '' : `<span>${T.p2}: ${esc(q[2][+r.b[i]][L])}</span>`}</li>`).join('');
+    $('#sendBack').textContent = T.back; $('#cmpSum').textContent = T.sum(10 - r.n);
+    show(false, false, true); canvas.setAttribute('aria-label', T.aria(r.n)); draw();
+    $('#result').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  // 첫 사람 링크 보내기: 카카오톡(맨 앞) → 다른 곳에 공유 · 링크 복사. 카톡 미리보기 그림은 이 쪽 og 그림.
+  const link = () => $('#linkOut').value;
+  const kb = mgKakao.button(); $('#linkBtns').before(kb); $('#linkBtns').replaceWith(mgKakao.mini([$('#linkShare'), $('#linkCopy')]));
+  const devShare = async () => {
+    if (navigator.share) { try { await navigator.share({ title: T.title, text: T.shareInv, url: link() }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    $('#linkNote').textContent = (await mgTest.copy(link())) ? T.copied : mgTest.TXT.copyFail + link();
+  };
+  kb.addEventListener('click', async () => {
+    window.mgTrack && mgTrack('kakao_share', { test: mgTest.slug, step: 'invite' });
+    if (!(await mgKakao.share({ blob: new Blob(), name: 'invite.png', title: T.kakaoInv, description: T.title, url: link(), tryUrl: link() }))) devShare();
+  });
+  $('#linkShare').addEventListener('click', () => { window.mgTrack && mgTrack('result_share', { method: 'device', test: mgTest.slug, step: 'invite' }); devShare(); });
+  $('#linkCopy').addEventListener('click', async () => { window.mgTrack && mgTrack('result_share', { method: 'copy', test: mgTest.slug, step: 'invite' }); $('#linkNote').textContent = (await mgTest.copy(link())) ? T.copied : mgTest.TXT.copyFail + link(); });
+  $('#linkOut').addEventListener('focus', e => e.target.select());
+  $('#redo').addEventListener('click', () => { $('#linkNote').textContent = ''; again(); });
+  // 카드 기록 칸: 맞은 개수를 크게, 그 아래 갈래 이름과 「먼저 말해 둘 것」 한 줄
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
+    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
+    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
+    const k = bottom - top < 510 ? 20 : 0;   // 영어처럼 제목이 두 줄이면 칸이 낮다: 아래 글을 조금씩 당긴다
+    c.fillStyle = col('honey'); c.font = disp(120 - k); c.fillText(T.score(res.n), 540, top + 180 - k);
+    c.fillStyle = col('paper'); const [ns, nl] = fit(c, res.band.name[L], disp, 52 - k / 2, 36, w - 80, 1); c.font = disp(ns); c.fillText(nl[0], 540, top + 250 - k * 1.5);
+    c.fillStyle = col('night-3'); c.fillRect(X + 120, top + 280 - k * 1.5, w - 240, 4);   // 갈래 이름과 「먼저 말해 둘 것」 사이 구분선
+    const y = top + 330 - k * 1.8; c.fillStyle = col('tin'); c.font = body(32); c.fillText(T.talkH, 540, y);
+    c.fillStyle = col('paper'); const [ts, tl] = fit(c, res.talk, body, 36 - k / 4, 26, w - 80, 2); c.font = body(ts); tl.slice(0, 2).forEach((t, i) => c.fillText(t, 540, y + 56 + i * ts * 1.4));
+    c.fillStyle = col('tin'); c.font = body(30); c.fillText(o.sub, 540, bottom - 26);
+    return true;
+  }
+  const draw = () => { window.__card = { name: T.score(res.n), disclaimer: T.fun }; return mgCard.draw(canvas, { inner, en, title: T.card || T.title, kicker: T.kick, value: T.score(res.n), sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() }); };
+  function again() {   // 처음부터 새로(둘째 사람이 「다시 하기」를 누르면 자기가 첫 사람이 된다)
+    ans = []; qi = 0; res = null; first = ''; history.replaceState(null, '', location.pathname + location.search);
+    $('#intro').hidden = false; $('#pairNote').hidden = true; show(true, false, false); ask();
+  }
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-couple-trip', title: T.title, again,
+    text: () => T.share(res.n), url: () => linkOf(`a=${res.a}&b=${res.b}`) });
+  const h = read();
+  if (h.a && h.b) result(judge(h.a, h.b));   // 결과 링크로 들어옴
+  else { if (first) { $('#pairNote').hidden = false; $('#intro').hidden = true; } ask(); }   // 첫 사람 링크로 들어온 둘째 사람은 안내 한 줄을 본다
+  mgCard.ready.then(() => { if (res) draw(); });
+})();
+</script>
+</body>
+</html>

@@ -527,6 +527,23 @@ TEST_ICONS = {
 ..KPPPPPHPPPPK..
 ..KKKKKKKKKKKK..
 ................""",
+    "couple-trip": """
+................
+......KKKK......
+......K..K......
+..KKKKKKKKKKKK..
+..KHHHHHHHHHHK..
+..KHHHHHHHHHHK..
+..KHHPPHPPHHHK..
+..KHPPPPPPPHHK..
+..KHPPPPPPPHHK..
+..KHHPPPPPHHHK..
+..KHHHPPPHHHHK..
+..KHHHHPHHHHHK..
+..KHHHHHHHHHHK..
+..KKKKKKKKKKKK..
+...KK......KK...
+................""",
     "mouth-weight": """
 ................
 ......KKKK......

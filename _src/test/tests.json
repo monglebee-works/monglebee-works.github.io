@@ -130,6 +130,19 @@
   }
  },
  {
+  "slug": "couple-trip",
+  "live": true,
+  "color": "pink",
+  "name": {
+   "ko": "커플 첫 여행 맞춰보기",
+   "en": "Our First Trip Together: Do We Match?"
+  },
+  "desc": {
+   "ko": "둘이 따로 열 문항에 답하고 링크로 합치면, 맞은 개수와 떠나기 전 먼저 말해 둘 것 한 줄이 나와요.",
+   "en": "Answer ten questions separately, join them with one link, and see how many match plus one thing to talk about before you go."
+  }
+ },
+ {
   "slug": "human-or-ai",
   "live": false,
   "color": "pink",

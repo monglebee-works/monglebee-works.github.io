@@ -81,3 +81,24 @@
 .test-page .result .dogpic { display: block; width: 112px; height: 112px; margin: 4px 0 8px; image-rendering: pixelated; }
 .test-page .result .hk { margin: 16px 0 0; padding-top: 16px; border-top: 1px dashed var(--tin); font-size: 14px; line-height: 1.5; }
 .test-page .result .hk a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* 커플 첫 여행 맞춰보기: 첫 사람 링크 받기 상자, 둘째 사람 안내 줄, 「먼저 말해 둘 것」, 문항별 같음·다름 */
+.test-page .linkbox { margin-top: 16px; border: 2px solid var(--night-3); background: var(--night-3); padding: 16px; box-shadow: 4px 4px 0 var(--pink); }
+.test-page .linkbox[hidden], .test-page .pairnote[hidden] { display: none; }
+.test-page .linkbox .kick { color: var(--ink); font: 14px var(--font-pixel); margin: 0 0 8px; }
+.test-page .linkbox h2 { font: 700 24px/1.35 var(--font-display); color: var(--ink); margin: 0 0 8px; }
+.test-page .linkbox .mid { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--paper); }
+.test-page .linkbox .in { font-size: 14px; }
+.test-page .pairnote { margin: 12px 0 16px; padding: 16px; border: 2px solid var(--pink); background: var(--night-2); color: var(--paper); font-size: 16px; line-height: 1.55; }
+.test-page .result .talk { margin: 16px 0 0; padding: 16px; background: var(--night-2); border: 2px solid var(--pink); }
+.test-page .result .talk .bn { font: 14px var(--font-pixel); color: var(--ink); margin: 0 0 4px; }
+.test-page .result .talkline { margin: 0; font: 700 18px/1.5 var(--font-display); color: var(--paper); }
+.test-page .result .cmp { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.test-page .result .cmp li { padding: 8px 12px; border: 1px solid var(--night-2); font-size: 14px; line-height: 1.5; color: var(--paper); }
+.test-page .result .cmp li.diff { border-color: var(--pink); background: var(--night-2); }
+.test-page .result .cmp strong { display: block; color: var(--ink); font-size: 15px; }
+.test-page .result .cmp span { display: block; color: var(--paper); }
+.test-page .result .sendback, .test-page .linkbox .savehint { margin-top: 16px; color: var(--paper); }
+.test-page .result .cmpbox { margin-top: 16px; }
+.test-page .result .cmpbox summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.test-page .result .cmpbox summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.test-page .result .cmpbox .cmp { margin-top: 8px; }
