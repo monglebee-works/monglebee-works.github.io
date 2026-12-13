@@ -12,7 +12,6 @@ window.mbInternal=!!(navigator.webdriver||m);})();
 window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
 if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
-else if(h.indexOf("link.coupang.com")>-1){p.partner="coupang";mgTrack("partner_click",p);}
 else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta charset="utf-8">
@@ -136,18 +135,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <p class="rv-empty note">No reviews yet. Be the first to leave one.</p>
     <p class="actions"><a class="btn line rv-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform">Write a review</a></p>
     <p class="note" style="margin-top: var(--s3)">Please use a nickname only. We do not collect names or contact details. No sign-in needed.</p>
-  </div>
-</section>
-
-<section class="band" id="ssd" aria-labelledby="ssdh">
-  <div class="container">
-    <div class="band-head"><h2 id="ssdh">SSDs to consider after you test your speed (external and internal)</h2><p>If DiskOne shows you need faster storage, these are for reference. They are popular in Coupang's sales rankings (as of 2026-12-09). We have not measured these with DiskOne. The picks were made separately from any test result.</p></div>
-    <p class="note" style="margin: var(--s3) 0"><span lang="ko">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span> (This post is part of the Coupang Partners program, and we receive a commission from it.)</p>
-    <style>#ssd .ssd-list{max-width:46rem;list-style:none;margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}#ssd .ssd-list li{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}#ssd .ssd-list a{display:flex;align-items:center;min-height:44px;padding:var(--s3) 0;text-decoration:none}#ssd .ssd-list a::after{content:"›";margin-left:auto;padding-left:var(--s3)}#ssd .ssd-list a:hover{text-decoration:underline}</style>
-    <ul class="ssd-list">
-      <li><a href="https://link.coupang.com/a/jjS2usTH40" target="_blank" rel="sponsored noopener">External SSD: Samsung Portable SSD T9 1TB</a></li>
-      <li><a href="https://link.coupang.com/a/jjS4bW8sOi" target="_blank" rel="sponsored noopener">NVMe SSD: Samsung 990 EVO Plus 1TB</a></li>
-    </ul>
   </div>
 </section>
 
