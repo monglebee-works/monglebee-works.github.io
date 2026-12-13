@@ -117,6 +117,19 @@
   }
  },
  {
+  "slug": "mouth-weight",
+  "live": true,
+  "color": "honey",
+  "name": {
+   "ko": "내 입은 몇 kg?",
+   "en": "How Heavy Is My Mouth?"
+  },
+  "desc": {
+   "ko": "친구·가족·직장 장면 여덟 개로 비밀 앞의 나를 금고형·서랍형·풍선형·확성기형 중에서 봐요. 재미용이에요.",
+   "en": "Eight scenes with friends, family and coworkers show how you handle secrets: vault, drawer, balloon or megaphone. Just for fun."
+  }
+ },
+ {
   "slug": "human-or-ai",
   "live": false,
   "color": "pink",

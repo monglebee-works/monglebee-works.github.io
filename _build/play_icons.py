@@ -345,6 +345,23 @@ ICONS = {
 ......KKKK......
 .......KK.......
 ................""",
+    "room-check": """
+................
+.......KK.......
+......KHHK......
+.....KHHHHK.....
+....KHHHHHHK....
+...KHHHHHHHHK...
+..KHHHHHHHHHHK..
+.KKKKKKKKKKKKKK.
+..KCCCCCCCCCCK..
+..KCCKCCCCKCCK..
+..KCKKKCCKKKCK..
+..KCCCKCCCCKCK..
+..KCCCCCCCCCCK..
+..KCCCCKKKCCCK..
+..KKKKKKKKKKKK..
+................""",
 }
 
 
@@ -510,6 +527,23 @@ TEST_ICONS = {
 ..KPPPPPHPPPPK..
 ..KKKKKKKKKKKK..
 ................""",
+    "mouth-weight": """
+................
+......KKKK......
+.....KTTTTK.....
+....KT....TK....
+....KT....TK....
+....KT....TK....
+..KKKKKKKKKKKK..
+..KHHHHHHHHHHK..
+..KHHHHKKHHHHK..
+..KHHHKKKKHHHK..
+..KHHHHKKHHHHK..
+..KHHHHKKHHHHK..
+..KHHHHHHHHHHK..
+..KKKKKKKKKKKK..
+................
+................""",
 }
 
 # 선물 테스트 결과 그림(/img/px/test-gift-return-<결과열쇠>.svg): 유형마다 다른 물건(저울·큰 상자와 덤·편지·같이 고르는 둘). 16×16.
@@ -581,6 +615,78 @@ KCCCCCK..KHHHHHK
 KCPPPCK..KHPPPHK
 .KKKKK....KKKKK.
 ................
+................""",
+}
+
+# 입 무게 테스트 결과 그림(/img/px/test-mouth-weight-<결과열쇠>.svg): 금고·서랍·풍선·확성기. 16×16.
+MOUTH_TYPES = {
+    "safe": """
+................
+.KKKKKKKKKKKKK..
+.KTTTTTTTTTTTK..
+.KTKKKKKKKKKTK..
+.KTKSSSSSSSKTK..
+.KTKSSKKKSSKTK..
+.KTKSKHHHKSKTK..
+.KTKSKHKHKSKTK..
+.KTKSKHHHKSKTK..
+.KTKSSKKKSSKTK..
+.KTKSSSSSSSKTK..
+.KTKKKKKKKKKTK..
+.KTTTTTTTTTTTK..
+.KKKKKKKKKKKKK..
+.KK.........KK..
+................""",
+    "drawer": """
+................
+.KKKKKKKKKKKKK..
+.KCCCCCCCCCCCK..
+.KKKKKKKKKKKKK..
+.KPPPPPPPPPPPK..
+.KPPPPKHHKPPPK..
+.KPPPPPPPPPPPK..
+.KKKKKKKKKKKKK..
+.KPPPPPPPPPPPK..
+.KPPPPKHHKPPPK..
+.KPPPPPPPPPPPK..
+.KKKKKKKKKKKKK..
+.KK.........KK..
+................
+................
+................""",
+    "balloon": """
+................
+.....KKKKKK.....
+...KKPPPPPPKK...
+..KPPCCPPPPPPK..
+..KPCPPPPPPPPK..
+..KPPPPPPPPPPK..
+..KPPPPPPPPPPK..
+..KPPPPPPPPPPK..
+...KPPPPPPPPK...
+....KKPPPPKK....
+......KKKK......
+.......KK.......
+......K.........
+.......K........
+......K.........
+................""",
+    "megaphone": """
+................
+................
+..........KK....
+........KKHHK...
+......KKHHHHHK..
+..KKKKMMKHHHHK..
+..KMMMMMMKHHHK..
+..KMMMMMMKHHHK..
+..KKKKMMKHHHHK..
+......KKHHHHHK..
+.......KKHHHK...
+.....KKK.KKK....
+....KMMK........
+....KMMK........
+....KKKK........
 ................""",
 }
 
@@ -702,6 +808,10 @@ if __name__ == "__main__":
         rows = grid.strip("\n").split("\n")
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
         (ROOT / "img" / "px" / f"test-gift-return-{name}.svg").write_text(svg(grid), encoding="utf-8")
+    for name, grid in MOUTH_TYPES.items():
+        rows = grid.strip("\n").split("\n")
+        assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+        (ROOT / "img" / "px" / f"test-mouth-weight-{name}.svg").write_text(svg(grid), encoding="utf-8")
     for name, grid in DOG_TYPES.items():
         rows = grid.strip("\n").split("\n")
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name

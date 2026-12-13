@@ -1243,5 +1243,91 @@
     ]
    }
   }
+ ],
+ "mouth-weight": [
+  {
+   "key": "safe",
+   "name": {
+    "ko": "금고형",
+    "en": "The Vault"
+   },
+   "line": {
+    "ko": "한 번 들은 이야기는 끝까지 안고 가는 편이에요. 털어놓는 사람이 이 사람한테는 말해도 된다고 느끼게 만드는 사람이에요.",
+    "en": "Once you hear something, you carry it to the end. People feel safe telling you things."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 털어놓는 사람이 마음 놓고 말문을 열게 해요.",
+     "재미로 보는 테스트예요. 입이 무겁고 가벼운 게 옳고 그른 건 아니에요."
+    ],
+    "en": [
+     "The good side: people feel safe opening up to you.",
+     "Just for fun — a light mouth or a heavy one is not right or wrong."
+    ]
+   }
+  },
+  {
+   "key": "drawer",
+   "name": {
+    "ko": "서랍형",
+    "en": "The Drawer"
+   },
+   "line": {
+    "ko": "꼭 필요한 사람에게만 조용히 꺼내는 편이에요. 아무 데서나 열지 않고, 열 때는 이유가 있는 사람이에요.",
+    "en": "You open up only to the person who truly needs to know. You do not open the drawer just anywhere, and when you do, there is a reason."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 도움이 필요한 때를 알아보고 말해야 할 때는 말해요.",
+     "재미로 보는 테스트예요. 입이 무겁고 가벼운 게 옳고 그른 건 아니에요."
+    ],
+    "en": [
+     "The good side: you can tell when something has to be shared, and you share it carefully.",
+     "Just for fun — a light mouth or a heavy one is not right or wrong."
+    ]
+   }
+  },
+  {
+   "key": "balloon",
+   "name": {
+    "ko": "풍선형",
+    "en": "The Balloon"
+   },
+   "line": {
+    "ko": "마음에 오래 담아 두면 답답해서 조금씩 바람이 새는 편이에요. 나쁜 뜻은 없고, 혼자 품는 게 서툰 사람이에요.",
+    "en": "Holding a secret too long feels stuffy, so a little air slips out. You mean no harm; you just find it hard to keep things bottled up."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 속을 숨기지 않아서 같이 있으면 분위기가 가볍고 솔직해져요.",
+     "재미로 보는 테스트예요. 입이 무겁고 가벼운 게 옳고 그른 건 아니에요."
+    ],
+    "en": [
+     "The good side: you hide little, so the mood around you stays light and honest.",
+     "Just for fun — a light mouth or a heavy one is not right or wrong."
+    ]
+   }
+  },
+  {
+   "key": "megaphone",
+   "name": {
+    "ko": "확성기형",
+    "en": "The Megaphone"
+   },
+   "line": {
+    "ko": "들은 이야기를 곧바로 나누고 싶어 하는 편이에요. 소식이 빠르고, 말하는 게 곧 즐거움인 사람이에요.",
+    "en": "You want to share what you hear right away. News travels fast through you, and talking is part of the fun."
+   },
+   "more": {
+    "ko": [
+     "좋은 점: 모임에 이야깃거리를 가져와 대화를 살려요.",
+     "재미로 보는 테스트예요. 입이 무겁고 가벼운 게 옳고 그른 건 아니에요."
+    ],
+    "en": [
+     "The good side: you bring stories to the group and keep the conversation alive.",
+     "Just for fun — a light mouth or a heavy one is not right or wrong."
+    ]
+   }
+  }
  ]
 }

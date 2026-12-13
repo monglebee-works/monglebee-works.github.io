@@ -78,3 +78,5 @@
 .test-page .titlerow { display: flex; align-items: center; gap: 12px; }
 .test-page .dogmark { width: 56px; height: 56px; flex: none; image-rendering: pixelated; }
 .test-page .result .dogpic { display: block; width: 112px; height: 112px; margin: 6px 0 8px; image-rendering: pixelated; }
+.test-page .result .hk { margin: 12px 0 0; padding-top: 10px; border-top: 2px dashed var(--tin); font-size: 15px; line-height: 1.5; }
+.test-page .result .hk a { display: inline-flex; align-items: center; min-height: 44px; color: var(--honey); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }

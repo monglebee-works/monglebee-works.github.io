@@ -4394,3 +4394,39 @@ https://monglebee-works.github.io/test/gift-return/og.png
 
 ## friend.aria
 광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)
+
+## test/mouth-weight.og
+https://monglebee-works.github.io/test/mouth-weight/og.png
+
+## test/mouth-weight.title
+내 입은 몇 kg? 테스트 · 몽글비 테스트
+
+## test/mouth-weight.desc
+친구·가족·직장 장면 여덟 개를 고르면 금고형·서랍형·풍선형·확성기형 가운데 비밀 앞의 내 모습이 나와요. 재미로 보는 테스트예요. 가입 없이 무료.
+
+## test/mouth-weight.crumbs
+테스트=/test/, 내 입은 몇 kg?
+
+## test/mouth-weight.eyebrow
+비밀 지키기 테스트 · 8문항
+
+## test/mouth-weight.h1
+내 입은 몇 kg?
+
+## test/mouth-weight.intro
+친구가 털어놓은 이야기, 가족 단톡방, 회사 점심시간. 여덟 장면에서 고르면 비밀 앞의 나를 네 유형 가운데 하나로 짚어 드려요. 네 유형 모두 좋은 점이 있어요.
+
+## test/mouth-weight.funT
+재미로 보는 테스트예요. 입이 무겁고 가벼운 게 옳고 그른 건 아니에요.
+
+## test/mouth-weight.funB
+답은 이 기기 안에서만 계산하고 어디로도 보내지 않아요.
+
+## test/mouth-weight.back
+이전 질문
+
+## test/mouth-weight.hk
+말 못 할 건 손글씨로 혼자 적기 · 한칸 문방구
+
+## play.031
+<span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>원룸 도장 찍기 전 30초 점검표</strong><span class="toy-say">냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 누르고 사진을 붙여 방 여러 개를 나란히 비교해요. 사진은 이 기기 안에만 저장돼요.</span></span>

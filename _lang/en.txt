@@ -4403,3 +4403,42 @@ Previous question
 
 ## common.043
 <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a>
+
+## test/mouth-weight.og
+https://monglebee-works.github.io/en/test/mouth-weight/og.png
+
+## test/mouth-weight.title
+How Heavy Is My Mouth? Test · Monglebee Tests
+
+## test/mouth-weight.desc
+Pick through eight scenes with friends, family and coworkers to see how you handle secrets: vault, drawer, balloon or megaphone. Just for fun. Free, no sign-up.
+
+## test/mouth-weight.crumbs
+Tests=/en/test/, How Heavy Is My Mouth?
+
+## test/mouth-weight.eyebrow
+A secret-keeping test · 8 questions
+
+## test/mouth-weight.h1
+How Heavy Is My Mouth?
+
+## test/mouth-weight.intro
+A friend’s confession, the family group chat, lunch at work. Eight scenes place you in one of four types of secret keeper. Every type has a good side.
+
+## test/mouth-weight.funT
+Just for fun — a light mouth or a heavy one is not right or wrong.
+
+## test/mouth-weight.funB
+Your answers are worked out on this device only and are never sent anywhere.
+
+## test/mouth-weight.back
+Previous question
+
+## test/mouth-weight.hk
+What you can’t say out loud, write it by hand, just for yourself · Hankan
+
+## play.031
+<span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>30-Second Checklist Before You Sign a Studio Lease</strong><span class="toy-say">Tap through the fridge, under-sink cabinet, ground-floor shop and wall/floor, attach photos and compare rooms side by side. Photos stay on this device.</span></span>
+
+## toys.room-check
+30-Second Checklist Before You Sign a Studio Lease

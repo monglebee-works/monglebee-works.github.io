@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+
+
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
+<title>원룸 도장 찍기 전 30초 점검표 · 몽글비 놀이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="놀이터=/play/, 원룸 도장 찍기 전 30초 점검표">
+<!-- 이 쪽 스타일: 색은 사이트 색 변수(site.css :root)만 쓴다. 글씨 크기는 모두 14px 이상. -->
+<style>
+*{box-sizing:border-box}
+.shell{width:min(100%,560px);padding-left:20px;padding-right:20px;display:flex;flex-direction:column}
+.col-a,.col-b{display:contents}
+.top{display:flex;justify-content:flex-end;align-items:center}
+.lang{padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.eyebrow{margin:14px 0 6px;font-size:14px}
+.title{font-size:clamp(26px,7.4vw,36px);line-height:1.2;margin:0}
+.intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:14px 0;box-shadow:4px 4px 0 var(--honey)}
+.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
+button{font-family:var(--font-body)}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.rtab{min-height:44px;padding:8px 14px;background:var(--night-3);color:var(--paper);border:2px solid var(--tin);font:800 15px/1.3 var(--font-body);cursor:pointer}
+.rtab[aria-pressed=true]{background:var(--honey);color:var(--night-2);border-color:var(--honey)}
+.rtab.add{border-style:dashed;background:transparent}
+.rname{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.rname input{flex:1;min-width:0;min-height:48px;padding:8px 12px;font:17px/1.4 var(--font-body);color:var(--night-2);background:var(--paper);border:2px solid var(--night-2);border-radius:4px}
+.rname button{min-height:48px;padding:8px 12px;background:transparent;color:var(--tin);border:2px solid var(--tin);font:700 14px/1.3 var(--font-body);cursor:pointer}
+.step{margin:0 0 14px;padding:14px;background:var(--night-2);border:2px solid var(--night-3);box-shadow:4px 4px 0 var(--night)}
+.step h2{font:800 19px/1.35 var(--font-display);color:var(--paper);margin:0 0 2px}
+.step h2 span{color:var(--honey);font-family:var(--font-pixel);margin-right:8px}
+.step .hint{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--tin)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st button{min-height:48px;padding:8px 4px;background:var(--night);color:var(--paper);border:2px solid var(--tin);font:800 15px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
+.st button[aria-pressed=true]{background:var(--honey);color:var(--night-2);border-color:var(--honey)}
+.st button[data-s="2"][aria-pressed=true]{background:var(--night-3);color:var(--paper);border-style:dashed}
+.st button[data-s="1"][aria-pressed=true]::before{content:"! "}
+.rname input::placeholder,.note-in::placeholder{color:#4D5470;opacity:1}
+.note-in{display:block;width:100%;margin:10px 0 0;min-height:48px;padding:8px 12px;font:16px/1.4 var(--font-body);color:var(--night-2);background:var(--paper);border:2px solid var(--night-2);border-radius:4px}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+.pbtn{min-height:48px;padding:8px 12px;background:var(--night-3);color:var(--paper);border:2px solid var(--tin);font:800 15px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
+.thumb{position:relative;width:72px;height:72px;border:2px solid var(--tin);background:var(--night)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;right:-8px;top:-8px;width:44px;height:44px;padding:0;background:transparent;border:0;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-end}
+.thumb button i{display:block;width:24px;height:24px;background:var(--night-2);color:var(--paper);border:2px solid var(--paper);font:800 14px/20px var(--font-body);font-style:normal;text-align:center}
+.msg{min-height:22px;margin:4px 0;font-size:14px;line-height:1.5;color:var(--honey)}
+.cmp-h{font:800 22px/1.35 var(--font-display);color:var(--paper);margin:22px 0 4px}
+.cmp-s{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--tin)}
+.cmp{overflow-x:auto;border:2px solid var(--night-3);background:var(--night-2);box-shadow:6px 6px 0 var(--honey)}
+.cmp table{border-collapse:collapse;width:100%;min-width:100%}
+.cmp td{min-width:132px}
+.cmp th,.cmp td{border:1px solid var(--night-3);padding:8px;vertical-align:top;text-align:left;font-size:14px;line-height:1.45}
+.cmp thead th{color:var(--honey);font:800 15px/1.35 var(--font-body);min-width:132px;background:var(--night)}
+.cmp tbody th{color:var(--tin);font-weight:700;min-width:84px;background:var(--night)}
+.cmp span.tag{display:inline-block;padding:1px 8px;font:800 14px/1.5 var(--font-body);background:var(--night);border:2px solid var(--paper);color:var(--paper)}
+.cmp span.tag.w{background:var(--honey);border-color:var(--honey);color:var(--night-2)}
+.cmp span.tag.u{background:var(--night);border:2px dashed var(--tin);color:var(--paper)}
+.cmp img{display:block;width:100%;max-width:120px;height:80px;object-fit:cover;margin-top:6px;border:2px solid var(--tin)}
+.cmp .nt{display:block;margin-top:4px;color:var(--paper);overflow-wrap:anywhere}
+.cmp tfoot td{font-weight:800;color:var(--honey);background:var(--night)}
+.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:10px;cursor:pointer;touch-action:manipulation;color:var(--night-2);display:flex;align-items:center;justify-content:center;background:var(--honey);box-shadow:0 3px 0 var(--night-2);width:100%;margin-top:14px}
+.btn-share[hidden]{display:none}
+:is(.btn-share,.rtab,.st button,.pbtn,.rname button,.thumb button):focus-visible,.rname input:focus-visible,.note-in:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.note{font-size:14px;line-height:1.55;color:var(--tin);margin:10px 0 0}
+.saved{min-height:22px;margin:6px 0 0;font-size:14px;color:var(--honey)}
+.tiny{margin-top:18px;text-align:center;font-size:14px}
+.tiny a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1024px){
+ body.toy-wide.toy-page{display:flex;flex-direction:column}
+ body.toy-wide .site-foot{margin-top:auto}
+ body.toy-wide .shell{padding-top:28px;align-items:start}
+ body.toy-wide .col-a,body.toy-wide .col-b{display:flex;flex-direction:column;min-width:0}
+ body.toy-wide.toy-page .shell>.top{grid-column:1/-1;justify-content:flex-end}
+ body.toy-wide .col-a{grid-column:1;grid-row:2}
+ body.toy-wide .col-b{grid-column:2;grid-row:2/4}
+ body.toy-wide .shell>.fun{grid-column:1;grid-row:3;margin:18px 0 0}
+ body.toy-wide .eyebrow{margin-top:0}
+ body.toy-wide .title{font-size:clamp(32px,3.2vw,42px)}
+ body.toy-wide .intro{font-size:17px}
+ body.toy-wide .col-b{position:sticky;top:16px}
+ body.toy-wide .cmp-h{margin-top:0}
+}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/play/toy-share.js"></script>
+<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/room-check/">
+<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/room-check/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/room-check/">
+<meta name="description" content="원룸 도장 찍기 전 30초 점검표 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="원룸 도장 찍기 전 30초 점검표 · 몽글비 놀이터">
+<meta property="og:description" content="원룸 도장 찍기 전 30초 점검표 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta property="og:url" content="https://monglebee-works.github.io/play/room-check/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-room-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-room-check.png">
+</head><body class="toy-page toy-wide">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/play/room-check/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/play/room-check/" hreflang="en" lang="en">English</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">원룸 도장 찍기 전 30초 점검표</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="shell">
+<header class="top"><button class="lang" id="lang" type="button" aria-label="영어로 보기">EN</button></header>
+<div class="col-a">
+<p class="eyebrow" data-ko="방 보러 갈 때 휴대폰으로" data-en="ON A ROOM VIEWING, ON YOUR PHONE">방 보러 갈 때 휴대폰으로</p>
+<h1 class="title" data-ko="원룸 도장 찍기 전 30초 점검표" data-en="30-Second Checklist Before You Sign a Studio Lease">원룸 도장 찍기 전 30초 점검표</h1>
+<p class="intro" data-ko="냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥. 네 곳을 차례로 누르고 사진을 붙여 두면 계약 전에 방 여러 개를 나란히 비교할 수 있어요." data-en="Fridge interior, under-sink cabinet, ground-floor shop, wallpaper and floor. Tap through the four spots and attach photos, then compare several rooms side by side before you sign.">냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥. 네 곳을 차례로 누르고 사진을 붙여 두면 계약 전에 방 여러 개를 나란히 비교할 수 있어요.</p>
+<div class="rooms" id="rooms" role="group" aria-label="방 고르기"></div>
+<div class="rname"><input id="rname" type="text" maxlength="14" autocomplete="off" aria-label="방 이름"><button id="rdel" type="button" data-ko="이 방 지우기" data-en="Delete room">이 방 지우기</button></div>
+<div id="steps"></div>
+<p class="msg" id="msg" role="status"></p>
+</div>
+<div class="col-b">
+<h2 class="cmp-h" data-ko="방 나란히 비교" data-en="Rooms side by side">방 나란히 비교</h2>
+<p class="cmp-s" id="cmps"></p>
+<div class="cmp" id="cmp" tabindex="0" role="region" aria-label="방 나란히 비교"></div>
+<button class="btn-share" id="share" type="button" data-ko="비교 카드 저장·공유" data-en="Save or share my comparison card" hidden>비교 카드 저장·공유</button>
+<p class="saved" id="saved" role="status"></p>
+<p class="note" data-ko="사진과 메모는 이 기기 브라우저 안에만 저장되고 서버로 보내지 않아요. 비교 카드 그림에도 사진은 들어가지 않고 방 이름과 표시만 담겨요." data-en="Photos and notes stay in this browser on your device and are never sent to a server. The share card holds room names and marks only, never photos.">사진과 메모는 이 기기 브라우저 안에만 저장되고 서버로 보내지 않아요. 비교 카드 그림에도 사진은 들어가지 않고 방 이름과 표시만 담겨요.</p>
+</div>
+<div class="fun" role="note"><strong data-ko="내 눈으로 확인하는 메모예요" data-en="A memo for your own eyes">내 눈으로 확인하는 메모예요</strong><span data-ko="집 상태를 진단하거나 보증해 주는 도구가 아니에요. 계약 전 확인할 자리를 잊지 않게 돕는 점검표예요." data-en="This does not diagnose or guarantee a home. It only helps you remember what to look at before you sign.">집 상태를 진단하거나 보증해 주는 도구가 아니에요. 계약 전 확인할 자리를 잊지 않게 돕는 점검표예요.</span></div>
+<footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">몽글비제작소 놀이터</span> · <a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
+<input class="sr" id="fcam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input class="sr" id="fgal" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://blog.naver.com/monglebeeworks">네이버 블로그</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="https://monglebeeworks.wordpress.com">WordPress</a></li>
+          <!-- -->
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+<!--/footer-->
+<script src="/play/toy-card.js"></script>
+<script src="/play/toy.js" defer></script>
+<script>
+// 원룸 점검표: 방(최대 4)마다 네 자리의 상태·메모·사진을 이 기기 localStorage 에만 저장한다. 서버로 보내지 않고 공유 카드에도 사진은 넣지 않는다.
+// shortcut: 사진을 640px JPEG 로 줄여 localStorage 에 넣는다(저장 공간 한도 약 5MB, 넘으면 알림). 사진이 더 많이 필요해지면 IndexedDB 로 옮긴다.
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const en = location.pathname.startsWith('/en/');
+  const KEY = 'monglebee-room-check-v1', MAXR = 4, MAXP = 3, PX = 640;
+  const STEPS = ['fridge', 'sink', 'shop', 'wall'];
+  const T = en ? {
+    title: '30-Second Checklist Before You Sign a Studio Lease', kick: 'ROOM CHECK', roomN: n => `Room ${n}`, add: '+ Add a room', del: 'Delete room',
+    delAsk: 'Delete this room and its photos?',
+    st: ['Looks fine', 'Worth a second look', 'Not checked'], cam: 'Take photo', gal: 'From gallery', rm: 'Remove photo',
+    steps: { fridge: ['Inside the fridge', 'Open it and check the back of the shelves and the rubber seal.', 'Anything to note'],
+      sink: ['Under-sink cabinet', 'Open it. Smell for damp or sewage, look around the pipes for gaps and water marks.', 'Anything to note'],
+      shop: ['Ground-floor shop', 'See what kind of shop is below, and where its trash sits.', 'Type of shop'],
+      wall: ['Wallpaper and floor', 'Press the wallpaper corners and walk the floor. Look for peeling, mold marks, dents.', 'Anything to note'] },
+    short: { fridge: 'Fridge', sink: 'Sink', shop: 'Shop', wall: 'Wall/floor' },
+    cmps0: 'Mark any spot and the rooms line up here.', cmps: (r, w) => `${r} room(s). Worth a second look: ${w} spot(s) in total.`,
+    row: n => `Second looks ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', bad: 'Could not read that photo.',
+    shared: 'Share sheet opened.', closed: 'Share closed.', saved: 'Card saved (check your downloads).', fail: 'Could not save the card.', photo: 'Photo',
+    fun: 'A memo for your own eyes', cardTitle: '30-Second Studio Checklist' }
+  : {
+    title: '원룸 도장 찍기 전 30초 점검표', kick: '방 점검 비교', roomN: n => `방 ${n}`, add: '+ 방 추가', del: '이 방 지우기',
+    delAsk: '이 방과 사진을 지울까요?',
+    st: ['괜찮아요', '걸려요', '못 봤어요'], cam: '사진 찍기', gal: '사진첩에서', rm: '사진 지우기',
+    steps: { fridge: ['냉장고 안쪽', '문을 열고 선반 안쪽과 고무 패킹 둘레를 봐요.', '적어 둘 것'],
+      sink: ['싱크대 하부장', '하부장을 열어 냄새를 맡고, 배관 둘레 틈과 물 샌 자국을 봐요.', '적어 둘 것'],
+      shop: ['1층 가게 업종', '건물 1층에 어떤 가게가 있는지, 쓰레기를 어디에 내놓는지 봐요.', '가게 종류'],
+      wall: ['벽지·바닥', '벽지 모서리를 눌러 보고 바닥을 걸어 봐요. 들뜸·곰팡이 자국·꺼진 곳을 봐요.', '적어 둘 것'] },
+    short: { fridge: '냉장고', sink: '싱크대', shop: '1층 가게', wall: '벽·바닥' },
+    cmps0: '한 곳이라도 표시하면 방이 여기 나란히 놓여요.', cmps: (r, w) => `방 ${r}개. 걸려요로 표시한 곳은 모두 ${w}군데예요.`,
+    row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
+    shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', saved: '카드를 저장했어요(내려받기 폴더 확인).', fail: '카드를 저장하지 못했어요.', photo: '사진',
+    fun: '내 눈으로 확인하는 메모예요', cardTitle: '원룸 30초 점검표' };
+  const blank = n => ({ name: '', items: Object.fromEntries(STEPS.map(k => [k, { s: -1, note: '', ph: [] }])) });
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
+  if (!S || !Array.isArray(S.rooms) || !S.rooms.length) S = { cur: 0, rooms: [blank()] };
+  S.rooms.forEach(r => STEPS.forEach(k => { r.items[k] = r.items[k] || { s: -1, note: '', ph: [] }; }));
+  if (!(S.cur >= 0 && S.cur < S.rooms.length)) S.cur = 0;
+  const msg = t => { $('#msg').textContent = t || ''; };
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { msg(T.full); return false; }
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rname = (r, i) => (r.name || '').trim() || T.roomN(i + 1);
+  const cur = () => S.rooms[S.cur];
+  const warns = r => STEPS.filter(k => r.items[k].s === 1).length;
+  const touched = () => S.rooms.some(r => STEPS.some(k => r.items[k].s >= 0 || r.items[k].ph.length || r.items[k].note));
+
+  function drawRooms() {
+    $('#rooms').innerHTML = S.rooms.map((r, i) => `<button class="rtab" type="button" data-r="${i}" aria-pressed="${i === S.cur}">${esc(rname(r, i))}</button>`).join('')
+      + (S.rooms.length < MAXR ? `<button class="rtab add" type="button" data-add="1">${T.add}</button>` : '');
+    const inp = $('#rname'); if (document.activeElement !== inp) inp.value = cur().name; inp.placeholder = T.roomN(S.cur + 1);
+    $('#rdel').hidden = S.rooms.length < 2; $('#rdel').textContent = T.del;
+  }
+  function drawSteps() {
+    const r = cur();
+    $('#steps').innerHTML = STEPS.map((k, i) => {
+      const it = r.items[k], [h, hint, ph] = T.steps[k];
+      return `<section class="step" data-k="${k}" aria-labelledby="h-${k}"><h2 id="h-${k}"><span>${i + 1}</span>${h}</h2><p class="hint">${hint}</p>
+<div class="st" role="group" aria-labelledby="h-${k}">${T.st.map((t, s) => `<button type="button" data-s="${s}" aria-pressed="${it.s === s}">${t}</button>`).join('')}</div>
+<input class="note-in" type="text" maxlength="40" value="${esc(it.note)}" placeholder="${ph}" aria-label="${h} · ${ph}" data-note="1">
+<div class="photos"><button class="pbtn" type="button" data-cam="1" aria-label="${h} · ${T.cam}">${T.cam}</button><button class="pbtn" type="button" data-gal="1" aria-label="${h} · ${T.gal}">${T.gal}</button>
+${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} ${j + 1}"><button type="button" data-rm="${j}" aria-label="${h} · ${T.rm} ${j + 1}"><i aria-hidden="true">×</i></button></span>`).join('')}</div></section>`;
+    }).join('');
+  }
+  function drawCmp() {
+    const rs = S.rooms, tot = rs.reduce((n, r) => n + warns(r), 0), on = touched();
+    $('#cmps').textContent = on ? T.cmps(rs.length, tot) : T.cmps0;
+    const tag = it => `<span class="tag ${it.s === 1 ? 'w' : it.s === 2 || it.s < 0 ? 'u' : ''}">${it.s < 0 ? '–' : T.st[it.s]}</span>`;
+    $('#cmp').innerHTML = `<table><thead><tr><th scope="col"></th>${rs.map((r, i) => `<th scope="col">${esc(rname(r, i))}</th>`).join('')}</tr></thead><tbody>`
+      + STEPS.map(k => `<tr><th scope="row">${T.short[k]}</th>${rs.map(r => { const it = r.items[k]; return `<td>${tag(it)}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}${it.ph[0] ? `<img src="${it.ph[0]}" alt="${T.short[k]} ${T.photo}">` : ''}</td>`; }).join('')}</tr>`).join('')
+      + `</tbody><tfoot><tr><td></td>${rs.map(r => `<td>${T.row(warns(r))}</td>`).join('')}</tr></tfoot></table>`;
+    $('#share').hidden = !on;
+    if (on) paintCard();
+  }
+  const render = () => { drawRooms(); drawSteps(); drawCmp(); };
+  const redrawLight = () => { drawRooms(); drawCmp(); };
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const rt = t.closest('.rtab'); if (rt) {
+      if (rt.dataset.add) { if (S.rooms.length < MAXR && save()) { S.rooms.push(blank()); S.cur = S.rooms.length - 1; save(); render(); } }
+      else { S.cur = +rt.dataset.r; save(); render(); }
+      return;
+    }
+    if (t.closest('#rdel')) { if (S.rooms.length > 1 && confirm(T.delAsk)) { S.rooms.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); save(); render(); } return; }
+    const sec = t.closest('.step'); if (!sec) return;
+    const it = cur().items[sec.dataset.k];
+    const sb = t.closest('.st button'); if (sb) { const s = +sb.dataset.s; it.s = it.s === s ? -1 : s; save(); [...sec.querySelectorAll('.st button')].forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === it.s)); drawCmp(); return; }
+    const rm = t.closest('[data-rm]'); if (rm) { it.ph.splice(+rm.dataset.rm, 1); save(); drawSteps(); drawCmp(); return; }
+    if (t.closest('[data-cam]') || t.closest('[data-gal]')) {
+      if (it.ph.length >= MAXP) { msg(en ? `Up to ${MAXP} photos per spot.` : `한 곳에 사진은 ${MAXP}장까지예요.`); return; }
+      msg(''); pend = sec.dataset.k; (t.closest('[data-cam]') ? $('#fcam') : $('#fgal')).click();
+    }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'rname') { cur().name = e.target.value; save(); redrawLight(); return; }
+    if (e.target.dataset.note) { cur().items[e.target.closest('.step').dataset.k].note = e.target.value; save(); drawCmp(); }
+  });
+  // 사진: 640px 로 줄인 JPEG 데이터 주소로 바꿔 이 기기에만 저장
+  let pend = null;
+  function shrink(file) {
+    return new Promise((ok, bad) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { const k = Math.min(1, PX / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.7)); };
+      im.onerror = () => { URL.revokeObjectURL(url); bad(); }; im.src = url;
+    });
+  }
+  async function onFile(e) {
+    const f = e.target.files[0]; e.target.value = ''; if (!f || !pend) return;
+    const k = pend, it = cur().items[k];
+    try { it.ph.push(await shrink(f)); } catch { msg(T.bad); return; }
+    if (!save()) { it.ph.pop(); return; }
+    drawSteps(); drawCmp(); const b = document.querySelector(`.step[data-k="${k}"] [data-cam]`); if (b) b.focus();
+  }
+  $('#fcam').addEventListener('change', onFile); $('#fgal').addEventListener('change', onFile);
+
+  // 비교 카드: 방 이름과 표시만 그린다(사진 없음).
+  const dateText = () => { const d = new Date(); return en ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
+  function inner(c, g, o) {
+    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X, rs = o.rooms;
+    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('tin'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, bottom - top - 16);
+    const nameW = 250, cw = (w - 40 - nameW) / 4, x0 = X + 20;
+    c.textAlign = 'center'; c.fillStyle = col('honey'); c.font = body(34);
+    STEPS.forEach((k, i) => c.fillText(T.short[k], x0 + nameW + cw * i + cw / 2, top + 66));
+    const rh = Math.min(120, (bottom - top - 130) / rs.length);
+    rs.forEach((r, i) => {
+      const y = top + 90 + i * rh;
+      c.fillStyle = col('night-3'); c.fillRect(x0, y, w - 40, rh - 10);
+      c.textAlign = 'left'; c.fillStyle = col('paper'); const [s, l] = fit(c, rname(r, S.rooms.indexOf(r)), disp, 40, 26, nameW - 24, 1); c.font = disp(s); c.fillText(l[0], x0 + 14, y + (rh - 10) / 2 + s * 0.35);
+      STEPS.forEach((k, j) => {
+        const it = r.items[k], cx = x0 + nameW + cw * j + cw / 2, cy = y + (rh - 10) / 2;
+        c.textAlign = 'center';
+        if (it.s === 1) { c.fillStyle = col('honey'); c.fillRect(cx - 40, cy - 22, 80, 44); c.fillStyle = col('night-2'); c.font = body(32); c.fillText(T.st[1].length > 6 ? '!' : T.st[1], cx, cy + 11); }
+        else if (it.s === 0) { c.fillStyle = col('paper'); c.font = body(40); c.fillText('○', cx, cy + 14); }
+        else { c.fillStyle = col('tin'); c.font = body(40); c.fillText('–', cx, cy + 14); }
+      });
+    });
+    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(32);
+    c.fillText(en ? '○ fine   ! second look   – not checked' : '○ 괜찮아요   ! 걸려요   – 못 봤어요', 540, bottom - 28);
+    return true;
+  }
+  const cardOpts = () => ({ inner, rooms: S.rooms, en, title: T.cardTitle, kicker: T.kick, value: T.cardTitle, sub: T.fun, url: 'monglebee-works.github.io/play/room-check/', date: dateText() });
+  const canvas = $('#cardCanvas');
+  function paintCard() { return mgCard.ready.then(() => mgCard.draw(canvas, cardOpts())); }
+  $('#share').addEventListener('click', async () => {
+    await paintCard();
+    canvas.toBlob(async blob => {
+      if (!blob) { $('#saved').textContent = T.fail; return; }
+      const r = await mgImage.send(blob, 'monglebee-room-check.png', { share: true });
+      $('#saved').textContent = r === 'shared' ? T.shared : r === 'closed' ? T.closed : r === 'saved' ? T.saved : '';
+    }, 'image/png');
+  });
+  document.documentElement.lang = en ? 'en' : 'ko';
+  $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
+  if (en) document.querySelectorAll('[data-ko]').forEach(el => { const t = el.dataset.en; if (t !== undefined) el.textContent = t; });
+  $('#rname').setAttribute('aria-label', en ? 'Room name' : '방 이름');
+  render();
+})();
+</script>
+</body></html>
