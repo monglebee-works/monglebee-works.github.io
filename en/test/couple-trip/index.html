@@ -238,23 +238,24 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       [["미리 정해 둔 다른 곳으로", "Go to the backup we planned"], ["그 자리에서 같이 새로 찾는다", "Find something new together right there"], ["숙소에서 쉬어도 괜찮다", "Resting at the room is fine too"]],
       ["계획이 틀어졌을 때 어떻게 할지 하나만 정해 두세요. 그때 정하려면 둘 다 기운이 없어요.", "Decide one thing to do if plans fall through. By then neither of you will have the energy to choose."]]
   ];
-  // 맞은 개수 세 갈래(이름은 판정이 아니라 어디서부터 말할지 정도): 8개 이상, 5~7개, 4개 이하
+  // 맞은 개수 네 갈래(이름은 판정이 아니라 어디서부터 말할지 정도): 9~10개, 7~8개, 4~6개, 0~3개
   const BAND = [
-    { min: 8, name: ["말 안 해도 통하는 편", "In sync without saying it"], line: ["생활 습관이 많이 닮았어요. 다른 두세 개만 미리 말하면 돼요.", "Your habits line up a lot. Just talk through the two or three that differ."] },
-    { min: 5, name: ["반쯤 맞는 편", "About half in step"], line: ["닮은 것도 다른 것도 반쯤이에요. 다른 것 가운데 하나만 먼저 정해도 여행이 편해져요.", "Half alike, half different. Settling just one of the differences first makes the trip easier."] },
+    { min: 9, name: ["말 안 해도 통하는 편", "In sync without saying it"], line: ["생활 습관이 거의 닮았어요. 다른 한두 개만 미리 말하면 돼요.", "Your habits are almost the same. Just talk through the one or two that differ."] },
+    { min: 7, name: ["대체로 맞는 편", "Mostly in step"], line: ["닮은 게 더 많아요. 다른 두세 개만 떠나기 전에 맞춰 두면 편해요.", "More alike than not. Settle the two or three differences before you leave."] },
+    { min: 4, name: ["반쯤 맞는 편", "About half in step"], line: ["닮은 것도 다른 것도 반쯤이에요. 다른 것 가운데 하나만 먼저 정해도 여행이 편해져요.", "Half alike, half different. Settling just one of the differences first makes the trip easier."] },
     { min: 0, name: ["미리 말해 두면 좋은 편", "Worth a talk before you go"], line: ["다른 점이 많은 건 나쁜 게 아니에요. 떠나기 전에 서로 알게 됐으니 오히려 다행이에요.", "Lots of differences isn't a bad sign. Finding out before you leave is the lucky part."] }
   ];
   const T = {
     ko: { title: '커플 첫 여행 맞춰보기', kick: '둘이 맞은 개수', no: (i, n) => `${i} / ${n}번 질문`, score: n => `${n} / 10`, talkH: '떠나기 전 먼저 말해 둘 것',
       all: '다 맞았어요. 그래도 돈 나누는 법만은 떠나기 전에 소리 내어 한 번 정해 두세요.', same: '같음', diff: '다름', p1: '첫 사람', p2: '둘째 사람', both: '둘 다', sum: d => `열 문항 같음·다름 보기 (다른 것 ${d}개)`, back: '아래 「링크 복사」로 이 결과를 상대에게 보내면 같은 화면이 열려요.',
       fun: '재미로 보는 테스트예요. 맞은 개수로 사이를 가리지 않아요.',
-      share: n => `우리 둘 첫 여행 맞춰보기, 10개 중 ${n}개 맞았어요.`, kakaoInv: '커플 첫 여행 맞춰보기: 내 답은 끝났어요. 이 링크로 답해 줘요.',
+      share: n => `우리 둘 첫 여행 맞춰보기, 10개 중 ${n}개 맞았어요.`, kakaoInv: '커플 첫 여행 맞춰보기: 내 답은 끝났어요. 이 링크로 답해 줘요.', invCta: '내 답 하러 가기',
       shareInv: '내 답은 끝났어요. 이 링크로 너도 답해 줘. 둘이 몇 개 맞는지 나와요.', copied: '복사했어요. 상대에게 붙여 넣어 보내 주세요.', aria: n => `결과 카드: 10개 중 ${n}개 맞음` },
     en: { title: 'Our First Trip Together: Do We Match?', card: 'Our First Trip: Do We Match?',   // 카드 제목은 두 줄 안에(세 줄이면 기록 칸이 낮아져 글이 겹친다)
       kick: 'ANSWERS THAT MATCHED', no: (i, n) => `Question ${i} of ${n}`, score: n => `${n} / 10`, talkH: 'Talk about this before you go',
       all: 'Every answer matched. Still, say out loud how you will split money before you leave.', same: 'Same', diff: 'Different', p1: 'Person 1', p2: 'Person 2', both: 'Both', sum: d => `See all ten answers side by side (${d} different)`, back: 'Send this result to your partner with “Copy link” below; it opens this same screen.',
       fun: 'Just for fun. The number does not judge your relationship.',
-      share: n => `Our first trip together: we matched ${n} out of 10.`, kakaoInv: 'Our First Trip Together: I’m done. Answer with this link.',
+      share: n => `Our first trip together: we matched ${n} out of 10.`, kakaoInv: 'Our First Trip Together: I’m done. Answer with this link.', invCta: 'Answer now',
       shareInv: 'I’m done with my answers. Answer with this link and see how many we match.', copied: 'Copied. Paste it to your partner.', aria: n => `Result card: ${n} out of 10 matched` }
   }[en ? 'en' : 'ko'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -312,7 +313,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   };
   kb.addEventListener('click', async () => {
     window.mgTrack && mgTrack('kakao_share', { test: mgTest.slug, step: 'invite' });
-    if (!(await mgKakao.share({ blob: new Blob(), name: 'invite.png', title: T.kakaoInv, description: T.title, url: link(), tryUrl: link() }))) devShare();
+    if (!(await mgKakao.share({ blob: new Blob(), name: 'invite.png', title: T.kakaoInv, description: T.title, url: link(), tryUrl: link(), cta: T.invCta }))) devShare();
   });
   $('#linkShare').addEventListener('click', () => { window.mgTrack && mgTrack('result_share', { method: 'device', test: mgTest.slug, step: 'invite' }); devShare(); });
   $('#linkCopy').addEventListener('click', async () => { window.mgTrack && mgTrack('result_share', { method: 'copy', test: mgTest.slug, step: 'invite' }); $('#linkNote').textContent = (await mgTest.copy(link())) ? T.copied : mgTest.TXT.copyFail + link(); });
