@@ -14,7 +14,7 @@
 .test-page .fun span { display: block; font-size: 14px; line-height: 1.55; color: var(--tin); }
 .test-page label.fld { display: block; margin: 0 0 16px; }
 .test-page label.fld > span { display: block; font-size: 14px; color: var(--paper); margin-bottom: 4px; }
-.test-page .in, .test-page select.in, .test-page textarea.in { width: 100%; min-height: 48px; padding: 16px 16px; font: 16px/1.5 var(--font-body); color:var(--ink); background: var(--paper-2); border: 2px solid var(--night-2); border-radius: 4px; }
+.test-page .in, .test-page select.in, .test-page textarea.in { width: 100%; min-height: 48px; padding: 16px 16px; font: 16px/1.5 var(--font-body); color:var(--ink); background: var(--paper-2); border: 2px solid var(--night-2); border-radius: var(--radius); }
 .test-page textarea.in { min-height: 120px; resize: vertical; }
 .test-page .in:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
 .test-page .counter { font-size: 14px; color: var(--tin); margin: -8px 0 16px; text-align: right; }
