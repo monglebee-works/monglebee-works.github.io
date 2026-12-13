@@ -3,9 +3,17 @@
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Y33WY2ESCS");
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS', window.mbInternal ? {traffic_type:'internal'} : {});
 window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("link.coupang.com")>-1){p.partner="coupang";mgTrack("partner_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C">
 <title>Seoul NYE Countdown Guide · Monglebee Playground</title>

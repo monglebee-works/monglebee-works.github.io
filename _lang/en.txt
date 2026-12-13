@@ -1961,7 +1961,7 @@ The Backward Clock
 <a href="/diskone/help/before-recovery/">What to do before recovery when a disk is reported as at risk</a>
 
 ## diskone.ssd-title
-An external SSD to consider after you test your speed
+SSDs to consider after you test your speed (external and internal)
 
 ## diskone.ssd-intro
 If DiskOne shows you need faster storage, these are for reference. They are popular in Coupang's sales rankings (as of 2026-12-09). We have not measured these with DiskOne. The picks were made separately from any test result.
