@@ -28,8 +28,14 @@ html,body{overflow-x:clip}
 .cd-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:8px 0}
 .dday{font:400 clamp(34px,11vw,48px)/1 var(--font-pixel);color:var(--night-2);background:var(--honey);padding:12px 12px 8px;box-shadow:4px 4px 0 var(--pink);white-space:nowrap}
 .dday small{display:block;font:400 14px/1.3 var(--font-body);margin-top:4px}
-.best{margin:0 0 12px;padding:8px 12px;background:var(--paper);color:var(--night-2);font-size:15px;line-height:1.45}
-.best strong{font:800 18px/1.3 var(--font-display)}
+.dday.ny{font:800 20px/1.3 var(--font-body);white-space:normal;max-width:180px}
+.dday.ny span{display:block}
+.cd .dday a{color:var(--night-2);font:400 15px/1 var(--font-body);min-height:44px}
+.best{margin:0 0 16px;padding:8px 12px;background:var(--paper);color:var(--night-2);font-size:15px;line-height:1.45}
+.best strong{font:700 18px/1.35 var(--font-body)}
+.best.stale{background:var(--honey)}
+.best.stale strong{display:block}
+.cd .best a{color:var(--night-2);min-height:44px}
 .best small{display:block;font-size:14px;margin-top:4px}
 .cd a:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 .title{text-wrap:balance;font-size:clamp(24px,6.6vw,34px);line-height:1.2;margin:0;overflow-wrap:break-word;min-width:0}
@@ -38,8 +44,8 @@ html,body{overflow-x:clip}
 .stamp b{font-weight:400;color:var(--paper)}
 .old{font-size:14px;color:var(--night-2);background:var(--honey);padding:8px 12px;margin:0 0 8px}
 .jump{display:flex;gap:12px;margin:0 0 16px}
-.cd .jump a{font:400 15px/1 var(--font-pixel);color:var(--night-2);text-decoration:none;border:2px solid var(--night-2);box-shadow:4px 4px 0 var(--night-2);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
-.jump a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--night-2)}
+.cd .jump a{font:400 15px/1 var(--font-pixel);color:var(--night-2);text-decoration:none;border:2px solid var(--night-2);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
+.jump a:active{transform:translateY(1px)}
 .jump a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 .one{grid-column:1/-1}
 html{scroll-behavior:smooth}
@@ -48,7 +54,7 @@ html{scroll-behavior:smooth}
 
 .v{border:2px solid var(--night-3);background:var(--night-2);padding:8px 12px}
 .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
-.v h2{font:800 18px/1.25 var(--font-display);color:var(--paper);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.v h2{font:700 18px/1.3 var(--font-body);color:var(--paper);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .vh span{font-size:14px;color:var(--tin);white-space:nowrap}
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .cell{color:var(--night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
@@ -57,7 +63,10 @@ html{scroll-behavior:smooth}
 .l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}
 .alt{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--tin)}
 .alt strong{color:var(--honey);font-weight:400}
-.box{margin:16px 0 0;border:2px solid var(--honey);background:var(--night-2);padding:12px 16px;box-shadow:4px 4px 0 var(--pink)}
+.box{margin:16px 0 0;border:2px solid var(--honey);background:var(--night-2);padding:12px 16px}
+.box .prev{margin-top:12px;color:var(--tin)}
+#last,#list{scroll-margin-top:128px}
+@media(max-width:480px){.toy-page .crumbs{display:none}}
 .box h2{font:800 18px/1.3 var(--font-display);color:var(--honey);margin:0 0 8px;text-wrap:balance}
 .box p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--paper)}
 .box p span{color:var(--tin)}
@@ -128,19 +137,21 @@ html{scroll-behavior:smooth}
 <nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">12/31 서울 카운트다운 길잡이</li></ol></div></nav>
 <!--/header-->
 <main id="main" class="shell cd">
-<div class="cd-hero"><p class="dday" id="dday"></p><h1 class="title" data-ko="12/31 서울 카운트다운 길잡이" data-en="Seoul NYE Countdown Guide">12/31 서울 카운트다운 길잡이</h1></div>
+<div class="cd-hero"><div class="dday" id="dday"></div><h1 class="title" data-ko="12/31 서울 카운트다운 길잡이" data-en="Seoul NYE Countdown Guide">12/31 서울 카운트다운 길잡이</h1></div>
 <p class="intro" data-ko="6곳 혼잡과 막차, 한 화면에" data-en="6 spots and last rides, on one screen">6곳 혼잡과 막차, 한 화면에</p>
-<p class="best" id="best" hidden></p>
 <p class="stamp" id="stamp"></p>
-<p class="old" id="old" hidden></p>
-<nav class="jump" aria-label="바로 가기"><a class="l1" href="#list" data-ko="혼잡 6곳" data-en="6 spots">혼잡 6곳</a><a class="l3" href="#last" data-ko="12/31 막차" data-en="Last rides">12/31 막차</a></nav>
+<div class="best" id="best" hidden></div>
+<nav class="jump" aria-label="바로 가기"><a class="l1" href="#list" data-ko="혼잡 6곳" data-en="6 spots">혼잡 6곳</a><a class="l3" href="#last" data-ko="12/31 막차·통제" data-en="Last rides">12/31 막차·통제</a></nav>
 <ol class="list" id="list"><li><noscript><span data-ko="이 화면은 자바스크립트를 켜야 장소별 값이 보여요." data-en="Turn on JavaScript to see each spot.">이 화면은 자바스크립트를 켜야 장소별 값이 보여요.</span></noscript></li></ol>
 
 <section class="box" id="last" aria-labelledby="lastTitle">
-<h2 id="lastTitle" data-ko="12/31 막차" data-en="Last rides on Dec 31">12/31 막차</h2>
+<h2 id="lastTitle" data-ko="12/31 막차와 교통 통제" data-en="Dec 31 last rides and road closures">12/31 막차와 교통 통제</h2>
 <p><span data-ko="지하철 연장은" data-en="Subway extension:">지하철 연장은</span> <b class="wait" data-ko="아직 발표 전" data-en="not announced yet">아직 발표 전</b></p>
-<p data-ko="시내버스 87개 노선은 12/17~31 다음 날 새벽 1시까지 연장돼요(홍대입구·종로2가·명동 등 11곳)." data-en="87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).">시내버스 87개 노선은 12/17~31 다음 날 새벽 1시까지 연장돼요(홍대입구·종로2가·명동 등 11곳).</p>
-<p><a href="https://mediahub.seoul.go.kr/archives/2020321" target="_blank" rel="noopener" data-ko="서울시 발표 보기 (12/10)" data-en="Seoul City notice (Dec 10, Korean)">서울시 발표 보기 (12/10)</a></p>
+<p><span data-ko="보신각 일대 통제·종각역 무정차는" data-en="Bosingak road closures and Jonggak Stn. skip:">보신각 일대 통제·종각역 무정차는</span> <b class="wait" data-ko="아직 발표 전" data-en="not announced yet">아직 발표 전</b></p>
+<p class="prev"><span data-ko="작년 예(2025년 12월 31일)" data-en="Last year, for example (Dec 31, 2025)">작년 예(2025년 12월 31일)</span><br><span data-ko="보신각 일대 오후 6시~다음 날 오전 7시 교통 통제, 종각역 밤 11시~새벽 1시 무정차, 지하철과 행사장 주변 버스는 새벽 2시까지 연장했어요." data-en="Roads around Bosingak closed 6 PM to 7 AM, trains skipped Jonggak Stn. 11 PM to 1 AM, and the subway and nearby buses ran until 2 AM.">보신각 일대 오후 6시~다음 날 오전 7시 교통 통제, 종각역 밤 11시~새벽 1시 무정차, 지하철과 행사장 주변 버스는 새벽 2시까지 연장했어요.</span></p>
+<p><a href="https://mediahub.seoul.go.kr/archives/2016628" target="_blank" rel="noopener" data-ko="작년 서울시 발표 보기 (2025-12-30)" data-en="Last year's Seoul City notice (Korean)">작년 서울시 발표 보기 (2025-12-30)</a></p>
+<p data-ko="올해 시내버스 87개 노선은 12/17~31(일요일·공휴일 빼고) 막차가 늦어져요. 홍대입구·종로2가·명동 등 11개 지점에서 차고지 방면 막차가 다음 날 새벽 1시 무렵까지 와요." data-en="This year, 87 city bus routes run later from Dec 17 to 31 (not on Sundays or holidays): at 11 key points such as Hongdae, Jongno 2-ga and Myeong-dong, the last bus toward its depot comes as late as about 1 AM.">올해 시내버스 87개 노선은 12/17~31(일요일·공휴일 빼고) 막차가 늦어져요. 홍대입구·종로2가·명동 등 11개 지점에서 차고지 방면 막차가 다음 날 새벽 1시 무렵까지 와요.</p>
+<p><a href="https://mediahub.seoul.go.kr/archives/2020321" target="_blank" rel="noopener" data-ko="올해 서울시 발표 보기 (12/10)" data-en="This year's Seoul City notice (Dec 10, Korean)">올해 서울시 발표 보기 (12/10)</a></p>
 </section>
 
 <p class="src"><span data-ko="이 화면은 서울특별시가 공공누리 제1유형으로 개방한 「서울시 실시간 도시데이터」를 이용했어요. 원본은 서울 열린데이터광장에서 무료로 받을 수 있어요. 서울시와 관계없는 몽글비제작소의 비공식 화면이며, 값의 정확성은 보장되지 않아요." data-en="This page uses Seoul Metropolitan Government's “Seoul Real-time City Data”, released under KOGL Type 1 (attribution). The original is free at Seoul Open Data Plaza. Unofficial page by Monglebee Works, not affiliated with Seoul City; values are not guaranteed.">이 화면은 서울특별시가 공공누리 제1유형으로 개방한 「서울시 실시간 도시데이터」를 이용했어요. 원본은 서울 열린데이터광장에서 무료로 받을 수 있어요. 서울시와 관계없는 몽글비제작소의 비공식 화면이며, 값의 정확성은 보장되지 않아요.</span><br><a href="https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do" target="_blank" rel="noopener" data-ko="서울 열린데이터광장 원본" data-en="Seoul Open Data Plaza (source)">서울 열린데이터광장 원본</a></p>
@@ -209,73 +220,91 @@ html{scroll-behavior:smooth}
 <script>
 (() => {
   const en = location.pathname.startsWith('/en/');
-  const NUM = { 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯' }, ro = l => (l === '여유' ? '로' : '으로'), h24 = t => +t.slice(0, 2);
+  // shortcut: 주소 끝 ?now=2026-12-31T21:00:00%2B09:00 으로 시각을 흉내 낸다(시험용). 공개 뒤에도 남지만 화면 값만 바뀐다.
+  const NOW = (() => { const t = Date.parse(new URLSearchParams(location.search).get('now') || ''); return isNaN(t) ? Date.now() : t; })();
+  const KST = ms => { const d = new Date(ms + 9 * 3600e3); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() }; };
+  const NUM = { 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯' }, ro = l => (l === '여유' ? '로' : '으로');
   // 카운트다운 화면이라 「12시」가 자정으로 읽히지 않게 오전·오후를 붙인다(0시는 「밤 12시(자정)」)
-  const hr = t => { const h = h24(t); return h === 0 ? '밤 12시(자정)' : h === 12 ? '낮 12시' : h < 12 ? `오전 ${h}시` : `오후 ${h - 12}시`; };
-  const hrEn = t => { const h = h24(t); return h === 0 ? '12 AM (midnight)' : h === 12 ? '12 PM' : h < 12 ? `${h} AM` : `${h - 12} PM`; };
+  const hrK = (h, mi) => (h === 0 ? '밤 12시(자정)' : h === 12 ? '낮 12시' : h < 12 ? `오전 ${h}시` : `오후 ${h - 12}시`) + (mi ? ` ${mi}분` : '');
+  const hrE = (h, mi) => { const m = mi ? `:${String(mi).padStart(2, '0')}` : ''; return h === 0 ? `12${m} AM (midnight)` : h === 12 ? `12${m} PM` : h < 12 ? `${h}${m} AM` : `${h - 12}${m} PM`; };
+  const hr = t => (en ? hrE : hrK)(+t.slice(0, 2), 0);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const when = ms => { const k = KST(ms); return en ? `${MON[k.m - 1]} ${k.d}, ${hrE(k.h, k.mi)}` : `${k.m}월 ${k.d}일 ${hrK(k.h, k.mi)}`; };
   const T = en
-    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', span: t => `Now through ${hrEn(t)}`, after: t => `${hrEn(t)} forecast`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
-        alt: n => ['Packed. Nearest relaxed spot: ', n], up: (t, l) => `Turns ${l} by ${hrEn(t)}.`, down: (t, l) => `Eases to ${l} by ${hrEn(t)}.`,
-        same: (t, d) => d > 0 ? `About ${d.toLocaleString('en')} more people by ${hrEn(t)}.` : d < 0 ? `About ${(-d).toLocaleString('en')} fewer people by ${hrEn(t)}.` : `About the same crowd by ${hrEn(t)}.`,
-        all: (n, l) => `All ${n} spots are ${l} right now.`, fewest: 'Fewest people: ', tie: n => `Same level as ${n - 1} other spot${n > 2 ? 's' : ''}, so ranked by fewest people.`, none: 'No data from Seoul City for this spot.',
-        base: 'Seoul data as of', got: t => ` (fetched ${t})`, old: h => `This data is ${h} hour${h > 1 ? 's' : ''} old. Crowds may have changed.`, d: n => `D-${n}`, dsub: 'to midnight', today: 'Tonight', over: 'See you next year', best: 'Least crowded now: ', fail: 'Could not load the data.' }
+    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', span: t => `Now through ${hr(t)}`, after: t => `${hr(t)} forecast`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
+        alt: n => ['Packed. Nearest relaxed spot: ', n], up: (t, l) => `Turns ${l} by ${hr(t)}.`, down: (t, l) => `Eases to ${l} by ${hr(t)}.`,
+        same: (t, d) => d > 0 ? `About ${d.toLocaleString('en')} more people by ${hr(t)}.` : d < 0 ? `About ${(-d).toLocaleString('en')} fewer people by ${hr(t)}.` : `About the same crowd by ${hr(t)}.`,
+        all: (n, l) => `All ${n} spots are ${l} right now.`, best: 'Least crowded now: ', several: l => `${l} now: `, basis: 'Ranked by Seoul City crowd level. Head counts depend on how big each area is, so use them only as a hint.',
+        none: 'No data from Seoul City for this spot.', stamp: (a, b) => `Seoul data as of ${a} (fetched ${b})`,
+        stale: w => `The data is old (as of ${w}).`, staleSub: 'Crowds now may be very different. Check Seoul City’s live page.', staleLink: 'Seoul real-time city data', then: 'At that time',
+        d: n => `D-${n}`, dsub: 'to New Year', today: 'Tonight', over: 'See you next year', ny: 'Happy New Year', nyLink: 'See last rides', fail: 'Could not load the data.' }
     : { lv: null, now: '지금', span: t => `지금부터 ${hr(t)}까지`, after: t => `${hr(t)} 예측`, ppl: (a, b) => `${a.toLocaleString('ko')}~${b.toLocaleString('ko')}명`,
         alt: n => ['붐벼요. 가까운 여유 장소: ', n], up: (t, l) => `${hr(t)}엔 ${l}${ro(l)} 바뀌어요.`, down: (t, l) => `${hr(t)}엔 ${l}${ro(l)} 풀려요.`,
         same: (t, d) => d > 0 ? `${hr(t)}엔 사람이 약 ${d.toLocaleString('ko')}명 늘어요.` : d < 0 ? `${hr(t)}엔 사람이 약 ${(-d).toLocaleString('ko')}명 줄어요.` : `${hr(t)}에도 사람 수가 비슷해요.`,
-        all: (n, l) => `지금은 ${NUM[n] || n} 곳 모두 ${l}예요.`, fewest: '사람이 가장 적은 곳: ', tie: n => `같은 단계 ${n}곳 가운데 사람이 가장 적은 곳이에요.`, none: '서울시 자료가 비어 있어요.',
-        base: '서울시 자료', got: t => ` 기준, ${t}에 받음`, old: h => `${h}시간 전 자료예요. 지금은 달라졌을 수 있어요.`, d: n => `D-${n}`, dsub: '새해 타종까지', today: '오늘 밤', over: '내년에 또 만나요', best: '지금 가장 여유로운 곳: ', fail: '자료를 불러오지 못했어요.' };
+        all: (n, l) => `지금은 ${NUM[n] || n} 곳 모두 ${l}예요.`, best: '지금 가장 여유로운 곳: ', several: l => `지금 ${l}인 곳: `, basis: '서울시 혼잡 단계로 줄 세웠어요. 사람 수는 장소 넓이가 달라 참고로만 보세요.',
+        none: '서울시 자료가 비어 있어요.', stamp: (a, b) => `서울시 자료 ${a} 기준 (${b}에 받음)`,
+        stale: w => `자료가 오래됐어요(${w} 기준).`, staleSub: '지금 혼잡은 많이 다를 수 있어요. 서울시 화면에서 확인하세요.', staleLink: '서울시 실시간 도시데이터', then: '그때',
+        d: n => `D-${n}`, dsub: '새해 타종까지', today: '오늘 밤', over: '내년에 또 만나요', ny: '새해 복 많이 받으세요', nyLink: '막차 보기', fail: '자료를 불러오지 못했어요.' };
   const RANK = { '여유': 1, '보통': 2, '약간 붐빔': 3, '붐빔': 4 };
   const lv = s => (T.lv ? T.lv[s] : s) || s;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const link = (href, text) => { const a = el('a', '', text); a.href = href; return a; };
 
-  // 12/31 까지 남은 날(한국 시각 기준)
-  const k = new Date(Date.now() + 9 * 3600e3), y = k.getUTCFullYear();
-  const left = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, k.getUTCMonth(), k.getUTCDate())) / 864e5);
-  const dd = document.getElementById('dday'); dd.textContent = left > 0 ? T.d(left) : left === 0 ? T.today : T.over; if (left >= 0) dd.append(el('small', '', T.dsub));
-
+  // 위 상자: 12/31 까지 남은 날 → 12/31 「오늘 밤」 → 1/1 0~1시 새해 인사와 막차 → 1월 「내년에 또 만나요」
+  const k = KST(NOW), dd = document.getElementById('dday');
+  if (k.m === 1 && k.d === 1 && k.h < 1) { dd.classList.add('ny'); dd.append(el('span', '', T.ny), link('#last', T.nyLink)); }
+  else if (k.m === 1) dd.textContent = T.over;
+  else {
+    const left = Math.round((Date.UTC(k.y, 11, 31) - Date.UTC(k.y, k.m - 1, k.d)) / 864e5);
+    dd.textContent = left > 0 ? T.d(left) : T.today; dd.append(el('small', '', T.dsub));
+  }
 
   const cell = (label, d) => { const c = el('div', 'cell l' + (d ? RANK[d.lvl] || 0 : 0)); c.append(el('small', '', label), el('b', '', d ? lv(d.lvl) : '-')); return c; };
   fetch('/play/countdown/data.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
     const list = document.getElementById('list'); list.textContent = '';
-    let base = '';
-    // 지금 단계가 낮은 순, 같으면 사람이 적은 순
-    const key = v => v.now ? [RANK[v.now.lvl] || 9, v.now.max] : [99, 0];
-    const vs = data.venues.slice().sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1]; });
+    const got = Date.parse(data.fetched), first = data.venues.find(v => v.now);
+    const seoul = first ? Date.parse(first.now.time.replace(' ', 'T') + ':00+09:00') : got;
+    document.getElementById('stamp').textContent = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
+    // 오래된 자료: 평소 2시간, 12/31 오후 6시부터는 30분이 지나면 「지금」 문구와 추천을 끈다
+    const limit = NOW >= Date.parse('2026-12-31T18:00:00+09:00') ? 30 * 60e3 : 2 * 3600e3, stale = NOW - got > limit;
+    // 서울시 혼잡 단계 순(같으면 원래 순서). 사람 수는 넓이가 달라 줄 세우는 데 쓰지 않는다
+    const vs = data.venues.map((v, i) => [v, i]).sort((a, b) => ((a[0].now ? RANK[a[0].now.lvl] || 9 : 99) - (b[0].now ? RANK[b[0].now.lvl] || 9 : 99)) || a[1] - b[1]).map(x => x[0]);
+    const live = vs.filter(v => v.now), allSame = live.length > 1 && live.every(v => v.now.lvl === live[0].now.lvl);
     const note = n => {
-      const f2 = n.fc.find(f => f.h === 2), r0 = RANK[n.lvl];
-      const ch = n.fc.find(f => RANK[f.lvl] !== r0);
+      const f2 = n.fc.find(f => f.h === 2), r0 = RANK[n.lvl], ch = n.fc.find(f => RANK[f.lvl] !== r0);
       if (ch) return (RANK[ch.lvl] > r0 ? T.up : T.down)(ch.t, lv(ch.lvl));
       return f2 ? T.same(f2.t, f2.max - n.max) : '';
     };
     vs.forEach(v => {
       const li = el('li', 'v'), hd = el('div', 'vh'), n = v.now;
       hd.append(el('h2', '', en ? v.en : v.ko));
-      if (n) { base = n.time; hd.append(el('span', '', T.ppl(n.min, n.max))); }
+      if (n) hd.append(el('span', '', T.ppl(n.min, n.max)));
       li.append(hd);
-      if (n) {
-        const cells = el('div', 'cells');
-        const fs = [1, 2].map(i => n.fc.find(f => f.h === i));
-        if (fs.every(f => f && f.lvl === n.lvl)) { const c = cell(T.span(fs[1].t), n); c.classList.add('one'); cells.append(c); }
+      if (!n) { li.append(el('p', 'alt', T.none)); list.append(li); return; }
+      const cells = el('div', 'cells'), fs = [1, 2].map(i => n.fc.find(f => f.h === i)), flat = fs.every(f => f && f.lvl === n.lvl);
+      if (stale) { const c = cell(T.then, n); c.classList.add('one'); cells.append(c); }
+      else if (!(flat && allSame)) {   // 모두 같은 단계면 위 띠가 이미 말했으니 칸 없이 변화만
+        if (flat) { const c = cell(T.span(fs[1].t), n); c.classList.add('one'); cells.append(c); }
         else cells.append(cell(T.now, n), ...fs.map(f => cell(f ? T.after(f.t) : '-', f)));
-        li.append(cells);
+      }
+      if (cells.children.length) li.append(cells);
+      if (!stale) {
         const p = el('p', 'alt');
         if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko); p.append(a, el('strong', '', b)); } else p.textContent = note(n);
         li.append(p);
-      } else li.append(el('p', 'alt', T.none));
+      }
       list.append(li);
     });
-    const live = vs.filter(v => v.now), top = live[0];
-    if (top) {
-      const b = document.getElementById('best'), same = live.filter(v => v.now.lvl === top.now.lvl).length;
-      if (same === live.length && live.length > 1) b.append(T.all(live.length, lv(top.now.lvl)), el('br'), T.fewest, el('strong', '', en ? top.en : top.ko));
-      else { b.append(T.best, el('strong', '', en ? top.en : top.ko)); if (same > 1) b.append(el('small', '', T.tie(same))); }
-      b.hidden = false;
+    const b = document.getElementById('best');
+    if (stale) { b.classList.add('stale'); b.append(el('strong', '', T.stale(when(seoul))), el('small', '', T.staleSub + ' '), link('https://data.seoul.go.kr/SeoulRtd/', T.staleLink)); }
+    else if (live.length) {
+      const lowest = live.filter(v => v.now.lvl === live[0].now.lvl), name = v => (en ? v.en : v.ko);
+      if (allSame) b.append(el('strong', '', T.all(live.length, lv(live[0].now.lvl))));
+      else if (lowest.length === 1) b.append(T.best, el('strong', '', name(lowest[0])));
+      else b.append(T.several(lv(live[0].now.lvl)), el('strong', '', lowest.map(name).join(', ')));
+      b.append(el('small', '', T.basis));
     }
-    const st = document.getElementById('stamp'), got = new Date(data.fetched);
-    const hm = d => d.toLocaleString(en ? 'en' : 'ko', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
-    st.append(T.base + ' ', el('b', '', base ? hm(new Date(base.replace(' ', 'T') + ':00+09:00')) : '-'), T.got(hm(got).split(' ').pop()));
-    const hours = Math.floor((Date.now() - got) / 3600e3);
-    if (hours >= 1) { const o = document.getElementById('old'); o.textContent = T.old(hours); o.hidden = false; }
+    b.hidden = !b.childNodes.length;
   }).catch(() => { document.getElementById('list').textContent = T.fail; });
 })();
 </script>

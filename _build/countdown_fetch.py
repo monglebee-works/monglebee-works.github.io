@@ -9,7 +9,7 @@ import datetime, json, pathlib, subprocess, sys, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "play/countdown/data.json"
 API = "http://openapi.seoul.go.kr:8088/{key}/json/citydata_ppltn/1/5/{area}"
-EN = {"보신각": "Bosingak Bell", "인사동": "Insadong", "익선동": "Ikseon-dong", "광화문광장": "Gwanghwamun Square",
+EN = {"보신각": "Bosingak Pavilion", "인사동": "Insadong", "익선동": "Ikseon-dong", "광화문광장": "Gwanghwamun Square",
       "광화문·덕수궁": "Gwanghwamun & Deoksugung", "서촌": "Seochon", "북촌한옥마을": "Bukchon Hanok Village",
       "명동 관광특구": "Myeong-dong", "남산공원": "Namsan Park", "DDP(동대문디자인플라자)": "DDP",
       "홍대 관광특구": "Hongdae", "연남동": "Yeonnam-dong", "합정역": "Hapjeong Stn.", "망원한강공원": "Mangwon Hangang Park",
