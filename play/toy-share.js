@@ -9,16 +9,18 @@
   if (!slug) return;
   const ORIGIN = 'https://monglebee-works.github.io';
   const TXT = {
-    ko: { copy: '링크 복사', save: '이미지 저장', dev: '다른 곳에 공유', saveHint: '저장한 그림을 인스타 스토리에 올려 봐요.', invite: '친구에게 보내기', again: '다시 하기', others: '다른 장난감',
+    ko: { copy: '링크 복사', save: '이미지 저장', dev: '다른 곳에 공유', more: '다른 곳에', devS: '다른 앱으로', saveHint: '저장한 그림을 인스타 스토리에 올려 봐요.', invite: '친구에게 보내기', again: '다시 하기', others: '다른 장난감',
       copied: '복사했어요. 붙여 넣어서 보내 보세요.', copyFail: '복사가 안 돼요. 주소를 직접 골라 복사해 주세요: ', saved: '카드를 저장했어요(내려받기 폴더 확인).', shared: '공유창을 열었어요.', closed: '공유를 닫았어요.',
       ask: '너는 어때?', inv: n => `${n} 해 볼래? 설치 없이 바로 눌러 볼 수 있어.` },
-    en: { copy: 'Copy link', save: 'Save image', dev: 'Share elsewhere', saveHint: 'Save the picture and post it to your Instagram story.', invite: 'Send to a friend', again: 'Try again', others: 'Other toys',
+    en: { copy: 'Copy link', save: 'Save image', dev: 'Share elsewhere', more: 'Somewhere else', devS: 'Other apps', saveHint: 'Save the picture and post it to your Instagram story.', invite: 'Send to a friend', again: 'Try again', others: 'Other toys',
       copied: 'Copied. Paste it to send.', copyFail: 'Could not copy. Please copy this link by hand: ', saved: 'Card saved (check your downloads).', shared: 'Share sheet opened.', closed: 'Share closed.',
       ask: 'What about you?', inv: n => `Want to try “${n}”? No install, just press.` }
   };
   // 「다시 하기」가 누를 단추(없거나 눌러도 새 결과가 안 나오는 장난감은 null: 맨 위로만 올라간다)
   const AGAIN = { 'agree-button': '#again', 'backward-clock': '#press', 'coffee-left': '#again', coin: '#toss', 'earth-scroll': '#again', 'handwriting-fortune': '#clear', 'handwriting-card': '#clear', hold: '#go', 'late-snack': '#go',
     'life-receipt': '#again', 'look-busy': '#go', once: null, 'room-check': null, praise: '#go', 'resolution-expiry': '#again', 'sigh-meter': '#again', 'silly-award': '#again', 'slowest-loading': '#go', thumb: null, useless: '#press', words: '#go' };
+  // 큰 단추 둘(카카오톡 공유·이미지 저장)만 두고 나머지(기기 공유·링크 복사)는 「다른 곳에」 한 칸 안에 접는 장난감(12/13 결심 유통기한부터)
+  const SIMPLE = ['resolution-expiry'];
   const $ = s => document.querySelector(s);
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ko');
   const pre = () => (lang() === 'en' ? '/en' : '');
@@ -56,7 +58,15 @@
 .mgshare .mgs-note{font-size:14px;line-height:1.5;color:var(--honey);margin:8px 0 0;min-height:21px}
 .mgshare .mgs-h{font:800 20px/1.35 var(--font-display);color:var(--paper);margin:22px 0 10px}
 .mgshare .mgs-others{display:grid;grid-template-columns:1fr;gap:12px}
-.mgshare .toy{padding:14px;text-align:left}`;
+.mgshare .toy{padding:14px;text-align:left}
+.mgshare .mgs-big{min-height:52px;margin:0 0 10px;background:var(--paper);color:var(--night-2);border-color:var(--paper);font-size:17px;box-shadow:0 4px 0 var(--night)}
+.mgshare .mgs-more{margin:0 0 10px}
+.mgshare .mgs-more summary{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--tin);font:700 15px/1.3 var(--font-body);cursor:pointer;list-style:none;touch-action:manipulation}
+.mgshare .mgs-more summary::-webkit-details-marker{display:none}
+.mgshare .mgs-more summary::after{content:"▾";margin-left:6px}
+.mgshare .mgs-more[open] summary::after{content:"▴"}
+.mgshare .mgs-more summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.mgshare .mgs-more .mg-mini{margin:8px 0 0}`;
 
   function mount() {
     const share = $('#share'); if (!share) return;
@@ -71,12 +81,13 @@
     const rt = oth || box;
     const note = box.querySelector('.mgs-note'), q = a => box.querySelector(`[data-a="${a}"]`);
     function labels() {
-      const T = TXT[lang()]; q('copy').textContent = T.copy; q('save').textContent = T.save; box.querySelector('.mgs-hint').textContent = T.saveHint;
-      q('dev').textContent = T.dev; q('again').textContent = T.again; rt.querySelector('.mgs-h').textContent = T.others;
+      const T = TXT[lang()], hint = box.querySelector('.mgs-hint'), more = box.querySelector('.mgs-more summary'); q('copy').textContent = T.copy; q('save').textContent = T.save;
+      if (hint) hint.textContent = T.saveHint; if (more) more.textContent = T.more; if (q('again')) q('again').textContent = T.again;
+      q('dev').textContent = more ? T.devS : T.dev; rt.querySelector('.mgs-h').textContent = T.others;
       const list = window.MG_TOYS || [], i = list.findIndex(t => t.slug === slug), L = lang();
       const pick = [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].filter(t => t.slug !== slug).slice(0, 3);
       rt.querySelector('.mgs-others').innerHTML = pick.map(t => `<a class="toy" href="${pre()}/play/${t.slug}/?rec=${slug}" style="--c: var(--${t.color})"><span class="toy-icon"><img class="px" src="/img/px/play-${t.slug}.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>${esc(t.name[L])}</strong><span class="toy-say">${esc(t.desc[L])}</span></span></a>`).join('');
-      q('again').hidden = AGAIN[slug] === null;
+      if (q('again')) q('again').hidden = AGAIN[slug] === null;
     }
     function sync() {   // 기존 공유 단추가 보이고 쓸 수 있을 때만 줄을 보인다
       const on = !share.disabled && !share.hidden && !share.classList.contains('hide') && !!info;
@@ -94,7 +105,13 @@
       note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
     };
     const kb = mgKakao.button(); kb.style.marginBottom = '10px'; box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
-    const ch = mgKakao.channel({ toy: slug }); kb.after(ch); ch.after(mgKakao.mini([q('dev'), q('copy'), q('save')]));
+    const ch = mgKakao.channel({ toy: slug });
+    if (SIMPLE.includes(slug)) {   // 카카오톡 · 이미지 저장(큰 단추) · 「다른 곳에」(펼치면 기기 공유·링크 복사) · 채널 한 줄
+      const more = document.createElement('details'); more.className = 'mgs-more'; more.innerHTML = '<summary></summary>';
+      more.append(mgKakao.mini([q('dev'), q('copy')]));
+      q('save').classList.add('mgs-big'); kb.after(q('save')); q('save').after(more); more.after(ch);
+      box.querySelector('.mgs-hint').remove(); q('again').remove(); labels();
+    } else { kb.after(ch); ch.after(mgKakao.mini([q('dev'), q('copy'), q('save')])); }
     if (window.mgKakaoNote) { const kn = document.createElement('p'); kn.className = 'mgs-kn'; kn.textContent = window.mgKakaoNote[lang()]; kb.after(kn); }   // 쪽이 알림 글을 정하면 카카오 단추 바로 아래 한 줄   // 그 아래 작은 줄: 다른 곳에 공유 · 링크 복사 · 이미지 저장
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{toy:slug});
@@ -107,7 +124,7 @@
     share.style.display = 'none';
     q('copy').addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',toy:slug}); const T = TXT[lang()], url = resultUrl(); note.textContent = (await copy(url)) ? T.copied : T.copyFail + url; });
     q('save').addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'save',toy:slug}); out(false); });
-    q('again').addEventListener('click', () => {
+    if (q('again')) q('again').addEventListener('click', () => {
       note.textContent = ''; const b = AGAIN[slug] && $(AGAIN[slug]); if (b && !b.disabled) b.click();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

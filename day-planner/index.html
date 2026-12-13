@@ -9,14 +9,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하루 한 장 | 몽글비제작소</title>
-<meta name="description" content="펜으로 쓰는 하루 한 장 계획표, 홈 화면 위젯까지.">
+<title>하루 한 장 | 펜으로 쓰는 하루 계획표 앱·아이패드 플래너 | 몽글비제작소</title>
+<meta name="description" content="펜으로 쓰는 하루 계획표 앱 「하루 한 장」. 아이폰과 아이패드 플래너로 오늘 계획을 손글씨로 쓰고, 쓴 그대로 홈 화면 위젯에서 봐요. 무료.">
 <link rel="canonical" href="https://monglebee-works.github.io/day-planner/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="하루 한 장 | 몽글비제작소">
-<meta property="og:description" content="펜으로 쓰는 하루 한 장 계획표, 홈 화면 위젯까지.">
+<meta property="og:title" content="하루 한 장 | 펜으로 쓰는 하루 계획표 앱·아이패드 플래너 | 몽글비제작소">
+<meta property="og:description" content="펜으로 쓰는 하루 계획표 앱 「하루 한 장」. 아이폰과 아이패드 플래너로 오늘 계획을 손글씨로 쓰고, 쓴 그대로 홈 화면 위젯에서 봐요. 무료.">
 <meta property="og:url" content="https://monglebee-works.github.io/day-planner/">
 <meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
+<style>.shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/day-planner/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/day-planner/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/day-planner/">
@@ -46,7 +47,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <li><a href="/notice/" data-sec="notice">소식</a></li>
   <li><a href="/story/" data-sec="story">이야기</a></li>
   <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/day-planner/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/day-planner/" hreflang="en" lang="en">English</a></li></ul></details>
@@ -60,7 +61,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <li><a href="/notice/" data-sec="notice">소식</a></li>
   <li><a href="/story/" data-sec="story">이야기</a></li>
   <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
 </ul></nav>
     </details>
@@ -73,15 +74,41 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <section class="page-head app-head on-night" aria-labelledby="t">
   <div class="container">
     <div>
-      <div class="facts"><span class="tag honey new" data-released="2026-12-10">새로 나옴</span><span class="tag sky">아이폰</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div>
+      <div class="facts"><span class="tag sky">아이폰</span><span class="tag sky">아이패드</span><span class="tag pink">무료</span></div>
       <h1 id="t" style="margin-top: var(--s4)">하루 한 장</h1>
       <p class="en-name">Day on One Page</p>
-      <p class="lead">펜으로 쓰는 하루 한 장 계획표, 홈 화면 위젯까지.</p>
-      <p class="only">아이폰·아이패드 전용</p>
+      <p class="lead">펜으로 쓰는 하루 계획표 앱. 아이패드 플래너로도, 아이폰에서도 쓴 그대로 홈 화면 위젯에 보여요.</p>
       <div class="actions"><a class="btn" href="https://apps.apple.com/kr/app/id6845081324">앱스토어에서 받기</a><a class="btn line" href="/apps/">앱 전체 보기</a></div>
-      
+      <p class="note rate">써 보셨다면 별점 하나 부탁해요. <a href="https://apps.apple.com/app/id6845081324?action=write-review">앱스토어에 후기 쓰기</a></p>
     </div>
-    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" loading="lazy" alt="하루 한 장 오늘의 장 화면"></figure>
+    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" alt="하루 한 장 오늘의 장 화면"></figure>
+  </div>
+</section>
+
+<section class="band accent-sky" aria-labelledby="f">
+  <div class="container">
+    <div class="band-head"><h2 id="f">이런 걸 해요</h2></div>
+    <ul class="feats">
+      <li><h3>펜으로 쓰기</h3><p>시간이 세로로 적힌 줄 위에 펜으로 계획을 쓰고, 체크칸과 별을 찍고, 형광펜으로 표시하세요. 애플 펜슬과 손가락 모두 돼요.</p></li>
+      <li><h3>하루 한 장 넘기기</h3><p>날짜마다 한 장씩 저장되고, 모아 보기에서 지난 날을 바로 열어요.</p></li>
+      <li><h3>홈 화면 위젯</h3><p>작은 위젯, 중간 위젯에 오늘 장이 그림 그대로 나와요. 지금 시각 줄은 노랗게 표시돼요.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band cream-2" aria-labelledby="s">
+  <div class="container">
+    <div class="band-head"><h2 id="s">앱 화면</h2><p>앱스토어에 올린 화면 그대로예요. 옆으로 넘겨 보세요.</p></div>
+    <div class="shots phone" tabindex="0" aria-label="아이폰 화면 모음">
+      <figure><img src="/img/day-planner/iphone-1.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 오늘의 장"><figcaption>아이폰 · 오늘의 장</figcaption></figure>
+      <figure><img src="/img/day-planner/iphone-2.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 홈 화면 위젯"><figcaption>아이폰 · 홈 화면 위젯</figcaption></figure>
+      <figure><img src="/img/day-planner/iphone-3.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 지난 날 모아 보기"><figcaption>아이폰 · 지난 날 모아 보기</figcaption></figure>
+      <figure><img src="/img/day-planner/iphone-4.jpg" width="506" height="1100" loading="lazy" alt="아이폰 · 처음 열었을 때"><figcaption>아이폰 · 처음 열었을 때</figcaption></figure>
+    </div>
+    <div class="shots pad" tabindex="0" aria-label="아이패드 화면 모음">
+      <figure><img src="/img/day-planner/ipad-1.jpg" width="900" height="1200" loading="lazy" alt="아이패드 · 오늘의 장"><figcaption>아이패드 · 오늘의 장</figcaption></figure>
+      <figure><img src="/img/day-planner/ipad-2.jpg" width="900" height="1200" loading="lazy" alt="아이패드 · 처음 열었을 때"><figcaption>아이패드 · 처음 열었을 때</figcaption></figure>
+    </div>
   </div>
 </section>
 </main>
@@ -101,6 +128,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
           <li><a href="/diskone/">디스크원</a></li>
           <li><a href="/hankan/">한칸 문방구</a></li>
           <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
         </ul>
       </div>
       <div>

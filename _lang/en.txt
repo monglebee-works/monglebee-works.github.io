@@ -1932,7 +1932,7 @@ Playground
 
 
 ## play.020
-<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>New Year Resolution Expiry Calculator</strong><span class="toy-say">Type a resolution and get a milk-carton style expiry label. Just a joke.</span></span>
+<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>New Year Resolution Expiry Calculator</strong><span class="toy-say">Type a New Year’s goal and get a milk-carton use-by label. Just a joke.</span></span>
 
 ## toys.useless
 The World’s Most Useless App
@@ -2647,7 +2647,7 @@ TESTS AND TRANSLATORS
 Tests and translators, just for fun
 
 ## test/index.lead
-Everything runs on this device and nothing is sent to a server. No sign-up, no ads, and every result becomes a card you can send to a friend.
+No sign-up, and it all runs on this device. Every result becomes a card you can send to a friend.
 
 ## test/index.alt
 Monglebee tests and translators banner
@@ -4445,3 +4445,132 @@ Can’t say it out loud? Measure the sigh instead · Playground
 
 ## toys.room-check
 30-Second Checklist Before You Sign a Studio Lease
+
+## seo.resolution-expiry.title
+New Year Resolution Ideas
+
+## seo.resolution-expiry.desc
+Write a New Year’s goal or resolution and get a milk-carton use-by date for it. A free joke toy, with New Year resolution ideas to tap.
+
+## seo.late-snack.title
+How to Stop Late-Night Snacking
+
+## seo.late-snack.desc
+How to stop late-night snacking? Hold out with a timer. A free late-night snack timer that turns the time you lasted into a chicken card.
+
+## seo.silly-award.title
+Funny Award Maker
+
+## seo.silly-award.desc
+Type a name and get a certificate with a funny award title. A free funny award certificate maker; save it as a picture and send it.
+
+## seo.useless.title
+Most Useless Website
+
+## seo.useless.desc
+The most useless website, for when you are bored. Press the button and see what happens.
+
+## seo.hold.title
+Focus Test
+
+## seo.hold.desc
+How long can you go without touching your phone? A free, just-for-fun focus test and phone addiction test (not a diagnosis).
+
+## seo.backward-clock.title
+Backward Clock
+
+## seo.backward-clock.desc
+A backward clock: the numbers and hands run in reverse, but the time is still right.
+
+## test/index.season
+Happy New Year: make a big-letter New Year greeting picture and send it to your group chat.
+
+## day-planner.title
+Day on One Page | Handwritten Daily Planner App for iPad and iPhone | Monglebee Works
+
+## day-planner.desc
+Day on One Page is a handwritten daily planner app. Use it as an iPad planner or on iPhone: write today's plan by hand and see it on your Home Screen widget. Free.
+
+## day-planner.name
+Day on One Page
+
+## day-planner.lead
+A daily planner app you write in with a pen. As an iPad planner or on iPhone, your page shows up on the Home Screen widget just as you wrote it.
+
+## day-planner.store
+https://apps.apple.com/app/id6845081324
+
+## day-planner.get
+Get it on the App Store
+
+## day-planner.rate
+Tried it? A star rating would mean a lot. <a href="https://apps.apple.com/app/id6845081324?action=write-review">Write a review on the App Store</a>
+
+## day-planner.alt
+Day on One Page today screen
+
+## day-planner.feat-h
+What it does
+
+## day-planner.f1
+Write with a pen
+
+## day-planner.f1p
+Write your plan with a pen on an hour-by-hour grid, stamp checkboxes and stars, and highlight what matters. Works with Apple Pencil or your finger.
+
+## day-planner.f2
+Flip one page a day
+
+## day-planner.f2p
+One page is saved per date; open any past day from the overview.
+
+## day-planner.f3
+Home Screen widget
+
+## day-planner.f3p
+Small and medium widgets show today's page exactly as drawn, with the current hour highlighted.
+
+## day-planner.shots-h
+Screens
+
+## day-planner.shots-p
+The same screens as on the App Store. Swipe sideways.
+
+## day-planner.phone
+iPhone screens
+
+## day-planner.pad
+iPad screens
+
+## day-planner.img
+/img/day-planner/
+
+## day-planner.imgsuf
+-en.jpg
+
+## day-planner.s1
+iPhone · Today's page
+
+## day-planner.s2
+iPhone · Home Screen widget
+
+## day-planner.s3
+iPhone · Past days
+
+## day-planner.s4
+iPhone · First open
+
+## day-planner.p1
+iPad · Today's page
+
+## day-planner.p2
+iPad · First open
+
+## common.043
+<a href="/day-planner/">Day on One Page</a>
+
+## common.044
+<a href="/spacethief/">Space Thief</a>
+
+## common.045
+<a href="/sticker-maker/">Sticker Maker</a>

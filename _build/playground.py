@@ -1,7 +1,7 @@
 """홈 맨 위 「오늘의 놀이터」 칸. build.py 가 _src/index.html 의 <!--#playground--> 자리에 끼운다.
 - 장난감 목록·이름·한 줄·그림은 하드코딩하지 않는다: 원본은 _src/play/index.html(목록·색·순서)과 _lang 의 play.NNN(카드 글).
 - 공개일은 _src/play-dates.json (없으면 git 에 처음 올라간 날). 「새로 나옴」 기준은 newmark.py.
-- 처음 보이는 SHOW 개: 공개일 최신순(자바스크립트가 꺼져도 이 고정 SHOW 개가 보인다). JS 는 들어올 때마다 전체를 섞어 SHOW 개를 보인다(새 장난감이 있으면 한 칸은 새 것).
+- 「지금 해 볼 만한 것」 세 칸은 TOP(방문 상위, 주 1회 손으로 바꿈) 순서. 맨 위 큰 칸은 SEASON 기간엔 철 맞춤 장난감, 지나면 FEATURE 테스트.
 """
 import datetime, json, pathlib, re, subprocess
 import newmark
@@ -10,7 +10,11 @@ import apps as appdata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOW_TEST = True  # /test/ 목록 쪽이 생기면 True 로 바꾸고 build.py 를 다시 돌린다: 위쪽 메뉴·휴대폰 아래 줄·홈 세 칸의 「테스트」가 같이 켜진다
 YOUTUBE = "https://www.youtube.com/channel/UClo0oDogUTN2ZOQ6G0OOVEg"  # 유튜브 채널 주소(한 곳)
-SHOW = 6  # 「지금 많이 하는 것」 띠에 보이는 카드 수(휴대폰은 CSS가 앞 4개만)
+# 「지금 해 볼 만한 것」 세 칸 = 방문 상위 순서. 주 1회 몽몽이 반응표(애널리틱스 방문 순) 보고 이 한 줄만 바꾼다. 앞에서 SHOW 개가 보인다.
+TOP = ["resolution-expiry", "late-snack", "backward-clock", "silly-award"]  # 반응표 12/13: 결심 5·야식 4·거꾸로 시계 3·상장 3
+SHOW = 3
+# 철 맞춤 맨 위 큰 칸: (장난감, 이 날 0시부터 원래 대표 칸으로). 그동안 세 칸에서는 이 장난감을 빼고 다음 것을 보인다. 날짜가 지나면 쪽 안 스크립트가 저절로 바꾼다.
+SEASON = ("resolution-expiry", "2027-01-01")
 MINI = 3  # 놀이터 바로가기 칸에 보이는 오늘의 놀이터 수
 TOY = re.compile(r'<a class="toy[^"]*" href="/play/([\w-]+)/" style="--c: ([^"]+)">\s*\{\{(play\.\d+)\}\}')
 
@@ -52,42 +56,70 @@ def door(cls, title, one, href, btn, n, d, extra=""):
 FEATURE = "ai-letter"  # 홈 맨 위 대표로 올릴 테스트(슬러그 한 곳). 이름·한 줄은 _src/test/tests.json 에서 읽는다.
 
 
-def feature(d):
+def feature(d, after=""):
     """홈 맨 위 대표 칸: 이름 · 한 줄 소개 · 바로 해 보기 단추(가짜 인기 표현 없음)."""
     f = ROOT / "_src/test/tests.json"
     t = next((x for x in json.loads(f.read_text()) if x["slug"] == FEATURE and x.get("live")), None) if f.exists() else None
     if not t:
         return ""
     lang = "en" if d["_lang.locale"].startswith("en") else "ko"
-    return (f'<div class="pg-feature"><span class="pf-icon"><img class="px" src="/img/px/test-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
+    hide = f' data-after="{after}" hidden' if after else ""
+    return (f'<div class="pg-feature"{hide}><span class="pf-icon"><img class="px" src="/img/px/test-{t["slug"]}.svg" width="16" height="16" alt=""></span>'
             f'<div class="pf-body"><h2>{t["name"][lang]}</h2><p>{t["desc"][lang]}</p></div>'
             f'<a class="btn" href="/test/{t["slug"]}/">{d["home.feat.btn"]}</a></div>')
 
 
+def season_feature(d, rows):
+    """철 맞춤 큰 칸(장난감). data-until 날짜가 지나면 SEASON_JS 가 숨기고 원래 대표 칸(data-after)을 보인다."""
+    slug, until = SEASON
+    body = next((r[4] for r in rows if r[2] == slug), None)
+    if not body:
+        return ""
+    name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)
+    say = re.search(r'class="toy-say">(.*?)</span>', body, re.S).group(1)
+    return (f'<div class="pg-feature" data-until="{until}"><span class="pf-icon"><img class="px" src="/img/px/play-{slug}.svg" width="16" height="16" alt=""></span>'
+            f'<div class="pf-body"><h2>{name}</h2><p>{say}</p></div>'
+            f'<a class="btn" href="/play/{slug}/">{d["home.feat.btn"]}</a></div>')
+
+
+# data-until="YYYY-MM-DD" 는 그날 0시(이 기기 시각)부터 숨기고, data-after 는 그때부터 보인다(처음엔 hidden). 홈·놀이터 목록이 같이 쓴다.
+SEASON_JS = ("(function(){var n=new Date();function on(v){var p=v.split('-');return n>=new Date(+p[0],p[1]-1,+p[2])}"
+             "document.querySelectorAll('[data-until]').forEach(function(e){if(on(e.dataset.until))e.hidden=true});"
+             "document.querySelectorAll('[data-after]').forEach(function(e){if(on(e.dataset.after))e.hidden=false})})();")
+
+
 def section(d, today):
     rows = toys(d)
-    order = sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)  # 최신 공개 먼저, 같은 날은 목록 뒤쪽(나중에 추가)이 먼저
-    # 제목 「지금 해 볼 만한 것」은 실제 집계가 아니라 섞은 것이라서다. 고트카운터 집계가 생기면 home.052 를 「지금 많이 하는 것」으로 바꾸고 order 를 집계 순으로 바꾼다.
-    # 나중에 /test/ 목록이 생기면 같은 모양의 카드를 rows 에 더해 섞는다(newmark.badge 와 같은 표시를 쓴다).
+    by = {r[2]: r for r in rows}
+    order = sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)  # 놀이터 바로가기 칸: 최신 공개 먼저
     fresh = newmark.newest([r[0] for r in order], today)
+    fresh_slugs = {order[i][2] for i in fresh}
     cards, mini = [], []
-    for i, (rel, _, slug, color, body) in enumerate(order):
-        b = newmark.badge(rel, d["apps.032"], today) if i in fresh else ""
+    # 세 칸: TOP 순서. 철 맞춤 큰 칸에 올라간 장난감은 그동안 숨기고(data-after) TOP 다음 것이 채운다(data-until). 날짜가 지나면 쪽 안 스크립트가 바꾼다.
+    top = [by[t] for t in TOP if t in by]
+    season = any(r[2] == SEASON[0] for r in top[:SHOW])
+    items = [(r, f' data-after="{SEASON[1]}" hidden' if r[2] == SEASON[0] else "") for r in top[:SHOW]]
+    if season and len(top) > SHOW:
+        items.append((top[SHOW], f' data-until="{SEASON[1]}"'))
+    for (rel, _, slug, color, body), attr in items:
+        b = newmark.badge(rel, d["apps.032"], today) if slug in fresh_slugs else ""
         body = body.replace('<span class="toy-body">', f'<span class="toy-body">{b}', 1) if b else body
-        cards.append(f'<li{"" if i < SHOW else " hidden"}><a class="toy" href="/play/{slug}/" style="--c: {color}">{body}</a></li>')
+        cards.append(f'<li{attr}><a class="toy" href="/play/{slug}/" style="--c: {color}">{body}</a></li>')
+    for i, (rel, _, slug, color, body) in enumerate(order):
         name = re.search(r"<strong>(.*?)</strong>", body, re.S).group(1)
         icon = re.search(r'<img [^>]*src="([^"]+)"', body).group(1)
         mini.append(f'<li{"" if i < MINI else " hidden"}><a href="/play/{slug}/"><img class="px" src="{icon}" width="16" height="16" alt="">{name}</a></li>')
-    js = ("(function(){function mix(g,n,pri){if(!g)return;var l=[].slice.call(g.children),i,j,t;"
+    js = ("(function(){function mix(g,n){if(!g)return;var l=[].slice.call(g.children),i,j,t;"
           "for(i=l.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[j];l[j]=t}"
-          "if(pri)for(i=0;i<l.length;i++)if(l[i].querySelector('.tag.new')){l.unshift(l.splice(i,1)[0]);break}"
           "l.forEach(function(x,k){x.hidden=k>=n;g.appendChild(x)})}"
-          f"mix(document.querySelector('.pg-grid'),{SHOW},1);mix(document.querySelector('.pg-mini'),{MINI},0)}})();{newmark.JS}")
+          f"mix(document.querySelector('.pg-mini'),{MINI})}})();{SEASON_JS}{newmark.JS}")
+    big = season_feature(d, rows)
+    big += feature(d, SEASON[1] if big else "")
     doors = (door("d-apps", d["home.057"], d["home.058"], "/apps/", d["home.059"], count_apps(), d)
              + door("d-play", d["home.060"], d["home.061"], "/play/", d["home.054"], len(rows), d, f'<ul class="pg-mini">{"".join(mini)}</ul>')
              + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
-            f'{feature(d)}<p class="pg-intro">{d["home.055"]}</p>'
+            f'{big}<p class="pg-intro">{d["home.055"]}</p>'
             f'<p class="pg-shorts"><a href="/play/">{d["home.066"]}</a><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a><a class="yt wp" href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener"><span>{d["home.069"]}</span></a></p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>'

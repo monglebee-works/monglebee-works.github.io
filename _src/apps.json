@@ -145,6 +145,7 @@
   },
   {
    "slug": "day-planner",
+   "page": "/day-planner/",
    "status": "out",
    "free": true,
    "released": "2026-12-10",

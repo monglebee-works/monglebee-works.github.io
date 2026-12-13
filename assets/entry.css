@@ -1,0 +1,21 @@
+/* 놀이터 들어오는 길(12/13): 홈 「지금 해 볼 만한 것」 세 칸, 철 맞춤 큰 칸, 놀이터·테스트 목록 그림 카드.
+   공통 site.css 는 다른 작업과 겹치지 않게 그대로 두고 이 파일만 홈·/play/·/test/ 에서 읽는다. */
+.pg-feature[hidden], [data-until][hidden] { display: none; }
+.pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .pg-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 목록 카드: 위에 결과 카드 그림 크게, 아래 제목 한 줄 + 설명 한 줄 */
+.toy-shelf .toy { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: var(--s3); align-items: start; }
+.toy-shelf .toy-og { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; background: var(--night-2); border: 2px solid var(--night-2); }
+.toy-shelf .toy-og + .toy-icon { display: none; }
+.toy-shelf .toy-body { gap: var(--s1); padding-inline: var(--s1); }
+.toy-shelf .toy-grid .toy strong { font-size: var(--text-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toy-shelf .toy-grid .toy-say { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.toy-shelf .toy-big { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s5); padding: var(--s4); align-items: center; }
+.toy-shelf .toy-big + .toy-big { margin-top: var(--s5); }
+.toy-shelf .toy-big.season + .toy-big { box-shadow: 4px 4px 0 var(--c); background: var(--night); border-color: var(--night-3); }
+@media (max-width: 599px) {
+  .toy-shelf .toy-big { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: var(--s3); }
+  .toy-shelf .toy-big strong { font-size: 1.375rem; }
+  .toy-shelf .toy-big .toy-say { font-size: var(--text-md); }
+}

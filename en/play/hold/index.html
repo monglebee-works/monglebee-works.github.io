@@ -6,7 +6,7 @@ window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$=".dmg"]');if(a)mgTrack("diskone_download",{version:a.getAttribute("href").split("/").pop()});});</script>
 
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C"><title>Phone-Free Challenge · Monglebee Playground</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#22305C"><title>Phone-Free Challenge · Focus Test · Monglebee Playground</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
@@ -68,12 +68,12 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/hold/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/hold/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/hold/">
-<meta name="description" content="Phone-Free Challenge - a toy from the Monglebee Works Playground. No install, just press.">
+<meta name="description" content="How long can you go without touching your phone? A free, just-for-fun focus test and phone addiction test (not a diagnosis).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Phone-Free Challenge · Monglebee Playground">
-<meta property="og:description" content="Phone-Free Challenge - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:title" content="Phone-Free Challenge · Focus Test · Monglebee Playground">
+<meta property="og:description" content="How long can you go without touching your phone? A free, just-for-fun focus test and phone addiction test (not a diagnosis).">
 <meta property="og:url" content="https://monglebee-works.github.io/en/play/hold/">
 <meta property="og:image" content="https://monglebee-works.github.io/img/og/play-hold-en.png">
 <meta property="og:image:width" content="1200">
@@ -94,7 +94,7 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
   <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a></li>
+  <li><a href="/en/day-planner/">Day on One Page</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/hold/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/hold/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
@@ -108,7 +108,7 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
   <li><a href="/en/notice/" data-sec="notice">News</a></li>
   <li><a href="/en/story/" data-sec="story">Story</a></li>
   <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a></li>
+  <li><a href="/en/day-planner/">Day on One Page</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
 </ul></nav>
     </details>
@@ -119,7 +119,7 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
 <!--/header-->
 <main id="main" class="shell">
 <header class="top"><a href="/en/" style="color:inherit;text-decoration:none"><span class="brand" data-ko="몽글비제작소 · 쓸모없는 것까지 제대로" data-en="Monglebee Works · Even the useless things, made properly">Monglebee Works · Even the useless things, made properly</span></a><button class="lang" id="lang" aria-label="언어 바꾸기">EN</button></header>
-<div class="eyebrow" id="eyebrow">세상에서 가장 쓸모없는 앱</div><h1 class="title" id="title">폰 안 만지고 버티기</h1><p class="intro" id="desc">시작 버튼을 누르고 화면에서 손을 떼어 보세요.</p>
+<div class="eyebrow" id="eyebrow">세상에서 가장 쓸모없는 앱</div><h1 class="title" id="title">폰 안 만지고 버티기</h1><p class="intro" id="desc">시작 버튼을 누르고 화면에서 손을 떼어 보세요. 재미로 하는 집중력 테스트·폰중독 테스트예요(진단 아님).</p>
 <section class="panel"><p class="panel-kicker" data-ko="손을 떼고 버틴 시간" data-en="Time you stayed hands-off">Time you stayed hands-off</p><div class="timer" id="timer">00:00:00</div><div class="ticks" id="ticks" aria-hidden="true"></div><div class="sub" id="status" role="status" data-ko="시작을 누른 뒤 휴대폰을 내려놓아요." data-en="Tap start, then put your phone down.">Tap start, then put your phone down.</div><div class="sub" id="best" data-ko="최고 기록" data-en="Best"></div></section>
 <div class="actions"><button id="go" data-ko="버티기 시작" data-en="Start challenge">Start challenge</button><button id="share" class="secondary hide" data-ko="기록 카드 만들기" data-en="Make record card">Make record card</button></div>
 <p class="note" data-ko="화면을 터치하거나 다른 탭으로 이동하거나 기기를 움직이면 기록이 끝나요. 화면 꺼짐 방지는 지원되는 곳에서만 켜져요." data-en="Touching the screen, switching tabs, or moving the phone ends the timer. Screen wake lock is used where supported.">Touching the screen, switching tabs, or moving the phone ends the timer. Screen wake lock is used where supported.</p>
@@ -141,6 +141,9 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
           <li><a href="/en/diskone/">DiskOne</a></li>
           <li><a href="/en/hankan/">Hankan</a></li>
           <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
+          <li><a href="/en/day-planner/">Day on One Page</a></li>
+          <li><a href="/en/spacethief/">Space Thief</a></li>
+          <li><a href="/en/sticker-maker/">Sticker Maker</a></li>
         </ul>
       </div>
       <div>
@@ -188,7 +191,7 @@ body.toy-page .panel{position:relative;background:var(--night-2);border:10px sol
 <script src="/play/toy-card.js"></script>
 <script src="/play/toy.js" defer></script>
 <script>
-const translations={title:"폰 안 만지고 버티기",desc:"시작 버튼을 누르고 화면에서 손을 떼어 보세요.",enTitle:"Phone-Free Challenge",enDesc:"Put your phone down and see how long you last."};let english=false;document.querySelector('#lang').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'ko';document.querySelector('#title').textContent=english?translations.enTitle:translations.title;document.querySelector('#desc').textContent=english?translations.enDesc:translations.desc;document.querySelector('#lang').textContent=english?'한글':'EN';document.querySelector('#eyebrow').textContent=english?"The world's most useless app":'세상에서 가장 쓸모없는 앱';document.querySelectorAll('[data-ko][data-en]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ko);document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));document.querySelector('#go').textContent=active?(english?'In progress':'진행 중'):(started?(english?'Start again':'다시 시작'):(english?'Start challenge':'버티기 시작'));if(active)document.querySelector('#status').textContent=english?'Great. Now put your phone down.':'좋아요. 이제 휴대폰을 내려놓아요.';else if(started){document.querySelector('#status').textContent=(english?'Session ended · ':'기록 종료 · ')+fmt(finished);if(window.mgCard)drawCard()}};
+const translations={title:"폰 안 만지고 버티기",desc:"시작 버튼을 누르고 화면에서 손을 떼어 보세요. 재미로 하는 집중력 테스트·폰중독 테스트예요(진단 아님).",enTitle:"Phone-Free Challenge",enDesc:"Put your phone down and see how long you last. A just-for-fun focus test and phone addiction test, not a diagnosis."};let english=false;document.querySelector('#lang').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'ko';document.querySelector('#title').textContent=english?translations.enTitle:translations.title;document.querySelector('#desc').textContent=english?translations.enDesc:translations.desc;document.querySelector('#lang').textContent=english?'한글':'EN';document.querySelector('#eyebrow').textContent=english?"The world's most useless app":'세상에서 가장 쓸모없는 앱';document.querySelectorAll('[data-ko][data-en]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ko);document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));document.querySelector('#go').textContent=active?(english?'In progress':'진행 중'):(started?(english?'Start again':'다시 시작'):(english?'Start challenge':'버티기 시작'));if(active)document.querySelector('#status').textContent=english?'Great. Now put your phone down.':'좋아요. 이제 휴대폰을 내려놓아요.';else if(started){document.querySelector('#status').textContent=(english?'Session ended · ':'기록 종료 · ')+fmt(finished);if(window.mgCard)drawCard()}};
 let started=0,active=false,finished=0,wake=null,tick;const bestKey='play-hold-best';function elapsed(){return active?Math.floor((Date.now()-started)/1000):finished}function fmt(n){return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')}const tickEl=document.querySelector('#ticks');tickEl.innerHTML='<i></i>'.repeat(60);function paint(){document.querySelector('#timer').textContent=fmt(elapsed());tickEl.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<elapsed()%60))}function stop(){if(!active)return;let n=elapsed(),b=Number(localStorage.getItem(bestKey)||0);active=false;clearInterval(tick);finished=n;if(n>b)localStorage.setItem(bestKey,n);document.querySelector('#status').textContent=(english?'Session ended · ':'기록 종료 · ')+fmt(n);document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Math.max(n,b));document.querySelector('#go').textContent=english?'Start again':'다시 시작';document.querySelector('#share').classList.remove('hide');paint();wake?.release?.();wake=null;if(window.mgCard)drawCard()}async function start(){started=Date.now();finished=0;active=true;document.querySelector('#status').textContent=english?'Great. Now put your phone down.':'좋아요. 이제 휴대폰을 내려놓아요.';document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));document.querySelector('#share').classList.add('hide');document.querySelector('#go').textContent=english?'In progress':'진행 중';tick=setInterval(paint,250);if('wakeLock'in navigator){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){try{if(await DeviceMotionEvent.requestPermission()==='granted')window.addEventListener('devicemotion',motion)}catch(e){}}else window.addEventListener('devicemotion',motion)}function motion(e){let a=e.accelerationIncludingGravity;if(active&&a&&Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0)>18)stop()}document.querySelector('#go').onclick=()=>{if(!active)start()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});document.addEventListener('pointerdown',e=>{if(active)stop()},{capture:true});document.querySelector('#best').textContent=(english?'Best · ':'최고 기록 · ')+fmt(Number(localStorage.getItem(bestKey)||0));/* 기록 카드 안쪽: 하늘색 몸통·꿀색 윗단추의 초시계. 시간·눈금은 화면과 같은 값(o.value, o.secs)을 쓴다. */
 function stopwatch(c,g,o){const{X,R,top,bottom,col,fit,pix,body}=g,w=R-X,h=bottom-top,lx=X+28,lw=w-56,ly=top+28,lh=h-56;
 c.fillStyle=col('pink');c.fillRect(X+12,top+12,w,h);c.fillStyle=col('honey');[X+70,R-160].forEach(x=>{c.fillRect(x,top-26,90,28);c.strokeStyle=col('night-2');c.lineWidth=4;c.strokeRect(x,top-26,90,28)});

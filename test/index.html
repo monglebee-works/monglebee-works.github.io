@@ -28,6 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/entry.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/">
@@ -46,7 +47,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <li><a href="/notice/" data-sec="notice">소식</a></li>
   <li><a href="/story/" data-sec="story">이야기</a></li>
   <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/test/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/test/" hreflang="en" lang="en">English</a></li></ul></details>
@@ -60,7 +61,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <li><a href="/notice/" data-sec="notice">소식</a></li>
   <li><a href="/story/" data-sec="story">이야기</a></li>
   <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><details class="menu-sub"><summary>블로그</summary><div><a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">네이버 블로그</a><a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">WordPress</a></div></details></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
   <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
 </ul></nav>
     </details>
@@ -75,7 +76,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <div>
       <p class="kicker">테스트·번역기</p>
       <h1 id="t">재미로 해 보는 테스트와 번역기</h1>
-      <p class="lead">서버로 보내지 않고 이 기기 안에서만 돌아가요. 가입도 광고도 없고, 결과는 카드 그림으로 친구에게 보낼 수 있어요.</p>
+      <p class="lead">가입 없이, 이 기기 안에서만 돌아가요. 결과는 카드 그림으로 친구에게 보낼 수 있어요.</p>
       <div class="actions"><a class="btn" href="/test/gungham/">첫 테스트 해 보기</a></div>
     </div>
     <figure class="screen">
@@ -88,17 +89,18 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <section class="toy-shelf" aria-labelledby="toys-t">
   <div class="container">
     <h2 id="toys-t" class="visually-hidden">테스트·번역기 목록</h2>
+    <a data-until="2027-01-01" class="toy toy-big season" href="/test/morning-card/" style="--c: var(--honey)"><img class="toy-og" src="/test/morning-card/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-morning-card.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>아침 인사 카드 만들기</strong><span class="toy-say">새해 복 많이 받으세요. 큰 글씨 새해 인사 그림을 만들어 단톡방에 보내요.</span></span></a>
     <div class="toy-grid">
-      <a class="toy" href="/test/ai-letter/" style="--c: var(--sky)"><span class="toy-icon"><img class="px" src="/img/px/test-ai-letter.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>AI만 읽는 비밀 편지</strong><span class="toy-say">한글 편지를 사람 눈에는 알아보기 힘든 글로 바꿔요. 받은 친구가 AI에 붙여 넣어 보세요.</span></span></a>
-      <a class="toy" href="/test/gungham/" style="--c: var(--pink)"><span class="toy-icon"><img class="px" src="/img/px/test-gungham.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>우리 둘 문방구 궁합</strong><span class="toy-say">이름 두 개를 넣으면 문방구 물건 짝과 궁합 %, 한 줄 풀이가 나와요. 같은 두 이름은 늘 같은 결과예요.</span></span></a>
-      <a class="toy" href="/test/stationery-type/" style="--c: var(--honey)"><span class="toy-icon"><img class="px" src="/img/px/test-stationery-type.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>나는 어떤 문방구 물건</strong><span class="toy-say">열 가지 질문으로 나와 닮은 문방구 물건 8종 가운데 하나와, 잘 맞는·안 맞는 물건이 나와요.</span></span></a>
-      <a class="toy" href="/test/pangyo/" style="--c: var(--sky)"><span class="toy-icon"><img class="px" src="/img/px/test-pangyo.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>판교어 번역기</strong><span class="toy-say">평범한 말을 「얼라인·싱크·애자일」 섞인 판교 말투로 바꿔 줘요. AI 없이 사전과 말끝 규칙으로만요.</span></span></a>
-      <a class="toy" href="/test/generation/" style="--c: var(--mint)"><span class="toy-icon"><img class="px" src="/img/px/test-generation.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>세대 번역기</strong><span class="toy-say">한 문장을 MZ어·급식체·어르신 카톡체 세 말투로 한 번에 바꿔 줘요.</span></span></a>
-      <a class="toy" href="/test/morning-card/" style="--c: var(--honey)"><span class="toy-icon"><img class="px" src="/img/px/test-morning-card.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>아침 인사 카드 만들기</strong><span class="toy-say">꽃 테두리와 글귀를 고르면 날짜가 든 큰 글씨 아침 인사 그림이 나와요. 단톡방에 바로 보내세요.</span></span></a>
-      <a class="toy" href="/test/wrong-keys/" style="--c: var(--mint)"><span class="toy-icon"><img class="px" src="/img/px/test-wrong-keys.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>한영키 깜빡 편지</strong><span class="toy-say">한영키를 깜빡하고 친 글처럼 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요.</span></span></a>
-      <a class="toy" href="/test/dog-type/" style="--c: var(--honey)"><span class="toy-icon"><img class="px" src="/img/px/test-dog-type.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>우리 강아지 성격 5유형</strong><span class="toy-say">열 가지 일상 질문으로 강아지 성격 5유형 가운데 가까운 쪽을 봐요. 재미용이고 행동 진단은 아니에요.</span></span></a>
-      <a class="toy" href="/test/gift-return/" style="--c: var(--pink)"><span class="toy-icon"><img class="px" src="/img/px/test-gift-return.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>선물, 받은 만큼만 돌려줘도 될까?</strong><span class="toy-say">크리스마스 선물 장면 여덟 개로 네 가지 유형 가운데 가까운 쪽을 봐요. 재미용이에요.</span></span></a>
-      <a class="toy" href="/test/mouth-weight/" style="--c: var(--honey)"><span class="toy-icon"><img class="px" src="/img/px/test-mouth-weight.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>내 입은 몇 kg?</strong><span class="toy-say">친구·가족·직장 장면 여덟 개로 비밀 앞의 나를 금고형·서랍형·풍선형·확성기형 중에서 봐요. 재미용이에요.</span></span></a>
+      <a class="toy" href="/test/ai-letter/" style="--c: var(--sky)"><img class="toy-og" src="/test/ai-letter/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-ai-letter.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>AI만 읽는 비밀 편지</strong><span class="toy-say">한글 편지를 사람 눈에는 알아보기 힘든 글로 바꿔요. 받은 친구가 AI에 붙여 넣어 보세요.</span></span></a>
+      <a class="toy" href="/test/gungham/" style="--c: var(--pink)"><img class="toy-og" src="/test/gungham/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-gungham.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>우리 둘 문방구 궁합</strong><span class="toy-say">이름 두 개를 넣으면 문방구 물건 짝과 궁합 %, 한 줄 풀이가 나와요. 같은 두 이름은 늘 같은 결과예요.</span></span></a>
+      <a class="toy" href="/test/stationery-type/" style="--c: var(--honey)"><img class="toy-og" src="/test/stationery-type/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-stationery-type.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>나는 어떤 문방구 물건</strong><span class="toy-say">열 가지 질문으로 나와 닮은 문방구 물건 8종 가운데 하나와, 잘 맞는·안 맞는 물건이 나와요.</span></span></a>
+      <a class="toy" href="/test/pangyo/" style="--c: var(--sky)"><img class="toy-og" src="/test/pangyo/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-pangyo.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>판교어 번역기</strong><span class="toy-say">평범한 말을 「얼라인·싱크·애자일」 섞인 판교 말투로 바꿔 줘요. AI 없이 사전과 말끝 규칙으로만요.</span></span></a>
+      <a class="toy" href="/test/generation/" style="--c: var(--mint)"><img class="toy-og" src="/test/generation/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-generation.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>세대 번역기</strong><span class="toy-say">한 문장을 MZ어·급식체·어르신 카톡체 세 말투로 한 번에 바꿔 줘요.</span></span></a>
+      <a class="toy" href="/test/morning-card/" style="--c: var(--honey)"><img class="toy-og" src="/test/morning-card/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-morning-card.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>아침 인사 카드 만들기</strong><span class="toy-say">꽃 테두리와 글귀를 고르면 날짜가 든 큰 글씨 아침 인사 그림이 나와요. 단톡방에 바로 보내세요.</span></span></a>
+      <a class="toy" href="/test/wrong-keys/" style="--c: var(--mint)"><img class="toy-og" src="/test/wrong-keys/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-wrong-keys.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>한영키 깜빡 편지</strong><span class="toy-say">한영키를 깜빡하고 친 글처럼 바꿔요. 사람인 네가 먼저 풀어 보고, 못 풀면 AI에게 물어봐요.</span></span></a>
+      <a class="toy" href="/test/dog-type/" style="--c: var(--honey)"><img class="toy-og" src="/test/dog-type/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-dog-type.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>우리 강아지 성격 5유형</strong><span class="toy-say">열 가지 일상 질문으로 강아지 성격 5유형 가운데 가까운 쪽을 봐요. 재미용이고 행동 진단은 아니에요.</span></span></a>
+      <a class="toy" href="/test/gift-return/" style="--c: var(--pink)"><img class="toy-og" src="/test/gift-return/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-gift-return.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>선물, 받은 만큼만 돌려줘도 될까?</strong><span class="toy-say">크리스마스 선물 장면 여덟 개로 네 가지 유형 가운데 가까운 쪽을 봐요. 재미용이에요.</span></span></a>
+      <a class="toy" href="/test/mouth-weight/" style="--c: var(--honey)"><img class="toy-og" src="/test/mouth-weight/og.png" width="1200" height="630" loading="lazy" alt=""><span class="toy-icon"><img class="px" src="/img/px/test-mouth-weight.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>내 입은 몇 kg?</strong><span class="toy-say">친구·가족·직장 장면 여덟 개로 비밀 앞의 나를 금고형·서랍형·풍선형·확성기형 중에서 봐요. 재미용이에요.</span></span></a>
     </div>
   </div>
 </section>
@@ -119,6 +121,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
           <li><a href="/diskone/">디스크원</a></li>
           <li><a href="/hankan/">한칸 문방구</a></li>
           <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
         </ul>
       </div>
       <div>
@@ -163,5 +168,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   </div>
 </footer>
 <!--/footer-->
+<script>(function(){var n=new Date();function on(v){var p=v.split('-');return n>=new Date(+p[0],p[1]-1,+p[2])}document.querySelectorAll('[data-until]').forEach(function(e){if(on(e.dataset.until))e.hidden=true});document.querySelectorAll('[data-after]').forEach(function(e){if(on(e.dataset.after))e.hidden=false})})();</script>
 </body>
 </html>

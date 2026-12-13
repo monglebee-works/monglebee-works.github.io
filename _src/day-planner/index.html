@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{day-planner.title}}</title>
+<meta name="description" content="{{day-planner.desc}}">
+<link rel="canonical" href="https://monglebee-works.github.io/day-planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{day-planner.title}}">
+<meta property="og:description" content="{{day-planner.desc}}">
+<meta property="og:url" content="https://monglebee-works.github.io/day-planner/">
+<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="apps">
+<meta name="mg-crumbs" content="{{common.003}}=/apps/, {{day-planner.name}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>.shots.phone { grid-auto-columns: minmax(220px, 30%); } .shots.pad { grid-auto-columns: minmax(280px, 46%); margin-top: var(--s6); } @media (max-width: 599px) { .shots.phone { grid-auto-columns: 78%; } .shots.pad { grid-auto-columns: 88%; } } .rate { margin-top: var(--s3); }</style>
+</head>
+<body>
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head app-head on-night" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <div class="facts"><span class="tag sky">{{apps.036}}</span><span class="tag sky">{{apps.037}}</span><span class="tag pink">{{apps.033}}</span></div>
+      <h1 id="t" style="margin-top: var(--s4)">{{day-planner.name}}</h1>
+      <!--ko-only--><p class="en-name">Day on One Page</p><!--/ko-only-->
+      <p class="lead">{{day-planner.lead}}</p>
+      <div class="actions"><a class="btn" href="{{day-planner.store}}">{{day-planner.get}}</a><a class="btn line" href="/apps/">{{apps.047}}</a></div>
+      <p class="note rate">{{day-planner.rate}}</p>
+    </div>
+    <figure class="screen app-shot app-pic-big"><img src="/img/day-planner-1.jpg" width="1200" height="750" alt="{{day-planner.alt}}"></figure>
+  </div>
+</section>
+
+<section class="band accent-sky" aria-labelledby="f">
+  <div class="container">
+    <div class="band-head"><h2 id="f">{{day-planner.feat-h}}</h2></div>
+    <ul class="feats">
+      <li><h3>{{day-planner.f1}}</h3><p>{{day-planner.f1p}}</p></li>
+      <li><h3>{{day-planner.f2}}</h3><p>{{day-planner.f2p}}</p></li>
+      <li><h3>{{day-planner.f3}}</h3><p>{{day-planner.f3p}}</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band cream-2" aria-labelledby="s">
+  <div class="container">
+    <div class="band-head"><h2 id="s">{{day-planner.shots-h}}</h2><p>{{day-planner.shots-p}}</p></div>
+    <div class="shots phone" tabindex="0" aria-label="{{day-planner.phone}}">
+      <figure><img src="{{day-planner.img}}iphone-1{{day-planner.imgsuf}}" width="506" height="1100" loading="lazy" alt="{{day-planner.s1}}"><figcaption>{{day-planner.s1}}</figcaption></figure>
+      <figure><img src="{{day-planner.img}}iphone-2{{day-planner.imgsuf}}" width="506" height="1100" loading="lazy" alt="{{day-planner.s2}}"><figcaption>{{day-planner.s2}}</figcaption></figure>
+      <figure><img src="{{day-planner.img}}iphone-3{{day-planner.imgsuf}}" width="506" height="1100" loading="lazy" alt="{{day-planner.s3}}"><figcaption>{{day-planner.s3}}</figcaption></figure>
+      <figure><img src="{{day-planner.img}}iphone-4{{day-planner.imgsuf}}" width="506" height="1100" loading="lazy" alt="{{day-planner.s4}}"><figcaption>{{day-planner.s4}}</figcaption></figure>
+    </div>
+    <div class="shots pad" tabindex="0" aria-label="{{day-planner.pad}}">
+      <figure><img src="{{day-planner.img}}ipad-1{{day-planner.imgsuf}}" width="900" height="1200" loading="lazy" alt="{{day-planner.p1}}"><figcaption>{{day-planner.p1}}</figcaption></figure>
+      <figure><img src="{{day-planner.img}}ipad-2{{day-planner.imgsuf}}" width="900" height="1200" loading="lazy" alt="{{day-planner.p2}}"><figcaption>{{day-planner.p2}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

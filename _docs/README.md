@@ -18,7 +18,13 @@
 - 새 페이지: 틀을 `_src/`에 만들고 `python3 _build/extract.py _src/새.html` → 한국어 글이 ko.txt로 빠진다. 같은 열쇠로 en.txt에 영어를 적는다.
 - 새 언어(일본어·베트남어): `_lang/ja.txt`를 만들고 맨 위에 `## _lang.name`(日本語), `## _lang.locale`(ja_JP)을 적는다. 빠진 열쇠는 영어로 대신 채우고 build.py가 「번역 빠짐」으로 알려 준다.
 - 루트의 `index.html`, `en/` 같은 결과 파일은 손으로 고치지 않는다 (build.py가 다시 만든다).
-- 홈 `<head>`에 네이버 서치어드바이저 확인 태그 자리가 주석으로 있다 (`_src/index.html`).
+- 네이버 서치어드바이저 소유 확인은 HTML 파일 방식(루트 `naver….html`)으로 끝났다. 홈 머리의 빈 메타 줄은 12/13에 지웠다.
+
+## 홈 「지금 해 볼 만한 것」·철 맞춤 맨 위 칸 (12/13)
+
+- 세 칸: `_build/playground.py` 의 `TOP` 한 줄(방문 상위 순서)만 주 1회 몽몽이 반응표 보고 바꾼다.
+- 맨 위 큰 칸: `SEASON = (장난감, 날짜)` 동안은 그 장난감, 그 날 0시부터 원래 대표 테스트(`FEATURE`)로 쪽 안 스크립트가 저절로 바꾼다. 놀이터 목록 맨 위(`_src/play/index.html` 의 `data-until` 카드)·테스트 목록 맨 위(`build.py` 의 `TEST_SEASON`)도 같은 방식.
+- 장난감 쪽 설명문·제목 꼬리: `_lang/*.txt` 의 `seo.<장난감>.desc`·`seo.<장난감>.title` (없으면 기본 틀).
 
 ## 디스크원 결과 아래 앱 연결 한 줄
 
