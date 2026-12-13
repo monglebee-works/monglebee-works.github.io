@@ -52,7 +52,7 @@
   }
   // 노란 단추 바로 아래 한 줄 안내(채널 친구 추가). track 은 눌렀을 때 mgTrack('kakao_channel_click', track) 에 넘길 값({test|toy: 이름}).
   function channel(track) {
-    if (!document.getElementById('mgChCss')) document.head.insertAdjacentHTML('beforeend', `<style id="mgChCss">.mg-ch{margin:0 0 10px;font:14px/1.5 var(--font-body,system-ui,sans-serif);color:var(--paper,#fff);text-align:center}.mg-ch a{display:inline-block;padding:10px 4px;color:inherit;font-weight:700;text-decoration:underline;touch-action:manipulation}</style>`);
+    if (!document.getElementById('mgChCss')) document.head.insertAdjacentHTML('beforeend', `<style id="mgChCss">.mg-ch{margin:0 0 10px;font:14px/1.5 var(--font-body,system-ui,sans-serif);color:var(--paper,#fff);text-align:left}.mg-ch span{display:block;text-wrap:balance}.mg-ch a{display:inline-block;padding:10px 0;color:inherit;font-weight:700;text-decoration:underline;touch-action:manipulation}</style>`);
     const p = document.createElement('p'); p.className = 'mg-ch'; p.innerHTML = '<span></span><a href="' + CHANNEL + '" target="_blank" rel="noopener"></a>';
     const set = () => { const t = TXT[L()]; p.firstChild.textContent = t.chLine; p.lastChild.textContent = t.chLink; };
     set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

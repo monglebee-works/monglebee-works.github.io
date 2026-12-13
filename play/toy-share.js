@@ -52,7 +52,7 @@
 .mgshare [hidden]{display:none}
 .mgshare .mgs-btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .mgshare .mgs-hint{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0}
-.mgshare .mgs-kn{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0;text-align:center}
+.mgshare .mgs-kn{font-size:14px;line-height:1.5;color:var(--tin);margin:6px 0 0;text-align:left}
 .mgshare .mgs-note{font-size:14px;line-height:1.5;color:var(--honey);margin:8px 0 0;min-height:21px}
 .mgshare .mgs-h{font:800 20px/1.35 var(--font-display);color:var(--paper);margin:22px 0 10px}
 .mgshare .mgs-others{display:grid;grid-template-columns:1fr;gap:12px}
