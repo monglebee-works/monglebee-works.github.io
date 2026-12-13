@@ -420,23 +420,43 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     out.write_text(s, encoding="utf-8")
 
 
+def sm_alts(rel, all_langs):
+    return "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs) \
+        + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}"/>'
+
+
+# 보조 사이트맵(sitemap-core.xml): 서치 콘솔에 따로 내는 핵심 쪽 묶음. 쪽을 더하거나 뺄 때 여기 한 줄.
+CORE = ["index.html", "en/index.html", "diskone/index.html", "en/diskone/index.html", "diskone/help/index.html",
+        "diskone/help/system-data/index.html", "diskone/help/trash-space/index.html", "diskone/help/update-space/index.html",
+        "diskone/help/before-recovery/index.html", "hankan/index.html", "en/hankan/index.html", "apps/index.html", "day-planner/index.html",
+        "play/index.html", "play/countdown/index.html", "play/resolution-expiry/index.html", "play/late-snack/index.html", "play/silly-award/index.html",
+        "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html"]
+
+
+def sitemap_core(today):
+    missing = [r for r in CORE if not (ROOT / r).exists()]
+    assert not missing, f"sitemap-core 에 없는 쪽: {missing}"
+    rows = "".join(f"  <url><loc>{SITE}{url_of(r, 'ko')}</loc><lastmod>{today}</lastmod></url>\n" for r in CORE)
+    (ROOT / "sitemap-core.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
+
+
 def sitemap(pages, all_langs):
     today = datetime.date.today().isoformat()
     rows = []
     for rel in sorted(pages):
         if rel in ("404.html", "kakao-channel/index.html") or drawer(rel):
             continue
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
+        alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     # 놀이터 장난감(play/<장난감>/)은 _src 밖의 손으로 만든 쪽: 폴더를 읽어 언어마다 한 줄씩 더한다.
     for rel in TOY_PAGES + PLAY_RESULT_PAGES:
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
+        alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     for rel in RESULT_PAGES:   # 테스트 결과별 쪽
         if drawer(rel): continue
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs)
+        alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     for rel in briefing.PAGES:   # 몽글브리핑: 한국어만
@@ -444,6 +464,7 @@ def sitemap(pages, all_langs):
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    sitemap_core(today)
     return len(rows)
 
 
