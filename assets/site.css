@@ -369,6 +369,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .foot-socials a { display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; border-radius: 8px; }
 .foot-socials a:hover { background: var(--surface); }
 .foot-socials img { display: block; width: 24px; height: 24px; object-fit: contain; }
+@media (max-width: 360px) { .foot-socials { max-width: 188px; } }
 .foot-bottom { margin-top: var(--s7); padding-top: var(--s4); border-top: var(--line); font-size: var(--text-sm); color: var(--ink-soft); }
 .foot-bottom + .foot-bottom { margin-top: var(--s2); padding-top: 0; border-top: 0; }
 
