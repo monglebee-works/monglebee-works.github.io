@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 카운트다운 길잡이 자료 갱신 예약. 이 파일은 저장소에만 둔다(켜는 명령이 ~/Library/LaunchAgents 로 복사). 시간표는 run.sh 가 정한다. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>works.monglebee.countdown-refresh</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>/Users/mino/.monglebee-countdown/run.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Minute</key><integer>10</integer></dict>
+    <dict><key>Minute</key><integer>20</integer></dict>
+    <dict><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Minute</key><integer>50</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
+  <key>StandardErrorPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
+</dict>
+</plist>

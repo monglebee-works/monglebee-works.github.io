@@ -139,7 +139,7 @@ html{scroll-behavior:smooth}
 
 <section class="box" id="last" aria-labelledby="lastTitle">
 <h2 id="lastTitle" data-ko="12/31 막차" data-en="Last rides on Dec 31">Last rides on Dec 31</h2>
-<p><span data-ko="지하철 연장" data-en="Subway extension">Subway extension</span> <b class="wait" data-ko="발표 전" data-en="Not announced">Not announced</b></p>
+<p><span data-ko="지하철 연장은" data-en="Subway extension:">Subway extension:</span> <b class="wait" data-ko="아직 발표 전" data-en="not announced yet">not announced yet</b></p>
 <p data-ko="시내버스 87개 노선은 12/17~31 다음 날 새벽 1시까지 연장돼요(홍대입구·종로2가·명동 등 11곳)." data-en="87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).">87 city bus routes run until 1 a.m. from Dec 17 to 31 (Hongdae, Jongno 2-ga, Myeong-dong and 8 more stops).</p>
 <p><a href="https://mediahub.seoul.go.kr/archives/2020321" target="_blank" rel="noopener" data-ko="서울시 발표 보기 (12/10)" data-en="Seoul City notice (Dec 10, Korean)">Seoul City notice (Dec 10, Korean)</a></p>
 </section>
@@ -210,11 +210,14 @@ html{scroll-behavior:smooth}
 <script>
 (() => {
   const en = location.pathname.startsWith('/en/');
-  const NUM = { 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯' }, ro = l => (l === '여유' ? '로' : '으로'), hr = t => `${+t.slice(0, 2)}시`;
+  const NUM = { 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯' }, ro = l => (l === '여유' ? '로' : '으로'), h24 = t => +t.slice(0, 2);
+  // 카운트다운 화면이라 「12시」가 자정으로 읽히지 않게 오전·오후를 붙인다(0시는 「밤 12시(자정)」)
+  const hr = t => { const h = h24(t); return h === 0 ? '밤 12시(자정)' : h === 12 ? '낮 12시' : h < 12 ? `오전 ${h}시` : `오후 ${h - 12}시`; };
+  const hrEn = t => { const h = h24(t); return h === 0 ? '12 AM (midnight)' : h === 12 ? '12 PM' : h < 12 ? `${h} AM` : `${h - 12} PM`; };
   const T = en
-    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', span: t => `Now through ${t}`, after: t => `${t}`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
-        alt: n => ['Packed. Nearest relaxed spot: ', n], up: (t, l) => `Turns ${l} by ${t}.`, down: (t, l) => `Eases to ${l} by ${t}.`,
-        same: (t, d) => d > 0 ? `About ${d.toLocaleString('en')} more people by ${t}.` : d < 0 ? `About ${(-d).toLocaleString('en')} fewer people by ${t}.` : `About the same crowd by ${t}.`,
+    ? { lv: { '여유': 'Relaxed', '보통': 'Normal', '약간 붐빔': 'Busy', '붐빔': 'Packed' }, now: 'Now', span: t => `Now through ${hrEn(t)}`, after: t => `${hrEn(t)} forecast`, ppl: (a, b) => `${a.toLocaleString('en')}–${b.toLocaleString('en')} people`,
+        alt: n => ['Packed. Nearest relaxed spot: ', n], up: (t, l) => `Turns ${l} by ${hrEn(t)}.`, down: (t, l) => `Eases to ${l} by ${hrEn(t)}.`,
+        same: (t, d) => d > 0 ? `About ${d.toLocaleString('en')} more people by ${hrEn(t)}.` : d < 0 ? `About ${(-d).toLocaleString('en')} fewer people by ${hrEn(t)}.` : `About the same crowd by ${hrEn(t)}.`,
         all: (n, l) => `All ${n} spots are ${l} right now.`, fewest: 'Fewest people: ', tie: n => `Same level as ${n - 1} other spot${n > 2 ? 's' : ''}, so ranked by fewest people.`, none: 'No data from Seoul City for this spot.',
         base: 'Seoul data as of', got: t => ` (fetched ${t})`, old: h => `This data is ${h} hour${h > 1 ? 's' : ''} old. Crowds may have changed.`, d: n => `D-${n}`, dsub: 'to midnight', today: 'Tonight', over: 'See you next year', best: 'Least crowded now: ', fail: 'Could not load the data.' }
     : { lv: null, now: '지금', span: t => `지금부터 ${hr(t)}까지`, after: t => `${hr(t)} 예측`, ppl: (a, b) => `${a.toLocaleString('ko')}~${b.toLocaleString('ko')}명`,
