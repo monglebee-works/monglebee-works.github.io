@@ -1454,13 +1454,13 @@ Who: ages 14 and up (parents curious about a primary-school child's handwriting:
 Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended, TestFlight app required)
 
 ## notice/hankan-beta.015
-Install the beta: <a href="https://testflight.apple.com/join/XUQHpeX6" target="_blank" rel="noopener">Install with TestFlight</a>
+Install the beta: Beta sign-up is closed. Coming soon to the App Store
 
 ## notice/hankan-beta.016
 Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>
 
 ## notice/hankan-beta.017
-Join the beta
+Beta sign-up is closed. Coming soon to the App Store
 
 ## notice/hankan-beta.018
 About Hankan

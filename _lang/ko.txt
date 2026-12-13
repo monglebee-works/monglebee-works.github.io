@@ -1439,13 +1439,13 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 기기: 아이패드 (iPadOS 17.0 이상, 애플 펜슬 권장, 테스트플라이트(TestFlight) 앱 필요)
 
 ## notice/hankan-beta.015
-베타 설치: <a href="https://testflight.apple.com/join/XUQHpeX6" target="_blank" rel="noopener">테스트플라이트로 설치하기</a>
+베타 설치: 베타 모집은 끝났어요. 곧 앱스토어에 나와요
 
 ## notice/hankan-beta.016
 의견 남기기: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">의견 설문 열기</a>
 
 ## notice/hankan-beta.017
-베타 신청
+베타 모집은 끝났어요. 곧 앱스토어에 나와요
 
 ## notice/hankan-beta.018
 한칸 문방구 소개 보기
