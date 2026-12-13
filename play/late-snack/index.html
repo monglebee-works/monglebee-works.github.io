@@ -20,8 +20,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <title>야식 참기 타이머 · 야식 참는 법 · 몽글비 놀이터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 야식 참기 타이머">
@@ -110,6 +110,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-late-snack.png">
+<link rel="canonical" href="https://monglebee-works.github.io/play/late-snack/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "몽글비제작소", "alternateName": ["Monglebee Works", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "야식 참기 타이머", "description": "야식 땡길 때 참는 법, 타이머로 버텨 보세요. 버틴 시간만큼 치킨 조각 카드가 나오는 무료 야식 참기 타이머.", "url": "https://monglebee-works.github.io/play/late-snack/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
 </head><body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -180,9 +182,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <a class="logo" href="/"><img loading="lazy" class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
         <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
         <h2>앱</h2>
@@ -280,7 +282,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const view = () => { const s = secs(), n = piecesOf(s); return { s, n, time: fmt(s), pieces: T.pieces(n), sub: T.sub(fmt(s), n) }; };
 
   function render() {
-    const v = view(), icon = '<img src="/img/px/play-late-snack.svg" alt="" width="16" height="16">';
+    const v = view(), icon = '<img loading="lazy" src="/img/px/play-late-snack.svg" alt="" width="16" height="16">';
     $('#badge').textContent = T.badge; $('#corner').textContent = T.corner; $('#label').textContent = T.label;
     $('#timer').textContent = v.time; $('#pieces').textContent = v.pieces; $('#rule').textContent = T.rule;
     $('#bites').innerHTML = icon.repeat(Math.min(v.n, SHOW)) + (v.n > SHOW ? `<span class="more">${T.more(v.n - SHOW)}</span>` : '');

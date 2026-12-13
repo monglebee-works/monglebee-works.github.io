@@ -20,8 +20,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <title>The World’s Slowest Loading · Monglebee Playground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, The World’s Slowest Loading">
@@ -100,22 +100,23 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
-<link rel="canonical" href="https://monglebee-works.github.io/en/play/slowest-loading/">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/slowest-loading/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/slowest-loading/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/slowest-loading/">
-<meta name="description" content="The World’s Slowest Loading - a toy from the Monglebee Works Playground. No install, just press.">
+<meta name="description" content="Watch a loading bar stuck at 99% and see how long you hold out. Collect 40 loading excuses. The world&#x27;s slowest loading.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The World’s Slowest Loading · Monglebee Playground">
-<meta property="og:description" content="The World’s Slowest Loading - a toy from the Monglebee Works Playground. No install, just press.">
+<meta property="og:description" content="Watch a loading bar stuck at 99% and see how long you hold out. Collect 40 loading excuses. The world&#x27;s slowest loading.">
 <meta property="og:url" content="https://monglebee-works.github.io/en/play/slowest-loading/">
 <meta property="og:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading-en.png">
+<link rel="canonical" href="https://monglebee-works.github.io/en/play/slowest-loading/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "Monglebee Works", "alternateName": ["몽글비제작소", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "The World’s Slowest Loading", "description": "Watch a loading bar stuck at 99% and see how long you hold out. Collect 40 loading excuses. The world's slowest loading.", "url": "https://monglebee-works.github.io/en/play/slowest-loading/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -184,9 +185,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <a class="logo" href="/en/"><img loading="lazy" class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
         <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
         <h2>Apps</h2>
@@ -471,7 +472,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     go.hidden = false; go.textContent = T.again; share.disabled = false; go.focus();
     result.innerHTML = `<p class="tag">${T.tag}</p><p class="head">${esc(T.holdHead)}</p><p class="big">${esc(dur(secs))}</p>` +
       `<ul><li>${T.met(res.met, res.fresh)}</li><li>${T.book(res.coll)}</li><li>${T.best(best)}${nb ? esc(T.newBest) : ''}</li></ul>` +
-      `<div class="foot"><span>${esc(T.issuer)}<br>${esc(dateText())}</span><img src="/img/px/stamp-works.svg" width="56" height="56" alt=""></div><p class="note">${esc(T.note)}${secs >= CAP ? ' ' + esc(T.capped) : ''}</p>`;
+      `<div class="foot"><span>${esc(T.issuer)}<br>${esc(dateText())}</span><img loading="lazy" src="/img/px/stamp-works.svg" width="56" height="56" alt=""></div><p class="note">${esc(T.note)}${secs >= CAP ? ' ' + esc(T.capped) : ''}</p>`;
     paint();
   }
   go.addEventListener('click', begin);

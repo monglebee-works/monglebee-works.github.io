@@ -17,13 +17,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MacBook Battery Life Calculator · DiskOne</title>
-<meta name="description" content="Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.">
-<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/battery-life/">
+<meta name="description" content="Enter your cycle count and max capacity (%) for a rough estimate of MacBook battery life left and when to replace it, using Apple's 1,000-cycle, 80% rating.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="MacBook Battery Life Calculator · DiskOne">
-<meta property="og:description" content="Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.">
+<meta property="og:description" content="Enter your cycle count and max capacity (%) for a rough estimate of MacBook battery life left and when to replace it, using Apple's 1,000-cycle, 80% rating.">
 <meta property="og:url" content="https://monglebee-works.github.io/en/diskone/battery-life/">
 <meta property="og:image" content="https://monglebee-works.github.io/img/og/diskone-battery-life-en.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,14 +31,15 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/ssd-life.css">
 <link rel="stylesheet" href="/assets/battery-life.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/battery-life/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/battery-life/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/battery-life/">
+<link rel="canonical" href="https://monglebee-works.github.io/en/diskone/battery-life/">
 </head>
 <body>
 <!--#header-->
@@ -116,7 +116,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     <div class="calc-col">
       <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="Time to think about a replacement" data-say-long="Plenty of life left" data-say-mid="About half used" data-say-short="Replacement time is getting closer" data-big="about {n} cycles left" data-big-now="Apple's limit reached" data-yr="about {n} years" data-mo="about {n} months" data-when="At your current pace, the maximum cycle count comes in {when}" data-nowhen="Add how many months you have used it to also see roughly how many years remain" data-formula="{max} − {c} = {left} cycles" data-pace=" · {left} ÷ ({c} ÷ {mo} months) → {when}" data-cap=" · maximum capacity {p}% ({x} points above Apple's 80%)" data-q-ok="Jellybee says you can take it easy." data-q-short="A good time to look into a replacement. This is a rough estimate, so check the real condition too." data-q-now="You have reached Apple's limit. It still works, but battery life may be shorter. Check the real condition." data-bee="/img/px/jellybee-honey.svg">
-        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>Enter your numbers and the result appears here. (e.g. 412 cycles and 92% capacity: 588 cycles left)</span></p>
+        <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>Enter your numbers and the result appears here. (e.g. 412 cycles and 92% capacity: 588 cycles left)</span></p>
         <div class="res-body"></div>
         <p class="note res-ref" style="margin-top: var(--s3)">For reference only. Check the final numbers in <a href="https://support.apple.com/en-us/108376" target="_blank" rel="noopener">System Settings → Battery</a> on your Mac.</p>
       </div>
@@ -149,9 +149,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <a class="logo" href="/en/"><img loading="lazy" class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
         <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
         <h2>Apps</h2>

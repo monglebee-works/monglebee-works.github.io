@@ -18,7 +18,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 맥 SSD 수명 계산기 · 디스크원</title>
 <meta name="description" content="하루에 쓰는 양과 SSD 용량만 넣으면 대략 몇 년 쓸 수 있는지 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
-<link rel="canonical" href="https://monglebee-works.github.io/diskone/ssd-life/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
@@ -32,13 +31,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/ssd-life.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/ssd-life/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/ssd-life/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/ssd-life/">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/ssd-life/">
 </head>
 <body>
 <!--#header-->
@@ -113,7 +113,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     <div class="calc-col">
       <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="약 {n}년" data-over="100년 넘게" data-long="생각보다 오래 가요" data-mid="꽤 오래 쓸 수 있어요" data-short="하루에 꽤 많이 쓰는 편이에요" data-formula="{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}" data-bee="/img/px/jellybee-honey.svg" data-q-long="젤리비가 느긋하게 써도 된대요." data-q-mid="젤리비도 고개를 끄덕여요. 가끔 상태만 들여다봐 주세요." data-q-short="쓰는 양이 좀 많은 편이에요. 대략값이니 디스크원으로 실제 상태도 같이 봐 주세요.">
-        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>하루 쓰는 양을 넣으면 여기에 나와요. (예: 하루 20GB, 512GB 300TBW면 약 41년)</span></p>
+        <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>하루 쓰는 양을 넣으면 여기에 나와요. (예: 하루 20GB, 512GB 300TBW면 약 41년)</span></p>
         <div class="res-body"></div>
       </div>
       <div class="calc-card c-how">
@@ -146,9 +146,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <a class="logo" href="/"><img loading="lazy" class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
         <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
         <h2>앱</h2>

@@ -155,7 +155,7 @@ The page you're looking for isn't here.
 Monglebee Works
 
 ## apps/academy.001
-Bobby-ssam Academy Management System | Substitute teachers, leave and timetables for academies | Monglebee Works
+Bobby-ssam Academy Management System | Monglebee Works
 
 ## apps/academy.002
 For academies and tutoring studios
@@ -287,7 +287,7 @@ Cost
 As a business tool it has setup and running costs, which we'll explain when we talk. Parents and students install nothing, pay nothing and see no ads.
 
 ## apps/academy.045
-Bobby-ssam Academy Management System is an academy management system for private academies and tutoring studios: substitute teachers, staff leave, timetables and 1:1 lesson credits on one screen, with time zones for students abroad worked out for you. Now taking enquiries.
+An academy management system for private academies and tutoring studios: substitute teachers, staff leave, timetables and 1:1 lesson credits on one screen.
 
 ## apps/academy.046
 academy management system, academy management software, substitute teacher, staff leave management, timetable management, tutoring studio management, 1:1 lesson management
@@ -323,7 +323,7 @@ Owner phone view: substitute status
 Jellybee help chat
 
 ## apps.001
-Our apps: DiskOne, Hankan and Bobby-ssam Academy Management System | Monglebee Works
+Apps: DiskOne, Day on One Page, Hankan | Monglebee Works
 
 ## apps.002
 From Mac and iPad apps to tools for the academy office. They look different, but they all come from the same workshop.
@@ -395,7 +395,7 @@ More apps are on the workbench. We'll put them here when they're released. If th
 Send an app idea
 
 ## apps.025
-Apps made by Monglebee Works: DiskOne, an SSD checker for Mac; Hankan, a Hangul handwriting app for iPad; and Bobby-ssam Academy Management System.
+Apps by Monglebee Works: DiskOne (Mac disk speed test, SSD health), Day on One Page (handwritten day planner), Hankan (Hangul handwriting for iPad) and more.
 
 ## apps.026
 App list
@@ -632,7 +632,7 @@ DiskOne is free to use right now. If you have a question, or you'd simply like t
 Privacy Policy
 
 ## diskone/help.034
-What to do when DiskOne reports fake capacity or a slow connection
+DiskOne help: download and install, slow connections, when a disk is at risk, plus Mac storage, battery and backup drive guides.
 
 ## diskone/help.035
 Apps=/apps/, DiskOne=/diskone/, Help
@@ -647,7 +647,7 @@ DiskOne · Monglebee Works
 © 2026 Monglebee Works
 
 ## diskone.001
-DiskOne | SSD & external drive speed and health checker for Mac | Monglebee Works
+DiskOne — Mac disk speed test & SSD health check (free)
 
 ## diskone.002
 macOS 14 or later
@@ -722,7 +722,7 @@ Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent fail
 Download and install (multiple languages)
 
 ## diskone.028
-DiskOne is a Mac-only app to check your Mac SSD life (SMART) and measure SSD and external drive read/write speed and port connection speed in one go. Every feature is free in the version from this site.
+DiskOne is a free Mac disk speed test and SSD health checker: SSD and external drive read/write speed, remaining SSD life (SMART) and port speed in one app.
 
 ## diskone.029
 Apps=/apps/, DiskOne
@@ -773,7 +773,7 @@ DiskOne support and frequently asked questions
 Apps=/apps/, DiskOne=/diskone/, Support
 
 ## friends.001
-Crew | Jellybee, Captain Bee, Baji-Sajang Taeho | Monglebee Works
+Crew: Jellybee, Captain Bee and friends | Monglebee Works
 
 ## friends.002
 Meet the crew
@@ -908,7 +908,7 @@ Artwork coming soon
 Bobby the hologram human: a translucent sky-blue body flickering with scan lines
 
 ## hankan.001
-Hankan | Hangul handwriting app for iPad | Monglebee Works
+Hankan — AI Hangul handwriting coach for iPad
 
 ## hankan.002
 iPadOS 17.0 or later
@@ -1256,7 +1256,7 @@ Hankan Terms of Use
 Apps=/apps/, Hankan=/hankan/, Terms of Use
 
 ## home.001
-Monglebee Works | Free personality tests, text translators, web toys, Mac & iPad apps
+Monglebee Works | Free fun tests, web toys, Mac & iPad apps
 
 ## home.002
 Even the useless things, made properly.
@@ -1385,7 +1385,7 @@ Naver Blog
 Buy a coffee (KakaoPay)
 
 ## home.044
-Free personality tests, text translators and web toys, plus Mac and iPad apps. DiskOne measures the speed and remaining life of SSDs and external drives on a Mac, and Hankan (beta) is a Hangul handwriting practice app for iPad.
+Fun tests, translators and web toys, plus Mac and iPad apps: DiskOne, a free Mac disk speed test and SSD health checker, and Day on One Page, a day planner.
 
 ## home.045
 The Night Stationery: inside a lit-up stationery shop, a Jellybee, a friend in a tiger hood, and Captain Bee with a raised fist stand together
@@ -1409,7 +1409,7 @@ Captain Bee: a honey jar in the apron, one finger raised
 Baji-Sajang Taeho: a pig in a tiger suit
 
 ## notice/hankan-beta.001
-Beta testers wanted for Hankan, a Hangul handwriting app for iPad | Monglebee Works
+Hankan beta testers wanted: Hangul handwriting app for iPad
 
 ## notice/hankan-beta.002
 <a href="/notice/">Back to news</a>
@@ -1852,6 +1852,54 @@ Web
 ## apps.050
 Play now
 
+## seo.agree-button.desc
+An “I Agree” button that runs away while the terms beg. A free joke web toy, no install.
+
+## seo.coffee-left.desc
+Pick your clock-out time and see the time left as “Coffee 3.2 cups · Sighs 41”. A free countdown-to-home-time joke toy.
+
+## seo.coin.desc
+Can't decide? Flip a coin and let it pick between two choices. A free web coin flip, no install.
+
+## seo.countdown.desc
+Seoul New Year's Eve countdown guide: crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.
+
+## seo.earth-scroll.desc
+Scroll down through the Earth's layers, track your depth and find 14 buried things from home. A free scrolling joke toy.
+
+## seo.handwriting-card.desc
+Write a Christmas or New Year card by hand with a finger or pen and save it as a picture. Free; your writing stays on this device.
+
+## seo.handwriting-fortune.desc
+Write something and get a random fortune, just for fun. Your handwriting is not analyzed. A free web toy.
+
+## seo.life-receipt.desc
+Type what you did today and get a stationery-shop receipt with a joke value on every line. A free life receipt maker.
+
+## seo.look-busy.desc
+One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.
+
+## seo.once.desc
+A button you can press only once a day. Save today's one press for the right moment. A free web toy.
+
+## seo.praise.desc
+Tap for a ridiculously kind compliment, every time. A free compliment machine to lift your mood, no install.
+
+## seo.room-check.desc
+A 30-second studio checklist before you sign: fridge, under-sink cabinet, ground-floor shop, walls and floor, with photos to compare rooms.
+
+## seo.sigh-meter.desc
+Hold the screen as long as your sigh, then let go for a grade stamp. A free sigh meter joke toy.
+
+## seo.slowest-loading.desc
+Watch a loading bar stuck at 99% and see how long you hold out. Collect 40 loading excuses. The world's slowest loading.
+
+## seo.thumb.desc
+Tap for ten seconds and beat your thumb record. A free tapping game in your browser, no install.
+
+## seo.words.desc
+Mix silly adjectives and nouns into new names. A free random word mixer for nicknames and fun.
+
 ## play.001
 Useless web toys to play for free | Monglebee Playground
 
@@ -1946,7 +1994,7 @@ The Backward Clock
 When a disk is reported as at risk
 
 ## diskone/help/before-recovery.001
-What to Do, and Not Do, Before Recovery When a Disk Is Reported as at Risk | Monglebee Works
+Before Recovery: What to Do When a Disk Is at Risk
 
 ## diskone/help/before-recovery.002
 What to Do, and Not Do, Before Recovery When a Disk Is Reported as at Risk
@@ -2392,7 +2440,7 @@ The Language-Key Slip-Up Letter · Monglebee Works
 The Language-Key Slip-Up Letter
 
 ## test/wrong-keys.desc
-Turn Korean text into what you'd get by typing it with the language key forgotten. Try to read it yourself first; if you can't, ask an AI. It all happens on this screen.
+Turn Korean text into what you'd get typing with the language key forgotten. Try to read it yourself first; if you can't, ask an AI. Runs on this screen.
 
 ## test/wrong-keys.crumbs
 Tests=/test/, The Language-Key Slip-Up Letter
@@ -2617,7 +2665,7 @@ See our match
 Free Personality and Fun Tests | Monglebee Tests
 
 ## test/index.desc
-Two names, ten questions, a sentence in another voice. Free, no sign-up: fun tests and translators from Monglebee Works.
+Free personality tests, fun tests and text translators: dog personality, stationery match, human or AI, and more. No sign-up, just play.
 
 ## test/index.crumbs
 Tests=/test/
@@ -2779,7 +2827,7 @@ https://monglebee-works.github.io/en/test/generation/og.png
 Generation Translator · Three Chat Voices · Monglebee Tests
 
 ## test/generation.desc
-Turn one Korean sentence into three chat voices at once: young-adult slang, school-lunch slang and the warm older-generation style. No AI: word lists of 100+ entries per voice, run on this device.
+Turn one Korean sentence into three chat voices at once: young-adult slang, school-lunch slang and older-generation style. No AI, just word lists.
 
 ## test/generation.crumbs
 Tests=/test/, Generation Translator
@@ -3006,7 +3054,7 @@ Write a Playground review
 MacBook Battery Life Calculator · DiskOne
 
 ## diskone/battery-life.desc
-Enter your cycle count and maximum capacity (%) to get a rough estimate of remaining life and when to replace, using Apple's rating (1,000 cycles, 80%). The math runs on this page only and your numbers are not sent anywhere.
+Enter your cycle count and max capacity (%) for a rough estimate of MacBook battery life left and when to replace it, using Apple's 1,000-cycle, 80% rating.
 
 ## diskone/battery-life.crumbs
 Apps=/apps/, DiskOne=/diskone/, MacBook battery life calculator
@@ -3218,7 +3266,7 @@ Not moving? Tap here: open the channel
 Screen dead pixel test · DiskOne
 
 ## diskone/dead-pixel.desc
-A free tool that fills your screen with black, white, red, green, blue and gray one after another so you can look for dead pixels and stains with your own eyes. You decide what you see. Nothing is sent anywhere.
+A free dead pixel test: fill your screen with black, white, red, green, blue and gray in turn and look for dead pixels and stains yourself. Nothing is sent.
 
 ## diskone/dead-pixel.crumbs
 Apps=/apps/, DiskOne=/diskone/, Screen dead pixel test
@@ -3329,7 +3377,7 @@ Exit
 Used Mac checklist before you buy (printable) · DiskOne
 
 ## diskone/used-mac-checklist.desc
-What to check yourself before buying a used Mac, on one A4 sheet. The screen, battery and disk lines link to the dead pixel test and the lifespan calculators. Print it and take it along. Free.
+What to check before buying a used Mac, on one printable A4 sheet. Screen, battery and disk lines link to our dead pixel test and lifespan calculators. Free.
 
 ## diskone/used-mac-checklist.crumbs
 Apps=/apps/, DiskOne=/diskone/, Used Mac checklist
@@ -3635,7 +3683,7 @@ space
 Used iPad checklist before you buy (printable) · DiskOne
 
 ## diskone/used-ipad-checklist.desc
-What to check yourself before buying a used iPad, on one A4 sheet. It has lines for battery health, screen and touch, buttons, turning off Find My, and Apple Pencil. Print it and take it along. Free.
+What to check before buying a used iPad, on one printable A4 sheet: battery health, screen and touch, buttons, Find My and Apple Pencil. Free.
 
 ## diskone/used-ipad-checklist.crumbs
 Apps=/apps/, DiskOne=/diskone/, Used iPad checklist
@@ -4407,7 +4455,7 @@ https://monglebee-works.github.io/en/test/gift-return/og.png
 Is It Okay to Give Back Only What You Got? · Monglebee Tests
 
 ## test/gift-return.desc
-Pick your move in eight Christmas gift scenes and see which of four types you match: Keeps It Even, Gives a Little Extra, A Letter Over a Thing, or Let’s Pick Together. Just for fun. Free, no sign-up.
+Pick your move in eight Christmas gift scenes and see which of four gift-giving types you match. Just for fun. Free, no sign-up.
 
 ## test/gift-return.crumbs
 Tests=/test/, Give Back Only What You Got?

@@ -1,0 +1,111 @@
+"""검색용 마무리: build.py 가 쪽을 다 지은 뒤 한 번 돈다(다시 돌려도 같은 결과).
+
+- canonical 은 쪽마다 제 주소 한 줄로 맞춘다(손으로 만든 놀이터 한국어 쪽엔 없었다).
+- <title> 60자 넘으면 「 · 」「 | 」 뒤 꼬리를 하나씩 뗀다(검색 결과에서 잘리지 않게, og:title 은 그대로).
+- 구조화 데이터(JSON-LD, <script id="mg-ld">): 홈 Organization+WebSite, 앱 SoftwareApplication(_src/apps.json 값),
+  놀이터 장난감·테스트 WebApplication(무료 웹). 별점·리뷰 수는 넣지 않는다(없는 값 금지).
+- 첫 <section> 뒤 그림에 loading="lazy"(첫 화면 그림은 그대로), 바깥 글꼴 css 는 렌더를 막지 않게 늦게 붙인다.
+"""
+import html, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://monglebee-works.github.io"
+LD = re.compile(r'<script type="application/ld\+json" id="mg-ld">.*?</script>\n?', re.S)
+FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/npm/galmuri)[^"]*)">')
+ORG = {"ko": "몽글비제작소", "en": "Monglebee Works"}
+# 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
+APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
+            "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
+
+
+def url_of(rel):
+    return SITE + "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
+
+
+def meta(s, attr, name):
+    m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', s)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def pick(v, lang):
+    return v.get(lang) or v.get("ko") if isinstance(v, dict) else v
+
+
+def ld_for(rel, s, apps, live_tests):
+    lang = "en" if rel.startswith("en/") else "ko"
+    path = rel[3:] if lang == "en" else rel
+    url, desc, home = url_of(rel), meta(s, "name", "description"), f"{SITE}{'/en' if lang == 'en' else ''}/"
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": ORG[lang], "alternateName": [ORG["en" if lang == "ko" else "ko"], "몽글비 제작소"],
+           "url": f"{SITE}/", "logo": f"{SITE}/img/og.png"}
+    if path == "index.html":
+        return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": ORG[lang], "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
+    slug = path.split("/")[0]
+    if path == f"{slug}/index.html" and slug in APP_KIND:
+        a = next(x for x in apps if x["slug"] == slug)
+        cat, os_ = APP_KIND[slug]
+        d = {"@type": "SoftwareApplication", "name": pick(a["name"], lang), "description": desc, "url": url, "operatingSystem": os_,
+             "applicationCategory": cat, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}
+        if a.get("pic"): d["screenshot"] = SITE + pick(a["pic"], lang)
+        if a.get("get", {}).get("url"): d["downloadUrl"] = pick(a["get"]["url"], lang)
+        if a.get("free"): d["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "KRW" if lang == "ko" else "USD"}
+        if slug == "diskone": d["softwareVersion"] = re.search(r"diskone-([\d.]+)/", d["downloadUrl"]).group(1)
+        return [org, d]
+    m = re.fullmatch(r"(play|test)/([\w-]+)/index\.html", path)
+    if m and (m[1] == "play" or m[2] in live_tests):
+        name = re.split(r" · ", meta(s, "property", "og:title"))[0]
+        return [org, {"@type": "WebApplication", "name": name, "description": desc, "url": url, "applicationCategory": "EntertainmentApplication",
+                      "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": lang, "isAccessibleForFree": True,
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW" if lang == "ko" else "USD"}, "publisher": {"@id": f"{SITE}/#org"}}]
+    return None
+
+
+def short_title(t):
+    while len(html.unescape(t)) > 60:
+        cut = max(t.rfind(" · "), t.rfind(" | "))
+        if cut <= 0: break
+        t = t[:cut]
+    return t
+
+
+def lazy_after_first_section(s):
+    i = s.find("</section>", s.find("<main"))
+    if i < 0: return s
+    return s[:i] + re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy"', s[i:])
+
+
+def fix(rel, s, apps, live_tests):
+    s = LD.sub("", s)
+    # canonical 은 쪽마다 제 주소 하나(놀이터 영어판은 한국어 쪽을 읽어 지으므로 겹치지 않게 늘 새로 단다)
+    s = re.sub(r'<link rel="canonical"[^>]*>\n?', "", s)
+    s = s.replace("</head>", f'<link rel="canonical" href="{url_of(rel)}">\n</head>', 1)
+    s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m[1])}</title>", s, count=1, flags=re.S)
+    if 'name="robots" content="noindex' not in s:
+        g = ld_for(rel, s, apps, live_tests)
+        if g:
+            j = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
+            s = s.replace("</head>", f'<script type="application/ld+json" id="mg-ld">{j}</script>\n</head>', 1)
+    s = lazy_after_first_section(s)
+    # 글꼴 css 는 그림을 그린 뒤 붙인다(글자는 기본 글꼴로 먼저 보이고 글꼴이 오면 바뀜). 자바스크립트가 꺼져 있으면 noscript 로.
+    return FONTS.sub(lambda m: f'<link rel="stylesheet" href="{m[1]}" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="{m[1]}"></noscript>', s)
+
+
+def run(apps, tests):
+    live = {t["slug"] for t in tests if t.get("live")}
+    n = 0
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/")[0].startswith((".", "_", "node_modules")) or "<head>" not in (s := p.read_text(encoding="utf-8")):
+            continue
+        out = fix(rel, s, apps, live)
+        if out != s:
+            p.write_text(out, encoding="utf-8"); n += 1
+    return n
+
+
+if __name__ == "__main__":
+    # 스스로 확인: 꼬리 떼기, 다시 돌려도 같음
+    assert short_title("A" * 50 + " · B" * 5) == "A" * 50 + " · B" * 2
+    t = '<html><head><title>x</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?a"></head><body><main><section><img src="a"></section><img src="b"></main></body></html>'
+    once = fix("play/coin/index.html", t.replace("</head>", '<meta property="og:title" content="동전 · 놀이터"><meta name="description" content="d"></head>'), [], set())
+    assert once == fix("play/coin/index.html", once, [], set()) and once.count("mg-ld") == 1 and '<img loading="lazy" src="b"' in once and '<img src="a"' in once
+    print("seo.py 스스로 확인 통과")

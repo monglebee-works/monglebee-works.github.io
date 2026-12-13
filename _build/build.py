@@ -532,3 +532,5 @@ if __name__ == "__main__":
     toys_data_js(ko, en)
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
+    import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
+    print(f"검색 마무리 {seo.run(APPS, TESTS)}쪽 고침")

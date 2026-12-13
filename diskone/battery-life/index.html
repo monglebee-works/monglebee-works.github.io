@@ -18,7 +18,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맥북 배터리 수명 계산기 · 디스크원</title>
 <meta name="description" content="사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
-<link rel="canonical" href="https://monglebee-works.github.io/diskone/battery-life/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
@@ -32,14 +31,15 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/ssd-life.css">
 <link rel="stylesheet" href="/assets/battery-life.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/diskone/battery-life/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/diskone/battery-life/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/diskone/battery-life/">
+<link rel="canonical" href="https://monglebee-works.github.io/diskone/battery-life/">
 </head>
 <body>
 <!--#header-->
@@ -116,7 +116,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     <div class="calc-col">
       <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="교체를 생각해 볼 때예요" data-say-long="아직 여유가 많아요" data-say-mid="절반쯤 썼어요" data-say-short="교체 시기가 가까워지고 있어요" data-big="약 {n}사이클 남음" data-big-now="애플 기준에 도달" data-yr="약 {n}년" data-mo="약 {n}개월" data-when="지금 쓰는 속도면 {when} 뒤에 최대 사이클" data-nowhen="쓴 기간(개월)을 넣으면 몇 년 뒤인지도 어림해 드려요" data-formula="{max} − {c} = {left}사이클" data-pace=" · {left} ÷ ({c} ÷ {mo}개월) → {when}" data-cap=" · 최대 용량 {p}% (애플 기준 80%까지 {x}%p)" data-q-ok="젤리비가 말해요. 아직 느긋하게 써도 돼요." data-q-short="교체를 미리 알아보기 좋은 때예요. 어림값이니 실제 상태도 같이 봐 주세요." data-q-now="애플 기준에 닿았어요. 쓸 수는 있지만 사용 시간이 줄 수 있어요. 실제 상태를 확인해 보세요." data-bee="/img/px/jellybee-honey.svg">
-        <p class="res-empty"><img class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>숫자를 넣으면 결과가 여기에 나와요. (예: 412사이클, 최대 용량 92%이면 588사이클 남음)</span></p>
+        <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>숫자를 넣으면 결과가 여기에 나와요. (예: 412사이클, 최대 용량 92%이면 588사이클 남음)</span></p>
         <div class="res-body"></div>
         <p class="note res-ref" style="margin-top: var(--s3)">참고용이에요. 최종 확인은 맥의 <a href="https://support.apple.com/ko-kr/108376" target="_blank" rel="noopener">시스템 설정 → 배터리</a> 화면에서 하세요.</p>
       </div>
@@ -149,9 +149,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <a class="logo" href="/"><img loading="lazy" class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
         <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
         <h2>앱</h2>

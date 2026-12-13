@@ -614,7 +614,7 @@
    },
    "desc": {
     "ko": "판교어로 바꾸면: 런치 같이 먹자. 큰 그림은 얼라인된 걸로 알고 가겠습니다.",
-    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
+    "en": "“Let’s have lunch together” turned into Korean startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -639,7 +639,7 @@
    },
    "desc": {
     "ko": "판교어로 바꾸면: 투머로우까지 리포트 컨펌해 주시면 감사하겠습니다. 팔로업은 제가 가져가겠습니다.",
-    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
+    "en": "“Please check the report by tomorrow” turned into Korean startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -664,7 +664,7 @@
    },
    "desc": {
     "ko": "판교어로 바꾸면: 디스 위크 싱크 일정 쉐어할게요. 이 부분은 팔로업 가겠습니다.",
-    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
+    "en": "“I’ll share this week’s meeting schedule” turned into Korean startup-office jargon by the Pangyo-speak translator."
    }
   },
   {
@@ -689,7 +689,7 @@
    },
    "desc": {
     "ko": "판교어로 바꾸면: 데드라인이 너무 빨라요. 이 부분은 팔로업 가겠습니다.",
-    "en": "A sample Korean sentence turned into startup-office jargon by the Pangyo-speak translator."
+    "en": "“The deadline is much too early” turned into Korean startup-office jargon by the Pangyo-speak translator."
    }
   }
  ],
@@ -706,7 +706,7 @@
    },
    "desc": {
     "ko": "MZ어로 바꾸면: 오늘 레알 ㄱㅅ ㅇㅈ",
-    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+    "en": "“Thank you so much today” in Korean MZ slang, school-lunch slang and older-generation chat style, from the Generation Translator."
    },
    "more": {
     "ko": [
@@ -733,7 +733,7 @@
    },
    "desc": {
     "ko": "MZ어로 바꾸면: 이 무비 찐 꿀잼 ㅋㅋ",
-    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+    "en": "“This movie is really fun” in Korean MZ slang, school-lunch slang and older-generation chat style, from the Generation Translator."
    },
    "more": {
     "ko": [
@@ -760,7 +760,7 @@
    },
    "desc": {
     "ko": "MZ어로 바꾸면: 오늘 넘 방전 ㄹㅇ",
-    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+    "en": "“I am so tired today” in Korean MZ slang, school-lunch slang and older-generation chat style, from the Generation Translator."
    },
    "more": {
     "ko": [
@@ -787,7 +787,7 @@
    },
    "desc": {
     "ko": "MZ어로 바꾸면: 낼 약속 ㄱ 잊지 마 ㄹㅇ",
-    "en": "A sample Korean sentence turned into three chat voices by the Generation Translator."
+    "en": "“Do not forget tomorrow’s plan” in Korean MZ slang, school-lunch slang and older-generation chat style, from the Generation Translator."
    },
    "more": {
     "ko": [
@@ -1063,6 +1063,10 @@
      "Just for fun — not a behavioral diagnosis.",
      "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
     ]
+   },
+   "desc": {
+    "ko": "산책·초인종·가족 귀가 앞에서 금방 신이 나고, 보호자 곁에 바짝 붙어 있으려 하는 편이에요. 낯선 사람에겐 두려움이 적은 대신 혼자 남으면 허전함을 크게 느끼기도 해요.",
+    "en": "Easily excited by walks, doorbells and family coming home, and happiest right beside you. Being left alone can feel lonely."
    }
   },
   {
@@ -1109,6 +1113,10 @@
      "Just for fun — not a behavioral diagnosis.",
      "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
     ]
+   },
+   "desc": {
+    "ko": "방마다 보호자를 따라다니기보다 자기만의 거리를 지키는 독립적인 편이에요. 사람에겐 비교적 무던하지만 빠르게 지나가는 바퀴나 낯선 개 앞에서는 본능적으로 반응하곤 해요.",
+    "en": "Keeps a bit of independence rather than following you around. Calm with people, quick to react to passing wheels or unfamiliar dogs."
    }
   },
   {
@@ -1155,6 +1163,10 @@
      "Just for fun — not a behavioral diagnosis.",
      "Source: ZDNet Korea (2026-12-12), survey of 7,807 dog owners by UEL & UPenn (researchers note further validation is needed) · https://zdnet.co.kr/view/?no=20261211172125"
     ]
+   },
+   "desc": {
+    "ko": "초인종이나 주변 소란에도 차분함을 유지하고, 새로운 재주나 규칙을 비교적 금방 익히는 편이에요. 다른 동물을 봐도 크게 흔들리지 않아 어디서든 안정적인 인상을 줘요.",
+    "en": "Stays composed through doorbells and bustle, and picks up new cues fairly quickly. A calm presence wherever you go."
    }
   }
  ],

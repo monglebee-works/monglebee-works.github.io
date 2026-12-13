@@ -20,8 +20,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <title>원룸 도장 찍기 전 30초 점검표 · 몽글비 놀이터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 원룸 도장 찍기 전 30초 점검표">
@@ -112,18 +112,20 @@ button{font-family:var(--font-body)}
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/room-check/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/room-check/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/room-check/">
-<meta name="description" content="원룸 도장 찍기 전 30초 점검표 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta name="description" content="원룸 계약 전 냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 30초 만에 점검하고 사진을 붙여 방 여러 개를 비교해요. 원룸 체크리스트.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="원룸 도장 찍기 전 30초 점검표 · 몽글비 놀이터">
-<meta property="og:description" content="원룸 도장 찍기 전 30초 점검표 - 설치 없이 바로 눌러 보는 몽글비제작소 놀이터의 장난감이에요.">
+<meta property="og:description" content="원룸 계약 전 냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 30초 만에 점검하고 사진을 붙여 방 여러 개를 비교해요. 원룸 체크리스트.">
 <meta property="og:url" content="https://monglebee-works.github.io/play/room-check/">
 <meta property="og:image" content="https://monglebee-works.github.io/img/og/play-room-check.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-room-check.png">
+<link rel="canonical" href="https://monglebee-works.github.io/play/room-check/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "몽글비제작소", "alternateName": ["Monglebee Works", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "원룸 도장 찍기 전 30초 점검표", "description": "원룸 계약 전 냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 30초 만에 점검하고 사진을 붙여 방 여러 개를 비교해요. 원룸 체크리스트.", "url": "https://monglebee-works.github.io/play/room-check/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
 </head><body class="toy-page toy-wide">
 <!--#header-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -327,7 +329,7 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
     $('#cmps').textContent = on ? T.cmps(rs.length, tot) : T.cmps0;
     const tag = it => `<span class="tag ${it.s === 1 ? 'w' : it.s === 2 || it.s < 0 ? 'u' : ''}">${it.s < 0 ? '–' : T.st[it.s]}</span>`;
     $('#cmp').innerHTML = `<table style="min-width:${64 + 108 * rs.length}px"><colgroup><col style="width:64px"></colgroup><thead><tr><th scope="col"></th>${rs.map((r, i) => `<th scope="col">${esc(rname(r, i))}</th>`).join('')}</tr></thead><tbody>`
-      + STEPS.map(k => `<tr><th scope="row">${T.short[k]}</th>${rs.map(r => { const it = r.items[k]; return `<td>${tag(it)}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}${it.ph[0] ? `<img src="${it.ph[0]}" alt="${T.short[k]} ${T.photo}">` : ''}</td>`; }).join('')}</tr>`).join('')
+      + STEPS.map(k => `<tr><th scope="row">${T.short[k]}</th>${rs.map(r => { const it = r.items[k]; return `<td>${tag(it)}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}${it.ph[0] ? `<img loading="lazy" src="${it.ph[0]}" alt="${T.short[k]} ${T.photo}">` : ''}</td>`; }).join('')}</tr>`).join('')
       + `</tbody><tfoot><tr><th scope="row"></th>${rs.map(r => `<td>${T.row(warns(r))}</td>`).join('')}</tr></tfoot></table>`;
     $('#share').hidden = !on;
     if (on) paintCard();
