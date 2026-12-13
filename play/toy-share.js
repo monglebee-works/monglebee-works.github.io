@@ -104,7 +104,7 @@
       const T = TXT[lang()], r = await mgImage.send(blob, `monglebee-${slug}.png`, { share });
       note.textContent = { shared: T.shared, closed: T.closed, saved: T.saved, opened: '' }[r];
     };
-    const kb = mgKakao.button(); kb.style.marginBottom = '10px'; box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
+    const kb = mgKakao.button(); box.insertBefore(kb, box.firstChild);   // 카카오톡 공유(맨 앞 큰 단추)
     const ch = mgKakao.channel({ toy: slug });
     if (SIMPLE.includes(slug)) {   // 카카오톡 · 이미지 저장(큰 단추) · 「다른 곳에」(펼치면 기기 공유·링크 복사) · 채널 한 줄
       const more = document.createElement('details'); more.className = 'mgs-more'; more.innerHTML = '<summary></summary>';

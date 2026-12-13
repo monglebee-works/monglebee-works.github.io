@@ -2,7 +2,7 @@
    틀: 휴대폰은 한 줄, 1024px 이상은 왼쪽(입력)·오른쪽(결과·카드) 2열. 고칠 숫자는 아래 --tw(넓은 화면 최대 너비) 한 곳. */
 .test-page { --tw: 1040px; }
 .test-page *, .test-page *::before, .test-page *::after { box-sizing: border-box; }
-.test-page .shell { width: min(100%, 560px); padding-inline: 24px; display: flex; flex-direction: column; }
+.test-page .shell { width: min(100%, 560px); padding-inline: var(--gutter); display: flex; flex-direction: column; }
 .test-page .top { display: flex; justify-content: flex-end; align-items: center; }
 .test-page .lang { padding: 8px 16px; min-height: 44px; min-width: 44px; font-size: 14px; cursor: pointer; }
 .test-page .eyebrow { margin: 16px 0 8px; font-size: 14px; }
@@ -20,7 +20,7 @@
 .test-page .counter { font-size: 14px; color: var(--tin); margin: -8px 0 16px; text-align: right; }
 .test-page .btn-main { width: 100%; margin: 4px 0 8px; border: 0; background: var(--honey); color:var(--ink); font: 600 16px/1.3 var(--font-body); min-height: 52px; padding: 16px 16px; cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 0 var(--night-2); }
 .test-page .btn-main:focus-visible, .test-page .btn-sub:focus-visible, .test-page .opt:focus-visible, .test-page .chip:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
-.test-page .btn-sub { width: 100%; margin: 16px 0 0; background: var(--night-3); color: var(--paper); border: 2px solid var(--tin); font: 600 16px/1.3 var(--font-body); min-height: 48px; padding: 16px 16px; cursor: pointer; touch-action: manipulation; }
+.test-page .btn-sub { width: 100%; margin: 16px 0 0; background: transparent; color: var(--ink); border: 1px solid var(--ink); font: 600 16px/1.3 var(--font-display); min-height: 48px; padding: 16px 16px; cursor: pointer; touch-action: manipulation; }
 .test-page .btn-main:disabled, .test-page .btn-sub:disabled { cursor: default; opacity: .55; }
 .test-page .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .test-page .chip { min-height: 44px; padding: 8px 16px; font: 14px/1.3 var(--font-body); background: var(--night-3); color: var(--paper); border: 2px solid var(--night-2); cursor: pointer; text-align: left; }
@@ -49,7 +49,7 @@
 .test-page .qno { font: 14px var(--font-pixel); color:var(--ink); margin: 0 0 4px; }
 .test-page .qtext { font: 700 20px/1.4 var(--font-display); color: var(--paper); margin: 0 0 16px; }
 @media (min-width: 1024px) {
-  .test-page .shell { width: min(100%, var(--tw)); padding-inline: 40px; }
+  .test-page .shell { width: min(100%, var(--container)); padding-inline: var(--gutter); }  /* 본문 왼쪽 선 = 머리줄·길 표시 선(6차) */
   .test-page .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
   .test-page .title { font-size: var(--text-hero); }
   .test-page .intro { font-size: var(--text-md); }
@@ -66,7 +66,7 @@
 .test-page .as-link { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 16px; margin-bottom: 32px; }
 .test-page :is(.btn-main, .btn-share, .btn-sub) { border-radius: var(--radius); }
 .test-page .resultpage { margin-bottom: 24px; }
-@media (min-width: 1024px) { .test-page .resultpage { width: min(100%, 760px); } }
+@media (min-width: 1024px) { .test-page .resultpage { width: min(100%, var(--container)); } .test-page .resultpage > * { max-width: 720px; } }  /* 가운데 760 칸 대신 본문 선에 붙인 읽기 칸(6차) */
 .test-page .bub { margin: 0 0 16px; padding: 16px 16px; background: var(--night-2); border: 2px solid var(--night-3); }
 .test-page .bub .bn { font: 14px var(--font-pixel); color:var(--ink); margin: 0 0 4px; }
 .test-page .bub .mid { margin: 0 0 8px; }

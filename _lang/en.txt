@@ -3905,7 +3905,7 @@ The items are a general list put together by Monglebee Works. The list of models
 Works in your browser
 
 ## briefing.menu
-<a href="/briefing/" data-sec="briefing">Briefing (Korean)</a>
+<a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a>
 
 
 ## diskone/help.040
@@ -4686,10 +4686,8 @@ iPad · First open
 Year-end special, until Dec 31
 
 ## play.hero.alt
-The real screen of the Playground toy Phone-Free Challenge: a big stopwatch that times how long you keep your hands off
+The Night Stationery: inside the closed shop, Jellybee, a child in an animal costume and a shopkeeper in an apron gather by the toy shelf
 
-## play.hero.cap
-A real toy screen: Phone-Free Challenge
 
 ## test/index.hero.alt
 The real screen of the test Our Stationery Match: two boxes for two names
