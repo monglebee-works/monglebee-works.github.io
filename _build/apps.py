@@ -42,7 +42,7 @@ def tags(a, lang, d, today):
     if is_new(a, today):
         t.append(f'<span class="tag honey new" data-released="{a["released"]}">{d["apps.032"]}</span>')
     if a["status"] == "beta":
-        t.append(f'<span class="tag honey">{d["apps.048"]}</span>')
+        t.append(f'<span class="tag honey">{E(pick(a["stage"], lang)) if a.get("stage") else d["apps.048"]}</span>')  # stage: 앱마다 「베타」 대신 쓸 꼬리표
     t += [f'<span class="tag sky">{E(x)}</span>' for x in devices(a, lang, d)]
     if a.get("badge"):
         t.append(f'<span class="tag mint">{E(pick(a["badge"], lang))}</span>')
@@ -76,6 +76,9 @@ def get_btn(a, lang, d, cls="btn"):
     u = pick(u, lang) if isinstance(u, dict) else u  # 주소도 {"ko":…,"en":…} 로 언어별 가능
     if a["status"] in ("out", "beta") and u:
         return f'<a class="{cls}" href="{E(u)}">{E(pick(a["get"]["label"], lang))}</a>'
+    label = pick(a["get"].get("label") or {}, lang)
+    if not u and a["status"] != "soon" and label:  # 주소 없이 글만: 링크 없는 한 줄(예: 「곧 앱스토어에 나와요」)
+        return f'<p class="soon">{E(label)}</p>'
     return f'<span class="{cls} soon-btn" aria-disabled="true">{d["apps.034"]}</span>'
 
 

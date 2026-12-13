@@ -353,7 +353,7 @@ Help (Korean)
 iPad
 
 ## apps.011
-Beta open
+Coming soon
 
 ## apps.012
 Hankan: AI Handwriting Correction & Font

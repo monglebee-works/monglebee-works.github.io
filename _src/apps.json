@@ -1,5 +1,5 @@
 {
- "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad·web(웹 장난감은 toy:true 를 더하면 받기 대신 「바로 해 보기」). page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글. more: 카드 한 줄 아래 덧붙일 한 줄(선택). only: 「○○ 전용」 대신 쓸 한 줄(선택).",
+ "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad·web(웹 장난감은 toy:true 를 더하면 받기 대신 「바로 해 보기」). page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글. more: 카드 한 줄 아래 덧붙일 한 줄(선택). only: 「○○ 전용」 대신 쓸 한 줄(선택). stage: beta 앱의 「베타」 꼬리표 대신 쓸 말(선택). get.url 을 비우고 label 만 두면 링크 없는 한 줄로 보인다.",
  "apps": [
   {
    "slug": "diskone",
@@ -70,11 +70,15 @@
     "en": "Hankan first practice: squares, model, signal light"
    },
    "get": {
-    "url": "https://testflight.apple.com/join/XUQHpeX6",
+    "url": "",
     "label": {
-     "ko": "베타 신청 (테스트플라이트)",
-     "en": "Join the beta (TestFlight)"
+     "ko": "곧 앱스토어에 나와요",
+     "en": "Coming soon to the App Store"
     }
+   },
+   "stage": {
+    "ko": "출시 준비 중",
+    "en": "Coming soon"
    }
   },
   {
