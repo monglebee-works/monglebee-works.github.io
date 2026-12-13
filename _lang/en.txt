@@ -1352,7 +1352,7 @@ News
 December 9, 2026
 
 ## home.033
-Beta testers wanted for Hankan, a Hangul handwriting app for iPad
+Beta testers wanted for Hankan: AI Handwriting Correction & Font for iPad
 
 ## home.034
 Tell us what you think of the handwriting scores and how writing feels.
@@ -1409,7 +1409,7 @@ Captain Bee: a honey jar in the apron, one finger raised
 Baji-Sajang Taeho: a pig in a tiger suit
 
 ## notice/hankan-beta.001
-Hankan beta testers wanted: Hangul handwriting app for iPad
+Beta testers wanted for Hankan: AI Handwriting Correction & Font for iPad
 
 ## notice/hankan-beta.002
 <a href="/notice/">Back to news</a>
@@ -1418,7 +1418,7 @@ Hankan beta testers wanted: Hangul handwriting app for iPad
 <time datetime="2026-12-09">December 9, 2026</time> Notice
 
 ## notice/hankan-beta.004
-Beta testers wanted for <span>Hankan, a Hangul handwriting app for iPad</span>
+Beta testers wanted for <span>Hankan: AI Handwriting Correction & Font for iPad</span>
 
 ## notice/hankan-beta.lead
 AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.

@@ -1337,7 +1337,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 2026년 12월 9일
 
 ## home.033
-아이패드 한글 글씨 연습 앱 「한칸 문방구」 베타 테스터를 찾아요
+AI 악필 교정 아이패드 앱 「한칸 문방구」 베타 테스터를 찾아요
 
 ## home.034
 글씨 채점과 필기감에 대한 의견을 들려주세요.
@@ -1394,7 +1394,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 바지사장 태호: 호랑이 탈을 쓴 돼지
 
 ## notice/hankan-beta.001
-아이패드 한글 글씨 연습 앱 「한칸 문방구」 베타 테스터를 찾아요 | 몽글비제작소
+AI 악필 교정 아이패드 앱 「한칸 문방구」 베타 테스터를 찾아요
 
 ## notice/hankan-beta.002
 <a href="/notice/">소식 목록으로</a>
@@ -1403,7 +1403,7 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 <time datetime="2026-12-09">2026년 12월 9일</time> 공지
 
 ## notice/hankan-beta.004
-아이패드 한글 글씨 연습 <span>앱 「한칸 문방구」</span> 베타 테스터를 찾아요
+AI 악필 교정 아이패드 <span>앱 「한칸 문방구」</span> 베타 테스터를 찾아요
 
 ## notice/hankan-beta.lead
 AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손글씨 폰트」는 아이패드에 애플펜슬로 한 칸씩 쓰는 악필 교정 연습장이에요. 자체 AI 채점 엔진이 다 쓴 글자를 보고 좋은 점, 고칠 버릇, 손 습관을 알려 주고 글씨 점수도 항목별로 보여 줘요. 켜 두면 내 폰트 재료가 모여요.
