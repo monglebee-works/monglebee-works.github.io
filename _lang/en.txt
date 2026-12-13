@@ -356,13 +356,13 @@ iPad
 Beta open
 
 ## apps.012
-Hankan
+Hankan: AI Handwriting Correction & Font
 
 ## apps.013
 Your Hangul handwriting, one square at a time, done properly.
 
 ## apps.014
-Our own scoring engine and AI point out what to fix, and with Apple Pencil it also reads habits like pen tilt and pressure. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
+AI corrects your Hangul handwriting. Our own AI scoring engine points out what to fix, and when you turn it on, your writing collects as material for your own font. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
 
 ## apps.015
 About Hankan
@@ -917,7 +917,7 @@ iPadOS 17.0 or later
 Beta testers wanted
 
 ## hankan.004
-Our own scoring engine checks your strokes, from stroke order to pen pressure. Keep practicing, and your handwriting collects, cell by cell, into the makings of your own font.
+AI corrects your Hangul handwriting. Our own AI scoring engine shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
 
 ## hankan.005
 Join the beta (TestFlight)
@@ -1049,7 +1049,7 @@ Need help?
 <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
-AI handwriting correction for Hangul with Apple Pencil on iPad: our own AI scoring engine shows what to fix, and practice builds the makings of your own font.
+AI corrects your Hangul handwriting. Hankan is an iPad app whose own AI scoring engine points out what to fix, and your writing can collect as material for your own font.
 
 ## hankan.049
 Apps=/apps/, Hankan

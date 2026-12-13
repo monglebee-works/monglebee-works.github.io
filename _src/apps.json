@@ -1,5 +1,5 @@
 {
- "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad·web(웹 장난감은 toy:true 를 더하면 받기 대신 「바로 해 보기」). page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글.",
+ "_설명": "앱 정보는 여기 한 곳. 앱 한 줄을 더하면 앱 목록 카드·(소개 페이지가 없으면) /<slug>/ 소개 페이지·sitemap.xml 이 build.py 로 같이 생긴다. status: out(나옴)·beta(테스트플라이트 베타, 「새로 나옴」·맨 위 띠 제외)·soon(곧). 유료·상담형(free:false)은 「새로 나옴」도 안 붙는다. released: 출시일(YYYY-MM-DD), 14일 동안 「새로 나옴」. free: 무료 앱이면 true(맨 위 띠와 「무료」 표시). devices: mac·iphone·ipad·web(웹 장난감은 toy:true 를 더하면 받기 대신 「바로 해 보기」). page: 이미 있는 소개 주소(없으면 자동 /<slug>/). pic: 화면 사진(없으면 자리 그림). get: 받기 주소와 단추 글. more: 카드 한 줄 아래 덧붙일 한 줄(선택). only: 「○○ 전용」 대신 쓸 한 줄(선택).",
  "apps": [
   {
    "slug": "diskone",
@@ -50,8 +50,16 @@
     750
    ],
    "name": {
-    "ko": "한칸 문방구",
-    "en": "Hankan"
+    "ko": "한칸 문방구: AI 악필 교정·손글씨 폰트",
+    "en": "Hankan: AI Handwriting Correction & Font"
+   },
+   "more": {
+    "ko": "AI가 내 글씨를 교정해 주는 아이패드 앱 「한칸 문방구: AI 악필 교정·손글씨 폰트」. 켜 두면 내 폰트 재료가 모여요.",
+    "en": "An iPad app where AI corrects your Hangul handwriting: Hankan: AI Handwriting Correction & Font. Turn it on, and your writing collects as material for your own font."
+   },
+   "only": {
+    "ko": "아이패드용",
+    "en": "For iPad"
    },
    "one": {
     "ko": "내 한글 손글씨, 한 칸씩 제대로.",

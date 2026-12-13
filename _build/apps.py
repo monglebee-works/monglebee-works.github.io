@@ -53,6 +53,8 @@ def tags(a, lang, d, today):
 
 def only_line(a, lang, d):
     """「어느 기기 전용」 한 줄."""
+    if a.get("only"):  # 앱마다 따로 정한 한 줄(예: 「아이패드용」)
+        return E(pick(a["only"], lang))
     names = devices(a, lang, d)
     if not names:
         return E(pick(a["badge"], lang)) if a.get("badge") else ""
@@ -85,6 +87,7 @@ def card(a, lang, d, today):
         f'<div class="app-body"><div class="facts">{tags(a, lang, d, today)}</div>'
         f'<h3><a class="app-link" href="{url(a)}">{E(pick(a["name"], lang))}</a></h3>'
         f'<p class="one">{E(pick(a["one"], lang))}</p>'
+        + (f'<p>{E(pick(a["more"], lang))}</p>' if a.get("more") else "") +
         f'<p class="only">{only_line(a, lang, d)}</p>'
         f'<div class="actions">{get_btn(a, lang, d)}</div></div></li>')
 

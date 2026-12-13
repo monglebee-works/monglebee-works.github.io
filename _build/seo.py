@@ -16,8 +16,6 @@ ORG = {"ko": "몽글비제작소", "en": "Monglebee Works"}
 # 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
 APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
             "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
-# 앱스토어 확정 이름이 카드 이름(apps.json)과 다른 앱
-APP_NAME = {"hankan": {"ko": "한칸 문방구: AI 악필 교정·손글씨 폰트", "en": "Hankan: AI Handwriting Correction & Font"}}
 
 
 def url_of(rel):
@@ -37,7 +35,7 @@ def ld_for(rel, s, apps, live_tests):
     lang = "en" if rel.startswith("en/") else "ko"
     path = rel[3:] if lang == "en" else rel
     url, desc, home = url_of(rel), meta(s, "name", "description"), f"{SITE}{'/en' if lang == 'en' else ''}/"
-    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": ORG[lang], "alternateName": [ORG["en" if lang == "ko" else "ko"], "몽글비 제작소"],
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": ORG["en"], "alternateName": [ORG["ko"], "몽글비 제작소"],  # 한 단체는 한·영 쪽 모두 같은 이름
            "url": f"{SITE}/", "logo": f"{SITE}/img/og.png"}
     if path == "index.html":
         return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": ORG[lang], "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
@@ -45,7 +43,7 @@ def ld_for(rel, s, apps, live_tests):
     if path == f"{slug}/index.html" and slug in APP_KIND:
         a = next(x for x in apps if x["slug"] == slug)
         cat, os_ = APP_KIND[slug]
-        d = {"@type": "SoftwareApplication", "name": pick(APP_NAME.get(slug) or a["name"], lang), "description": desc, "url": url, "operatingSystem": os_,
+        d = {"@type": "SoftwareApplication", "name": pick(a["name"], lang), "description": desc, "url": url, "operatingSystem": os_,
              "applicationCategory": cat, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}
         if a.get("pic"): d["screenshot"] = SITE + pick(a["pic"], lang)
         if a.get("get", {}).get("url"): d["downloadUrl"] = pick(a["get"]["url"], lang)
@@ -72,7 +70,9 @@ def short_title(t):
 def lazy_after_first_section(s):
     i = s.find("</section>", s.find("<main"))
     if i < 0: return s
-    return s[:i] + re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy"', s[i:])
+    t = s[i:]
+    # 로고 그림은 머리글과 같은 그림이라 늦게 읽지 않는다
+    return s[:i] + re.sub(r"<img\b(?![^>]*\bloading=)", lambda m: m[0] if 'class="logo"' in t[max(0, m.start() - 60):m.start()] else '<img loading="lazy"', t)
 
 
 def fix(rel, s, apps, live_tests):
@@ -86,6 +86,7 @@ def fix(rel, s, apps, live_tests):
         if g:
             j = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
             s = s.replace("</head>", f'<script type="application/ld+json" id="mg-ld">{j}</script>\n</head>', 1)
+    s = re.sub(r'(class="logo" href="[^"]*"><img) loading="lazy"', r"\1", s)  # 예전 빌드가 붙인 것 걷기(놀이터 쪽은 제 파일을 다시 읽음)
     s = lazy_after_first_section(s)
     # 글꼴 css 는 그림을 그린 뒤 붙인다(글자는 기본 글꼴로 먼저 보이고 글꼴이 오면 바뀜). 자바스크립트가 꺼져 있으면 noscript 로.
     return FONTS.sub(lambda m: f'<link rel="stylesheet" href="{m[1]}" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="{m[1]}"></noscript>', s)
@@ -109,5 +110,6 @@ if __name__ == "__main__":
     assert short_title("A" * 50 + " · B" * 5) == "A" * 50 + " · B" * 2
     t = '<html><head><title>x</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?a"></head><body><main><section><img src="a"></section><img src="b"></main></body></html>'
     once = fix("play/coin/index.html", t.replace("</head>", '<meta property="og:title" content="동전 · 놀이터"><meta name="description" content="d"></head>'), [], set())
+    assert 'loading="lazy"' not in fix("x", '<head></head><main><section></section><a class="logo" href="/"><img src="l"></a></main>', [], set())
     assert once == fix("play/coin/index.html", once, [], set()) and once.count("mg-ld") == 1 and '<img loading="lazy" src="b"' in once and '<img src="a"' in once
     print("seo.py 스스로 확인 통과")
