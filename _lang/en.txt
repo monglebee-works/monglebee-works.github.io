@@ -353,7 +353,7 @@ Help (Korean)
 iPad
 
 ## apps.011
-Coming soon
+In preparation for the App Store
 
 ## apps.012
 Hankan: AI Handwriting Correction & Font
@@ -920,7 +920,7 @@ Beta testers wanted
 AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
 
 ## hankan.005
-Coming soon to the App Store
+In preparation for the App Store
 
 ## hankan.006
 Not released yet.
@@ -1277,7 +1277,7 @@ The workshop at 3 a.m. Just one more, tonight too.
 <a href="/diskone/"><span class="tag sky">Mac</span>Download DiskOne</a>
 
 ## home.008
-<a href="/notice/hankan-beta.html"><span class="tag pink">iPad</span>Hankan: coming soon to the App Store</a>
+<a href="/notice/hankan-beta.html"><span class="tag pink">iPad</span>Hankan: in preparation for the App Store</a>
 
 ## home.009
 <a href="/apps/academy.html"><span class="tag mint">Academy</span>Academy system enquiries</a>
@@ -1352,7 +1352,7 @@ News
 December 9, 2026
 
 ## home.033
-Hankan beta test: AI Handwriting Correction & Font for iPad
+Hankan: AI handwriting correction for iPad, in preparation
 
 ## home.034
 Tell us what you think of the handwriting scores and how writing feels.
@@ -1409,7 +1409,7 @@ Captain Bee: a honey jar in the apron, one finger raised
 Baji-Sajang Taeho: a pig in a tiger suit
 
 ## notice/hankan-beta.001
-Hankan beta test: AI Handwriting Correction & Font for iPad
+Hankan: AI handwriting correction for iPad, in preparation
 
 ## notice/hankan-beta.002
 <a href="/notice/">Back to news</a>
@@ -1418,13 +1418,13 @@ Hankan beta test: AI Handwriting Correction & Font for iPad
 <time datetime="2026-12-09">December 9, 2026</time> Notice
 
 ## notice/hankan-beta.004
-Hankan beta test: <span>AI Handwriting Correction & Font for iPad</span>
+Hankan: <span>AI handwriting correction for iPad, in preparation</span>
 
 ## notice/hankan-beta.lead
 AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
 
 ## notice/hankan-beta.005
-I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. Before the official release, I'm looking for beta testers to try it and tell me honestly how it feels. The app is in Korean.
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is in preparation for the App Store. The app is in Korean.
 
 ## notice/hankan-beta.006
 How it works
@@ -1454,13 +1454,13 @@ Who: ages 14 and up (parents curious about a primary-school child's handwriting:
 Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended)
 
 ## notice/hankan-beta.015
-Install the beta: Beta sign-up is closed. Coming soon to the App Store
+Install the beta: In preparation for the App Store
 
 ## notice/hankan-beta.016
 Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>
 
 ## notice/hankan-beta.017
-Beta sign-up is closed. Coming soon to the App Store
+In preparation for the App Store
 
 ## notice/hankan-beta.018
 About Hankan
@@ -1472,7 +1472,7 @@ About Hankan
 Introducing the beta of Hankan, a Hangul handwriting practice app for iPad. Tell us what you think of the handwriting scores and how writing feels.
 
 ## notice/hankan-beta.021
-News=/notice/, Hankan beta test
+News=/notice/, Hankan in preparation
 
 ## notice.001
 News | Monglebee Works
@@ -3842,7 +3842,7 @@ About Hankan
 monglebee-works.github.io/en/hankan/
 
 ## diskone/used-ipad-checklist.hknote
-Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). Coming soon to the App Store.
+Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). In preparation for the App Store.
 
 ## diskone/used-ipad-checklist.hkbeta
 Read the beta notice
