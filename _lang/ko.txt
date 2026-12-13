@@ -4729,7 +4729,7 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 재미로 보는 테스트예요. 맞은 개수로 사이를 가리지 않아요.
 
 ## test/couple-trip.funB
-답은 링크 주소 안에만 담기고 어디에도 저장하지 않아요. 링크를 받은 사람만 볼 수 있어요.
+답은 링크 주소 안에만 담겨요. 서버에 저장하지 않아요. 링크를 받은 사람만 볼 수 있어요.
 
 ## test/couple-trip.back
 이전 질문

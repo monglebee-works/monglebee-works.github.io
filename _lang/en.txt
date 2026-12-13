@@ -4744,7 +4744,7 @@ Your partner answered first and sent you this link. Answer the same ten question
 Just for fun. The number does not judge your relationship.
 
 ## test/couple-trip.funB
-Your answers live only inside the link and are never saved anywhere. Only people with the link can see them.
+Your answers live only inside the link. They are not saved on a server. Only people with the link can see them.
 
 ## test/couple-trip.back
 Previous question
