@@ -1,0 +1,61 @@
+/* 몽글비 마을 구경판: 도트 마을이 주인공, 둘레는 나무판·꿀색 두 가지로만 조용히 */
+@font-face{font-family:"Gowun Dodum";src:url("./fonts/GowunDodum-Regular.ttf") format("truetype");font-display:swap}
+:root{
+  --ink:#2b1d12;--paper:#fbf1dc;--paper-lo:#efe0bf;--wood:#5a3a22;--wood-lo:#3a2414;--dim:#6e5a45;
+  --honey:#ffc93c;--honey-hi:#ffd866;--r:10px;
+  --safe-t:max(12px,env(safe-area-inset-top));--safe-b:max(12px,env(safe-area-inset-bottom));
+  --t-body:16px;--t-sub:14px;--t-h:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a2414;color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#cv{position:fixed;inset:0;image-rendering:pixelated;touch-action:none}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+
+#hot{position:fixed;inset:0;pointer-events:none}
+#hot .hot{position:absolute;left:0;top:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;border-radius:8px}
+#hot .plate{position:absolute;left:0;top:0;padding:4px 8px;background:var(--wood);color:var(--paper);border:2px solid var(--wood-lo);border-radius:6px;font-size:var(--t-sub);white-space:nowrap;pointer-events:none;transform-origin:50% 100%}
+
+#top{position:fixed;left:12px;top:var(--safe-t);pointer-events:none}
+#top h1{margin:0;padding:8px 16px;font-size:var(--t-body);font-weight:400;background:var(--wood);color:var(--paper);border:2px solid var(--wood-lo);border-radius:var(--r)}
+
+#bar{position:fixed;left:12px;right:12px;bottom:var(--safe-b);display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--wood);color:var(--paper);border:2px solid var(--wood-lo);border-radius:var(--r)}
+#hint{margin:0;font-size:var(--t-sub);line-height:20px}
+#acts{display:flex;gap:8px}
+#acts>*{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;background:var(--paper);color:var(--ink);border:2px solid var(--wood-lo);border-radius:var(--r);text-decoration:none;font-size:var(--t-sub);cursor:pointer}
+#acts>*:hover,#guide button:hover{background:var(--paper-lo)}
+#acts>*:active,#guide button:active{background:var(--paper-lo);border-color:var(--ink)}
+@media (min-width:900px){#bar{left:50%;right:auto;width:min(720px,calc(100vw - 32px));transform:translateX(-50%);flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
+
+#card{margin:0;padding:0;border:2px solid var(--wood-lo);border-radius:14px;background:var(--paper);color:var(--ink);max-height:calc(100dvh - 24px);overflow:auto;
+  position:fixed;left:12px;right:12px;bottom:var(--safe-b);top:auto;width:auto;max-width:none}
+#card::backdrop{background:rgba(20,26,51,.25)}
+@media (min-width:900px){#card{left:auto;right:16px;top:var(--safe-t);bottom:auto;width:400px}}
+#card-in{padding:20px}
+#card header{display:flex;gap:16px;align-items:center}
+#card .face{width:84px;height:112px;flex:none;background:var(--paper-lo);border:2px solid var(--wood-lo);border-radius:8px;image-rendering:pixelated}
+#card .who{flex:1;min-width:0}
+#card h2{outline:none;margin:0;font-size:var(--t-h);font-weight:400}
+#card .sub{margin:4px 0 0;color:var(--dim);font-size:var(--t-sub)}
+#card .x{align-self:flex-start;min-width:44px;min-height:44px;padding:0 12px;background:var(--paper-lo);border:2px solid var(--wood-lo);border-radius:8px;font-size:var(--t-sub);cursor:pointer}
+#card p{margin:0}
+#card .intro{margin-top:16px;font-size:var(--t-body)}
+#card section{margin-top:16px}
+#card h3{margin:0 0 4px;font-size:var(--t-sub);font-weight:400;color:var(--dim)}
+#card .line{font-size:var(--t-body)}
+#card .dim{color:var(--dim)}
+#card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#card .act{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--wood-lo);border-radius:var(--r);text-decoration:none;font-size:var(--t-body);cursor:pointer}
+#card .act.main{background:var(--honey);color:var(--ink)}
+#card .act.main:hover{background:var(--honey-hi)}
+#card .act.sec{background:var(--paper-lo);color:var(--ink)}
+#card .act:active{border-color:var(--ink)}
+#card .note{margin-top:8px;font-size:var(--t-sub);color:var(--dim)}
+.nojs{position:fixed;inset:auto 12px 12px;padding:12px;background:var(--paper);border-radius:var(--r)}
+
+#guide{position:fixed;left:0;top:0;padding:12px;overflow:auto;background:var(--wood);color:var(--paper);border:2px solid var(--wood-lo);border-radius:var(--r)}
+#guide[hidden]{display:none}
+#guide h2{margin:0 0 8px;font-size:var(--t-sub);font-weight:400}
+#guide-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#guide button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;background:var(--paper);color:var(--ink);border:2px solid var(--wood-lo);border-radius:var(--r);font-size:var(--t-sub);line-height:18px;cursor:pointer}
+#guide button span{font-size:12px;color:var(--dim)}

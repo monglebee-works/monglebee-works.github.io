@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몽글비 마을 구경하기</title>
+<meta name="description" content="몽글비제작소 임원 꿀벌들이 일하는 작은 도트 마을. 걸어 다니며 임원을 만나고 궁금한 것을 물어보세요.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="hot" role="group" aria-label="마을 안 건물과 임원"></div>
+<nav id="guide" hidden aria-labelledby="guide-h"><h2 id="guide-h">마을 안내</h2><div id="guide-list"></div></nav>
+<header id="top"><h1>몽글비 마을</h1></header>
+<footer id="bar">
+  <p id="hint">땅을 누르면 걸어가요. 임원을 누르면 소개를 볼 수 있어요</p>
+  <div id="acts">
+    <button type="button" id="b-view">마을 한눈에</button>
+    <a id="b-home" href="#" target="_blank" rel="noopener">몽글비제작소</a>
+  </div>
+</footer>
+<dialog id="card" aria-labelledby="card-h"><div id="card-in"></div></dialog>
+<noscript><p class="nojs">몽글비 마을은 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+<script src="./data.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
