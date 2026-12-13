@@ -102,3 +102,10 @@
 .test-page .result .cmpbox summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .test-page .result .cmpbox summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .test-page .result .cmpbox .cmp { margin-top: 8px; }
+/* 결과 아래 광고 한 칸: 홈 첫 화면 이일 팀장 띠(_parts/friend-banner.html)를 그대로 끼우고 칸 폭에만 맞춘다(한국어판만 채워짐) */
+.test-page .adslot { margin-top: 16px; }
+.test-page .adslot:empty, .test-page .adslot[hidden] { display: none; }
+.test-page .adslot .fb { padding-block: 0; background: transparent; }
+.test-page .adslot .fb .container { width: auto; max-width: none; padding: 0; margin: 0; }
+.test-page .adslot .fb-name { display: none; }
+.test-page .adslot .fb-line { flex: 1 1 auto; min-width: 0; font-size: 16px; white-space: normal; word-break: keep-all; }

@@ -38,6 +38,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/test/test.css">
+<script>
+// 답이 ?a=…(&b=…) 로 오면(카톡처럼 주소 # 뒤를 버릴 수 있는 곳을 거친 링크) 쪽을 그리기 전에 # 뒤로 옮긴다. # 뒤는 애널리틱스 주소 기록에 들어가지 않아 답이 남지 않는다.
+(() => { const q = new URLSearchParams(location.search); if (!q.has('a')) return; const h = new URLSearchParams();
+  ['a', 'b'].forEach(k => { if (q.has(k)) { h.set(k, q.get(k)); q.delete(k); } }); const r = q.toString();
+  history.replaceState(null, '', location.pathname + (r ? '?' + r : '') + '#' + h); })();
+</script>
 <link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/test/couple-trip/">
 <link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/test/couple-trip/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/test/couple-trip/">
@@ -110,6 +116,21 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p>
 <div class="talk"><p class="bn" id="talkH"></p><p class="talkline" id="talk"></p></div>
 <details class="cmpbox"><summary id="cmpSum"></summary><ol class="cmp" id="cmp"></ol></details><p class="note sendback" id="sendBack"></p></section>
+<div class="adslot" id="adBox" hidden><!-- 이일 팀장 얇은 띠 배너 조각: 설정은 _build/friend_banner.py, 글은 _lang/ko.txt 의 friend.*, 모양은 assets/friend-banner.css -->
+<link rel="stylesheet" href="/assets/friend-banner.css">
+<div class="fb">
+  <div class="container">
+    <a class="fb-a" href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener" aria-label="광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)">
+      <img loading="lazy" class="px fb-star" src="/img/friend/star-pixel.svg" alt="" width="40" height="40">
+      <img loading="lazy" class="fb-face" src="/img/friend/face.png" alt="" width="30" height="44">
+      <strong class="fb-line">광고 맞아요. 근데 진짜 벤츠 잘 아는 형이에요</strong>
+      <span class="fb-name">벤츠의 모든 것 [이일 팀장]</span>
+      <img loading="lazy" class="px fb-bee" src="/img/px/jellybee-honey.svg" alt="" width="28" height="28">
+      <span class="fb-btn">유튜브 보기</span>
+      <span class="fb-ad">광고</span>
+    </a>
+  </div>
+</div></div>
 <canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -253,7 +274,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ok = s => /^[0-2]{10}$/.test(s || '');
   const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { a: ok(h.get('a')) ? h.get('a') : '', b: ok(h.get('b')) ? h.get('b') : '' }; };
-  const linkOf = q => `${mgTest.home()}#${q}`;
+  const linkOf = q => `${mgTest.home()}?${q}`;   // 보내는 링크는 물음표 뒤 값으로(카톡이 # 뒤를 버려도 남게). 받은 쪽은 머리 스크립트가 # 뒤로 옮겨 읽는다.
   let first = read().a, ans = [], qi = 0, res = null;
   const canvas = $('#cardCanvas');
   // 맞은 개수와 「먼저 말해 둘 것」: 다른 문항 가운데 Q 순서(돈→일정→아침…)로 가장 앞의 것 하나.
@@ -274,7 +295,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   });
   $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
   const show = (quiz, link, result) => {
-    $('#quiz').hidden = !quiz; $('#linkBox').hidden = !link; $('#result').hidden = !result; canvas.hidden = !result; $('#shareBox').hidden = !result;
+    $('#quiz').hidden = !quiz; $('#linkBox').hidden = !link; $('#result').hidden = !result; canvas.hidden = !result; $('#shareBox').hidden = !result; $('#adBox').hidden = !result;   // 광고 한 칸은 결과와 함께만
   };
   function finish() {
     const mine = ans.join('');
