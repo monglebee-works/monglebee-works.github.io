@@ -1,4 +1,4 @@
-// 몽글비 마을 구경판: 걷기 · 건물 · 임원 소개 · 문의(카카오톡 채널)만. 서버·대화·명령·회사 안 자료는 없음.
+// 몽글비 마을 구경판: 건물을 누르면 방 안 · 임원 오늘 결재·반려 건수와 지금 하는 일(정해진 말) · 문의(카카오톡 채널). 서버·대화·명령은 없음.
 'use strict';
 const V = window.VILLAGE;
 const $ = (id) => document.getElementById(id);
@@ -148,12 +148,13 @@ function people(now) {
   return out.sort((a, b) => a.y - b.y);
 }
 function draw(now) {
+  if (S.zone) return drawRoom(now);
   const o = origin();
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#3a2414'; ctx.fillRect(0, 0, cv.width, cv.height);
-  if (S.over) { // 한눈에: 지도를 나무판 액자에 끼운 모양(아래 판·제목 판과 같은 나무색)
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1e1e22'; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (S.over) { // 한눈에: 지도를 짙은 회색 액자에 끼운 모양
     const d = S.dpr, x = o.x * d, y = o.y * d, w = V.map[0] * S.Z * d, h = V.map[1] * S.Z * d, f = FR * d, e = 2 * d;
-    ctx.fillStyle = '#2b1d12'; ctx.fillRect(x - f, y - f, w + 2 * f, h + 2 * f);
-    ctx.fillStyle = '#5a3a22'; ctx.fillRect(x - f + e, y - f + e, w + 2 * f - 2 * e, h + 2 * f - 2 * e);
+    ctx.fillStyle = '#121214'; ctx.fillRect(x - f, y - f, w + 2 * f, h + 2 * f);
+    ctx.fillStyle = '#3a3a40'; ctx.fillRect(x - f + e, y - f + e, w + 2 * f - 2 * e, h + 2 * f - 2 * e);
   }
   ctx.setTransform(S.Z * S.dpr, 0, 0, S.Z * S.dpr, o.x * S.dpr, o.y * S.dpr);
   ctx.imageSmoothingEnabled = false;
@@ -182,7 +183,8 @@ function hotBtn(id, label, act, at) {
   if (!b) { b = el('button', 'hot'); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', (e) => { e.stopPropagation(); act(); }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { S.over = false; viewText(); resize(); S.look = [at[0], at[1] - 20]; } }); hot.append(b); hots.set(id, b); }
   return b;
 }
-function plate(id, text) { let p = hots.get(id); if (!p) { p = el('span', 'plate', text); p.setAttribute('aria-hidden', 'true'); hot.append(p); hots.set(id, p); } return p; }
+// 이름표를 눌러도 그 방으로(화면 끝·제목 판을 피해 건물에서 떨어져 붙어도)
+function plate(id, text, sub) { let p = hots.get(id); if (!p) { p = el('span', 'plate', text); p.append(el('small')); p.addEventListener('click', (e) => { e.stopPropagation(); enter(id.slice(6)); }); p.setAttribute('aria-hidden', 'true'); hot.append(p); hots.set(id, p); } const s = p.lastChild; if (s.textContent !== sub) s.textContent = sub; return p; }
 const put = (b, x, y, w, h) => { b.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; b.style.width = Math.round(w) + 'px'; b.style.height = Math.round(h) + 'px'; };
 function layout(o) {
   for (const [rid, b] of Object.entries(V.b)) {
@@ -191,9 +193,9 @@ function layout(o) {
     let dl = mid !== null && n.x < d.x ? Math.max(d.x - w / 2, mid) : d.x - w / 2, dr = mid !== null && n.x > d.x ? Math.min(d.x + w / 2, mid) : d.x + w / 2;
     if (dr - dl < 44) { if (mid !== null && n.x < d.x) dr = dl + 44; else dl = dr - 44; } // 누르는 자리는 44px 이상(임원 반대쪽으로 넓힘)
     if (d.x > 0 && d.x < S.vw) { const k = Math.max(0, -dl) - Math.max(0, dr - S.vw); dl += k; dr += k; } // 화면 끝에 걸친 문은 화면 안으로 밀어 넣음
-    const db = hotBtn('door-' + rid, `${b.name}. 누르면 건물 소개`, () => openPlace(rid), b.door);
+    const db = hotBtn('door-' + rid, `${b.name}. 누르면 방 안으로`, () => enter(rid), b.door);
     put(db, dl, d.y - w / 2, dr - dl, w);
-    const lp = toScreen(b.label[0], b.label[1], o), pl = plate('plate-' + rid, b.name), pw = pl.offsetWidth, ph = pl.offsetHeight;
+    const lp = toScreen(b.label[0], b.label[1], o), pl = plate('plate-' + rid, b.name, S.over && S.Z < 1 ? '' : plateText(rid)), pw = pl.offsetWidth, ph = pl.offsetHeight;
     const T = $('top').getBoundingClientRect(), vis = d.x > 0 && d.x < S.vw && d.y > 0 && d.y < S.vh - S.barH; // 건물이 화면에 있으면 이름표를 화면 안으로 붙여 보임
     let lx = Math.min(Math.max(lp.x - pw / 2, 4), S.vw - pw - 4), ly = Math.min(Math.max(lp.y - ph, 4), S.vh - S.barH - ph - 4);
     if (lx < T.right && ly < T.bottom) ly = Math.max(ly, T.bottom + 4); // 제목 판과 겹치면 그 아래로
@@ -204,66 +206,109 @@ function layout(o) {
     const e = EXEC[rid], nw = Math.max(48, 26 * S.Z), nh = Math.max(56, 34 * S.Z);
     let l = n.x - nw / 2, r = n.x + nw / 2;
     if (n.x < d.x) { r = Math.min(r, mid); l = Math.min(l, r - 48); } else { l = Math.max(l, mid); r = Math.max(r, l + 48); }
-    const nbt = hotBtn('npc-' + rid, `${e.name} ${e.title}. 누르면 소개`, () => meet(rid), b.npc);
+    const nbt = hotBtn('npc-' + rid, `${e.name} ${e.title}. 누르면 방 안으로`, () => enter(rid), b.npc);
     put(nbt, l, n.y - nh, r - l, nh); nbt.hidden = n.x < 0 || n.x > S.vw || n.y - nh / 2 < 0 || n.y - nh / 2 > S.vh - S.barH; // 몸이 화면 밖인 임원은 단추 조각을 남기지 않음
   }
 }
 
-// ───────── 소개 카드 ─────────
-const card = $('card'), inner = $('card-in');
-function faceOf(name) { const c = cnv(28, 36), r = V.spr[name], g = c.getContext('2d'); if (r && S.spr) g.drawImage(S.spr, r[0], r[1], r[2], r[3], Math.round((28 - r[2]) / 2), 36 - r[3], r[2], r[3]); c.className = 'face'; c.setAttribute('aria-hidden', 'true'); return c; }
-function head(title, sub, face) {
-  const h = el('header'); if (face) h.append(face);
-  const w = el('div', 'who'), h2 = el('h2', '', title); h2.id = 'card-h'; h2.tabIndex = -1; w.append(h2); if (sub) w.append(el('p', 'sub', sub));
-  const x = el('button', 'x', '닫기'); x.type = 'button'; x.addEventListener('click', () => card.close());
-  h.append(w, x); return h;
+// ───────── 오늘 숫자(live.js: 방별 결재·반려 건수, 지금 하는 일 정해진 말) ─────────
+// live.js 의 today 가 한국 시각 오늘과 다르면(자정 지남·올리기 멈춤) 어제 숫자를 「오늘」로 보이지 않게 모두 확인 안 됨
+const liveFresh = (L, now) => !!L && L.today === new Date(now).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+const NUM = (rid) => { const L = window.VILLAGE_LIVE, n = L?.execs?.[rid] ?? null; return n && !liveFresh(L, Date.now()) ? { ok: null, no: null, job: '확인 안 됨' } : n; };
+const cnt = (n) => (Number.isInteger(n) ? `${n}건` : '확인 안 됨');
+function plateText(rid) { if (!EXEC[rid]) return ''; const n = NUM(rid); return n && Number.isInteger(n.ok) ? `결재 ${n.ok}·반려 ${n.no}` : '결재 확인 안 됨'; }
+function reloadLive() { // 3분마다 live.js 를 다시 읽음(이 파일만 바뀌면 화면 숫자가 따라 바뀜)
+  const s = document.createElement('script'); s.src = `./live.js?t=${Date.now()}`;
+  s.onload = s.onerror = () => { s.remove(); guideNums(); if (S.zone) fillRoom(S.zone); };
+  document.head.append(s);
 }
-const row = (t, ...kids) => { const s = el('section'); s.append(el('h3', '', t), ...kids); return s; };
-const link = (text, href, cls) => { const a = el('a', 'act ' + cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
-function show(...kids) { inner.replaceChildren(...kids); if (!card.open) card.showModal(); inner.querySelector('h2')?.focus?.(); }
-function openExec(rid) {
-  const e = EXEC[rid], b = V.b[rid], m = e.made[0], mk = el('div');
-  if (m) mk.append(el('p', 'line', `${m.name} · ${m.kind}`));
-  const acts = el('div', 'acts');
-  acts.append(link(`${e.name}에게 물어보기`, V.ask, 'main'));
-  if (m) acts.append(link('대표작 보기', m.url, 'sec'));
-  show(head(e.name, `${e.title} · ${b.name}`, faceOf(V.hat[rid] + '0')), el('p', 'intro', `저는 ${e.title} ${yeyo(e.name)}`), row('맡은 일', el('p', 'line', e.job)), ...(m ? [row('대표작', mk)] : []), acts,
-    el('p', 'note', '몽글비제작소 카카오톡 채널 대화로 이어져요'));
-}
-function openPlace(rid) {
-  const b = V.b[rid], e = EXEC[rid], acts = el('div', 'acts');
+setInterval(reloadLive, 180_000);
+function guideNums() { for (const x of document.querySelectorAll('#guide-list .num')) x.textContent = plateText(x.parentNode.dataset.rid); }
+
+// ───────── 방 안 ─────────
+// 건물을 한 번 누르면 바로 방 안(걷지 않음). 「나가기」는 늘 왼쪽 위 같은 자리, Esc 도 나감.
+const room = $('room'), panel = $('room-panel');
+function act(text, href, cls) { const a = el('a', 'act ' + cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
+function fillRoom(rid) {
+  const b = V.b[rid], e = EXEC[rid], acts = $('room-acts'), nums = $('room-nums'), L = window.VILLAGE_LIVE;
+  $('room-h').textContent = b.name;
+  acts.replaceChildren(); nums.replaceChildren(); $('room-at').hidden = $('room-rule').hidden = nums.hidden = !e;
   if (e) {
-    const go = el('button', 'act main', `${e.name} 만나러 가기`); go.type = 'button'; go.addEventListener('click', () => { card.close(); meet(rid); });
-    acts.append(go);
-    show(head(b.name, `${e.title} ${iga(e.name)} 있는 곳`), el('p', 'intro', e.job), acts);
+    const n = NUM(rid), m = e.made[0];
+    $('room-sub').textContent = `${e.name} · ${e.title}. ${e.job}`;
+    for (const [k, v] of [['오늘 결재', cnt(n?.ok)], ['오늘 반려', cnt(n?.no)], ['지금 하는 일', n?.job ?? '확인 안 됨']]) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); nums.append(d); }
+    const at = L && new Date(L.at);
+    $('room-at').textContent = at ? `${at.getMonth() + 1}월 ${at.getDate()}일 ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')} 기준${V.liveNote ? ' · ' + V.liveNote : ''}` : '숫자를 아직 못 읽었어요';
+    acts.append(act(`${e.name}에게 물어보기`, V.ask, 'main'));
+    if (m) acts.append(act(`대표작 ${m.name} 보기`, m.url, 'sec'));
   } else if (rid === 'post') {
-    acts.append(link('몽글비제작소에 물어보기', V.ask, 'main'));
-    show(head(b.name, '몽글비제작소에 편지를 남기는 곳'), el('p', 'intro', '궁금한 것을 남기면 카카오톡 채널 대화로 답해요'), acts);
+    $('room-sub').textContent = '몽글비제작소에 편지를 남기는 곳. 궁금한 것을 남기면 카카오톡 채널 대화로 답해요';
+    acts.append(act('몽글비제작소에 물어보기', V.ask, 'main'));
   } else {
-    acts.append(link('홈페이지에서 앱 보기', V.apps, 'main'));
-    show(head(b.name, '몽글비제작소가 만든 것들'), el('p', 'intro', '몽글비제작소에서 만든 앱과 장난감을 모아 둔 곳이에요'), acts);
+    $('room-sub').textContent = '몽글비제작소가 만든 앱과 장난감을 모아 둔 곳이에요';
+    acts.append(act('홈페이지에서 앱 보기', V.apps, 'main'));
   }
 }
-function meet(rid) { // 카드는 바로 열고, 손님 캐릭터는 임원 옆으로 걸어감
-  openExec(rid);
-  const b = V.b[rid]; walkTo(b.npc[0] + (b.side === 'R' ? 24 : -24), b.npc[1] + 4);
+function enter(rid) {
+  S.zone = rid; S.path = null; S.me.path = null;
+  fillRoom(rid);
+  document.body.classList.add('inroom'); room.hidden = false; guide.hidden = true;
+  $('room-h').focus();
 }
-card.addEventListener('click', (e) => { if (e.target === card) card.close(); }); // 카드 밖(뒤 그림자)을 누르면 닫힘
+function leave() {
+  if (!S.zone) return;
+  const rid = S.zone; S.zone = null;
+  document.body.classList.remove('inroom'); room.hidden = true; resize();
+  const d = hots.get('door-' + rid); if (d && !d.hidden) d.focus({ preventScroll: true });
+}
+$('b-exit').addEventListener('click', leave);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
+function roomLayout() {
+  const R = V.room, P = panel.getBoundingClientRect(), wide = S.vw >= 900, top = $('b-exit').getBoundingClientRect().bottom + 12;
+  const a = wide ? { x: 16, y: 16, w: P.left - 32, h: S.vh - 32 } : { x: 0, y: top, w: S.vw, h: P.top - 12 - top };
+  const f = Math.min(a.w / R.w, a.h / R.h), z = f * S.dpr >= 2 ? Math.floor(f * S.dpr) / S.dpr : Math.max(0.5, f); // 화면 점 기준 정수배, 아주 작은 창만 꼭 맞춤
+  return { z, x: Math.round((a.x + (a.w - R.w * z) / 2) * S.dpr) / S.dpr, y: Math.round((a.y + Math.max(0, (a.h - R.h * z) / 2)) * S.dpr) / S.dpr };
+}
+function drawRoom(now) {
+  const R = V.room, RR = R.rooms[S.zone], im = IMG['room-' + S.zone], L = roomLayout(), e = EXEC[S.zone];
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1e1e22'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(L.z * S.dpr, 0, 0, L.z * S.dpr, L.x * S.dpr, L.y * S.dpr); ctx.imageSmoothingEnabled = false;
+  if (im) ctx.drawImage(im, 0, 0);
+  if (e) { ctx.fillStyle = 'rgba(20,26,51,.3)'; ctx.fillRect(R.lead[0] - 5, R.lead[1] - 1, 10, 2); sprite(V.hat[S.zone] + (motion && Math.floor(now / 700) % 4 === 0 ? 2 : 0), R.lead[0], R.lead[1]); }
+  RR.seats.slice(0, e?.team ?? 0).forEach(([x, y], i) => { // 팀원 자리(이름 없이 앉은 꿀벌만)
+    sprite(motion && Math.floor(now / 1700 + i * 0.7) % 5 === 0 ? 'sit2' : (i % 2 ? 'sit2' : 'sit0'), x, y);
+    const f = RR.fronts[i]; if (f && im) ctx.drawImage(im, f[0], f[1], f[2], f[3], f[0], f[1], f[2], f[3]); // 책상 앞판으로 다리를 가림
+  });
+  RR.items.slice(0, R.shelf).forEach(([x, y], i) => sprite('app' + (i % 4), x + 4, y));
+  sprite('guestb0', R.w / 2, R.h - 4); // 방을 둘러보는 내 뒷모습
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
 
 // ───────── 입력 ─────────
+// 지도에서 건물 자리(이름표 ~ 문 사이, 양옆 36칸) 안을 누르면 그 방으로 바로 들어감
+function buildingAt(p) {
+  for (const [rid, b] of Object.entries(V.b)) {
+    const x0 = Math.min(b.door[0], b.label[0]) - 36, x1 = Math.max(b.door[0], b.label[0]) + 36;
+    if (p.x >= x0 && p.x <= x1 && p.y >= b.label[1] - 10 && p.y <= b.door[1] + 4) return rid;
+  }
+  return null;
+}
 cv.addEventListener('pointerup', (e) => {
-  if (card.open) return;
-  const p = toMap(e.clientX, e.clientY);
+  if (S.zone) return;
+  const p = toMap(e.clientX, e.clientY), rid = buildingAt(p);
+  if (rid) return enter(rid);
   if (S.over) { S.over = false; viewText(); resize(); S.me.x = S.cam.x = p.x; S.me.y = p.y; const f = nearestFree(p.x, p.y); if (f) { S.me.x = (f[0] + 0.5) * WK.cell; S.me.y = (f[1] + 0.5) * WK.cell; } S.home = false; S.cam.y = S.me.y - 17; viewText(); return; }
-  walkTo(p.x, p.y);
+  walkTo(p.x, p.y); // 걷기는 둘러보기용(방에 들어가는 데는 필요 없음)
 });
-for (const [rid, b] of Object.entries(V.b)) { // 마을 안내: 건물 바로 가기
+for (const [rid, b] of Object.entries(V.b)) { // 마을 안내: 누르면 그 방으로
   const e = EXEC[rid], x = el('button', '', b.name); x.type = 'button';
-  if (e) x.append(el('span', '', e.name));
-  x.addEventListener('click', () => openPlace(rid));
+  if (e) x.append(el('span', '', e.name), el('span', 'num'));
+  x.addEventListener('click', () => enter(rid));
+  x.dataset.rid = rid;
   $('guide-list').append(x);
 }
-const viewText = () => { $('b-view').textContent = S.over ? '가까이 보기' : '마을 한눈에'; $('hint').textContent = S.over ? (S.tight ? '마을 안내에서 건물을 고르면 소개를 볼 수 있어요. 땅을 누르면 그곳으로 가까이 가요' : '건물을 누르면 소개를 볼 수 있어요. 땅을 누르면 그곳으로 가까이 가요') : '땅을 누르면 걸어가요. 임원을 누르면 소개를 볼 수 있어요'; };
+guideNums();
+const viewText = () => { $('b-view').textContent = S.over ? '가까이 보기' : '마을 한눈에'; $('hint').textContent = S.tight ? '방을 눌러 구경하세요. 마을 안내에서 골라도 돼요' : S.over ? '방을 눌러 구경하세요. 땅을 누르면 그곳으로 가까이 가요' : '방을 눌러 구경하세요. 땅을 누르면 걸어가요'; };
 $('b-view').addEventListener('click', () => { S.over = !S.over; viewText(); resize(); });
 $('b-home').href = V.home;
 addEventListener('resize', resize);
@@ -272,11 +317,11 @@ addEventListener('resize', resize);
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (!S.over) step(dt);
+  if (!S.over && !S.zone) step(dt);
   if (S.bg) draw(now);
   requestAnimationFrame(frame);
 }
-Promise.all([load('map', '마을'), load('occ', '가림'), load('spr', '낱그림')]).then(() => {
+Promise.all([load('map', '마을'), load('occ', '가림'), load('spr', '낱그림'), ...Object.keys(V.room.rooms).map((r) => load('room-' + r, '방-' + r))]).then(() => {
   prepare(); resize(); S.cam.x = S.me.x; S.cam.y = camY();
   requestAnimationFrame(frame);
   window.__ready = true;
