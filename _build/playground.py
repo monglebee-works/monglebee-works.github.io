@@ -90,6 +90,18 @@ SEASON_JS = ("(function(){var n=new Date();function on(v){var p=v.split('-');ret
              "document.querySelectorAll('[data-after]').forEach(function(e){if(on(e.dataset.after))e.hidden=false})})();")
 
 
+# 홈 맨 위 「쇼츠에서 보셨나요?」 바로가기 셋(할 일 666). 쇼츠 프로필 링크가 홈으로 오므로 첫 칸에 둔다. ?from=shorts 로 애널리틱스에서 따로 센다.
+SHORTS = [("/diskone/", "shorts-ssd", "var(--sky)", "home.074"), ("/test/ai-letter/", "test-ai-letter", "var(--honey)", "home.075"),
+          ("/play/", "play-useless", "var(--mint)", "home.076")]
+
+
+def shorts_nav(d):
+    li = "".join(f'<li><a href="{u}?from=shorts" style="--c: {c}"><span class="fd-icon"><img class="px" src="/img/px/{i}.svg" width="16" height="16" alt=""></span>'
+                 f'<span class="fd-name">{d[k]}</span></a></li>' for u, i, c, k in SHORTS)
+    return (f'<section class="playground on-night shorts-nav" aria-labelledby="sn-t"><div class="container"><div class="pg-fidget">'
+            f'<h2 id="sn-t">{d["home.073"]}</h2><ul class="three">{li}</ul></div></div></section>')
+
+
 def section(d, today):
     rows = toys(d)
     by = {r[2]: r for r in rows}
@@ -131,7 +143,7 @@ def section(d, today):
              + (door("d-test", d["home.062"], d["home.063"], "/test/", d["home.064"], count_tests(), d) if SHOW_TEST else ""))
     return (f'<section class="playground on-night" aria-labelledby="pg-t"><div class="container">'
             f'{big}<p class="pg-intro">{d["home.055"]}</p>'
-            f'<p class="pg-shorts"><a href="/play/">{d["home.066"]}</a><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a><a class="yt wp" href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener"><span>{d["home.069"]}</span></a></p>'
+            f'<p class="pg-shorts"><a class="yt" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="{d["home.067"]}" title="{d["home.067"]}"><img class="px" src="/img/px/youtube.svg" width="28" height="28" alt=""><span>{d["home.068"]}</span></a><a class="yt wp" href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener"><span>{d["home.069"]}</span></a></p>'
             f'<div class="pg-head"><h2 id="pg-t">{d["home.052"]}</h2><a class="btn line" href="/play/">{d["home.054"]}</a></div>'
             f'<ul class="pg-grid">{"".join(cards)}</ul>{fidget}'
             f'<h2 class="visually-hidden">{d["home.056"]}</h2><ul class="doors{"" if SHOW_TEST else " two"}">{doors}</ul></div><script>{js}</script></section>')

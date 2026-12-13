@@ -45,3 +45,13 @@
   .pg-fidget li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 359px) { .pg-fidget ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* 쇼츠 바로가기(12/13, 할 일 666): 홈 맨 위와 /shorts/ 둘 다 셋. 만지작 칸(.pg-fidget) 틀·간격 그대로, 열 수만 칸 수에 맞춘다 */
+.shorts-nav .pg-fidget { margin-top: 0; }
+.shorts-nav h1, .shorts-nav h2 { font-size: var(--text-md); color: var(--paper); }
+.shorts-nav .pg-fidget ul.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shorts-nav .sn-lead { color: var(--tin); font-size: var(--text-sm); }
+@media (max-width: 1023px) {
+  .shorts-nav .pg-fidget ul.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) { .shorts-nav .pg-fidget ul.three { grid-template-columns: minmax(0, 1fr); } }
