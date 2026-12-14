@@ -362,7 +362,7 @@ Mac only
 Out now
 
 ## apps.005
-DiskOne
+DiskOne: All-in-One Mac Management Solution
 
 ## apps.006
 Is your external SSD still healthy, and really fast? One app tells you.
@@ -677,7 +677,7 @@ DiskOne · Monglebee Works
 © 2026 Monglebee Works
 
 ## diskone.001
-DiskOne: Mac storage, SSD health & disk speed check (free)
+DiskOne: All-in-One Mac Management Solution
 
 ## diskone.002
 macOS 14 or later
@@ -686,7 +686,10 @@ macOS 14 or later
 Apple silicon & Intel
 
 ## diskone.004
-Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app. Every feature is free right now when you download it from this site.
+Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app.
+
+## diskone.promo
+All features free until Dec 31 · 50% off for launch in January
 
 ## diskone.005
 Download for Mac (1.0.4)
@@ -695,7 +698,7 @@ Download for Mac (1.0.4)
 DiskOne Help (Korean)
 
 ## diskone.007
-The installer is notarized by Apple. Not available for iPhone or iPad.
+Not available for iPhone or iPad.
 
 ## diskone.appstore
 Get on the App Store
@@ -1337,7 +1340,7 @@ That alone is reason enough.
 Prices first, honestly
 
 ## home.018
-DiskOne from this site has every feature free. For anything paid, we always tell you before you pay.
+DiskOne has every feature free until December 31. For anything paid, we always tell you before you pay.
 
 ## home.019
 <a class="btn paper" href="/story/">Read our story in six chapters</a>
@@ -2680,7 +2683,7 @@ TBW is the total amount of data the maker warrants you can write (in TB). We tre
 For the exact value, measure it with DiskOne
 
 ## diskone/ssd-life.ctap
-This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records, automatically every day (the life figure is for NVMe SSDs only). Every feature is free when you download it from this website.
+This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records, automatically every day (the life figure is for NVMe SSDs only). All features are free until December 31.
 
 ## diskone/ssd-life.srch
 Sources
@@ -3306,7 +3309,7 @@ Apple says a battery is designed to retain up to 80% of its original charge capa
 For the exact values, check with DiskOne
 
 ## diskone/battery-life.ctap
-This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app. Every feature is free when you download it from this website.
+This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app. All features are free until December 31.
 
 ## diskone/battery-life.srch
 Sources
@@ -3443,7 +3446,7 @@ This tool does not judge anything automatically. It only fills the screen with a
 Check the disk too
 
 ## diskone/dead-pixel.ctap
-A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks. Every feature is free when you download it from this site.
+A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
 
 ## diskone/dead-pixel.srch
 Reference
@@ -3632,7 +3635,7 @@ The screen, battery and disk lines connect to these tools. When printed, the add
 Check the disk with the app
 
 ## diskone/used-mac-checklist.ctap
-DiskOne shows the remaining life and real speed of your SSD and external disks. Every feature is free when you download it from this site.
+DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
 
 ## diskone/used-mac-checklist.srch
 Reference
