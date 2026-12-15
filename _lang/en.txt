@@ -91,6 +91,9 @@ Contact
 ## common.026
 <a href="https://monglebeeworks.wordpress.com">WordPress</a>
 
+## common.commute
+<a href="/commuterecap/">Commute Recap</a>
+
 ## common.046
 Social channels
 
@@ -392,7 +395,7 @@ AI corrects your Hangul handwriting. Our own AI scoring engine points out what t
 About Hankan
 
 ## apps.016
-Read the beta notice
+Read the news
 
 ## apps.017
 Academies
@@ -1454,13 +1457,13 @@ I went looking for an iPad app to practice Hangul handwriting, didn't like my ow
 How it works
 
 ## notice/hankan-beta.007
-Write Hangul one square (a 4cm box) at a time, and the app checks the balance of your letters right on the device. It also looks at your Apple Pencil's tilt, pressure, speed and hesitation. (Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.)
+Write Hangul one square at a time, and the app checks the balance of your letters right on the device. It also looks at your Apple Pencil's tilt, pressure, speed and hesitation. (Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.)
 
 ## notice/hankan-beta.008
-What we especially want to hear about
+Try it and tell us
 
 ## notice/hankan-beta.009
-Please check the “pick the prettier writing” feature in this beta, how the 4cm squares feel to write in, and whether the app's scores match how the writing looks to you.
+Please try the “pick the prettier writing” feature, see how the squares feel to write in, and tell us whether the app's scores match how the writing looks to you.
 
 ## notice/hankan-beta.010
 Safe to use
@@ -1493,7 +1496,7 @@ About Hankan
 <a class="btn paper" href="/notice/">Back to news</a>
 
 ## notice/hankan-beta.020
-Introducing the beta of Hankan, a Hangul handwriting practice app for iPad. Tell us what you think of the handwriting scores and how writing feels.
+Hankan, a Hangul handwriting app for iPad, is on the App Store. AI corrects your handwriting.
 
 ## notice/hankan-beta.021
 News=/notice/, Hankan is out
@@ -1507,11 +1510,47 @@ Notes from the workbench: new apps and beta news.
 ## notice.003
 Notice
 
+## notice.n1d
+December 16, 2026
+
+## notice.n1t
+Hankan 1.1 is on the App Store
+
+## notice.n1p
+On iPad, AI corrects your Hangul handwriting. Get it on the App Store.
+
+## notice.n2d
+December 15, 2026
+
+## notice.n2t
+Commute Recap is on the App Store
+
+## notice.n2p
+A year of walking to and from work, shown on one card.
+
+## notice.n3d
+December 15, 2026
+
+## notice.n3t
+Sticker Maker is on the App Store
+
+## notice.n3p
+Turn your handwriting and doodles into stickers with a transparent background.
+
+## notice.n4d
+December 13, 2026
+
+## notice.n4t
+DiskOne intro post on our Naver blog (in Korean)
+
+## notice.n4p
+We posted an introduction to DiskOne on our Naver blog.
+
 ## notice.004
 Coming up
 
 ## notice.005
-A post introducing DiskOne is coming to our Naver blog. New notices pile up at the top of this list.
+A post introducing DiskOne is now up on our <a href="https://blog.naver.com/monglebeeworks/224514695284" target="_blank" rel="noopener">Naver blog</a> (in Korean). New notices pile up at the top of this list.
 
 ## notice.006
 Labels: <span class="tag pink">Notice</span> announcements on this site, <span class="tag sky">Blog</span> blog post picks
@@ -3869,7 +3908,7 @@ monglebee-works.github.io/en/hankan/
 Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). Available on the App Store.
 
 ## diskone/used-ipad-checklist.hkbeta
-Read the beta notice
+Read the news
 
 ## diskone/used-ipad-checklist.g1
 I checked the things we agreed to include, such as the charger, Pencil and case
@@ -4567,6 +4606,9 @@ Previous question
 
 ## test/mouth-weight.hk
 Can’t say it out loud? Measure the sigh instead · Playground
+
+## play.countdown
+<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Seoul New Year's Eve Countdown Guide</strong><span class="toy-say">Crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.</span></span>
 
 ## play.031
 <span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>30-Second Checklist Before You Sign a Studio Lease</strong><span class="toy-say">Tap through the fridge, under-sink cabinet, ground-floor shop and wall/floor, attach photos and compare rooms side by side. Photos stay on this device.</span></span>
