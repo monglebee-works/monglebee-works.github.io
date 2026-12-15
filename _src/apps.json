@@ -41,9 +41,9 @@
   },
   {
    "slug": "hankan",
-   "status": "beta",
+   "status": "out",
    "free": true,
-   "released": "",
+   "released": "2026-12-16",
    "devices": [
     "ipad"
    ],
@@ -74,15 +74,14 @@
     "en": "Hankan first practice: squares, model, signal light"
    },
    "get": {
-    "url": "",
+    "url": {
+     "ko": "https://apps.apple.com/kr/app/id6840706682",
+     "en": "https://apps.apple.com/us/app/id6840706682"
+    },
     "label": {
-     "ko": "새 디자인으로 준비하고 있어요",
-     "en": "New design in progress"
+     "ko": "앱스토어에서 받기",
+     "en": "Get on the App Store"
     }
-   },
-   "stage": {
-    "ko": "새 디자인 준비 중",
-    "en": "New design in progress"
    }
   },
   {

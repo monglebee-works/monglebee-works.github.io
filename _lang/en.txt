@@ -377,7 +377,7 @@ Help (Korean)
 iPad
 
 ## apps.011
-New design in progress
+Download now
 
 ## apps.012
 Hankan: AI Handwriting Correction & Font
@@ -944,10 +944,10 @@ Beta testers wanted
 AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
 
 ## hankan.005
-New design in progress
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
 ## hankan.006
-Not released yet.
+A free iPad app.
 
 ## hankan.007
 Handwriting practice scene (development sketch)
@@ -1301,7 +1301,7 @@ The real test screen (English version).
 <a href="/diskone/"><span class="tag sky">Mac</span>Download DiskOne</a>
 
 ## home.008
-<a href="/notice/hankan-beta.html"><span class="tag pink">iPad</span>AI handwriting correction: Hankan is getting a new design</a>
+<a href="/notice/hankan-beta.html"><span class="tag pink">iPad</span>AI handwriting correction: Hankan is on the App Store</a>
 
 ## home.009
 <a href="/apps/academy.html"><span class="tag mint">Academy</span>Academy system enquiries</a>
@@ -1376,7 +1376,7 @@ News
 December 9, 2026
 
 ## home.033
-AI handwriting correction: Hankan is getting a new design
+AI handwriting correction: Hankan is on the App Store
 
 ## home.034
 Tell us what you think of the handwriting scores and how writing feels.
@@ -1433,7 +1433,7 @@ Captain Bee: a honey jar in the apron, one finger raised
 Baji-Sajang Taeho: a pig in a tiger suit
 
 ## notice/hankan-beta.001
-AI handwriting correction: Hankan is getting a new design
+AI handwriting correction: Hankan is on the App Store
 
 ## notice/hankan-beta.002
 <a href="/notice/">Back to news</a>
@@ -1442,13 +1442,13 @@ AI handwriting correction: Hankan is getting a new design
 <time datetime="2026-12-09">December 9, 2026</time> Notice
 
 ## notice/hankan-beta.004
-AI handwriting correction: <span>Hankan</span> is getting a new design
+AI handwriting correction: <span>Hankan</span> is on the App Store
 
 ## notice/hankan-beta.lead
 AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
 
 ## notice/hankan-beta.005
-I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. A new design is in progress. The app is in Korean.
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is on the App Store now. The app is in Korean.
 
 ## notice/hankan-beta.006
 How it works
@@ -1478,13 +1478,13 @@ Who: ages 14 and up (parents curious about a primary-school child's handwriting:
 Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended)
 
 ## notice/hankan-beta.015
-Install the beta: New design in progress
+Get the app: <a href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
 ## notice/hankan-beta.016
 Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>
 
 ## notice/hankan-beta.017
-New design in progress
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
 ## notice/hankan-beta.018
 About Hankan
@@ -1496,7 +1496,7 @@ About Hankan
 Introducing the beta of Hankan, a Hangul handwriting practice app for iPad. Tell us what you think of the handwriting scores and how writing feels.
 
 ## notice/hankan-beta.021
-News=/notice/, Hankan new design
+News=/notice/, Hankan is out
 
 ## notice.001
 News | Monglebee Works
@@ -3866,7 +3866,7 @@ About Hankan
 monglebee-works.github.io/en/hankan/
 
 ## diskone/used-ipad-checklist.hknote
-Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). New design in progress.
+Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). Available on the App Store.
 
 ## diskone/used-ipad-checklist.hkbeta
 Read the beta notice
