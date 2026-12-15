@@ -379,6 +379,9 @@ ko_KR
 ## apps.010
 아이패드
 
+## apps.hankanget
+<a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
 ## apps.011
 지금 내려받기
 

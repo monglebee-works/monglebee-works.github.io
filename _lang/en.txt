@@ -379,6 +379,9 @@ Help (Korean)
 ## apps.010
 iPad
 
+## apps.hankanget
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
+
 ## apps.011
 Download now
 
