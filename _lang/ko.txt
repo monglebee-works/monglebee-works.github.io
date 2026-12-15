@@ -4781,3 +4781,88 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 
 ## test/couple-trip.redo
 처음부터 다시 답하기
+
+## commuterecap/privacy.001
+출근길 결산 개인정보 처리방침
+
+## commuterecap/privacy.002
+시행일: 2026-12-15
+
+## commuterecap/privacy.003
+몽글비제작소(이하 「만든 곳」)는 「출근길 결산」 앱(이하 「앱」)에서 개인정보를 어떻게 다루는지 아래와 같이 알려 드립니다.
+
+## commuterecap/privacy.004
+1. 읽는 정보
+
+## commuterecap/privacy.005
+앱은 사용자가 허락한 경우에만 아이폰 건강 앱에서 두 가지를 <b>읽기만</b> 합니다.
+
+## commuterecap/privacy.006
+걸음 수
+
+## commuterecap/privacy.007
+걷기·달리기 거리
+
+## commuterecap/privacy.008
+건강 앱에 무엇을 쓰거나 고치지 않습니다. 위치, 연락처, 사진 목록 등 다른 정보는 읽지 않습니다.
+
+## commuterecap/privacy.009
+2. 쓰는 곳
+
+## commuterecap/privacy.010
+읽은 기록은 사용자가 고른 출근·퇴근 시간대의 걸은 거리와 걸음을 더해 결산 카드 한 장을 만드는 데만 씁니다. 계산은 모두 이 기기 안에서 합니다.
+
+## commuterecap/privacy.011
+3. 보관과 보내기
+
+## commuterecap/privacy.012
+앱에는 서버와 계정이 없습니다. 건강 기록은 기기 밖으로 나가지 않습니다.
+
+## commuterecap/privacy.013
+건강 기록을 아이클라우드나 다른 곳에 따로 저장하지 않습니다. 앱이 기기에 남기는 것은 고른 시간대와 「주말 빼기」 설정뿐입니다.
+
+## commuterecap/privacy.014
+광고, 분석 도구, 추적 도구를 넣지 않았습니다. 건강 기록을 광고·마케팅에 쓰거나 남에게 팔거나 넘기지 않습니다.
+
+## commuterecap/privacy.015
+4. 공유와 사진 저장
+
+## commuterecap/privacy.016
+「보내기」를 누르면 아이폰 공유 창이 열리고, 사용자가 고른 곳으로 <b>카드 그림만</b> 보냅니다. 받는 곳(메신저 등)에서의 처리는 그 서비스의 방침을 따릅니다.
+
+## commuterecap/privacy.017
+「사진에 저장」을 누르면 카드 그림을 사진 앱에 넣습니다. 이때 사진 추가 허락을 묻습니다. 사진 목록은 읽지 않습니다.
+
+## commuterecap/privacy.018
+5. 허락 끄기와 지우기
+
+## commuterecap/privacy.019
+건강 기록 읽기 허락은 언제든 끌 수 있습니다: 설정 → 개인정보 보호 및 보안 → 건강 → 출근길 결산.
+
+## commuterecap/privacy.020
+앱을 지우면 앱이 남긴 설정도 함께 지워집니다. 건강 앱의 원래 기록은 그대로 남습니다.
+
+## commuterecap/privacy.021
+6. 어린이
+
+## commuterecap/privacy.022
+앱은 어린이를 대상으로 하지 않으며, 누구에게서도 개인정보를 모으지 않습니다.
+
+## commuterecap/privacy.023
+7. 바뀌면
+
+## commuterecap/privacy.024
+이 방침이 바뀌면 이 쪽에 날짜와 함께 알립니다.
+
+## commuterecap/privacy.025
+8. 문의
+
+## commuterecap/privacy.026
+몽글비제작소 · monglebeekorea@gmail.com
+
+## commuterecap/privacy.027
+출근길 결산은 건강 앱의 걸음 기록을 기기 안에서만 읽고 밖으로 보내지 않습니다.
+
+## commuterecap/privacy.028
+출근길 결산=/commuterecap/, 개인정보 처리방침
+

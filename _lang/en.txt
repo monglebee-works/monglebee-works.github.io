@@ -4796,3 +4796,88 @@ The link opens on the questions, so your answers stay hidden.
 
 ## test/couple-trip.redo
 Start my answers over
+
+## commuterecap/privacy.001
+Commute Recap Privacy Policy
+
+## commuterecap/privacy.002
+Effective: 2026-12-15
+
+## commuterecap/privacy.003
+Monglebee Works ("we") explains below how the Commute Recap app ("the app") handles personal information.
+
+## commuterecap/privacy.004
+1. What the app reads
+
+## commuterecap/privacy.005
+Only if you allow it, the app <b>reads</b> two kinds of data from Apple Health:
+
+## commuterecap/privacy.006
+Step count
+
+## commuterecap/privacy.007
+Walking + running distance
+
+## commuterecap/privacy.008
+The app never writes to or changes Health data. It does not read your location, contacts, photo library or anything else.
+
+## commuterecap/privacy.009
+2. How it is used
+
+## commuterecap/privacy.010
+The data is used only to add up the distance and steps in the commute hours you choose and make one recap card. All calculation happens on your device.
+
+## commuterecap/privacy.011
+3. Storage and transfer
+
+## commuterecap/privacy.012
+The app has no server and no account. Health data never leaves your device.
+
+## commuterecap/privacy.013
+Health data is not saved to iCloud or anywhere else. The only things the app keeps on your device are your chosen hours and the "Skip weekends" setting.
+
+## commuterecap/privacy.014
+There are no ads, analytics or tracking tools. Health data is never used for advertising or marketing, sold, or shared with anyone.
+
+## commuterecap/privacy.015
+4. Sharing and saving
+
+## commuterecap/privacy.016
+When you tap "Send", the system share sheet opens and <b>only the card image</b> goes to the place you choose. That service's own policy applies there.
+
+## commuterecap/privacy.017
+When you tap "Save to Photos", the card image is added to Photos. The app asks for permission to add photos and never reads your photo library.
+
+## commuterecap/privacy.018
+5. Turning access off and deleting
+
+## commuterecap/privacy.019
+You can turn off Health access at any time: Settings → Privacy &amp; Security → Health → Commute Recap.
+
+## commuterecap/privacy.020
+Deleting the app also deletes its settings. Your original Health records stay in Apple Health.
+
+## commuterecap/privacy.021
+6. Children
+
+## commuterecap/privacy.022
+The app is not directed at children and collects no personal information from anyone.
+
+## commuterecap/privacy.023
+7. Changes
+
+## commuterecap/privacy.024
+If this policy changes, we will post the new version here with its date.
+
+## commuterecap/privacy.025
+8. Contact
+
+## commuterecap/privacy.026
+Monglebee Works · monglebeekorea@gmail.com
+
+## commuterecap/privacy.027
+Commute Recap reads your step records from Apple Health only on your device and never sends them anywhere.
+
+## commuterecap/privacy.028
+Commute Recap=/commuterecap/, Privacy Policy
+
