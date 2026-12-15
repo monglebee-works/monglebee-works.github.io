@@ -4866,3 +4866,39 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 ## commuterecap/privacy.028
 출근길 결산=/commuterecap/, 개인정보 처리방침
 
+## home.077
+스티커 만들기 그리기 화면
+
+## home.078
+스티커 만들기
+
+## home.079
+손글씨와 낙서를 투명 스티커로. 네온·반짝이·무지개 펜.
+
+## home.080
+손으로 쓰고 그리면 배경이 투명한 스티커가 돼요. 사진에 저장하거나 공유·복사로 바로 보낼 수 있고, 만든 스티커는 서랍에 모여요.
+
+## home.081
+스티커 만들기 보기
+
+## home.082
+<a class="btn line" href="https://apps.apple.com/kr/app/id6845076077">앱스토어에서 받기</a>
+
+## home.083
+출근길 결산 카드 화면
+
+## home.084
+출근길 결산
+
+## home.085
+한 해 출퇴근길에 걸은 거리를 카드 한 장으로 보여 줘요
+
+## home.086
+한 해 출퇴근길에 걸은 거리, 서울에서 부산까지 몇 번 갔을까요? 아이폰에 이미 쌓인 걸음 기록으로 카드 한 장을 만들어 드려요.
+
+## home.087
+출근길 결산 보기
+
+## home.088
+<a class="btn line" href="https://apps.apple.com/kr/app/id6847110616">앱스토어에서 받기</a>
+

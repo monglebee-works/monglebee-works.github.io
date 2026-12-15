@@ -4881,3 +4881,39 @@ Commute Recap reads your step records from Apple Health only on your device and 
 ## commuterecap/privacy.028
 Commute Recap=/commuterecap/, Privacy Policy
 
+## home.077
+Sticker Maker drawing screen
+
+## home.078
+Sticker Maker
+
+## home.079
+Turn handwriting and doodles into transparent stickers.
+
+## home.080
+Write or draw by hand and it becomes a sticker with a transparent background. Save it to Photos or send it with Share or Copy, and every sticker you make collects in your drawer.
+
+## home.081
+About Sticker Maker
+
+## home.082
+<a class="btn line" href="https://apps.apple.com/app/id6845076077">Get it on the App Store</a>
+
+## home.083
+Commute Recap card screen
+
+## home.084
+Commute Recap
+
+## home.085
+A year of commute walking, on one card
+
+## home.086
+How far did you walk on your commute over a year? Turn the steps already on your iPhone into one recap card.
+
+## home.087
+About Commute Recap
+
+## home.088
+<a class="btn line" href="https://apps.apple.com/app/id6847110616">Get it on the App Store</a>
+
