@@ -117,12 +117,17 @@ function 크게(배, x, y) { // 마을 그림만 배만큼 키우고 줄임. 화
   if (S.over) { if (배 <= 1) return; view(false); S.확 = z / near(); } // 한눈에 보다가 키우면 가까이 보기로
   S.확 *= 배; size(); pan(땅[0] + (S.vw / 2 - x) / S.Z, 땅[1] + (S.vh / 2 - y) / S.Z); S.o = origin();
 }
+// 카메라 세로 끝. 세로가 600 미만인 휴대폰(작은 폰·눕힌 폰)은 안내 상자가 화면 아래쪽을 크게 덮어 아래쪽 집(경영관리실·우체통)이 통째로 가려지므로, 걸어 내려가면 마을을 안내 상자 높이만큼만 위로 밀어 올림. 세로 600 이상은 그대로
+function 세로(v, hh) {
+  const m = 주민.여백(), a = hh - m, b = MH - hh + m, 밀기 = S.vh < 600 && !S.over ? Math.max(0, S.vh - S.box.top) / S.Z : 0, 가운데 = (a + b) / 2;
+  return a > b ? Math.min(가운데 + 밀기, Math.max(가운데, v)) : Math.min(b + 밀기, Math.max(a, v));
+}
 function origin() {
   const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
   const px = (v) => Math.round(v * S.dpr) / S.dpr; // 화면 점에 맞춰 지도 끝과 밤색 칠 사이에 밝은 줄이 안 생기게
   if (S.mini) return [px(S.vw / 2 - 905 * S.Z), px(S.mid - 652 * S.Z)]; // 휴대폰 한눈에: 집 여덟 채 상자(x 162~1648, y 108~1196) 가운데에 맞춤
   if (S.over) return [px((S.vw - MW * S.Z) / 2), px(S.mid - (MH * S.Z) / 2)];
-  return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh - 주민.여백(), MH - hh + 주민.여백()) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
+  return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - 세로(S.cam[1], hh) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
 }
 function draw(now) {
   누르는동안(now); 주민.움직임(now);
@@ -224,7 +229,7 @@ $('room-more').addEventListener('toggle', 방안.크기);
 
 // ───────── 입력 ─────────
 function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
-const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh - 주민.여백(), MH - hh + 주민.여백())]; };
+const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), 세로(y, hh)]; };
 // 한 손가락(왼쪽 단추)은 걷기만: 짧게 누르면 그곳까지, 누르고 있으면 그쪽으로 계속(움직이면 따라감). 두 손가락은 마을 키우기·줄이기와 둘러보기. 휠도 키우기·줄이기
 const 손 = new Map(); let 땅때 = -1e9, 갈집 = null, 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 땅이나 집을 마지막에 누른 때와 그 집·화면 자리(땅이면 null), 걷기로 쓰는 하나, 두 손가락 상태
 const 적음 = (때, 집) => { 땅때 = 때; 갈집 = 집; };

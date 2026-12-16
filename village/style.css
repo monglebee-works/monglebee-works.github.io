@@ -75,6 +75,7 @@ body.talking #hot{visibility:hidden} /* 대화 중에는 집 이름표가 임원
 #acts>*:hover{background:var(--honey)}
 #credit{position:fixed;left:0;right:0;bottom:0;margin:0;padding:4px 12px calc(var(--safe-b) + 4px);font-size:12px;line-height:16px;text-align:center;text-wrap:balance;background:var(--surface)}
 #credit a{padding:4px 0;white-space:nowrap}
+@media (max-width:359px){#acts{gap:6px}#acts>*{min-width:0;padding:0 4px;font-size:14px}} /* 가로 320: 세 단추가 안내 상자 안에 들어오게 */
 @media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 
 /* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 넓은 화면은 그 아래·휴대폰은 왼쪽 아래 */
