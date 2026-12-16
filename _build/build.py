@@ -494,6 +494,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
 
 # 한국어만 내는 손으로 만든 쪽(실험용): 머리글·바닥글·구글 태그만 끼운다. 영어판·놀이터 목록에는 넣지 않는다(사이트맵에는 seo_check 가 요구해서 넣는다).
 KO_ONLY = ["sigh/index.html"]
+VILLAGE = ["village/index.html"]   # 손으로 만든 따로 선 쪽(마을 구경): 사이트맵에 한국어로만 한 줄
 
 
 def ko_only(ko, all_langs, names):
@@ -517,7 +518,7 @@ CORE = ["index.html", "en/index.html", "diskone/index.html", "en/diskone/index.h
         "diskone/help/system-data/index.html", "diskone/help/trash-space/index.html", "diskone/help/update-space/index.html",
         "diskone/help/before-recovery/index.html", "hankan/index.html", "en/hankan/index.html", "apps/index.html", "day-planner/index.html",
         "play/index.html", "play/countdown/index.html", "play/resolution-expiry/index.html", "play/late-snack/index.html", "play/silly-award/index.html",
-        "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html"]
+        "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html", "village/index.html"]
 
 
 def sitemap_core(today):
@@ -546,7 +547,7 @@ def sitemap(pages, all_langs):
         alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for rel in briefing.PAGES + KO_ONLY:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼)
+    for rel in briefing.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
