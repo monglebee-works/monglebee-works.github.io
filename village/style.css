@@ -32,8 +32,8 @@ body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate s
 #acts{display:flex;gap:8px}#acts[hidden]{display:none}
 #acts>*{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:15px;white-space:nowrap}
 #acts>*:hover{background:var(--honey)}
-#credit{position:fixed;left:0;right:0;bottom:0;margin:0;padding:4px 12px calc(var(--safe-b) + 4px);font-size:12px;line-height:16px;text-align:center;background:var(--surface)}
-#credit a{padding:4px 0}
+#credit{position:fixed;left:0;right:0;bottom:0;margin:0;padding:4px 12px calc(var(--safe-b) + 4px);font-size:12px;line-height:16px;text-align:center;text-wrap:balance;background:var(--surface)}
+#credit a{padding:4px 0;white-space:nowrap}
 @media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 
 /* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 폰은 아래·넓은 화면은 오른쪽 */

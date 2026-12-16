@@ -100,8 +100,8 @@ function lights() { // 밤 불빛: 창문·가로등 빛 둘레만 따뜻하게 
 
 // ───────── 화면·카메라 ─────────
 const cv = $('cv'), ctx = cv.getContext('2d');
-// 가까이 보기 배율: 폰 0.5, 지도보다 넓은 화면은 정수배, 그 사이(보통 컴퓨터)는 호수 둘레 집이 거의 다 들어오게 0.75~1
-const near = () => (S.vw < 700 ? 0.5 : S.vw >= MW ? Math.max(1, Math.round(S.vw / MW)) : Math.max(0.75, Math.min(1, S.vw / 1720, S.vh / 1100)));
+// 가까이 보기 배율: 폰 0.5(좁은 폰은 도구실~부사장 방 810폭이 다 들어오게 더 작게), 지도보다 넓은 화면은 정수배, 그 사이(보통 컴퓨터)는 호수 둘레 집이 거의 다 들어오게 0.75~1
+const near = () => (S.vw < 700 ? Math.min(0.5, S.vw / 810) : S.vw >= MW ? Math.max(1, Math.round(S.vw / MW)) : Math.max(0.75, Math.min(1, S.vw / 1720, S.vh / 1100)));
 function size() {
   S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
