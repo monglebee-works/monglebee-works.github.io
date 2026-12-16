@@ -1,0 +1,152 @@
+// 마을 시안 화면: 땅(풀·길·물·광장)은 켤 때 점 단위로 그리고, 집·나무·사람은 조각 한 장에서 꺼내 세운다.
+// 주소 값: 안=a|b|c · 때=낮|밤 · 이름표=0(가림) · 보기=한눈에 · 방=vp 등
+'use strict';
+const Q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i);
+const P = window.배치, SP = window.조각, V = window.VILLAGE, [MW, MH] = P.크기;
+const EXEC = Object.fromEntries(V.execs.map((e) => [e.rid, e]));
+const S = { night: Q.get('때') === '밤', over: Q.get('보기') === '한눈에', labels: Q.get('이름표') !== '0', cam: [...P.처음], Z: 1, zone: null };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('멈춤') === '1';
+const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const img = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const h2 = (a, b) => { let n = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+const smooth = (x, y, s) => { const i = Math.floor(x / s), j = Math.floor(y / s), f = x / s - i, g = y / s - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
+const C = Object.fromEntries(Object.entries(P.색).map(([k, v]) => [k, v.map(hex)]));
+let A, AL, ground, lightC;
+
+// ── 땅 ──
+function curve(g, pts) { // 점을 모두 지나는 부드러운 곡선(캣멀롬). 모서리가 꺾이지 않는다
+  g.moveTo(...pts[0]);
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], d = pts[i + 2] || c; g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]); }
+}
+function mask(draw) { // 쿼터뷰라 세로를 반으로 눌러 그림 → 굵기가 땅에 누운 것처럼 보임
+  const c = cnv(MW, MH), g = c.getContext('2d', { willReadFrequently: true }); g.lineCap = g.lineJoin = 'round'; draw(g);
+  const d = g.getImageData(0, 0, MW, MH).data, o = new Uint8Array(MW * MH); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + 3]; return o;
+}
+const strokes = (list, add = 0) => (g) => { g.scale(1, 0.5); for (const [w, ...pts] of list) { g.beginPath(); curve(g, pts.map(([x, y]) => [x, y * 2])); g.lineWidth = w + add; g.stroke(); } };
+const blobs = (list, add = 0) => (g) => { for (const [x, y, rx, ry] of list) { g.beginPath(); g.ellipse(x, y, rx + add, (ry ?? rx / 2) + add / 2, 0, 0, 7); g.fill(); } };
+function makeGround() {
+  const c = cnv(MW, MH), g = c.getContext('2d'), tile = (n) => { const [x, y] = SP[n], t = cnv(128, 128), q = t.getContext('2d', { willReadFrequently: true }); q.drawImage(A, x, y, 128, 128, 0, 0, 128, 128); return q.getImageData(0, 0, 128, 128).data; };
+  const g1 = tile('g1'), g2 = tile('g2'), out = g.createImageData(MW, MH), D = out.data;
+  const both = (a, b) => (q) => { a(q); q.setTransform(1, 0, 0, 1, 0, 0); b(q); };
+  const road = mask(both(strokes(P.길), blobs(P.마당 || []))), rim = mask(both(strokes(P.길, 9), blobs(P.마당 || [], 9)));
+  const W = P.물 || [], L = P.호수 || [], water = mask(both(strokes(W), blobs(L))), shore = mask(both(strokes(W, 22), blobs(L, 22)));
+  const isle = mask(blobs(P.섬 || [])), soil = mask((q) => { for (const [x, y, a, b] of P.밭 || []) { q.beginPath(); q.moveTo(x, y); q.lineTo(x + a, y + a / 2); q.lineTo(x + a - b, y + (a + b) / 2); q.lineTo(x - b, y + b / 2); q.fill(); } });
+  const pl = P.광장 || [], at = (m, x, y) => (x < 0 || y < 0 || x >= MW || y >= MH ? 0 : m[y * MW + x]);
+  const wet = (x, y) => at(water, x, y) > 127 && at(isle, x, y) < 128;
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const i = y * MW + x, n = h2(x >> 1, y >> 1), jx = x + Math.round((smooth(x, y, 7) - 0.5) * 9), jy = y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5), k = ((y & 127) * 128 + (x & 127)) * 4;
+    const big = smooth(x, y * 2, 150) + (n - 0.5) * 0.09, t = big > 0.56 ? g2 : g1; let r = [t[k], t[k + 1], t[k + 2]];
+    if (wet(x, y)) {
+      const up = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find((d) => !wet(x, y - d)), w = C.물; // 위쪽 둑은 흙 벽이 보이고 그 밑에 물거품
+      if (up && up <= 6) r = C.둑[up === 1 ? 2 : up <= 4 ? (h2(x >> 2, y) > 0.7 ? 0 : 1) : 0];
+      else if (up && up <= 8) r = w[4];
+      else { const q = smooth(x * 0.6, y * 2.2, 13); r = w[q > 0.8 ? 3 : q < 0.3 ? 1 : 2]; if (h2(x >> 3, y) > 0.985) r = w[4]; if (!wet(x, y + 2) || !wet(x - 2, y) || !wet(x + 2, y)) r = w[4]; }
+    } else if (at(shore, jx, jy) > 127 || (at(isle, x, y) > 127 && !at(isle, x, y + 8))) r = C.물가[n > 0.86 ? 0 : n < 0.1 ? 2 : 1];
+    if (at(soil, x, y) > 127) { const v = ((x / 2 - y) % 10 + 10) % 10; r = C.흙밭[v < 3 ? 0 : v < 7 ? 1 : 2]; }
+    if (!wet(x, y)) {
+      if (at(road, jx, jy) > 127) { const q = smooth(x, y * 2, 22) + (n - 0.5) * 0.35; r = C.길[q > 0.72 ? 3 : q < 0.26 ? 1 : 2]; if (h2(x >> 2, y >> 1) > 0.988) r = C.길[0]; if (!(at(road, jx, jy - 3) > 127)) r = C.길[1]; }
+      else if (at(rim, jx, jy) > 127 && at(road, jx, jy - 2) > 127) r = C.길[0];
+    }
+    for (const [px, py, rx] of pl) { // 광장: 돌판을 둥글게 깐 자리
+      const dx = x - px, dy = (y - py) * 2, d = Math.hypot(dx, dy); if (d > rx + 7) continue;
+      if (d > rx) { r = y > py ? C.돌[0] : r; if (y > py && Math.hypot(dx, dy - 10) > rx) r = C.돌[0]; continue; }
+      const ring = Math.floor(d / 17), a = (Math.atan2(dy, dx) + Math.PI) * Math.max(1, ring) * 1.1 + ring * 0.5, e = d % 17 < 1.8 || ((a % 1) * d) / Math.max(1, ring * 1.1) < 1.6;
+      const s = h2(ring, Math.floor(a)); r = C.돌[e ? 1 : s > 0.72 ? 4 : s < 0.2 ? 2 : 3]; if (ring === Math.floor(rx / 17) - 1) r = e ? C.띠[0] : C.띠[s > 0.5 ? 1 : 2];
+    }
+    D[i * 4] = r[0]; D[i * 4 + 1] = r[1]; D[i * 4 + 2] = r[2]; D[i * 4 + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  if (P.언덕) P.언덕그리기(g, sprite);
+  // 풀포기·들꽃: 길·물·광장을 피해 무리 지어 심음
+  const free = (x, y) => !(at(rim, x, y) || at(shore, x, y) || at(soil, x, y) || pl.some(([a, b, q]) => Math.hypot(x - a, (y - b) * 2) < q + 14));
+  for (let k = 0; k < (MW * MH) / 1500; k++) {
+    const x = Math.floor(h2(k, 1) * MW), y = Math.floor(h2(k, 2) * MH); if (!free(x, y) || (P.막힘 && P.막힘(x, y))) continue;
+    const z = smooth(x, y * 2, 120), q = h2(k, 3);
+    if (z > 0.62 && q > 0.35) { const f = C.들꽃[Math.floor(h2(k >> 3, 4) * C.들꽃.length)]; for (let m = 0; m < 4; m++) { const X = x + Math.floor(h2(k, m + 5) * 22) - 11, Y = y + Math.floor(h2(k, m + 9) * 12) - 6; g.fillStyle = '#6fae4c'; g.fillRect(X, Y + 2, 1, 3); g.fillStyle = `rgb(${f})`; g.fillRect(X - 1, Y, 3, 1); g.fillRect(X, Y - 1, 1, 3); g.fillStyle = '#fff3b0'; g.fillRect(X, Y, 1, 1); } }
+    else { g.fillStyle = '#7dba50'; g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); g.fillRect(x + 4, y, 1, 3); g.fillStyle = '#d6f09c'; g.fillRect(x + 1, y - 1, 1, 2); }
+  }
+  ground = c;
+}
+function sprite(g, n, x, y, flip, src = A) { const s = SP[n]; if (!s) throw new Error('조각 없음: ' + n); const [sx, sy, w, h, ax, ay] = s; if (flip) { g.save(); g.translate(Math.round(x), 0); g.scale(-1, 1); g.drawImage(src, sx, sy, w, h, -ax, Math.round(y) - ay, w, h); g.restore(); } else g.drawImage(src, sx, sy, w, h, Math.round(x) - ax, Math.round(y) - ay, w, h); }
+const OBJ = P.놓기.map(([n, x, y, f]) => ({ n, x, y, f: !!f, z: y + (P.앞뒤?.[n] ?? 0) })).sort((a, b) => a.z - b.z);
+function shadows() { // 그림자: 조각 모양을 왼쪽으로 눕힘. 풀빛에 가까운 푸른 초록, 겹쳐도 더 진해지지 않음
+  const c = cnv(MW, MH), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false;
+  for (const o of OBJ) { if (P.그림자없음.includes(o.n)) continue; const s = SP[o.n], k = s[3] > 90 ? 0.42 : 0.5; g.save(); g.translate(Math.round(o.x), Math.round(o.y) - 2); g.transform(o.f ? -1 : 1, 0, k, 0.2, 0, 0); g.drawImage(A, s[0], s[1], s[2], s[3], -s[4], -s[5], s[2], s[3]); g.restore(); }
+  const d = g.getImageData(0, 0, MW, MH), p = d.data; for (let i = 0; i < p.length; i += 4) { const on = p[i + 3] > 100; p[i] = 58; p[i + 1] = 118; p[i + 2] = 128; p[i + 3] = on ? 82 : 0; }
+  g.putImageData(d, 0, 0); ground.getContext('2d').drawImage(c, 0, 0);
+}
+function lights() { // 밤 불빛: 앞 물건에 가려지는 것까지 미리 계산
+  const c = cnv(MW, MH), g = c.getContext('2d'); lightC = { c, spots: [] };
+  for (const o of OBJ) {
+    g.globalCompositeOperation = 'destination-out'; sprite(g, o.n, o.x, o.y, o.f); g.globalCompositeOperation = 'source-over';
+    const s = SP[o.n]; if (s[6]) { sprite(g, o.n, o.x, o.y, o.f, AL); lightC.spots.push(o.n === 'lamp' ? [o.x, o.y - 48, 66] : [o.x, o.y - Math.min(60, s[3] * 0.4), Math.min(130, s[2] * 0.85)]); }
+  }
+  const h = cnv(MW, MH), q = h.getContext('2d'); // 번짐은 네 단계 고리(도트 결에 맞춤)
+  for (const [x, y, r] of lightC.spots) for (const [k, a] of [[1, 0.1], [0.72, 0.11], [0.46, 0.12], [0.24, 0.12]]) { q.fillStyle = `rgba(255,196,104,${a})`; q.beginPath(); q.ellipse(x, y + 14, r * k, r * k * 0.66, 0, 0, 7); q.fill(); }
+  lightC.h = h;
+}
+
+// ── 그리기 ──
+const cv = $('cv'), ctx = cv.getContext('2d');
+function size() {
+  S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
+  const bar = S.vh - $('bar').getBoundingClientRect().top, top = $('top').getBoundingClientRect().bottom;
+  S.Z = S.over ? Math.min((S.vw - 32) / MW, (S.vh - bar - top - 32) / MH) : Math.max(1, Math.ceil(S.vw / MW)); S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
+}
+function origin() {
+  if (S.over) return [(S.vw - MW * S.Z) / 2, S.mid - (MH * S.Z) / 2];
+  const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
+  return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh, MH - hh) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
+}
+function draw(now) {
+  const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = S.night ? '#39466f' : '#cfeaf3'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(ground, 0, 0);
+  const live = [];
+  for (const [rid, d] of Object.entries(P.방)) if (d.임원) live.push({ n: 'p_' + rid, x: d.임원[0], y: d.임원[1] - (Math.floor(t / 600 + rid.length) % 4 === 0 ? 1 : 0), z: d.임원[1] });
+  live.push({ n: 'p_guest', x: P.손님[0], y: P.손님[1], z: P.손님[1] });
+  P.벌.forEach(([x, y], i) => live.push({ n: i % 2 ? 'p_bee2' : 'p_bee1', x: x + Math.round(Math.sin(t / 1400 + i * 2) * 26), y: y + Math.round(Math.cos(t / 900 + i) * 6), z: 9999, f: Math.cos(t / 1400 + i * 2) < 0 }));
+  for (const [x, y] of P.연기 || []) live.push({ n: 'smoke', x: x + (Math.floor(t / 500) % 3), y: y - (Math.floor(t / 350) % 4), z: 9998 });
+  const all = [...OBJ, ...live].sort((a, b) => a.z - b.z);
+  ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, 14, 5, 0, 0, 7); ctx.fill(); }
+  for (const p of all) sprite(ctx, p.n, p.x, p.y, p.f);
+  if (S.night) {
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = P.밤색 || '#8593d6'; ctx.fillRect(0, 0, MW, MH);
+    ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(lightC.h, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0);
+    ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  plates(o);
+}
+// ── 이름표와 누르는 자리 ──
+const made = {};
+for (const [rid, d] of Object.entries(P.방)) { const b = document.createElement('button'); b.className = 'plate'; b.type = 'button'; b.textContent = V.b[rid].name; b.addEventListener('click', () => enter(rid)); $('hot').append(b); made[rid] = [b, d]; }
+for (const [name, x, y] of P.빈땅) { const b = document.createElement('span'); b.className = 'plate lot'; b.textContent = `${name} 자리`; $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; }
+function plates(o) {
+  for (const [b, d] of Object.values(made)) {
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), X = o[0] + x * S.Z - w / 2, Y = o[1] + y * S.Z - 30, on = S.labels && X + w > 0 && X < S.vw && Y > -20 && Y < S.vh;
+    b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(Math.min(Math.max(X, 4), S.vw - w - 4))}px,${Math.round(Y)}px)`;
+  }
+}
+function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', (e) => { if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z; S.cam = [Math.min(MW - hw, Math.max(hw, drag[2] - dx / S.Z)), Math.min(MH - hh, Math.max(hh, drag[3] - dy / S.Z))]; } } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (d?.[4]) return; const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } });
+function enter(rid) { // 한 번 누르면 방(시안에서는 방 소개 판까지만)
+  const e = EXEC[rid], r = $('room'), p = e && SP['p_' + rid]; S.zone = rid; $('room-h').textContent = V.b[rid].name;
+  $('room-sub').textContent = e ? `${e.name} · ${e.title}. ${e.job}` : rid === 'post' ? '몽글비제작소에 편지를 남기는 곳이에요' : '몽글비제작소가 만든 앱과 장난감을 모아 둔 곳이에요';
+  const c = $('room-img'), s = p || SP[P.방[rid].집]; c.width = s[2]; c.height = s[3]; c.style.width = s[2] * (p ? 3 : 1) + 'px'; c.getContext('2d').drawImage(A, s[0], s[1], s[2], s[3], 0, 0, s[2], s[3]); r.hidden = false; $('b-exit').focus();
+}
+const leave = () => { $('room').hidden = true; if (S.zone) made[S.zone][0].focus({ preventScroll: true }); S.zone = null; };
+const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; $('hint').textContent = v ? '집을 누르면 바로 들어가요' : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); };
+const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
+$('b-exit').addEventListener('click', leave); addEventListener('keydown', (e) => e.key === 'Escape' && leave());
+$('b-view').addEventListener('click', () => view(!S.over)); $('b-time').addEventListener('click', () => { S.night = !S.night; tint(); }); addEventListener('resize', size);
+(async () => {
+  const k = Q.get('안') || 'a'; [A, AL] = await Promise.all([img(`조각/${k}.png`), img(`조각/${k}-빛.png`), document.fonts.ready]);
+  makeGround(); shadows(); lights(); tint(); view(S.over); if (Q.get('방')) enter(Q.get('방'));
+  const f = (n) => { draw(n); requestAnimationFrame(f); }; f(0); window.__ready = true;
+})();
