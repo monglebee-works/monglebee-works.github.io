@@ -1,10 +1,11 @@
 // 마을 길을 걷는 임원(누르면 미리 써 둔 글로 대화)과 서류를 나르는 작은 꿀벌. 그림·화면 값(S·P·EXEC·A …)은 game.js 것을 쓴다.
-// 길은 배치.js 의 길을 잘게 나눈 점이고, 집·나무·소품에 닿는 점은 빼서 아예 못 지나간다(물은 다리로만 건너게 배치.js 길을 그려 둠).
+// 임원·꿀벌 길은 배치.js 의 길을 잘게 나눈 점이고, 집·나무·소품에 닿는 점은 빼서 아예 못 지나간다(물은 다리로만 건너게 배치.js 길을 그려 둠).
+// 손님은 길 밖 풀밭도 걷는다: 지도를 8점 칸으로 나눠 물·집·나무 몸통·소품 칸만 막고(다리 위 길 칸은 열림), 너비 우선 찾기 뒤 곧게 펴서 감.
 'use strict';
 window.주민 = (() => {
   const 사이 = 12, 걸음 = 32, 날갯짓 = 74, 동네 = 430, 내빠르기 = 120; // 길 점 간격, 임원·꿀벌 빠르기(지도 점/초), 임원이 집에서 벗어나는 거리, 손님 빠르기
   const 물음 = [['일', '무슨 일 하세요?'], ['지금', '지금 뭐 하세요?'], ['만든것', '만든 것 보여 주세요'], ['좋아', '뭘 좋아하세요?']];
-  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 곳: -1, 길: [], 왼: false, 걷: false }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 앞숫자 = null;
+  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 앞숫자 = null;
   const 누구 = document.getElementById('who'), 창 = document.getElementById('talk');
 
   // ───────── 길 ─────────
@@ -39,6 +40,35 @@ window.주민 = (() => {
     점.forEach((_, i) => { if (!큰.has(i)) 점[i] = [NaN, NaN]; }); // 외딴 길 조각은 안 씀
     for (const [rid, d] of Object.entries(P.방)) 집앞[rid] = 가까운([(d.누름[0] + d.누름[2]) / 2 + 20, d.누름[3] + 24]);
   }
+  // ───────── 손님이 걷는 땅(칸) ─────────
+  const 칸 = 8; let 칸W, 칸H, 열림; // 크기는 game.js 가 읽힌 뒤 땅놓기에서 정함
+  const 칸번호 = (x, y) => Math.min(칸H - 1, Math.max(0, Math.floor(y / 칸))) * 칸W + Math.min(칸W - 1, Math.max(0, Math.floor(x / 칸)));
+  const 칸점 = (k) => [(k % 칸W) * 칸 + 칸 / 2, Math.floor(k / 칸W) * 칸 + 칸 / 2];
+  const 갈수 = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && !!열림[칸번호(x, y)];
+  function 땅놓기() {
+    칸W = Math.ceil(MW / 칸); 칸H = Math.ceil(MH / 칸); 열림 = new Uint8Array(칸W * 칸H); const 다리 = new Uint8Array(열림.length); // 길 점이 지나는 칸과 그 둘레는 물 위라도 열림(물은 다리로만 건너게 길을 그려 둠)
+    for (const [x, y] of 점) if (x > 0) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) 다리[칸번호(x + a * 칸, y + b * 칸)] = 1;
+    for (let k = 0; k < 열림.length; k++) { const [x, y] = 칸점(k); 열림[k] = !막힘(x, y) && (다리[k] || !S.wet(x, y)) ? 1 : 0; }
+  }
+  const 곧음 = (p, q) => { const n = Math.ceil(거리(p, q) / 4); for (let i = 1; i <= n; i++) if (!갈수(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n)) return false; return true; };
+  function 찾기(x, y, tx, ty) { // 지금 자리에서 닿는 칸 중 누른 곳에 가장 가까운 칸까지. 길은 [x, y] 점들
+    let s = 칸번호(x, y);
+    if (!열림[s]) { let m = Infinity; for (let k = 0; k < 열림.length; k++) if (열림[k]) { const d = 거리(칸점(k), [x, y]); if (d < m) { m = d; s = k; } } }
+    const 온 = new Int32Array(열림.length).fill(-1), q = new Int32Array(열림.length), t = 칸번호(tx, ty); let 끝칸 = s, 최소 = 거리(칸점(s), [tx, ty]), 끝 = 1; 온[s] = s; q[0] = s;
+    for (let h = 0; h < 끝 && 끝칸 !== t; h++) {
+      const k = q[h], i = k % 칸W, j = (k - i) / 칸W;
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const I = i + a, J = j + b, n = J * 칸W + I;
+        if (I < 0 || J < 0 || I >= 칸W || J >= 칸H || 온[n] >= 0 || !열림[n] || (a && b && (!열림[j * 칸W + I] || !열림[J * 칸W + i]))) continue; // 대각선은 모서리를 깎지 않게
+        온[n] = k; q[끝++] = n; const d = 거리(칸점(n), [tx, ty]); if (d < 최소) { 최소 = d; 끝칸 = n; }
+      }
+    }
+    const 칸들 = []; for (let k = 끝칸; k !== s; k = 온[k]) 칸들.unshift(칸점(k));
+    if (끝칸 === t && 갈수(tx, ty)) 칸들.push([tx, ty]); // 누른 곳이 열린 칸이면 그 점까지
+    const 점들 = [[x, y], ...칸들], 길 = []; // 앞에서부터 곧게 보이는 가장 먼 점으로 건너뛰어 지그재그를 폄
+    for (let i = 0; i < 점들.length - 1;) { let j = i + 1; while (j + 1 < 점들.length && 곧음(점들[i], 점들[j + 1])) j++; 길.push(점들[j]); i = j; }
+    return 길;
+  }
   const 퍼짐 = (s) => { const 온 = new Map([[s, -1]]), q = [s]; for (const i of q) for (const j of 이웃[i]) if (!온.has(j)) { 온.set(j, i); q.push(j); } return 온; };
   const 가는길 = (a, b) => { const 온 = 퍼짐(b), r = [a]; if (!온.has(a)) return r; while (r.at(-1) !== b) r.push(온.get(r.at(-1))); return r; };
   const 문 = (rid) => { const [a, , c, d] = P.방[rid].누름; return [(a + c) / 2 + 14, d]; }, 나는길 = (a, rid) => [...가는길(a, 집앞[rid]).slice(1), 문(rid)]; // 벌은 길을 따라가다 문 앞까지 들어감
@@ -70,21 +100,28 @@ window.주민 = (() => {
       b.쉼 = 1.4; b.갈 = 아무(Object.keys(집앞).filter((r) => r !== b.갈)); b.길 = 나는길(b.곳, b.갈);
     }
   }
-  // 손님(나): 바깥 길 위를 걷는다. 바닥을 누르면 그 곁 길까지, 화살표는 누르는 동안 그쪽으로 이어진 길을 따라감. 카메라가 따라옴
+  // 손님(나): 바깥 풀밭·길·다리를 걷는다. 바닥을 누르면 그곳(막힌 곳이면 그 곁)까지, 집을 누르면 문 앞까지 간 뒤 들어감. 화살표는 누르는 동안 그쪽으로, 막히면 멈춤. 카메라가 따라옴
   const 쪽 = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   function 내걸음(초) {
     if (S.zone) return;
     let dx = 0, dy = 0; for (const k of 눌린) { dx += 쪽[k][0]; dy += 쪽[k][1]; }
-    if ((dx || dy) && !나.길.length) { // 지금 선 점에서 누른 쪽과 가장 비슷한 이웃 길 점으로
-      const n = Math.hypot(dx, dy); let 고른 = -1, 좋음 = 0.45;
-      for (const j of 이웃[나.곳] || []) { const v = [점[j][0] - 나.x, 점[j][1] - 나.y], d = Math.hypot(...v) || 1, c = (v[0] * dx + v[1] * dy) / d / n; if (c > 좋음) { 좋음 = c; 고른 = j; } }
-      if (고른 >= 0) 나.길 = [고른];
+    if (dx || dy) {
+      const n = Math.hypot(dx, dy), x = 나.x + dx / n * 내빠르기 * 초, y = 나.y + dy / n * 내빠르기 * 초;
+      나.길 = []; 나.집 = null; if (dx) 나.왼 = dx < 0; 나.걷 = 갈수(x, y); if (나.걷) { 나.x = x; 나.y = y; }
+    } else {
+      나.걷 = 나.길.length > 0; if (!나.걷) return;
+      if (still) { [나.x, 나.y] = 나.길.at(-1); 나.길 = []; } else 나아감(나, 초, 내빠르기);
+      if (!나.길.length && 나.집) { const rid = 나.집; 나.집 = null; 나.걷 = false; return enter(rid); }
     }
-    나.걷 = 나.길.length > 0; if (!나.걷) return;
-    if (still) { const q = 나.길.at(-1); [나.x, 나.y] = 점[q]; 나.곳 = q; 나.길 = []; } else 나아감(나, 초, 내빠르기);
     if (!S.over && !말 && !drag) { const f = still ? 1 : Math.min(1, 초 * 5); pan(S.cam[0] + (나.x - S.cam[0]) * f, S.cam[1] + (나.y - 20 - S.cam[1]) * f); }
   }
-  function 가기(x, y) { 끝(false); const q = 가까운([x, y]); 나.길 = 나.곳 >= 0 && q >= 0 ? 가는길(나.곳, q).slice(1) : []; }
+  function 가기(x, y) { 끝(false); 나.집 = null; 나.길 = 찾기(나.x, 나.y, x, y); }
+  function 집가기(rid) { // 문 앞에 서 있으면 바로 들어가고, 멀면 문 앞까지 걸어간 뒤 들어감
+    const p = 점[집앞[rid]];
+    if (거리([나.x, 나.y], p) < 30) return enter(rid);
+    if (S.over) { view(false); pan(나.x, 나.y - 20); }
+    가기(...p); 나.집 = rid;
+  }
   const 글쇠 = (e, 눌) => { if (!쪽[e.key]) return false; if (눌) { 끝(false); 눌린.add(e.key); } else 눌린.delete(e.key); return true; };
   addEventListener('blur', () => 눌린.clear());
   const 올림 = matchMedia('(hover: hover)').matches;
@@ -156,7 +193,7 @@ window.주민 = (() => {
   function 끝(돌아감 = true) { if (!말) return false; const w = 말; 말 = null; 창.hidden = true; document.body.classList.remove('talking'); size(); pan(...S.cam); w.쉼 = 0.4; w.보냄 = true; if (돌아감) { draw(앞때); w.단추.focus({ preventScroll: true }); } return true; }
 
   function 시작() {
-    길놓기(); 나.곳 = 가까운(P.손님); [나.x, 나.y] = 점[나.곳]; // 손님은 처음 자리 곁 길 위에서 시작
+    길놓기(); 땅놓기(); [나.x, 나.y] = 점[가까운(P.손님)]; // 손님은 처음 자리 곁 길 위에서 시작
     for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
       const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).at(-1), w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
       b.type = 'button'; b.append(el('span', '', EXEC[rid].name)); b.setAttribute('aria-label', `${EXEC[rid].name}, ${EXEC[rid].title}. 누르면 말 걸기`);
@@ -168,5 +205,5 @@ window.주민 = (() => {
     $('talk-x').addEventListener('click', () => 끝()); 숫자바뀜();
   }
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게
-  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 가기, 글쇠, 살핌: { 점, 이웃, 임원, 벌, 나 } };
+  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 벌, 나, 갈수, 집앞 } };
 })();

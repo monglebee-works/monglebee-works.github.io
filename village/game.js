@@ -37,6 +37,7 @@ function makeGround() {
   const isle = mask(blobs(P.섬 || [])), soil = mask((q) => { for (const [x, y, a, b] of P.밭 || []) { q.beginPath(); q.moveTo(x, y); q.lineTo(x + a, y + a / 2); q.lineTo(x + a - b, y + (a + b) / 2); q.lineTo(x - b, y + b / 2); q.fill(); } });
   const pl = P.광장 || [], at = (m, x, y) => (x < -E || y < -E || x >= MW + E || y >= MH + E ? 0 : m[(y + E) * GW + x + E]);
   const wet = (x, y) => at(water, x, y) > 127 && at(isle, x, y) < 128;
+  S.wet = (x, y) => wet(Math.round(x), Math.round(y)); // 손님이 못 들어가는 물(주민.js)
   const flow = (x, y) => { const q = smooth(x * 0.6, y * 2.2, 13); return h2(x >> 3, y) > 0.985 ? C.물[4] : C.물[q > 0.8 ? 3 : q < 0.3 ? 1 : 2]; };
   for (let y = -E; y < MH + E; y++) for (let x = -E; x < MW + E; x++) {
     const i = (y + E) * GW + x + E, n = h2(x >> 1, y >> 1), jx = x + Math.round((smooth(x, y, 7) - 0.5) * 9), jy = y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5), k = ((y & 127) * 128 + (x & 127)) * 4;
@@ -153,7 +154,7 @@ setInterval(reloadLive, 180_000);
 
 // ───────── 이름표(누르면 그 집 안으로) ─────────
 const made = {};
-for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); b.addEventListener('click', () => enter(rid)); $('hot').append(b); made[rid] = [b, d]; }
+for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); b.addEventListener('click', () => 주민.집가기(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = el('span', 'plate lot', `${name} 자리`); b.append(el('small', '', '짓는 중인 빈 땅')); $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; } // 계열사가 들어설 빈 땅: 덜 된 집이 아니라 공사 팻말
 function plateNums() { for (const [rid, [b]] of Object.entries(made)) if (P.방[rid]) { const s = b.lastChild, v = plateText(rid); if (s.textContent !== v) { s.textContent = v; b._w = b._h = 0; } b.setAttribute('aria-label', `${V.b[rid].name}${v ? ', 오늘 ' + v : ''}. 누르면 집 안으로`); } }
 plateNums();
@@ -171,7 +172,7 @@ function plates(o) {
 }
 
 // ───────── 방 안 ─────────
-// 집을 한 번 누르면 바로 방 안. 「나가기」는 늘 왼쪽 위 같은 자리, Esc 도 나감.
+// 집을 누르면 손님이 문 앞까지 걸어간 뒤 방 안(문 앞이면 바로). 「나가기」는 늘 왼쪽 위 같은 자리, Esc 도 나감.
 const room = $('room'), MAP_LABEL = cv.getAttribute('aria-label');
 function act(text, href, cls) { const a = el('a', 'act ' + cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 function fillRoom(rid) {
@@ -219,7 +220,7 @@ let drag = null;
 cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', (e) => { if (S.zone) { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (!drag[4] && Math.hypot(dx, dy) <= 8) return; drag[4] = 1; drag[0] = e.clientX; drag[1] = e.clientY; 방안.끌기(dx, dy); return; } if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
 cv.addEventListener('pointercancel', () => { drag = null; });
-cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (!d || d[4]) return; if (S.zone) return 방안.누름(e.clientX, e.clientY); const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } else 주민.가기((e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z); });
+cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (!d || d[4]) return; if (S.zone) return 방안.누름(e.clientX, e.clientY); const rid = hit(e); if (rid) 주민.집가기(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } else 주민.가기((e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z); });
 const view = (v) => { 주민.끝(false); S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집이나 임원을 눌러 보세요' : '집이나 임원을 눌러 보세요. 땅을 누르면 가까이 봐요') : '바닥을 누르면 걸어가요. 집이나 임원을 눌러 보세요'; size(); };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
 $('b-exit').addEventListener('click', leave);
