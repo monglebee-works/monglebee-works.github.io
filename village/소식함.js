@@ -12,14 +12,14 @@ window.소식함 = (() => {
     say: 'Leave a note', send: 'Post', safe: 'Don’t share your name, phone number or school. Notes stay here for everyone to read',
     empty: 'No notes yet. Leave the first one', loading: 'Loading', fail: 'The guestbook didn’t load', again: 'Try again',
     sent: 'Your note is posted', mine: 'You', report: 'Report', reportOf: (s) => `Report the note from ${s}`, reported: 'Reported. The note is now hidden for everyone',
-    night: (h) => `Notes can’t be posted at night. You can write again at ${h} in the morning`, closed: 'Notes can’t be posted right now', down: 'That didn’t go through. Try again in a moment',
+    night: (h) => `Notes can’t be posted at night. You can write again at ${h} in the morning`, closed: 'Notes can’t be posted right now', out: 'A moderator removed you, so you can’t join for a while', down: 'That didn’t go through. Try again in a moment',
     no: { word: 'That can’t be posted. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t posted', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be posted', long: 'That’s too long', fast: 'Please wait a little before the next one', same: 'You just posted that' },
   } : {
     title: '마을 소식함', close: '닫기', tabs: ['몽글비 소식', '방명록'], none: '아직 소식이 없어요', all: '소식 모두 보기',
     say: '방명록 남기기', send: '남기기', safe: '이름·전화번호·학교는 쓰지 마세요. 남긴 글은 모두에게 계속 보여요',
     empty: '아직 남긴 글이 없어요. 첫 글을 남겨 보세요', loading: '불러오는 중이에요', fail: '방명록을 못 불러왔어요', again: '다시 불러오기',
     sent: '글을 남겼어요', mine: '나', report: '신고', reportOf: (s) => `${s} 글 신고`, reported: '신고한 글을 모두에게서 가렸어요',
-    night: (h) => `밤에는 글을 남길 수 없어요. 아침 ${h}시부터 쓸 수 있어요`, closed: '지금은 글을 남길 수 없어요', down: '보내지 못했어요. 잠시 뒤에 다시 해 주세요',
+    night: (h) => `밤에는 글을 남길 수 없어요. 아침 ${h}시부터 쓸 수 있어요`, closed: '지금은 글을 남길 수 없어요', out: '운영자가 내보내서 한동안 들어올 수 없어요', down: '보내지 못했어요. 잠시 뒤에 다시 해 주세요',
     no: { word: '이 말은 남길 수 없어요. 다르게 써 주세요', link: '링크나 번호는 쓸 수 없어요', contact: '주소나 다른 앱 이야기처럼 보여서 남기지 않았어요', meet: '나이나 사는 곳을 묻거나 만나자는 말, 사진이나 성적인 말은 남길 수 없어요', long: '글이 너무 길어요', fast: '조금 뒤에 다시 남겨 주세요', same: '방금 남긴 글과 같아요' },
   };
   const SHOW = 50; // 화면에 두는 방명록 글 수(서버 BOOK_SHOW 와 같게)
@@ -54,7 +54,7 @@ window.소식함 = (() => {
   }
   /** 목록 대신 보이는 안내(불러오는 중·못 불러옴·아직 없음). 빈 글자면 목록이 보인다 */
   function tell(text, retry) { rest.hidden = !text; list.hidden = !!text; again.hidden = !retry; if (restText.textContent !== text) restText.textContent = text; }
-  /** 쓰기 막힘(밤·운영자 닫음): 까닭을 적고 글 칸을 잠근다. 읽기는 그대로 */
+  /** 쓰기 막힘(밤·운영자 닫음·내보냄): 까닭을 적고 글 칸을 잠근다. 읽기는 그대로 */
   function lock(text) { input.disabled = send.disabled = !!text; note.textContent = text; }
   function item(m) {
     const name = en ? m.name.en : m.name.ko, own = mine.has(m.id), d = el('div', 'msg'), who = el('p', 'who', `${own ? T.mine : name} · ${new Date(m.at).toLocaleDateString(en ? 'en' : 'ko', { month: 'short', day: 'numeric' })}`);
@@ -72,13 +72,13 @@ window.소식함 = (() => {
     try {
       const d = await call('/book', { text });
       if (d.ok) { mine.add(d.m.id); input.value = ''; list.prepend(item(d.m)); while (list.childElementCount > SHOW) list.lastChild.remove(); tell(''); list.scrollTop = 0; note.textContent = T.sent; }
-      else if (d.no === 'night' || d.no === 'closed') lock(d.no === 'night' ? T.night(d.to) : T.closed);
+      else if (['night', 'closed', 'out'].includes(d.no)) lock(d.no === 'night' ? T.night(d.to) : T[d.no]);
       else { note.textContent = T.no[d.no] || T.down; input.focus(); }
     } catch { note.textContent = T.down; }
     busy = false; send.disabled = input.disabled;
   }
   async function report(id, d) {
-    try { const r = await call('/book/report', { id }); if (!r.ok) { note.textContent = T.no.fast; return; } if (d.contains(document.activeElement)) list.focus(); d.remove(); note.textContent = T.reported; if (!list.childElementCount) tell(T.empty); }
+    try { const r = await call('/book/report', { id }); if (r.no === 'out') return lock(T.out); if (!r.ok) { note.textContent = T.no.fast; return; } if (d.contains(document.activeElement)) list.focus(); d.remove(); note.textContent = T.reported; if (!list.childElementCount) tell(T.empty); }
     catch { note.textContent = T.down; }
   }
 
