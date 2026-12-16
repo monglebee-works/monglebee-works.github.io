@@ -130,7 +130,9 @@ function draw(now) {
   ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, p.넓, p.넓 * 0.36, 0, 0, 7); ctx.fill(); }
   for (const p of all) p.그림 ? p.그림() : sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) { // 밤: 온 마을을 짙은 밤색으로 곱하고, 창문·가로등 빛과 반딧불이만 다시 밝힘
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; const x0 = Math.round(o[0] * S.dpr), y0 = Math.round(o[1] * S.dpr), x1 = Math.round((o[0] + MW * S.Z) * S.dpr), y1 = Math.round((o[1] + MH * S.Z) * S.dpr); ctx.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(0, 0, cv.width, cv.height); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.fill('evenodd'); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; const x0 = Math.round(o[0] * S.dpr), y0 = Math.round(o[1] * S.dpr), x1 = Math.round((o[0] + MW * S.Z) * S.dpr), y1 = Math.round((o[1] + MH * S.Z) * S.dpr); const N = (S.nightC ||= cnv(1, 1)), q = N.getContext('2d'); if (N.width !== cv.width || N.height !== cv.height) { N.width = cv.width; N.height = cv.height; }
+    q.setTransform(1, 0, 0, 1, 0, 0); q.imageSmoothingEnabled = false; q.fillStyle = P.밤색; q.fillRect(0, 0, N.width, N.height); q.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); q.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); 주민.등불(q); // 걷는 임원과 꿀벌은 저마다 작은 등불을 든 것처럼 둘레 밤색을 옅게
+    ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(N, 0, 0); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
   }
@@ -141,8 +143,8 @@ function draw(now) {
 // live.js 의 today 가 한국 시각 오늘과 다르면(자정 지남·올리기 멈춤) 어제 숫자를 「오늘」로 보이지 않게 모두 확인 안 됨
 const liveFresh = (L, now) => !!L && L.today === new Date(now).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 const NUM = (rid) => { const L = window.VILLAGE_LIVE, n = L?.execs?.[rid] ?? null; return n && !liveFresh(L, Date.now()) ? { ok: null, no: null, job: '확인 안 됨' } : n; };
-const cnt = (n) => (Number.isInteger(n) ? `${n}건` : '확인 안 됨');
-function plateText(rid) { if (!EXEC[rid]) return ''; const n = NUM(rid); return n && Number.isInteger(n.ok) ? `결재 ${n.ok}·반려 ${n.no}` : '결재 확인 안 됨'; }
+const cnt = (n) => (Number.isInteger(n) ? `${n}건` : '');
+function plateText(rid) { if (!EXEC[rid]) return ''; const n = NUM(rid); return n && Number.isInteger(n.ok) ? `결재 ${n.ok}·반려 ${n.no}` : ''; } // 건수를 못 읽은 집은 이름만
 function reloadLive() { // 3분마다 live.js 를 다시 읽음(이 파일만 바뀌면 화면 숫자가 따라 바뀜)
   const s = document.createElement('script'); s.src = `./live.js?t=${Date.now()}`;
   s.onload = s.onerror = () => { s.remove(); plateNums(); 주민.숫자바뀜(); if (S.zone) fillRoom(S.zone); };
@@ -180,7 +182,8 @@ function fillRoom(rid) {
   if (e) {
     const n = NUM(rid), m = e.made[0];
     $('room-sub').textContent = `${e.name} · ${e.title}. ${e.job}`;
-    for (const [k, v] of [['오늘 결재', cnt(n?.ok)], ['오늘 반려', cnt(n?.no)], ['지금 하는 일', n?.job ?? '확인 안 됨']]) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); nums.append(d); }
+    for (const [k, v] of [['오늘 결재', cnt(n?.ok)], ['오늘 반려', cnt(n?.no)], ['지금 하는 일', n?.job]]) if (v && v !== '확인 안 됨') { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); nums.append(d); } // 못 읽은 줄은 숨김
+    nums.hidden = !nums.children.length;
     const at = L && new Date(L.at);
     $('room-at').textContent = at ? `${at.getMonth() + 1}월 ${at.getDate()}일 ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')} 기준${V.liveNote ? ' · ' + V.liveNote : ''}` : '숫자를 아직 못 읽었어요';
     acts.append(act(`${e.name}에게 물어보기`, V.ask, 'main'));

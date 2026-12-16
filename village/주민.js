@@ -87,10 +87,16 @@ window.주민 = (() => {
     else { const a = 발 > 0 ? 2 : 0, b = 2 - a; ctx.drawImage(A, sx, sy + h - f, m, f, -ax, -ay + h - f - a, m, f); ctx.drawImage(A, sx + m, sy + h - f, w - m, f, m - ax, -ay + h - f - b, w - m, f); ctx.drawImage(A, sx, sy, w, h - f, -ax, -ay - 1, w, h - f); }
     ctx.restore();
   }
+  // 꿀벌은 모든 것 위로 날지만 임원과 겹칠 때는 그 뒤로 지나가서 얼굴을 안 가림
+  const 벌높이 = (b, k) => 임원.reduce((z, w) => (Math.abs(b.x - w.x) < 40 * k && b.y - 30 * k > w.y - 78 * k && b.y - 56 * k < w.y ? Math.min(z, w.y - 0.5) : z), 9999);
+  function 등불(g) { // 밤 빛 지도에 가로등처럼 가장자리가 옅어지는 빛
+    const k = 배(), 빛 = (x, y, r) => { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,244,214,.95)'); c.addColorStop(0.45, 'rgba(255,240,200,.8)'); c.addColorStop(1, 'rgba(255,232,180,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    for (const w of 임원) 빛(w.x, w.y - 24 * k, 52 * k); for (const b of 벌) 빛(b.x, b.y - 42 * k, 28 * k);
+  }
   function 목록(t) {
     const k = 배(), r = [];
     임원.forEach((w, i) => r.push({ x: w.x, y: w.y, z: w.y, 넓: 13 * k, 그림: () => 세움('p_' + w.rid, w.x, w.y - (!w.걷 && Math.floor(t / 600 + i) % 4 === 0 ? 1 : 0), w.왼, w.걷 ? (Math.floor(t / 170 + i) % 2 ? 1 : -1) : 0) }));
-    벌.forEach((b) => r.push({ x: b.x, y: b.y, z: b.y, 넓: 7 * k, 그림: () => {} }, { x: b.x, y: b.y, z: 9999, 그림: () => 세움(b.n % 2 ? 'p_bee2' : 'p_bee1', b.x, b.y - 30 * k + Math.sin(t / 260 + b.n * 2) * 3 * k, b.왼) }));
+    벌.forEach((b) => r.push({ x: b.x, y: b.y, z: b.y, 넓: 7 * k, 그림: () => {} }, { x: b.x, y: b.y, z: 벌높이(b, k), 그림: () => 세움(b.n % 2 ? 'p_bee2' : 'p_bee1', b.x, b.y - 30 * k + Math.sin(t / 260 + b.n * 2) * 3 * k, b.왼) }));
     r.push({ x: P.손님[0], y: P.손님[1], z: P.손님[1], 넓: 13 * k, 그림: () => 세움('p_guest', ...P.손님) });
     return r;
   }
@@ -145,5 +151,5 @@ window.주민 = (() => {
     $('talk-x').addEventListener('click', () => 끝()); 숫자바뀜();
   }
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게
-  return { 시작, 여백, 움직임, 목록, 자리, 숫자바뀜, 끝, 말걸기, 살핌: { 점, 이웃, 임원, 벌 } };
+  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 살핌: { 점, 이웃, 임원, 벌 } };
 })();
