@@ -8,8 +8,8 @@ const 임원 = { vp: ['콩콩이', '새싹 난 완두콩, 망토와 확인판'],
 const P = window.배치, SP = window.조각, $ = (i) => document.getElementById(i), im = new Image();
 $('t').textContent = 글.이름; $('one').textContent = 글.낫;
 im.onload = () => {
-  const fig = (to, n, z, [a, b]) => { const s = SP[n], f = document.createElement('figure'), c = document.createElement('canvas'), q = document.createElement('figcaption'), t = document.createElement('b'); c.width = s[2]; c.height = s[3]; c.style.width = s[2] * z + 'px'; c.getContext('2d').drawImage(im, s[0], s[1], s[2], s[3], 0, 0, s[2], s[3]); t.textContent = a; q.append(t, b); f.append(c, q); $(to).append(f); };
-  for (const r of ['vp', 'plan', 'dev', 'promo', 'admin', 'tools', 'shop', 'post']) fig('h', P.방[r].집, SP[P.방[r].집][2] > 190 ? 0.75 : 1, 글.집[r]); for (const [r, t] of Object.entries(임원)) fig('p', 'p_' + r, 2, t); window.__ready = true;
+  const fig = (to, n, z, [a, b]) => { const L = [].concat(n).map((m) => SP[m]), s = [0, 0, L.reduce((w, q) => w + q[2] + 4, -4), Math.max(...L.map((q) => q[3]))], f = document.createElement('figure'), c = document.createElement('canvas'), q = document.createElement('figcaption'), t = document.createElement('b'); c.width = s[2]; c.height = s[3]; c.style.width = s[2] * z + 'px'; let x = 0; for (const q of L) { c.getContext('2d').drawImage(im, q[0], q[1], q[2], q[3], x, s[3] - q[3], q[2], q[3]); x += q[2] + 4; } t.textContent = a; q.append(t, b); f.append(c, q); $(to).append(f); };
+  for (const r of ['vp', 'plan', 'dev', 'promo', 'admin', 'tools', 'shop', 'post']) fig('h', P.방[r].집 === 'phone' ? ['kiosk1', 'phone', 'apps'] : P.방[r].집, 1, 글.집[r]); for (const [r, t] of Object.entries(임원)) fig('p', 'p_' + r, 2, t); window.__ready = true;
 };
 im.src = `조각/${k}.png`;
 for (const [n, v] of [['길', P.색.길], ['물', P.색.물], ['둑', P.색.둑], ['물가', P.색.물가], ['광장 돌', P.색.돌], ['광장 띠', P.색.띠], ['들꽃', P.색.들꽃], ['풀밭', ['#95cb62', '#a2d46a', '#b0dd72', '#bbe47c', '#cdee90']]]) { const d = document.createElement('div'), s = document.createElement('span'); for (const c of v) { const i = document.createElement('i'); i.style.background = c; s.append(i); } d.append(s, n); $('c').append(d); }

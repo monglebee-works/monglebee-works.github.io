@@ -12,7 +12,7 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const h2 = (a, b) => { let n = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 const smooth = (x, y, s) => { const i = Math.floor(x / s), j = Math.floor(y / s), f = x / s - i, g = y / s - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
 const C = Object.fromEntries(Object.entries(P.색).map(([k, v]) => [k, v.map(hex)]));
-let A, AL, ground, lightC;
+let A, AL, ground, lightC, meadow;
 
 // ── 땅 ──
 function curve(g, pts) { // 점을 모두 지나는 부드러운 곡선(캣멀롬). 모서리가 꺾이지 않는다
@@ -74,7 +74,7 @@ function makeGround() {
     if (z > 0.62 && q > 0.35) { const f = C.들꽃[Math.floor(h2(k >> 3, 4) * C.들꽃.length)]; for (let m = 0; m < 4; m++) { const X = x + Math.floor(h2(k, m + 5) * 22) - 11, Y = y + Math.floor(h2(k, m + 9) * 12) - 6; g.fillStyle = '#6fae4c'; g.fillRect(X, Y + 2, 1, 3); g.fillStyle = `rgb(${f})`; g.fillRect(X - 1, Y, 3, 1); g.fillRect(X, Y - 1, 1, 3); g.fillStyle = '#fff3b0'; g.fillRect(X, Y, 1, 1); } }
     else { g.fillStyle = '#7dba50'; g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); g.fillRect(x + 4, y, 1, 3); g.fillStyle = '#d6f09c'; g.fillRect(x + 1, y - 1, 1, 2); }
   }
-  ground = c;
+  ground = c; const m = cnv(128, 128); m.getContext('2d').drawImage(A, SP.g1[0], SP.g1[1], 128, 128, 0, 0, 128, 128); meadow = ctx.createPattern(m, 'repeat');
 }
 // 언덕: 칸마다 높이(블록 수). 앞 칸이 더 낮으면 그 차이만큼 절벽 블록을 쌓는다
 const cellXY = (i, j) => [920 + (i - j) * 32, (i + j) * 16];
@@ -120,7 +120,7 @@ function size() {
   S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
   S.box = $('bar').getBoundingClientRect(); const bar = S.vh - S.box.top, top = $('top').getBoundingClientRect().bottom;
-  S.Z = S.over ? Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH) : S.vw < 700 ? Math.ceil(0.6 * S.dpr) / S.dpr : Math.max(1, Math.ceil(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
+  S.Z = S.over ? Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH) : S.vw < 700 ? Math.ceil(0.6 * S.dpr) / S.dpr : Math.max(1, Math.round(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
 }
 function origin() {
   if (S.over) return [(S.vw - MW * S.Z) / 2, S.mid - (MH * S.Z) / 2];
@@ -129,8 +129,8 @@ function origin() {
 }
 function draw(now) {
   const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = S.night ? '#618563' : '#b0dd72'; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); ctx.beginPath(); ctx.rect(0, 0, MW, MH); ctx.save(); ctx.clip(); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
+  ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); const fill = (c) => { ctx.fillStyle = c; ctx.fillRect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); }; // 지도 밖도 같은 풀밭
+  fill(meadow); if (S.night) { ctx.globalCompositeOperation = 'multiply'; fill(P.밤색); ctx.globalCompositeOperation = 'source-over'; } ctx.beginPath(); ctx.rect(0, 0, MW, MH); ctx.save(); ctx.clip(); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(ground, 0, 0); falls(t);
   const live = [];
   for (const [rid, d] of Object.entries(P.방)) if (d.임원) live.push({ n: 'p_' + rid, x: d.임원[0], y: d.임원[1] - (Math.floor(t / 600 + rid.length) % 4 === 0 ? 1 : 0), z: d.임원[1] });
