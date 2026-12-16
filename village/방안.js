@@ -71,6 +71,27 @@ window.방안 = (() => {
     else { 사람('작업자', i, w, 줄번(w), w.때 === '놓기' ? 0 : 걷칸(w)); if (w.때 === '가기' && !w.뒤) { const [X, Y] = 점(w.a, w.b); ctx.fillStyle = '#5f6ab4'; ctx.fillRect(Math.round(X) - 5, Math.round(Y) - 16, 10, 8); ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(X) - 4, Math.round(Y) - 15, 8, 6); } return; }
     사람('작업자', i, { a: w.a + 앉[0], b: w.b + 앉[1] }, 4, 칸);
   }
+  // 작업자 없는 방의 임원: 책상에서 도장을 찍거나(부사장) 장부를 넘김(경영관리). 지금 하는 일이 없으면 그대로 둠
+  const 일책상 = { vpdesk: '도장', admdesk: '넘김' }, 종이 = {};
+  function 판(fa, fb, 바탕, 테) { // 바닥에 누운 종이 한 장(점 단위로 미리 그려 둠)
+    const k = [fa, fb, 바탕].join(); if (종이[k]) return 종이[k];
+    const W = fa + fb + 2, H = Math.ceil((fa + fb) / 2) + 2, c = cnv(W, H), g = c.getContext('2d');
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = x - (fb + 1), v = (y - 1) * 2, a = (u + v) / 2, b = (v - u) / 2; if (a < 0 || b < 0 || a >= fa || b >= fb) continue; g.fillStyle = a < 1 || b >= fb - 1 ? 테 : 바탕; g.fillRect(x, y, 1, 1); }
+    return (종이[k] = [c, fb + 1, 1]);
+  }
+  const 판놓기 = (p, a, b, h) => { const [X, Y] = 점(a, b); ctx.drawImage(p[0], Math.round(X) - p[1], Math.round(Y) - p[2] - h); };
+  const 숙임 = (now) => (EXEC[rid] && R.놓기.some(([n]) => 일책상[n]) && 바쁨() && !still && (now % 2600) > 700 && (now % 2600) < 1100 ? 1 : 0);
+  function 책상일(n, a, b, now) {
+    if (!일책상[n] || !바쁨()) return; const t = still ? 0 : now % 2600;
+    if (일책상[n] === '도장') { // 새 종이 → 도장이 내려와 찍힘 → 붉은 자국 → 종이를 옆으로 밀고 다음 장
+      const A = a + 12, B = b + 40, 밀림 = t > 1900 ? Math.min(12, Math.floor((t - 1900) / 60) * 2) : 0;
+      if (t < 2400) { 판놓기(판(12, 10, '#fbf7ec', '#d9d2be'), A, B + 밀림, 26); if (t > 760) 판놓기(판(4, 4, '#cc3d48', '#a8323c'), A + 4, B + 3 + 밀림, 26); }
+      const 들림 = t < 600 ? 8 : t < 760 ? 8 - Math.floor((t - 600) / 40) * 2 : t < 1000 ? 0 : 8, [X, Y] = 점(A + 6, B + 5); ctx.fillStyle = '#b0353f'; ctx.fillRect(Math.round(X) - 4, Math.round(Y) - 26 - 들림 - 3, 8, 3); ctx.fillStyle = '#9a6a3c'; ctx.fillRect(Math.round(X) - 1, Math.round(Y) - 26 - 들림 - 10, 3, 7); ctx.fillStyle = '#c08a52'; ctx.fillRect(Math.round(X) - 3, Math.round(Y) - 26 - 들림 - 13, 7, 4);
+    } else { // 펼친 장부의 오른쪽 장이 들려 왼쪽으로 넘어감
+      const 쪽 = [[14, 0], [10, 3], [6, 5], [2, 6], [-6, 5], [-10, 3], [-14, 0]], i = Math.floor((t - 1200) / 120);
+      if (i < 0 || i >= 쪽.length) return; const [w, h] = 쪽[i]; 판놓기(판(16, Math.abs(w), '#fffdf6', '#c9c2ae'), a + 8, b + 41 + Math.min(0, w), 26 + h);
+    }
+  }
   // 앞뒤: 바닥 자리가 a나 b 쪽으로 완전히 뒤에 있으면 먼저 그림. 겹친 자리(의자와 앉은 이)는 가운데로 견줌
   const 뒤임 = (p, q) => { const x = p.a1 <= q.a0 || p.b1 <= q.b0, y = q.a1 <= p.a0 || q.b1 <= p.b0; return x === y ? p.a0 + p.a1 + p.b0 + p.b1 < q.a0 + q.a1 + q.b0 + q.b1 : x; };
   const 겹침 = (p, q) => p.a0 - p.b1 < q.a1 - q.b0 + 34 && q.a0 - q.b1 < p.a1 - p.b0 + 34;
@@ -97,9 +118,10 @@ window.방안 = (() => {
     ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); ctx.imageSmoothingEnabled = false; ctx.drawImage(바탕[바탕이름()], 0, 0);
     if (S.night) for (const [s, p] of R.창) s === 'L' ? 놓기('밤창L', 0, p, 46) : 놓기('밤창R', p, 0, 46);
     ctx.lineWidth = 2; ctx.strokeStyle = '#ffc93c'; if (깃발) { const [x, y] = 점(...깃발); ctx.beginPath(); ctx.ellipse(x, y, 10, 5, 0, 0, 7); ctx.stroke(); }
-    const l = R.놓기.map(([n, a, b]) => { const [, , , , , , fa, fb] = 조각표[n], 건 = n === 'tray_ok' ? 값('ok') : n === 'tray_wait' ? 값('wait') : null; return { a0: a, b0: b, a1: a + fa, b1: b + fb, 그림: () => { 놓기(n, a, b); if (건) 더미(a, b, 건, n === 'tray_ok' ? 'top_ok' : 'top_wait'); } }; });
+    const l = 놓을것().map(([n, a, b]) => { const [, , , , , , fa, fb] = 조각표[n], 건 = n === 'tray_ok' ? 값('ok') : n === 'tray_wait' ? 대기장수() : null; return { a0: a, b0: b, a1: a + fa, b1: b + fb, 그림: () => { if (n === 'tray_wait') 판놓기(판(30, 34, 'rgba(58,40,70,.16)', 'rgba(58,40,70,.16)'), a - 4, b + 2, 0); // 바닥에 굽지 않은 받침 그림자
+      놓기(n, a, b); 책상일(n, a, b, now); if (건) 더미(a, b, 건, n === 'tray_ok' ? 'top_ok' : 'top_wait'); } }; });
     const 몸통 = (w, 그림) => l.push({ a0: w.a - 4, b0: w.b - 4, a1: w.a + 4, b1: w.b + 4, 그림 });
-    if (e) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? 4 : 숨)); }
+    if (e) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? 4 + 숙임(now) : 숨)); }
     일꾼.forEach((w, i) => 몸통(w, () => 일꾼그림(w, i, now)));
     몸통(나, () => { const [x, y] = 점(나.a, 나.b); ctx.strokeStyle = '#ffc93c'; ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 13, 6, 0, 0, 7); ctx.stroke(); 사람('손님', 0, 나, 줄번(나), 나.걷 ? 걷칸(나) : 0); });
     for (const p of 차례(l)) p.그림();
@@ -108,15 +130,18 @@ window.방안 = (() => {
 
   // ───────── 이름표(서류 더미·임원) ─────────
   const 값 = (k) => { const n = NUM(rid)?.[k]; return Number.isInteger(n) ? n : null; };
+  const 대기높이 = { 조금: 4, 보통: 14, 많이: 34 }; // 대기 서류는 숫자 없이 세 단계(조금 1~10건·보통 11~30건·많이 31건 이상)로만 공개됨. 단계마다 쌓는 장수
+  const 대기장수 = () => 대기높이[NUM(rid)?.wait] ?? null;
+  const 놓을것 = () => R.놓기.filter(([n]) => n !== 'tray_wait' || 대기장수() !== null); // 대기 건수가 공개되기 전에는 빈 받침을 두지 않음
   function 이름표쓰기() { // 건수를 못 읽으면 숫자 줄 없이 이름만
     if (!R) return; 이름표.hidden = !다옴 || !바탕[바탕이름()]; 이름표.replaceChildren();
     const 달기 = (a, b, 글, 높, 건, cls) => { const t = el('span', cls, 글); if (건 !== null) t.append(el('b', '', `${건}건`)); t._at = [a, b, 높]; 이름표.append(t); };
-    if (R.더미) for (const [k, 글] of [['ok', '결재한 것'], ['wait', '대기 중']]) 달기(R.더미[k][0] + 15, R.더미[k][1] + 15, 글, 20 + Math.min(값(k) ?? 0, 많아도), 값(k), 'tag');
+    if (R.더미) { 달기(R.더미.ok[0] + 15, R.더미.ok[1] + 15, '결재한 것', 20 + Math.min(값('ok') ?? 0, 많아도), 값('ok'), 'tag'); if (대기장수() !== null) 달기(R.더미.wait[0] + 15, R.더미.wait[1] + 15, '대기 중', 20 + 대기장수(), null, 'tag wait'); }
     if (EXEC[rid]) 달기(...R.임원, EXEC[rid].name, R.앉은임원 ? 48 : 56, null, 'tag who');
   }
   function 이름표자리() { // 더미가 화면 가장자리에 걸리면 이름표는 잘리지 않게 안쪽으로
     const 곳 = [...이름표.children].map((t) => { const [a, b, h] = t._at, [x, y] = 점(a, b), 폭 = (t._w ||= t.offsetWidth), 반 = 폭 / 2 + 4, X = 원점[0] + x * 화면.z; return { t, 폭, 높: (t._h ||= t.offsetHeight), X: X > -10 && X < S.vw + 10 ? Math.min(Math.max(X, 반), S.vw - 반) : X, Y: ((Y) => (Y > 0 ? Math.max(Y, t._h + 4) : Y))(원점[1] + (y - h) * 화면.z) }; });
-    if (R.더미) { const [p, q] = 곳, 겹 = (p.폭 + q.폭) / 2 + 4 - (p.X - q.X); if (겹 > 0 && p.Y > q.Y - q.높 && q.Y > p.Y - p.높) q.X -= 겹; } // 두 더미 이름표가 겹치면 「대기 중」을 왼쪽으로 비킴
+    if (곳[1]?.t.classList.contains('wait')) { const [p, q] = 곳, 겹 = (p.폭 + q.폭) / 2 + 4 - (p.X - q.X); if (겹 > 0 && p.Y > q.Y - q.높 && q.Y > p.Y - p.높) q.X -= 겹; } // 두 더미 이름표가 겹치면 「대기 중」을 왼쪽으로 비킴
     for (const { t, X, Y } of 곳) t.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px) translate(-50%,-100%)`;
   }
 
@@ -125,7 +150,7 @@ window.방안 = (() => {
   const 준비 = () => Promise.all([사람그림.부르기(그림), 조각 ? 0 : 그림('img/방조각.png').then((i) => { 조각 = i; })]).then(() => { 다옴 = true; });
   function 들어감(r) {
     rid = r; R = 방[r]; 눌린.clear(); 둘러봄 = false; 깃발 = null; 앞때 = performance.now(); 다음 = 앞때 + 1800; 탈 = false;
-    막 = R.놓기.map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]); if (EXEC[r]) 막.push([R.임원[0] - 5, R.임원[1] - 5, 10, 10]);
+    막 = 놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]); if (EXEC[r]) 막.push([R.임원[0] - 5, R.임원[1] - 5, 10, 10]);
     나 = { a: R.시작[0], b: R.시작[1], 길: [], 뒤: true, 왼: false, 걷: false, 온: 0 };
     일꾼 = R.작업자.slice(0, EXEC[r]?.team ?? 0).map(([a, b]) => { const 옆 = [a - 26, b], [x, y] = R.더미.ok; return { a, b, 자리: [a, b], 갈길: [옆, ...길(옆, [x + 40, y + 15])], 때: '앉음', t: 0, 길: [], 온: 0, 뒤: false, 왼: false }; }); // 의자 뒤 통로로 빠져나와 더미 앞까지(더미에 가리지 않는 쪽)
     이름표쓰기(); 크기(); 카메라(null);
@@ -136,5 +161,6 @@ window.방안 = (() => {
   function 끌기(dx, dy) { 둘러봄 = true; 눈길[0] -= dx / 화면.z; 눈길[1] -= dy / 화면.z; }
   const 글쇠 = (e, 눌) => { if (!쪽[e.key]) return false; 눌 ? 눌린.add(e.key) : 눌린.delete(e.key); return true; };
   addEventListener('blur', () => 눌린.clear());
-  return { 준비, 들어감, 나감, 그리기, 누름, 끌기, 글쇠, 크기: () => { if (R) { 크기(); 카메라(null); } }, 숫자바뀜: 이름표쓰기, 안내: () => !걸음했나 || 탈, 살핌: () => ({ 나, 일꾼, 막, 빈, 길, 화면, 원점, 점, R }) };
+  // shortcut: 숫자가 바뀌어 받침이 새로 생긴 자리에 손님이 서 있으면 그 안에 남음. 드문 일이라 그대로 둠
+  return { 준비, 들어감, 나감, 그리기, 누름, 끌기, 글쇠, 크기: () => { if (R) { 크기(); 카메라(null); } }, 숫자바뀜: () => { if (R) 막 = [...놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]), ...막.filter((m) => m[2] === 10 && m[3] === 10)]; 이름표쓰기(); }, 안내: () => !걸음했나 || 탈, 살핌: () => ({ 나, 일꾼, 막, 빈, 길, 화면, 원점, 점, R }) };
 })();
