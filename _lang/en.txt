@@ -5124,3 +5124,15 @@ Apps=/apps/, Malangbee=/malangbee/, Privacy Policy
 ## common.malangbee-privacy
 <a href="/malangbee/privacy.html">Malangbee Privacy Policy</a>
 
+## common.malangbee-terms
+<a href="/malangbee/terms.html">Malangbee Terms of Use</a>
+
+## malangbee/terms.001
+Malangbee Terms of Use | Monglebee Works
+
+## malangbee/terms.002
+Terms of use for Malangbee, a free app of little toys
+
+## malangbee/terms.003
+Apps=/apps/, Malangbee=/malangbee/, Terms of Use
+

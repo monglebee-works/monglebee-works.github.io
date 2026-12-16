@@ -5109,3 +5109,15 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 ## common.malangbee-privacy
 <a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a>
 
+## common.malangbee-terms
+<a href="/malangbee/terms.html">말랑벌 이용약관</a>
+
+## malangbee/terms.001
+말랑벌 이용약관 (Malangbee Terms of Use) | 몽글비제작소
+
+## malangbee/terms.002
+무료 손장난 앱 말랑벌의 이용약관
+
+## malangbee/terms.003
+앱=/apps/, 말랑벌=/malangbee/, 이용약관
+
