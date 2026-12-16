@@ -471,6 +471,21 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     out.write_text(s, encoding="utf-8")
 
 
+# 한국어만 내는 손으로 만든 쪽(실험용): 머리글·바닥글·구글 태그만 끼운다. 영어판·놀이터 목록에는 넣지 않는다(사이트맵에는 seo_check 가 요구해서 넣는다).
+KO_ONLY = ["sigh/index.html"]
+
+
+def ko_only(ko, all_langs, names):
+    for rel in KO_ONLY:
+        f = ROOT / rel
+        s = re.sub(r'<link rel="alternate"[^>]*>\n?', "", f.read_text(encoding="utf-8"))
+        s = gtm(frame(s, ko, set())).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
+        path = url_of(rel, "ko")
+        s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
+        f.write_text(s, encoding="utf-8")
+    return len(KO_ONLY)
+
+
 def sm_alts(rel, all_langs):
     return "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}"/>' for l in all_langs) \
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}"/>'
@@ -510,7 +525,7 @@ def sitemap(pages, all_langs):
         alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for rel in briefing.PAGES:   # 몽글브리핑: 한국어만
+    for rel in briefing.PAGES + KO_ONLY:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼)
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -538,6 +553,7 @@ if __name__ == "__main__":
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages, names)}쪽에 머리글·바닥글 끼움")
+    print(f"한국어만 쪽 {ko_only(ko, all_langs, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
