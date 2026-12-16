@@ -1,2 +1,2 @@
 // 몽글비 마을 구경판 숫자(만들어진 파일): 방별 오늘 결재·반려 건수와 지금 하는 일(정해진 말)
-window.VILLAGE_LIVE={"at":1797382429286,"today":"2026-12-16","execs":{"vp":{"ok":4,"no":5,"job":"여러 일 챙기기"},"plan":{"ok":null,"no":null,"job":"새 앱 생각 찾기"},"dev":{"ok":14,"no":12,"job":"앱 출시 준비"},"promo":{"ok":9,"no":5,"job":"쇼츠 영상 만들기"},"admin":{"ok":38,"no":19,"job":"결과물 점검하기"},"tools":{"ok":2,"no":3,"job":"여러 일 챙기기"}}};
+window.VILLAGE_LIVE={"at":1797383334422,"today":"2026-12-16","execs":{"vp":{"ok":7,"no":5,"job":"앱 만들고 고치기"},"plan":{"ok":null,"no":null,"job":"새 앱 생각 찾기"},"dev":{"ok":14,"no":12,"job":"앱 출시 준비"},"promo":{"ok":9,"no":5,"job":"여러 일 챙기기"},"admin":{"ok":40,"no":19,"job":"결과물 점검하기"},"tools":{"ok":2,"no":3,"job":"결과물 점검하기"}}};
