@@ -340,6 +340,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .doc h1 { font-size: var(--text-h2); margin: var(--s2) 0 var(--s2); }
 .doc h2 { font-size: var(--text-h3); margin: var(--s7) 0 var(--s2); padding-top: var(--s5); border-top: var(--line); scroll-margin-top: 96px; }
 .doc h2:focus { outline: none; }
+.doc h2.h1like { font-size: var(--text-h2); margin: var(--s2) 0 var(--s2); padding-top: 0; border-top: 0; }  /* 둘째 언어 이후 쪽 제목: 쪽에는 h1이 하나뿐이어야 해서 h2로 두되 보이는 모습은 h1과 같게 */
 .doc h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--text-lg); margin: var(--s5) 0 var(--s2); }
 .doc p, .doc ul, .doc ol { margin-bottom: var(--s2); }
 .doc ul, .doc ol { padding-left: var(--s5); }
