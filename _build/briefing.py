@@ -1,5 +1,5 @@
 """몽글브리핑(/briefing/): _src/briefing/posts.json(번호: 공개일) + _src/briefing/<번호>.md 로 목록과 글 쪽을 만든다. 한국어만(영어 원고 없음).
-- 글 틀(.md): 첫 줄 「**몽글브리핑 N호** · …」, `# 제목`, `**한 줄 요약**: …`, `## 소제목`, 문단, 마지막 줄 장난감 주소. 글자는 고치지 않고 그대로 쓴다.
+- 글 틀(.md): 첫 줄 「**몽글브리핑 N호** · …」, `# 제목`, `**한 줄 요약**: …`, `## 소제목`, 문단, 표(| 칸 | 칸 |), 마지막 줄 장난감 주소. 글자는 고치지 않고 그대로 쓴다.
 - 하루 두 판: posts.json 값을 "2026-12-12 오전" / "2026-12-12 오후" 로 쓰면 목록 날짜 옆에 표시(없으면 표시 없음).
 - 새 호: N.md 와 posts.json 한 줄을 더하고 python3 _build/build.py. 호마다 따로 커밋해 두면 그날 그 커밋까지만 올려 공개할 수 있다.
 - 모양은 briefing/briefing.css 한 곳. build.py 가 main 에서 build() 를 한 번 부르고, sitemap 에 PAGES 를 더한다."""
@@ -36,9 +36,18 @@ def parse(n, day, md):
             p["sum"] = b.split(":", 1)[1].strip()
         elif re.fullmatch(r"https?://\S+", b):
             p["blocks"].append(("url", b))
+        elif b.startswith("|"):   # 표: 첫 줄 제목 칸, 둘째 줄(|---|)은 건너뜀
+            p["blocks"].append(("table", [[c.strip() for c in r.strip().strip("|").split("|")] for i, r in enumerate(b.split("\n")) if i != 1]))
         else:
             p["blocks"].append(("p", b))
     return p
+
+
+def table(rows):
+    """휴대폰에서는 briefing.css 가 한 줄을 「상황 · 되는지 · 알아 둘 것」으로 접는다. 접어도 표로 읽히게 role 을 적는다."""
+    head = "".join(f'<th role="columnheader" scope="col">{esc(c)}</th>' for c in rows[0])
+    body = "".join('<tr role="row">' + f'<th role="rowheader" scope="row">{esc(r[0])}</th>' + "".join(f'<td role="cell">{esc(c)}</td>' for c in r[1:]) + "</tr>" for r in rows[1:])
+    return f'<table class="brf-table" role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{body}</tbody></table>'
 
 
 def ymd(day):
@@ -103,6 +112,8 @@ def post_body(p, ps, d):
             parts.append(f"<h2>{esc(t)}</h2>")
         elif kind == "url":
             parts.append(f'<p><a class="brf-go" href="{esc(t)}">{esc(t)}</a></p>')
+        elif kind == "table":
+            parts.append(table(t))
         else:
             parts.append(f"<p>{esc(t)}</p>")
     i = ps.index(p)
