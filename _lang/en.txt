@@ -362,7 +362,7 @@ Mac only
 Out now
 
 ## apps.005
-DiskOne: All-in-One Mac Management Solution
+DiskOne: All-⁠in-⁠One Mac Management Solution
 
 ## apps.006
 Is your external SSD still healthy, and really fast? One app tells you.
@@ -689,7 +689,10 @@ Apple silicon & Intel
 Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app.
 
 ## diskone.promo
-All features free until Dec 31 · 50% off for launch in January
+All features free until Dec 31
+
+## diskone.promo2
+50% off for launch in January
 
 ## diskone.005
 Download for Mac (1.0.4)
