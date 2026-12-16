@@ -19,7 +19,7 @@ def houses_a():
     for k,w in ((46,16),(53,10)): s.line(31-w//2,k,31+w//2,k,R['dark'][3])
     o['h_dev']=s
     s=H('inn','pink',[[(62,28),(96,10),(128,62),(93,78)],[(31,76),(66,58),(94,98),(94,110),(60,126)]])
-    for c in ('fff6e4','fdeacb'): s.px[(s.px[...,:3]==hx(c)).all(-1)&(s.px[...,3]>0),:3]=hx('ffe6a8')
+    for c in ('fff6e4','fdeacb','e9cba0'): s.px[(s.px[...,:3]==hx(c)).all(-1)&(s.px[...,3]>0),:3]=hx('ffe6a8')
     s=grow(s,10,34,10,0); s.put(A(horn,68,46,0,0),58,0); o['h_promo']=s
     s=H('chapel','slate',[[(50,0),(84,50),(50,66)]],False)
     m=(load('x/citysim/chapel.png')); 

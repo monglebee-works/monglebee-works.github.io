@@ -80,7 +80,7 @@ def build():
         s=N(f,w,h,ox,oy); s.anchor=(ox,np.nonzero(s.px[...,3].any(1))[0].max()+1); o['h_'+n]=s
     src=key_bg(load('raw/yar/iso-64x64-outside.png')); st=load('raw/seth/iso-64x64-building_2.png')
     def cube(c,r): 
-        im=src[r*64:r*64+64,c*64:c*64+64]; out=bright(im,{},1.28); p=im[...,:3].astype(int); g=(p[...,1]>=p[...,0])&(p[...,1]-p[...,2]>45)&(im[...,3]>0)
+        im=src[r*64:r*64+64,c*64:c*64+64]; out=bright(im,{},1.55,(1.05,1.02,.97)); p=im[...,:3].astype(int); g=(p[...,1]>=p[...,0])&(p[...,1]-p[...,2]>45)&(im[...,3]>0)
         l=p[g]@np.array([.3,.59,.11]); q=np.clip((l-85)/22,0,3).astype(int); out[g,:3]=np.array([hx(x) for x in ('95cb62','a8d76d','b4df75','c9ec8b')])[q]
         w=(p[...,2]>p[...,0]+40)&(im[...,3]>0); out[w,:3]=np.clip(out[w,:3].astype(int)+(10,22,14),0,255); a=Art(64,64); a.px=out; a.glow=np.zeros((64,64),bool); a.anchor=(32,64); return a
     for i,c in enumerate((1,2,3,4,5,7,8)): o['cl%d'%i]=cube(c,7)

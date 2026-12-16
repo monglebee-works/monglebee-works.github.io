@@ -122,6 +122,7 @@ def common():
     o['mailbox']=A(mailbox,34,46); o['board']=A(board,84,84,oy=62); o['idea']=A(desk,66,66,oy=48); o['anvil']=A(hammer,72,56,ox=30,oy=42); o['apps']=A(apps,100,72,oy=42); o['ledger']=A(ledger,50,52,oy=38); o['stamp']=A(stamp,96,64,oy=38); o['smoke']=A(smoke,24,38,ol=False)
     F=bright(load('raw/furn/furnitureandwalls.png'),{},1.12)
     for n,(x0,y0,x1,y1) in dict(well=(12,505,52,570),cart=(160,452,222,502),barrel=(193,62,223,95),crates=(63,510,97,544),pot=(255,390,290,441)).items(): o[n]=arr(F[y0:y1,x0:x1])
+    o['well']=arr(bright(F[505:570,12:52],{},1.5))
     for n,f in dict(oak='x/citysim/oaktree.png',fir='x/citysim/firtree.png',pine='x/citysim/pinetree.png').items(): o[n]=arr(green(load(f)))
     o['oak2']=arr(green(load('x/citysim/oaktree.png'),(1.12,1.0,.95))); src=key_bg(load('raw/yar/iso-64x64-outside.png')); y=lambda x0,y0,x1,y1,g=True: arr((green if g else bright)(src[y0:y1,x0:x1]))
     # 벚꽃: 참나무 잎을 분홍 색띠로

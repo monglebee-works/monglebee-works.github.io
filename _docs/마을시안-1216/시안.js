@@ -57,7 +57,11 @@ function makeGround() {
     D[i * 4] = r[0]; D[i * 4 + 1] = r[1]; D[i * 4 + 2] = r[2]; D[i * 4 + 3] = 255;
   }
   g.putImageData(out, 0, 0);
-  if (P.언덕) hills(g);
+  if (P.언덕) { // 절벽 윗면에 올라온 길은 절벽 다음에 한 번 더 칠한다
+    hills(g); const up = mask(strokes(P.윗길 || [])), d = g.getImageData(0, 0, MW, MH), q = d.data;
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const v = at(up, x + Math.round((smooth(x, y, 7) - 0.5) * 9), y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5)); if (v < 128) continue; const z = smooth(x, y * 2, 22) + (h2(x >> 1, y >> 1) - 0.5) * 0.35, r = C.길[z > 0.72 ? 3 : z < 0.26 ? 1 : 2], i = (y * MW + x) * 4; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
+    g.putImageData(d, 0, 0);
+  }
   // 풀포기·들꽃: 길·물·광장을 피해 무리 지어 심음
   const free = (x, y) => !(at(rim, x, y) || at(shore, x, y) || at(soil, x, y) || pl.some(([a, b, q]) => Math.hypot(x - a, (y - b) * 2) < q + 14));
   for (let k = 0; k < (MW * MH) / 1500; k++) {
@@ -144,8 +148,10 @@ for (const [rid, d] of Object.entries(P.방)) { const b = document.createElement
 for (const [name, x, y] of P.빈땅) { const b = document.createElement('span'); b.className = 'plate lot'; b.textContent = `${name} 자리`; $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; }
 function plates(o) {
   for (const [b, d] of Object.values(made)) {
-    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), X = o[0] + x * S.Z - w / 2, Y = o[1] + y * S.Z - 30, on = S.labels && X + w > 0 && X < S.vw && Y > -4 && Y + 28 < S.vh - S.bar - 2 && !(X < 130 && Y < 58);
-    b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(Math.min(Math.max(X, 4), S.vw - w - 4))}px,${Math.round(Y)}px)`;
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘려도 집이 보이면 이름표는 화면 안에 붙음
+    let Y = Math.max(o[1] + y * S.Z - 30, 8); if (X < 134 && Y < 58) Y = 62;
+    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + 28 < S.vh - S.bar - 4;
+    b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }
 }
 function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
