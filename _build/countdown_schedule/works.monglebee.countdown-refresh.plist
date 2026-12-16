@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- 카운트다운 길잡이 자료 갱신 예약. 이 파일은 저장소에만 둔다(켜는 명령이 ~/Library/LaunchAgents 로 복사). 시간표는 run.sh 가 정한다. -->
+<!-- 카운트다운 길잡이 자료 갱신 예약. 이 파일은 저장소에만 둔다(켤 때 __HOME__ 을 홈 폴더 경로로 바꿔 ~/Library/LaunchAgents 에 둔다). 시간표는 run.sh 가 정한다. -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>works.monglebee.countdown-refresh</string>
   <key>ProgramArguments</key>
-  <array><string>/bin/bash</string><string>/Users/mino/.monglebee-countdown/run.sh</string></array>
+  <array><string>/bin/bash</string><string>__HOME__/.monglebee-countdown/run.sh</string></array>
   <key>StartCalendarInterval</key>
   <array>
     <dict><key>Minute</key><integer>0</integer></dict>
@@ -17,7 +17,7 @@
   </array>
   <!-- run.sh 가 띄운 caffeinate 가 작업이 끝나도 살아 있게 -->
   <key>AbandonProcessGroup</key><true/>
-  <key>StandardOutPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
-  <key>StandardErrorPath</key><string>/Users/mino/.monglebee-countdown/run.log</string>
+  <key>StandardOutPath</key><string>__HOME__/.monglebee-countdown/run.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.monglebee-countdown/run.log</string>
 </dict>
 </plist>

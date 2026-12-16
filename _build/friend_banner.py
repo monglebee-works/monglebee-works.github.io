@@ -1,8 +1,8 @@
 """이일 팀장 깜짝 소개 얇은 띠 배너(시안 a로 확정, 2026-12-13). 홈에는 <!--#friend-banner--> 한 줄, 바닥글에는 <!--#friend-foot--> 한 줄만 있다.
 build.py 가 한국어판에서만 _parts/friend-banner.html(+ assets/friend-banner.css)로 바꿔 끼우고, 영어판은 빈칸으로 둔다.
 고칠 곳(한곳씩):
-  - 띠 문구: _lang/ko.txt 의 friend.line (사장님 확정 문구), 채널 이름: friend.head (큰 화면에만 보임)
-  - 얼굴 그림: FACE  (몽몽이 팀 그림이 오면 경로만 바꾼다. 위에서부터 처음 있는 파일을 쓴다)
+  - 띠 문구: _lang/ko.txt 의 friend.line (확정 문구), 채널 이름: friend.head (큰 화면에만 보임)
+  - 얼굴 그림: FACE  (새 그림이 오면 경로만 바꾼다. 위에서부터 처음 있는 파일을 쓴다)
   - 홈에서 떼려면: _src/index.html 의 <!--#friend-banner--> 줄만 지우거나 옮긴다.
 """
 import pathlib

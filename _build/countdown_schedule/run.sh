@@ -8,8 +8,12 @@
 # 키는 키체인에서만 읽고 어디에도 찍지 않는다. 키가 data.json 에 섞였으면 푸시하지 않는다.
 # 시험: DRY_RUN=1(푸시·알림 안 함, 커밋까지만) FORCE=1(시간표 무시) NOW=YYYYmmddHHMM(시각 흉내)
 #       FETCH_CMD=<명령>(가져오기 대신) KEY_SERVICE=<키체인 이름>(확인에 쓸 키) BRANCH=<가지>(올릴 가지, 기본 main)
+# 두 번 연속 실패를 알릴 곳은 $HOME_DIR/alert_to 파일에 적는다.
 set -u
 export TZ=Asia/Seoul PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# 커밋 작성자·커밋한 사람 둘 다(다시 얹을 때도) 가림 주소로 남긴다.
+export GIT_AUTHOR_NAME="몽글비 갱신 예약" GIT_COMMITTER_NAME="몽글비 갱신 예약"
+export GIT_AUTHOR_EMAIL="362785350+monglebee-works@users.noreply.github.com" GIT_COMMITTER_EMAIL="362785350+monglebee-works@users.noreply.github.com"
 LABEL=works.monglebee.countdown-refresh
 HOME_DIR="$HOME/.monglebee-countdown"
 CLONE="$HOME_DIR/site"
@@ -51,7 +55,7 @@ fail() {
   n=$(( $(cat "$HOME_DIR/fails" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$HOME_DIR/fails"
   log "실패(${n}번째 연속): ${1}"
   if [ "$n" -eq 2 ] && [ "${DRY_RUN:-0}" != 1 ]; then
-    "$ORCA" orchestration send --to "bot:콕콕이(앱개발본부장)" --type question \
+    "$ORCA" orchestration send --to "$(cat "$HOME_DIR/alert_to")" --type question \
       --subject "카운트다운 자료 갱신 두 번 연속 실패" \
       --body "카운트다운 길잡이 자료 갱신이 두 번 연속 실패했어요(마지막 이유: $1). 기록: $HOME_DIR/run.log" >/dev/null 2>&1 \
       || log "알림 보내기도 실패"
@@ -75,8 +79,7 @@ key_ok=$(security find-generic-password -s "$KEY_SERVICE" -w 2>/dev/null | { rea
 [ "$key_ok" = ok ] || fail "키 없음 확인 실패(키가 섞였거나 키를 못 읽음), 푸시 안 함"
 log "키 없음 확인 통과, 바뀐 파일: $FILE"
 
-git add -- "$FILE" && git -c user.name="몽글비 갱신 예약" -c user.email="monglebee-works@users.noreply.github.com" \
-  commit -q -m "카운트다운 길잡이 자료 갱신 $(date '+%m/%d %H:%M')" -- "$FILE" || fail "커밋 실패"
+git add -- "$FILE" && git commit -q -m "카운트다운 길잡이 자료 갱신 $(date '+%m/%d %H:%M')" -- "$FILE" || fail "커밋 실패"
 if [ "${DRY_RUN:-0}" = 1 ]; then log "시험(DRY_RUN): 커밋까지 했고 푸시는 안 함"; git reset -q --hard "origin/$BRANCH"; exit 0; fi
 
 # 푸시: monglebee-works 토큰을 GIT_ASKPASS 로만 넘긴다(명령 줄·로그에 안 남음)

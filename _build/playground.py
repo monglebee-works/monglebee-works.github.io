@@ -10,7 +10,7 @@ import apps as appdata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOW_TEST = True  # /test/ 목록 쪽이 생기면 True 로 바꾸고 build.py 를 다시 돌린다: 위쪽 메뉴·휴대폰 아래 줄·홈 세 칸의 「테스트」가 같이 켜진다
 YOUTUBE = "https://www.youtube.com/channel/UClo0oDogUTN2ZOQ6G0OOVEg"  # 유튜브 채널 주소(한 곳)
-# 「지금 해 볼 만한 것」 세 칸 = 방문 상위 순서. 주 1회 몽몽이 반응표(애널리틱스 방문 순) 보고 이 한 줄만 바꾼다. 앞에서 SHOW 개가 보인다.
+# 「지금 해 볼 만한 것」 세 칸 = 방문 상위 순서. 주 1회 애널리틱스 방문 순을 보고 이 한 줄만 바꾼다. 앞에서 SHOW 개가 보인다.
 TOP = ["resolution-expiry", "late-snack", "backward-clock", "silly-award"]  # 반응표 12/13: 결심 5·야식 4·거꾸로 시계 3·상장 3
 SHOW = 3
 # 철 맞춤 맨 위 큰 칸: (장난감, 이 날 0시부터 원래 대표 칸으로). 그동안 세 칸에서는 이 장난감을 빼고 다음 것을 보인다. 날짜가 지나면 쪽 안 스크립트가 저절로 바꾼다.
@@ -90,7 +90,7 @@ SEASON_JS = ("(function(){var n=new Date();function on(v){var p=v.split('-');ret
              "document.querySelectorAll('[data-after]').forEach(function(e){if(on(e.dataset.after))e.hidden=false})})();")
 
 
-# 홈 맨 위 「쇼츠에서 보셨나요?」 바로가기 셋(할 일 666). 쇼츠 프로필 링크가 홈으로 오므로 첫 칸에 둔다. ?from=shorts 로 애널리틱스에서 따로 센다.
+# 홈 맨 위 「쇼츠에서 보셨나요?」 바로가기 셋. 쇼츠 프로필 링크가 홈으로 오므로 첫 칸에 둔다. ?from=shorts 로 애널리틱스에서 따로 센다.
 SHORTS = [("/diskone/", "shorts-ssd", "var(--sky)", "home.074"), ("/test/ai-letter/", "test-ai-letter", "var(--honey)", "home.075"),
           ("/play/", "play-useless", "var(--mint)", "home.076")]
 

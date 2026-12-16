@@ -6,7 +6,7 @@
 
 /* 목록 카드: 위에 결과 카드 그림 크게, 아래 제목 한 줄 + 설명 한 줄 */
 .toy-shelf .toy { grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding: var(--s2); align-items: start; }
-/* 마감 관문 3차(12/13): 목록에서는 공유 카드 그림을 깔지 않고 아이콘 줄로(같은 남색 칸 반복 방지). 그림을 다시 쓰려면 이 줄만 지우면 된다 */
+/* 목록에서는 공유 카드 그림을 깔지 않고 아이콘 줄로(같은 남색 칸 반복 방지). 그림을 다시 쓰려면 이 줄만 지우면 된다 */
 .toy-shelf .toy-og { display: none; }
 .toy-shelf .toy-body { gap: var(--s2); padding-inline: 0; }
 .toy-shelf .toy-grid .toy strong { font-size: var(--text-md); }  /* 제목은 말줄임 없이 다 보이게(6차) */
@@ -46,7 +46,7 @@
 }
 @media (max-width: 359px) { .pg-fidget ul { grid-template-columns: minmax(0, 1fr); } }
 
-/* 쇼츠 바로가기(12/13, 할 일 666): 홈 맨 위와 /shorts/ 둘 다 셋. 만지작 칸(.pg-fidget) 틀·간격 그대로, 열 수만 칸 수에 맞춘다 */
+/* 쇼츠 바로가기: 홈 맨 위와 /shorts/ 둘 다 셋. 만지작 칸(.pg-fidget) 틀·간격 그대로, 열 수만 칸 수에 맞춘다 */
 .shorts-nav .pg-fidget { margin-top: 0; }
 .shorts-nav h1, .shorts-nav h2 { font-size: var(--text-md); color: var(--paper); }
 /* 중립 바탕 맞춤(5차): 제목은 먹색(밤 바탕용 --paper는 회백 바탕에서 안 보임), 홈 맨 위 칸은 위아래 32 */
