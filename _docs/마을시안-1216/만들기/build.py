@@ -65,7 +65,8 @@ def pack_sheet(o,path,var):
     H=y+h; im=im[:H]; gl=gl[:H]; im[im[...,3]==0]=0
     cols=len(np.unique(im.reshape(-1,4),axis=0)); I=Image.fromarray(im); q=I.quantize(255,method=Image.Quantize.FASTOCTREE,dither=0) if cols>256 else I.quantize(256,dither=0)
     q=I if cols>256 else q; I.save(path,optimize=True)
-    b=np.zeros((H,W),np.uint8); b[gl]=1; L=Image.fromarray(b,'P'); L.putpalette([0,0,0,255,226,140]); L.info['transparency']=0; L.save(path.replace('.png','-빛.png'),optimize=True,transparency=0)
+    gc=im.copy(); glass={tuple(int(v) for v in c) for k in ('glass',) for c in R[k]}; isg=np.array([[tuple(c) in glass for c in row] for row in im[...,:3]])
+    gc[isg&gl,:3]=(255,224,132); gc[~gl]=0; Image.fromarray(gc).save(path.replace('.png','-빛.png'),optimize=True)
     open(path.replace('.png','.js'),'w').write(f'window.{var}='+json.dumps(pos,separators=(',',':'))+';\n'); print(path,cols,'색',H)
 if __name__=='__main__':
     k=sys.argv[1]; o=common(); o.update(people.build()); o.update(grass())

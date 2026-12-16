@@ -1,4 +1,5 @@
 """마을 시안 그림 도구: 2:1 쿼터뷰 면에 무늬를 점 단위로 칠한다(빛은 오른쪽 앞, 그림자는 왼쪽). 크기·색은 여기 한곳."""
+import math
 import numpy as np
 from PIL import Image
 
@@ -196,3 +197,72 @@ def pyramid(s,a,b,h,A,B,rise,c,ov=3,k=3):
     s.line(*s.pt(a+A+ov,b+B+ov,h),*s.pt(*ap),c[4],1)
 def chimney(s,a,b,h,H,c='stone',w=9):
     s.wall('L',a,b+w,h,w,H,brick(c,1.2,7,4)); s.wall('R',a+w,b+w,h,w,H,brick(c,3,7,4)); s.box(a-1.5,b-1.5,h+H,w+3,w+3,3,c,1,3,4); s.top(a+1.5,b+1.5,h+H+3,w-3,w-3,solid(R['dark'][0]))
+
+# ── 둥근 부품(원기둥·원뿔·둥근 지붕·벌집 지붕). (cx,by)=바닥 타원의 맨 아래 ──
+def _rx(r): return np.arange(-int(r),int(r)+1)
+def lit(t): return 2.1+1.7*t-1.9*np.clip(-t-.35,0,1)   # t=-1(왼쪽) … 1(오른쪽)
+def cyl(s,cx,by,r,H,c,fn=None):
+    c=R[c] if isinstance(c,str) else c
+    for x in _rx(r):
+        t=x/r; e=(1-t*t)**.5*r/2 if abs(t)<1 else 0; yb=by-r/2+e
+        for k in range(int(H)+1):
+            q=lit(t); 
+            if fn: 
+                z=fn(math.asin(max(-1,min(1,t)))*r,k,q,t)
+                if isinstance(z,tuple): s.dot(cx+x,yb-k,z[0],z[1]); continue
+                q=z
+            s.dot(cx+x,yb-k,c[int(max(0,min(4,round(q))))])
+def disc(s,cx,by,r,c,k=3.4,g=False):
+    c=R[c] if isinstance(c,str) else c
+    for x in _rx(r):
+        e=(1-(x/r)**2)**.5*r/2
+        for y in range(int(by-r/2-e),int(by-r/2+e)+1): s.dot(cx+x,y,c[int(round(min(4,k+x/r*.6)))],g)
+def cone(s,cx,by,r,H,c,fn=None,pw=1.):
+    """by=처마 타원 맨 아래"""
+    c=R[c] if isinstance(c,str) else c; cy=by-r/2
+    for y in range(int(cy-H),int(by)+1):
+        for x in _rx(r):
+            best=None
+            for k in range(0,int(H)+1,1):
+                rr=r*(1-k/H)**pw
+                if rr<1 or abs(x)>rr: continue
+                yy=cy-k+(1-(x/rr)**2)**.5*rr/2
+                if abs(yy-y)<=1.05: best=(k,x/rr,rr); 
+            if best is None: continue
+            k,t,rr=best; q=lit(t)
+            if fn:
+                z=fn(math.asin(t)*r,k,q,t)
+                if isinstance(z,tuple): s.dot(cx+x,y,z[0],z[1]); continue
+                q=z
+            s.dot(cx+x,y,c[int(max(0,min(4,round(q))))])
+def revolve(s,cx,by,prof,H,c,fn=None):
+    """돌려 만든 덩어리: prof(k)=높이 k 에서 반지름"""
+    c=R[c] if isinstance(c,str) else c
+    for k4 in range(int(H)*4+1): # 윗부분은 반지름이 빨리 줄어 촘촘히 쌓음
+        k=k4/4; rr=prof(k)
+        if rr<1: continue
+        cy=by-prof(0)/2-k
+        for x in _rx(rr):
+            t=x/rr; e=(1-t*t)**.5*rr/2; q=lit(t)+.35*(k/H)
+            z=fn(math.asin(max(-1,min(1,t)))*rr,k,q,t) if fn else q
+            for yy in range(int(cy+e)-1,int(cy+e)+1):
+                if isinstance(z,tuple): s.dot(cx+x,yy,z[0],z[1])
+                else: s.dot(cx+x,yy,c[int(max(0,min(4,round(z))))])
+        if k4==int(H)*4:
+            for x in _rx(rr):
+                e=(1-(x/rr)**2)**.5*rr/2
+                for y in range(int(cy-e),int(cy+e)+1): s.dot(cx+x,y,c[3 if x<rr*.2 else 4])
+def skepfn(band=9):
+    """벌집(짚 꼬아 감은) 결: 둥근 띠마다 밝고 어두움 + 비스듬한 짚 매듭"""
+    def f(u,k,q,t):
+        b=k%band; q=q+(.9 if b>band-4 else 0)-(1.5 if b<1.5 else 0); return q-(.7 if (u+b*.8)%7<1.2 and b>1.5 else 0)
+    return f
+def rwin(s,cx,cy,r,frame='wood',g='glass'):
+    s.ball(cx,cy,r+2.2,r+2.2,frame,lo=1,hi=3); s.ball(cx,cy,r,r,g,g=True,lo=1); s.rect(cx-.5,cy-r,1,2*r,R[frame][1]); s.rect(cx-r,cy-.5,2*r,1,R[frame][1])
+def rdoor(s,cx,by,w,h,c='wood',frame='cream'):
+    for j in range(int(h)+3):
+        t=j/(h+2); ww=(w/2+2.5)*(1 if t<.55 else (1-((t-.55)/.45)**2)**.5); s.rect(cx-ww,by-j,2*ww,1,R[frame][3])
+    for j in range(int(h)):
+        t=j/h; ww=w/2*(1 if t<.55 else (1-((t-.55)/.45)**2)**.5)
+        for x in range(int(cx-ww),int(cx+ww)): s.dot(x,by-j,R[c][1 if (x-int(cx))%4==0 else 2])
+    s.rect(cx+w/4,by-h*.42,2,2,R['honey'][4])
