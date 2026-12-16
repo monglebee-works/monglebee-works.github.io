@@ -162,7 +162,7 @@ setInterval(reloadLive, 180_000);
 
 // ───────── 이름표(누르면 그 집 안으로) ─────────
 const made = {};
-for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); let 막 = null; b.addEventListener('pointerdown', (e) => { 막 = 막집(rid, e.timeStamp); 적음(e.timeStamp, 막 ? null : rid); }); b.addEventListener('click', (e) => { const 땅 = 막 ?? 막집(rid, e.timeStamp); 막 = null; if (!e.detail) 주민.집가기(rid); /* 자판은 늘 집으로 */ else if (땅) 걷자(e.clientX, e.clientY, e.timeStamp); else 집으로(rid, e.timeStamp); }); $('hot').append(b); made[rid] = [b, d]; }
+for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); 단추누름(b, rid, () => 주민.집가기(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = el('span', 'plate lot', `${name} 자리`); b.append(el('small', '', '짓는 중인 빈 땅')); $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; } // 계열사가 들어설 빈 땅: 덜 된 집이 아니라 공사 팻말
 function plateNums() { for (const [rid, [b]] of Object.entries(made)) if (P.방[rid]) { const s = b.lastChild, v = plateText(rid); if (s.textContent !== v) { s.textContent = v; b._w = b._h = 0; } b.setAttribute('aria-label', `${V.b[rid].name}${v ? ', 오늘 ' + v : ''}. 누르면 집 안으로`); } }
 plateNums();
@@ -225,20 +225,35 @@ $('room-more').addEventListener('toggle', 방안.크기);
 function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh - 주민.여백(), MH - hh + 주민.여백())]; };
 // 한 손가락(왼쪽 단추)은 걷기만: 짧게 누르면 그곳까지, 누르고 있으면 그쪽으로 계속(움직이면 따라감). 두 손가락은 마을 키우기·줄이기와 둘러보기. 휠도 키우기·줄이기
-const 손 = new Map(); let 땅때 = -1e9, 갈집 = null, 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 땅이나 집을 마지막에 누른 때와 그 집(땅이면 null), 걷기로 쓰는 하나, 두 손가락 상태
+const 손 = new Map(); let 땅때 = -1e9, 갈집 = null, 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 땅이나 집을 마지막에 누른 때와 그 집·화면 자리(땅이면 null), 걷기로 쓰는 하나, 두 손가락 상태
 const 적음 = (때, 집) => { 땅때 = 때; 갈집 = 집; };
 const 걷자 = (x, y, 때) => { if (S.zone) return 방안.누름(x, y); 적음(때, null); /* 처리된 때가 아니라 실제로 누른 때: 화면이 느려도 간격이 맞음 */ 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z); };
-const 막눌림 = (때) => 때 - 땅때 < 700; // 앞 누름에서 0.7초 안이면 막 누르는 중. 손가락이 닿은 순간 정함: 빨리 이어 누르면 다음 누름이 앞 누름의 click 보다 먼저 올 수 있음
-const 막집 = (rid, 때) => 막눌림(때) && 갈집 !== rid; // 막 누르다 눌린 집은 땅으로 봄. 이미 그 집으로 가는 중이면 그대로 집
-const 집으로 = (rid, 때) => { 적음(때, rid); 주민.집가기(rid); };
+const 막눌림 = (때) => 때 - 땅때 < 700; // 앞 누름에서 0.7초 안이면 막 누르는 중
+const 집으로 = (집, 때, x, y) => { 적음(때, { 집, x, y }); 주민.집가기(집); };
+// 누름이 무엇인지는 손가락이 닿은 순간 정함(빨리 이어 누르면 다음 누름이 앞 누름의 click 보다 먼저 올 수 있음). 막 누르다 눌린 집은 땅으로 보되, 앞에 정한 집을 또 누르거나 같은 자리(24점 안)를 톡톡 누르면 그 집: 첫 누름에 화면이 움직여 밑에 딴것이 와도 들어가게
+const 정함 = (e, 집) => { const 막 = 막눌림(e.timeStamp); return { 막, 집: !막 ? 집 : 갈집 && (갈집.집 === 집 || Math.hypot(e.clientX - 갈집.x, e.clientY - 갈집.y) < 24) ? 갈집.집 : null }; };
+function 단추누름(b, 집, 할일) { // 이름표는 그 집, 임원은 null. 할일: 쉬었다 누르거나 자판으로 골랐을 때
+  let 눌 = null;
+  b.addEventListener('pointerdown', (e) => {
+    눌 = null; if (document.elementFromPoint(e.clientX, e.clientY) === cv) return 그림판누름(e); // 안드로이드 크롬은 손끝 곁의 단추로 누름을 끌어옴: 실제로 닿은 곳이 그림판이면 그림판 누름
+    눌 = 정함(e, 집); if (눌.막 || 집) 적음(e.timeStamp, 눌.집 && { 집: 눌.집, x: e.clientX, y: e.clientY });
+  });
+  b.addEventListener('pointercancel', () => { 눌 = null; });
+  b.addEventListener('click', (e) => {
+    const 앞 = 눌; 눌 = null; if (!e.detail) return 할일();
+    if (!앞) { if (!막눌림(e.timeStamp)) 할일(); return; } // 그림판에서 시작해 이미 처리된 누름의 click 이 곁의 단추로 온 것은 버림
+    if (앞.집) 집으로(앞.집, e.timeStamp, e.clientX, e.clientY); else if (앞.막) 걷자(e.clientX, e.clientY, e.timeStamp); else 할일();
+  });
+}
 const 두손 = () => { const [a, b] = [...손.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; };
 const 커져있음 = () => (window.visualViewport?.scale || 1) > 1.01; // 브라우저가 이미 화면을 키운 채: 두 손가락은 브라우저에 맡겨 되돌릴 수 있게
 function 누르는동안(now) { // draw 가 매 프레임 부름
   if (!누른 || now - 누른.때 < 160) return; // 이보다 짧으면 뗄 때 처리(두 손가락의 첫 손가락에 걸음이 튀지 않게)
-  if (누른.집) { if (!누른.감) { 누른.감 = true; 집으로(누른.집, now); } return; } // 집을 누른 채면 그 집으로
+  if (누른.집) { if (!누른.감) { 누른.감 = true; 집으로(누른.집, now, 누른.x0, 누른.y0); } return; } // 집을 누른 채면 그 집으로
   if (now - 누른.앞 < 100) return; 누른.앞 = now; 누른.감 = true; 걷자(누른.x, 누른.y, now);
 }
-cv.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; cv.setPointerCapture(e.pointerId); const 집 = S.zone ? null : hit(e); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: 집 && !막집(집, e.timeStamp) ? 집 : null }; });
+const 그림판누름 = (e) => { if (e.button || !e.isPrimary) return; cv.setPointerCapture(e.pointerId); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: S.zone ? null : 정함(e, hit(e)).집 }; };
+cv.addEventListener('pointerdown', 그림판누름);
 addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; if (e.isPrimary) 손.clear(); 손.set(e.pointerId, [e.clientX, e.clientY]); if (손.size > 1 && !커져있음()) { 누른 = null; 벌림 = 두손(); } });
 addEventListener('pointermove', (e) => {
   if (손.has(e.pointerId)) 손.set(e.pointerId, [e.clientX, e.clientY]);
@@ -249,7 +264,7 @@ addEventListener('pointermove', (e) => {
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => {
   손.delete(e.pointerId); if (벌림) { 벌림끝 = performance.now(); 벌림 = 손.size > 1 ? 두손() : null; }
   if (누른?.id !== e.pointerId) return; const d = 누른; 누른 = null; if (n === 'pointercancel') return;
-  if (!d.집) 걷자(e.clientX, e.clientY, e.timeStamp); else if (!d.감) 집으로(d.집, e.timeStamp); else 적음(e.timeStamp, d.집); // 마지막에 누른 곳까지. 집을 누르고 있었으면 뗀 때만 적음
+  if (!d.집) 걷자(e.clientX, e.clientY, e.timeStamp); else if (!d.감) 집으로(d.집, e.timeStamp, d.x0, d.y0); else 적음(e.timeStamp, { 집: d.집, x: d.x0, y: d.y0 }); // 마지막에 누른 곳까지. 집을 누르고 있었으면 뗀 때만 적음
 });
 addEventListener('blur', () => { 누른 = 벌림 = null; 손.clear(); });
 addEventListener('click', (e) => { if (e.detail && performance.now() - 벌림끝 < 350) { e.preventDefault(); e.stopPropagation(); } }, true); // 두 손가락을 떼면서 단추가 눌리지 않게

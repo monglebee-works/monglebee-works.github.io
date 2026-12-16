@@ -2,7 +2,7 @@
 // 컴퓨터(화살표 키·바닥 누르기)와 휴대폰 390x844(바닥 누르기)에서 바깥 마을 손님이 걷는지, 집에 들어가 방 안을 걷고 나온 뒤 다시 바깥을 걷는지 본다.
 // 멀리서 집을 누르면 바로 안 들어가고 문 앞까지 걸어간 뒤 들어가는지, 문 앞에서 누르면 바로 들어가는지, 길 아닌 풀밭까지 가는지, 호수 물에 안 들어가는지, 다리로 물을 건너는지도 본다.
 // 막 눌러도 브라우저 확대와 마을 크기가 그대로인지, 걷는 중 방향 바꾸기·누르고 있기·두 손가락·휠·「원래 크기」, 그림판이 한 색으로 차지 않는지도 본다. 끝에 웹킷으로 확대만 한 번 더 본다.
-// 집을 누른 바로 뒤 임원, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번)도 본다.
+// 집을 누른 바로 뒤 임원, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번), 먼 집 두 번 톡톡, 임원 곁의 집도 크롬·웹킷으로 본다.
 // 바깥 길·손님 자리는 주민.살핌, 방 안은 방안.살핌() 을 읽는다. 하나라도 실패하면 끝 코드 1.
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -255,8 +255,31 @@ const 판 = await 단추자리('#hint'), 벌 = async (X, Y, r0, r1) => { for (le
   ok(dev, '쪽 오류 없음', !errs.length, errs.join(' | '));
   await ctx.close();
 }
-for (const [w, h] of [[844, 390], [390, 844], [320, 568]]) { // 문 앞에서 시작해 아무 데나 60번 막 누르기: 첫 누름만 풀밭, 세 번에 한 번은 집 위. 방에도 대화에도 안 들어감
-  await 한가할때(); const dev = `휴대폰 ${w}x${h}`, ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+const wk = await webkit.launch().catch((e) => { console.log(`확인 안 됨 웹킷이 안 뜸: ${String(e).split('\n')[0]}`); return null; });
+const 엔진들 = [['크롬', browser], ['웹킷', wk]].filter(([, b]) => b);
+for (const [엔진, 브] of 엔진들) { // 먼 집 톡톡, 주민 곁의 집, 집 누른 뒤 먼 땅: 손가락이 닿은 곳과 click 이 가는 곳이 달라도 처음 누른 것대로
+  await 한가할때(); const dev = `${엔진} 휴대폰`, ctx = await 브.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(800);
+  await page.evaluate(() => { const n = 주민.살핌.나; window.__처음 = [n.x, n.y]; });
+  // 손님은 처음 자리, 화면은 그 집으로 옮기고 집 그림에서 누를 자리를 고름. 곁: 임원 하나를 누를 자리의 왼쪽(-1)·오른쪽(1) 바로 옆에 세움. 나머지 임원은 늘 하던 대로 걸어 다님
+  const 준비 = async (rid, 곁 = 0) => { await page.waitForTimeout(800); return page.evaluate(([rid, 곁]) => { 주민.끝(false); leave(); const n = 주민.살핌.나; n.길 = []; n.집 = null; [n.x, n.y] = __처음; const [x, y, c, d] = P.방[rid].누름, 빔 = (X, Y) => X > 10 && Y > 70 && X < innerWidth - 10 && Y < innerHeight - 120 && document.elementFromPoint(X, Y) === cv && hit({ clientX: X, clientY: Y }) === rid;
+    pan((x + c) / 2, (y + d) / 2); draw(performance.now()); const o = origin(); let 자리 = null; for (let j = (y + d) / 2; j < d && !자리; j += 8) for (let i = (x + c) / 2; i < c && !자리; i += 8) { const X = o[0] + i * S.Z, Y = o[1] + j * S.Z; if (빔(X, Y)) 자리 = [X, Y]; }
+    if (!자리 || !곁) return 자리; const w = 주민.살핌.임원[0]; w.길 = []; w.쉼 = 1e9; w.x = (자리[0] - o[0]) / S.Z; w.y = (자리[1] - o[1]) / S.Z + 20; draw(performance.now()); // 단추 크기를 재고 손끝에서 5점 비켜 세움
+    const 칸 = w.단추.getBoundingClientRect(); w.x += (곁 < 0 ? 자리[0] - 5 - 칸.right : 자리[0] + 5 - 칸.left) / S.Z; draw(performance.now()); return 빔(...자리) ? 자리 : null; }, [rid, 곁]); };
+  const 끝남 = () => page.waitForFunction(() => S.zone || 주민.대화중(), null, { timeout: 30000 }).catch(() => {}).then(() => page.evaluate(() => S.zone || (주민.대화중() ? '대화' : '안 들어감')));
+  const 집들 = ['vp', 'admin', 'tools', 'plan', 'dev', 'promo'], 톡톡 = [], 곁들 = [];
+  for (const rid of 집들) { const t = await 준비(rid); if (t) { await page.touchscreen.tap(...t); await page.waitForTimeout(200); await page.touchscreen.tap(...t); } 톡톡.push(t ? await 끝남() : '자리 없음'); }
+  ok(dev, '화면을 옮겨 먼 집 여섯 채를 두 번 톡톡: 모두 들어감', 톡톡.join() === 집들.join(), 톡톡.join());
+  for (const rid of 집들) for (const 곁 of [-1, 1]) { const t = await 준비(rid, 곁); if (!t) continue; await page.touchscreen.tap(...t); 곁들.push([rid, await 끝남()]); }
+  ok(dev, '임원이 바로 곁에 선 집을 한 번: 들어가고 대화 없음', 곁들.length >= 6 && 곁들.every(([a, b]) => a === b) && await page.evaluate(() => 주민.살핌.임원.every((w) => !w.잡음)), 곁들.map((v) => v.join('→')).join(' '));
+  { const t = await 준비('dev'); await page.touchscreen.tap(...t); await page.waitForTimeout(200);
+    const g = await page.evaluate(([X0, Y0]) => { const o = origin(); for (let r = 30; r < 400; r += 10) for (let a = 0; a < 6.28; a += 0.3) { const X = X0 + r * Math.cos(a), Y = Y0 + r * Math.sin(a); if (X > 25 && Y > 70 && X < innerWidth - 25 && Y < innerHeight - 120 && [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv) && !hit({ clientX: X, clientY: Y })) return [X, Y, r, (X - o[0]) / S.Z, (Y - o[1]) / S.Z]; } return null; }, t);
+    await page.touchscreen.tap(g[0], g[1]); await page.waitForTimeout(100); const v = await page.evaluate(() => [주민.살핌.나.집, 주민.살핌.나.길.at(-1)?.map(Math.round)]); await page.waitForFunction(() => !주민.살핌.나.걷, null, { timeout: 30000 }).catch(() => {}); const 끝 = await page.evaluate(() => [S.zone, 주민.대화중(), 주민.살핌.나.x, 주민.살핌.나.y]);
+    ok(dev, '집을 누르고 0.2초 뒤 24점보다 먼 땅: 들어가지 않고 그쪽으로 걸음', v[0] === null && !끝[0] && !끝[1] && Math.hypot(끝[2] - g[3], 끝[3] - g[4]) < 80, `${g[2]}점 떨어진 땅 ${g.slice(3).map(Math.round)} → ${끝.slice(2).map(Math.round)}`); }
+  ok(dev, '쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
+}
+for (const [엔진, 브] of 엔진들) for (const [w, h] of [[844, 390], [390, 844], [320, 568]]) { // 문 앞에서 시작해 아무 데나 60번 막 누르기: 첫 누름만 풀밭, 세 번에 한 번은 집 위. 방에도 대화에도 안 들어감
+  await 한가할때(); const dev = `${엔진} 휴대폰 ${w}x${h}`, ctx = await 브.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
   let r, 씨 = w; const 막수 = () => (씨 = (씨 * 16807) % 2147483647) / 2147483647; // 늘 같은 자리 차례
   for (let n = 0; n < 5; n++) {
     await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(800);
@@ -272,7 +295,6 @@ for (const [w, h] of [[844, 390], [390, 844], [320, 568]]) { // 문 앞에서 �
   await ctx.close();
 }
 await browser.close();
-const wk = await webkit.launch().catch((e) => { console.log(`확인 안 됨 웹킷이 안 뜸: ${String(e).split('\n')[0]}`); return null; });
 for (const [dev, vp, mobile] of wk ? [['웹킷 컴퓨터', { width: 1280, height: 800 }, false], ['웹킷 휴대폰', { width: 390, height: 844 }, true], ['웹킷 태블릿', { width: 820, height: 1180 }, true]] : []) {
   await 한가할때();
   const ctx = await wk.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
