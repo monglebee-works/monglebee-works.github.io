@@ -11,9 +11,17 @@
 <body>
 <canvas id="cv" role="img" aria-label="몽글비 마을 지도. 호수 둘레에 집 여덟 채"></canvas>
 <div id="hot" role="group" aria-label="마을 안 집"></div>
+<div id="who" role="group" aria-label="마을 길을 걷는 임원"></div>
+<section id="talk" role="dialog" aria-labelledby="talk-h" hidden>
+  <h2 id="talk-h" tabindex="-1"></h2>
+  <button type="button" id="talk-x">닫기</button>
+  <div id="talk-log" aria-live="polite"><p id="talk-q" hidden></p><p id="talk-a"></p></div>
+  <div id="talk-go" hidden></div>
+  <div id="talk-ask" role="group" aria-label="물어보기"></div>
+</section>
 <header id="top"><h1>몽글비 마을</h1></header>
 <footer id="bar">
-  <p id="hint">집을 누르면 들어가고, 끌면 둘러봐요</p>
+  <p id="hint">집이나 임원을 눌러 보세요. 끌면 둘러봐요</p>
   <div id="acts">
     <button type="button" id="b-view">마을 한눈에</button>
     <button type="button" id="b-time">밤으로</button>
@@ -37,6 +45,8 @@
 <script src="./live.js"></script>
 <script src="./조각.js"></script>
 <script src="./배치.js"></script>
+<script src="./대화.js"></script>
+<script src="./주민.js"></script>
 <script src="./game.js"></script>
 </body>
 </html>

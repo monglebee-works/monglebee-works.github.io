@@ -4767,6 +4767,9 @@ https://apps.apple.com/kr/app/id6845081324
 ## home.village.say
 호수 둘레 집 여덟 채를 둘러보고 임원을 만나 보세요.
 
+## home.village.credit
+마을 그림 Yar · Seth Galbraith · SketchyLogic (<a href="https://creativecommons.org/licenses/by/3.0/deed.ko" target="_blank" rel="noopener">CC-BY 3.0</a>, 고쳐 씀) · hawkbirdtree (CC0)
+
 ## home.village.go
 몽글비 마을 구경하기
 

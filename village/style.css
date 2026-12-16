@@ -24,6 +24,37 @@ button{cursor:pointer}
 .plate.lot{background:#f1ead6;color:var(--soft);font-size:14px;pointer-events:none;border-style:dashed}
 body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate small{display:none}body.mini .plate::after{inset:-4px}
 
+/* 길을 걷는 임원: 짙은 이름표라 흰 집 이름표와 구별됨. 단추가 몸 전체를 덮어 누르는 자리는 늘 64×76 이상 */
+#who{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.npc{position:absolute;left:0;top:0;width:64px;height:84px;padding:0;background:none;border:0;border-radius:12px;pointer-events:auto;touch-action:manipulation}
+.npc span{position:absolute;left:50%;top:4px;transform:translateX(-50%);padding:0 8px;background:var(--ink);color:var(--surface);border-radius:6px;font-size:13px;line-height:20px;white-space:nowrap}
+.npc:hover span{background:var(--honey);color:var(--ink)}
+body.mini .npc{width:44px;height:44px}body.mini .npc span{display:none}
+.plate.got{background:var(--honey)}
+.plate.under{opacity:.5} /* 임원이 이름표 자리를 지나는 동안 비쳐 보임. 임원 단추가 위에 있어 나머지 자리는 그대로 눌림 */
+
+/* 말풍선 대화창: 임원 머리 위(자리가 없으면 발밑)에 붙고 꼬리가 임원을 가리킴 */
+#talk{position:fixed;left:0;top:0;width:min(360px,calc(100vw - 24px));padding:8px 16px 16px;background:var(--surface);border:2px solid var(--ink);border-radius:14px}
+#talk[hidden],#talk-q[hidden],#talk-go[hidden]{display:none}
+#talk::after{content:"";position:absolute;left:var(--tail,50%);bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--surface);border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#talk.below::after{bottom:auto;top:-9px;border-width:2px 0 0 2px}
+#talk h2{margin:0 64px 0 0;font-size:var(--t-sub);line-height:44px;font-weight:400;color:var(--soft);outline:none;box-shadow:none}
+#talk-x{position:absolute;right:8px;top:8px;min-width:56px;min-height:44px;background:none;border:0;border-radius:var(--r);font-size:var(--t-sub)}
+#talk-x:hover{background:var(--bg)}
+#talk-log{min-height:76px}
+#talk p{margin:0;font-size:var(--t-body);line-height:24px;word-break:keep-all;overflow-wrap:anywhere}
+#talk #talk-q{margin-bottom:4px;color:var(--soft);font-size:var(--t-sub);line-height:20px}
+#talk-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#talk-go .act{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--honey);border:1px solid var(--honey-hi);border-radius:var(--r);text-decoration:none;font-size:15px}
+#talk-go .act:hover{background:var(--honey-hi)}
+#talk-ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#talk-ask button{min-height:44px;padding:0 8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);font-size:15px;word-break:keep-all}
+#talk-ask button:hover{border-color:var(--ink)}
+
+body.talking #hot{visibility:hidden} /* 대화 중에는 집 이름표가 임원을 가리지 않게 */
+@media (max-width:899px){body.talking #top,body.talking #bar{display:none}} /* 좁은 화면: 대화하는 동안 판을 비켜 임원이 보이게 */
+@media (max-height:480px){#talk{width:min(640px,calc(100vw - 24px))}#talk-ask{grid-template-columns:repeat(4,1fr)}#talk-log{min-height:52px}}
+
 #top{position:fixed;left:12px;top:var(--safe-t);pointer-events:none}
 #top h1{margin:0;padding:8px 16px;font-size:var(--t-body);font-weight:400;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 
@@ -37,7 +68,7 @@ body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate s
 @media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 
 /* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 폰은 아래·넓은 화면은 오른쪽 */
-body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #credit{display:none}
+body.inroom #who,body.inroom #talk,body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #credit{display:none}
 #room[hidden]{display:none}
 #b-exit{position:fixed;left:12px;top:var(--safe-t);min-width:112px;min-height:52px;padding:0 20px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
 #b-exit::before{content:"← "}

@@ -4782,6 +4782,9 @@ A lakeside pixel village run by our bee crew
 ## home.village.say
 Look around the eight houses by the lake and meet the crew.
 
+## home.village.credit
+Village art: Yar · Seth Galbraith · SketchyLogic (<a href="https://creativecommons.org/licenses/by/3.0/deed.en" target="_blank" rel="noopener">CC-BY 3.0</a>, modified) · hawkbirdtree (CC0)
+
 ## home.village.go
 Explore Monglebee Village
 

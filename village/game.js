@@ -1,5 +1,5 @@
 // 몽글비 마을 구경판(B 호수 마을): 땅(풀·길·물·광장)은 켤 때 점 단위로 그리고, 집·나무·사람은 조각 한 장에서 꺼내 세운다.
-// 집을 누르면 방 안 · 임원 오늘 결재·반려 건수와 지금 하는 일(정해진 말) · 문의(카카오톡 채널). 서버·대화·명령은 없음.
+// 집을 누르면 방 안 · 임원 오늘 결재·반려 건수와 지금 하는 일(정해진 말) · 문의(카카오톡 채널). 임원을 누르면 미리 써 둔 글로 대화(주민.js·대화.js). 서버·명령은 없음.
 // 주소 값(캡처용): 때=밤 · 보기=한눈에 · 방=vp 등 · 이름표=0(가림) · 멈춤=1
 'use strict';
 const Q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i);
@@ -114,28 +114,27 @@ function origin() {
   const px = (v) => Math.round(v * S.dpr) / S.dpr; // 화면 점에 맞춰 지도 끝과 밤색 칠 사이에 밝은 줄이 안 생기게
   if (S.mini) return [px(S.vw / 2 - 905 * S.Z), px(S.mid - 652 * S.Z)]; // 휴대폰 한눈에: 집 여덟 채 상자(x 162~1648, y 108~1196) 가운데에 맞춤
   if (S.over) return [px((S.vw - MW * S.Z) / 2), px(S.mid - (MH * S.Z) / 2)];
-  return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh, MH - hh) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
+  return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh - 주민.여백(), MH - hh + 주민.여백()) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
 }
 function draw(now) {
+  주민.움직임(now);
   if (S.zone) return drawRoom(now);
   const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
   ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); const fill = (c) => { ctx.fillStyle = c; ctx.fillRect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); }; // 지도 밖도 같은 풀밭
   fill(meadow); ctx.save(); ctx.imageSmoothingEnabled = k % 1 !== 0; ctx.imageSmoothingQuality = 'high'; // 정수배가 아니면 부드럽게 줄임(점이 들쭉날쭉 빠지지 않게)
   ctx.drawImage(ground, -E, -E);
   const live = [];
-  for (const [rid, d] of Object.entries(P.방)) if (d.임원 && EXEC[rid]) live.push({ n: 'p_' + rid, x: d.임원[0], y: d.임원[1] - (Math.floor(t / 600 + rid.length) % 4 === 0 ? 1 : 0), z: d.임원[1] });
-  live.push({ n: 'p_guest', x: P.손님[0], y: P.손님[1], z: P.손님[1] });
-  P.벌.forEach(([x, y], i) => live.push({ n: i % 2 ? 'p_bee2' : 'p_bee1', x: x + Math.round(Math.sin(t / 1400 + i * 2) * 26), y: y + Math.round(Math.cos(t / 900 + i) * 6), z: 9999, f: Math.cos(t / 1400 + i * 2) < 0 }));
+  live.push(...주민.목록(t));
   for (const [x, y] of P.연기 || []) live.push({ n: 'smoke', x: x + (Math.floor(t / 500) % 3), y: y - (Math.floor(t / 350) % 4), z: 9998 });
   const all = [...OBJ, ...live].sort((a, b) => a.z - b.z);
-  ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, 14, 5, 0, 0, 7); ctx.fill(); }
-  for (const p of all) sprite(ctx, p.n, p.x, p.y, p.f);
+  ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, p.넓, p.넓 * 0.36, 0, 0, 7); ctx.fill(); }
+  for (const p of all) p.그림 ? p.그림() : sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) { // 밤: 온 마을을 짙은 밤색으로 곱하고, 창문·가로등 빛과 반딧불이만 다시 밝힘
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; const x0 = Math.round(o[0] * S.dpr), y0 = Math.round(o[1] * S.dpr), x1 = Math.round((o[0] + MW * S.Z) * S.dpr), y1 = Math.round((o[1] + MH * S.Z) * S.dpr); ctx.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(0, 0, cv.width, cv.height); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.fill('evenodd'); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
   }
-  ctx.restore(); plates(o);
+  ctx.restore(); plates(o); 주민.자리(o);
 }
 
 // ───────── 오늘 숫자(live.js: 방별 결재·반려 건수, 지금 하는 일 정해진 말) ─────────
@@ -146,7 +145,7 @@ const cnt = (n) => (Number.isInteger(n) ? `${n}건` : '확인 안 됨');
 function plateText(rid) { if (!EXEC[rid]) return ''; const n = NUM(rid); return n && Number.isInteger(n.ok) ? `결재 ${n.ok}·반려 ${n.no}` : '결재 확인 안 됨'; }
 function reloadLive() { // 3분마다 live.js 를 다시 읽음(이 파일만 바뀌면 화면 숫자가 따라 바뀜)
   const s = document.createElement('script'); s.src = `./live.js?t=${Date.now()}`;
-  s.onload = s.onerror = () => { s.remove(); plateNums(); if (S.zone) fillRoom(S.zone); };
+  s.onload = s.onerror = () => { s.remove(); plateNums(); 주민.숫자바뀜(); if (S.zone) fillRoom(S.zone); };
   document.head.append(s);
 }
 setInterval(reloadLive, 180_000);
@@ -160,12 +159,12 @@ plateNums();
 function plates(o) {
   const put = [], list = Object.values(made).sort((p, q) => p[1].이름표[1] - q[1].이름표[1]);
   for (const [b, d] of list) {
-    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 발치에
-    let Y = o[1] + y * S.Z - h - 2; if (Y < 8 || (X < 134 && Y < 58)) Y = Math.max(X < 134 ? 62 : 8, o[1] + R[3] * S.Z + 4);
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 화면 위 끝에(집 앞 길에 내려놓으면 걷는 임원을 가림)
+    let Y = o[1] + y * S.Z - h - 2; Y = Math.max(Y, X < 134 ? 62 : 8);
     const cut = (p, q, r, t) => Math.max(0, Math.min(o[0] + R[2] * S.Z, r) - Math.max(o[0] + R[0] * S.Z, p)) * Math.max(0, Math.min(o[1] + R[3] * S.Z, t) - Math.max(o[1] + R[1] * S.Z, q)), seen = (cut(0, 0, S.vw, S.vh) - (S.over ? 0 : cut(S.box.left, S.box.top, S.box.right, S.box.bottom))) / ((R[2] - R[0]) * (R[3] - R[1]) * S.Z * S.Z); // 집이 판·화면 끝에 반 넘게 가리면 이름표도 숨김
     const on = S.labels && seen > 0.6 && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
     if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로
-    b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
+    b._x = X; b._y = Y; b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }
 }
 
@@ -194,6 +193,7 @@ function fillRoom(rid) {
   }
 }
 function enter(rid) {
+  주민.끝(false);
   S.zone = rid; fillRoom(rid);
   document.body.classList.add('inroom'); room.hidden = false;
   $('room-h').focus();
@@ -228,17 +228,17 @@ function drawRoom(now) {
 }
 
 // ───────── 입력 ─────────
-function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; const m = d.임원; if ((x >= a && x <= c && y >= b && y <= f) || (m && Math.abs(x - m[0]) < 22 && y > m[1] - 52 && y < m[1] + 4)) return rid; } return null; }
-const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh, MH - hh)]; };
+function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
+const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh - 주민.여백(), MH - hh + 주민.여백())]; };
 let drag = null;
 cv.addEventListener('pointerdown', (e) => { if (S.zone) return; drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', (e) => { if (S.zone) return; if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
 cv.addEventListener('pointercancel', () => { drag = null; });
 cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (S.zone || d?.[4]) return; const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } });
-const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집을 누르면 바로 들어가요' : '집을 누르면 들어가고, 땅을 누르면 가까이 봐요') : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); };
+const view = (v) => { 주민.끝(false); S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집이나 임원을 눌러 보세요' : '집이나 임원을 눌러 보세요. 땅을 누르면 가까이 봐요') : '집이나 임원을 눌러 보세요. 끌면 둘러봐요'; size(); };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
 $('b-exit').addEventListener('click', leave);
-addEventListener('keydown', (e) => { if (e.key === 'Escape') return leave(); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m && !S.zone && !S.over && !e.target.closest?.('a,button:not(.plate)')) { pan(S.cam[0] + m[0] * 80, S.cam[1] + m[1] * 80); e.preventDefault(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') return 주민.끝() || leave(); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m && !S.zone && !S.over && !e.target.closest?.('a,button:not(.plate,.npc)')) { pan(S.cam[0] + m[0] * 80, S.cam[1] + m[1] * 80); e.preventDefault(); } });
 $('b-view').addEventListener('click', () => view(!S.over)); $('b-time').addEventListener('click', () => { S.night = !S.night; tint(); }); addEventListener('resize', size);
 if (V.home) $('b-home').href = V.home;
 
@@ -246,6 +246,6 @@ if (V.home) $('b-home').href = V.home;
 (async () => {
   [A, AL] = await Promise.all([img('img/조각.png'), img('img/조각-빛.png'), document.fonts.ready]);
   await Promise.all([img('img/낱그림.png').then((i) => (IMG.spr = i)), ...Object.keys(V.room.rooms).map((r) => img(`img/방-${r}.png`).then((i) => (IMG['room-' + r] = i), () => {}))]).catch(() => {}); // 방 그림을 못 읽어도 마을은 뜸
-  makeGround(); shadows(); lights(); tint(); view(S.over); if (Q.get('방') && P.방[Q.get('방')]) enter(Q.get('방'));
+  makeGround(); shadows(); lights(); 주민.시작(); tint(); view(S.over); if (Q.get('방') && P.방[Q.get('방')]) enter(Q.get('방'));
   const f = (n) => { draw(n); requestAnimationFrame(f); }; f(0); window.__ready = true;
 })().catch(() => { $('hint').textContent = '마을 그림을 못 불러왔어요. 새로 고침해 주세요'; $('acts').hidden = true; });
