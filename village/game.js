@@ -107,11 +107,13 @@ function size() {
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
   S.box = $('bar').getBoundingClientRect(); const up = S.box.top < S.vh / 2, bar = up ? 28 : S.vh - S.box.top, top = up ? S.box.bottom : $('top').getBoundingClientRect().bottom;
   const fit = Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH);
-  S.Z = S.over ? (S.mini ? fit : Math.max(fit, S.vw / GW, S.vh / GH)) : near(); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
+  S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / MH, S.vw / 1300)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near(); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 위아래 빈 땅을 줄이게 키우고, 넘치는 양옆은 끌어서 봄
 }
 function origin() {
-  if (S.over) return [(S.vw - MW * S.Z) / 2, S.mid - (MH * S.Z) / 2];
   const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
+  const px = (v) => Math.round(v * S.dpr) / S.dpr; // 화면 점에 맞춰 지도 끝과 밤색 칠 사이에 밝은 줄이 안 생기게
+  if (S.mini) return [px(S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z), px(S.mid - (MH * S.Z) / 2)];
+  if (S.over) return [px((S.vw - MW * S.Z) / 2), px(S.mid - (MH * S.Z) / 2)];
   return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh, MH - hh) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
 }
 function draw(now) {
@@ -129,7 +131,7 @@ function draw(now) {
   ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, 14, 5, 0, 0, 7); ctx.fill(); }
   for (const p of all) sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) { // 밤: 온 마을을 짙은 밤색으로 곱하고, 창문·가로등 빛과 반딧불이만 다시 밝힘
-    ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(lightC.h, 0, 0); ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); ctx.rect(0, 0, MW, MH); ctx.fill('evenodd'); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0);
+    ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; ctx.drawImage(lightC.h, 0, 0); ctx.imageSmoothingEnabled = k % 1 !== 0; ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); ctx.rect(0, 0, MW, MH); ctx.fill('evenodd'); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
   }
@@ -230,10 +232,10 @@ function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1])
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh, MH - hh)]; };
 let drag = null;
 cv.addEventListener('pointerdown', (e) => { if (S.zone) return; drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', (e) => { if (S.zone) return; if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+cv.addEventListener('pointermove', (e) => { if (S.zone) return; if (drag && (!S.over || S.mini)) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
 cv.addEventListener('pointercancel', () => { drag = null; });
 cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (S.zone || d?.[4]) return; const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } });
-const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; $('hint').textContent = v ? '집을 누르면 바로 들어가요. 땅을 누르면 그곳으로 가까이 가요' : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); };
+const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집을 누르면 들어가고, 끌면 옆도 보여요' : '집을 누르면 들어가고, 땅을 누르면 가까이 봐요') : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); if (m) S.cam = [905, S.cam[1]]; };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
 $('b-exit').addEventListener('click', leave);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') return leave(); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m && !S.zone && !S.over && !e.target.closest?.('a,button:not(.plate)')) { pan(S.cam[0] + m[0] * 80, S.cam[1] + m[1] * 80); e.preventDefault(); } });
