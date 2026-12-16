@@ -6,6 +6,7 @@
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--honey)}
 #hot{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .plate{position:absolute;left:0;top:0;min-height:28px;padding:2px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:15px;line-height:22px;white-space:nowrap;pointer-events:auto}
+.plate small{display:block;font-size:12px;line-height:16px;color:var(--soft);font-variant-numeric:tabular-nums}
 .plate::after{content:"";position:absolute;inset:-8px}
 .plate:hover{background:var(--honey)}.plate.lot{background:#f1ead6;color:var(--soft);font-size:14px;pointer-events:none}
 #top{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top))}#top h1{margin:0;padding:8px 16px;font-size:16px;font-weight:400;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}

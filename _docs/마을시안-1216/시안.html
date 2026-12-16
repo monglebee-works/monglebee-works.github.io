@@ -6,5 +6,5 @@
 <section id="room" hidden aria-labelledby="room-h"><button id="b-exit" type="button">나가기</button><div id="room-in"><canvas id="room-img"></canvas><div><h2 id="room-h"></h2><p id="room-sub"></p></div></div></section>
 <script>
 const k = new URLSearchParams(location.search).get('안') || 'a';
-for (const s of ['../../village/data.js', `조각/${k}.js`, `배치-${k}.js`, '시안.js']) document.write(`<script src="${s}"><\/script>`);
+for (const s of ['../../village/data.js', '../../village/live.js', `조각/${k}.js`, `배치-${k}.js`, '시안.js']) document.write(`<script src="${s}"><\/script>`);
 </script></body></html>

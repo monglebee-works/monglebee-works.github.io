@@ -144,13 +144,13 @@ function draw(now) {
 }
 // ── 이름표와 누르는 자리 ──
 const made = {};
-for (const [rid, d] of Object.entries(P.방)) { const b = document.createElement('button'); b.className = 'plate'; b.type = 'button'; b.textContent = V.b[rid].name; b.addEventListener('click', () => enter(rid)); $('hot').append(b); made[rid] = [b, d]; }
+for (const [rid, d] of Object.entries(P.방)) { const b = document.createElement('button'); b.className = 'plate'; b.type = 'button'; b.textContent = V.b[rid].name; const n = window.VILLAGE_LIVE?.execs?.[rid]; if (n && Number.isInteger(n.ok)) { const t = document.createElement('small'); t.textContent = `결재 ${n.ok}·반려 ${n.no}`; b.append(t); } b.addEventListener('click', () => enter(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = document.createElement('span'); b.className = 'plate lot'; b.textContent = `${name} 자리`; $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; }
 function plates(o) {
   for (const [b, d] of Object.values(made)) {
-    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘려도 집이 보이면 이름표는 화면 안에 붙음
-    let Y = Math.max(o[1] + y * S.Z - 30, 8); if (X < 134 && Y < 58) Y = 62;
-    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + 28 < S.vh - S.bar - 4;
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘려도 집이 보이면 이름표는 화면 안에 붙음
+    let Y = Math.max(o[1] + y * S.Z - h - 2, 8); if (X < 134 && Y < 58) Y = 62;
+    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - S.bar - 4;
     b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }
 }
