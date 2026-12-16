@@ -1460,7 +1460,7 @@ AI handwriting correction: <span>Hankan</span> is on the App Store
 AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
 
 ## notice/hankan-beta.005
-I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is on the App Store now. The app is in Korean.
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
 
 ## notice/hankan-beta.006
 How it works
@@ -1472,19 +1472,16 @@ Write Hangul one square at a time, and the app checks the balance of your letter
 Try it and tell us
 
 ## notice/hankan-beta.009
-Please try the “pick the prettier writing” feature, see how the squares feel to write in, and tell us whether the app's scores match how the writing looks to you.
+See how the squares feel to write in, and tell us whether the app's scores match how the writing looks to you.
 
 ## notice/hankan-beta.010
 Safe to use
 
 ## notice/hankan-beta.011
-Scoring happens only on the iPad, without the internet. Your handwriting, name and contact details never leave it. If you like, you can send us your “pick the prettier writing” results as a file yourself; that file contains neither your handwriting nor personal information.
+Scoring happens only on the iPad, without the internet. Your handwriting, name and contact details never leave it.
 
 ## notice/hankan-beta.012
-How to join
-
-## notice/hankan-beta.013
-Who: ages 14 and up (parents curious about a primary-school child's handwriting: please try it yourself first and tell us if it would suit your child)
+What you need
 
 ## notice/hankan-beta.014
 Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended)
@@ -1493,7 +1490,7 @@ Device: iPad (iPadOS 17.0 or later, Apple Pencil recommended)
 Get the app: <a href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
 ## notice/hankan-beta.016
-Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>
+Share feedback: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">Open the feedback survey (Korean)</a>. The feedback survey is for ages 14 and up.
 
 ## notice/hankan-beta.017
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>

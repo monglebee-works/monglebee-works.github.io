@@ -1457,19 +1457,16 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 써 보시고 들려주세요
 
 ## notice/hankan-beta.009
-「예쁜 글씨 고르기」 기능과 칸 필기감, 그리고 앱이 매긴 점수가 실제로 보시는 느낌과 맞는지 꼭 확인해 주셨으면 해요.
+칸에 쓰는 느낌이 어떤지, 앱이 매긴 점수가 실제로 보시는 느낌과 맞는지 꼭 확인해 주셨으면 해요.
 
 ## notice/hankan-beta.010
 안심하고 쓰세요
 
 ## notice/hankan-beta.011
-채점은 인터넷 없이 아이패드 안에서만 하고, 쓰신 글씨와 이름·연락처는 밖으로 나가지 않아요. 「예쁜 글씨 고르기」 결과는 원하시는 분만 직접 파일로 보내 주시면 되고, 그 파일에도 내 글씨와 개인정보는 들어가지 않아요.
+채점은 인터넷 없이 아이패드 안에서만 하고, 쓰신 글씨와 이름·연락처는 밖으로 나가지 않아요.
 
 ## notice/hankan-beta.012
-참여 안내
-
-## notice/hankan-beta.013
-대상: 만 14세 이상 (초등학생 아이 글씨를 보고 싶은 보호자분은 어른이 직접 써 보시고 아이에게 맞을지 알려 주세요)
+사용 안내
 
 ## notice/hankan-beta.014
 기기: 아이패드 (iPadOS 17.0 이상, 애플 펜슬 권장)
@@ -1478,7 +1475,7 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 앱 받기: <a href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
 
 ## notice/hankan-beta.016
-의견 남기기: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">의견 설문 열기</a>
+의견 남기기: <a href="https://forms.gle/jWrK1m8yUphV5yp27" target="_blank" rel="noopener">의견 설문 열기</a>. 의견 설문은 만 14세 이상만 답해 주세요.
 
 ## notice/hankan-beta.017
 <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
