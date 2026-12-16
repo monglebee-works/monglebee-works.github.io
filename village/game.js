@@ -225,14 +225,14 @@ $('room-more').addEventListener('toggle', 방안.크기);
 function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh - 주민.여백(), MH - hh + 주민.여백())]; };
 // 한 손가락(왼쪽 단추)은 걷기만: 짧게 누르면 그곳까지, 누르고 있으면 그쪽으로 계속(움직이면 따라감). 두 손가락은 마을 키우기·줄이기와 둘러보기. 휠도 키우기·줄이기
-const 손 = new Map(); let 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 걷기로 쓰는 하나, 두 손가락 상태
-const 걷자 = (x, y) => (S.zone ? 방안.누름(x, y) : 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z));
+const 손 = new Map(); let 땅때 = -1e9, 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 땅을 마지막에 누른 때, 걷기로 쓰는 하나, 두 손가락 상태
+const 걷자 = (x, y, 때) => { if (S.zone) return 방안.누름(x, y); 땅때 = 때; /* 처리된 때가 아니라 실제로 누른 때: 화면이 느려도 간격이 맞음 */ 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z); };
 const 두손 = () => { const [a, b] = [...손.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; };
 const 커져있음 = () => (window.visualViewport?.scale || 1) > 1.01; // 브라우저가 이미 화면을 키운 채: 두 손가락은 브라우저에 맡겨 되돌릴 수 있게
 function 누르는동안(now) { // draw 가 매 프레임 부름
   if (!누른 || now - 누른.때 < 160) return; // 이보다 짧으면 뗄 때 처리(두 손가락의 첫 손가락에 걸음이 튀지 않게)
   if (누른.집) { if (!누른.감) { 누른.감 = true; 주민.집가기(누른.집); } return; } // 집을 누른 채면 그 집으로
-  if (now - 누른.앞 < 100) return; 누른.앞 = now; 누른.감 = true; 걷자(누른.x, 누른.y);
+  if (now - 누른.앞 < 100) return; 누른.앞 = now; 누른.감 = true; 걷자(누른.x, 누른.y, now);
 }
 cv.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; cv.setPointerCapture(e.pointerId); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: S.zone ? null : hit(e) }; });
 addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; if (e.isPrimary) 손.clear(); 손.set(e.pointerId, [e.clientX, e.clientY]); if (손.size > 1 && !커져있음()) { 누른 = null; 벌림 = 두손(); } });
@@ -245,7 +245,7 @@ addEventListener('pointermove', (e) => {
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => {
   손.delete(e.pointerId); if (벌림) { 벌림끝 = performance.now(); 벌림 = 손.size > 1 ? 두손() : null; }
   if (누른?.id !== e.pointerId) return; const d = 누른; 누른 = null; if (n === 'pointercancel') return;
-  if (!d.집) 걷자(e.clientX, e.clientY); else if (!d.감) 주민.집가기(d.집); // 마지막에 누른 곳까지
+  if (!d.집) 걷자(e.clientX, e.clientY, e.timeStamp); else if (!d.감) 주민.집가기(d.집); // 마지막에 누른 곳까지
 });
 addEventListener('blur', () => { 누른 = 벌림 = null; 손.clear(); });
 addEventListener('click', (e) => { if (e.detail && performance.now() - 벌림끝 < 350) { e.preventDefault(); e.stopPropagation(); } }, true); // 두 손가락을 떼면서 단추가 눌리지 않게

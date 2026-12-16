@@ -5,7 +5,7 @@
 window.주민 = (() => {
   const 사이 = 12, 걸음 = 32, 날갯짓 = 74, 동네 = 430, 내빠르기 = 120; // 길 점 간격, 임원·꿀벌 빠르기(지도 점/초), 임원이 집에서 벗어나는 거리, 손님 빠르기
   const 물음 = [['일', '무슨 일 하세요?'], ['지금', '지금 뭐 하세요?'], ['만든것', '만든 것 보여 주세요'], ['좋아', '뭘 좋아하세요?']];
-  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 되돌림 = false, 앞숫자 = null; // 되돌림: 한눈에 보다가 말을 걸었으면 대화가 끝난 뒤 다시 한눈에
+  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 되돌림 = false, 연때 = 0, 창눌림 = null, 앞숫자 = null; // 되돌림: 한눈에 보다가 말을 걸었으면 대화가 끝난 뒤 다시 한눈에
   const 누구 = document.getElementById('who'), 창 = document.getElementById('talk');
 
   // ───────── 길 ─────────
@@ -194,7 +194,8 @@ window.주민 = (() => {
     const 한눈에 = S.over; if (한눈에) view(false);
     const w = 임원.find((o) => o.rid === rid), d = window.대화[rid], e = EXEC[rid], n = (차례[rid] = (차례[rid] ?? -1) + 1);
     말 = w; 되돌림 ||= 한눈에; w.잡음 = false; $('talk-h').textContent = `${e.name} · ${e.title}`; $('talk-q').hidden = true; $('talk-a').textContent = `${d.첫마디[n % d.첫마디.length]} ${d.소개}`; 길단추([]);
-    창.hidden = false; document.body.classList.add('talking'); size(); 맞춤(true); $('talk-h').focus({ preventScroll: true });
+    나.집 = null; /* 집으로 걷던 중이면 문 앞에서 멈춤: 방에 들어가면서 막 연 대화가 닫히지 않게 */
+    창.hidden = false; 연때 = performance.now(); 창눌림 = null; document.body.classList.add('talking'); size(); 맞춤(true); $('talk-h').focus({ preventScroll: true });
   }
   function 끝(돌아감 = true) { if (!말) return false; const w = 말; 말 = null; 창.hidden = true; document.body.classList.remove('talking'); if (되돌림) { 되돌림 = false; view(true); } else { size(); pan(...S.cam); } w.쉼 = 0.4; w.보냄 = true; if (돌아감) { draw(앞때); w.단추.focus({ preventScroll: true }); } return true; }
 
@@ -203,11 +204,13 @@ window.주민 = (() => {
     for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
       const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).at(-1), w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
       b.type = 'button'; b.append(el('span', '', EXEC[rid].name)); b.setAttribute('aria-label', `${EXEC[rid].name}, ${EXEC[rid].title}. 누르면 말 걸기`);
-      b.addEventListener('pointerdown', () => { w.잡음 = true; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
-      b.addEventListener('blur', () => { w.보냄 = false; }); b.addEventListener('click', () => 말걸기(rid)); 누구.append(b); 임원.push(w);
+      b.addEventListener('pointerdown', (e) => { w.잡음 = true; w.눌린때 = e.timeStamp; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
+      b.addEventListener('blur', () => { w.보냄 = false; }); b.addEventListener('click', (e) => { const 때 = w.눌린때 ?? e.timeStamp; w.눌린때 = null; if (e.detail && 때 - 땅때 < 700) 걷자(e.clientX, e.clientY, e.timeStamp); else 말걸기(rid); }); /* 땅을 막 누르던 손가락 밑에 임원이 오면 대화 대신 그쪽으로 걸음. 자판(detail 0)은 늘 대화 */ 누구.append(b); 임원.push(w);
     }
     const 집들 = Object.keys(집앞); for (let i = 0; i < 5; i++) { const a = 집들[i], z = 집들[(i + 3) % 집들.length], 길 = 가는길(집앞[a], 집앞[z]), 몇 = Math.floor(길.length * (0.25 + i * 0.12)), p = 점[길[몇]]; 벌.push({ x: p[0], y: p[1], 곳: 길[몇], 길: [...길.slice(몇 + 1), 문(z)], 갈: z, 쉼: 0, n: i }); }
     for (const [k, 글] of 물음) { const b = el('button', '', 글); b.type = 'button'; b.addEventListener('click', () => 답(k, 글)); $('talk-ask').append(b); }
+    창.addEventListener('pointerdown', (e) => { 창눌림 = e.timeStamp; }, true); // 이어 누르던 손가락이 막 열린 창의 단추에 닿지 않게(자판은 그대로). 창이 열리기 전에 닿은 손가락의 눌림도 창으로 들어오므로 그때는 눌림 때로 봄
+    창.addEventListener('click', (e) => { if (e.detail && (창눌림 ?? e.timeStamp) - 연때 < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
     $('talk-x').addEventListener('click', () => 끝()); 숫자바뀜();
   }
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게

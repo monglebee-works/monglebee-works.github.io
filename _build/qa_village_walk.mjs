@@ -9,10 +9,12 @@ const { chromium, webkit } = require(process.env.PW || 'playwright-core');
 const url = process.argv[2] || 'http://127.0.0.1:8777/village/';
 const 늦춤 = Number(process.env.SLOW || 0); // 방 그림을 이만큼(밀리초) 늦게 보냄: 느린 통신 흉내
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+const 한가할때 = async () => { for (let i = 0; i < 120 && require('os').loadavg()[0] >= 16; i++) await new Promise((f) => setTimeout(f, 10000)); }; // 컴퓨터가 바쁘면 시간을 재는 항목이 들쭉날쭉하므로 기다림(길어야 20분)
 let bad = 0;
 const ok = (dev, what, pass, info = '') => { console.log(`${pass ? '통과' : '실패'} ${dev} ${what} ${info}`); if (!pass) bad++; };
 
 for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, false], ['휴대폰', { width: 390, height: 844 }, true], ['태블릿', { width: 820, height: 1180 }, true]]) {
+  await 한가할때();
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 3 : 1 });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
@@ -141,6 +143,27 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
     for (let i = 0; i < 10; i++) { await tap(...t); await page.waitForTimeout(40); }
     await page.waitForTimeout(400); const 뒤 = await 배율(); ok(dev, `${이름} 빠르게 열 번 눌러도 크기 그대로`, 전.join() === 뒤.join() && 뒤[0] === 1, `${전} → ${뒤}`);
   }
+  { // 막 누르는 중에는 임원 위를 눌러도 걷기만, 쉬었다 누르면 대화, 막 열린 창의 단추에는 안 닿음
+    await page.evaluate(() => { document.getElementById('who').style.visibility = ''; window.__때 = {}; addEventListener('pointerdown', (e) => { if (e.target.closest?.('.npc')) __때.임원 = e.timeStamp - 땅때; __때.누 = e.timeStamp; }, true); addEventListener('click', (e) => { if (e.target.closest?.('.npc')) __때.열 = performance.now(); if (e.target.closest?.('#talk')) __때.창 = __때.누 - __때.열; }, true); });
+    const 이어 = async (...곳들) => { if (!mobile) { for (const p of 곳들) await tap(...p); return; } await Promise.all(곳들.flatMap((p) => [손('touchStart', p), 손('touchEnd')])); }; // 앞 누르기가 처리되기를 기다리지 않고 이어 누름
+    const 임원자리 = () => page.evaluate(() => { const w = 주민.살핌.임원[0]; const r = w.단추.getBoundingClientRect(), X = r.x + r.width / 2, Y = r.y + r.height * 0.6; return w.단추.contains(document.elementFromPoint(X, Y)) ? [X, Y] : null; });
+    const 준비 = async () => { await 세움(1000, 437); await page.evaluate(() => { const w = 주민.살핌.임원[0]; w.길 = []; w.x = 930; w.y = 437; w.쉼 = 1e9; draw(performance.now()); }); await page.waitForTimeout(800); };
+    const 봄 = () => page.evaluate(() => ({ 대화: !document.getElementById('talk').hidden, 걷: 주민.살핌.나.걷, 끝: 주민.살핌.나.길.at(-1)?.map(Math.round), 답: !document.getElementById('talk-q').hidden, 때: __때 }));
+    let 막, n = 0; do { // 컴퓨터가 늦어 두 번 사이가 벌어지면 막 누른 것이 아니므로 다시
+      await 준비(); const 땅 = await 화면자리(1060, 437), t = await 임원자리(); /* 자리를 미리 재 둠: 사이에 재면 그림이 느린 태블릿에서 0.7초가 넘음 */ await 이어(땅, t, t); await page.waitForTimeout(80); 막 = await 봄(); await page.waitForTimeout(1000); 막.대화 = (await 봄()).대화; // 안 열림은 1초 지켜본 뒤 판정
+    } while (막.때.임원 > 650 && ++n < 5);
+    ok(dev, '막 누르는 중 임원을 두 번 눌러도 대화 없이 그쪽으로 걸음', 막.때.임원 <= 650 && !막.대화 && 막.걷 && 막.끝?.[0] < 980 /* 임원 자리 930 + 단추 반 폭 43: 첫 땅 1060 이 아니라 임원 쪽 */, `땅을 누른 지 ${Math.round(막.때.임원)}ms, 가는 곳 ${막.끝}, 대화=${막.대화}`);
+    await 준비(); await page.waitForTimeout(1000); await tap(...await 임원자리()); await page.waitForTimeout(120); const 쉰 = await 봄();
+    await 세움(1000, 437); await tap(...await 화면자리(1060, 437)); await page.evaluate(() => 주민.살핌.임원[0].단추.focus()); await page.keyboard.press('Enter'); const 자판 = await 봄();
+    ok(dev, '쉬었다 임원을 누르면 대화가 열림(자판은 언제나)', 쉰.대화 && 자판.대화, `누르기=${쉰.대화} 자판=${자판.대화}`);
+    let 이른; n = 0; const 단추 = () => 단추자리('#talk-ask button'); await 준비(); await tap(...await 임원자리()); await page.waitForTimeout(120); const q = await 단추(); do { // 단추 자리도 한 번 열어 미리 재 둠
+      await 준비(); await page.waitForTimeout(200); const t = await 임원자리(); await 이어(t, q); await page.waitForTimeout(1000); 이른 = await 봄();
+    } while (이른.때.창 > 380 && ++n < 5);
+    await tap(...await 단추()); await page.waitForFunction(() => !document.getElementById('talk-q').hidden, null, { timeout: 3000 }).catch(() => {}); const 늦은 = await 봄();
+    await 준비(); await page.evaluate(() => { 주민.말걸기(주민.살핌.임원[0].rid); document.querySelector('#talk-ask button').focus(); }); await page.keyboard.press('Enter'); const 글쇠 = await 봄();
+    ok(dev, '막 열린 대화 창의 단추에는 이어 누른 것이 안 닿음', 이른.때.창 <= 380 && 이른.대화 && !이른.답 && 늦은.답 && 글쇠.답, `열린 지 ${Math.round(이른.때.창)}ms 답=${이른.답}, 1초 뒤 답=${늦은.답}, 열자마자 자판 답=${글쇠.답}`);
+    await page.evaluate(() => { 주민.끝(false); document.getElementById('who').style.visibility = 'hidden'; });
+  }
   await 세움(1000, 437);
   const 갈래 = async (x, y) => { const t = await 화면자리(x, y); await tap(...t); await page.waitForTimeout(120); return page.evaluate(() => { const n = 주민.살핌.나, q = n.길.at(-1); return { 끝: q && [Math.round(q[0]), Math.round(q[1])], 집: n.집, x: n.x }; }); };
   { // 걷는 중 방향 바꾸기: 왼쪽으로 가다가 오른쪽
@@ -210,6 +233,7 @@ const 판 = await 단추자리('#hint'), 벌 = async (X, Y, r0, r1) => { for (le
 await browser.close();
 const wk = await webkit.launch().catch((e) => { console.log(`확인 안 됨 웹킷이 안 뜸: ${String(e).split('\n')[0]}`); return null; });
 for (const [dev, vp, mobile] of wk ? [['웹킷 컴퓨터', { width: 1280, height: 800 }, false], ['웹킷 휴대폰', { width: 390, height: 844 }, true], ['웹킷 태블릿', { width: 820, height: 1180 }, true]] : []) {
+  await 한가할때();
   const ctx = await wk.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
   await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await page.evaluate(() => { for (const w of 주민.살핌.임원) w.쉼 = 1e9; }); await page.waitForTimeout(400);
   for (const [이름, sel] of [['땅', null], ['이름표', '.plate:not(.lot)'], ['임원', '.npc']]) {
