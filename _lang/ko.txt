@@ -4953,3 +4953,159 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 ## home.088
 <a class="btn line" href="https://apps.apple.com/kr/app/id6847110616">앱스토어에서 받기</a>
 
+## malangbee.title
+말랑벌: 손으로 만지는 무료 손장난 열 가지 | 몽글비제작소
+
+## malangbee.desc
+누르고 늘이고 터뜨리고 문지르는 손장난 열 가지. 소리와 진동이 있는 무료 아이폰·아이패드 앱 말랑벌이에요. 광고·결제·로그인이 없어요.
+
+## malangbee.name
+말랑벌
+
+## malangbee.badge
+준비 중
+
+## malangbee.lead
+손가락으로 만지며 노는 작은 손장난 열 가지예요. 손장난마다 소리와 진동이 달라요. 광고도, 결제도, 로그인도 없는 무료 앱이에요.
+
+## malangbee.soon
+앱스토어 출시 준비 중이에요
+
+## malangbee.help
+도움말·문의
+
+## malangbee.imgsuf
+.jpg
+
+## malangbee.alt
+말랑벌 첫 화면: 말랑 덩이, 쭉쭉 반죽, 알갱이 판 같은 손장난 카드
+
+## malangbee.toys-h
+손장난 열 가지
+
+## malangbee.toys-p
+하나씩 눌러서 들어가 놀아요.
+
+## malangbee.t1
+말랑 덩이
+
+## malangbee.t1p
+꾹 누르면 움푹 들어가고, 떼면 출렁이며 돌아와요.
+
+## malangbee.t2
+쭉쭉 반죽
+
+## malangbee.t2p
+양쪽 끝을 당겨 늘이다 보면 툭 끊기고, 놓으면 다시 합쳐져요.
+
+## malangbee.t3
+알갱이 판
+
+## malangbee.t3p
+톡톡 터뜨리면 음계 소리가 나고, 다 터지면 한 줄씩 다시 돋아요.
+
+## malangbee.t4
+서리 유리
+
+## malangbee.t4p
+김 서린 유리창을 문질러 닦으면 밤의 문방구가 보여요.
+
+## malangbee.t5
+돌돌 태엽
+
+## malangbee.t5p
+원을 그리며 감고 놓으면 오르골 가락이 흘러나와요.
+
+## malangbee.t6
+지퍼
+
+## malangbee.t6p
+쭉 당겨 열면 안에서 젤리비가 낮잠을 자고 있어요.
+
+## malangbee.t7
+빗방울 창문
+
+## malangbee.t7p
+물방울을 찍고 그어 이으면 합쳐져 흘러내려요.
+
+## malangbee.t8
+젤리 줄
+
+## malangbee.t8p
+줄을 튕기면 출렁이고, 줄마다 소리가 달라요.
+
+## malangbee.t9
+모래 쓸기
+
+## malangbee.t9p
+쓸어서 물결 무늬를 만들고, 기기를 흔들면 평평해져요.
+
+## malangbee.t10
+딸깍 판
+
+## malangbee.t10p
+모양이 다른 단추와 스위치를 눌러 딸깍 소리를 모아요.
+
+## malangbee.shots-h
+앱 화면
+
+## malangbee.s2
+말랑 덩이: 꾹 눌러 움푹
+
+## malangbee.s3
+서리 유리: 문질러 닦기
+
+## malangbee.s4
+모래 쓸기: 물결 무늬
+
+## malangbee.know-h
+알아 두면 좋은 것
+
+## malangbee.k1
+소리와 진동은 끌 수 있어요
+
+## malangbee.k1p
+설정에서 따로 끌 수 있어요. 꺼도 모든 손장난을 화면만으로 할 수 있어요.
+
+## malangbee.k2
+아이폰과 아이패드
+
+## malangbee.k2p
+둘 다 쓸 수 있어요. 진동은 진동을 지원하는 아이폰에서 느껴져요. 한국어와 영어를 지원해요.
+
+## malangbee.k3
+정보를 모으지 않아요
+
+## malangbee.k3p
+인터넷으로 아무것도 보내지 않고, 설정만 기기 안에 남아요.
+
+## malangbee.privacy
+개인정보 처리방침
+
+## malangbee/support.001
+말랑벌 고객 지원 (Malangbee Support) | 몽글비제작소
+
+## malangbee/support.002
+말랑벌(Malangbee) 고객 지원과 자주 묻는 질문
+
+## malangbee/support.003
+앱=/apps/, 말랑벌=/malangbee/, 고객 지원
+
+## malangbee/privacy.001
+말랑벌 개인정보 처리방침
+
+## malangbee/privacy.002
+말랑벌은 개인정보를 모으지 않아요.
+
+## malangbee/privacy.003
+앱=/apps/, 말랑벌=/malangbee/, 개인정보 처리방침
+
+## common.malangbee
+<a href="/malangbee/">말랑벌</a>
+
+## common.malangbee-support
+<a href="/malangbee/support.html">말랑벌 고객 지원</a>
+
+## common.malangbee-privacy
+<a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a>
+

@@ -4968,3 +4968,159 @@ About Commute Recap
 ## home.088
 <a class="btn line" href="https://apps.apple.com/app/id6847110616">Get it on the App Store</a>
 
+## malangbee.title
+Malangbee: Ten Free Fidget Toys for Your Fingertips | Monglebee Works
+
+## malangbee.desc
+Press, stretch, pop and wipe ten little toys with their own sounds and haptics. Malangbee is a free iPhone and iPad app with no ads, purchases or sign-in.
+
+## malangbee.name
+Malangbee
+
+## malangbee.badge
+Coming soon
+
+## malangbee.lead
+Ten little toys to play with your fingertips, each with its own sounds and haptics. Free, with no ads, no purchases and no sign-in.
+
+## malangbee.soon
+Getting ready for the App Store
+
+## malangbee.help
+Help and contact
+
+## malangbee.imgsuf
+-en.jpg
+
+## malangbee.alt
+Malangbee home screen: toy cards such as Squishy Blob, Stretchy Dough and Bubble Board
+
+## malangbee.toys-h
+Ten toys
+
+## malangbee.toys-p
+Tap one to step in and play.
+
+## malangbee.t1
+Squishy Blob
+
+## malangbee.t1p
+Press to dent it, let go and it wobbles back.
+
+## malangbee.t2
+Stretchy Dough
+
+## malangbee.t2p
+Pull both ends until it snaps, let go and it joins again.
+
+## malangbee.t3
+Bubble Board
+
+## malangbee.t3p
+Pop bubbles that play a scale, then they grow back row by row.
+
+## malangbee.t4
+Frosty Window
+
+## malangbee.t4p
+Wipe the fog to reveal a stationery shop at night.
+
+## malangbee.t5
+Wind-Up Key
+
+## malangbee.t5p
+Wind it in circles, let go and a music-box tune plays.
+
+## malangbee.t6
+Zipper
+
+## malangbee.t6p
+Unzip it to find Jellybee taking a nap.
+
+## malangbee.t7
+Rainy Window
+
+## malangbee.t7p
+Tap and drag to join the drops. They merge and run down the glass.
+
+## malangbee.t8
+Jelly Strings
+
+## malangbee.t8p
+Flick the strings, each one rings with its own note.
+
+## malangbee.t9
+Sand Raking
+
+## malangbee.t9p
+Rake wavy patterns, then shake your device to smooth the sand.
+
+## malangbee.t10
+Click Board
+
+## malangbee.t10p
+Press different buttons and switches to collect their clicks.
+
+## malangbee.shots-h
+Screens
+
+## malangbee.s2
+Squishy Blob: press to dent
+
+## malangbee.s3
+Frosty Window: wipe the fog
+
+## malangbee.s4
+Sand Raking: wavy patterns
+
+## malangbee.know-h
+Good to know
+
+## malangbee.k1
+Sound and haptics can be off
+
+## malangbee.k1p
+Turn each off separately in Settings. Every toy still works on screen alone.
+
+## malangbee.k2
+iPhone and iPad
+
+## malangbee.k2p
+Works on both. Haptics are felt on iPhones that support them. Available in Korean and English.
+
+## malangbee.k3
+No data collected
+
+## malangbee.k3p
+Nothing is sent over the internet; only your settings stay on the device.
+
+## malangbee.privacy
+Privacy Policy
+
+## malangbee/support.001
+Malangbee Support | Monglebee Works
+
+## malangbee/support.002
+Malangbee support and frequently asked questions
+
+## malangbee/support.003
+Apps=/apps/, Malangbee=/malangbee/, Support
+
+## malangbee/privacy.001
+Malangbee Privacy Policy
+
+## malangbee/privacy.002
+Malangbee collects no personal data.
+
+## malangbee/privacy.003
+Apps=/apps/, Malangbee=/malangbee/, Privacy Policy
+
+## common.malangbee
+<a href="/malangbee/">Malangbee</a>
+
+## common.malangbee-support
+<a href="/malangbee/support.html">Malangbee Support</a>
+
+## common.malangbee-privacy
+<a href="/malangbee/privacy.html">Malangbee Privacy Policy</a>
+

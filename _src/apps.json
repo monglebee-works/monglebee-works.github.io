@@ -270,6 +270,40 @@
    }
   },
   {
+   "slug": "malangbee",
+   "status": "soon",
+   "free": true,
+   "released": "",
+   "devices": [
+    "iphone",
+    "ipad"
+   ],
+   "page": "/malangbee/",
+   "badge": {
+    "ko": "준비 중",
+    "en": "Coming soon"
+   },
+   "name": {
+    "ko": "말랑벌",
+    "en": "Malangbee"
+   },
+   "one": {
+    "ko": "누르고 늘이고 터뜨리는 손장난 열 가지, 소리와 진동까지.",
+    "en": "Ten tiny toys to press, stretch and pop, with sound and haptics."
+   },
+   "alt": {
+    "ko": "말랑벌 첫 화면",
+    "en": "Malangbee home screen"
+   },
+   "get": {
+    "url": "",
+    "label": {
+     "ko": "",
+     "en": ""
+    }
+   }
+  },
+  {
    "slug": "play-hold",
    "status": "out",
    "free": true,
