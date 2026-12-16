@@ -1,4 +1,4 @@
-// 집 안: 큰 방을 손님 캐릭터로 걸어 다닌다(바닥 누르기·화살표 키, 끌면 둘러보기). 벽·가구·임원은 못 지나간다.
+// 집 안: 큰 방을 손님 캐릭터로 걸어 다닌다(바닥 누르기·누르고 있기·화살표 키, 두 손가락으로 끌면 둘러보기). 벽·가구·임원은 못 지나간다.
 // 가구 자리는 방조각.js, 사람 그림은 사람그림.js. 화면 값(S·ctx·EXEC·NUM …)은 game.js 것을 쓴다.
 // 작업자 움직임은 하나: 앉기 → 옆 서류 더미 다녀오기 → 앉기. 지금 하는 일이 없는 부서는 앉아만 있다.
 'use strict';
@@ -157,7 +157,7 @@ window.방안 = (() => {
     const f = 바탕이름(); Promise.all([준비(), 바탕[f] || 그림(`img/방안-${f}.png`).then((i) => { 바탕[f] = i; })]).catch(() => { if (rid !== r) return; 탈 = true; $('room-hint').textContent = '방 그림을 못 불러왔어요. 나갔다가 다시 들어와 주세요'; $('room-hint').hidden = false; });
   }
   const 나감 = () => { rid = R = null; 눌린.clear(); 이름표.replaceChildren(); };
-  function 누름(x, y) { const p = 땅((x - 원점[0]) / 화면.z, (y - 원점[1]) / 화면.z); 나.길 = 길([나.a, 나.b], p); 깃발 = 나.길.at(-1) ?? null; 움직였음(); }
+  function 누름(x, y) { if (이름표.hidden) return; /* 방 그림이 오기 전에는 원점이 없어 엉뚱한 곳으로 감 */ const p = 땅((x - 원점[0]) / 화면.z, (y - 원점[1]) / 화면.z); 나.길 = 길([나.a, 나.b], p); 깃발 = 나.길.at(-1) ?? null; 움직였음(); }
   function 끌기(dx, dy) { 둘러봄 = true; 눈길[0] -= dx / 화면.z; 눈길[1] -= dy / 화면.z; }
   const 글쇠 = (e, 눌) => { if (!쪽[e.key]) return false; 눌 ? 눌린.add(e.key) : 눌린.delete(e.key); return true; };
   addEventListener('blur', () => 눌린.clear());

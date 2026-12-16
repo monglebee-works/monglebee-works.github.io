@@ -5,7 +5,7 @@
 window.주민 = (() => {
   const 사이 = 12, 걸음 = 32, 날갯짓 = 74, 동네 = 430, 내빠르기 = 120; // 길 점 간격, 임원·꿀벌 빠르기(지도 점/초), 임원이 집에서 벗어나는 거리, 손님 빠르기
   const 물음 = [['일', '무슨 일 하세요?'], ['지금', '지금 뭐 하세요?'], ['만든것', '만든 것 보여 주세요'], ['좋아', '뭘 좋아하세요?']];
-  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 앞숫자 = null;
+  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 되돌림 = false, 앞숫자 = null; // 되돌림: 한눈에 보다가 말을 걸었으면 대화가 끝난 뒤 다시 한눈에
   const 누구 = document.getElementById('who'), 창 = document.getElementById('talk');
 
   // ───────── 길 ─────────
@@ -120,13 +120,12 @@ window.주민 = (() => {
       if (still) { [나.x, 나.y] = 나.길.at(-1); 나.길 = []; } else 나아감(나, 초, 내빠르기);
       if (!나.길.length && 나.집) { const rid = 나.집; 나.집 = null; 나.걷 = false; return enter(rid); }
     }
-    if (!S.over && !말 && !drag) { const f = still ? 1 : Math.min(1, 초 * 5); pan(S.cam[0] + (나.x - S.cam[0]) * f, S.cam[1] + (나.y - 20 - S.cam[1]) * f); }
+    if (!S.over && !말 && 손.size < 2) { const f = still ? 1 : Math.min(1, 초 * 5); pan(S.cam[0] + (나.x - S.cam[0]) * f, S.cam[1] + (나.y - 20 - S.cam[1]) * f); }
   }
   function 가기(x, y) { 끝(false); 나.집 = null; 나.길 = 찾기(나.x, 나.y, x, y); }
   function 집가기(rid) { // 문 앞에 서 있으면 바로 들어가고, 멀면 문 앞까지 걸어간 뒤 들어감
     const p = 점[집앞[rid]];
     if (거리([나.x, 나.y], p) < 30) return enter(rid);
-    if (S.over) { view(false); pan(나.x, 나.y - 20); }
     가기(...p); 나.집 = rid;
   }
   const 글쇠 = (e, 눌) => { if (!쪽[e.key]) return false; if (눌) { 끝(false); 눌린.add(e.key); } else 눌린.delete(e.key); return true; };
@@ -166,7 +165,7 @@ window.주민 = (() => {
       const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 가림 = X < 8 || X > S.vw - 8 || Y < 40 || Y > S.vh - 24 || (X > S.box.left - 10 && X < S.box.right + 10 && Y > S.box.top - 2 && Y - 46 < S.box.bottom);
       w.단추.style.visibility = 가림 && document.activeElement !== w.단추 ? 'hidden' : ''; w.단추.style.transform = `translate(${Math.round(X)}px,${Math.round(Y + 6)}px) translate(-50%,-100%)`;
     }
-    for (const [b] of Object.values(made)) b.classList.toggle('under', 임원.some((w) => { const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 키 = S.mini ? 30 : 72, 폭 = S.mini ? 11 : 24; return X + 폭 > b._x && X - 폭 < b._x + b._w && Y > b._y && Y - 키 < b._y + b._h; }));
+    for (const [b] of Object.values(made)) b.classList.toggle('under', 임원.some((w) => { const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 키 = S.mini ? 30 : 72 * Math.max(1, S.Z), 폭 = S.mini ? 11 : 24 * Math.max(1, S.Z); return X + 폭 > b._x && X - 폭 < b._x + b._w && Y > b._y && Y - 키 < b._y + b._h; }));
     if (!말) return;
     const w = 말, { X, 키, W, H, 좌, 위, 아래 } = 자(w, o), Y = o[1] + w.y * S.Z, 밑 = w.밑;
     창.classList.toggle('below', 밑); 창.style.transform = `translate(${Math.round(좌)}px,${Math.round(밑 ? Math.min(Y + 18, 아래 - H) : Math.max(위, Y - 키 - 12 - H))}px)`; 창.style.setProperty('--tail', `${Math.round(Math.min(Math.max(X - 좌, 24), W - 24))}px`);
@@ -192,12 +191,12 @@ window.주민 = (() => {
   }
   const 길단추 = (길) => { $('talk-go').replaceChildren(...길.map(([글, 주소]) => act(글, 주소, 'main'))); $('talk-go').hidden = !길.length; };
   function 말걸기(rid) {
-    if (S.over) view(false);
+    const 한눈에 = S.over; if (한눈에) view(false);
     const w = 임원.find((o) => o.rid === rid), d = window.대화[rid], e = EXEC[rid], n = (차례[rid] = (차례[rid] ?? -1) + 1);
-    말 = w; w.잡음 = false; $('talk-h').textContent = `${e.name} · ${e.title}`; $('talk-q').hidden = true; $('talk-a').textContent = `${d.첫마디[n % d.첫마디.length]} ${d.소개}`; 길단추([]);
+    말 = w; 되돌림 ||= 한눈에; w.잡음 = false; $('talk-h').textContent = `${e.name} · ${e.title}`; $('talk-q').hidden = true; $('talk-a').textContent = `${d.첫마디[n % d.첫마디.length]} ${d.소개}`; 길단추([]);
     창.hidden = false; document.body.classList.add('talking'); size(); 맞춤(true); $('talk-h').focus({ preventScroll: true });
   }
-  function 끝(돌아감 = true) { if (!말) return false; const w = 말; 말 = null; 창.hidden = true; document.body.classList.remove('talking'); size(); pan(...S.cam); w.쉼 = 0.4; w.보냄 = true; if (돌아감) { draw(앞때); w.단추.focus({ preventScroll: true }); } return true; }
+  function 끝(돌아감 = true) { if (!말) return false; const w = 말; 말 = null; 창.hidden = true; document.body.classList.remove('talking'); if (되돌림) { 되돌림 = false; view(true); } else { size(); pan(...S.cam); } w.쉼 = 0.4; w.보냄 = true; if (돌아감) { draw(앞때); w.단추.focus({ preventScroll: true }); } return true; }
 
   function 시작() {
     길놓기(); 땅놓기(); [나.x, 나.y] = 점[가까운(P.손님)]; // 손님은 처음 자리 곁 길 위에서 시작
@@ -212,5 +211,5 @@ window.주민 = (() => {
     $('talk-x').addEventListener('click', () => 끝()); 숫자바뀜();
   }
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게
-  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 벌, 나, 갈수, 집앞 } };
+  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 대화중: () => !!말, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 벌, 나, 갈수, 집앞 } };
 })();

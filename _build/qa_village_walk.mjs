@@ -1,23 +1,26 @@
 // 마을 걷기 시험: node _build/qa_village_walk.mjs [주소]  (먼저 python3 -m http.server 8777 로 이 폴더를 띄운다. 주소 기본값 http://127.0.0.1:8777/village/)
 // 컴퓨터(화살표 키·바닥 누르기)와 휴대폰 390x844(바닥 누르기)에서 바깥 마을 손님이 걷는지, 집에 들어가 방 안을 걷고 나온 뒤 다시 바깥을 걷는지 본다.
 // 멀리서 집을 누르면 바로 안 들어가고 문 앞까지 걸어간 뒤 들어가는지, 문 앞에서 누르면 바로 들어가는지, 길 아닌 풀밭까지 가는지, 호수 물에 안 들어가는지, 다리로 물을 건너는지도 본다.
+// 막 눌러도 브라우저 확대와 마을 크기가 그대로인지, 걷는 중 방향 바꾸기·누르고 있기·두 손가락·휠·「원래 크기」, 그림판이 한 색으로 차지 않는지도 본다. 끝에 웹킷으로 확대만 한 번 더 본다.
 // 바깥 길·손님 자리는 주민.살핌, 방 안은 방안.살핌() 을 읽는다. 하나라도 실패하면 끝 코드 1.
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW || 'playwright-core');
+const { chromium, webkit } = require(process.env.PW || 'playwright-core');
 const url = process.argv[2] || 'http://127.0.0.1:8777/village/';
 const 늦춤 = Number(process.env.SLOW || 0); // 방 그림을 이만큼(밀리초) 늦게 보냄: 느린 통신 흉내
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let bad = 0;
 const ok = (dev, what, pass, info = '') => { console.log(`${pass ? '통과' : '실패'} ${dev} ${what} ${info}`); if (!pass) bad++; };
 
-for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, false], ['휴대폰', { width: 390, height: 844 }, true]]) {
+for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, false], ['휴대폰', { width: 390, height: 844 }, true], ['태블릿', { width: 820, height: 1180 }, true]]) {
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 3 : 1 });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
   if (늦춤) await page.route((u) => decodeURI(u.pathname).normalize('NFC').includes('/방안-'), async (r) => { await new Promise((f) => setTimeout(f, 늦춤)); await r.continue(); });
-  await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(400);
-  await page.evaluate(() => { for (const w of 주민.살핌.임원) w.쉼 = 1e9; window.__바닥 = (X, Y) => [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv); }); // 임원을 세워 둠: 누르려는 자리로 걸어와 대신 눌리면 시험이 들쭉날쭉해짐. 휴대폰은 손가락 굵기만큼 가까운 단추로 눌림을 끌어가므로 단추에서 20점 떨어진 자리만 누름
+  page.on('requestfailed', (r) => console.log(`참고 ${dev} 못 받음 ${decodeURI(r.url())} ${r.failure()?.errorText}`));
+  const 연때 = Date.now(); await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }).catch(async (e) => { console.log(`실패 ${dev} 마을이 60초 안에 안 뜸: 안내 글 「${await page.textContent('#hint')}」 ${errs.join(' | ')} 1분 부하 ${require('os').loadavg()[0].toFixed(1)}`); throw e; });
+  console.log(`참고 ${dev} 뜨는 데 ${((Date.now() - 연때) / 1000).toFixed(1)}초, 1분 부하 ${require('os').loadavg()[0].toFixed(1)}`); await page.waitForTimeout(400);
+  await page.evaluate(() => { for (const w of 주민.살핌.임원) w.쉼 = 1e9; document.getElementById('who').style.visibility = 'hidden'; /* 임원 누르기를 볼 때만 보임 */ window.__색 = () => { const c = cnv(32, 32), g = c.getContext('2d'); g.drawImage(cv, 0, 0, 32, 32); return new Set(new Uint32Array(g.getImageData(0, 0, 32, 32).data.buffer)).size; }; /* 그림판을 줄여 본 색의 가짓수 */ window.__바닥 = (X, Y) => [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv); }); // 임원을 세워 두고 단추를 치움: 누르려는 자리로 걸어와 대신 눌리면 시험이 들쭉날쭉해짐. 휴대폰은 손가락 굵기만큼 가까운 단추로 눌림을 끌어가므로 단추에서 20점 떨어진 자리만 누름
   const me = () => page.evaluate(() => { const n = 주민.살핌.나; return [Math.round(n.x), Math.round(n.y)]; });
   const moved = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   // 손님에게서 떨어져 있고 화면 안 바닥(다른 단추에 안 가린 곳)에 있는 길 점 하나
@@ -58,9 +61,10 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
   // 지도 점 후보 중 화면 가운데로 옮겼을 때 단추·임원에 안 가리는 첫 점과 그 화면 자리
   const pick = (list) => page.evaluate((list) => { for (const [x, y] of list) { pan(x, y); draw(performance.now()); const o = origin(), X = o[0] + x * S.Z, Y = o[1] + y * S.Z; if (__바닥(X, Y) && !hit({ clientX: X, clientY: Y })) return [x, y, X, Y]; } return null; }, list);
   // 걷는 동안 0.1초마다 손님 자리를 모아, 물 위였던 순간(다리 위)과 막힌 칸에 선 순간을 셈
+  const 색들 = [];
   const follow = async (until, ms = 30000) => {
     const 자취 = []; const t0 = Date.now(); await page.waitForTimeout(150);
-    while (Date.now() - t0 < ms) { const s = await page.evaluate(() => { const n = 주민.살핌.나; return { x: n.x, y: n.y, 걷: n.걷, 물: S.wet(n.x, n.y), 막: !주민.살핌.갈수(n.x, n.y), zone: S.zone }; }); 자취.push(s); if (until(s)) break; await page.waitForTimeout(100); }
+    while (Date.now() - t0 < ms) { const s = await page.evaluate(() => { const n = 주민.살핌.나; return { x: n.x, y: n.y, 색: __색(), 걷: n.걷, 물: S.wet(n.x, n.y), 막: !주민.살핌.갈수(n.x, n.y), zone: S.zone }; }); 자취.push(s); if (!s.zone) 색들.push(s.색); /* 방에 막 들어선 때는 그림이 올 때까지 풀밭만 보임 */ if (until(s)) break; await page.waitForTimeout(100); }
     return 자취;
   };
   // 1) 멀리서 집 누르기: 손님에게서 가장 먼 집 하나를 화면에 띄우고, 이름표·임원에 안 가린 집 자리를 누름
@@ -119,9 +123,103 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
   await page.click('#b-exit'); await page.waitForTimeout(500);
   ok(dev, '나오기', await page.evaluate(() => !S.zone));
   await tapWalk('나온 뒤 다시 바깥 걷기');
+
+  // ───── 막 누르기·방향 바꾸기·누르고 있기·키우기 ─────
+  const cdp = mobile ? await ctx.newCDPSession(page) : null;
+  const 손 = (type, ...pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  const 댐 = async (x, y) => { if (mobile) await 손('touchStart', [x, y]); else { await page.mouse.move(x, y); await page.mouse.down(); } };
+  const 옮김 = (x, y) => (mobile ? 손('touchMove', [x, y]) : page.mouse.move(x, y));
+  const 뗌 = () => (mobile ? 손('touchEnd') : page.mouse.up());
+  const 배율 = () => page.evaluate(() => [visualViewport.scale, +S.Z.toFixed(4)]);
+  const 세움 = async (x, y) => { await page.evaluate(([x, y]) => { 주민.끝(false); leave(); const n = 주민.살핌.나; n.길 = []; n.집 = null; n.x = x; n.y = y; pan(x, y); draw(performance.now()); }, [x, y]); await page.waitForTimeout(60); };
+  const 화면자리 = (x, y) => page.evaluate(([x, y]) => { const o = origin(); return [o[0] + x * S.Z, o[1] + y * S.Z]; }, [x, y]);
+  const 단추자리 = (sel) => page.evaluate((sel) => { for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(), X = r.x + r.width / 2, Y = r.y + r.height / 2; if (r.width && getComputedStyle(e).visibility !== 'hidden' && X > 0 && Y > 0 && X < innerWidth && Y < innerHeight && e.contains(document.elementFromPoint(X, Y))) return [X, Y]; } return null; }, sel);
+  for (const [이름, sel] of [['땅', null], ['이름표', '.plate:not(.lot)'], ['임원', '.npc'], ['안내 글', '#hint']]) {
+    await 세움(1000, 437); await page.evaluate((b) => { document.getElementById('who').style.visibility = b ? '' : 'hidden'; }, 이름 === '임원'); if (이름 === '임원') await page.evaluate(() => { const w = 주민.살핌.임원[0]; pan(w.x, w.y); draw(performance.now()); });
+    const 전 = await 배율(), t = sel ? await 단추자리(sel) : (await pick([[920, 437], [880, 437], [1060, 437], [1000, 470]]))?.slice(2);
+    if (!t) { ok(dev, `${이름} 열 번 누르기`, false, '누를 자리를 못 찾음'); continue; }
+    for (let i = 0; i < 10; i++) { await tap(...t); await page.waitForTimeout(40); }
+    await page.waitForTimeout(400); const 뒤 = await 배율(); ok(dev, `${이름} 빠르게 열 번 눌러도 크기 그대로`, 전.join() === 뒤.join() && 뒤[0] === 1, `${전} → ${뒤}`);
+  }
+  await 세움(1000, 437);
+  const 갈래 = async (x, y) => { const t = await 화면자리(x, y); await tap(...t); await page.waitForTimeout(120); return page.evaluate(() => { const n = 주민.살핌.나, q = n.길.at(-1); return { 끝: q && [Math.round(q[0]), Math.round(q[1])], 집: n.집, x: n.x }; }); };
+  { // 걷는 중 방향 바꾸기: 왼쪽으로 가다가 오른쪽
+    const a = await 갈래(880, 437); await page.waitForTimeout(400); const b = await 갈래(1060, 437); await page.waitForTimeout(300); const c = await me();
+    ok(dev, '걷는 중 다른 데 누르면 바로 방향 바꿈', a.끝?.[0] < 900 && b.끝?.[0] > b.x + 30 && c[0] > b.x, `${a.끝} → ${b.끝}`);
+  }
+  { // 집으로 가던 중 땅을 누르면 들어가기 취소
+    await 세움(1000, 437); await page.evaluate(() => 주민.집가기('vp')); await page.waitForTimeout(250); const 앞 = await page.evaluate(() => 주민.살핌.나.집);
+    const b = await 갈래(1060, 437); await follow((s) => !s.걷); await page.waitForTimeout(300);
+    ok(dev, '집으로 가던 중 땅을 누르면 들어가기 취소', 앞 === 'vp' && b.집 === null && await page.evaluate(() => !S.zone), `${앞} → ${b.집}`);
+  }
+  { // 누르고 있으면 계속, 손가락을 옮기면 그쪽으로
+    await 세움(1000, 437); const c = await 화면자리(1000, 437); const 폭 = Math.min(150, vp.width * 0.3);
+    await 댐(c[0] - 폭, c[1]); await page.waitForTimeout(1500); const a = await me(), 걷1 = await page.evaluate(() => 주민.살핌.나.걷); await page.waitForTimeout(1500); const b = await me();
+    await 옮김(c[0] + 폭, c[1]); await page.waitForTimeout(1500); const d = await me(); await 뗌(); const z = await 배율();
+    ok(dev, '누르고 있으면 계속 걷고 옮기면 그쪽으로', 걷1 && a[0] < 960 && moved(a, b) > 60 && d[0] > b[0] + 60 && z[0] === 1, `1000,437 → ${a} → ${b} → (오른쪽) ${d}`);
+    await follow((s) => !s.걷);
+  }
+  { // 마을 키우기·줄이기
+    await 세움(1000, 560); const 처음 = await 배율(), 곳 = [Math.round(vp.width * 0.55), Math.round(vp.height * 0.45)];
+    const 땅점 = () => page.evaluate(([x, y]) => { const o = origin(); return [(x - o[0]) / S.Z, (y - o[1]) / S.Z]; }, 곳);
+    const 크게 = async (배) => { if (!mobile) { await page.mouse.move(...곳); for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 배 > 1 ? -100 : 100); await page.waitForTimeout(30); } return; }
+      const r0 = 배 > 1 ? 40 : 120, r1 = r0 * 배; for (let i = 0; i <= 8; i++) { const r = r0 + (r1 - r0) * i / 8; await 손(i ? 'touchMove' : 'touchStart', [곳[0], 곳[1] - r], [곳[0], 곳[1] + r]); await page.waitForTimeout(20); } await 손('touchEnd'); };
+    const 보임 = () => page.evaluate(() => { const o = origin(); return { 단추: !document.getElementById('b-size').hidden, 밖: -o[0] / S.Z < -E - 1 || -o[1] / S.Z < -E - 1 || (S.vw - o[0]) / S.Z > MW + E + 1 || (S.vh - o[1]) / S.Z > MH + E + 1, 표: [...document.querySelectorAll('.plate')].filter((e) => getComputedStyle(e).visibility !== 'hidden').map((e) => e.getBoundingClientRect()).every((r) => r.height < 60 && r.x >= 0 && r.right <= innerWidth), 걷: 주민.살핌.나.걷, 색: __색() }; });
+    const 숨 = await 보임(), p0 = await 땅점(); await 크게(1.8); await page.waitForTimeout(150); const 큼 = await 배율(), p1 = await 땅점(), 큼보 = await 보임();
+    ok(dev, `${mobile ? '핀치' : '휠'}로 마을만 커짐`, 큼[1] > 처음[1] * 1.3 && 큼[0] === 1 && !숨.단추 && 큼보.단추 && !큼보.걷 && Math.abs(p1[0] - p0[0]) < 6 /* 세로는 지도가 화면보다 낮으면 가운데 맞춤이라 안 봄 */, `${처음} → ${큼}, 손가락 밑 땅 가로 ${(p1[0] - p0[0]).toFixed(1)}점 움직임`);
+    for (let i = 0; i < 5; i++) await 크게(1.8); await page.waitForTimeout(100); const 끝큼 = await 배율(), 끝큼보 = await 보임();
+    ok(dev, '가장 크게: 2.5배에서 멈추고 이름표 그대로', Math.abs(끝큼[1] / 처음[1] - 2.5) < 0.01 && 끝큼[0] === 1 && 끝큼보.표, `${끝큼}`);
+    for (let i = 0; i < 9; i++) await 크게(0.4); await page.waitForTimeout(100); const 작 = await 배율(), 작보 = await 보임();
+    ok(dev, '가장 작게: 땅 바깥이 안 보임', 작[1] < 처음[1] && 작[0] === 1 && !작보.밖 && 작보.표 && 작보.단추 && 작보.색 > 20, `${작}`);
+    await page.focus('#b-size'); await page.keyboard.press('Enter'); await page.waitForTimeout(100); const 원 = await 배율(), 원보 = await 보임();
+    await 크게(1.8); await page.waitForTimeout(500); const t = await 단추자리('#b-size'); if (t) await tap(...t); await page.waitForTimeout(200); const 원2 = await 배율();
+    ok(dev, '「원래 크기」 자판·누르기로 돌아오고 숨음', 원.join() === 처음.join() && !원보.단추 && 원2.join() === 처음.join() && !!t, `${작} → ${원}, 다시 ${원2}`);
+  }
+  if (mobile) { // 두 손가락 끌기는 둘러보기, 이미 커진 브라우저는 두 손가락으로 줄일 수 있음
+    await 세움(1000, 560); const a = await me(), 카 = () => page.evaluate(() => [...S.cam]); await page.evaluate(() => pan(920, 700)); const c0 = await 카(), x = vp.width / 2, y = vp.height / 2;
+    for (let i = 0; i <= 6; i++) { await 손(i ? 'touchMove' : 'touchStart', [x - 50 - i * 10, y], [x + 50 - i * 10, y]); await page.waitForTimeout(20); } await 손('touchEnd'); await page.waitForTimeout(150);
+    const c1 = await 카(); ok(dev, '두 손가락으로 끌면 둘러보고 손님은 그대로', moved(c0, c1) > 20 && moved(a, await me()) < 2, `${c0.map(Math.round)} → ${c1.map(Math.round)}`);
+const 판 = await 단추자리('#hint'), 벌 = async (X, Y, r0, r1) => { for (let i = 0; i <= 10; i++) { const r = r0 + (r1 - r0) * i / 10; await 손(i ? 'touchMove' : 'touchStart', [X - r, Y], [X + r, Y]); await page.waitForTimeout(25); } await 손('touchEnd'); await page.waitForTimeout(400); };
+    const 푼 = await page.addStyleTag({ content: '*{touch-action:auto!important}' }); await page.waitForTimeout(200); await 벌(...판, 40, 100); await 푼.evaluate((e) => e.remove()); await page.waitForTimeout(200); const 커 = await 배율(), 큰 = await page.evaluate(() => document.elementFromPoint(visualViewport.offsetLeft + visualViewport.width / 2, visualViewport.offsetTop + visualViewport.height * 0.07)?.id); // 막기 전 화면처럼 풀어 브라우저를 키움
+    for (let k = 0; k < 3 && (await 배율())[0] > 1.01; k++) await 벌(x, vp.height * 0.07, 160, 40);
+    const 돌 = await 배율(); ok(dev, '이미 커진 브라우저는 땅에서 두 손가락으로 줄어듦', 커[0] > 1.5 && 돌[0] < 1.05 && 돌[1] === 커[1], `${커} → ${돌}, 짚은 곳 ${큰}`);
+    await page.evaluate(() => { S.확 = 1; size(); });
+  }
+  { // 한눈에 보기에서도 누르면 걷기만
+    await 세움(1000, 437); await page.evaluate(() => view(true)); await page.waitForTimeout(150); const 전 = await 배율(), a = await me(), t = await 화면자리(1060, 450);
+    for (let i = 0; i < 3; i++) { await tap(...t); await page.waitForTimeout(50); } await page.waitForTimeout(700); const 뒤 = await 배율(), b = await me();
+    ok(dev, '한눈에 보기에서 눌러도 크기 그대로 걷기만', 전.join() === 뒤.join() && moved(a, b) > 20 && await page.evaluate(() => S.over), `${전} → ${뒤}, ${a} → ${b}`);
+    await page.evaluate(() => view(false));
+  }
+  { // 걷는 도중 화면이 3초 멈춰도 지도 안, 숫자 그대로
+    await 세움(1000, 437); await 갈래(880, 437); await page.evaluate(() => { const t = performance.now(); while (performance.now() - t < 3000); }); await page.waitForTimeout(200);
+    const v = await page.evaluate(() => [주민.살핌.나.x, 주민.살핌.나.y, ...S.cam, S.Z, ...origin(), 주민.살핌.갈수(주민.살핌.나.x, 주민.살핌.나.y) ? 1 : 0]); await follow((s) => !s.걷);
+    ok(dev, '3초 멈춘 뒤에도 자리·배율이 멀쩡함', v.every(Number.isFinite) && v[4] > 0 && v[7] === 1 && v[0] > 800 && v[0] < 1100, v.map((n) => Math.round(n * 100) / 100).join());
+  }
+  // 방 안: 막 누르기와 누르고 있기
+  await page.evaluate(() => enter('dev')); await page.waitForFunction(() => !document.getElementById('room-tags').hidden, null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300);
+  { const 방자리 = (a, b) => page.evaluate(([a, b]) => { const s = 방안.살핌(), [x, y] = s.점(a, b); return [s.원점[0] + x * s.화면.z, s.원점[1] + y * s.화면.z]; }, [a, b]), 나 = () => page.evaluate(() => { const s = 방안.살핌(); return [s.나.a, s.나.b]; });
+    const a = await 나(), t = await 방자리(a[0] - 60, a[1] - 60), 전 = await 배율(); for (let i = 0; i < 10; i++) { await tap(...t); await page.waitForTimeout(40); } await page.waitForTimeout(500); const b = await 나(), 뒤 = await 배율();
+    ok(dev, '방 안에서 열 번 눌러도 크기 그대로', 전.join() === 뒤.join() && 뒤[0] === 1 && moved(a, b) > 5, `${전} → ${뒤}`);
+    const u = await 방자리(b[0] - 40, b[1] + 10); await 댐(...u); await page.waitForTimeout(700); const c = await 나(); await 뗌(); ok(dev, '방 안에서 누르고 있으면 걸음', moved(b, c) > 15, `${b.map(Math.round)} → ${c.map(Math.round)}`); }
+  await page.evaluate(() => leave());
+  ok(dev, '걷는 동안과 끝난 뒤 그림판이 한 색으로 차지 않음', Math.min(...색들, await page.evaluate(() => { draw(performance.now()); return __색(); })) > 20, `본 순간 ${색들.length}번, 가장 적은 색 ${Math.min(...색들)}가지`);
   ok(dev, '쪽 오류 없음', !errs.length, errs.join(' | '));
   await ctx.close();
 }
 await browser.close();
+const wk = await webkit.launch().catch((e) => { console.log(`확인 안 됨 웹킷이 안 뜸: ${String(e).split('\n')[0]}`); return null; });
+for (const [dev, vp, mobile] of wk ? [['웹킷 컴퓨터', { width: 1280, height: 800 }, false], ['웹킷 휴대폰', { width: 390, height: 844 }, true], ['웹킷 태블릿', { width: 820, height: 1180 }, true]] : []) {
+  const ctx = await wk.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await page.evaluate(() => { for (const w of 주민.살핌.임원) w.쉼 = 1e9; }); await page.waitForTimeout(400);
+  for (const [이름, sel] of [['땅', null], ['이름표', '.plate:not(.lot)'], ['임원', '.npc']]) {
+    const t = await page.evaluate((sel) => { 주민.끝(false); leave(); const n = 주민.살핌.나; n.길 = []; n.집 = null; n.x = 1000; n.y = 437; const w = sel === '.npc' ? 주민.살핌.임원[0] : n; pan(w.x, w.y); draw(performance.now()); const o = origin(); if (!sel) return [o[0] + 940 * S.Z, o[1] + 437 * S.Z]; for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(), X = r.x + r.width / 2, Y = r.y + r.height / 2; if (getComputedStyle(e).visibility !== 'hidden' && e.contains(document.elementFromPoint(X, Y))) return [X, Y]; } }, sel);
+    const 잼 = () => page.evaluate(() => [visualViewport.scale, +S.Z.toFixed(4), getComputedStyle(document.documentElement).touchAction, getComputedStyle(document.querySelector('.plate')).touchAction, getComputedStyle(cv).touchAction].join()), 전 = await 잼();
+    for (let i = 0; i < 10; i++) { if (mobile) await page.touchscreen.tap(...t); else await page.mouse.click(...t); await page.waitForTimeout(40); } await page.waitForTimeout(400); const 뒤 = await 잼();
+    ok(dev, `${이름} 빠르게 열 번 눌러도 크기 그대로`, 전 === 뒤 && 뒤.startsWith('1,') && 뒤.endsWith('none,none,none'), 뒤);
+  }
+  ok(dev, '쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
+}
+await wk?.close();
 console.log(bad ? `실패 ${bad}개` : '모두 통과');
 process.exit(bad ? 1 : 0);

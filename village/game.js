@@ -6,7 +6,7 @@ const Q = new URLSearchParams(location.search), $ = (i) => document.getElementBy
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const P = window.배치, SP = window.조각, V = window.VILLAGE, [MW, MH] = P.크기;
 const EXEC = Object.fromEntries(V.execs.map((e) => [e.rid, e]));
-const S = { night: Q.get('때') === '밤', over: Q.get('보기') === '한눈에', labels: Q.get('이름표') !== '0', cam: [...(innerWidth < 700 ? P.처음폰 || P.처음 : P.처음)], Z: 1, zone: null };
+const S = { night: Q.get('때') === '밤', over: Q.get('보기') === '한눈에', labels: Q.get('이름표') !== '0', cam: [...(innerWidth < 700 ? P.처음폰 || P.처음 : P.처음)], Z: 1, 확: 1, zone: null };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('멈춤') === '1';
 const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const img = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
@@ -102,12 +102,20 @@ function lights() { // 밤 불빛: 창문·가로등 빛 둘레만 따뜻하게 
 const cv = $('cv'), ctx = cv.getContext('2d');
 // 가까이 보기 배율: 폰 0.5(좁은 폰은 도구실~부사장 방 810폭이 다 들어오게 더 작게), 지도보다 넓은 화면은 정수배, 그 사이(보통 컴퓨터)는 호수 둘레 집이 거의 다 들어오게 0.75~1
 const near = () => (S.vw < 700 ? Math.min(0.5, S.vw / 810) : S.vw >= MW ? Math.max(1, Math.round(S.vw / MW)) : Math.max(0.75, Math.min(1, S.vw / 1720, S.vh / 1100)));
+const 큰배 = 2.5, 작은배 = () => Math.min(1, Math.max(S.vw / GW, S.vh / GH) / near()); // 마을 크기 끝: 원래의 2.5배까지, 작게는 그려 둔 땅이 화면을 다 채우는 데까지
 function size() {
-  S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
+  S.vw = cv.clientWidth || S.vw || 390; S.vh = cv.clientHeight || S.vh || 844; /* innerWidth 는 아이폰 브라우저가 커진 동안 작아짐. 숨은 창은 0: 그대로 쓰면 화면 자리가 NaN 이 되어 안 돌아옴 */ S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); const 가로 = S.vw * S.dpr, 세로 = S.vh * S.dpr; if (cv.width !== 가로) cv.width = 가로; if (cv.height !== 세로) cv.height = 세로;
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0; 방안.크기();
   S.box = $('bar').getBoundingClientRect(); const up = S.box.top < S.vh / 2, bar = up ? 28 : S.vh - S.box.top, top = up ? S.box.bottom : $('top').getBoundingClientRect().bottom;
   const fit = Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH);
-  S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / 1100, (S.vw - 16) / 1490)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near(); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 지도 전체 폭이 아니라 집 여덟 채 상자(가로 1490)가 화면에 꼭 들어오는 크기
+  S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / 1100, (S.vw - 16) / 1490)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near() * (S.확 = Math.min(큰배, Math.max(작은배(), S.확))); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 지도 전체 폭이 아니라 집 여덟 채 상자(가로 1490)가 화면에 꼭 들어오는 크기
+  document.body.style.setProperty('--k', Math.max(1, S.Z)); $('b-size').hidden = S.over || Math.abs(S.확 - 1) < 0.005; S.머리 = $('top').getBoundingClientRect().right + 8;
+}
+function 크게(배, x, y) { // 마을 그림만 배만큼 키우고 줄임. 화면 자리 (x, y) 에 보이던 땅은 그 자리에 둠
+  if (S.zone || 주민.대화중()) return;
+  const o = origin(), z = S.Z, 땅 = [(x - o[0]) / z, (y - o[1]) / z];
+  if (S.over) { if (배 <= 1) return; view(false); S.확 = z / near(); } // 한눈에 보다가 키우면 가까이 보기로
+  S.확 *= 배; size(); pan(땅[0] + (S.vw / 2 - x) / S.Z, 땅[1] + (S.vh / 2 - y) / S.Z); S.o = origin();
 }
 function origin() {
   const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
@@ -117,7 +125,7 @@ function origin() {
   return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh - 주민.여백(), MH - hh + 주민.여백()) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
 }
 function draw(now) {
-  주민.움직임(now);
+  누르는동안(now); 주민.움직임(now);
   if (S.zone) return 방안.그리기(now);
   const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
   ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); const fill = (c) => { ctx.fillStyle = c; ctx.fillRect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); }; // 지도 밖도 같은 풀밭
@@ -163,7 +171,7 @@ function plates(o) {
   for (const [b, d] of list) {
     const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 옆 가운데 높이에(지붕을 덮거나 집 앞 길의 임원을 가리지 않게)
     let X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), Y = o[1] + y * S.Z - h - 2;
-    if (Y < (X < 134 ? 62 : 8)) { const r = o[0] + R[2] * S.Z + 4, m = Math.max(8, o[1] + ((R[1] + R[3]) / 2) * S.Z - h / 2); X = r + w < S.vw - 4 && !(m < S.box.bottom + 4 && m + h > S.box.top - 4 && r + w > S.box.left - 4 && r < S.box.right + 4) ? r : Math.max(4, o[0] + R[0] * S.Z - w - 4); Y = X < 134 ? Math.max(62, m) : m; }
+    if (Y < (X < S.머리 ? 62 : 8)) { const r = o[0] + R[2] * S.Z + 4, m = Math.max(8, o[1] + ((R[1] + R[3]) / 2) * S.Z - h / 2); X = r + w < S.vw - 4 && !(m < S.box.bottom + 4 && m + h > S.box.top - 4 && r + w > S.box.left - 4 && r < S.box.right + 4) ? r : Math.max(4, o[0] + R[0] * S.Z - w - 4); Y = X < S.머리 ? Math.max(62, m) : m; }
     const cut = (p, q, r, t) => Math.max(0, Math.min(o[0] + R[2] * S.Z, r) - Math.max(o[0] + R[0] * S.Z, p)) * Math.max(0, Math.min(o[1] + R[3] * S.Z, t) - Math.max(o[1] + R[1] * S.Z, q)), seen = (cut(0, 0, S.vw, S.vh) - (S.over ? 0 : cut(S.box.left, S.box.top, S.box.right, S.box.bottom))) / ((R[2] - R[0]) * (R[3] - R[1]) * S.Z * S.Z); // 집이 판·화면 끝에 반 넘게 가리면 이름표도 숨김
     const on = S.labels && seen > 0.6 && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
     if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로
@@ -198,7 +206,7 @@ function fillRoom(rid) {
   }
 }
 function enter(rid) {
-  주민.끝(false);
+  주민.끝(false); 누른 = null;
   S.zone = rid; $('room-more').open = !EXEC[rid]; fillRoom(rid); // 임원이 없는 두 집은 물어보기·앱 보기 단추가 바로 보이게
   document.body.classList.add('inroom'); room.hidden = false; $('room-hint').hidden = !방안.안내();
   cv.setAttribute('aria-label', `${V.b[rid].name} 안. 바닥을 누르거나 화살표 키로 걸어 다녀요`); cv.style.cursor = 'pointer';
@@ -206,7 +214,7 @@ function enter(rid) {
 }
 function leave() {
   if (!S.zone) return;
-  const [b, d] = made[S.zone]; S.zone = null; drag = null; 방안.나감(); cv.setAttribute('aria-label', MAP_LABEL);
+  const [b, d] = made[S.zone]; S.zone = null; 누른 = null; 방안.나감(); cv.setAttribute('aria-label', MAP_LABEL);
   document.body.classList.remove('inroom'); room.hidden = true; size();
   if (!S.over && b.style.visibility) S.cam = [...d.이름표]; // 화면 밖 집이면 그 집으로 옮겨 줌
   draw(0); b.focus({ preventScroll: true });
@@ -216,12 +224,40 @@ $('room-more').addEventListener('toggle', 방안.크기);
 // ───────── 입력 ─────────
 function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh - 주민.여백(), MH - hh + 주민.여백())]; };
-let drag = null;
-cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', (e) => { if (S.zone) { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (!drag[4] && Math.hypot(dx, dy) <= 8) return; drag[4] = 1; drag[0] = e.clientX; drag[1] = e.clientY; 방안.끌기(dx, dy); return; } if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
-cv.addEventListener('pointercancel', () => { drag = null; });
-cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (!d || d[4]) return; if (S.zone) return 방안.누름(e.clientX, e.clientY); const rid = hit(e); if (rid) 주민.집가기(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } else 주민.가기((e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z); });
-const view = (v) => { 주민.끝(false); S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집이나 임원을 눌러 보세요' : '집이나 임원을 눌러 보세요. 땅을 누르면 가까이 봐요') : '바닥을 누르면 걸어가요. 집이나 임원을 눌러 보세요'; size(); };
+// 한 손가락(왼쪽 단추)은 걷기만: 짧게 누르면 그곳까지, 누르고 있으면 그쪽으로 계속(움직이면 따라감). 두 손가락은 마을 키우기·줄이기와 둘러보기. 휠도 키우기·줄이기
+const 손 = new Map(); let 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 걷기로 쓰는 하나, 두 손가락 상태
+const 걷자 = (x, y) => (S.zone ? 방안.누름(x, y) : 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z));
+const 두손 = () => { const [a, b] = [...손.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; };
+const 커져있음 = () => (window.visualViewport?.scale || 1) > 1.01; // 브라우저가 이미 화면을 키운 채: 두 손가락은 브라우저에 맡겨 되돌릴 수 있게
+function 누르는동안(now) { // draw 가 매 프레임 부름
+  if (!누른 || now - 누른.때 < 160) return; // 이보다 짧으면 뗄 때 처리(두 손가락의 첫 손가락에 걸음이 튀지 않게)
+  if (누른.집) { if (!누른.감) { 누른.감 = true; 주민.집가기(누른.집); } return; } // 집을 누른 채면 그 집으로
+  if (now - 누른.앞 < 100) return; 누른.앞 = now; 누른.감 = true; 걷자(누른.x, 누른.y);
+}
+cv.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; cv.setPointerCapture(e.pointerId); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: S.zone ? null : hit(e) }; });
+addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; if (e.isPrimary) 손.clear(); 손.set(e.pointerId, [e.clientX, e.clientY]); if (손.size > 1 && !커져있음()) { 누른 = null; 벌림 = 두손(); } });
+addEventListener('pointermove', (e) => {
+  if (손.has(e.pointerId)) 손.set(e.pointerId, [e.clientX, e.clientY]);
+  if (벌림) { const g = 두손(), dx = g.x - 벌림.x, dy = g.y - 벌림.y; if (S.zone) 방안.끌기(dx, dy); else if (S.over) { if (g.d > 벌림.d * 1.08) 크게(g.d / 벌림.d, g.x, g.y); else return; } else if (!주민.대화중()) { pan(S.cam[0] - dx / S.Z, S.cam[1] - dy / S.Z); S.o = origin(); 크게(g.d / 벌림.d, g.x, g.y); } 벌림 = g; }
+  else if (누른?.id === e.pointerId) { 누른.x = e.clientX; 누른.y = e.clientY; if (Math.hypot(e.clientX - 누른.x0, e.clientY - 누른.y0) > 12) 누른.집 = null; }
+  else if (e.target === cv && !S.zone) cv.style.cursor = hit(e) ? 'pointer' : 'default';
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => {
+  손.delete(e.pointerId); if (벌림) { 벌림끝 = performance.now(); 벌림 = 손.size > 1 ? 두손() : null; }
+  if (누른?.id !== e.pointerId) return; const d = 누른; 누른 = null; if (n === 'pointercancel') return;
+  if (!d.집) 걷자(e.clientX, e.clientY); else if (!d.감) 주민.집가기(d.집); // 마지막에 누른 곳까지
+});
+addEventListener('blur', () => { 누른 = 벌림 = null; 손.clear(); });
+addEventListener('click', (e) => { if (e.detail && performance.now() - 벌림끝 < 350) { e.preventDefault(); e.stopPropagation(); } }, true); // 두 손가락을 떼면서 단추가 눌리지 않게
+addEventListener('wheel', (e) => {
+  if (커져있음()) return; const 판 = e.target.closest?.('#room-panel,#talk,#bar'); if (e.ctrlKey || !판) e.preventDefault(); if (판) return;
+  크게(Math.exp(-Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 16 : 1))) * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+}, { passive: false });
+let 몸짓 = 1; // 맥 사파리는 트랙패드 핀치를 휠이 아니라 이것으로 알림(아이폰 손가락은 위에서 이미 다룸)
+for (const n of ['gesturestart', 'gesturechange']) addEventListener(n, (e) => { if (커져있음()) return; e.preventDefault(); if (손.size) return; if (n === 'gesturechange') 크게(e.scale / 몸짓, e.clientX, e.clientY); 몸짓 = n === 'gesturestart' ? 1 : e.scale; }, { passive: false });
+const 커짐표시 = () => document.documentElement.classList.toggle('bigger', 커져있음()); window.visualViewport?.addEventListener('resize', 커짐표시); 커짐표시();
+$('b-size').addEventListener('click', () => { const c = origin(), 가운데 = [(S.vw / 2 - c[0]) / S.Z, (S.vh / 2 - c[1]) / S.Z]; S.확 = 1; size(); pan(...가운데); $('b-view').focus({ preventScroll: true }); }); // 단추가 사라지므로 초점은 바로 옆 일로
+const view = (v) => { 주민.끝(false); S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; size(); };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
 $('b-exit').addEventListener('click', leave);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') return 주민.끝() || leave(); if (S.zone) { if (방안.글쇠(e, true)) e.preventDefault(); return; } if (!S.over && !e.target.closest?.('a,button:not(.plate,.npc)') && 주민.글쇠(e, true)) e.preventDefault(); });
