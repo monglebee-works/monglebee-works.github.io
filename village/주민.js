@@ -105,7 +105,7 @@ window.주민 = (() => {
     창.classList.toggle('below', 밑); 창.style.transform = `translate(${Math.round(좌)}px,${Math.round(밑 ? Math.min(Y + 18, 아래 - H) : Math.max(위, Y - 키 - 12 - H))}px)`; 창.style.setProperty('--tail', `${Math.round(Math.min(Math.max(X - 좌, 24), W - 24))}px`);
   }
   function 자(w, o) { // 말풍선을 놓을 수 있는 범위(화면 점)
-    const X = o[0] + w.x * S.Z, 키 = SP['p_' + w.rid][3] * Math.max(1, S.Z) + 24, W = 창.offsetWidth, H = 창.offsetHeight, 좌 = Math.min(Math.max(X - W / 2, 12), S.vw - W - 12);
+    const X = o[0] + w.x * S.Z, 키 = Math.max(SP['p_' + w.rid][3] * Math.max(1, S.Z) + 24, w.단추.offsetHeight - 2), W = 창.offsetWidth, H = 창.offsetHeight, 좌 = Math.min(Math.max(X - W / 2, 12), S.vw - W - 12);
     return { X, 키, W, H, 좌, 위: 좌 + W > S.box.left && 좌 < S.box.right ? S.box.bottom + 8 : 8, 아래: $('credit').getBoundingClientRect().top - 8 };
   }
   function 맞춤(처음) { // 말풍선과 임원이 함께 보이게 지도를 옮김. 위아래는 말을 걸 때 한 번만 정함
