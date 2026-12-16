@@ -131,7 +131,7 @@ function draw(now) {
   ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, 14, 5, 0, 0, 7); ctx.fill(); }
   for (const p of all) sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) { // 밤: 온 마을을 짙은 밤색으로 곱하고, 창문·가로등 빛과 반딧불이만 다시 밝힘
-    ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; ctx.drawImage(lightC.h, 0, 0); ctx.imageSmoothingEnabled = k % 1 !== 0; ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); ctx.rect(0, 0, MW, MH); ctx.fill('evenodd'); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; const x0 = Math.round(o[0] * S.dpr), y0 = Math.round(o[1] * S.dpr), x1 = Math.round((o[0] + MW * S.Z) * S.dpr), y1 = Math.round((o[1] + MH * S.Z) * S.dpr); ctx.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(0, 0, cv.width, cv.height); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.fill('evenodd'); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
   }
