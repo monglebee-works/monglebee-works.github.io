@@ -1,3 +1,0 @@
-Decoding the numbers as ASCII gives:
-
-> **Meet me at the bus stop at noon and bring an umbrella.**

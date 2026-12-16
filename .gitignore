@@ -1,5 +1,5 @@
 .playwright-mcp/
-_docs/캡처/
+_docs/
 .backups/
 __pycache__/
 _build/.font-cache/
