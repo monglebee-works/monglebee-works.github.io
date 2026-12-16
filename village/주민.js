@@ -204,8 +204,8 @@ window.주민 = (() => {
     for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
       const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).at(-1), w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
       b.type = 'button'; b.append(el('span', '', EXEC[rid].name)); b.setAttribute('aria-label', `${EXEC[rid].name}, ${EXEC[rid].title}. 누르면 말 걸기`);
-      b.addEventListener('pointerdown', (e) => { w.잡음 = true; w.눌린때 = e.timeStamp; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
-      b.addEventListener('blur', () => { w.보냄 = false; }); b.addEventListener('click', (e) => { const 때 = w.눌린때 ?? e.timeStamp; w.눌린때 = null; if (e.detail && 때 - 땅때 < 700) 걷자(e.clientX, e.clientY, e.timeStamp); else 말걸기(rid); }); /* 땅을 막 누르던 손가락 밑에 임원이 오면 대화 대신 그쪽으로 걸음. 자판(detail 0)은 늘 대화 */ 누구.append(b); 임원.push(w);
+      b.addEventListener('pointerdown', (e) => { w.잡음 = true; w.막 = 막눌림(e.timeStamp); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
+      b.addEventListener('blur', () => { w.보냄 = false; }); b.addEventListener('click', (e) => { const 막 = w.막 ?? 막눌림(e.timeStamp); w.막 = null; if (e.detail && 막) 걷자(e.clientX, e.clientY, e.timeStamp); else 말걸기(rid); }); /* 땅을 막 누르던 손가락 밑에 임원이 오면 대화 대신 그쪽으로 걸음. 자판(detail 0)은 늘 대화 */ 누구.append(b); 임원.push(w);
     }
     const 집들 = Object.keys(집앞); for (let i = 0; i < 5; i++) { const a = 집들[i], z = 집들[(i + 3) % 집들.length], 길 = 가는길(집앞[a], 집앞[z]), 몇 = Math.floor(길.length * (0.25 + i * 0.12)), p = 점[길[몇]]; 벌.push({ x: p[0], y: p[1], 곳: 길[몇], 길: [...길.slice(몇 + 1), 문(z)], 갈: z, 쉼: 0, n: i }); }
     for (const [k, 글] of 물음) { const b = el('button', '', 글); b.type = 'button'; b.addEventListener('click', () => 답(k, 글)); $('talk-ask').append(b); }
