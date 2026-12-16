@@ -20,6 +20,7 @@ import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
 import friend_banner  # noqa: E402
+import shop as shopdata  # noqa: E402
 
 GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
 
@@ -33,6 +34,7 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 
 APPS = appdata.load()
+SHOP = shopdata.load()
 TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
 TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
@@ -448,6 +450,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#diskone-store-->", diskone_store(lang))
     s = fill(s, d, missing)
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
+    s = s.replace("<!--#shop-products-->", shopdata.grid(SHOP, lang, d)).replace("<!--#shop-mini-->", shopdata.mini(SHOP, lang, d))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s

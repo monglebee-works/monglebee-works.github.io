@@ -1396,14 +1396,8 @@ Tell us what you think of the handwriting scores and how writing feels.
 ## home.035
 <a class="btn paper" href="/notice/">All news</a>
 
-## home.036
-The Monglebee shop opens soon
-
-## home.037
-A place for Jellybee stickers, character goods, and Hankan pens and stickers.
-
 ## home.038
-Preview the shop
+Visit the shop
 
 ## home.039
 Questions? Ask on KakaoTalk
@@ -1580,19 +1574,16 @@ A place to share how we build apps with the Jellybees and how to use the academy
 Monglebee Works notices, news, blog and classes.
 
 ## shop.001
-Monglebee Shop (coming soon) | Monglebee Works
+Monglebee Shop | Monglebee Works
 
 ## shop.002
 Monglebee Shop
 
 ## shop.003
-A little stationery shop for stickers and goods featuring the Jellybees and their friends. We haven't opened yet, so for now you can only look around.
-
-## shop.004
-Tell me when it opens (KakaoTalk)
+A little stationery shop for stickers and goods featuring the Jellybees and their friends. Our first product is the AI Staff Mistake Notes starter pack.
 
 ## shop.005
-Getting ready for the shelves
+Coming soon
 
 ## shop.006
 Prices and dates will be posted here first once they're set.
@@ -1631,7 +1622,7 @@ Hankan pens and stickers
 Effect pens and character stickers live inside the Hankan app. We only introduce them here.
 
 ## shop.018
-The Monglebee Shop, for stickers and goods of Jellybee and friends. Coming soon.
+The Monglebee shop. The AI Staff Mistake Notes starter pack is on sale; Jellybee stickers and goods are coming soon.
 
 ## shop.019
 Shop
@@ -1644,6 +1635,24 @@ Baji-Sajang Taeho acrylic keyring mockup
 
 ## shop.022
 First page of a Hankan diary: a handwriting practice log decorated with stickers
+
+## shop.023
+Available now
+
+## shop.024
+See the free sample
+
+## shop.025
+You pay on Postype. Topping up on the web instead of in the app means no fee.
+
+## shop.026
+Sold on
+
+## shop.027
+Language
+
+## shop.028
+Opens in a new tab
 
 ## shop/item.001
 Jellybee sticker set (coming soon) | Monglebee Shop

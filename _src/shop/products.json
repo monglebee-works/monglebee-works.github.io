@@ -1,0 +1,38 @@
+{
+  "_설명": "지금 살 수 있는 상품 목록. 다음 상품은 products 안에 한 덩이만 더하고 python3 _build/build.py. 상점 쪽 칸과 첫 화면 작은 칸이 이 파일로 만들어진다. 글은 ko/en, 영어가 없으면 한국어로 채워진다.",
+  "products": [
+    {
+      "slug": "ai-oda-start",
+      "name": {
+        "ko": "AI 직원 오답노트 시작 묶음",
+        "en": "AI Staff Mistake Notes: Starter Pack"
+      },
+      "line": {
+        "ko": "168번 퇴짜 맞은 AI 직원들의 흑역사 20가지를 팝니다. 같은 실수를 또 할 때 붙여 넣을 한 줄까지 PDF 28쪽에 담았어요.",
+        "en": "20 embarrassing mistakes from AI staff that got rejected 168 times, plus the one line to paste when they repeat one. All in a 28-page PDF."
+      },
+      "price": {
+        "ko": "9,900원",
+        "en": "9,900 KRW"
+      },
+      "url": "https://www.postype.com/@monglebeeworks/post/23867965",
+      "seller": {
+        "ko": "포스타입",
+        "en": "Postype"
+      },
+      "language": {
+        "ko": "한국어 PDF",
+        "en": "PDF in Korean"
+      },
+      "sample": {
+        "label": {
+          "ko": "PDF 견본",
+          "en": "PDF sample (in Korean)"
+        },
+        "title": "유형 2. 원문과 줄마다 맞춰 보지 않기",
+        "head": "이런 일이 있었다",
+        "body": "기사나 공식 문서를 옮겨 쓰면서 단서 한 마디를 빠뜨렸습니다. 「약」이 사라지고 연구진이 덧붙인 「추가 검증이 필요하다」는 말도 빠졌습니다."
+      }
+    }
+  ]
+}

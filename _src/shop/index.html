@@ -31,14 +31,18 @@
     <div>
       <h1 id="t">{{shop.002}}</h1>
       <p class="lead">{{shop.003}}</p>
-      <div class="actions"><a class="btn" href="https://pf.kakao.com/_fnmxmX/chat">{{shop.004}}</a></div>
     </div>
-    <img class="art px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="{{apps.030}}">
   </div>
 </section>
-<section class="band">
+<section class="band" aria-labelledby="now">
   <div class="container">
-    <div class="band-head"><h2>{{shop.005}}</h2><p>{{shop.006}}</p></div>
+    <div class="band-head"><h2 id="now">{{shop.023}}</h2></div>
+    <!--#shop-products-->
+  </div>
+</section>
+<section class="band" aria-labelledby="soon">
+  <div class="container">
+    <div class="band-head"><h2 id="soon">{{shop.005}}</h2><p>{{shop.006}}</p></div>
     <!-- 상품이 생기면: li.product 하나를 복사. 상세는 /shop/item.html 을 복사해 새 파일로 -->
     <ul class="products">
       <li class="product accent-honey">
