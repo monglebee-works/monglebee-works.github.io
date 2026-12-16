@@ -78,7 +78,7 @@ def vp(s): # 세 채가 이어진 본관 + 꿀색 둥근 지붕
     door(s,'R',42,10,18,30,'green','honey'); s.box(42,-12,36,10,28,3,'white'); 
     for i in range(5): s.wall('R',52,15-i*6,39,2,9,solid(R['white'][4]))
     s.wall('R',52,16,47,28,2,solid(R['white'][4]))
-    base(s,-30,40,56,56,44,post=19); gable(s,-30,40,44,56,56,30,'green',None,PL(56,30,3.2),'a',5); window(s,'R',26,88,16,16,18); window(s,'R',26,68,16,16,18); window(s,'L',-20,96,16,16,18); window(s,'L',4,96,16,16,18)
+    base(s,-30,40,56,56,44,post=19); gable(s,-30,40,44,56,56,30,'green',None,PL(56,30,3.2),'a',5,back=False); window(s,'R',26,88,16,16,18); window(s,'R',26,68,16,16,18); window(s,'L',-20,96,16,16,18); window(s,'L',4,96,16,16,18)
 def shop(s): # 유리 가게 + 지붕 위 앱 블록
     a,b,A,B=-40,-52,80,104; s.wall('L',a,b+B,0,A,50,flat('purple',2,A,50)); s.wall('R',a+A,b+B,0,B,50,flat('purple',3,B,50))
     g=lambda u,v: pick(R['glass'],2.3+np.where((u+v)%22<6,1.2,0)); s.wall('L',a+5,b+B,8,A-10,30,g,True)

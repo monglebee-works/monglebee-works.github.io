@@ -11,6 +11,7 @@ const img = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = (
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const h2 = (a, b) => { let n = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 const smooth = (x, y, s) => { const i = Math.floor(x / s), j = Math.floor(y / s), f = x / s - i, g = y / s - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
+const E = 360, GW = MW + 2 * E, GH = MH + 2 * E; // 지도 둘레로 더 그리는 땅(한눈에 보기에서 강·절벽이 끊기지 않게)
 const C = Object.fromEntries(Object.entries(P.색).map(([k, v]) => [k, v.map(hex)]));
 let A, AL, ground, lightC, meadow;
 
@@ -20,23 +21,23 @@ function curve(g, pts) { // 점을 모두 지나는 부드러운 곡선(캣멀�
   for (let i = 0; i < pts.length - 1; i++) { const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], d = pts[i + 2] || c; g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]); }
 }
 function mask(draw) { // 쿼터뷰라 세로를 반으로 눌러 그림 → 굵기가 땅에 누운 것처럼 보임
-  const c = cnv(MW, MH), g = c.getContext('2d', { willReadFrequently: true }); g.lineCap = g.lineJoin = 'round'; draw(g);
-  const d = g.getImageData(0, 0, MW, MH).data, o = new Uint8Array(MW * MH); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + 3]; return o;
+  const c = cnv(GW, GH), g = c.getContext('2d', { willReadFrequently: true }); g.lineCap = g.lineJoin = 'round'; g.translate(E, E); draw(g);
+  const d = g.getImageData(0, 0, GW, GH).data, o = new Uint8Array(GW * GH); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + 3]; return o;
 }
 const strokes = (list, add = 0) => (g) => { g.scale(1, 0.5); for (const [w, ...pts] of list) { g.beginPath(); curve(g, pts.map(([x, y]) => [x, y * 2])); g.lineWidth = w + add; g.stroke(); } };
 const blobs = (list, add = 0) => (g) => { for (const [x, y, rx, ry] of list) { g.beginPath(); g.ellipse(x, y, rx + add, (ry ?? rx / 2) + add / 2, 0, 0, 7); g.fill(); } };
 function makeGround() {
-  const c = cnv(MW, MH), g = c.getContext('2d'), tile = (n) => { const [x, y] = SP[n], t = cnv(128, 128), q = t.getContext('2d', { willReadFrequently: true }); q.drawImage(A, x, y, 128, 128, 0, 0, 128, 128); return q.getImageData(0, 0, 128, 128).data; };
-  const g1 = tile('g1'), g2 = tile('g2'), out = g.createImageData(MW, MH), D = out.data;
-  const both = (a, b) => (q) => { a(q); q.setTransform(1, 0, 0, 1, 0, 0); b(q); };
+  const c = cnv(GW, GH), g = c.getContext('2d'), tile = (n) => { const [x, y] = SP[n], t = cnv(128, 128), q = t.getContext('2d', { willReadFrequently: true }); q.drawImage(A, x, y, 128, 128, 0, 0, 128, 128); return q.getImageData(0, 0, 128, 128).data; };
+  const g1 = tile('g1'), g2 = tile('g2'), out = g.createImageData(GW, GH), D = out.data;
+  const both = (a, b) => (q) => { a(q); q.setTransform(1, 0, 0, 1, E, E); b(q); };
   const road = mask(both(strokes(P.길), blobs(P.마당 || []))), rim = mask(both(strokes(P.길, 9), blobs(P.마당 || [], 9)));
   const W = P.물 || [], L = P.호수 || [], water = mask(both(strokes(W), blobs(L))), shore = mask(both(strokes(W, 22), blobs(L, 22)));
   const isle = mask(blobs(P.섬 || [])), soil = mask((q) => { for (const [x, y, a, b] of P.밭 || []) { q.beginPath(); q.moveTo(x, y); q.lineTo(x + a, y + a / 2); q.lineTo(x + a - b, y + (a + b) / 2); q.lineTo(x - b, y + b / 2); q.fill(); } });
-  const pl = P.광장 || [], at = (m, x, y) => (x < 0 || y < 0 || x >= MW || y >= MH ? 0 : m[y * MW + x]);
+  const pl = P.광장 || [], at = (m, x, y) => (x < -E || y < -E || x >= MW + E || y >= MH + E ? 0 : m[(y + E) * GW + x + E]);
   const wet = (x, y) => at(water, x, y) > 127 && at(isle, x, y) < 128;
   const flow = (x, y) => { const q = smooth(x * 0.6, y * 2.2, 13); return h2(x >> 3, y) > 0.985 ? C.물[4] : C.물[q > 0.8 ? 3 : q < 0.3 ? 1 : 2]; };
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
-    const i = y * MW + x, n = h2(x >> 1, y >> 1), jx = x + Math.round((smooth(x, y, 7) - 0.5) * 9), jy = y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5), k = ((y & 127) * 128 + (x & 127)) * 4;
+  for (let y = -E; y < MH + E; y++) for (let x = -E; x < MW + E; x++) {
+    const i = (y + E) * GW + x + E, n = h2(x >> 1, y >> 1), jx = x + Math.round((smooth(x, y, 7) - 0.5) * 9), jy = y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5), k = ((y & 127) * 128 + (x & 127)) * 4;
     const big = smooth(x, y * 2, 150) + (n - 0.5) * 0.09, t = big > 0.56 ? g2 : g1; let r = [t[k], t[k + 1], t[k + 2]];
     if (wet(x, y)) {
       const up = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find((d) => !wet(x, y - d)), w = C.물; // 위쪽 둑은 흙 벽이 보이고 그 밑에 물거품
@@ -59,30 +60,35 @@ function makeGround() {
   }
   g.putImageData(out, 0, 0);
   if (P.언덕) { // 절벽 윗면에 올라온 길은 절벽 다음에 한 번 더 칠한다
-    hills(g); const up = mask(strokes(P.윗길 || [])), d = g.getImageData(0, 0, MW, MH), q = d.data;
-    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const v = at(up, x + Math.round((smooth(x, y, 7) - 0.5) * 9), y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5)); if (v < 128) continue; const z = smooth(x, y * 2, 22) + (h2(x >> 1, y >> 1) - 0.5) * 0.35, r = C.길[z > 0.72 ? 3 : z < 0.26 ? 1 : 2], i = (y * MW + x) * 4; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
+    g.setTransform(1, 0, 0, 1, E, E); hills(g); const up = mask(strokes(P.윗길 || [])), d = g.getImageData(0, 0, GW, GH), q = d.data;
+    for (let y = -E; y < MH + E; y++) for (let x = -E; x < MW + E; x++) { const v = at(up, x + Math.round((smooth(x, y, 7) - 0.5) * 9), y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5)); if (v < 128) continue; const z = smooth(x, y * 2, 22) + (h2(x >> 1, y >> 1) - 0.5) * 0.35, r = C.길[z > 0.72 ? 3 : z < 0.26 ? 1 : 2], i = ((y + E) * GW + x + E) * 4; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
     (P.윗물 || []).forEach(([x0, x1, top], n) => { // 절벽 끝에서 폭포로 이어지는 물(절벽 모서리 선까지만)
-      const [a, , foot, slope, h] = P.폭포[n]; for (let x = x0 - 8; x < x1 + 8; x++) for (let y = top; y < foot - h + ((x - a) / 2) * slope; y++) { const e = Math.min(x - x0, x1 - 1 - x), r = e < 0 ? C.물가[h2(x >> 1, y >> 1) > 0.86 ? 0 : 1] : e < 2 ? C.물[4] : flow(x, y), i = (y * MW + x) * 4; if (e < 0 && q[i + 2] > q[i]) continue; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
+      const [a, , foot, slope, h] = P.폭포[n]; for (let x = x0 - 8; x < x1 + 8; x++) for (let y = top; y < foot - h + ((x - a) / 2) * slope; y++) { const e = Math.min(x - x0, x1 - 1 - x), r = e < 0 ? C.물가[h2(x >> 1, y >> 1) > 0.86 ? 0 : 1] : e < 2 ? C.물[4] : flow(x, y), i = ((y + E) * GW + x + E) * 4; if (e < 0 && q[i + 2] > q[i]) continue; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
     });
     g.putImageData(d, 0, 0);
   }
-  // 풀포기·들꽃: 길·물·광장을 피해 무리 지어 심음
+  g.setTransform(1, 0, 0, 1, E, E); // 풀포기·들꽃: 길·물·광장을 피해 무리 지어 심음
   const free = (x, y) => !(at(rim, x, y) || at(shore, x, y) || at(soil, x, y) || pl.some(([a, b, q]) => Math.hypot(x - a, (y - b) * 2) < q + 14));
-  for (let k = 0; k < (MW * MH) / 1500; k++) {
-    const x = Math.floor(h2(k, 1) * MW), y = Math.floor(h2(k, 2) * MH); if (!free(x, y) || (P.막힘 && P.막힘(x, y))) continue;
+  for (let k = 0; k < (GW * GH) / 1500; k++) {
+    const x = Math.floor(h2(k, 1) * GW) - E, y = Math.floor(h2(k, 2) * GH) - E; if (!free(x, y) || (P.막힘 && P.막힘(x, y))) continue;
     const z = smooth(x, y * 2, 120), q = h2(k, 3);
     if (z > 0.62 && q > 0.35) { const f = C.들꽃[Math.floor(h2(k >> 3, 4) * C.들꽃.length)]; for (let m = 0; m < 4; m++) { const X = x + Math.floor(h2(k, m + 5) * 22) - 11, Y = y + Math.floor(h2(k, m + 9) * 12) - 6; g.fillStyle = '#6fae4c'; g.fillRect(X, Y + 2, 1, 3); g.fillStyle = `rgb(${f})`; g.fillRect(X - 1, Y, 3, 1); g.fillRect(X, Y - 1, 1, 3); g.fillStyle = '#fff3b0'; g.fillRect(X, Y, 1, 1); } }
     else { g.fillStyle = '#7dba50'; g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); g.fillRect(x + 4, y, 1, 3); g.fillStyle = '#d6f09c'; g.fillRect(x + 1, y - 1, 1, 2); }
   }
+  for (let y = 40 - E; y < MH + E; y += 58) for (let x = 20 - E; x < MW + E; x += 76) { // 지도 밖 둘레는 숲으로 끝맺음
+    const X = x + Math.round((h2(x, y) - 0.5) * 50), Y = y + Math.round((h2(y, x) - 0.5) * 30), out = Math.max(-X - 20, X - MW - 20, -Y - 10, Y - MH - 50);
+    if (out > 0 && h2(X, Y + 3) < 0.8 && !at(shore, X, Y) && !at(rim, X, Y)) OBJ.push({ n: h2(X, 7) > 0.7 ? 'oak' : h2(X, 8) > 0.5 ? 'fir' : 'fir1', x: X, y: Y, z: Y });
+  }
+  OBJ.sort((a, b) => a.z - b.z);
   ground = c; const m = cnv(128, 128); m.getContext('2d').drawImage(A, SP.g1[0], SP.g1[1], 128, 128, 0, 0, 128, 128); meadow = ctx.createPattern(m, 'repeat');
 }
 // 언덕: 칸마다 높이(블록 수). 앞 칸이 더 낮으면 그 차이만큼 절벽 블록을 쌓는다
 const cellXY = (i, j) => [920 + (i - j) * 32, (i + j) * 16];
 function hills(g) {
   const H = P.언덕, N = 60; g.fillStyle = 'rgba(58,118,128,.30)';
-  for (let s = 0; s < 2 * N; s++) for (let i = 0; i <= s; i++) { const j = s - i, h = H(i, j), l = H(i, j + 1); if (h > l) { const [x, y] = cellXY(i, j), k = (h - l) * 24, b = y - 32 * l; g.beginPath(); g.moveTo(x - 32, b); g.lineTo(x, b + 16); g.lineTo(x - k, b + 16 + k * 0.16); g.lineTo(x - 32 - k, b + k * 0.16); g.fill(); } }
-  for (let s = 0; s < 2 * N; s++) for (let i = 0; i <= s; i++) {
-    const j = s - i, h = H(i, j), low = Math.min(H(i + 1, j), H(i, j + 1)), [x, y] = cellXY(i, j); if (x < -40 || x > MW + 40 || y > MH + 100) continue;
+  for (let s = -40; s < 2 * N + 20; s++) for (let i = -20; i <= s + 20; i++) { const j = s - i, h = H(i, j), l = H(i, j + 1); if (h > l) { const [x, y] = cellXY(i, j), k = (h - l) * 24, b = y - 32 * l; g.beginPath(); g.moveTo(x - 32, b); g.lineTo(x, b + 16); g.lineTo(x - k, b + 16 + k * 0.16); g.lineTo(x - 32 - k, b + k * 0.16); g.fill(); } }
+  for (let s = -40; s < 2 * N + 20; s++) for (let i = -20; i <= s + 20; i++) {
+    const j = s - i, h = H(i, j), low = Math.min(H(i + 1, j), H(i, j + 1)), [x, y] = cellXY(i, j); if (x < -E - 40 || x > MW + E + 40 || y > MH + E + 100 || y < -E - 60) continue;
     for (let l = low; l < h; l++) sprite(g, (l < h - 1 ? 'ck' : 'cl') + Math.floor(h2(i * 7 + l, j) * 7), x, y + 16 - 32 * l);
   }
 }
@@ -94,11 +100,11 @@ function falls(t) { // 폭포: 벽면을 따라 떨어지는 물줄기(위는 �
   }
 }
 function sprite(g, n, x, y, flip, src = A) { const s = SP[n]; if (!s) throw new Error('조각 없음: ' + n); const [sx, sy, w, h, ax, ay] = s; if (flip) { g.save(); g.translate(Math.round(x), 0); g.scale(-1, 1); g.drawImage(src, sx, sy, w, h, -ax, Math.round(y) - ay, w, h); g.restore(); } else g.drawImage(src, sx, sy, w, h, Math.round(x) - ax, Math.round(y) - ay, w, h); }
-const OBJ = P.놓기.map(([n, x, y, f]) => ({ n, x, y, f: !!f, z: y + (P.앞뒤?.[n] ?? 0) })).sort((a, b) => a.z - b.z);
+let OBJ = P.놓기.map(([n, x, y, f]) => ({ n, x, y, f: !!f, z: y + (P.앞뒤?.[n] ?? 0) })).sort((a, b) => a.z - b.z);
 function shadows() { // 그림자: 조각 모양을 왼쪽으로 눕힘. 풀빛에 가까운 푸른 초록, 겹쳐도 더 진해지지 않음
-  const c = cnv(MW, MH), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false;
+  const c = cnv(GW, GH), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.translate(E, E);
   for (const o of OBJ) { if (P.그림자없음.includes(o.n)) continue; const s = SP[o.n], k = s[3] > 90 ? 0.42 : 0.5; g.save(); g.translate(Math.round(o.x), Math.round(o.y) - 2); g.transform(o.f ? -1 : 1, 0, k, 0.2, 0, 0); g.drawImage(A, s[0], s[1], s[2], s[3], -s[4], -s[5], s[2], s[3]); g.restore(); }
-  const d = g.getImageData(0, 0, MW, MH), p = d.data; for (let i = 0; i < p.length; i += 4) { const on = p[i + 3] > 100; p[i] = 58; p[i + 1] = 118; p[i + 2] = 128; p[i + 3] = on ? 82 : 0; }
+  const d = g.getImageData(0, 0, GW, GH), p = d.data; for (let i = 0; i < p.length; i += 4) { const on = p[i + 3] > 100; p[i] = 58; p[i + 1] = 118; p[i + 2] = 128; p[i + 3] = on ? 82 : 0; }
   g.putImageData(d, 0, 0); ground.getContext('2d').drawImage(c, 0, 0);
 }
 function lights() { // 밤 불빛: 앞 물건에 가려지는 것까지 미리 계산
@@ -119,8 +125,9 @@ const cv = $('cv'), ctx = cv.getContext('2d');
 function size() {
   S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
-  S.box = $('bar').getBoundingClientRect(); const bar = S.vh - S.box.top, top = $('top').getBoundingClientRect().bottom;
-  S.Z = S.over ? Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH) : S.vw < 700 ? Math.ceil(0.6 * S.dpr) / S.dpr : Math.max(1, Math.round(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
+  S.box = $('bar').getBoundingClientRect(); const up = S.box.top < S.vh / 2, bar = up ? 28 : S.vh - S.box.top, top = up ? S.box.bottom : $('top').getBoundingClientRect().bottom;
+  const fit = Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH);
+  S.Z = S.over ? (S.mini ? fit : Math.max(fit, S.vw / GW, S.vh / GH)) : S.vw < 700 ? 0.5 : Math.max(1, Math.round(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
 }
 function origin() {
   if (S.over) return [(S.vw - MW * S.Z) / 2, S.mid - (MH * S.Z) / 2];
@@ -130,8 +137,8 @@ function origin() {
 function draw(now) {
   const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
   ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); const fill = (c) => { ctx.fillStyle = c; ctx.fillRect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); }; // 지도 밖도 같은 풀밭
-  fill(meadow); if (S.night) { ctx.globalCompositeOperation = 'multiply'; fill(P.밤색); ctx.globalCompositeOperation = 'source-over'; } ctx.beginPath(); ctx.rect(0, 0, MW, MH); ctx.save(); ctx.clip(); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(ground, 0, 0); falls(t);
+  fill(meadow); ctx.save(); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(ground, -E, -E); falls(t);
   const live = [];
   for (const [rid, d] of Object.entries(P.방)) if (d.임원) live.push({ n: 'p_' + rid, x: d.임원[0], y: d.임원[1] - (Math.floor(t / 600 + rid.length) % 4 === 0 ? 1 : 0), z: d.임원[1] });
   live.push({ n: 'p_guest', x: P.손님[0], y: P.손님[1], z: P.손님[1] });
@@ -141,7 +148,7 @@ function draw(now) {
   ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, 14, 5, 0, 0, 7); ctx.fill(); }
   for (const p of all) sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) {
-    ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(lightC.h, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0);
+    ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(lightC.h, 0, 0); ctx.fillStyle = P.밤색; ctx.beginPath(); ctx.rect(-o[0] / S.Z, -o[1] / S.Z, S.vw / S.Z, S.vh / S.Z); ctx.rect(0, 0, MW, MH); ctx.fill('evenodd'); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0);
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
   }
@@ -156,7 +163,7 @@ function plates(o) {
   for (const [b, d] of list) {
     const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 발치에
     let Y = o[1] + y * S.Z - h - 2; if (Y < 8 || (X < 134 && Y < 58)) Y = Math.max(X < 134 ? 62 : 8, o[1] + R[3] * S.Z + 4);
-    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
+    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
     if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로
     b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }

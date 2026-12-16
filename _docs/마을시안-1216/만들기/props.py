@@ -2,7 +2,7 @@
 from pack import *
 def grain(s):
     """새로 그린 매끈한 면에 묶음 그림 같은 두 점짜리 결(불빛·흰 면은 뺌)"""
-    y,x=np.mgrid[:s.h,:s.w]; n=hashn(x//2,y//2,11); p=s.px[...,:3].astype(float); m=(s.px[...,3]>0)&~s.glow&(p.min(-1)<215); p[m&(n>.94)]*=.92; s.px[...,:3]=p
+    y,x=np.mgrid[:s.h,:s.w]; n=hashn(x//2,y//2,11); p=s.px[...,:3].astype(float); m=(s.px[...,3]>0)&~s.glow&(p.min(-1)<215); p[m&(n>.86)]*=.88; p[m&(n<.07)]=np.minimum(255,p[m&(n<.07)]*1.07); s.px[...,:3]=p
 def A(f,w,h,ox=None,oy=None,ol=True,dark=.45):
     s=Art(w,h,ox,oy); f(s); grain(s)
     if ol: s.outline(dark=dark)
@@ -22,7 +22,7 @@ def horn(s):      # 홍보실: 큰 확성기
     for k in range(34):
         h=8+k*.95; x=14+k
         for j in range(int(h)):
-            t=j/h; c=R['red' if k<27 else 'white'][int(min(4,max(0,3.6-t*3.2)))]; s.dot(x,28-k*.38-h/2+j,c)
+            t=j/h; y_=int(28-k*.38-h/2+j); c=R['red' if k<27 else 'white'][int(min(4,max(0,3.6-t*3.2+(DITH[(y_>>1)&1][(x>>1)&1]-.375)*.8)))]; s.dot(x,28-k*.38-h/2+j,c)
     s.ball(48,15,6,18,'dark',hi=2); s.ball(48,15,3,9,'yellow',lo=2); s.rect(8,24,7,9,R['dark'][3]); s.rect(8,24,7,2,R['dark'][4]); s.rect(20,32,5,10,R['dark'][2]); s.rect(20,40,10,3,R['dark'][2])
     for a,b,c,d in ((56,6,61,3),(58,15,64,15),(56,25,61,28)): s.line(a,b,c,d,R['yellow'][3],2)
 def hammer(s):    # 도구실: 큰 망치와 스패너(모루 위)
@@ -60,6 +60,9 @@ def kiosk(s,a='pink',b='blue'): # 앱 노점: 네모 앱 칸 위에 줄무늬 �
     for i,c in enumerate(('yellow',a,'green',b)): s.box(-7,-28+i*15,16,12,12,12,c); s.wall('R',5,-28+i*15+9,20,6,4,solid(R[c][4]))
     for p in (-30,28): s.rect(s.pt(14,p)[0],s.pt(14,p,58)[1],2,58,R['wood'][2])
     for k in range(8): s.quad(s.pt(18,34-k*8.5,48),s.pt(18,34-(k+1)*8.5,48),s.pt(-14,34-k*8.5,66),8.5,30,solid(R['white' if k%2 else a][3])); s.wall('R',18,34-k*8.5,43,8.5,5,solid(R['white' if k%2 else a][2]))
+def tuft(s): # 밀 이삭 한 포기: 줄기 다섯과 이삭(빛은 오른쪽)
+    for k,(dx,h) in enumerate(((0,13),(3,16),(6,15),(9,12),(-2,10))):
+        x=4+dx; c=R['straw']; [s.dot(x+(j>h-4)*(k%2),s.oy-j,c[1+(k>1)+(k>2)] if j<h-4 else c[3+(k>2)]) for j in range(h)]; s.dot(x+1,s.oy-h+2,c[4]); s.dot(x-1,s.oy-h+3,c[2])
 def flag(s,c='green'): # 부사장 방: 벌집 깃발
     s.rect(6,2,2,48,R['wood'][1]); s.ball(7,2,2.6,2.6,'honey')
     for k in range(26): d=[0,0,1,1,2,2,1,1][k%8]; s.rect(8+k,5+d,1,17 if k<20 else 17-(k-20)*2,R[c][3 if k%8 in(0,1,2) else 2])
@@ -127,7 +130,7 @@ def common():
     o['lamp']=A(lamp,24,64); o['bench']=A(bench,64,56,oy=36); o['sign']=A(sign,56,50,oy=38); o['plot']=A(stakes,200,116,oy=62,ol=False); o['hive']=A(hive,54,56); o['fountain']=A(fountain,100,72)
     o['bridge']=A(bridge,200,140,oy=78); b=Art(200,140); b.px=o['bridge'].px[:,::-1].copy(); b.glow=o['bridge'].glow[:,::-1]; o['bridge2']=b
     for i,c in enumerate((['pink','white'],['yellow','orange'],['purple','blue'],['red','pink','yellow'])): o['fl%d'%i]=A(lambda s:flowers(s,c,30,i+3),60,32,ol=False); o['fs%d'%i]=A(lambda s:flowers(s,c,7,i+9,10,5),30,20,ol=False)
-    o['mailbox']=A(mailbox,34,46); o['board']=A(board,84,84,oy=62); o['idea']=A(desk,66,66,oy=48); o['anvil']=A(hammer,72,56,ox=30,oy=42); o['apps']=A(apps,100,72,oy=42); o['ledger']=A(ledger,50,52,oy=38); o['stamp']=A(stamp,96,64,oy=38); o['smoke']=A(smoke,24,38,ol=False)
+    o['mailbox']=A(mailbox,34,46); o['board']=A(board,84,84,oy=62); o['idea']=A(desk,66,66,oy=48); o['anvil']=A(hammer,72,56,ox=30,oy=42); o['apps']=A(apps,100,72,oy=42); o['ledger']=A(ledger,50,52,oy=38); o['stamp']=A(stamp,96,64,oy=38); o['smoke']=A(smoke,24,38,ol=False); o['tuft']=A(tuft,18,20,8,19,dark=.6)
     F=bright(load('raw/furn/furnitureandwalls.png'),{},1.12)
     for n,(x0,y0,x1,y1) in dict(well=(12,505,52,570),cart=(160,452,222,502),barrel=(193,62,223,95),crates=(63,515,97,544),pot=(255,390,290,441)).items(): o[n]=arr(F[y0:y1,x0:x1])
     o['well']=arr(bright(F[505:570,12:52],{},1.5))

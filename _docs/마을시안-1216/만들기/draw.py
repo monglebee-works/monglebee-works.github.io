@@ -28,6 +28,7 @@ R = dict(
  straw =ramp('a8683a','cf8f47','e6b45c','f7d47d','fff0ae'),
 )
 INK=hx('4a3140')
+DITH=((0,.5),(.75,.25))
 
 class Art:
     """그림판. (a,b,h)=쿼터뷰 좌표: a 오른쪽 아래, b 왼쪽 아래, h 위. 한 칸 = 32."""
@@ -78,6 +79,7 @@ class Art:
                 nx,ny=(x+.5-cx)/rx,(y+.5-cy)/ry; d=nx*nx+ny*ny
                 if d>=1: continue
                 nz=(1-d)**.5; v=nx*lx+ny*ly+nz*.6; k=lo+(hi-lo)*min(1,max(0,(v+.35)/1.3)); 
+                k+=(DITH[(y>>1)&1][(x>>1)&1]-.375)*.8 # 두 점짜리 점무늬로 단계 사이를 섞음(묶음 그림 결)
                 if fn: k=fn(x,y,nx,ny,k)
                 if k is None: continue
                 s.dot(x,y,c[int(min(4,max(0,round(k))))],g)
@@ -162,7 +164,7 @@ def door(s,side,a,b,w=13,H=24,c='wood',frame=None):
     s.wall(side,a-(2 if side=='L' else 0),b+(2 if side=='R' else 0),0,w+4,H+2,solid(f[k if side=='R' else 1]))
     s.wall(side,a,b,0,w,H,planks(c,k,4)); n=3
     s.wall(side,a+(w-n-1 if side=='L' else 0),b-(w-n-1 if side=='R' else 0),H*.42,2.2,2.6,solid(R['honey'][4]))
-def gable(s,a,b,h,A,B,rise,roofc,wallL=None,wallR=None,ridge='b',ov=4,tex=tiles,k=3):
+def gable(s,a,b,h,A,B,rise,roofc,wallL=None,wallR=None,ridge='b',ov=4,tex=tiles,k=3,back=True):
     """박공지붕. (a,b)=뒤 모서리, 몸통 A×B, 벽 높이 h. ridge 'b': 용마루가 b축(박공이 왼쪽 앞 벽), 'a': 박공이 오른쪽 벽"""
     c=R[roofc] if isinstance(roofc,str) else roofc
     sl=lambda n:(n*n+rise*rise)**.5
@@ -181,7 +183,7 @@ def gable(s,a,b,h,A,B,rise,roofc,wallL=None,wallR=None,ridge='b',ov=4,tex=tiles,
         if wallR is not None: s.wall('R',a+A,b+B,h,B,rise,lambda u,v:tri(u,v,B,rise,wallR))
         s.quad(s.pt(a-ov,b+B+ov,h-e),s.pt(a+A+ov,b+B+ov,h-e),s.pt(a-ov,m,h+rise),A+2*ov,V,tex(c,k-1.4) if tex is not thatch else thatch(c,k-1,V))
         if tex is not thatch:
-            s.line(*s.pt(a+A+ov,b+B+ov,h-e),*s.pt(a+A+ov,m,h+rise),c[3],2); s.line(*s.pt(a+A+ov,b-ov,h-e),*s.pt(a+A+ov,m,h+rise),c[2],2)
+            s.line(*s.pt(a+A+ov,b+B+ov,h-e),*s.pt(a+A+ov,m,h+rise),c[3],2); back and s.line(*s.pt(a+A+ov,b-ov,h-e),*s.pt(a+A+ov,m,h+rise),c[2],2)
             p,q=s.pt(a-ov,m,h+rise),s.pt(a+A+ov,m,h+rise); s.line(p[0],p[1]-1,q[0],q[1]-1,c[4],2)
 def tri(u,v,L,H,sh):
     o=sh(u,v); lim=H*(1-np.abs(u-L/2)/(L/2)); o[v>lim]=np.nan; return o
