@@ -45,4 +45,7 @@
 
 body.inroom #chat,body.talking #chat{visibility:hidden} /* 방 안이거나 임원과 말하는 동안 비켜 줌. 이어진 채로 있다가 읽던 자리·쓰던 글 그대로 돌아옴 */
 @media (min-width:900px){#chat .open{top:auto;bottom:calc(var(--safe-b) + 40px)}#chat-panel{left:auto;right:12px;top:auto;bottom:calc(var(--safe-b) + 40px);width:360px;max-height:min(460px,calc(100dvh - 140px))}}
-@media (max-height:480px){#chat-panel{top:var(--safe-t);bottom:auto;max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 36px);left:auto;width:min(420px,calc(100vw - 24px))}}
+/* 낮은(눕힌) 화면: 칸은 오른쪽 위. 좁으면 아래 판이 칸 옆으로 비키고, 넓으면 칸이 위 판 아래로 내려감 */
+@media (max-height:480px){#chat-panel{top:var(--safe-t);bottom:auto;max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 36px);left:auto;width:min(clamp(300px,44vw,420px),calc(100vw - 24px))}}
+@media (max-height:480px) and (max-width:899px){body.chat-open #bar{right:calc(clamp(300px,44vw,420px) + 24px)}}
+@media (max-height:480px) and (min-width:900px){#chat-panel{top:84px;max-height:calc(100dvh - 84px - var(--safe-b) - 40px)}}
