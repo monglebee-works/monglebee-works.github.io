@@ -49,5 +49,6 @@ def mini(products, lang, d):
     return (f'<aside class="side-box accent-honey" aria-labelledby="shop-title">'
             f'{_sample(p, lang, False)}'
             f'<h3 id="shop-title">{E(pick(p["name"], lang))}</h3>'
+            f'<p class="what">{E(pick(p["short"], lang))}</p>'
             f'<p class="price">{E(pick(p["price"], lang))}</p>'
             f'<a class="btn paper" href="/shop/">{d["home.038"]}</a></aside>')
