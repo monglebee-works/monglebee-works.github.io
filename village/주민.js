@@ -50,7 +50,14 @@ window.주민 = (() => {
     for (const [x, y] of 점) if (x > 0) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) 다리[칸번호(x + a * 칸, y + b * 칸)] = 1;
     for (let k = 0; k < 열림.length; k++) { const [x, y] = 칸점(k); 열림[k] = !막힘(x, y) && (다리[k] || !S.wet(x, y)) ? 1 : 0; }
   }
-  const 곧음 = (p, q) => { const n = Math.ceil(거리(p, q) / 4); for (let i = 1; i <= n; i++) if (!갈수(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n)) return false; return true; };
+  function 곧음(p, q) { // 선분이 지나는 칸을 세로줄마다 빠짐없이 봄(띄엄띄엄 보면 막힌 칸 모서리를 스침). 틈: 모서리에 닿기만 해도 막힘
+    const [[x0, y0], [x1, y1]] = p[0] <= q[0] ? [p, q] : [q, p], 틈 = 0.01, 높이 = (x) => y0 + (y1 - y0) * (Math.min(x1, Math.max(x0, x)) - x0) / (x1 - x0);
+    for (let i = Math.floor((x0 - 틈) / 칸); i <= Math.floor((x1 + 틈) / 칸); i++) {
+      const [a, b] = x1 - x0 < 틈 ? [y0, y1] : [높이(i * 칸), 높이((i + 1) * 칸)];
+      for (let j = Math.floor((Math.min(a, b) - 틈) / 칸); j <= Math.floor((Math.max(a, b) + 틈) / 칸); j++) if (!열림[j * 칸W + i]) return false;
+    }
+    return true;
+  }
   function 찾기(x, y, tx, ty) { // 지금 자리에서 닿는 칸 중 누른 곳에 가장 가까운 칸까지. 길은 [x, y] 점들
     let s = 칸번호(x, y);
     if (!열림[s]) { let m = Infinity; for (let k = 0; k < 열림.length; k++) if (열림[k]) { const d = 거리(칸점(k), [x, y]); if (d < m) { m = d; s = k; } } }
@@ -107,7 +114,7 @@ window.주민 = (() => {
     let dx = 0, dy = 0; for (const k of 눌린) { dx += 쪽[k][0]; dy += 쪽[k][1]; }
     if (dx || dy) {
       const n = Math.hypot(dx, dy), x = 나.x + dx / n * 내빠르기 * 초, y = 나.y + dy / n * 내빠르기 * 초;
-      나.길 = []; 나.집 = null; if (dx) 나.왼 = dx < 0; 나.걷 = 갈수(x, y); if (나.걷) { 나.x = x; 나.y = y; }
+      나.길 = []; 나.집 = null; if (dx) 나.왼 = dx < 0; 나.걷 = 갈수(x, y) && 갈수((나.x + x) / 2, (나.y + y) / 2); /* 화면이 늦으면 한 걸음이 칸보다 커져서 가운데도 봄 */ if (나.걷) { 나.x = x; 나.y = y; }
     } else {
       나.걷 = 나.길.length > 0; if (!나.걷) return;
       if (still) { [나.x, 나.y] = 나.길.at(-1); 나.길 = []; } else 나아감(나, 초, 내빠르기);

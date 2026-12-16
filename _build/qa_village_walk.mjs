@@ -6,6 +6,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW || 'playwright-core');
 const url = process.argv[2] || 'http://127.0.0.1:8777/village/';
+const 늦춤 = Number(process.env.SLOW || 0); // 방 그림을 이만큼(밀리초) 늦게 보냄: 느린 통신 흉내
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let bad = 0;
 const ok = (dev, what, pass, info = '') => { console.log(`${pass ? '통과' : '실패'} ${dev} ${what} ${info}`); if (!pass) bad++; };
@@ -14,7 +15,9 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 3 : 1 });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
+  if (늦춤) await page.route((u) => decodeURI(u.pathname).normalize('NFC').includes('/방안-'), async (r) => { await new Promise((f) => setTimeout(f, 늦춤)); await r.continue(); });
   await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(400);
+  await page.evaluate(() => { for (const w of 주민.살핌.임원) w.쉼 = 1e9; window.__바닥 = (X, Y) => [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv); }); // 임원을 세워 둠: 누르려는 자리로 걸어와 대신 눌리면 시험이 들쭉날쭉해짐. 휴대폰은 손가락 굵기만큼 가까운 단추로 눌림을 끌어가므로 단추에서 20점 떨어진 자리만 누름
   const me = () => page.evaluate(() => { const n = 주민.살핌.나; return [Math.round(n.x), Math.round(n.y)]; });
   const moved = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   // 손님에게서 떨어져 있고 화면 안 바닥(다른 단추에 안 가린 곳)에 있는 길 점 하나
@@ -23,8 +26,7 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
     for (const [x, y] of 주민.살핌.점) {
       const X = o[0] + x * S.Z, Y = o[1] + y * S.Z, d = Math.hypot(x - n.x, y - n.y);
       if (!(d > 90 && d < 400) || X < 40 || Y < 120 || X > innerWidth - 40 || Y > innerHeight - 120) continue;
-      const 곁 = [...document.querySelectorAll('.npc')].some((e) => { const r = e.getBoundingClientRect(); return X > r.left - 60 && X < r.right + 60 && Y > r.top - 60 && Y < r.bottom + 60; }); // 걷는 임원이 누르는 사이 와서 가리지 않게
-      if (!곁 && document.elementFromPoint(X, Y) === cv && !hit({ clientX: X, clientY: Y })) return [X, Y, x, y];
+      if (__바닥(X, Y) && !hit({ clientX: X, clientY: Y })) return [X, Y, x, y];
     }
     return null;
   });
@@ -47,11 +49,14 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
     }
   }
   await tapWalk('바깥 바닥 누르기 걷기');
+  // 길 400개를 0.25점 간격으로 훑어 막힌 칸을 스치지 않는지(걷는 동안 보는 것은 0.1초마다라 스침을 놓칠 수 있음)
+  const 스침 = await page.evaluate(() => { const n = 주민.살핌.나, 갈 = 주민.살핌.갈수, 처음 = [n.x, n.y]; let 길 = 0, 친 = 0; for (let i = 0; 길 < 400; i++) { const x = h2(i, 1) * MW, y = h2(i, 2) * MH; if (!갈(x, y)) continue; 길++; n.x = x; n.y = y; 주민.가기(h2(i, 3) * MW, h2(i, 4) * MH); let a = [x, y], 닿 = false; for (const q of n.길) { const m = Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) * 4); for (let k = 1; k <= m; k++) if (!갈(a[0] + (q[0] - a[0]) * k / m, a[1] + (q[1] - a[1]) * k / m)) 닿 = true; a = q; } if (닿) 친++; } [n.x, n.y] = 처음; n.길 = []; return 친; });
+  ok(dev, '길 400개가 막힌 칸을 안 스침', 스침 === 0, `스친 길 ${스침}개`);
   const tap = (X, Y) => (mobile ? page.touchscreen.tap(X, Y) : page.mouse.click(X, Y));
   // 지도 점 (x, y) 를 화면 가운데로 옮기고 그 화면 자리를 돌려줌
   const look = (x, y) => page.evaluate(([x, y]) => { pan(x, y); draw(performance.now()); const o = origin(); return [o[0] + x * S.Z, o[1] + y * S.Z]; }, [x, y]);
-  // 지도 점 후보 중 화면 가운데로 옮겼을 때 단추·임원(곁 60점)에 안 가리는 첫 점과 그 화면 자리
-  const pick = (list) => page.evaluate((list) => { for (const [x, y] of list) { pan(x, y); draw(performance.now()); const o = origin(), X = o[0] + x * S.Z, Y = o[1] + y * S.Z; if (document.elementFromPoint(X, Y) === cv && !hit({ clientX: X, clientY: Y }) && ![...document.querySelectorAll('.npc')].some((e) => { const r = e.getBoundingClientRect(); return X > r.left - 60 && X < r.right + 60 && Y > r.top - 60 && Y < r.bottom + 60; })) return [x, y, X, Y]; } return null; }, list);
+  // 지도 점 후보 중 화면 가운데로 옮겼을 때 단추·임원에 안 가리는 첫 점과 그 화면 자리
+  const pick = (list) => page.evaluate((list) => { for (const [x, y] of list) { pan(x, y); draw(performance.now()); const o = origin(), X = o[0] + x * S.Z, Y = o[1] + y * S.Z; if (__바닥(X, Y) && !hit({ clientX: X, clientY: Y })) return [x, y, X, Y]; } return null; }, list);
   // 걷는 동안 0.1초마다 손님 자리를 모아, 물 위였던 순간(다리 위)과 막힌 칸에 선 순간을 셈
   const follow = async (until, ms = 30000) => {
     const 자취 = []; const t0 = Date.now(); await page.waitForTimeout(150);
@@ -60,7 +65,7 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
   };
   // 1) 멀리서 집 누르기: 손님에게서 가장 먼 집 하나를 화면에 띄우고, 이름표·임원에 안 가린 집 자리를 누름
   const far = await page.evaluate(() => { const n = 주민.살핌.나, 앞 = 주민.살핌.집앞, 점 = 주민.살핌.점; return Object.keys(앞).filter((r) => ['dev', 'tools', 'plan', 'vp', 'admin'].includes(r)).sort((a, b) => Math.hypot(점[앞[b]][0] - n.x, 점[앞[b]][1] - n.y) - Math.hypot(점[앞[a]][0] - n.x, 점[앞[a]][1] - n.y))[0]; });
-  const houseSpot = (rid) => page.evaluate((rid) => { const [a, b, c, d] = 배치.방[rid].누름, o = origin(); for (let y = d - 10; y > b; y -= 12) for (let x = a + 10; x < c; x += 12) { const X = o[0] + x * S.Z, Y = o[1] + y * S.Z; if (X > 10 && Y > 70 && X < innerWidth - 10 && Y < innerHeight - 60 && document.elementFromPoint(X, Y) === cv && hit({ clientX: X, clientY: Y }) === rid) return [X, Y]; } return null; }, rid);
+  const houseSpot = (rid) => page.evaluate((rid) => { const [a, b, c, d] = 배치.방[rid].누름, o = origin(); for (let y = d - 10; y > b; y -= 12) for (let x = a + 10; x < c; x += 12) { const X = o[0] + x * S.Z, Y = o[1] + y * S.Z; if (X > 10 && Y > 70 && X < innerWidth - 10 && Y < innerHeight - 60 && __바닥(X, Y) && hit({ clientX: X, clientY: Y }) === rid) return [X, Y]; } return null; }, rid);
   { const [a, b, c, d] = await page.evaluate((r) => 배치.방[r].누름, far); await look((a + c) / 2, (b + d) / 2); }
   const hs = await houseSpot(far), d0 = await page.evaluate((r) => { const n = 주민.살핌.나, p = 주민.살핌.점[주민.살핌.집앞[r]]; return Math.round(Math.hypot(p[0] - n.x, p[1] - n.y)); }, far);
   if (!hs) ok(dev, '멀리서 집 누르기', false, `${far} 누를 자리를 못 찾음`);
@@ -102,7 +107,8 @@ for (const [dev, vp, mobile] of [['컴퓨터', { width: 1280, height: 800 }, fal
     ok(dev, '다리로 물을 건넘', 자취.some((s) => s.물) && !자취.some((s) => s.막) && Math.hypot(b[0] - goal[0], b[1] - goal[1]) < 12, `섬 920,700 → ${b}, 누른 곳 ${goal}, 다리 위(물 위) 순간 ${자취.filter((s) => s.물).length}번`);
   }
   // 집 들어가기 → 방 안 걷기 → 나오기
-  await page.evaluate(() => enter('dev')); await page.waitForTimeout(800);
+  await page.evaluate(() => enter('dev'));
+  await page.waitForFunction(() => !document.getElementById('room-tags').hidden, null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300); // 방 그림이 다 와서 그려진 뒤에 누름(공개 주소에서는 늦게 올 수 있음)
   const r = await page.evaluate(() => { const s = 방안.살핌(); return [s.나.a, s.나.b, s.원점[0] + s.점(s.나.a, s.나.b)[0] * s.화면.z, s.원점[1] + s.점(s.나.a, s.나.b)[1] * s.화면.z]; });
   ok(dev, '집 들어가기', await page.evaluate(() => S.zone === 'dev'));
   const ra = await page.evaluate(() => { const s = 방안.살핌(); for (const [a, b] of [[60, 60], [200, 60], [60, 200], [150, 150]]) if (s.빈(a, b) && Math.hypot(a - s.나.a, b - s.나.b) > 50) { const [x, y] = s.점(a, b); return [s.원점[0] + x * s.화면.z, s.원점[1] + y * s.화면.z]; } return null; });
