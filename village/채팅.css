@@ -14,7 +14,7 @@
 #chat h2{font-size:16px;outline:none!important} /* 펼칠 때 화면 읽기용으로 받는 초점 */
 #chat .count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 
-#chat .log{flex:0 1 auto;min-height:112px;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:#b4b4ad transparent}
+#chat .log{flex:0 1 auto;min-height:72px;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:#b4b4ad transparent}
 #chat ::selection{background:var(--honey);color:var(--ink)}
 #chat .log:focus-visible{outline-offset:-3px}
 #chat .open:focus-visible{box-shadow:0 0 0 7px var(--honey)}
@@ -36,10 +36,8 @@
 #chat .row{display:flex;gap:8px}
 #chat input{flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--card);border:1px solid #8a8a83;border-radius:var(--r);font:inherit;font-size:16px;color:inherit;caret-color:var(--ink)} /* 16px 아래면 아이폰이 화면을 확대함 */
 #chat input::placeholder{color:#6b6b65;opacity:1}
-#chat .wait{display:flex;align-items:center;gap:12px}
-#chat .wait p{flex:1;font-size:14px;line-height:20px;word-break:keep-all}
 #chat .safe{padding-top:8px;font-size:13px;line-height:20px;color:var(--soft);word-break:keep-all}
-#chat .rest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:28px 16px;text-align:center}
+#chat .rest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:28px 16px;text-align:center;word-break:keep-all;text-wrap:balance}
 #chat .rest .sub{font-size:14px;color:var(--soft)}
 #chat .rest button{margin-top:12px}
 

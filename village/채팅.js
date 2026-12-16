@@ -7,28 +7,30 @@
 
   const en = (new URLSearchParams(location.search).get('lang') || navigator.language || 'ko').slice(0, 2) !== 'ko';
   const T = en ? {
-    title: 'Visitor chat', fold: 'Close', count: (n, m) => `${n} of ${m} talking`, me: (s) => `You are ${s}`, mine: 'You',
-    safe: 'Don’t share your name, phone number or school', say: 'Say something', send: 'Send', report: 'Report', reported: 'You reported this message, so it’s hidden',
+    title: 'Visitor chat', fold: 'Close', count: (n, m) => `${n} of ${m} here`, me: (s) => `You are ${s}`, mine: 'You',
+    safe: 'Don’t share your name, phone number or school', say: 'Say something', send: 'Send', report: 'Report', reported: 'Reported. The message is now hidden for everyone',
     reportOf: (s) => `Report the message from ${s}`, quiet: (m) => `No messages yet. Messages show for ${m} minutes`,
-    full: (m) => `${m} people are talking now. You can join when a spot opens`, open: 'A spot is open', idle: 'Your spot went to someone else because you were quiet for a while', enter: 'Join', ip: 'Several people on your network are already talking', wait: 'No spot yet. Try again in a little while',
+    full: 'The chat is full. You’ll get in when a spot opens', idle: 'Your spot went to someone else because you were quiet for a while', ip: 'Too many windows on your network are already in the chat',
+    night: (h) => `The chat rests at night. It opens at ${h} in the morning`,
     link: 'Connecting', rest: 'The chat is taking a break', restSub: 'You can keep looking around the village', again: 'Reconnect', out: 'A moderator removed you, so you can’t join for a while',
-    no: { word: 'That can’t be sent. Try other words', contact: 'That looks like contact details, so it wasn’t sent', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be sent', long: 'That’s too long', fast: 'Please slow down a little', same: 'You just sent that' },
+    no: { word: 'That can’t be sent. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t sent', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be sent', long: 'That’s too long', fast: 'Please slow down a little', same: 'You just sent that' },
   } : {
-    title: '방문자 채팅', fold: '접기', count: (n, m) => `말하는 사람 ${n}/${m}`, me: (s) => `내 이름은 ${s}`, mine: '나',
-    safe: '이름·전화번호·학교는 쓰지 마세요', say: '한마디 남기기', send: '보내기', report: '신고', reported: '신고한 글이라 가렸어요',
+    title: '방문자 채팅', fold: '접기', count: (n, m) => `지금 ${n}/${m}명`, me: (s) => `내 이름은 ${s}`, mine: '나',
+    safe: '이름·전화번호·학교는 쓰지 마세요', say: '한마디 남기기', send: '보내기', report: '신고', reported: '신고한 글을 모두에게서 가렸어요',
     reportOf: (s) => `${s} 글 신고`, quiet: (m) => `아직 올라온 글이 없어요. 글은 ${m}분 동안 보여요`,
-    full: (m) => `지금 ${m}명이 이야기하고 있어요. 자리가 나면 들어올 수 있어요`, open: '자리가 났어요', idle: '한동안 말이 없어서 자리를 넘겼어요', enter: '들어가기', ip: '같은 인터넷을 쓰는 여러 명이 벌써 이야기하고 있어요', wait: '아직 자리가 없어요. 조금 뒤에 다시 눌러 주세요',
+    full: '가득 찼어요. 자리가 나면 들어가요', idle: '한동안 말이 없어서 자리를 넘겼어요', ip: '같은 인터넷에서 열린 창이 많아 더 들어올 수 없어요',
+    night: (h) => `밤에는 쉬어요. 아침 ${h}시에 열려요`,
     link: '잇는 중이에요', rest: '지금은 쉬는 중이에요', restSub: '마을은 그대로 둘러볼 수 있어요', again: '다시 잇기', out: '운영자가 내보내서 한동안 들어올 수 없어요',
-    no: { word: '이 말은 보낼 수 없어요. 다르게 써 주세요', contact: '연락처나 주소처럼 보여서 보내지 않았어요', meet: '나이나 사는 곳을 묻거나 만나자는 말, 사진이나 성적인 말은 보낼 수 없어요', long: '글이 너무 길어요', fast: '조금 천천히 보내 주세요', same: '방금 보낸 글과 같아요' },
+    no: { word: '이 말은 보낼 수 없어요. 다르게 써 주세요', link: '링크나 번호는 쓸 수 없어요', contact: '주소나 다른 앱 이야기처럼 보여서 보내지 않았어요', meet: '나이나 사는 곳을 묻거나 만나자는 말, 사진이나 성적인 말은 보낼 수 없어요', long: '글이 너무 길어요', fast: '조금 천천히 보내 주세요', same: '방금 보낸 글과 같아요' },
   };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const btn = (cls, text, f) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', f); return b; };
 
   // ───────── 칸 ─────────
-  const root = el('aside'), panel = el('section'), log = el('div', 'log'), note = el('p', 'note'), form = el('form'), input = el('input'), wait = el('div', 'wait'), waitText = el('p'), rest = el('div', 'rest'), foot = el('footer');
+  const root = el('aside'), panel = el('section'), log = el('div', 'log'), note = el('p', 'note'), form = el('form'), input = el('input'), rest = el('div', 'rest'), foot = el('footer');
   const title = el('h2', '', T.title), count = el('p', 'count'), me = el('p', 'me'), quiet = el('p', 'quiet'), restText = el('p'), restSub = el('p', 'sub', T.restSub);
   root.id = 'chat'; root.lang = en ? 'en' : 'ko'; panel.id = 'chat-panel'; title.id = 'chat-h'; title.tabIndex = -1; panel.hidden = true; panel.setAttribute('aria-labelledby', 'chat-h');
-  const openBtn = btn('open', T.title, () => show(true)), again = btn('', T.again, () => { tries = 0; link(); });
+  const openBtn = btn('open', T.title, () => show(true)), again = btn('', T.again, () => { tries = 0; link(); }); again.hidden = true;
   openBtn.setAttribute('aria-expanded', 'false'); openBtn.setAttribute('aria-controls', 'chat-panel');
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', T.title); log.tabIndex = 0; note.setAttribute('role', 'status'); restText.setAttribute('role', 'status');
   const safe = el('p', 'safe', T.safe); safe.id = 'chat-safe';
@@ -36,30 +38,28 @@
   const send = el('button', 'main', T.send); send.type = 'submit';
   const head = el('header'); head.append(title, count, btn('', T.fold, () => show(false)));
   const row = el('div', 'row'); row.append(input, send); form.append(me, row);
-  const enter = btn('', T.enter, () => { note.textContent = ''; tell({ t: 'join' }); }); waitText.setAttribute('role', 'status'); wait.append(waitText, enter); rest.append(restText, restSub, again);
-  foot.append(note, form, wait, safe); panel.append(head, log, foot, rest); root.append(openBtn, panel);
+  rest.append(restText, restSub, again);
+  foot.append(note, form, safe); panel.append(head, log, foot, rest); root.append(openBtn, panel);
 
   // ───────── 상태 ─────────
-  const mine = new Set(), hid = new Set(); // 이번에 받은 내 표식들, 내가 신고한 글: 다시 이어져도 그대로 보이게
-  let ws = null, sentAt = 0, keep = 50, seat = false, seats = { n: 0, max: 10 }, why = '', stop = '', tries = 0, sent = '', heard = true, timer, fold, beat, late;
+  const mine = new Set(); // 이번에 받은 내 표식들: 다시 이어져도 내 글로 보이게
+  // stop: 서버가 알려 준 못 들어가는 까닭(closed 닫힘·night 밤·out 내보냄·full 가득 참·ip 같은 인터넷·idle 자리 넘김)
+  let ws = null, sentAt = 0, keep = 50, seats = { n: 0, max: 10 }, stop = '', nightTo = 7, tries = 0, sent = '', heard = true, timer, fold, beat, late;
   const tell = (o) => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
   const atEnd = () => log.scrollHeight - log.scrollTop - log.clientHeight < 40;
   function view(on, text) { // on: 이어짐. 아니면 text 만 보임
     const end = atEnd(); // 안내 줄이 생기거나 칸이 다시 나와도 맨 아래 글이 보이게
     for (const e of [log, foot, count]) e.hidden = !on;
-    form.hidden = !seat; wait.hidden = seat; rest.hidden = on;
-    if (!on) { log.replaceChildren(); note.textContent = ''; restText.textContent = text; restSub.hidden = text === T.link; return; }
+    rest.hidden = on;
+    if (!on) { log.replaceChildren(); note.textContent = ''; if (restText.textContent !== text) restText.textContent = text; restSub.hidden = text === T.link; return; } // 바뀔 때만 넣어야 화면 읽기가 되풀이하지 않음
     count.textContent = T.count(seats.n, seats.max);
-    const free = why !== 'ip' && seats.n < seats.max, say = why === 'ip' ? T.ip : free ? T.open : `${why === 'idle' ? T.idle + '. ' : ''}${T.full(seats.max)}`;
-    if (waitText.textContent !== say) waitText.textContent = say; // 바뀔 때만 넣어야 화면 읽기가 되풀이하지 않음
-    enter.classList.toggle('main', free);
     quiet.hidden = log.childElementCount > 1; if (end) log.scrollTop = log.scrollHeight;
   }
   function add(m) {
     const name = en ? m.name.en : m.name.ko, own = mine.has(m.uid), d = el('div', own ? 'msg mine' : 'msg'), end = atEnd();
     d.dataset.id = m.id; const who = el('p', 'who', own ? T.mine : name);
     if (!own) { const r = btn('report', T.report, () => tell({ t: 'report', id: m.id })); r.setAttribute('aria-label', T.reportOf(name)); who.append(r); }
-    d.append(...(hid.has(m.id) ? [el('p', 'who', T.reported)] : [who, el('p', 'body', m.body)])); log.append(d);
+    d.append(who, el('p', 'body', m.body)); log.append(d);
     while (log.childElementCount > keep + 1) log.children[1].remove();
     if (end || own) log.scrollTop = log.scrollHeight;
   }
@@ -67,35 +67,37 @@
   const find = (id) => log.querySelector(`[data-id="${Number(id)}"]`);
   const ON = {
     hello(m) {
-      clearTimeout(late); mine.add(m.uid); ({ seat, keep, why } = m); input.maxLength = m.maxLen; me.textContent = T.me(en ? m.name.en : m.name.ko);
+      clearTimeout(late); mine.add(m.uid); keep = m.keep; input.maxLength = m.maxLen; me.textContent = T.me(en ? m.name.en : m.name.ko);
       quiet.textContent = T.quiet(m.keepMin); log.replaceChildren(quiet); m.log.forEach(add);
     },
-    seats(m) { seats = m; if (!seat && m.n < m.max) note.textContent = ''; },
-    role(m) { const held = panel.contains(document.activeElement); seat = m.seat; why = m.why || ''; note.textContent = ''; view(true); if (held) (seat ? input : title).focus(); },
+    seats(m) { seats = m; },
     msg({ m }) { add(m); if (mine.has(m.uid)) { sent = ''; note.textContent = ''; } },
-    del(m) { for (const id of m.ids) find(id)?.remove(); },
-    reported(m) { hid.add(m.id); const d = find(m.id), held = d?.contains(document.activeElement); d?.replaceChildren(el('p', 'who', T.reported)); if (held) log.focus(); },
-    no(m) { if (!seat) { why = m.why; note.textContent = m.why === 'full' ? T.wait : ''; return; } unsend(); note.textContent = T.no[m.why] || ''; input.focus(); },
+    del(m) { for (const id of m.ids) { const d = find(id); if (d?.contains(document.activeElement)) log.focus(); d?.remove(); } }, // 신고된 글은 모두에게서 바로 사라짐
+    reported() { note.textContent = T.reported; },
+    no(m) { unsend(); note.textContent = T.no[m.why] || ''; input.focus(); },
   };
 
   // ───────── 잇기: 펼칠 때만 잇고, 끊기면 2·4·8·16·32·64초로 늦춰 여섯 번만 다시 해 본다.
-// 운영자가 닫았거나(closed) 내보냈으면(out) 다시 두드리지 않고, 누르거나 다시 펼칠 때만 한 번 해 본다 ─────────
-  function link() {
+// 서버가 까닭을 알려 주면(stop) 다시 두드리지 않고, 누르거나 다시 펼칠 때만 한 번 해 본다.
+// 가득 찼을 때(full)만 5초마다 조용히 다시 물어보고, 밤(night)·내보냄(out)에는 「다시 잇기」도 숨긴다 ─────────
+  const STOP = ['closed', 'out', 'night', 'full', 'ip', 'idle'];
+  function link(quietly) { // quietly: 가득 차서 다시 물어보는 중이라 안내 글을 그대로 둠
     clearTimeout(timer); clearTimeout(late); again.hidden = true; stop = '';
-    if (!tries) view(false, T.link);
+    if (!tries && quietly !== true) view(false, T.link);
     let w; try { w = ws = new WebSocket(주소); } catch { return down(); }
     const off = () => { if (w === ws) down(); };
     late = setTimeout(off, 10_000);
     w.onclose = off;
-    w.onmessage = (e) => { if (w !== ws) return; heard = true; if (e.data === 'pong') { tries = 0; return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (m.t === 'closed' || m.t === 'out') { stop = m.t; return off(); } if (Object.hasOwn(ON, m.t)) { ON[m.t](m); view(true); } };
+    w.onmessage = (e) => { if (w !== ws) return; heard = true; if (e.data === 'pong') { tries = 0; return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (STOP.includes(m.t)) { stop = m.t; if (m.to !== undefined) nightTo = Number(m.to); return off(); } if (Object.hasOwn(ON, m.t)) { ON[m.t](m); view(true); } };
     heard = true; clearInterval(beat);
     beat = setInterval(() => { if (w !== ws || !heard) return off(); heard = false; if (w.readyState === 1) w.send('ping'); }, 45_000);
   }
   function drop() { const w = ws; ws = null; clearInterval(beat); clearTimeout(timer); clearTimeout(late); w?.close(); }
   function down() {
     const held = panel.contains(document.activeElement) && document.activeElement !== title;
-    drop(); unsend(); view(false, stop === 'out' ? T.out : T.rest); if (panel.hidden) return;
-    if (stop) again.hidden = stop === 'out'; else if (tries < 6) timer = setTimeout(link, 2000 * 2 ** tries++ * (0.8 + Math.random() * 0.4)); else again.hidden = false;
+    drop(); unsend(); view(false, { out: T.out, night: T.night(nightTo), full: T.full, ip: T.ip, idle: T.idle }[stop] || T.rest); if (panel.hidden) return;
+    if (stop === 'night') timer = setTimeout(() => link(true), (nightTo * 3_600_000 - (Date.now() + 32_400_000) % 86_400_000 + 86_400_000) % 86_400_000 + 5000 + Math.random() * 60_000); // 여는 시각(한국 시각)이 지나면 한 번 저절로 물어봄
+    if (stop === 'full') timer = setTimeout(() => link(true), 5000); else if (stop) again.hidden = stop === 'out' || stop === 'night'; else if (tries < 6) timer = setTimeout(link, 2000 * 2 ** tries++ * (0.8 + Math.random() * 0.4)); else again.hidden = false;
     if (held) title.focus();
   }
   function show(on) {
