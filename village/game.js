@@ -169,7 +169,7 @@ setInterval(reloadLive, 180_000);
 const made = {};
 for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); 단추누름(b, rid, () => 주민.집가기(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = el('span', 'plate lot', `${name} 자리`); b.append(el('small', '', '짓는 중인 빈 땅')); $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; } // 계열사가 들어설 빈 땅: 덜 된 집이 아니라 공사 팻말
-if (window.소식함) { const b = el('button', 'plate box', window.소식함.이름); b.type = 'button'; b.addEventListener('click', () => window.소식함.열기(b)); $('hot').append(b); made.소식함 = [b, { 이름표: [430, 1037], 누름: [415, 1037, 445, 1076] }]; } // 우체국 옆 우체통(소식함.js)
+if (window.소식함) { const b = el('button', 'plate box', window.소식함.이름); b.type = 'button'; 단추누름(b, null, () => window.소식함.열기(b)); $('hot').append(b); made.소식함 = [b, { 이름표: [430, 1037], 누름: [415, 1037, 445, 1076] }]; } // 우체국 옆 우체통(소식함.js)
 function plateNums() { for (const [rid, [b]] of Object.entries(made)) if (P.방[rid]) { const s = b.lastChild, v = plateText(rid); if (s.textContent !== v) { s.textContent = v; b._w = b._h = 0; } b.setAttribute('aria-label', `${V.b[rid].name}${v ? ', 오늘 ' + v : ''}. 누르면 집 안으로`); } }
 plateNums();
 function plates(o) {

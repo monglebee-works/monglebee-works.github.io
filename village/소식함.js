@@ -105,5 +105,6 @@ window.소식함 = (() => {
     root.hidden = !on; document.body.classList.toggle('news-open', on);
     if (on) { window.주민?.끝?.(false); pick(Math.max(0, panes.findIndex((p) => !p.hidden))); h.focus(); } else { now++; from?.focus({ preventScroll: true }); }
   }
-  return { 이름: T.title, 열기(b) { if (!root) make(); from = b; show(true); } };
+  let 연때 = 0, 눌림 = null; // 막 열린 뒤 이어 누르던 손가락이 소식 줄에 닿아 새 창이 열리지 않게 0.5초쯤 누름을 버림(자판은 그대로)
+  return { 이름: T.title, 열기(b) { if (!root) { make(); root.addEventListener('pointerdown', (e) => { 눌림 = e.timeStamp; }, true); root.addEventListener('click', (e) => { if (e.detail && (눌림 ?? e.timeStamp) - 연때 < 500) { e.preventDefault(); e.stopPropagation(); } }, true); } from = b; 연때 = performance.now(); show(true); } };
 })();

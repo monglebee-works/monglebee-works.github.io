@@ -2,7 +2,7 @@
 // 컴퓨터(화살표 키·바닥 누르기)와 휴대폰 390x844(바닥 누르기)에서 바깥 마을 손님이 걷는지, 집에 들어가 방 안을 걷고 나온 뒤 다시 바깥을 걷는지 본다.
 // 멀리서 집을 누르면 바로 안 들어가고 문 앞까지 걸어간 뒤 들어가는지, 문 앞에서 누르면 바로 들어가는지, 길 아닌 풀밭까지 가는지, 호수 물에 안 들어가는지, 다리로 물을 건너는지도 본다.
 // 막 눌러도 브라우저 확대와 마을 크기가 그대로인지, 걷는 중 방향 바꾸기·누르고 있기·두 손가락·휠·「원래 크기」, 그림판이 한 색으로 차지 않는지도 본다. 끝에 웹킷으로 확대만 한 번 더 본다.
-// 집을 누른 바로 뒤 임원, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번), 먼 집 두 번 톡톡, 임원 곁의 집도 크롬·웹킷으로 본다.
+// 집을 누른 바로 뒤 임원, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번), 먼 집 두 번 톡톡, 임원 곁의 집, 우체통 막 누르기·두 번 톡톡도 크롬·웹킷으로 본다.
 // 바깥 길·손님 자리는 주민.살핌, 방 안은 방안.살핌() 을 읽는다. 하나라도 실패하면 끝 코드 1.
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -293,6 +293,19 @@ for (const [엔진, 브] of 엔진들) for (const [w, h] of [[844, 390], [390, 8
   }
   ok(dev, '아무 데나 60번 막 눌러도 방·대화 0번', r.틈 < 650 && r.누름 === 60 && r.집 > 0 && !r.방 && !r.대화 && !errs.length, `방 ${r.방} 대화 ${r.대화}, 집 위 ${r.집}번 임원 위 ${r.임원}번, 가장 긴 사이 ${Math.round(r.틈)}ms ${errs.join(' | ')}`);
   await ctx.close();
+}
+for (const [엔진, 브] of 엔진들) for (const [w, h] of [[390, 844], [320, 568]]) { // 우체통: 막 누르다 손가락이 닿아도 소식함이 안 열리고, 쉬었다 두 번 톡톡하면 열린 채 남고 새 창이 안 열림
+  await 한가할때(); const dev = `${엔진} 휴대폰 ${w}x${h}`, ctx = await 브.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'ko-KR' }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  const 열림 = () => page.evaluate(() => { const n = document.getElementById('news'); return !!n && !n.hidden; });
+  const 자리 = async () => { await page.evaluate(() => { for (const x of 주민.살핌.임원) x.쉼 = 1e9; pan(430, 1050); draw(performance.now()); }); await page.waitForTimeout(300); return page.evaluate(() => { const r = document.querySelector('.plate.box').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); };
+  await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(1500);
+  let a = await 자리(), 열 = 0;
+  for (let k = 0; k < 6; k++) { for (let i = 0; i < 5; i++) { await page.touchscreen.tap(a[0] + (i % 2 ? 60 : -60), a[1] - 90 - i * 10); await page.waitForTimeout(140); } await page.touchscreen.tap(...a); await page.waitForTimeout(300); if (await 열림()) { 열++; await page.evaluate(() => { document.getElementById('news').hidden = true; document.body.classList.remove('news-open'); }); } await page.waitForTimeout(800); a = await 자리(); }
+  ok(dev, '막 누르다 우체통 이름표에 닿아도 소식함 안 열림', 열 === 0, `열림 ${열}/6`);
+  await page.reload(); await page.waitForFunction(() => window.__ready); await page.waitForTimeout(1500); a = await 자리();
+  await page.touchscreen.tap(...a); await page.waitForTimeout(180); await page.touchscreen.tap(...a); await page.waitForTimeout(700);
+  ok(dev, '우체통 두 번 톡톡: 열린 채 남고 새 창 없음', await 열림() && ctx.pages().length === 1, `쪽 ${ctx.pages().length}`);
+  ok(dev, '우체통 쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
 }
 await browser.close();
 for (const [dev, vp, mobile] of wk ? [['웹킷 컴퓨터', { width: 1280, height: 800 }, false], ['웹킷 휴대폰', { width: 390, height: 844 }, true], ['웹킷 태블릿', { width: 820, height: 1180 }, true]] : []) {
