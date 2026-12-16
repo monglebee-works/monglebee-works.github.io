@@ -107,12 +107,12 @@ function size() {
   S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
   S.box = $('bar').getBoundingClientRect(); const up = S.box.top < S.vh / 2, bar = up ? 28 : S.vh - S.box.top, top = up ? S.box.bottom : $('top').getBoundingClientRect().bottom;
   const fit = Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH);
-  S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / MH, S.vw / 1300)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near(); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 위아래 빈 땅을 줄이게 키우고, 넘치는 양옆은 끌어서 봄
+  S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / 1100, (S.vw - 16) / 1490)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near(); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 지도 전체 폭이 아니라 집 여덟 채 상자(가로 1490)가 화면에 꼭 들어오는 크기
 }
 function origin() {
   const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
   const px = (v) => Math.round(v * S.dpr) / S.dpr; // 화면 점에 맞춰 지도 끝과 밤색 칠 사이에 밝은 줄이 안 생기게
-  if (S.mini) return [px(S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z), px(S.mid - (MH * S.Z) / 2)];
+  if (S.mini) return [px(S.vw / 2 - 905 * S.Z), px(S.mid - 652 * S.Z)]; // 휴대폰 한눈에: 집 여덟 채 상자(x 162~1648, y 108~1196) 가운데에 맞춤
   if (S.over) return [px((S.vw - MW * S.Z) / 2), px(S.mid - (MH * S.Z) / 2)];
   return [S.vw / 2 - cl(S.cam[0], hw, MW - hw) * S.Z, S.vh / 2 - cl(S.cam[1], hh, MH - hh) * S.Z].map((v) => Math.round(v * S.dpr) / S.dpr);
 }
@@ -232,10 +232,10 @@ function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1])
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), cl(y, hh, MH - hh)]; };
 let drag = null;
 cv.addEventListener('pointerdown', (e) => { if (S.zone) return; drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', (e) => { if (S.zone) return; if (drag && (!S.over || S.mini)) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+cv.addEventListener('pointermove', (e) => { if (S.zone) return; if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
 cv.addEventListener('pointercancel', () => { drag = null; });
 cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (S.zone || d?.[4]) return; const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } });
-const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집을 누르면 들어가고, 끌면 옆도 보여요' : '집을 누르면 들어가고, 땅을 누르면 가까이 봐요') : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); if (m) S.cam = [905, S.cam[1]]; };
+const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; const m = v && innerWidth < 700; $('hint').textContent = v ? (m ? '집을 누르면 바로 들어가요' : '집을 누르면 들어가고, 땅을 누르면 가까이 봐요') : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
 $('b-exit').addEventListener('click', leave);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') return leave(); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m && !S.zone && !S.over && !e.target.closest?.('a,button:not(.plate)')) { pan(S.cam[0] + m[0] * 80, S.cam[1] + m[1] * 80); e.preventDefault(); } });
