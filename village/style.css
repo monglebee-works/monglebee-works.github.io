@@ -1,48 +1,48 @@
-/* 몽글비 마을 구경판: 도트 마을·방 그림이 주인공, 둘레는 중립 바탕·짙은 회색 글자·꿀색 강조 하나로만 조용히 */
+/* 몽글비 마을 구경판(B 호수 마을): 도트 마을·방 그림이 주인공, 둘레 판은 따뜻한 흰 판·짙은 글자·꿀색 강조 하나로만 조용히 */
 @font-face{font-family:"Gowun Dodum";src:url("./fonts/GowunDodum-Regular.ttf") format("truetype");font-display:swap}
 :root{
-  --bg:#f6f6f3;--surface:#fdfdfb;--line:#dcdcd6;--ink:#1e1e22;--soft:#55555d;--dark:#1e1e22;
+  --bg:#f4eedd;--surface:#fffdf6;--line:#d9d2be;--ink:#33303c;--soft:#5d5a68;--dark:#1e1e22;
   --honey:#ffc93c;--honey-hi:#f3b61c;--r:10px;
-  --safe-t:max(12px,env(safe-area-inset-top));--safe-b:max(12px,env(safe-area-inset-bottom));
+  --safe-t:max(12px,env(safe-area-inset-top));--safe-b:env(safe-area-inset-bottom,0px);
   --t-body:16px;--t-sub:14px;--t-h:22px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-#cv{position:fixed;inset:0;image-rendering:pixelated;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#b0dd72;color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body.night{background:#3f4a78}
+#cv{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
 button,a{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--honey)} /* 짙은 회색 안 테두리 + 꿀색 바깥 테두리: 흰 판·짙은 바탕·꿀색 단추 어디서나 보임 */
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--honey)} /* 짙은 안 테두리 + 꿀색 바깥 테두리: 풀밭·밤·흰 판 어디서나 보임 */
 
-#hot{position:fixed;inset:0;pointer-events:none}
-#hot .hot{position:absolute;left:0;top:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;border-radius:8px}
-#hot .plate{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:4px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:var(--t-sub);line-height:18px;white-space:nowrap;pointer-events:auto;cursor:pointer}
-#hot .plate small{font-size:12px;line-height:16px;color:var(--soft);font-variant-numeric:tabular-nums}
-#hot .plate small:empty{display:none}
+/* 집 이름표: 누르면 그 집 안으로. 아래 작은 줄은 오늘 결재·반려 */
+#hot{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.plate{position:absolute;left:0;top:0;min-height:28px;padding:2px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:15px;line-height:22px;white-space:nowrap;pointer-events:auto}
+.plate small{display:block;font-size:12px;line-height:16px;color:var(--soft);font-variant-numeric:tabular-nums}
+.plate small:empty{display:none}
+.plate::after{content:"";position:absolute;inset:-9px}
+.plate:hover{background:var(--honey)}
+.plate.lot{background:#f1ead6;color:var(--soft);font-size:14px;pointer-events:none;border-style:dashed}
+body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate small{display:none}body.mini .plate::after{inset:-4px}
 
 #top{position:fixed;left:12px;top:var(--safe-t);pointer-events:none}
-#top h1{margin:0;padding:8px 16px;font-size:var(--t-body);font-weight:400;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r)}
+#top h1{margin:0;padding:8px 16px;font-size:var(--t-body);font-weight:400;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 
-#bar{position:fixed;left:12px;right:12px;bottom:var(--safe-b);display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r)}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(var(--safe-b) + 48px);display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 #hint{margin:0;font-size:var(--t-sub);line-height:20px}
-#acts{display:flex;gap:8px}
-#acts>*{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:var(--t-sub);cursor:pointer}
-#acts>*:hover,#guide button:hover{background:#ececE7}
-@media (min-width:900px){#bar{left:50%;right:auto;width:min(720px,calc(100vw - 32px));transform:translateX(-50%);flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
-
-#guide{position:fixed;left:0;top:0;padding:12px;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r)}
-#guide[hidden]{display:none}
-#guide h2{margin:0 0 8px;font-size:var(--t-sub);font-weight:400;color:var(--soft)}
-#guide-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-#guide button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);font-size:var(--t-sub);line-height:18px;cursor:pointer}
-#guide button span{font-size:12px;color:var(--soft)}
-#guide button .num{font-variant-numeric:tabular-nums;white-space:nowrap}#guide button .num:empty{display:none}
+#acts{display:flex;gap:8px}#acts[hidden]{display:none}
+#acts>*{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:15px;white-space:nowrap}
+#acts>*:hover{background:var(--honey)}
+#credit{position:fixed;left:0;right:0;bottom:0;margin:0;padding:4px 12px calc(var(--safe-b) + 4px);font-size:12px;line-height:16px;text-align:center;background:var(--surface)}
+#credit a{padding:4px 0}
+@media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 
 /* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 폰은 아래·넓은 화면은 오른쪽 */
-body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #guide{display:none}
+body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #credit{display:none}
 #room[hidden]{display:none}
-#b-exit{position:fixed;left:12px;top:var(--safe-t);min-width:112px;min-height:52px;padding:0 20px;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);font-size:18px;cursor:pointer}
+#b-exit{position:fixed;left:12px;top:var(--safe-t);min-width:112px;min-height:52px;padding:0 20px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
 #b-exit::before{content:"← "}
 #b-exit:hover{background:var(--bg)}
-#room-panel{position:fixed;left:12px;right:12px;bottom:var(--safe-b);max-height:calc(100dvh - 120px);overflow:auto;padding:16px 20px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+#room-panel{position:fixed;left:12px;right:12px;bottom:max(12px,var(--safe-b));max-height:calc(100dvh - 120px);overflow:auto;padding:16px 20px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 @media (min-width:900px){#room-panel{left:auto;right:16px;top:50%;bottom:auto;transform:translateY(-50%);width:380px}}
 #room-panel h2{margin:0;font-size:var(--t-h);font-weight:400;outline:none;box-shadow:none} /* 들어갈 때 화면 읽기용으로 받는 초점: 테두리 없음 */
 #room-panel p{margin:0}
@@ -58,7 +58,7 @@ body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #guide{display:no
 #room-rule p{line-height:18px}
 #room-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #room-acts .act{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:var(--t-body);cursor:pointer}
-#room-acts .act.main{background:var(--honey);border-color:var(--honey-hi);color:var(--ink)}
+#room-acts .act.main{background:var(--honey);border-color:var(--honey-hi)}
 #room-acts .act.main:hover{background:var(--honey-hi)}
-#room-acts .act.sec{background:var(--bg);color:var(--ink)}
+#room-acts .act.sec{background:var(--bg)}
 .nojs{position:fixed;inset:auto 12px 12px;padding:12px;background:var(--surface);border-radius:var(--r)}
