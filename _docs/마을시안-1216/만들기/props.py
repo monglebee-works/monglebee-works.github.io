@@ -1,7 +1,10 @@
 """소품과 부서 표지: 전구·화면·확성기·도장·편지·앱 칸·망치. 이름표가 없어도 부서를 알리는 우리 그림."""
 from pack import *
+def grain(s):
+    """새로 그린 매끈한 면에 묶음 그림 같은 두 점짜리 결(불빛·흰 면은 뺌)"""
+    y,x=np.mgrid[:s.h,:s.w]; n=hashn(x//2,y//2,11); p=s.px[...,:3].astype(float); m=(s.px[...,3]>0)&~s.glow&(p.min(-1)<215); p[m&(n>.94)]*=.92; s.px[...,:3]=p
 def A(f,w,h,ox=None,oy=None,ol=True,dark=.45):
-    s=Art(w,h,ox,oy); f(s)
+    s=Art(w,h,ox,oy); f(s); grain(s)
     if ol: s.outline(dark=dark)
     return s
 # ── 부서 표지(지붕·마당에 얹음) ──
@@ -52,6 +55,11 @@ def phone(s):     # 앱 진열장: 큰 휴대폰 간판
 def apps(s):      # 앱 진열대: 네모 앱 칸
     s.box(-14,-30,0,28,60,14,'wood')
     for i,c in enumerate(('pink','yellow','blue','green')): s.box(-8,-27+i*14,14,11,11,11,c); s.wall('R',3,-27+i*14+8,18,5,3,solid(R[c][4]))
+def kiosk(s,a='pink',b='blue'): # 앱 노점: 네모 앱 칸 위에 줄무늬 차양
+    s.box(-14,-32,0,28,64,16,'wood')
+    for i,c in enumerate(('yellow',a,'green',b)): s.box(-7,-28+i*15,16,12,12,12,c); s.wall('R',5,-28+i*15+9,20,6,4,solid(R[c][4]))
+    for p in (-30,28): s.rect(s.pt(14,p)[0],s.pt(14,p,58)[1],2,58,R['wood'][2])
+    for k in range(8): s.quad(s.pt(18,34-k*8.5,48),s.pt(18,34-(k+1)*8.5,48),s.pt(-14,34-k*8.5,66),8.5,30,solid(R['white' if k%2 else a][3])); s.wall('R',18,34-k*8.5,43,8.5,5,solid(R['white' if k%2 else a][2]))
 def flag(s,c='green'): # 부사장 방: 벌집 깃발
     s.rect(6,2,2,48,R['wood'][1]); s.ball(7,2,2.6,2.6,'honey')
     for k in range(26): d=[0,0,1,1,2,2,1,1][k%8]; s.rect(8+k,5+d,1,17 if k<20 else 17-(k-20)*2,R[c][3 if k%8 in(0,1,2) else 2])
@@ -121,7 +129,7 @@ def common():
     for i,c in enumerate((['pink','white'],['yellow','orange'],['purple','blue'],['red','pink','yellow'])): o['fl%d'%i]=A(lambda s:flowers(s,c,30,i+3),60,32,ol=False); o['fs%d'%i]=A(lambda s:flowers(s,c,7,i+9,10,5),30,20,ol=False)
     o['mailbox']=A(mailbox,34,46); o['board']=A(board,84,84,oy=62); o['idea']=A(desk,66,66,oy=48); o['anvil']=A(hammer,72,56,ox=30,oy=42); o['apps']=A(apps,100,72,oy=42); o['ledger']=A(ledger,50,52,oy=38); o['stamp']=A(stamp,96,64,oy=38); o['smoke']=A(smoke,24,38,ol=False)
     F=bright(load('raw/furn/furnitureandwalls.png'),{},1.12)
-    for n,(x0,y0,x1,y1) in dict(well=(12,505,52,570),cart=(160,452,222,502),barrel=(193,62,223,95),crates=(63,510,97,544),pot=(255,390,290,441)).items(): o[n]=arr(F[y0:y1,x0:x1])
+    for n,(x0,y0,x1,y1) in dict(well=(12,505,52,570),cart=(160,452,222,502),barrel=(193,62,223,95),crates=(63,515,97,544),pot=(255,390,290,441)).items(): o[n]=arr(F[y0:y1,x0:x1])
     o['well']=arr(bright(F[505:570,12:52],{},1.5))
     for n,f in dict(oak='x/citysim/oaktree.png',fir='x/citysim/firtree.png',pine='x/citysim/pinetree.png').items(): o[n]=arr(green(load(f)))
     o['oak2']=arr(green(load('x/citysim/oaktree.png'),(1.12,1.0,.95))); src=key_bg(load('raw/yar/iso-64x64-outside.png')); y=lambda x0,y0,x1,y1,g=True: arr((green if g else bright)(src[y0:y1,x0:x1]))

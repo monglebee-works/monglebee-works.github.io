@@ -10,7 +10,7 @@ def badge(s,f,w,h,x,y,ox=None,oy=None): s.put(A(f,w,h,ox,oy),x,y)
 def houses_a():
     o={}
     s=H('house','orange',[[(38,32),(97,0),(128,52),(69,82)]]); s=grow(s,6,14,0,0); badge(s,gear,46,46,20,18,0,0); o['h_tools']=s
-    s=H('treehouse',None,[],False); s.px=green(load('x/citysim/treehouse.png')); s=grow(s,0,38,0,0); badge(s,bulb,42,46,62,0,0,0)
+    s=H('treehouse',None,[],False); s.px=green(load('x/citysim/treehouse.png')); s=grow(s,0,38,0,0); s.rect(99,38,4,14,R['wood'][1]); badge(s,bulb,42,46,79,2,0,0)
     for k in range(0,62,1):  # 사다리
         for x in (30,39): s.rect(x+k*.25,100+k,2,1,R['wood'][3 if x>30 else 2])
         if k%7==3: s.rect(30+k*.25,100+k,11,2,R['wood'][4])
@@ -20,28 +20,22 @@ def houses_a():
     o['h_dev']=s
     s=H('inn','pink',[[(62,28),(96,10),(128,62),(93,78)],[(31,76),(66,58),(94,98),(94,110),(60,126)]])
     for c in ('fff6e4','fdeacb','e9cba0'): s.px[(s.px[...,:3]==hx(c)).all(-1)&(s.px[...,3]>0),:3]=hx('ffe6a8')
-    s=grow(s,10,34,10,0); s.put(A(horn,68,46,0,0),58,0); o['h_promo']=s
+    m=load('x/citysim/inn.png')[...,:3].astype(int).sum(-1)>640 # 간판의 여관 글자 지움: 칸마다 밝은 판 사이를 메움
+    for x in range(100,117):
+        ys=[y for y in range(82,97) if m[y,x]]
+        if len(ys)>1: s.px[min(ys):max(ys)+1,x,:3]=hx('fff6e4')
+    s=grow(s,10,34,10,0); s.put(A(horn,68,46,0,0),80,8); o['h_promo']=s
     s=H('chapel','slate',[[(50,0),(84,50),(50,66)]],False)
     m=(load('x/citysim/chapel.png')); 
     for c in ('f0f8fd','d1e9f9'): s.px[(m[...,:3]==hx(c)).all(-1)&(m[...,3]>127),:3]=hx('d0d6c8')
     s=grow(s,0,0,0,0); badge(s,clock,30,30,37,62,0,0); o['h_admin']=s
-    im,g=house('tailor',None,[],win=False); s=Art(im.shape[1],im.shape[0]); s.px=bright(load('x/citysim/tailor.png'),{},1.1); s.px[DIRT2(s.px)]=0; o['stall1']=arr(s.px)
-    s=Art(128,88); s.px=bright(load('x/citysim/fruit.png'),{},1.1); s.px[DIRT2(s.px)]=0; o['stall2']=arr(s.px)
+    o['kiosk1']=A(kiosk,104,112,oy=80); o['kiosk2']=A(lambda s:kiosk(s,'purple','orange'),104,112,oy=80)
     o['phone']=A(phone,64,110,oy=88)
     s=H('villa','green',[[(98,150),(190,104),(228,78),(215,64),(98,128)]]); s=grow(s,0,40,4,0)
     s.oy=40+184; s.ox=100; door(s,'R',0,-50,18,28,'wood','honey'); s.put(A(flag,40,54,0,0),62,0); o['h_vp']=s
     s=H('thatched',None,[]); s=grow(s,0,34,0,0); s.put(A(envelope,60,66,None,50),44,6); o['h_post']=s
     o['monitor']=A(monitor,84,96,oy=74)
     return o
-def DIRT2(im):
-    """가판대 밑 흙빛(밝은 베이지)만 바깥에서부터 지움"""
-    h,w=im.shape[:2]; p=im[...,:3].astype(int); c=(p[...,0]>195)&(p[...,1]>180)&(p[...,2]>120)&(p[...,2]<205)&(p[...,0]-p[...,2]>35)&(np.arange(h)[:,None]>h*.5); out=im[...,3]==0
-    for _ in range(90):
-        n=out.copy()
-        for d,a in ((1,0),(-1,0),(1,1),(-1,1)): n|=np.roll(out,d,a)&c
-        if (n==out).all(): break
-        out=n
-    return out&c
 def calm(k):
     """외톨이 점을 이웃 색으로 합쳐 두 점 이상 뭉치게(점이 자글거리지 않게)"""
     for _ in range(4):

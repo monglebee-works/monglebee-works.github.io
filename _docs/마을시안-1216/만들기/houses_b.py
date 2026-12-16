@@ -1,7 +1,7 @@
 """B안 호수 마을: 흰 회벽과 밝은 지붕. 집 덩어리 자체가 부서를 닮음(모두 우리 그림, 벽·기와 무늬는 묶음 결에 맞춤)"""
 from build import *
 def N(f,w,h,ox,oy,dark=.5,anchor=None):
-    s=Art(w,h,ox,oy); f(s); s.outline(dark=dark); s.anchor=anchor or (ox,oy+1); return s
+    s=Art(w,h,ox,oy); f(s); grain(s); s.outline(dark=dark); s.anchor=anchor or (ox,oy+1); return s
 PL=lambda L,H,k,**q: plaster('white' if q.pop('w',0) else 'cream',k,L,H,**q)
 def base(s,a,b,A,B,H,kL=2,kR=3.2,h0=0,found=8,timber='wood',post=0,c='cream'):
     s.wall('L',a,b+B,h0,A,H,plaster(c,kL,A,H,timber,1,post)); s.wall('R',a+A,b+B,h0,B,H,plaster(c,kR,B,H,timber,2,post))

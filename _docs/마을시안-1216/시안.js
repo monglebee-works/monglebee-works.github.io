@@ -34,6 +34,7 @@ function makeGround() {
   const isle = mask(blobs(P.섬 || [])), soil = mask((q) => { for (const [x, y, a, b] of P.밭 || []) { q.beginPath(); q.moveTo(x, y); q.lineTo(x + a, y + a / 2); q.lineTo(x + a - b, y + (a + b) / 2); q.lineTo(x - b, y + b / 2); q.fill(); } });
   const pl = P.광장 || [], at = (m, x, y) => (x < 0 || y < 0 || x >= MW || y >= MH ? 0 : m[y * MW + x]);
   const wet = (x, y) => at(water, x, y) > 127 && at(isle, x, y) < 128;
+  const flow = (x, y) => { const q = smooth(x * 0.6, y * 2.2, 13); return h2(x >> 3, y) > 0.985 ? C.물[4] : C.물[q > 0.8 ? 3 : q < 0.3 ? 1 : 2]; };
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const i = y * MW + x, n = h2(x >> 1, y >> 1), jx = x + Math.round((smooth(x, y, 7) - 0.5) * 9), jy = y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5), k = ((y & 127) * 128 + (x & 127)) * 4;
     const big = smooth(x, y * 2, 150) + (n - 0.5) * 0.09, t = big > 0.56 ? g2 : g1; let r = [t[k], t[k + 1], t[k + 2]];
@@ -41,7 +42,7 @@ function makeGround() {
       const up = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find((d) => !wet(x, y - d)), w = C.물; // 위쪽 둑은 흙 벽이 보이고 그 밑에 물거품
       if (up && up <= 6) r = C.둑[up === 1 ? 2 : up <= 4 ? (h2(x >> 2, y) > 0.7 ? 0 : 1) : 0];
       else if (up && up <= 8) r = w[4];
-      else { const q = smooth(x * 0.6, y * 2.2, 13); r = w[q > 0.8 ? 3 : q < 0.3 ? 1 : 2]; if (h2(x >> 3, y) > 0.985) r = w[4]; if (!wet(x, y + 2) || !wet(x - 2, y) || !wet(x + 2, y)) r = w[4]; }
+      else { r = flow(x, y); if (!wet(x, y + 2) || !wet(x - 2, y) || !wet(x + 2, y)) r = w[4]; }
     } else if (at(shore, jx, jy) > 127 || (at(isle, x, y) > 127 && !at(isle, x, y + 8))) r = C.물가[n > 0.86 ? 0 : n < 0.1 ? 2 : 1];
     if (at(soil, x, y) > 127) { const v = ((x / 2 - y) % 10 + 10) % 10; r = C.흙밭[v < 3 ? 0 : v < 7 ? 1 : 2]; }
     if (!wet(x, y)) {
@@ -60,6 +61,9 @@ function makeGround() {
   if (P.언덕) { // 절벽 윗면에 올라온 길은 절벽 다음에 한 번 더 칠한다
     hills(g); const up = mask(strokes(P.윗길 || [])), d = g.getImageData(0, 0, MW, MH), q = d.data;
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const v = at(up, x + Math.round((smooth(x, y, 7) - 0.5) * 9), y + Math.round((smooth(x + 99, y, 7) - 0.5) * 5)); if (v < 128) continue; const z = smooth(x, y * 2, 22) + (h2(x >> 1, y >> 1) - 0.5) * 0.35, r = C.길[z > 0.72 ? 3 : z < 0.26 ? 1 : 2], i = (y * MW + x) * 4; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
+    (P.윗물 || []).forEach(([x0, x1, top], n) => { // 절벽 끝에서 폭포로 이어지는 물(절벽 모서리 선까지만)
+      const [a, , foot, slope, h] = P.폭포[n]; for (let x = x0 - 8; x < x1 + 8; x++) for (let y = top; y < foot - h + ((x - a) / 2) * slope; y++) { const e = Math.min(x - x0, x1 - 1 - x), r = e < 0 ? C.물가[h2(x >> 1, y >> 1) > 0.86 ? 0 : 1] : e < 2 ? C.물[4] : flow(x, y), i = (y * MW + x) * 4; if (e < 0 && q[i + 2] > q[i]) continue; q[i] = r[0]; q[i + 1] = r[1]; q[i + 2] = r[2]; }
+    });
     g.putImageData(d, 0, 0);
   }
   // 풀포기·들꽃: 길·물·광장을 피해 무리 지어 심음
@@ -79,12 +83,12 @@ function hills(g) {
   for (let s = 0; s < 2 * N; s++) for (let i = 0; i <= s; i++) { const j = s - i, h = H(i, j), l = H(i, j + 1); if (h > l) { const [x, y] = cellXY(i, j), k = (h - l) * 24, b = y - 32 * l; g.beginPath(); g.moveTo(x - 32, b); g.lineTo(x, b + 16); g.lineTo(x - k, b + 16 + k * 0.16); g.lineTo(x - 32 - k, b + k * 0.16); g.fill(); } }
   for (let s = 0; s < 2 * N; s++) for (let i = 0; i <= s; i++) {
     const j = s - i, h = H(i, j), low = Math.min(H(i + 1, j), H(i, j + 1)), [x, y] = cellXY(i, j); if (x < -40 || x > MW + 40 || y > MH + 100) continue;
-    for (let l = low; l < h; l++) sprite(g, 'cl' + Math.floor(h2(i * 7 + l, j) * 7), x, y + 16 - 32 * l);
+    for (let l = low; l < h; l++) sprite(g, (l < h - 1 ? 'ck' : 'cl') + Math.floor(h2(i * 7 + l, j) * 7), x, y + 16 - 32 * l);
   }
 }
 function falls(t) { // 폭포: 벽면을 따라 떨어지는 물줄기(위는 짙고 아래는 물거품)
   for (const [x0, x1, y0, slope, h] of P.폭포 || []) for (let x = x0; x < x1; x += 2) {
-    const b = y0 + Math.floor((x - x0) / 2) * 2 * slope, f = Math.floor(h2(x, 9) * 40);
+    const b = y0 + Math.floor((x - x0) / 2) * slope, f = Math.floor(h2(x, 9) * 40);
     for (let k = -6; k < h; k += 4) { const q = h2(x >> 1, Math.floor((k + f - Math.floor(t / 90) * 4) / 8)); ctx.fillStyle = `rgb(${C.물[k < 0 ? 3 : q > 0.72 ? 4 : q > 0.35 ? 3 : 2]})`; ctx.fillRect(x, Math.round(b - h + k), 2, 4); }
     ctx.fillStyle = '#f4fdff'; if (h2(x, Math.floor(t / 200)) > 0.25) ctx.fillRect(x - 1, Math.round(b - 3 + h2(x, Math.floor(t / 160)) * 5), 4, 3);
   }
@@ -114,8 +118,9 @@ function lights() { // 밤 불빛: 앞 물건에 가려지는 것까지 미리 �
 const cv = $('cv'), ctx = cv.getContext('2d');
 function size() {
   S.vw = innerWidth; S.vh = innerHeight; S.dpr = Math.max(1, Math.round(devicePixelRatio || 1)); cv.width = S.vw * S.dpr; cv.height = S.vh * S.dpr;
-  const bar = S.vh - $('bar').getBoundingClientRect().top, top = $('top').getBoundingClientRect().bottom;
-  S.Z = S.over ? Math.min((S.vw - 32) / MW, (S.vh - bar - top - 32) / MH) : S.vw < 700 ? Math.ceil(0.6 * S.dpr) / S.dpr : Math.max(1, Math.ceil(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
+  S.mini = S.over && S.vw < 700; document.body.classList.toggle('mini', S.mini); for (const [b] of Object.values(made)) b._w = b._h = 0;
+  S.box = $('bar').getBoundingClientRect(); const bar = S.vh - S.box.top, top = $('top').getBoundingClientRect().bottom;
+  S.Z = S.over ? Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH) : S.vw < 700 ? Math.ceil(0.6 * S.dpr) / S.dpr : Math.max(1, Math.ceil(S.vw / MW)); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2;
 }
 function origin() {
   if (S.over) return [(S.vw - MW * S.Z) / 2, S.mid - (MH * S.Z) / 2];
@@ -124,7 +129,7 @@ function origin() {
 }
 function draw(now) {
   const o = origin(), k = S.Z * S.dpr, t = still ? 0 : now; S.o = o;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = S.night ? '#39466f' : '#cfeaf3'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = S.night ? '#618563' : '#b0dd72'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); ctx.beginPath(); ctx.rect(0, 0, MW, MH); ctx.save(); ctx.clip(); ctx.imageSmoothingEnabled = S.over; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(ground, 0, 0); falls(t);
   const live = [];
@@ -147,30 +152,35 @@ const made = {};
 for (const [rid, d] of Object.entries(P.방)) { const b = document.createElement('button'); b.className = 'plate'; b.type = 'button'; b.textContent = V.b[rid].name; const n = window.VILLAGE_LIVE?.execs?.[rid]; if (n && Number.isInteger(n.ok)) { const t = document.createElement('small'); t.textContent = `결재 ${n.ok}·반려 ${n.no}`; b.append(t); } b.addEventListener('click', () => enter(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = document.createElement('span'); b.className = 'plate lot'; b.textContent = `${name} 자리`; $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; }
 function plates(o) {
-  for (const [b, d] of Object.values(made)) {
-    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘려도 집이 보이면 이름표는 화면 안에 붙음
-    let Y = Math.max(o[1] + y * S.Z - h - 2, 8); if (X < 134 && Y < 58) Y = 62;
-    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - S.bar - 4;
+  const put = [], list = Object.values(made).sort((p, q) => p[1].이름표[1] - q[1].이름표[1]);
+  for (const [b, d] of list) {
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 발치에
+    let Y = o[1] + y * S.Z - h - 2; if (Y < 8 || (X < 134 && Y < 58)) Y = Math.max(X < 134 ? 62 : 8, o[1] + R[3] * S.Z + 4);
+    const on = S.labels && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
+    if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로
     b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }
 }
-function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
+function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; const m = d.임원; if ((x >= a && x <= c && y >= b && y <= f) || (m && Math.abs(x - m[0]) < 22 && y > m[1] - 52 && y < m[1] + 4)) return rid; } return null; }
+const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z; S.cam = [Math.min(MW - hw, Math.max(hw, x)), Math.min(MH - hh, Math.max(hh, y))]; };
 let drag = null;
 cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY, ...S.cam, 0]; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', (e) => { if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z; S.cam = [Math.min(MW - hw, Math.max(hw, drag[2] - dx / S.Z)), Math.min(MH - hh, Math.max(hh, drag[3] - dy / S.Z))]; } } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+cv.addEventListener('pointermove', (e) => { if (drag && !S.over) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) drag[4] = 1; if (drag[4]) { pan(drag[2] - dx / S.Z, drag[3] - dy / S.Z); } } else cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+cv.addEventListener('pointercancel', () => { drag = null; });
 cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (d?.[4]) return; const rid = hit(e); if (rid) enter(rid); else if (S.over) { S.cam = [(e.clientX - S.o[0]) / S.Z, (e.clientY - S.o[1]) / S.Z]; view(false); } });
 function enter(rid) { // 한 번 누르면 방(시안에서는 방 소개 판까지만)
   const e = EXEC[rid], r = $('room'), p = e && SP['p_' + rid]; S.zone = rid; $('room-h').textContent = V.b[rid].name;
   $('room-sub').textContent = e ? `${e.name} · ${e.title}. ${e.job}` : rid === 'post' ? '몽글비제작소에 편지를 남기는 곳이에요' : '몽글비제작소가 만든 앱과 장난감을 모아 둔 곳이에요';
-  const c = $('room-img'), s = p || SP[P.방[rid].집]; c.width = s[2]; c.height = s[3]; c.style.width = s[2] * (p ? 3 : 1) + 'px'; c.getContext('2d').drawImage(A, s[0], s[1], s[2], s[3], 0, 0, s[2], s[3]); r.hidden = false; $('b-exit').focus();
+  const c = $('room-img'), s = p || SP[P.방[rid].집]; c.width = s[2]; c.height = s[3]; c.style.width = s[2] * (p ? 3 : 1) + 'px'; c.getContext('2d').drawImage(A, s[0], s[1], s[2], s[3], 0, 0, s[2], s[3]); r.hidden = false; behind(true); $('b-exit').focus();
 }
-const leave = () => { $('room').hidden = true; if (S.zone) made[S.zone][0].focus({ preventScroll: true }); S.zone = null; };
+const behind = (off) => { for (const i of ['hot', 'bar', 'credit']) $(i).inert = off; }; // 방 판이 열린 동안 뒤쪽은 탭으로 못 감
+const leave = () => { if (!S.zone) return; const [b, d] = made[S.zone]; S.zone = null; $('room').hidden = true; behind(false); if (b.style.visibility) { S.cam = [...d.이름표]; draw(0); } b.focus({ preventScroll: true }); }; // 화면 밖 집이면 그 집으로 옮겨 준다
 const view = (v) => { S.over = v; $('b-view').textContent = v ? '가까이 보기' : '마을 한눈에'; $('hint').textContent = v ? '집을 누르면 바로 들어가요' : '집을 누르면 들어가고, 끌면 둘러봐요'; size(); };
 const tint = () => { document.body.classList.toggle('night', S.night); $('b-time').textContent = S.night ? '낮으로' : '밤으로'; };
-$('b-exit').addEventListener('click', leave); addEventListener('keydown', (e) => e.key === 'Escape' && leave());
+$('b-exit').addEventListener('click', leave); addEventListener('keydown', (e) => { if (e.key === 'Escape') return leave(); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m && !S.zone && !S.over) { pan(S.cam[0] + m[0] * 80, S.cam[1] + m[1] * 80); e.preventDefault(); } });
 $('b-view').addEventListener('click', () => view(!S.over)); $('b-time').addEventListener('click', () => { S.night = !S.night; tint(); }); addEventListener('resize', size);
 (async () => {
   const k = Q.get('안') || 'a'; [A, AL] = await Promise.all([img(`조각/${k}.png`), img(`조각/${k}-빛.png`), document.fonts.ready]);
   makeGround(); shadows(); lights(); tint(); view(S.over); if (Q.get('방')) enter(Q.get('방'));
   const f = (n) => { draw(n); requestAnimationFrame(f); }; f(0); window.__ready = true;
-})();
+})().catch(() => { $('hint').textContent = '마을 그림을 못 불러왔어요. 새로 고침해 주세요'; $('acts').hidden = true; });
