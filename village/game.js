@@ -159,8 +159,9 @@ plateNums();
 function plates(o) {
   const put = [], list = Object.values(made).sort((p, q) => p[1].이름표[1] - q[1].이름표[1]);
   for (const [b, d] of list) {
-    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 화면 위 끝에(집 앞 길에 내려놓으면 걷는 임원을 가림)
-    let Y = o[1] + y * S.Z - h - 2; Y = Math.max(Y, X < 134 ? 62 : 8);
+    const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 옆 가운데 높이에(지붕을 덮거나 집 앞 길의 임원을 가리지 않게)
+    let X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), Y = o[1] + y * S.Z - h - 2;
+    if (Y < (X < 134 ? 62 : 8)) { const r = o[0] + R[2] * S.Z + 4, m = Math.max(8, o[1] + ((R[1] + R[3]) / 2) * S.Z - h / 2); X = r + w < S.vw - 4 && !(m < S.box.bottom + 4 && m + h > S.box.top - 4 && r + w > S.box.left - 4 && r < S.box.right + 4) ? r : Math.max(4, o[0] + R[0] * S.Z - w - 4); Y = X < 134 ? Math.max(62, m) : m; }
     const cut = (p, q, r, t) => Math.max(0, Math.min(o[0] + R[2] * S.Z, r) - Math.max(o[0] + R[0] * S.Z, p)) * Math.max(0, Math.min(o[1] + R[3] * S.Z, t) - Math.max(o[1] + R[1] * S.Z, q)), seen = (cut(0, 0, S.vw, S.vh) - (S.over ? 0 : cut(S.box.left, S.box.top, S.box.right, S.box.bottom))) / ((R[2] - R[0]) * (R[3] - R[1]) * S.Z * S.Z); // 집이 판·화면 끝에 반 넘게 가리면 이름표도 숨김
     const on = S.labels && seen > 0.6 && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
     if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로

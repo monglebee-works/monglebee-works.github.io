@@ -134,8 +134,8 @@ window.주민 = (() => {
 
   function 시작() {
     길놓기();
-    for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) {
-      const b = el('button', 'npc'), s = 집앞[rid], w = { rid, 집: s, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
+    for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
+      const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).at(-1), w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
       b.type = 'button'; b.append(el('span', '', EXEC[rid].name)); b.setAttribute('aria-label', `${EXEC[rid].name}, ${EXEC[rid].title}. 누르면 말 걸기`);
       b.addEventListener('pointerdown', () => { w.잡음 = true; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
       b.addEventListener('blur', () => { w.보냄 = false; }); b.addEventListener('click', () => 말걸기(rid)); 누구.append(b); 임원.push(w);
