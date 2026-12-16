@@ -67,18 +67,30 @@ body.talking #hot{visibility:hidden} /* 대화 중에는 집 이름표가 임원
 #credit a{padding:4px 0;white-space:nowrap}
 @media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 
-/* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 폰은 아래·넓은 화면은 오른쪽 */
+/* 방 안: 나가기는 늘 왼쪽 위 같은 자리, 설명 판은 넓은 화면은 그 아래·휴대폰은 왼쪽 아래 */
 body.inroom #who,body.inroom #talk,body.inroom #hot,body.inroom #top,body.inroom #bar,body.inroom #credit{display:none}
 #room[hidden]{display:none}
-#b-exit{position:fixed;left:12px;top:var(--safe-t);min-width:112px;min-height:52px;padding:0 20px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
+#b-exit{position:fixed;z-index:1;left:12px;top:var(--safe-t);min-width:112px;min-height:52px;padding:0 20px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
 #b-exit::before{content:"← "}
 #b-exit:hover{background:var(--bg)}
-#room-panel{position:fixed;left:12px;right:12px;bottom:max(12px,var(--safe-b));max-height:calc(100dvh - 120px);overflow:auto;padding:16px 20px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-@media (min-width:900px){#room-panel{left:auto;right:16px;top:50%;bottom:auto;transform:translateY(-50%);width:380px}}
+#room-panel{position:fixed;left:12px;top:calc(var(--safe-t) + 64px);width:300px;max-height:calc(100dvh - var(--safe-t) - 88px);overflow:auto;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+/* 휴대폰: 설명 판은 왼쪽 아래. 오른쪽 위와 오른쪽 아래 모서리는 다른 단추 자리로 비워 둠 */
+@media (max-width:699px) and (min-height:481px){#room-panel{top:auto;bottom:max(12px,var(--safe-b));width:auto;right:80px;max-height:calc(100dvh - 160px)}}
+@media (max-height:480px){#room-panel{width:232px}} /* 눕힌 휴대폰: 책상이 덜 가리게 좁게 */
+/* 서류 더미와 임원 이름표: 방 그림을 따라 움직임 */
+#room-tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}#room-tags[hidden]{display:none}
+.tag{position:absolute;left:0;top:0;padding:2px 8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:18px;text-align:center;white-space:nowrap}
+.tag b{display:block;font-size:15px;font-weight:400;line-height:18px;font-variant-numeric:tabular-nums}
+.tag.who{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 #room-panel h2{margin:0;font-size:var(--t-h);font-weight:400;outline:none;box-shadow:none} /* 들어갈 때 화면 읽기용으로 받는 초점: 테두리 없음 */
 #room-panel p{margin:0}
-#room-sub{margin-top:4px!important;color:var(--soft);font-size:var(--t-sub);line-height:20px}
-#room-nums{display:grid;grid-template-columns:auto auto 1fr;gap:8px;margin:16px 0 0}
+#room-sub{margin-top:2px!important;color:var(--soft);font-size:var(--t-sub);line-height:20px}
+#room-job{margin-top:4px!important;font-size:15px;line-height:22px;word-break:keep-all}
+#room-hint{margin-top:4px!important;color:var(--soft);font-size:var(--t-sub);line-height:20px;word-break:keep-all}#room-hint[hidden]{display:none}
+#room-more summary{cursor:pointer;min-height:44px;line-height:44px;font-size:var(--t-sub)}
+#room-more summary:focus-visible{outline-offset:-3px;box-shadow:none} /* 테두리가 위아래 글자를 덮지 않게 안쪽으로 */
+#room-more{margin-bottom:-12px}#room-more[open]{margin-bottom:0}
+#room-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
 #room-nums[hidden],#room-at[hidden],#room-rule[hidden]{display:none}
 #room-nums div{padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
 #room-nums dt{font-size:12px;color:var(--soft)}
@@ -86,9 +98,9 @@ body.inroom #who,body.inroom #talk,body.inroom #hot,body.inroom #top,body.inroom
 #room-at{margin-top:8px!important;font-size:12px;color:var(--soft)}
 #room-rule{margin-top:8px;font-size:12px;color:var(--soft)}
 #room-rule summary{cursor:pointer;min-height:44px;line-height:44px}
-#room-rule p{line-height:18px}
-#room-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-#room-acts .act{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:var(--t-body);cursor:pointer}
+#room-rule p{line-height:18px;word-break:keep-all}
+#room-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#room-acts .act{display:inline-flex;word-break:keep-all;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:var(--t-body);cursor:pointer}
 #room-acts .act.main{background:var(--honey);border-color:var(--honey-hi)}
 #room-acts .act.main:hover{background:var(--honey-hi)}
 #room-acts .act.sec{background:var(--bg)}

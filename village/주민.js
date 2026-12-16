@@ -84,7 +84,7 @@ window.주민 = (() => {
     const [sx, sy, w, h, ax, ay] = SP[n], k = 배(), px = S.Z * S.dpr, X = Math.round(x * px) / px, Y = Math.round(y * px) / px, f = 5, m = ax;
     ctx.save(); ctx.translate(X, Y); ctx.scale(왼 ? -k : k, k); ctx.imageSmoothingEnabled = S.mini;
     if (!발) ctx.drawImage(A, sx, sy, w, h, -ax, -ay, w, h);
-    else { const a = 발 > 0 ? 2 : 0, b = 2 - a; ctx.drawImage(A, sx, sy + h - f, m, f, -ax, -ay + h - f - a, m, f); ctx.drawImage(A, sx + m, sy + h - f, w - m, f, m - ax, -ay + h - f - b, w - m, f); ctx.drawImage(A, sx, sy, w, h - f, -ax, -ay - 1, w, h - f); }
+    else { const a = 발 > 0 ? 2 : 0, b = 2 - a, y = h - f - 1; ctx.drawImage(A, sx, sy + y, m, f + 1, -ax, -ay + y - a, m, f + 1); ctx.drawImage(A, sx + m, sy + y, w - m, f + 1, m - ax, -ay + y - b, w - m, f + 1); /* 몸통이 1점 올라간 자리까지 발 조각을 이어 틈이 없게 */ ctx.drawImage(A, sx, sy, w, h - f, -ax, -ay - 1, w, h - f); }
     ctx.restore();
   }
   // 꿀벌은 모든 것 위로 날지만 임원과 겹칠 때는 그 뒤로 지나가서 얼굴을 안 가림
