@@ -42,12 +42,25 @@ def DIRT2(im):
         if (n==out).all(): break
         out=n
     return out&c
+def calm(k):
+    """외톨이 점을 이웃 색으로 합쳐 두 점 이상 뭉치게(점이 자글거리지 않게)"""
+    for _ in range(4):
+        n=[np.roll(k,d,a) for d,a in ((1,0),(-1,0),(1,1),(-1,1))]; lone=~np.any([x==k for x in n],0); k=np.where(lone,np.sort(np.array(n),0)[1],k)
+        v=np.array([(sum((x==i).astype(int) for x in n)) for i in range(4)]); m=v.argmax(0); k=np.where(v.max(0)>=3,m,k)
+    return k
 def grass():
     """묶음 풀밭 무늬를 밝은 연두 네 단계로"""
     im=load('x/citysim/newgrass.png')[...,:3].astype(float); l=im@(.3,.59,.11); r=np.argsort(np.argsort(l.ravel())).reshape(l.shape)/l.size; o={}
     for n,c in (('g1',('a3d468','b0dd72','bbe47c','cdee90')),('g2',('95cb62','a2d46a','aedb74','bfe586'))):
-        s=Art(128,128); C=np.array([hx(x) for x in c]); k=np.digitize(r,[.12,.5,.93]); s.px[...,:3]=C[k]; s.px[...,3]=255; o[n]=s
+        s=Art(128,128); C=np.array([hx(x) for x in c]); k=calm(np.digitize(r,[.10,.52,.95])); s.px[...,:3]=C[k]; s.px[...,3]=255; o[n]=s
     return o
+def index255(im):
+    """255색 + 투명. 적게 쓰이고 가까운 색부터 하나씩 합침(번지지 않게 디더 없음)"""
+    a=im[...,3]>0; cs,inv,n=np.unique(im[a][:,:3],axis=0,return_inverse=True,return_counts=True); inv=inv.ravel(); C=cs.astype(float); n=n.astype(float); to=np.arange(len(C)); alive=np.ones(len(C),bool)
+    D=((C[:,None]-C[None])**2*np.array([.3,.59,.11])).sum(-1); np.fill_diagonal(D,np.inf); total=len(C)
+    while alive.sum()>255:
+        near=D.min(1); cost=np.where(alive,np.sqrt(n)*near,np.inf); k=int(cost.argmin()); t=int(D[k].argmin()); to[to==k]=t; n[t]+=n[k]; alive[k]=False; D[k]=np.inf; D[:,k]=np.inf
+    keep=np.nonzero(alive)[0]; new=np.zeros(len(C),int); new[keep]=np.arange(1,len(keep)+1); ix=np.zeros(im.shape[:2],np.uint8); ix[a]=new[to[inv]]; im[a,:3]=cs[to[inv]]; return ix,[(0,0,0)]+[tuple(c) for c in cs[keep]],total
 def pack_sheet(o,path,var):
     names=sorted(o,key=lambda n:-o[n].h); W=1024; x=y=h=0; pos={}; im=np.zeros((4096,W,4),np.uint8); gl=np.zeros((4096,W),bool)
     for n in names:
@@ -63,8 +76,7 @@ def pack_sheet(o,path,var):
         if x+w>W: x=0;y+=h+1;h=0
         im[y:y+hh,x:x+w]=px; gl[y:y+hh,x:x+w]=g; pos[n]=[x,y,w,hh,round(float(ax)),round(float(ay)),int(g.any())]; x+=w+1; h=max(h,hh)
     H=y+h; im=im[:H]; gl=gl[:H]; im[im[...,3]==0]=0
-    cols=len(np.unique(im.reshape(-1,4),axis=0)); I=Image.fromarray(im); q=I.quantize(255,method=Image.Quantize.FASTOCTREE,dither=0) if cols>256 else I.quantize(256,dither=0)
-    q=I if cols>256 else q; I.save(path,optimize=True)
+    ix,pal,cols=index255(im); I=Image.fromarray(ix); I.putpalette([int(v) for c in pal for v in c]); I.save(path,optimize=True,transparency=0)
     gc=im.copy(); glass={tuple(int(v) for v in c) for k in ('glass',) for c in R[k]}; isg=np.array([[tuple(c) in glass for c in row] for row in im[...,:3]])
     gc[isg&gl,:3]=(255,224,132); gc[~gl]=0; Image.fromarray(gc).save(path.replace('.png','-빛.png'),optimize=True)
     open(path.replace('.png','.js'),'w').write(f'window.{var}='+json.dumps(pos,separators=(',',':'))+';\n'); print(path,cols,'색',H)
