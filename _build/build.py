@@ -348,6 +348,24 @@ def test_data_js():
     (ROOT / "test" / "tests-data.js").write_text("// build.py 가 _src/test/tests.json 에서 만든다. 직접 고치지 않는다.\nwindow.MG_TESTS = " + json.dumps(live, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
+VILLAGE_NEWS_MAX = 6   # 마을 소식함에 보이는 소식 수(최근 것부터)
+
+
+def village_news_js():
+    """village/소식.js: 마을 소식함의 「몽글비 소식」이 읽는 목록. 다 만든 소식 쪽(notice/index.html)의 공지 목록을 그대로 옮긴다."""
+    row = re.compile(r'<li><a href="([^"]+)"[^>]*><time datetime="([^"]+)">(.*?)</time><div><span class="tag[^"]*">(.*?)</span><h3>(.*?)</h3><p>(.*?)</p></div></a></li>')
+    out = {}
+    for lang, rel in (("ko", "notice/index.html"), ("en", "en/notice/index.html")):
+        posts = re.search(r'<ul class="posts">(.*?)</ul>', (ROOT / rel).read_text(encoding="utf-8"), re.S).group(1)
+        rows = row.findall(posts)
+        assert len(rows) == posts.count("<li>"), f"{rel}: 공지 줄 꼴이 달라 마을 소식을 못 만듦"
+        out[lang] = [{"href": h, "day": d, "date": html.unescape(t), "tag": html.unescape(g), "title": html.unescape(n), "text": html.unescape(p)}
+                     for h, d, t, g, n, p in sorted(rows, key=lambda r: r[1], reverse=True)[:VILLAGE_NEWS_MAX]]
+    (ROOT / "village" / "소식.js").write_text("// build.py 가 notice/index.html 의 공지 목록에서 만든다. 직접 고치지 않는다.\nwindow.VILLAGE_NEWS = "
+        + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
+    return len(out["ko"])
+
+
 TEST_RESULT_PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -561,6 +579,7 @@ if __name__ == "__main__":
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     toys_data_js(ko, en)
+    print(f"마을 소식함 소식 {village_news_js()}줄 만듦")
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
     import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
