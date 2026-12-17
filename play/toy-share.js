@@ -7,7 +7,7 @@
 (() => {
   const slug = (location.pathname.match(/play\/([^/]+)/) || [])[1];
   if (!slug) return;
-  const ORIGIN = 'https://monglebee-works.github.io';
+  const ORIGIN = 'https://monglebee.com';
   const TXT = {
     ko: { copy: '링크 복사', save: '이미지 저장', dev: '다른 곳에 공유', more: '다른 곳에', devS: '다른 앱으로', saveHint: '저장한 그림을 인스타 스토리에 올려 봐요.', invite: '친구에게 보내기', again: '다시 하기', others: '다른 장난감',
       copied: '복사했어요. 붙여 넣어서 보내 보세요.', copyFail: '복사가 안 돼요. 주소를 직접 골라 복사해 주세요: ', saved: '카드를 저장했어요(내려받기 폴더 확인).', shared: '공유창을 열었어요.', closed: '공유를 닫았어요.',

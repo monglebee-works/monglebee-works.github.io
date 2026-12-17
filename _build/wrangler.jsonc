@@ -1,0 +1,14 @@
+{
+  // 홈페이지를 올리는 설정(Cloudflare Workers 정적 파일). 서버 코드(main)는 두지 않는다: 정적 파일 요청은 무료·무제한.
+  // 밖에 안 내는 것은 뿌리의 .assetsignore. 시험: npx wrangler dev --config _build/wrangler.jsonc
+  "name": "monglebee-site",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "..",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

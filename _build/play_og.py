@@ -7,6 +7,7 @@ import base64, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "_build"))
 from extract import read_lang  # noqa: E402
+from siteurl import HOST  # noqa: E402
 
 en = read_lang(ROOT / "_lang" / "en.txt")
 cards = []
@@ -18,7 +19,7 @@ for p in sorted(ROOT.glob("play/*/index.html")):
     icon = base64.b64encode((ROOT / "img" / "px" / f"play-{slug}.svg").read_bytes()).decode()
     for lang, name, works, play in (("ko", ko_name, "몽글비제작소", "놀이터"), ("en", en[f"toys.{slug}"], "Monglebee Works", "Playground")):
         sfx = "-en" if lang == "en" else ""
-        url = f"monglebee-works.github.io{'/en' if lang == 'en' else ''}/play/{slug}/"
+        url = f"{HOST}{'/en' if lang == 'en' else ''}/play/{slug}/"
         cards.append(f'<div class="og" id="og-{slug}{sfx}" lang="{lang}"><img src="data:image/svg+xml;base64,{icon}" alt="">'
                      f'<div><p class="w">{works} {play}</p><h1>{html.escape(name)}</h1><p class="u">{url}</p></div></div>')
 # 결과별 그림: 결과 이름이 크게, 장난감 이름·제작소 이름·결과 주소. 저장 위치는 칸의 data-out (play/<장난감>/r/<결과>/og.png, 영어는 en/ 아래).
@@ -30,7 +31,7 @@ for slug, items in json.loads((ROOT / "_src" / "play-results.json").read_text(en
         for lang, i, works, tn in (("ko", 0, "몽글비제작소 놀이터", ko_name), ("en", 1, "Monglebee Works Playground", en[f"toys.{slug}"])):
             pre = "en/" if lang == "en" else ""
             cards.append(f'<div class="og res" id="ogr-{slug}-{r["key"]}-{lang}" data-out="{pre}play/{slug}/r/{r["key"]}/og.png" lang="{lang}"><img src="data:image/svg+xml;base64,{icon}" alt="">'
-                         f'<div><p class="w">{works}</p><p class="t">{html.escape(tn)}</p><h1>{html.escape(r["name"][i])}</h1><p class="u">monglebee-works.github.io/{pre}play/{slug}/r/{r["key"]}/</p></div></div>')
+                         f'<div><p class="w">{works}</p><p class="t">{html.escape(tn)}</p><h1>{html.escape(r["name"][i])}</h1><p class="u">{HOST}/{pre}play/{slug}/r/{r["key"]}/</p></div></div>')
 css = """body{margin:0;background:#22305C}.og{width:1200px;height:630px;box-sizing:border-box;background:#131A35;border:24px solid #22305C;
 display:flex;align-items:center;gap:56px;padding:0 70px;position:relative;overflow:hidden}
 .og img{width:300px;height:300px;image-rendering:pixelated;flex:none;background:#22305C;border:8px solid #354779;box-shadow:12px 12px 0 #E290A6}

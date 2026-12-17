@@ -7,12 +7,14 @@
 - 첫 <section> 뒤 그림에 loading="lazy"(첫 화면 그림은 그대로), 바깥 글꼴 css 는 렌더를 막지 않게 늦게 붙인다.
 """
 import html, json, pathlib, re
+from siteurl import SITE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://monglebee-works.github.io"
 LD = re.compile(r'<script type="application/ld\+json" id="mg-ld">.*?</script>\n?', re.S)
 FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/npm/galmuri)[^"]*)">')
-ORG = {"ko": "몽글비제작소", "en": "Monglebee Works"}
+# 한 사이트 = 한 이름(구글 사이트 이름 안내: 단체와 WebSite 의 name·alternateName 을 같게). 네이버 연관채널은 sameAs 를 읽는다.
+NAME, ALSO = "몽글비", ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"]
+SAME_AS = re.findall(r'href="(https://[^"]+)"', re.search(r'<nav class="foot-socials".*?</nav>', (ROOT / "_parts" / "footer.html").read_text(encoding="utf-8"), re.S).group(0))   # 바닥글의 우리 채널 그대로
 # 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
 APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
             "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
@@ -35,10 +37,10 @@ def ld_for(rel, s, apps, live_tests):
     lang = "en" if rel.startswith("en/") else "ko"
     path = rel[3:] if lang == "en" else rel
     url, desc, home = url_of(rel), meta(s, "name", "description"), f"{SITE}{'/en' if lang == 'en' else ''}/"
-    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": ORG["en"], "alternateName": [ORG["ko"], "몽글비 제작소"],  # 한 단체는 한·영 쪽 모두 같은 이름
-           "url": f"{SITE}/", "logo": f"{SITE}/img/og.png"}
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": NAME, "alternateName": ALSO,  # 한 단체는 한·영 쪽 모두 같은 이름
+           "url": f"{SITE}/", "logo": f"{SITE}/img/og.png", "sameAs": SAME_AS}
     if path == "index.html":
-        return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": ORG[lang], "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
+        return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": NAME, "alternateName": ALSO, "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
     slug = path.split("/")[0]
     if path == f"{slug}/index.html" and slug in APP_KIND:
         a = next(x for x in apps if x["slug"] == slug)

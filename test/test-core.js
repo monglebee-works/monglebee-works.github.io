@@ -55,10 +55,10 @@
     ab.addEventListener('click', () => { note.textContent = ''; o.again(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     others();
   }
-  const origin = () => 'https://monglebee-works.github.io';
+  const origin = () => 'https://monglebee.com';
   const home = () => `${origin()}${pre}/test/${slug}/`;   // 시작 쪽 주소(언어 포함)
   window.mgTest = { en, lang, slug, setup, copy, TXT, home, pick: o => o[lang],
     resultUrl: key => `${origin()}${pre}/test/${slug}/r/${key}/`,
     date: () => new Intl.DateTimeFormat(en ? 'en-US' : 'ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()),
-    shortUrl: () => `monglebee-works.github.io${pre}/test/${slug}/` };
+    shortUrl: () => `monglebee.com${pre}/test/${slug}/` };
 })();

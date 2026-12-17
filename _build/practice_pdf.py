@@ -18,7 +18,7 @@ LINE = (0.62, 0.62, 0.62)             # 인쇄해도 연한 선
 GUIDE = (0.80, 0.80, 0.80)            # 십자·보조선
 BAND = (0.95, 0.95, 0.95)             # 아래 띠 바탕
 INK = (0.35, 0.35, 0.35)
-FOOT_TEXT = "한칸 문방구 · 몽글비제작소 · monglebee-works.github.io/hankan"
+FOOT_TEXT = "한칸 문방구 · 몽글비제작소 · monglebee.com/hankan"
 TIP_TEXT = "아이패드에서는 한칸 문방구 앱으로 쓰면 더 좋아요"
 PAGES = 2                             # 파일마다 쪽 수
 

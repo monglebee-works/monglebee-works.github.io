@@ -100,23 +100,23 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
-<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/slowest-loading/">
-<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/slowest-loading/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/slowest-loading/">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/play/slowest-loading/">
+<link rel="alternate" hreflang="en" href="https://monglebee.com/en/play/slowest-loading/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/play/slowest-loading/">
 <meta name="description" content="99%에서 멈춘 로딩 막대를 보며 얼마나 버티는지 재는 세상에서 가장 느린 로딩. 로딩 핑계 40가지를 모아 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="세상에서 가장 느린 로딩 · 몽글비 놀이터">
 <meta property="og:description" content="99%에서 멈춘 로딩 막대를 보며 얼마나 버티는지 재는 세상에서 가장 느린 로딩. 로딩 핑계 40가지를 모아 보세요.">
-<meta property="og:url" content="https://monglebee-works.github.io/play/slowest-loading/">
-<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading.png">
+<meta property="og:url" content="https://monglebee.com/play/slowest-loading/">
+<meta property="og:image" content="https://monglebee.com/img/og/play-slowest-loading.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-slowest-loading.png">
-<link rel="canonical" href="https://monglebee-works.github.io/play/slowest-loading/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "Monglebee Works", "alternateName": ["몽글비제작소", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "세상에서 가장 느린 로딩", "description": "99%에서 멈춘 로딩 막대를 보며 얼마나 버티는지 재는 세상에서 가장 느린 로딩. 로딩 핑계 40가지를 모아 보세요.", "url": "https://monglebee-works.github.io/play/slowest-loading/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
+<meta name="twitter:image" content="https://monglebee.com/img/og/play-slowest-loading.png">
+<link rel="canonical" href="https://monglebee.com/play/slowest-loading/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "세상에서 가장 느린 로딩", "description": "99%에서 멈춘 로딩 막대를 보며 얼마나 버티는지 재는 세상에서 가장 느린 로딩. 로딩 핑계 40가지를 모아 보세요.", "url": "https://monglebee.com/play/slowest-loading/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page">
 <!--#header-->
@@ -462,7 +462,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   const cardData = () => res ? { kick: T.holdHead, value: dur(res.secs), tail: T.tail, coll: T.collLine(res.coll) } : { kick: T.cardKick, value: T.first, tail: '', coll: T.collLine(seen.size) };
   function paint() {
-    const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee-works.github.io/play', date: dateText() };
+    const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee.com/play', date: dateText() };
     if (window.mgShare && res) mgShare.note(card, { title: T.title, value: o.value }, paint);
     drawCard(o);                                                            // 바로 그리고, 글꼴 조각이 오면 한 번 더 그린다
     return assets.then(() => fontsFor(Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground')).then(() => drawCard(o));

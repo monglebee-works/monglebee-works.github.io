@@ -3,14 +3,14 @@
 //   → true 면 카톡 공유창(친구·대화방 고르기)이 열린 것, false 면(카톡 없음·SDK 못 불러옴·실패) 아무 안내 없이 호출한 쪽이 기존 기기 공유로 넘어간다.
 // 카드 그림: Kakao.Share.uploadImage 로 올린 주소, 안 되면 결과 쪽 og 그림(주소가 /r/ 로 끝나면 그 결과 og.png, 아니면 이 쪽의 og:image).
 // SDK 공식 안내: https://developers.kakao.com/docs/latest/ko/javascript/getting-started (버전·integrity 는 같은 문서의 다운로드 쪽, 2.8.5)
-// JavaScript 키는 웹에 넣는 공개용 키(앱 「몽글비제작소」, 등록 도메인 https://monglebee-works.github.io). 다른 키는 여기 넣지 않는다.
+// JavaScript 키는 웹에 넣는 공개용 키(앱 「몽글비제작소」, 카카오 개발자 화면에 등록한 도메인에서만 열린다). 다른 키는 여기 넣지 않는다.
 (() => {
   const CONF = { key: '5a8fe609109a962d8766061748c7b6d8', ver: '2.8.5', integrity: 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj' };
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'ko');
   const TXT = { ko: { btn: '카카오톡 공유', cta: '나도 해보기', ch: '채널 소식 받기', chLine: '새 장난감·테스트가 나오면 카톡으로 알려 드려요. ', chLink: '채널 친구 추가' },
     en: { btn: 'Share on KakaoTalk', cta: 'Try it too', ch: 'Get channel news', chLine: 'Get a KakaoTalk note when new toys and tests come out. ', chLink: 'Add our channel' } };
   const CHANNEL = 'https://pf.kakao.com/_fnmxmX';   // 카카오톡 채널(새 창으로 직접 연다)
-  const chPage = () => `https://monglebee-works.github.io${L() === 'en' ? '/en' : ''}/kakao-channel/`;   // 카드 단추는 등록한 도메인만 열려서 우리 쪽을 거쳐 채널로 넘긴다
+  const chPage = () => `https://monglebee.com${L() === 'en' ? '/en' : ''}/kakao-channel/`;   // 카드 단추는 등록한 도메인만 열려서 우리 쪽을 거쳐 채널로 넘긴다
   let loading = null;
   const load = () => loading || (loading = new Promise(done => {
     if (window.Kakao) return done(window.Kakao);

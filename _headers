@@ -1,0 +1,6 @@
+# build.py 가 만든다. 첫 묶음은 예전 주소에 열려 있던 쪽도 자료를 읽게, 둘째 묶음은 시험 주소가 검색에 안 잡히게
+/*
+  Access-Control-Allow-Origin: *
+
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

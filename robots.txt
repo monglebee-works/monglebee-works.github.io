@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monglebee-works.github.io/sitemap.xml
-Sitemap: https://monglebee-works.github.io/sitemap-core.xml
+Sitemap: https://monglebee.com/sitemap.xml
+Sitemap: https://monglebee.com/sitemap-core.xml

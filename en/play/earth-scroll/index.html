@@ -134,23 +134,23 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
-<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/earth-scroll/">
-<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/earth-scroll/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/earth-scroll/">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/play/earth-scroll/">
+<link rel="alternate" hreflang="en" href="https://monglebee.com/en/play/earth-scroll/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/play/earth-scroll/">
 <meta name="description" content="Scroll down through the Earth&#x27;s layers, track your depth and find 14 buried things from home. A free scrolling joke toy.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Scroll to the End of the Earth · Monglebee Playground">
 <meta property="og:description" content="Scroll down through the Earth&#x27;s layers, track your depth and find 14 buried things from home. A free scrolling joke toy.">
-<meta property="og:url" content="https://monglebee-works.github.io/en/play/earth-scroll/">
-<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-earth-scroll-en.png">
+<meta property="og:url" content="https://monglebee.com/en/play/earth-scroll/">
+<meta property="og:image" content="https://monglebee.com/img/og/play-earth-scroll-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-earth-scroll-en.png">
-<link rel="canonical" href="https://monglebee-works.github.io/en/play/earth-scroll/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "Monglebee Works", "alternateName": ["몽글비제작소", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "Scroll to the End of the Earth", "description": "Scroll down through the Earth's layers, track your depth and find 14 buried things from home. A free scrolling joke toy.", "url": "https://monglebee-works.github.io/en/play/earth-scroll/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
+<meta name="twitter:image" content="https://monglebee.com/img/og/play-earth-scroll-en.png">
+<link rel="canonical" href="https://monglebee.com/en/play/earth-scroll/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "Scroll to the End of the Earth", "description": "Scroll down through the Earth's layers, track your depth and find 14 buried things from home. A free scrolling joke toy.", "url": "https://monglebee.com/en/play/earth-scroll/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <!--#header-->
@@ -301,7 +301,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const lang = location.pathname.startsWith('/en/') ? 'en' : 'ko', en = lang === 'en';
   const KEY = 'mg-earth-scroll', LAYER_M = 920, MAX = 7 * LAYER_M;   // 층마다 920m, 맨 아래 6,440m
   const BAND = [0.35, 0.65];                                          // 상자 세로 35~65% 띠를 지나는 물건이 발견
-  const url = 'monglebee-works.github.io/en/play';                       // 영어판 주소는 build.py 가 바꾼다
+  const url = 'monglebee.com/en/play';                       // 영어판 주소는 build.py 가 바꾼다
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = parts => { const t = parts.reduce((a, p) => a + p[1], 0); return '#' + [0, 1, 2].map(k => Math.round(parts.reduce((a, [n, w]) => a + rgb(css(n))[k] * w, 0) / t).toString(16).padStart(2, '0')).join(''); };

@@ -13,9 +13,9 @@ import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PARTS, LANG = ROOT / "_src", ROOT / "_parts", ROOT / "_lang"
-SITE = "https://monglebee-works.github.io"
 sys.path.insert(0, str(ROOT / "_build"))
-from extract import read_lang  # noqa: E402
+import extract  # noqa: E402
+from siteurl import HOST, SITE, put  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
@@ -28,6 +28,10 @@ GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js
 def gtm(s):
     """<head> 바로 뒤에 구글 태그를 한 번만 끼운다(이미 있으면 그대로)."""
     return s if "G-Y33WY2ESCS" in s else s.replace("<head>", "<head>\n" + GTM, 1)
+
+
+def read_lang(path):
+    return {k: put(v) for k, v in extract.read_lang(path).items()}
 
 
 KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
@@ -66,7 +70,7 @@ def fill(text, d, missing):
         if k not in d:
             missing.add(k); return m.group(0)
         return d[k]
-    return KEY.sub(one, text)
+    return put(KEY.sub(one, text))
 
 
 def crumbs(spec, d):
@@ -277,7 +281,7 @@ def toys(d, en, all_langs, site_pages, names):
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
         e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, name, en))}</title>", e, count=1)
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
-        e = e.replace("monglebee-works.github.io/play", "monglebee-works.github.io/en/play")  # 기록 카드 주소
+        e = e.replace(f"{HOST}/play", f"{HOST}/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
         e = frame(e, d_en, missing).replace('<html lang="ko">', '<html lang="en">', 1)
         e = localize_links(e, "en", set(site_pages) | set(TOY_PAGES))
@@ -528,6 +532,18 @@ def sitemap_core(today):
     (ROOT / "sitemap-core.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
 
 
+def hosting():
+    """올리는 자리(Cloudflare Workers 정적 파일) 설정과 robots.txt. _headers·_redirects 는 밖에 안 보인다.
+    .html 주소는 그대로 200 으로 연다: 그냥 두면 307 로 끝이 잘린 주소로 넘어가 대표 주소·검색 확인 파일과 어긋난다."""
+    pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")
+                   if p.name not in ("index.html", "404.html") and not any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts))
+    (ROOT / "_redirects").write_text("# build.py 가 만든다\n" + "".join(f"/{p} /{p[:-5]} 200\n" for p in pages), encoding="utf-8")
+    (ROOT / "_headers").write_text("# build.py 가 만든다. 첫 묶음은 예전 주소에 열려 있던 쪽도 자료를 읽게, 둘째 묶음은 시험 주소가 검색에 안 잡히게\n"
+        "/*\n  Access-Control-Allow-Origin: *\n\nhttps://:project.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-core.xml\n", encoding="utf-8")
+    return len(pages)
+
+
 def sitemap(pages, all_langs):
     today = datetime.date.today().isoformat()
     rows = []
@@ -583,5 +599,6 @@ if __name__ == "__main__":
     print(f"마을 소식함 소식 {village_news_js()}줄 만듦")
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
+    print(f"올리는 자리 설정(_headers·_redirects·robots.txt): .html 주소 {hosting()}개")
     import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
     print(f"검색 마무리 {seo.run(APPS, TESTS)}쪽 고침")

@@ -1,9 +1,9 @@
 """검색 점검: 지어진 쪽(.html) 모두의 제목·설명·og·canonical·hreflang·구조화 데이터·noindex·사이트맵을 본다.  사용: python3 _build/seo_check.py [--list]
 문제 수를 출력하고, 문제가 있으면 끝 코드 1. --list 는 쪽마다 제목·설명을 탭으로 찍는다(전후 표 만들 때)."""
 import collections, html, json, pathlib, re, sys
+from siteurl import OLD_HOST, SITE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://monglebee-works.github.io"
 SKIP = {"404.html", "googlec4a351fd4dddfdac.html", "naver0773375c2d786dfac104ff315a969f24.html"}
 
 
@@ -22,6 +22,16 @@ def meta(s, attr, name):
 
 def url(rel):
     return SITE + "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
+
+
+def old_host():
+    """예전 주소가 남은 공개 파일. 저장소·내려받기 주소와 앱이 읽는 appcast 의 제 주소는 일부러 남긴다."""
+    for p in sorted(ROOT.rglob("*")):
+        rel = p.relative_to(ROOT).as_posix()
+        if p.suffix not in (".html", ".js", ".json", ".xml", ".txt", ".css", ".svg") or any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts) or rel == "diskone/appcast.xml":
+            continue
+        if OLD_HOST in p.read_text(encoding="utf-8", errors="replace").replace("github.com/monglebee-works/" + OLD_HOST, ""):
+            yield rel
 
 
 def main():
@@ -56,6 +66,7 @@ def main():
             if t: titles[t].append(rel)
             if d: descs[d].append(rel)
         elif url(rel) in smap: P("noindex 인데 사이트맵에 있음")
+    probs["예전 주소 남음"] = list(old_host())
     for t, rs in titles.items():
         if len(rs) > 1: probs["제목 중복"] += rs
     for d, rs in descs.items():
@@ -64,6 +75,7 @@ def main():
         for r in rows: print("\t".join(r))
         return 0
     for k, v in sorted(probs.items()):
+        if not v: continue
         print(f"{k}: {len(v)}쪽  예) {', '.join(v[:4])}")
     n = len({r for v in probs.values() for r in v})
     print(f"검사 {len(rows)}쪽, 문제 있는 쪽 {n}")

@@ -1244,7 +1244,7 @@ AI 악필 교정부터 애플펜슬 글씨 예쁘게 쓰기까지, 직접 만든
 인쇄할 때는 「실제 크기」(100%)로 맞추세요. 크기가 줄면 칸 크기가 달라져요. 아래 띠는 모든 쪽에 들어 있어요.
 
 ## hankan.089
-https://monglebee-works.github.io/hankan/og-practice-ko.png
+{{SITE}}/hankan/og-practice-ko.png
 
 ## hankan/privacy.001
 한칸 문방구 개인정보 처리방침 (Hankan Privacy Policy) | 몽글비제작소
@@ -1276,14 +1276,17 @@ https://monglebee-works.github.io/hankan/og-practice-ko.png
 ## hankan/terms.003
 앱=/apps/, 한칸 문방구=/hankan/, 이용약관
 
+## home.site
+몽글비
+
 ## home.001
-몽글비 제작소 | 무료 심리테스트·웹 장난감·맥 디스크 검사 앱 디스크원
+몽글비 Monglebee | 무료 심리테스트·웹 장난감·맥 앱 디스크원
 
 ## home.002
 AI만 읽는 비밀편지
 
 ## home.003
-받는 사람 이름과 짧은 편지를 쓰면 AI만 읽을 수 있는 글로 봉인해 줘요. 봉투 카드를 보내서 챗GPT·제미나이에 붙여 보게 해 보세요.
+몽글비(Monglebee)가 만든 무료 장난감이에요. 받는 사람 이름과 짧은 편지를 쓰면 AI만 읽을 수 있는 글로 봉인해 줘요. 봉투 카드를 보내서 챗GPT·제미나이에 붙여 보게 해 보세요.
 
 ## home.004
 편지 봉인해 보기
@@ -1400,7 +1403,7 @@ AI가 내 글씨를 교정해 줘요: 한칸 문방구, 앱스토어에서 만�
 커피 한 잔 후원 (카카오페이)
 
 ## home.044
-몽글비 제작소(몽글비제작소)는 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만들어요. 맥 디스크 속도·SSD 수명 확인 앱 디스크원(DiskOne), 하루 계획표 앱 하루 한 장, AI 악필 교정 앱 한칸 문방구.
+몽글비(Monglebee)는 무료 심리테스트·재미 번역기·웹 장난감 놀이터와 맥·아이패드 앱을 만드는 몽글비제작소예요. 맥 디스크 속도·SSD 수명 확인 앱 디스크원(DiskOne), 하루 계획표 앱 하루 한 장, AI 악필 교정 앱 한칸 문방구.
 
 ## home.045
 AI만 읽는 비밀편지 테스트 결과 화면: 「떡볶이 먹자」 편지가 사람 눈에는 숫자 암호로 보이는 모습
@@ -2279,7 +2282,7 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 6. <b>바뀔 때:</b> 방침이 바뀌면 이 페이지와 앱 업데이트 설명에 알립니다.
 
 ## sticker-maker/privacy.012
-7. <b>문의:</b> 몽글비제작소 monglebeekorea@gmail.com · https://monglebee-works.github.io/sticker-maker/
+7. <b>문의:</b> 몽글비제작소 monglebeekorea@gmail.com · {{SITE}}/sticker-maker/
 
 ## day-planner/privacy.004
 시행일: 2026-12-09 · 만든 곳: 몽글비제작소(Monglebee Works)
@@ -2366,7 +2369,7 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 되돌릴 편지 글
 
 ## test/ai-letter.og
-https://monglebee-works.github.io/test/ai-letter/og.png
+{{SITE}}/test/ai-letter/og.png
 
 ## test/ai-letter.title
 AI만 읽는 비밀편지 · 몽글비제작소
@@ -2490,7 +2493,7 @@ AI에게 물어봐
 ko
 
 ## test/wrong-keys.og
-https://monglebee-works.github.io/test/wrong-keys/og.png
+{{SITE}}/test/wrong-keys/og.png
 
 ## test/wrong-keys.title
 한영키 깜빡 편지 · 몽글비제작소
@@ -2679,7 +2682,7 @@ TBW는 제조사가 보증하는 총 쓰기량(TB)이에요. 1TB를 1000GB로 �
 몽글비제작소 홈
 
 ## test/gungham.og
-https://monglebee-works.github.io/test/gungham/og.png
+{{SITE}}/test/gungham/og.png
 
 ## test/gungham.title
 우리 둘 문방구 궁합 · 몽글비 테스트
@@ -2751,7 +2754,7 @@ https://monglebee-works.github.io/test/gungham/og.png
 첫 테스트 해 보기
 
 ## test/human-or-ai.og
-https://monglebee-works.github.io/test/human-or-ai/og.png
+{{SITE}}/test/human-or-ai/og.png
 
 ## test/human-or-ai.title
 사람이 썼을까, AI가 썼을까 글 맞히기 · 몽글비 테스트
@@ -2814,7 +2817,7 @@ https://monglebee-works.github.io/test/human-or-ai/og.png
 테스트 전체 보기
 
 ## test/stationery-type.og
-https://monglebee-works.github.io/test/stationery-type/og.png
+{{SITE}}/test/stationery-type/og.png
 
 ## test/stationery-type.title
 나는 어떤 문방구 물건 테스트 · 몽글비 테스트
@@ -2844,7 +2847,7 @@ https://monglebee-works.github.io/test/stationery-type/og.png
 이전 질문
 
 ## test/pangyo.og
-https://monglebee-works.github.io/test/pangyo/og.png
+{{SITE}}/test/pangyo/og.png
 
 ## test/pangyo.title
 판교어 번역기 · 몽글비 테스트
@@ -2880,7 +2883,7 @@ AI를 쓰지 않아요
 판교어로 바꾸기
 
 ## test/generation.og
-https://monglebee-works.github.io/test/generation/og.png
+{{SITE}}/test/generation/og.png
 
 ## test/generation.title
 세대 번역기 · MZ어 급식체 어르신 카톡체 · 몽글비 테스트
@@ -2916,7 +2919,7 @@ AI를 쓰지 않고 말투별 사전 100여 개와 말끝 규칙으로만 바꿔
 세 말투로 바꾸기
 
 ## test/morning-card.og
-https://monglebee-works.github.io/test/morning-card/og.png
+{{SITE}}/test/morning-card/og.png
 
 ## test/morning-card.title
 아침 인사 카드 만들기 · 몽글비 테스트
@@ -2946,7 +2949,7 @@ https://monglebee-works.github.io/test/morning-card/og.png
 다른 글귀
 
 ## test/dog-type.og
-https://monglebee-works.github.io/test/dog-type/og.png
+{{SITE}}/test/dog-type/og.png
 
 ## test/dog-type.title
 우리 강아지 성격 5유형 테스트 · 몽글비 테스트
@@ -3284,7 +3287,7 @@ https://support.apple.com/ko-kr/102888
 2026-12-10에 직접 열어 확인했어요(문서 게시일 2026-11-06). 80%는 애플이 이상적인 조건에서 한 시험 결과예요. 확인하지 못한 숫자는 넣지 않았어요.
 
 ## diskone/battery-life.og
-https://monglebee-works.github.io/img/og/diskone-battery-life.png
+{{SITE}}/img/og/diskone-battery-life.png
 
 ## diskone.batlink
 <a href="/diskone/battery-life/">내 맥북 배터리는 앞으로 몇 년 쓸 수 있을까? 배터리 수명 계산기</a>
@@ -3542,13 +3545,13 @@ https://support.apple.com/en-sg/102187
 최대 용량
 
 ## diskone/used-mac-checklist.pxurl
-monglebee-works.github.io/diskone/dead-pixel/
+{{HOST}}/diskone/dead-pixel/
 
 ## diskone/used-mac-checklist.baturl
-monglebee-works.github.io/diskone/battery-life/
+{{HOST}}/diskone/battery-life/
 
 ## diskone/used-mac-checklist.ssdurl
-monglebee-works.github.io/diskone/ssd-life/
+{{HOST}}/diskone/ssd-life/
 
 ## diskone/used-mac-checklist.pxlink
 화면 불량화소 검사
@@ -3860,7 +3863,7 @@ iPad(A16)
 한칸 문방구 소개
 
 ## diskone/used-ipad-checklist.hkurl
-monglebee-works.github.io/hankan/
+{{HOST}}/hankan/
 
 ## diskone/used-ipad-checklist.hknote
 한칸 문방구는 아이패드용 한글 손글씨 앱이에요(iPadOS 17.0 이상). 앱스토어에서 받을 수 있어요.
@@ -3878,7 +3881,7 @@ monglebee-works.github.io/hankan/
 문제가 있을 때 어떻게 할지 판매자와 말을 맞추고 글로 남겼다
 
 ## diskone/used-ipad-checklist.pxurl
-monglebee-works.github.io/diskone/dead-pixel/
+{{HOST}}/diskone/dead-pixel/
 
 ## diskone/used-ipad-checklist.pxlink
 화면 불량화소 검사
@@ -4548,7 +4551,7 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 <a href="/diskone/help/disk-not-showing/">맥에서 외장 디스크가 갑자기 안 보일 때</a>의 단계별 순서도 함께 참고해 주세요.
 
 ## test/gift-return.og
-https://monglebee-works.github.io/test/gift-return/og.png
+{{SITE}}/test/gift-return/og.png
 
 ## test/gift-return.title
 선물, 받은 만큼만 돌려줘도 될까? 테스트 · 몽글비 테스트
@@ -4599,7 +4602,7 @@ https://monglebee-works.github.io/test/gift-return/og.png
 광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)
 
 ## test/mouth-weight.og
-https://monglebee-works.github.io/test/mouth-weight/og.png
+{{SITE}}/test/mouth-weight/og.png
 
 ## test/mouth-weight.title
 내 입은 몇 kg? 테스트 · 몽글비 테스트
@@ -4807,7 +4810,7 @@ https://apps.apple.com/kr/app/id6845081324
 몽글비 마을 도트 그림: 가운데 호수에 분수 섬과 다리 넷, 둘레길을 따라 밝은 집과 벚나무
 
 ## test/couple-trip.og
-https://monglebee-works.github.io/test/couple-trip/og.png
+{{SITE}}/test/couple-trip/og.png
 
 ## test/couple-trip.title
 커플 첫 여행 맞춰보기 · 몽글비 테스트
@@ -5206,7 +5209,7 @@ https://monglebee-works.github.io/test/couple-trip/og.png
 이 안내가 바뀌면 이 쪽의 날짜를 고치고 내용을 알려 드려요.
 
 ## village/privacy.019
-<a href="https://monglebee-works.github.io/village/">몽글비 마을로 가기</a>
+<a href="{{SITE}}/village/">몽글비 마을로 가기</a>
 
 ## village/privacy.020
 몽글비 마을의 방문자 채팅과 방명록이 무엇을 저장하고 언제 지우는지 알려 드려요.

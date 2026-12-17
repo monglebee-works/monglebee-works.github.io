@@ -3,6 +3,7 @@
 - 화면에 보이는 고정 글(「무료」「곧 나와요」 등)은 _lang/ko.txt·en.txt 의 apps.031~ 열쇠.
 """
 import datetime, html, json, pathlib
+from siteurl import SITE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEW_DAYS = 14  # 출시 뒤 「새로 나옴」을 보이는 날수
@@ -152,14 +153,14 @@ def detail(a, lang, d, today):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{one}">
-<link rel="canonical" href="https://monglebee-works.github.io{page}">
+<link rel="canonical" href="{SITE}{page}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{d["404.007"]}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{one}">
-<meta property="og:url" content="https://monglebee-works.github.io{page}">
-<meta property="og:image" content="https://monglebee-works.github.io/img/og.png">
+<meta property="og:url" content="{SITE}{page}">
+<meta property="og:image" content="{SITE}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="apps">
 <meta name="mg-crumbs" content="{d["common.003"]}=/apps/, {name}">

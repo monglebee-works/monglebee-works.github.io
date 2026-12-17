@@ -4,10 +4,10 @@
 - 새 호: N.md 와 posts.json 한 줄을 더하고 python3 _build/build.py. 호마다 따로 커밋해 두면 그날 그 커밋까지만 올려 공개할 수 있다.
 - 모양은 briefing/briefing.css 한 곳. build.py 가 main 에서 build() 를 한 번 부르고, sitemap 에 PAGES 를 더한다."""
 import html, json, pathlib, re
+from siteurl import SITE, put
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "_src" / "briefing"
-SITE = "https://monglebee-works.github.io"
 esc = html.escape
 PAGES = []   # build() 가 채운다: 사이트맵에 넣을 주소 조각
 
@@ -19,7 +19,7 @@ def posts():
     for n, val in sorted(dates.items(), key=lambda kv: -int(kv[0])):
         day, _, ed = val.partition(" ")   # 값: "2026-12-12" 또는 "2026-12-12 오전"/"오후"(하루 두 판일 때)
         if (DIR / f"{n}.md").exists():
-            out.append(dict(parse(int(n), day, (DIR / f"{n}.md").read_text(encoding="utf-8")), ed=ed))
+            out.append(dict(parse(int(n), day, put((DIR / f"{n}.md").read_text(encoding="utf-8"))), ed=ed))
     return out
 
 

@@ -111,23 +111,23 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/play/toy-share.js"></script>
-<link rel="alternate" hreflang="ko" href="https://monglebee-works.github.io/play/look-busy/">
-<link rel="alternate" hreflang="en" href="https://monglebee-works.github.io/en/play/look-busy/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee-works.github.io/play/look-busy/">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/play/look-busy/">
+<link rel="alternate" hreflang="en" href="https://monglebee.com/en/play/look-busy/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/play/look-busy/">
 <meta name="description" content="One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The Look-Busy Screen · Monglebee Playground">
 <meta property="og:description" content="One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.">
-<meta property="og:url" content="https://monglebee-works.github.io/en/play/look-busy/">
-<meta property="og:image" content="https://monglebee-works.github.io/img/og/play-look-busy-en.png">
+<meta property="og:url" content="https://monglebee.com/en/play/look-busy/">
+<meta property="og:image" content="https://monglebee.com/img/og/play-look-busy-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://monglebee-works.github.io/img/og/play-look-busy-en.png">
-<link rel="canonical" href="https://monglebee-works.github.io/en/play/look-busy/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee-works.github.io/#org", "name": "Monglebee Works", "alternateName": ["몽글비제작소", "몽글비 제작소"], "url": "https://monglebee-works.github.io/", "logo": "https://monglebee-works.github.io/img/og.png"}, {"@type": "WebApplication", "name": "The Look-Busy Screen", "description": "One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.", "url": "https://monglebee-works.github.io/en/play/look-busy/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee-works.github.io/#org"}}]}</script>
+<meta name="twitter:image" content="https://monglebee.com/img/og/play-look-busy-en.png">
+<link rel="canonical" href="https://monglebee.com/en/play/look-busy/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The Look-Busy Screen", "description": "One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.", "url": "https://monglebee.com/en/play/look-busy/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <!--#header-->
@@ -426,7 +426,7 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
   }
   function drawCard() {
     const v = view(), line = todayLine(), name = nm(v.li);
-    return mgCard.draw(canvas, { key: ['stock', 'honey-cash-book', 'pencil-schedule'][v.li], inner: busyCard, en, title: T.title, kicker: T.ckick, value: line, sub: name, url: 'monglebee-works.github.io/en/play', date: dateText(),
+    return mgCard.draw(canvas, { key: ['stock', 'honey-cash-book', 'pencil-schedule'][v.li], inner: busyCard, en, title: T.title, kicker: T.ckick, value: line, sub: name, url: 'monglebee.com/en/play', date: dateText(),
       busy: { name, joke: T.joke, head: hd(v.li), rows: rowsText(v.li, v.vals) } });
   }
   $('#share').addEventListener('click', async () => {

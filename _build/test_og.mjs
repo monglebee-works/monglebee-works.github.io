@@ -12,7 +12,7 @@ const args = process.argv.slice(2); const pi = args.indexOf('--port'); const por
 const only = args;
 const tests = JSON.parse(fs.readFileSync(`${ROOT}/_src/test/tests.json`, 'utf8')).filter(t => t.live && (!only.length || only.includes(t.slug)));
 const results = JSON.parse(fs.readFileSync(`${ROOT}/_src/test/results.json`, 'utf8'));
-const SITE = 'monglebee-works.github.io';
+const SITE = fs.readFileSync(`${ROOT}/_build/siteurl.py`, 'utf8').match(/^SITE = "https:\/\/(.+)"/m)[1];
 const LABEL = { ko: { brand: '몽글비제작소', free: '무료 테스트 · 가입 없음' }, en: { brand: 'Monglebee Works', free: 'Free test · no sign-up' } };
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const COLORS = { pink: '#E290A6', honey: '#E6BD55', sky: '#A9D0DE', mint: '#63B0AA' };

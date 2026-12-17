@@ -1259,7 +1259,7 @@ Download (PDF, about 72 KB)
 When printing, choose actual size (100%), or the square sizes will change. A footer strip appears on every page.
 
 ## hankan.089
-https://monglebee-works.github.io/en/hankan/og-practice-en.png
+{{SITE}}/en/hankan/og-practice-en.png
 
 ## hankan/privacy.001
 Hankan Privacy Policy | Monglebee Works
@@ -1291,14 +1291,17 @@ Hankan Terms of Use
 ## hankan/terms.003
 Apps=/apps/, Hankan=/hankan/, Terms of Use
 
+## home.site
+Monglebee
+
 ## home.001
-Monglebee Works | Free fun tests, web toys, Mac & iPad apps
+Monglebee | Free fun tests, web toys, Mac & iPad apps
 
 ## home.002
 A Secret Letter Only AI Can Read
 
 ## home.003
-Write a name and a short letter, and it gets sealed into text only an AI can read. Send the envelope card and let them paste it into ChatGPT or Gemini.
+A free toy from Monglebee (<span lang="ko">몽글비</span>). Write a name and a short letter, and it gets sealed into text only an AI can read. Send the envelope card and let them paste it into ChatGPT or Gemini.
 
 ## home.004
 Seal a letter
@@ -1415,7 +1418,7 @@ Naver Blog
 Buy a coffee (KakaoPay)
 
 ## home.044
-Fun tests, translators and web toys, plus Mac and iPad apps: DiskOne, a free Mac disk speed test and SSD health checker, and Day on One Page, a day planner.
+Monglebee makes fun tests and web toys, plus Mac and iPad apps: DiskOne, a free Mac disk speed test and SSD health checker, and Day on One Page, a day planner.
 
 ## home.045
 The Secret Letter test result: a Korean note turned into a string of numbers only an AI can read
@@ -2302,7 +2305,7 @@ Effective: 2026-12-09
 6. <b>Changes:</b> If this policy changes, we will announce it on this page and in the app's update notes.
 
 ## sticker-maker/privacy.012
-7. <b>Contact:</b> Monglebee Works monglebeekorea@gmail.com · https://monglebee-works.github.io/sticker-maker/
+7. <b>Contact:</b> Monglebee Works monglebeekorea@gmail.com · {{SITE}}/sticker-maker/
 
 ## day-planner/privacy.004
 Effective: 2026-12-09 · Made by: Monglebee Works
@@ -2414,7 +2417,7 @@ Turn it back into plain words
 Letter to turn back
 
 ## test/ai-letter.og
-https://monglebee-works.github.io/en/test/ai-letter/og.png
+{{SITE}}/en/test/ai-letter/og.png
 
 ## test/ai-letter.title
 A Secret Letter Only AI Can Read · Monglebee Works
@@ -2539,7 +2542,7 @@ This is a game, not encryption. Anyone with the link can open it, and anyone who
 en
 
 ## test/wrong-keys.og
-https://monglebee-works.github.io/en/test/wrong-keys/og.png
+{{SITE}}/en/test/wrong-keys/og.png
 
 ## test/wrong-keys.title
 The Language-Key Slip-Up Letter · Monglebee Works
@@ -2728,7 +2731,7 @@ More tests and translators
 Monglebee Works home
 
 ## test/gungham.og
-https://monglebee-works.github.io/en/test/gungham/og.png
+{{SITE}}/en/test/gungham/og.png
 
 ## test/gungham.title
 Our Stationery Match · Monglebee Tests
@@ -2800,7 +2803,7 @@ List of tests and translators
 Try the first test
 
 ## test/human-or-ai.og
-https://monglebee-works.github.io/en/test/human-or-ai/og.png
+{{SITE}}/en/test/human-or-ai/og.png
 
 ## test/human-or-ai.title
 Human or AI: Who Wrote It? Guess 10 Texts | Monglebee Tests
@@ -2863,7 +2866,7 @@ Other tests
 See all tests
 
 ## test/stationery-type.og
-https://monglebee-works.github.io/en/test/stationery-type/og.png
+{{SITE}}/en/test/stationery-type/og.png
 
 ## test/stationery-type.title
 Which Stationery Item Am I? · Monglebee Tests
@@ -2893,7 +2896,7 @@ This is a light game, not a psychological test. Answers are calculated on this d
 Previous question
 
 ## test/pangyo.og
-https://monglebee-works.github.io/en/test/pangyo/og.png
+{{SITE}}/en/test/pangyo/og.png
 
 ## test/pangyo.title
 Pangyo-speak Translator · Monglebee Tests
@@ -2929,7 +2932,7 @@ Examples
 Translate to Pangyo-speak
 
 ## test/generation.og
-https://monglebee-works.github.io/en/test/generation/og.png
+{{SITE}}/en/test/generation/og.png
 
 ## test/generation.title
 Generation Translator · Three Chat Voices · Monglebee Tests
@@ -2965,7 +2968,7 @@ Examples
 Translate into three voices
 
 ## test/morning-card.og
-https://monglebee-works.github.io/en/test/morning-card/og.png
+{{SITE}}/en/test/morning-card/og.png
 
 ## test/morning-card.title
 Good Morning Card Maker · Monglebee Tests
@@ -2995,7 +2998,7 @@ Greeting
 Another greeting
 
 ## test/dog-type.og
-https://monglebee-works.github.io/en/test/dog-type/og.png
+{{SITE}}/en/test/dog-type/og.png
 
 ## test/dog-type.title
 5 Dog Personality Types Test · Monglebee Tests
@@ -3333,7 +3336,7 @@ https://support.apple.com/en-us/102888
 Opened and checked directly on 2026-12-10 (page published 2026-11-05). The 80% figure comes from Apple's tests under ideal conditions. Numbers we could not confirm are not included.
 
 ## diskone/battery-life.og
-https://monglebee-works.github.io/img/og/diskone-battery-life-en.png
+{{SITE}}/img/og/diskone-battery-life-en.png
 
 ## diskone.batlink
 <a href="/diskone/battery-life/">How many more years will your MacBook battery last? Try the battery life calculator</a>
@@ -3599,13 +3602,13 @@ Cycles
 Max capacity
 
 ## diskone/used-mac-checklist.pxurl
-monglebee-works.github.io/en/diskone/dead-pixel/
+{{HOST}}/en/diskone/dead-pixel/
 
 ## diskone/used-mac-checklist.baturl
-monglebee-works.github.io/en/diskone/battery-life/
+{{HOST}}/en/diskone/battery-life/
 
 ## diskone/used-mac-checklist.ssdurl
-monglebee-works.github.io/en/diskone/ssd-life/
+{{HOST}}/en/diskone/ssd-life/
 
 ## diskone/used-mac-checklist.pxlink
 Screen dead pixel test
@@ -3917,7 +3920,7 @@ Try writing one line with Hankan
 About Hankan
 
 ## diskone/used-ipad-checklist.hkurl
-monglebee-works.github.io/en/hankan/
+{{HOST}}/en/hankan/
 
 ## diskone/used-ipad-checklist.hknote
 Hankan is a Hangul handwriting app for iPad (iPadOS 17.0 or later). Available on the App Store.
@@ -3935,7 +3938,7 @@ I can see the purchase receipt or a record
 We agreed what to do if there is a problem, and wrote it down
 
 ## diskone/used-ipad-checklist.pxurl
-monglebee-works.github.io/en/diskone/dead-pixel/
+{{HOST}}/en/diskone/dead-pixel/
 
 ## diskone/used-ipad-checklist.pxlink
 Screen dead pixel test
@@ -4578,7 +4581,7 @@ When an external drive suddenly disappears on Mac
 For a step-by-step order, see <a href="/diskone/help/disk-not-showing/">When an external drive suddenly disappears on Mac</a>.
 
 ## test/gift-return.og
-https://monglebee-works.github.io/en/test/gift-return/og.png
+{{SITE}}/en/test/gift-return/og.png
 
 ## test/gift-return.title
 Is It Okay to Give Back Only What You Got? · Monglebee Tests
@@ -4611,7 +4614,7 @@ Previous question
 <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener">Blog</a>
 
 ## test/mouth-weight.og
-https://monglebee-works.github.io/en/test/mouth-weight/og.png
+{{SITE}}/en/test/mouth-weight/og.png
 
 ## test/mouth-weight.title
 How Heavy Is My Mouth? Test · Monglebee Tests
@@ -4822,7 +4825,7 @@ Explore Monglebee Village
 Monglebee Village in pixel art: a lake with a fountain island and four bridges, with bright houses and cherry trees along the path around it
 
 ## test/couple-trip.og
-https://monglebee-works.github.io/en/test/couple-trip/og.png
+{{SITE}}/en/test/couple-trip/og.png
 
 ## test/couple-trip.title
 Our First Trip Together: Do We Match? · Monglebee Tests
@@ -5221,7 +5224,7 @@ Changes
 If this notice changes, we will update the date on this page and describe the change.
 
 ## village/privacy.019
-<a href="https://monglebee-works.github.io/village/">Go to Monglebee Village</a>
+<a href="{{SITE}}/village/">Go to Monglebee Village</a>
 
 ## village/privacy.020
 What the visitor chat and guestbook in Monglebee Village store, and when it is deleted.
