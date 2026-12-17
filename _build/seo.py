@@ -87,6 +87,8 @@ def fix(rel, s, apps, live_tests):
     # canonical 은 쪽마다 제 주소 하나(놀이터 영어판은 한국어 쪽을 읽어 지으므로 겹치지 않게 늘 새로 단다)
     s = re.sub(r'<link rel="canonical"[^>]*>\n?', "", s)
     s = s.replace("</head>", f'<link rel="canonical" href="{url_of(rel)}">\n</head>', 1)
+    # 글자 종류 표시는 <head> 맨 앞에: 통계 코드 뒤면 첫 1024바이트를 넘는데, 새 자리는 응답에 charset 을 적지 않아 글자가 깨질 수 있다
+    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("<head>", '<head>\n<meta charset="utf-8">', 1)
     s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m[1])}</title>", s, count=1, flags=re.S)
     if 'name="robots" content="noindex' not in s:
         g = ld_for(rel, s, apps, live_tests)
@@ -118,5 +120,6 @@ if __name__ == "__main__":
     t = '<html><head><title>x</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?a"></head><body><main><section><img src="a"></section><img src="b"></main></body></html>'
     once = fix("play/coin/index.html", t.replace("</head>", '<meta property="og:title" content="동전 · 놀이터"><meta name="description" content="d"></head>'), [], set())
     assert 'loading="lazy"' not in fix("x", '<head></head><main><section></section><a class="logo" href="/"><img src="l"></a></main>', [], set())
+    assert fix("x", '<head>\n<script></script>\n<meta charset="utf-8">\n</head>', [], set()).startswith('<head>\n<meta charset="utf-8">\n<script>')
     assert once == fix("play/coin/index.html", once, [], set()) and once.count("mg-ld") == 1 and '<img loading="lazy" src="b"' in once and '<img src="a"' in once
     print("seo.py 스스로 확인 통과")

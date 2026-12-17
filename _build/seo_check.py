@@ -47,6 +47,7 @@ def main():
         noidx = 'name="robots" content="noindex' in s
         rows.append((rel, t or "", d or ""))
         P = lambda k: probs[k].append(rel)
+        if s.encode().find(b'charset="utf-8"') not in range(0, 1000): P("글자 종류 표시가 1024바이트 뒤")
         if not t: P("제목 없음")
         elif len(t) > 60: P("제목 60자 넘음")
         if not d: P("설명 없음")
