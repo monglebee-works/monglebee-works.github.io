@@ -283,15 +283,15 @@ for (const [엔진, 브] of 엔진들) for (const [w, h] of [[844, 390], [390, 8
   let r, 씨 = w; const 막수 = () => (씨 = (씨 * 16807) % 2147483647) / 2147483647; // 늘 같은 자리 차례
   for (let n = 0; n < 5; n++) {
     await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(800);
-    await page.evaluate(() => { window.__바닥 = (X, Y) => [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv); const 나 = 주민.살핌.나; [나.x, 나.y] = 주민.살핌.점[주민.살핌.집앞.vp]; pan(나.x, 나.y); window.__셈 = { 방: 0, 대화: 0, 집: 0, 임원: 0, 누름: 0, 틈: 0 }; let 앞, 있 = {}; new MutationObserver(() => { for (const [k, c] of [['방', 'inroom'], ['대화', 'talking']]) { const v = document.body.classList.contains(c); if (v && !있[k]) __셈[k]++; 있[k] = v; } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      addEventListener('pointerdown', (e) => { __셈.누름++; if (앞) __셈.틈 = Math.max(__셈.틈, e.timeStamp - 앞); 앞 = e.timeStamp; if (e.target.closest('.npc')) __셈.임원++; else if (e.target.closest('.plate') || e.target === cv && !S.zone && hit(e)) __셈.집++; }, true); });
+    await page.evaluate(() => { window.__바닥 = (X, Y) => [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]].every(([a, b]) => document.elementFromPoint(X + a, Y + b) === cv); const 나 = 주민.살핌.나; [나.x, 나.y] = 주민.살핌.점[주민.살핌.집앞.vp]; pan(나.x, 나.y); window.__셈 = { 방: 0, 대화: 0, 집: 0, 임원: 0, 첫임원: 0, 누름: 0, 틈: 0 }; let 앞, 있 = {}; new MutationObserver(() => { for (const [k, c] of [['방', 'inroom'], ['대화', 'talking']]) { const v = document.body.classList.contains(c); if (v && !있[k]) __셈[k]++; 있[k] = v; } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      addEventListener('pointerdown', (e) => { __셈.누름++; if (앞) __셈.틈 = Math.max(__셈.틈, e.timeStamp - 앞); 앞 = e.timeStamp; if (e.target.closest('.npc')) { __셈.임원++; if (__셈.누름 === 1) __셈.첫임원 = 1; } else if (e.target.closest('.plate') || e.target === cv && !S.zone && hit(e)) __셈.집++; }, true); });
     for (let i = 0; i < 60; i++) { // 판과 단추는 빼고 마을만. 자리 200개에서 한 번에 골라 누르는 사이가 안 벌어지게
       const t = await page.evaluate(([곳들, 첫, 집]) => { const 위 = (x, y) => document.elementFromPoint(x, y), 표 = (x, y) => !!위(x, y)?.closest('.plate:not(.lot)'), 집위 = (x, y) => 표(x, y) || 위(x, y) === cv && !!hit({ clientX: x, clientY: y });
         if (첫) return 곳들.find(([x, y]) => __바닥(x, y) && !집위(x, y)); return 집 && 곳들.find((p) => 집위(...p)) || 곳들.find(([x, y]) => 위(x, y) === cv || 표(x, y) || 위(x, y)?.closest('.npc')); }, [Array.from({ length: 200 }, () => [5 + 막수() * (w - 10), 5 + 막수() * (h - 10)]), !i, i % 3 === 1]);
       await page.touchscreen.tap(...t); await page.waitForTimeout(i % 2 ? 100 : 200); }
-    await page.waitForTimeout(1500); r = await page.evaluate(() => __셈); if (r.틈 < 650) break; // 컴퓨터가 늦어 사이가 벌어지면 다시
+    await page.waitForTimeout(1500); r = await page.evaluate(() => __셈); if (r.틈 < 650 && !r.첫임원) break; // 컴퓨터가 늦어 사이가 벌어졌거나, 맨 첫 누름 자리에 임원이 걸어와 있었으면(막 누르기가 아니라 말 걸기) 다시
   }
-  ok(dev, '아무 데나 60번 막 눌러도 방·대화 0번', r.틈 < 650 && r.누름 === 60 && r.집 > 0 && !r.방 && !r.대화 && !errs.length, `방 ${r.방} 대화 ${r.대화}, 집 위 ${r.집}번 임원 위 ${r.임원}번, 가장 긴 사이 ${Math.round(r.틈)}ms ${errs.join(' | ')}`);
+  ok(dev, '아무 데나 60번 막 눌러도 방·대화 0번', r.틈 < 650 && !r.첫임원 && r.누름 === 60 && r.집 > 0 && !r.방 && !r.대화 && !errs.length, `방 ${r.방} 대화 ${r.대화}, 집 위 ${r.집}번 임원 위 ${r.임원}번, 가장 긴 사이 ${Math.round(r.틈)}ms ${errs.join(' | ')}`);
   await ctx.close();
 }
 for (const [엔진, 브] of 엔진들) for (const [w, h] of [[390, 844], [320, 568]]) { // 우체통: 막 누르다 손가락이 닿아도 소식함이 안 열리고, 쉬었다 두 번 톡톡하면 열린 채 남고 새 창이 안 열림
@@ -302,9 +302,13 @@ for (const [엔진, 브] of 엔진들) for (const [w, h] of [[390, 844], [320, 5
   let a = await 자리(), 열 = 0;
   for (let k = 0; k < 6; k++) { for (let i = 0; i < 5; i++) { await page.touchscreen.tap(a[0] + (i % 2 ? 60 : -60), a[1] - 90 - i * 10); await page.waitForTimeout(140); } await page.touchscreen.tap(...a); await page.waitForTimeout(300); if (await 열림()) { 열++; await page.evaluate(() => { document.getElementById('news').hidden = true; document.body.classList.remove('news-open'); }); } await page.waitForTimeout(800); a = await 자리(); }
   ok(dev, '막 누르다 우체통 이름표에 닿아도 소식함 안 열림', 열 === 0, `열림 ${열}/6`);
-  await page.reload(); await page.waitForFunction(() => window.__ready); await page.waitForTimeout(1500); a = await 자리();
-  await page.touchscreen.tap(...a); await page.waitForTimeout(180); await page.touchscreen.tap(...a); await page.waitForTimeout(700);
-  ok(dev, '우체통 두 번 톡톡: 열린 채 남고 새 창 없음', await 열림() && ctx.pages().length === 1, `쪽 ${ctx.pages().length}`);
+  { const t = await page.evaluate(() => { const r = document.getElementById('hint').getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2]; }); for (let i = 0; i < 6; i++) { await page.touchscreen.tap(...t); await page.waitForTimeout(120); } await page.touchscreen.tap(...a); await page.waitForTimeout(300); ok(dev, '안내 글을 연달아 누르다 우체통에 닿아도 소식함 안 열림', !await 열림()); }
+  for (const 틈 of [180, 700]) { await page.reload(); await page.waitForFunction(() => window.__ready); await page.waitForTimeout(1500); a = await 자리();
+    await page.touchscreen.tap(...a); await page.waitForTimeout(틈); await page.touchscreen.tap(...a); await page.waitForTimeout(700);
+    ok(dev, `우체통 ${틈 / 1000}초 사이 두 번: 열린 채 남고 새 창 없음`, await 열림() && ctx.pages().length === 1, `쪽 ${ctx.pages().length}`); }
+  for (const 틈 of [200, 700]) { await page.reload(); await page.waitForFunction(() => window.__ready); await page.waitForTimeout(800);
+    const t = await page.evaluate(() => { const w = 주민.살핌.임원[0]; w.쉼 = 1e9; w.길 = []; pan(w.x, w.y); draw(performance.now()); const r = w.단추.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * 0.6]; });
+    await page.touchscreen.tap(...t); await page.waitForTimeout(틈); await page.touchscreen.tap(...t); await page.waitForTimeout(400); ok(dev, `임원 ${틈 / 1000}초 사이 두 번: 대화가 열린 채`, await page.evaluate(() => 주민.대화중() && document.getElementById('talk-q').hidden)); }
   ok(dev, '우체통 쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
 }
 await browser.close();
