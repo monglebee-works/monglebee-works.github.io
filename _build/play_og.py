@@ -13,7 +13,7 @@ cards = []
 for p in sorted(ROOT.glob("play/*/index.html")):
     slug = p.parent.name
     if not (ROOT / "img" / "px" / f"play-{slug}.svg").exists():
-        continue  # 도트 아이콘이 없는 쪽(카운트다운 길잡이 등)은 og 그림을 따로 만든다
+        continue  # 도트 아이콘이 없는 쪽은 og 그림을 따로 만든다
     ko_name = re.search(r"<title>(.*?) · ", p.read_text(encoding="utf-8")).group(1)
     icon = base64.b64encode((ROOT / "img" / "px" / f"play-{slug}.svg").read_bytes()).decode()
     for lang, name, works, play in (("ko", ko_name, "몽글비제작소", "놀이터"), ("en", en[f"toys.{slug}"], "Monglebee Works", "Playground")):

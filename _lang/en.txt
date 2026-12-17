@@ -4644,7 +4644,7 @@ Previous question
 Can’t say it out loud? Measure the sigh instead · Playground
 
 ## play.countdown
-<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Seoul New Year's Eve Countdown Guide</strong><span class="toy-say">Crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.</span></span>
+<span class="toy-icon"><img class="px" src="/img/px/play-countdown.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>Seoul New Year's Eve Countdown Guide</strong><span class="toy-say">Crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.</span></span>
 
 ## play.031
 <span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>30-Second Checklist Before You Sign a Studio Lease</strong><span class="toy-say">Tap through the fridge, under-sink cabinet, ground-floor shop and wall/floor, attach photos and compare rooms side by side. Photos stay on this device.</span></span>

@@ -4632,7 +4632,7 @@ https://monglebee-works.github.io/test/mouth-weight/og.png
 말 못 할 속은 한숨 측정기로 재 보기 · 놀이터
 
 ## play.countdown
-<span class="toy-icon"><img class="px" src="/img/px/play-resolution-expiry.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>12/31 서울 카운트다운 길잡이</strong><span class="toy-say">카운트다운 장소 6곳의 지금·1시간 뒤·2시간 뒤 혼잡도와 덜 붐비는 옆 장소, 막차 연장 안내를 한 화면에.</span></span>
+<span class="toy-icon"><img class="px" src="/img/px/play-countdown.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>12/31 서울 카운트다운 길잡이</strong><span class="toy-say">카운트다운 장소 6곳의 지금·1시간 뒤·2시간 뒤 혼잡도와 덜 붐비는 옆 장소, 막차 연장 안내를 한 화면에.</span></span>
 
 ## play.031
 <span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>원룸 도장 찍기 전 30초 점검표</strong><span class="toy-say">냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 누르고 사진을 붙여 방 여러 개를 나란히 비교해요. 사진은 이 기기 안에만 저장돼요.</span></span>
