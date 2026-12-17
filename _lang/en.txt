@@ -4076,6 +4076,21 @@ Where to look when “System Data” looks large in Mac storage, and the cleanup
 ## diskone/help/system-data.029
 Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, System Data
 
+## diskone/help.move
+Switching from the website version to the App Store version
+
+## diskone/help.move1
+Click the DiskOne icon in the menu bar and choose “Quit”. Then move “DiskOne” in your Applications folder to the Trash.
+
+## diskone/help.move2
+Click “Get on the App Store” above and install it from the App Store.
+
+## diskone/help.move3
+Open the App Store version and your test history and settings carry over. If it asks for access when you run a speed test, click “Allow”. If you used “Open at Login”, turn it on again in Settings.
+
+## diskone/help.move4
+Don't use an uninstaller app for this. It may delete your test history too.
+
 ## diskone/help.043
 Mac storage “System Data”
 
