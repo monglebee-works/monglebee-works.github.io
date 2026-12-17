@@ -5173,7 +5173,7 @@ These are short notes left in the village mailbox. Unlike chat messages, they st
 Internet address
 
 ## village/privacy.010
-We don’t store it. To stop flooding, we use it only while you are using the chat or guestbook, turned into a code that can’t be recognized. If we remove someone from the chat, we keep their code for 24 hours so they can’t come back in, and then delete it.
+We don’t store it. To stop flooding, we use it only while you are using the chat or guestbook and for up to 10 minutes after, turned into a code that can’t be recognized. If we remove someone from the chat, we keep their code for 24 hours so they can’t come back in, and then delete it.
 
 ## village/privacy.011
 Reports

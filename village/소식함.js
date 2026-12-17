@@ -13,6 +13,7 @@ window.소식함 = (() => {
     empty: 'No notes yet. Leave the first one', loading: 'Loading', fail: 'The guestbook didn’t load', again: 'Try again',
     sent: 'Your note is posted', mine: 'You', report: 'Report', reportOf: (s) => `Report the note from ${s}`, reported: 'Reported. The note is now hidden for everyone',
     night: (h) => `Notes can’t be posted at night. You can write again at ${h} in the morning`, closed: 'Notes can’t be posted right now', out: 'A moderator removed you, so you can’t join for a while', down: 'That didn’t go through. Try again in a moment',
+    help: ['If you are having a hard time, you can call ', ' in Korea at any hour. Other people cannot see this message.'], shut: 'Close',
     no: { word: 'That can’t be posted. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t posted', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be posted', long: 'That’s too long', fast: 'Please wait a little before the next one', same: 'You just posted that' },
   } : {
     title: '마을 소식함', close: '닫기', tabs: ['몽글비 소식', '방명록'], none: '아직 소식이 없어요', all: '소식 모두 보기',
@@ -20,6 +21,7 @@ window.소식함 = (() => {
     empty: '아직 남긴 글이 없어요. 첫 글을 남겨 보세요', loading: '불러오는 중이에요', fail: '방명록을 못 불러왔어요', again: '다시 불러오기',
     sent: '글을 남겼어요', mine: '나', report: '신고', reportOf: (s) => `${s} 글 신고`, reported: '신고한 글을 모두에게서 가렸어요',
     night: (h) => `밤에는 글을 남길 수 없어요. 아침 ${h}시부터 쓸 수 있어요`, closed: '지금은 글을 남길 수 없어요', out: '운영자가 내보내서 한동안 들어올 수 없어요', down: '보내지 못했어요. 잠시 뒤에 다시 해 주세요',
+    help: ['많이 힘들면 자살예방상담전화 ', '에 전화해 주세요. 24시간 받아요. 이 글은 다른 사람에게 보이지 않아요.'], shut: '닫기',
     no: { word: '이 말은 남길 수 없어요. 다르게 써 주세요', link: '링크나 번호는 쓸 수 없어요', contact: '주소나 다른 앱 이야기처럼 보여서 남기지 않았어요', meet: '나이나 사는 곳을 묻거나 만나자는 말, 사진이나 성적인 말은 남길 수 없어요', long: '글이 너무 길어요', fast: '조금 뒤에 다시 남겨 주세요', same: '방금 남긴 글과 같아요' },
   };
   const SHOW = 50; // 화면에 두는 방명록 글 수(서버 BOOK_SHOW 와 같게)
@@ -29,7 +31,7 @@ window.소식함 = (() => {
 
   let root = null, from = null, now = 0, busy = false;
   const tabs = [], panes = [], mine = new Set(); // mine: 이번에 내가 남긴 글(신고 단추를 달지 않음)
-  const h = el('h2', '', T.title), list = el('div', 'log'), rest = el('div', 'rest'), restText = el('p'), note = el('p', 'note'), form = el('form'), input = el('input'), send = el('button', 'main', T.send);
+  const h = el('h2', '', T.title), list = el('div', 'log'), rest = el('div', 'rest'), restText = el('p'), note = el('p', 'note'), help = el('div', 'help'), form = el('form'), input = el('input'), send = el('button', 'main', T.send);
   const again = btn('', T.again, () => load());
 
   // ───────── 몽글비 소식 ─────────
@@ -45,10 +47,10 @@ window.소식함 = (() => {
   // ───────── 방명록 ─────────
   function book() {
     const p = el('div', 'pane'), foot = el('footer'), row = el('div', 'row'), safe = el('p', 'safe', T.safe);
-    list.setAttribute('role', 'log'); list.setAttribute('aria-label', T.tabs[1]); list.tabIndex = 0; note.setAttribute('role', 'status'); restText.setAttribute('role', 'status'); safe.id = 'news-safe';
+    list.setAttribute('role', 'log'); list.setAttribute('aria-label', T.tabs[1]); list.tabIndex = 0; note.setAttribute('role', 'status'); help.setAttribute('role', 'alert'); restText.setAttribute('role', 'status'); safe.id = 'news-safe';
     const priv = el('a', '', T.priv); priv.href = en ? '/en/village/privacy.html' : '/village/privacy.html'; priv.target = '_blank'; priv.rel = 'noopener'; safe.append(' ', priv);
     input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.maxLength = 40; input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'news-safe'); send.type = 'submit';
-    row.append(input, send); form.append(row); rest.append(restText, again); foot.append(note, form, safe); p.append(list, rest, foot);
+    row.append(input, send); form.append(row); rest.append(restText, again); foot.append(note, form, safe); p.append(list, rest, help, foot);
     input.addEventListener('input', () => { note.textContent = ''; });
     form.addEventListener('submit', write);
     return p;
@@ -67,6 +69,8 @@ window.소식함 = (() => {
     try { const d = await call('/book'); if (n !== now) return; input.maxLength = d.maxLen; list.replaceChildren(...d.list.map(item)); lock(d.night !== null ? T.night(d.night) : d.closed ? T.closed : ''); tell(d.list.length ? '' : T.empty); list.scrollTop = 0; }
     catch { if (n === now) tell(T.fail, true); }
   }
+  // 힘들다는 글을 쓴 사람에게만 보이는 안내. 저절로 사라지지 않고 「닫기」를 눌러야 닫힌다
+  function care() { const p = el('p', '', T.help[0]), a = el('a', '', '109'), shut = btn('', T.shut, () => { help.replaceChildren(); input.focus(); }); a.href = 'tel:109'; p.append(a, T.help[1]); help.replaceChildren(p, shut); (input.offsetParent ? input : shut).focus(); } // 낮은 화면에서는 안내가 글 칸 자리를 씀
   async function write(e) {
     e.preventDefault(); const text = input.value; if (!text.trim() || busy) return;
     busy = true; send.disabled = true;
@@ -74,6 +78,7 @@ window.소식함 = (() => {
       const d = await call('/book', { text });
       if (d.ok) { mine.add(d.m.id); input.value = ''; list.prepend(item(d.m)); while (list.childElementCount > SHOW) list.lastChild.remove(); tell(''); list.scrollTop = 0; note.textContent = T.sent; }
       else if (['night', 'closed', 'out'].includes(d.no)) lock(d.no === 'night' ? T.night(d.to) : T[d.no]);
+      else if (d.no === 'help') { input.value = note.textContent = ''; care(); }
       else { note.textContent = T.no[d.no] || T.down; input.focus(); }
     } catch { note.textContent = T.down; }
     busy = false; send.disabled = input.disabled;

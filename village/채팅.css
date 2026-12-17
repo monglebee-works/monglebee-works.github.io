@@ -32,6 +32,12 @@
 #chat footer{padding:8px 16px 10px;border-top:1px solid var(--line)}
 #chat .note{padding-bottom:4px;font-size:14px;line-height:20px;word-break:keep-all}
 #chat .note:empty{display:none}
+/* 힘들다는 글을 쓴 사람에게만 보이는 안내: 글 목록이 줄어들어 자리를 내주고, 109는 누르기 쉽게 크게 */
+#chat .help{flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--card);border-top:1px solid var(--line);word-break:keep-all}
+#chat .help:empty{display:none}
+#chat .help a{position:relative;font-size:18px;color:inherit;text-underline-offset:3px}
+#chat .help a::after{content:"";position:absolute;inset:-11px -8px}
+#chat .log:has(~ .help:not(:empty)){min-height:0}
 #chat .me{padding-bottom:4px;font-size:13px;line-height:20px;color:var(--soft)}
 #chat .row{display:flex;gap:8px}
 #chat input{flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--card);border:1px solid #8a8a83;border-radius:var(--r);font:inherit;font-size:16px;color:inherit;caret-color:var(--ink)} /* 16px 아래면 아이폰이 화면을 확대함 */
@@ -48,3 +54,6 @@ body.inroom #chat,body.talking #chat{visibility:hidden} /* 방 안이거나 임�
 @media (max-height:480px){#chat-panel{top:var(--safe-t);bottom:auto;max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 36px);left:auto;width:min(clamp(300px,44vw,420px),calc(100vw - 24px))}}
 @media (max-height:480px) and (max-width:899px){body.chat-open #bar{right:calc(clamp(300px,44vw,420px) + 24px)}}
 @media (max-height:480px) and (min-width:900px){#chat-panel{top:84px;max-height:calc(100dvh - 84px - var(--safe-b) - 40px)}}
+/* 낮은 화면에서 109 안내가 떠 있는 동안: 글 목록이 자리를 내주고, 눕힌 화면은 글 칸도 닫을 때까지 비켜 안내가 잘리지 않게 */
+@media (max-height:600px){#chat :is(.log,.rest):has(~ .help:not(:empty)),#chat .help:not(:empty)~footer .me{display:none}}
+@media (max-height:480px){#chat .help:not(:empty)~footer{display:none}}

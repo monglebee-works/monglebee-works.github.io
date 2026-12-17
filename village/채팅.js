@@ -13,6 +13,7 @@
     full: 'The chat is full. You’ll get in when a spot opens', idle: 'Your spot went to someone else because you were quiet for a while', ip: 'Too many windows on your network are already in the chat',
     night: (h) => `The chat rests at night. It opens at ${h} in the morning`,
     link: 'Connecting', rest: 'The chat is taking a break', restSub: 'You can keep looking around the village', again: 'Reconnect', out: 'A moderator removed you, so you can’t join for a while',
+    help: ['If you are having a hard time, you can call ', ' in Korea at any hour. Other people cannot see this message.'], shut: 'Close',
     no: { word: 'That can’t be sent. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t sent', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be sent', long: 'That’s too long', fast: 'Please slow down a little', same: 'You just sent that' },
   } : {
     title: '방문자 채팅', fold: '접기', count: (n, m) => `지금 ${n}/${m}명`, me: (s) => `내 이름은 ${s}`, mine: '나',
@@ -21,18 +22,19 @@
     full: '가득 찼어요. 자리가 나면 들어가요', idle: '한동안 말이 없어서 자리를 넘겼어요', ip: '같은 인터넷에서 열린 창이 많아 더 들어올 수 없어요',
     night: (h) => `밤에는 쉬어요. 아침 ${h}시에 열려요`,
     link: '잇는 중이에요', rest: '지금은 쉬는 중이에요', restSub: '마을은 그대로 둘러볼 수 있어요', again: '다시 잇기', out: '운영자가 내보내서 한동안 들어올 수 없어요',
+    help: ['많이 힘들면 자살예방상담전화 ', '에 전화해 주세요. 24시간 받아요. 이 글은 다른 사람에게 보이지 않아요.'], shut: '닫기',
     no: { word: '이 말은 보낼 수 없어요. 다르게 써 주세요', link: '링크나 번호는 쓸 수 없어요', contact: '주소나 다른 앱 이야기처럼 보여서 보내지 않았어요', meet: '나이나 사는 곳을 묻거나 만나자는 말, 사진이나 성적인 말은 보낼 수 없어요', long: '글이 너무 길어요', fast: '조금 천천히 보내 주세요', same: '방금 보낸 글과 같아요' },
   };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const btn = (cls, text, f) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', f); return b; };
 
   // ───────── 칸 ─────────
-  const root = el('aside'), panel = el('section'), log = el('div', 'log'), note = el('p', 'note'), form = el('form'), input = el('input'), rest = el('div', 'rest'), foot = el('footer');
+  const root = el('aside'), panel = el('section'), log = el('div', 'log'), note = el('p', 'note'), help = el('div', 'help'), form = el('form'), input = el('input'), rest = el('div', 'rest'), foot = el('footer');
   const title = el('h2', '', T.title), count = el('p', 'count'), me = el('p', 'me'), quiet = el('p', 'quiet'), restText = el('p'), restSub = el('p', 'sub', T.restSub);
   root.id = 'chat'; root.lang = en ? 'en' : 'ko'; panel.id = 'chat-panel'; title.id = 'chat-h'; title.tabIndex = -1; panel.hidden = true; panel.setAttribute('aria-labelledby', 'chat-h');
   const openBtn = btn('open', T.title, () => show(true)), again = btn('', T.again, () => { tries = 0; link(); }); again.hidden = true;
   openBtn.setAttribute('aria-expanded', 'false'); openBtn.setAttribute('aria-controls', 'chat-panel');
-  log.setAttribute('role', 'log'); log.setAttribute('aria-label', T.title); log.tabIndex = 0; note.setAttribute('role', 'status'); restText.setAttribute('role', 'status');
+  log.setAttribute('role', 'log'); log.setAttribute('aria-label', T.title); log.tabIndex = 0; note.setAttribute('role', 'status'); help.setAttribute('role', 'alert'); restText.setAttribute('role', 'status');
   const safe = el('p', 'safe', T.safe); safe.id = 'chat-safe';
   const priv = el('a', '', T.priv); priv.href = en ? '/en/village/privacy.html' : '/village/privacy.html'; priv.target = '_blank'; priv.rel = 'noopener'; safe.append(' ', priv);
   input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'chat-safe');
@@ -40,7 +42,7 @@
   const head = el('header'); head.append(title, count, btn('', T.fold, () => show(false)));
   const row = el('div', 'row'); row.append(input, send); form.append(me, row);
   rest.append(restText, restSub, again);
-  foot.append(note, form, safe); panel.append(head, log, foot, rest); root.append(openBtn, panel);
+  foot.append(note, form, safe); panel.append(head, log, help, foot, rest); root.append(openBtn, panel);
 
   // ───────── 상태 ─────────
   const mine = new Set(); // 이번에 받은 내 표식들: 다시 이어져도 내 글로 보이게
@@ -65,6 +67,8 @@
     if (end || own) log.scrollTop = log.scrollHeight;
   }
   const unsend = () => { if (sent && !input.value) input.value = sent; sent = ''; }; // 못 간 글은 고쳐 쓰게 돌려줌
+  // 힘들다는 글을 쓴 사람에게만 보이는 안내. 저절로 사라지지 않고 「닫기」를 눌러야 닫힌다
+  function care() { const p = el('p', '', T.help[0]), a = el('a', '', '109'), shut = btn('', T.shut, () => { help.replaceChildren(); input.focus(); }); a.href = 'tel:109'; p.append(a, T.help[1]); help.replaceChildren(p, shut); (input.offsetParent ? input : shut).focus(); } // 낮은 화면에서는 안내가 글 칸 자리를 씀
   const find = (id) => log.querySelector(`[data-id="${Number(id)}"]`);
   const ON = {
     hello(m) {
@@ -75,7 +79,7 @@
     msg({ m }) { add(m); if (mine.has(m.uid)) { sent = ''; note.textContent = ''; } },
     del(m) { for (const id of m.ids) { const d = find(id); if (d?.contains(document.activeElement)) log.focus(); d?.remove(); } }, // 신고된 글은 모두에게서 바로 사라짐
     reported() { note.textContent = T.reported; },
-    no(m) { unsend(); note.textContent = T.no[m.why] || ''; input.focus(); },
+    no(m) { if (m.why === 'help') { sent = note.textContent = ''; return care(); } unsend(); note.textContent = T.no[m.why] || ''; input.focus(); },
   };
 
   // ───────── 잇기: 펼칠 때만 잇고, 끊기면 2·4·8·16·32·64초로 늦춰 여섯 번만 다시 해 본다.

@@ -47,6 +47,12 @@
 #news footer{padding:8px 16px 12px;border-top:1px solid var(--line)}
 #news .note{padding-bottom:4px;font-size:14px;line-height:20px;word-break:keep-all}
 #news .note:empty{display:none}
+/* 힘들다는 글을 쓴 사람에게만 보이는 안내: 글 목록이 줄어들어 자리를 내주고, 109는 누르기 쉽게 크게 */
+#news .help{flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--card);border-top:1px solid var(--line);word-break:keep-all}
+#news .help:empty{display:none}
+#news .help a{position:relative;font-size:18px;color:inherit;text-underline-offset:3px}
+#news .help a::after{content:"";position:absolute;inset:-11px -8px}
+#news .log:has(~ .help:not(:empty)){min-height:0}
 #news .row{display:flex;gap:8px}
 #news input{flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--card);border:1px solid #8a8a83;border-radius:var(--r);font:inherit;font-size:16px;color:inherit;caret-color:var(--ink)} /* 16px 아래면 아이폰이 화면을 확대함 */
 #news input::placeholder{color:#6b6b65;opacity:1}
@@ -62,3 +68,6 @@ body.news-open #chat{visibility:hidden} /* 소식함이 열린 동안 채팅 칸
 body.inroom #news,body.talking #news{visibility:hidden}
 @media (min-width:900px){#news{left:50%;right:auto;top:84px;width:440px;margin-left:-220px;max-height:min(560px,calc(100dvh - 200px))}}
 @media (max-height:480px){#news{top:var(--safe-t);left:auto;right:12px;width:min(clamp(300px,48vw,440px),calc(100vw - 24px));margin-left:0;max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 36px)}}
+/* 낮은 화면에서 109 안내가 떠 있는 동안: 글 목록이 자리를 내주고, 눕힌 화면은 글 칸도 닫을 때까지 비켜 안내가 잘리지 않게 */
+@media (max-height:600px){#news :is(.log,.rest):has(~ .help:not(:empty)),#news .help:not(:empty)~footer .me{display:none}}
+@media (max-height:480px){#news .help:not(:empty)~footer{display:none}}
