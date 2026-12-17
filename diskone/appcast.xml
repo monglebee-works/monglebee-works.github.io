@@ -4,13 +4,22 @@
     <title>DiskOne</title>
     <link>https://monglebee-works.github.io/diskone/appcast.xml</link>
     <item>
-      <title>1.0.4</title>
-      <pubDate>Fri, 11 Dec 2026 04:20:32 +0000</pubDate>
-      <sparkle:version>5</sparkle:version>
-      <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+      <title>1.0.5</title>
+      <pubDate>Thu, 17 Dec 2026 07:29:05 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>새 버전이 나오면 알려 주고 바로 설치해 줘요(자동 업데이트, 메뉴의 "업데이트 확인…"). 속도 측정 결과 아래에 광고 한 칸이 생겼어요.</li></ul><ul><li>DiskOne now offers new versions automatically (menu: "Check for Updates…"). A small ad slot appears below the speed test results.</li></ul>]]></description>
-      <enclosure url="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg" type="application/x-apple-diskimage" sparkle:edSignature="fQuBBmsC0NVgprJpIPlimkD8CvdIZa8TvQLNj+wSPl7S/iNbs6JrVnc0IGp+QBTFoyHc+/tv31igd7EDxKPvBA==" length="4675211"/>
+      <description xml:lang="en"><![CDATA[<ul><li>Fixed translation errors and minor bugs. Added a notice about the App Store version.</li></ul>]]></description>
+      <description xml:lang="ko"><![CDATA[<ul><li>번역 오류와 자잘한 버그를 고쳤어요. 앱스토어판 안내가 생겼어요.</li></ul>]]></description>
+      <description xml:lang="ja"><![CDATA[<ul><li>翻訳の誤りと細かな不具合を修正しました。App Store版のお知らせを追加しました。</li></ul>]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[<ul><li>修正了翻译错误和一些小问题。新增 App Store 版提示。</li></ul>]]></description>
+      <description xml:lang="zh-Hant"><![CDATA[<ul><li>修正了翻譯錯誤和一些小問題。新增 App Store 版提示。</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li>Übersetzungsfehler und kleinere Fehler behoben. Hinweis auf die App Store-Version hinzugefügt.</li></ul>]]></description>
+      <description xml:lang="fr"><![CDATA[<ul><li>Correction d’erreurs de traduction et de petits bugs. Ajout d’un avis sur la version App Store.</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li>Corregimos errores de traducción y pequeños fallos. Añadimos un aviso sobre la versión del App Store.</li></ul>]]></description>
+      <description xml:lang="it"><![CDATA[<ul><li>Corretti errori di traduzione e piccoli bug. Aggiunto un avviso sulla versione App Store.</li></ul>]]></description>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li>Corrigimos erros de tradução e pequenos bugs. Adicionamos um aviso sobre a versão da App Store.</li></ul>]]></description>
+      <enclosure url="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.5/DiskOne-1.0.5-update.dmg" type="application/x-apple-diskimage" sparkle:edSignature="sbXejUlP/JNquq4MH3SWYTEzU6GMQegDFulSdN/vUCcHPsmhggYSz0PVTQXtnm/g7Xi7Gu/m938sI5uGt2n8Dw==" length="4793719"/>
     </item>
   </channel>
 </rss>
