@@ -4095,7 +4095,7 @@ Don't use an uninstaller app for this. It may delete your test history too.
 The App Store version is currently 1.0, which came out before website version 1.0.5. If you’re not in a hurry, you can wait for the next App Store version before switching.
 
 ## diskone/help.move6
-All features in the App Store version are free until December 31. From January, some features need PRO, a one-time purchase.
+All features in the App Store version are free until December 31. From January 1, only basics such as the health rating and the quick and standard speed tests stay free. Life left, power-on time, the precise test, saving the diagnosis report and more need PRO, a one-time purchase.
 
 ## diskone/help.043
 Mac storage “System Data”
