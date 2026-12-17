@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from extract import Tree, mark, inside_skip, HANGUL  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MUST = ["https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.4/DiskOne-1.0.4.dmg",
+MUST = ["https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.5/DiskOne-1.0.5.dmg",
         "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com", "https://pf.kakao.com/_fnmxmX/chat",
         "https://buymeacoffee.com/monglebee", "https://qr.kakaopay.com/Ej9CKMJr5", "https://forms.gle/jWrK1m8yUphV5yp27",
         "mailto:monglebeekorea@gmail.com"]
