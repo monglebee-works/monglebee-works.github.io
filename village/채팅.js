@@ -2,13 +2,13 @@
 // 서버가 쉬거나 끊겨도 마을은 그대로 움직이고 이 칸만 「쉬는 중」으로 바뀐다. 글은 늘 글자로만 넣는다(textContent).
 (() => {
   'use strict';
-  const 주소 = '';
+  const 주소 = 'wss://village-chat.monglebeekorea.workers.dev/chat';
   if (!주소) return;
 
   const en = (new URLSearchParams(location.search).get('lang') || navigator.language || 'ko').slice(0, 2) !== 'ko';
   const T = en ? {
     title: 'Visitor chat', fold: 'Close', count: (n, m) => `${n} of ${m} here`, me: (s) => `You are ${s}`, mine: 'You',
-    safe: 'Don’t share your name, phone number or school', say: 'Say something', send: 'Send', report: 'Report', reported: 'Reported. The message is now hidden for everyone',
+    safe: 'Don’t share your name, phone number or school', priv: 'Privacy notice', say: 'Say something', send: 'Send', report: 'Report', reported: 'Reported. The message is now hidden for everyone',
     reportOf: (s) => `Report the message from ${s}`, quiet: (m) => `No messages yet. Messages show for ${m} minutes`,
     full: 'The chat is full. You’ll get in when a spot opens', idle: 'Your spot went to someone else because you were quiet for a while', ip: 'Too many windows on your network are already in the chat',
     night: (h) => `The chat rests at night. It opens at ${h} in the morning`,
@@ -16,7 +16,7 @@
     no: { word: 'That can’t be sent. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t sent', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be sent', long: 'That’s too long', fast: 'Please slow down a little', same: 'You just sent that' },
   } : {
     title: '방문자 채팅', fold: '접기', count: (n, m) => `지금 ${n}/${m}명`, me: (s) => `내 이름은 ${s}`, mine: '나',
-    safe: '이름·전화번호·학교는 쓰지 마세요', say: '한마디 남기기', send: '보내기', report: '신고', reported: '신고한 글을 모두에게서 가렸어요',
+    safe: '이름·전화번호·학교는 쓰지 마세요', priv: '개인정보 안내', say: '한마디 남기기', send: '보내기', report: '신고', reported: '신고한 글을 모두에게서 가렸어요',
     reportOf: (s) => `${s} 글 신고`, quiet: (m) => `아직 올라온 글이 없어요. 글은 ${m}분 동안 보여요`,
     full: '가득 찼어요. 자리가 나면 들어가요', idle: '한동안 말이 없어서 자리를 넘겼어요', ip: '같은 인터넷에서 열린 창이 많아 더 들어올 수 없어요',
     night: (h) => `밤에는 쉬어요. 아침 ${h}시에 열려요`,
@@ -34,6 +34,7 @@
   openBtn.setAttribute('aria-expanded', 'false'); openBtn.setAttribute('aria-controls', 'chat-panel');
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', T.title); log.tabIndex = 0; note.setAttribute('role', 'status'); restText.setAttribute('role', 'status');
   const safe = el('p', 'safe', T.safe); safe.id = 'chat-safe';
+  const priv = el('a', '', T.priv); priv.href = en ? '/en/village/privacy.html' : '/village/privacy.html'; priv.target = '_blank'; priv.rel = 'noopener'; safe.append(' ', priv);
   input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'chat-safe');
   const send = el('button', 'main', T.send); send.type = 'submit';
   const head = el('header'); head.append(title, count, btn('', T.fold, () => show(false)));

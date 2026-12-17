@@ -3,20 +3,20 @@
 // 방명록 글은 늘 글자로만 넣는다(textContent). 서버가 쉬거나 끊겨도 소식과 마을은 그대로다.
 window.소식함 = (() => {
   'use strict';
-  const 주소 = ''; // 방명록 서버(채팅과 같은 서버의 https 주소, 끝에 / 없이). 채팅.js 의 주소와 함께 채운다
+  const 주소 = 'https://village-chat.monglebeekorea.workers.dev'; // 방명록 서버(채팅과 같은 서버의 https 주소, 끝에 / 없이). 채팅.js 의 주소와 함께 채운다
   const 모두 = '/notice/'; // 소식 모두 보기
 
   const en = (new URLSearchParams(location.search).get('lang') || navigator.language || 'ko').slice(0, 2) !== 'ko';
   const T = en ? {
     title: 'Village mailbox', close: 'Close', tabs: ['Monglebee news', 'Guestbook'], none: 'No news yet', all: 'See all news',
-    say: 'Leave a note', send: 'Post', safe: 'Don’t share your name, phone number or school. Notes stay here for everyone to read',
+    say: 'Leave a note', send: 'Post', safe: 'Don’t share your name, phone number or school. Notes stay here for everyone to read', priv: 'Privacy notice',
     empty: 'No notes yet. Leave the first one', loading: 'Loading', fail: 'The guestbook didn’t load', again: 'Try again',
     sent: 'Your note is posted', mine: 'You', report: 'Report', reportOf: (s) => `Report the note from ${s}`, reported: 'Reported. The note is now hidden for everyone',
     night: (h) => `Notes can’t be posted at night. You can write again at ${h} in the morning`, closed: 'Notes can’t be posted right now', out: 'A moderator removed you, so you can’t join for a while', down: 'That didn’t go through. Try again in a moment',
     no: { word: 'That can’t be posted. Try other words', link: 'Links and numbers can’t be used here', contact: 'That looks like an address or another app, so it wasn’t posted', meet: 'Asking someone’s age or where they live, asking to meet, asking for photos and sexual talk can’t be posted', long: 'That’s too long', fast: 'Please wait a little before the next one', same: 'You just posted that' },
   } : {
     title: '마을 소식함', close: '닫기', tabs: ['몽글비 소식', '방명록'], none: '아직 소식이 없어요', all: '소식 모두 보기',
-    say: '방명록 남기기', send: '남기기', safe: '이름·전화번호·학교는 쓰지 마세요. 남긴 글은 모두에게 계속 보여요',
+    say: '방명록 남기기', send: '남기기', safe: '이름·전화번호·학교는 쓰지 마세요. 남긴 글은 모두에게 계속 보여요', priv: '개인정보 안내',
     empty: '아직 남긴 글이 없어요. 첫 글을 남겨 보세요', loading: '불러오는 중이에요', fail: '방명록을 못 불러왔어요', again: '다시 불러오기',
     sent: '글을 남겼어요', mine: '나', report: '신고', reportOf: (s) => `${s} 글 신고`, reported: '신고한 글을 모두에게서 가렸어요',
     night: (h) => `밤에는 글을 남길 수 없어요. 아침 ${h}시부터 쓸 수 있어요`, closed: '지금은 글을 남길 수 없어요', out: '운영자가 내보내서 한동안 들어올 수 없어요', down: '보내지 못했어요. 잠시 뒤에 다시 해 주세요',
@@ -46,6 +46,7 @@ window.소식함 = (() => {
   function book() {
     const p = el('div', 'pane'), foot = el('footer'), row = el('div', 'row'), safe = el('p', 'safe', T.safe);
     list.setAttribute('role', 'log'); list.setAttribute('aria-label', T.tabs[1]); list.tabIndex = 0; note.setAttribute('role', 'status'); restText.setAttribute('role', 'status'); safe.id = 'news-safe';
+    const priv = el('a', '', T.priv); priv.href = en ? '/en/village/privacy.html' : '/village/privacy.html'; priv.target = '_blank'; priv.rel = 'noopener'; safe.append(' ', priv);
     input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.maxLength = 40; input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'news-safe'); send.type = 'submit';
     row.append(input, send); form.append(row); rest.append(restText, again); foot.append(note, form, safe); p.append(list, rest, foot);
     input.addEventListener('input', () => { note.textContent = ''; });

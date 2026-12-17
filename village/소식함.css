@@ -52,6 +52,7 @@
 #news input::placeholder{color:#6b6b65;opacity:1}
 #news input:disabled{background:var(--bg);border-color:var(--line)}
 #news .safe{padding-top:8px;font-size:13px;line-height:20px;color:var(--soft);word-break:keep-all}
+#news .safe a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* 우체통 이름표: 누르는 자리를 아래 우체통 그림까지 넓힘 */
 .plate.box::after{inset:-9px -9px -52px}

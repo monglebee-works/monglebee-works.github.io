@@ -5145,3 +5145,65 @@ Terms of use for Malangbee, a free app of little toys
 ## malangbee/terms.003
 Apps=/apps/, Malangbee=/malangbee/, Terms of Use
 
+## village/privacy.001
+Village chat and guestbook privacy notice
+
+## village/privacy.002
+December 17, 2026
+
+## village/privacy.003
+In short
+
+## village/privacy.004
+There is no sign-up, and we don’t store your name or internet address. Other visitors can read what you write, so don’t share your name, phone number or school.
+
+## village/privacy.005
+Visitor chat
+
+## village/privacy.006
+You get a random nickname instead of a name. Messages are shown for 30 minutes and then deleted. The chat rests from 11 p.m. to 7 a.m. Korean time, and any messages left at that point are deleted.
+
+## village/privacy.007
+Guestbook
+
+## village/privacy.008
+These are short notes left in the village mailbox. Unlike chat messages, they stay for everyone to read until we delete them. We store only the random nickname, the note and when it was written, not who wrote it. From 11 p.m. to 7 a.m. Korean time you can read notes but not leave one.
+
+## village/privacy.009
+Internet address
+
+## village/privacy.010
+We don’t store it. To stop flooding, we use it only while you are using the chat or guestbook, turned into a code that can’t be recognized. If we remove someone from the chat, we keep their code for 24 hours so they can’t come back in, and then delete it.
+
+## village/privacy.011
+Reports
+
+## village/privacy.012
+A reported message is hidden right away and we review it. We don’t store who reported it.
+
+## village/privacy.013
+Server
+
+## village/privacy.014
+We use servers run by Cloudflare, a company outside Korea. Because their storage can be rolled back, there is a way to recover deleted messages for up to 30 days.
+
+## village/privacy.015
+If you want a note deleted
+
+## village/privacy.016
+To have a guestbook note you left deleted, tell us what it said and the date on <a href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a> or by email.
+
+## village/privacy.017
+Changes
+
+## village/privacy.018
+If this notice changes, we will update the date on this page and describe the change.
+
+## village/privacy.019
+<a href="https://monglebee-works.github.io/village/">Go to Monglebee Village</a>
+
+## village/privacy.020
+What the visitor chat and guestbook in Monglebee Village store, and when it is deleted.
+
+## village/privacy.021
+Playground=/play/, Village chat and guestbook privacy notice
