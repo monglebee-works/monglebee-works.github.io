@@ -4,6 +4,8 @@
   "name": "monglebee-site",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  // 자기 도메인. workers_dev 를 적어 두지 않으면 routes 가 생길 때 꺼진다
+  "routes": [{ "pattern": "monglebee.com", "custom_domain": true }],
   "preview_urls": false,
   "observability": { "enabled": false },
   "assets": {
