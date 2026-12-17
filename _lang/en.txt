@@ -4091,6 +4091,9 @@ Open the App Store version and your test history and settings carry over. If it 
 ## diskone/help.move4
 Don't use an uninstaller app for this. It may delete your test history too.
 
+## diskone/help.move5
+The App Store version is currently 1.0, which came out before website version 1.0.5. If you’re not in a hurry, you can wait for the next App Store version before switching.
+
 ## diskone/help.043
 Mac storage “System Data”
 
