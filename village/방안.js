@@ -63,12 +63,12 @@ window.방안 = (() => {
     if (k) { const s = Math.floor((k - 1) / 5); 놓기(위, a + 4 + Math.round(h2(s, a) * 3) - 1, b + 4 + Math.round(h2(a, s) * 3) - 1, 13 + k); }
   }
   function 사람(이름, i, w, 줄, 칸, dy = 0) { const [X, Y] = 점(w.a, w.b), x = Math.round(X), y = Math.round(Y); if (줄 < 4) { ctx.fillStyle = 'rgba(48,36,66,.26)'; ctx.beginPath(); ctx.ellipse(x - 2, y, 11, 4.5, 0, 0, 7); ctx.fill(); } 사람그림.그리기(ctx, 이름, i, 줄, 칸, x, y + dy); }
-  const 걷칸 = (w) => 1 + Math.floor(w.온 / (사람그림.보폭 / 6)) % 6, 줄번 = (w) => (w.뒤 ? 2 : 0) + (w.왼 ? 1 : 0);
+  const { 걷칸, 줄번, 일칸, 손님모습 } = 사람그림;
   function 일꾼그림(w, i, now) {
     const 앉 = 사람그림.앉은자리; let 칸 = 2;
-    if (w.때 === '앉음') { if (바쁨() && !still) { const t = now + i * 730; 칸 = t % 3400 < 2300 ? Math.floor(t / 190) % 2 : 2; } }
+    if (w.때 === '앉음') { if (바쁨() && !still) { const t = now + i * 730; 칸 = 일칸(t); } }
     else if (w.때 === '일어섬') 칸 = 3 + (now - w.t > 220 ? 1 : 0); else if (w.때 === '앉는중') 칸 = 4 - (now - w.t > 220 ? 1 : 0);
-    else { 사람('작업자', i, w, 줄번(w), w.때 === '놓기' ? 0 : 걷칸(w)); if (w.때 === '가기' && !w.뒤) { const [X, Y] = 점(w.a, w.b); ctx.fillStyle = '#5f6ab4'; ctx.fillRect(Math.round(X) - 5, Math.round(Y) - 16, 10, 8); ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(X) - 4, Math.round(Y) - 15, 8, 6); } return; }
+    else { 사람('작업자', i, w, 줄번(w), w.때 === '놓기' ? 0 : 걷칸(w.온, 작업걸음)); if (w.때 === '가기' && !w.뒤) { const [X, Y] = 점(w.a, w.b); ctx.fillStyle = '#5f6ab4'; ctx.fillRect(Math.round(X) - 5, Math.round(Y) - 16, 10, 8); ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(X) - 4, Math.round(Y) - 15, 8, 6); } return; }
     사람('작업자', i, { a: w.a + 앉[0], b: w.b + 앉[1] }, 4, 칸);
   }
   // 작업자 없는 방의 임원: 책상에서 도장을 찍거나(부사장) 장부를 넘김(경영관리). 지금 하는 일이 없으면 그대로 둠
@@ -121,9 +121,9 @@ window.방안 = (() => {
     const l = 놓을것().map(([n, a, b]) => { const [, , , , , , fa, fb] = 조각표[n], 건 = n === 'tray_ok' ? 값('ok') : n === 'tray_wait' ? 대기장수() : null; return { a0: a, b0: b, a1: a + fa, b1: b + fb, 그림: () => { if (n === 'tray_wait') 판놓기(판(30, 34, 'rgba(58,40,70,.16)', 'rgba(58,40,70,.16)'), a - 4, b + 2, 0); // 바닥에 굽지 않은 받침 그림자
       놓기(n, a, b); 책상일(n, a, b, now); if (건) 더미(a, b, 건, n === 'tray_ok' ? 'top_ok' : 'top_wait'); } }; });
     const 몸통 = (w, 그림) => l.push({ a0: w.a - 4, b0: w.b - 4, a1: w.a + 4, b1: w.b + 4, 그림 });
-    if (e) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? 4 + 숙임(now) : 숨)); }
+    if (e) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? -3 + 숙임(now) : 숨)); }
     일꾼.forEach((w, i) => 몸통(w, () => 일꾼그림(w, i, now)));
-    몸통(나, () => { const [x, y] = 점(나.a, 나.b); ctx.strokeStyle = '#ffc93c'; ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 13, 6, 0, 0, 7); ctx.stroke(); 사람('손님', 0, 나, 줄번(나), 나.걷 ? 걷칸(나) : 0); });
+    몸통(나, () => { const [x, y] = 점(나.a, 나.b); ctx.strokeStyle = '#ffc93c'; ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 13, 6, 0, 0, 7); ctx.stroke(); 사람('손님', 손님모습, 나, 줄번(나), 나.걷 ? 걷칸(나.온, 빠르기) : 0); });
     for (const p of 차례(l)) p.그림();
     ctx.setTransform(1, 0, 0, 1, 0, 0); 이름표자리();
   }
@@ -137,7 +137,7 @@ window.방안 = (() => {
     if (!R) return; 이름표.hidden = !다옴 || !바탕[바탕이름()]; 이름표.replaceChildren();
     const 달기 = (a, b, 글, 높, 건, cls) => { const t = el('span', cls, 글); if (건 !== null) t.append(el('b', '', `${건}건`)); t._at = [a, b, 높]; 이름표.append(t); };
     if (R.더미) { 달기(R.더미.ok[0] + 15, R.더미.ok[1] + 15, '결재한 것', 20 + Math.min(값('ok') ?? 0, 많아도), 값('ok'), 'tag'); if (대기장수() !== null) 달기(R.더미.wait[0] + 15, R.더미.wait[1] + 15, '대기 중', 20 + 대기장수(), null, 'tag wait'); }
-    if (EXEC[rid]) 달기(...R.임원, EXEC[rid].name, R.앉은임원 ? 48 : 56, null, 'tag who');
+    if (EXEC[rid]) 달기(...R.임원, EXEC[rid].name, 56, null, 'tag who');
   }
   function 이름표자리() { // 더미가 화면 가장자리에 걸리면 이름표는 잘리지 않게 안쪽으로
     const 곳 = [...이름표.children].map((t) => { const [a, b, h] = t._at, [x, y] = 점(a, b), 폭 = (t._w ||= t.offsetWidth), 반 = 폭 / 2 + 4, X = 원점[0] + x * 화면.z; return { t, 폭, 높: (t._h ||= t.offsetHeight), X: X > -10 && X < S.vw + 10 ? Math.min(Math.max(X, 반), S.vw - 반) : X, Y: ((Y) => (Y > 0 ? Math.max(Y, t._h + 4) : Y))(원점[1] + (y - h) * 화면.z) }; });

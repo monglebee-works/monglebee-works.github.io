@@ -1,11 +1,11 @@
-// 마을 길을 걷는 임원(누르면 미리 써 둔 글로 대화)과 서류를 나르는 작은 꿀벌. 그림·화면 값(S·P·EXEC·A …)은 game.js 것을 쓴다.
-// 임원·꿀벌 길은 배치.js 의 길을 잘게 나눈 점이고, 집·나무·소품에 닿는 점은 빼서 아예 못 지나간다(물은 다리로만 건너게 배치.js 길을 그려 둠).
+// 마을 길을 걷는 임원(누르면 미리 써 둔 글로 대화)과 동네 주민(구경만), 서류를 나르는 작은 꿀벌. 화면 값(S·P·EXEC …)은 game.js, 사람 그림은 사람그림.js 것을 쓴다.
+// 임원·주민·꿀벌 길은 배치.js 의 길을 잘게 나눈 점이고, 집·나무·소품에 닿는 점은 빼서 아예 못 지나간다(물은 다리로만 건너게 배치.js 길을 그려 둠).
 // 손님은 길 밖 풀밭도 걷는다: 지도를 8점 칸으로 나눠 물·집·나무 몸통·소품 칸만 막고(다리 위 길 칸은 열림), 너비 우선 찾기 뒤 곧게 펴서 감.
 'use strict';
 window.주민 = (() => {
-  const 사이 = 12, 걸음 = 32, 날갯짓 = 74, 동네 = 430, 내빠르기 = 120; // 길 점 간격, 임원·꿀벌 빠르기(지도 점/초), 임원이 집에서 벗어나는 거리, 손님 빠르기
+  const 사이 = 12, 걸음 = 32, 날갯짓 = 74, 동네 = 430, 주민동네 = 230, 내빠르기 = 120; // 길 점 간격, 임원·꿀벌 빠르기(지도 점/초), 임원이 집에서·주민이 처음 자리에서 벗어나는 거리, 손님 빠르기
   const 물음 = [['일', '무슨 일 하세요?'], ['지금', '지금 뭐 하세요?'], ['만든것', '만든 것 보여 주세요'], ['좋아', '뭘 좋아하세요?']];
-  const 점 = [], 이웃 = [], 임원 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 되돌림 = false, 연때 = 0, 창눌림 = null, 앞숫자 = null; // 되돌림: 한눈에 보다가 말을 걸었으면 대화가 끝난 뒤 다시 한눈에
+  const 점 = [], 이웃 = [], 임원 = [], 동네사람 = [], 벌 = [], 차례 = {}, 나 = { x: 0, y: 0, 길: [], 왼: false, 뒤: false, 온: 0, 걷: false, 집: null }, 눌린 = new Set(); let 집앞 = {}, 앞때 = 0, 말 = null, 되돌림 = false, 연때 = 0, 앞숫자 = null; // 되돌림: 한눈에 보다가 말을 걸었으면 대화가 끝난 뒤 다시 한눈에
   const 누구 = document.getElementById('who'), 창 = document.getElementById('talk');
 
   // ───────── 길 ─────────
@@ -82,14 +82,14 @@ window.주민 = (() => {
   const 아무 = (a) => a[Math.floor(Math.random() * a.length)];
 
   // ───────── 움직임 ─────────
-  function 나아감(w, 초, 빠르기) { // 길 점을 차례로 밟음. 다 오면 true
+  function 나아감(w, 초, 빠르기) { // 길 점을 차례로 밟음. 다 오면 true. 온: 걸어온 거리(발 그림을 고름)
     let 남 = 초 * 빠르기;
-    while (w.길.length && 남 > 0) { const q = w.길[0], [x, y] = 점[q] ?? q, d = Math.hypot(x - w.x, y - w.y); if (d <= 남) { w.x = x; w.y = y; w.길.shift(); if (점[q]) w.곳 = q; 남 -= d; } else { if (Math.abs(x - w.x) > 1) w.왼 = x < w.x; w.x += (x - w.x) / d * 남; w.y += (y - w.y) / d * 남; 남 = 0; } }
+    while (w.길.length && 남 > 0) { const q = w.길[0], [x, y] = 점[q] ?? q, d = Math.hypot(x - w.x, y - w.y); if (Math.abs(y - w.y) > d * 0.25) w.뒤 = y < w.y; /* 옆으로 갈 때는 앞뒤를 바꾸지 않음 */ w.온 += Math.min(d, 남); if (d <= 남) { w.x = x; w.y = y; w.길.shift(); if (점[q]) w.곳 = q; 남 -= d; } else { if (Math.abs(x - w.x) > 1) w.왼 = x < w.x; w.x += (x - w.x) / d * 남; w.y += (y - w.y) / d * 남; 남 = 0; } }
     return !w.길.length;
   }
   function 갈곳(w) { // 자기 집 둘레에서, 다른 임원이 있거나 갈 곳과 겹치지 않게
-    const 집 = 점[w.집], 다른 = 임원.filter((o) => o !== w).flatMap((o) => [[o.x, o.y], 점[o.길.at(-1) ?? o.곳]]);
-    const 되는 = 점.map((_, i) => i).filter((i) => 점[i][0] > 0 && 거리(점[i], 집) < 동네 && Math.hypot(점[i][0] - w.x, 점[i][1] - w.y) > 120 && 다른.every((p) => 거리(p, 점[i]) > 90));
+    const 집 = 점[w.집], 다른 = [...임원, ...동네사람].filter((o) => o !== w).flatMap((o) => [[o.x, o.y], 점[o.길.at(-1) ?? o.곳] ?? [o.x, o.y]]);
+    const 되는 = 점.map((_, i) => i).filter((i) => 점[i][0] > 0 && 거리(점[i], 집) < (w.동네 || 동네) && Math.hypot(점[i][0] - w.x, 점[i][1] - w.y) > 120 && 다른.every((p) => 거리(p, 점[i]) > 90));
     return 되는.length ? 가는길(w.곳, 아무(되는)).slice(1) : [];
   }
   function 움직임(now) {
@@ -100,6 +100,7 @@ window.주민 = (() => {
       if (!w.길.length) w.길 = 갈곳(w);
       w.걷 = w.길.length > 0; if (나아감(w, 초, 걸음)) { w.쉼 = 1.5 + Math.random() * 3; w.걷 = false; }
     }
+    for (const w of 동네사람) { if (w.앉음) continue; if (w.쉼 > 0) { w.쉼 -= 초; continue; } if (!w.길.length) w.길 = 갈곳(w); w.걷 = w.길.length > 0; if (나아감(w, 초, 걸음)) { w.쉼 = 1 + Math.random() * 3; w.걷 = false; } }
     for (const b of [...벌]) {
       if (b.쉼 > 0) { b.쉼 -= 초; continue; }
       if (!나아감(b, 초, b.급 ? 날갯짓 * 2.2 : 날갯짓)) continue;
@@ -114,7 +115,7 @@ window.주민 = (() => {
     let dx = 0, dy = 0; for (const k of 눌린) { dx += 쪽[k][0]; dy += 쪽[k][1]; }
     if (dx || dy) {
       const n = Math.hypot(dx, dy), x = 나.x + dx / n * 내빠르기 * 초, y = 나.y + dy / n * 내빠르기 * 초;
-      나.길 = []; 나.집 = null; if (dx) 나.왼 = dx < 0; 나.걷 = 갈수(x, y) && 갈수((나.x + x) / 2, (나.y + y) / 2); /* 화면이 늦으면 한 걸음이 칸보다 커져서 가운데도 봄 */ if (나.걷) { 나.x = x; 나.y = y; }
+      나.길 = []; 나.집 = null; if (dx) 나.왼 = dx < 0; if (dy) 나.뒤 = dy < 0; 나.걷 = 갈수(x, y) && 갈수((나.x + x) / 2, (나.y + y) / 2); /* 화면이 늦으면 한 걸음이 칸보다 커져서 가운데도 봄 */ if (나.걷) { 나.온 += 내빠르기 * 초; 나.x = x; 나.y = y; }
     } else {
       나.걷 = 나.길.length > 0; if (!나.걷) return;
       if (still) { [나.x, 나.y] = 나.길.at(-1); 나.길 = []; } else 나아감(나, 초, 내빠르기);
@@ -133,31 +134,30 @@ window.주민 = (() => {
   const 올림 = matchMedia('(hover: hover)').matches;
   function 숫자바뀜() { // live.js 를 다시 읽어 결재·반려 건수가 바뀐 집으로 꿀벌이 서류를 들고 감
     const 새 = Object.fromEntries(Object.keys(EXEC).map((r) => [r, plateText(r)]));
-    if (앞숫자 && !still) for (const r of Object.keys(새)) if (새[r] !== 앞숫자[r] && !벌.some((b) => b.급 && b.갈 === r)) { const s = 집앞[r === 'vp' ? 'post' : 'vp']; 벌.push({ x: 점[s][0], y: 점[s][1], 곳: s, 길: 나는길(s, r), 갈: r, 급: true, 쉼: 0, n: 벌.length }); }
+    if (앞숫자 && !still) for (const r of Object.keys(새)) if (새[r] !== 앞숫자[r] && !벌.some((b) => b.급 && b.갈 === r)) { const s = 집앞[r === 'vp' ? 'post' : 'vp']; 벌.push({ x: 점[s][0], y: 점[s][1], 곳: s, 길: 나는길(s, r), 갈: r, 급: true, 쉼: 0, n: 벌.length, 온: 0 }); }
     앞숫자 = 새;
   }
 
   // ───────── 그리기 ─────────
   // 사람과 벌은 마을이 작게 보여도 도트 하나가 화면 점 하나보다 작아지지 않게 그림(휴대폰 한눈에만 조금 작게)
   const 배 = () => (S.mini ? 0.62 : Math.max(1, S.Z)) / S.Z;
-  function 세움(n, x, y, 왼, 발 = 0) { // 발: 걸을 때 두 발을 번갈아 든 높이
-    const [sx, sy, w, h, ax, ay] = SP[n], k = 배(), px = S.Z * S.dpr, X = Math.round(x * px) / px, Y = Math.round(y * px) / px, f = 5, m = ax;
-    ctx.save(); ctx.translate(X, Y); ctx.scale(왼 ? -k : k, k); ctx.imageSmoothingEnabled = S.mini;
-    if (!발) ctx.drawImage(A, sx, sy, w, h, -ax, -ay, w, h);
-    else { const a = 발 > 0 ? 2 : 0, b = 2 - a, y = h - f - 1; ctx.drawImage(A, sx, sy + y, m, f + 1, -ax, -ay + y - a, m, f + 1); ctx.drawImage(A, sx + m, sy + y, w - m, f + 1, m - ax, -ay + y - b, w - m, f + 1); /* 몸통이 1점 올라간 자리까지 발 조각을 이어 틈이 없게 */ ctx.drawImage(A, sx, sy, w, h - f, -ax, -ay - 1, w, h - f); }
-    ctx.restore();
+  function 놓기(x, y, 그림) { // 발 자리를 화면 점에 맞추고 사람 크기로
+    const k = 배(), px = S.Z * S.dpr; ctx.save(); ctx.translate(Math.round(x * px) / px, Math.round(y * px) / px); ctx.scale(k, k); ctx.imageSmoothingEnabled = S.mini; 그림(); ctx.restore();
   }
-  // 꿀벌은 모든 것 위로 날지만 임원과 겹칠 때는 그 뒤로 지나가서 얼굴을 안 가림
-  const 벌높이 = (b, k) => 임원.reduce((z, w) => (Math.abs(b.x - w.x) < 40 * k && b.y - 30 * k > w.y - 78 * k && b.y - 56 * k < w.y ? Math.min(z, w.y - 0.5) : z), 9999);
+  // 꿀벌은 모든 것 위로 날지만 사람과 겹칠 때는 그 뒤로 지나가서 얼굴을 안 가림
+  const 벌높이 = (b, k) => [...임원, ...동네사람, 나].reduce((z, w) => (Math.abs(b.x - w.x) < 40 * k && b.y - 30 * k > w.y - 78 * k && b.y - 56 * k < w.y ? Math.min(z, w.y - 0.5) : z), 9999);
   function 등불(g) { // 밤 빛 지도에 가로등처럼 가장자리가 옅어지는 빛
-    const k = 배(), 빛 = (x, y, r) => { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,244,214,.95)'); c.addColorStop(0.45, 'rgba(255,240,200,.8)'); c.addColorStop(1, 'rgba(255,232,180,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); };
-    for (const w of 임원) 빛(w.x, w.y - 24 * k, 52 * k); for (const b of 벌) 빛(b.x, b.y - 42 * k, 28 * k);
+    const k = 배(), 빛 = (x, y, r) => { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,244,214,.9)'); c.addColorStop(0.45, 'rgba(255,240,200,.66)'); c.addColorStop(1, 'rgba(255,232,180,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    for (const w of [...임원, ...동네사람, 나]) 빛(w.x, w.y - 24 * k, 52 * k); for (const b of 벌) 빛(b.x, b.y - 42 * k, 28 * k);
   }
   function 목록(t) {
     const k = 배(), r = [];
-    임원.forEach((w, i) => r.push({ x: w.x, y: w.y, z: w.y, 넓: 13 * k, 그림: () => 세움('p_' + w.rid, w.x, w.y - (!w.걷 && Math.floor(t / 600 + i) % 4 === 0 ? 1 : 0), w.왼, w.걷 ? (Math.floor(t / 170 + i) % 2 ? 1 : -1) : 0) }));
-    벌.forEach((b) => r.push({ x: b.x, y: b.y, z: b.y, 넓: 7 * k, 그림: () => {} }, { x: b.x, y: b.y, z: 벌높이(b, k), 그림: () => 세움(b.n % 2 ? 'p_bee2' : 'p_bee1', b.x, b.y - 30 * k + Math.sin(t / 260 + b.n * 2) * 3 * k, b.왼) }));
-    r.push({ x: 나.x, y: 나.y, z: 나.y, 넓: 13 * k, 그림: () => 세움('p_guest', 나.x, 나.y, 나.왼, 나.걷 ? (Math.floor(t / 150) % 2 ? 1 : -1) : 0) });
+    const 사람 = (w, 이름, i, 줄, 칸, 숨 = 0) => r.push({ x: w.x, y: w.y, z: w.y, 그림자: () => 놓기(w.x, w.y, () => 사람그림.그림자(ctx, 이름, i, 줄, 칸)), 그림: () => 놓기(w.x, w.y, () => 사람그림.그리기(ctx, 이름, i, 줄, 칸, 0, -숨)) });
+    const 걷기 = (w, 이름, i, 빠르기, 앞) => 사람(w, 이름, i, 사람그림.줄번(w.걷 || !앞 ? w : { 왼: w.왼 }), w.걷 ? 사람그림.걷칸(w.온 / k, 빠르기 / k) : 0, 앞 && !w.걷 && Math.floor(t / 600 + i) % 4 === 0 ? 1 : 0); // 앞: 서 있을 때는 앞을 봄
+    임원.forEach((w, i) => 걷기(w, w.rid, i, 걸음, true));
+    동네사람.forEach((w, i) => { if (!w.앉음) return 걷기(w, '작업자', i, 걸음, true); const [a, b] = P.벤치앉기; r.push({ x: w.x, y: w.y, z: w.y + 0.5, 그림: () => 놓기(w.x, w.y, () => 사람그림.그리기(ctx, '작업자', i, 4, still ? 0 : 사람그림.일칸(t), a, b)) }); });
+    벌.forEach((b) => r.push({ x: b.x, y: b.y, z: b.y, 그림자: () => { ctx.fillStyle = 'rgba(58,118,128,.32)'; ctx.beginPath(); ctx.ellipse(b.x - 3, b.y - 2, 7 * k, 2.5 * k, 0, 0, 7); ctx.fill(); }, 그림: () => {} }, { x: b.x, y: b.y, z: 벌높이(b, k), 그림: () => 놓기(b.x, b.y - 22 * k + Math.sin(t / 260 + b.n * 2) * 3 * k, () => 사람그림.그리기(ctx, '꿀벌', 0, 사람그림.줄번(b), still ? 0 : Math.floor(t / 90 + b.n) % 4, 0, 0)) }));
+    걷기(나, '손님', 사람그림.손님모습, 내빠르기, false);
     return r;
   }
   function 자리(o) { // 임원 단추(이름표 + 누르는 자리)와 말풍선을 그림에 맞춰 옮김
@@ -171,7 +171,7 @@ window.주민 = (() => {
     창.classList.toggle('below', 밑); 창.style.transform = `translate(${Math.round(좌)}px,${Math.round(밑 ? Math.min(Y + 18, 아래 - H) : Math.max(위, Y - 키 - 12 - H))}px)`; 창.style.setProperty('--tail', `${Math.round(Math.min(Math.max(X - 좌, 24), W - 24))}px`);
   }
   function 자(w, o) { // 말풍선을 놓을 수 있는 범위(화면 점)
-    const X = o[0] + w.x * S.Z, 키 = Math.max(SP['p_' + w.rid][3] * Math.max(1, S.Z) + 24, w.단추.offsetHeight - 2), W = 창.offsetWidth, H = 창.offsetHeight, 좌 = Math.min(Math.max(X - W / 2, 12), S.vw - W - 12);
+    const X = o[0] + w.x * S.Z, 키 = Math.max(사람그림.키 * Math.max(1, S.Z) + 24, w.단추.offsetHeight - 2), W = 창.offsetWidth, H = 창.offsetHeight, 좌 = Math.min(Math.max(X - W / 2, 12), S.vw - W - 12);
     return { X, 키, W, H, 좌, 위: 좌 + W > S.box.left && 좌 < S.box.right ? S.box.bottom + 8 : 8, 아래: $('credit').getBoundingClientRect().top - 8 };
   }
   function 맞춤(처음) { // 말풍선과 임원이 함께 보이게 지도를 옮김. 위아래는 말을 걸 때 한 번만 정함
@@ -195,24 +195,26 @@ window.주민 = (() => {
     const w = 임원.find((o) => o.rid === rid), d = window.대화[rid], e = EXEC[rid], n = (차례[rid] = (차례[rid] ?? -1) + 1);
     말 = w; 되돌림 ||= 한눈에; w.잡음 = false; $('talk-h').textContent = `${e.name} · ${e.title}`; $('talk-q').hidden = true; $('talk-a').textContent = `${d.첫마디[n % d.첫마디.length]} ${d.소개}`; 길단추([]);
     나.집 = null; /* 집으로 걷던 중이면 문 앞에서 멈춤: 방에 들어가면서 막 연 대화가 닫히지 않게 */
-    창.hidden = false; 연때 = performance.now(); 창눌림 = null; document.body.classList.add('talking'); size(); 맞춤(true); $('talk-h').focus({ preventScroll: true });
+    창.hidden = false; 연때 = performance.now(); document.body.classList.add('talking'); size(); 맞춤(true); $('talk-h').focus({ preventScroll: true });
   }
   function 끝(돌아감 = true) { if (!말) return false; const w = 말; 말 = null; 창.hidden = true; document.body.classList.remove('talking'); if (되돌림) { 되돌림 = false; view(true); } else { size(); pan(...S.cam); } w.쉼 = 0.4; w.보냄 = true; if (돌아감) { draw(앞때); w.단추.focus({ preventScroll: true }); } return true; }
 
+  const 나무뒤 = ([x, y]) => P.놓기.some(([n, X, Y]) => /^(oak|cherry|fir)/.test(n) && Math.abs(x - X) < SP[n][2] / 2 - 10 && Y > y && Y - y < SP[n][3]); // 첫 화면에서 임원이 나무에 가려 서 있지 않게
   function 시작() {
     길놓기(); 땅놓기(); [나.x, 나.y] = 점[가까운(P.손님)]; // 손님은 처음 자리 곁 길 위에서 시작
     for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
-      const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).at(-1), w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 걷: false };
+      const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).findLast((i) => !나무뒤(점[i])) ?? 집, w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 뒤: false, 온: 0, 걷: false };
       b.type = 'button'; b.append(el('span', '', EXEC[rid].name)); b.setAttribute('aria-label', `${EXEC[rid].name}, ${EXEC[rid].title}. 누르면 말 걸기`);
       b.addEventListener('pointerdown', () => { w.잡음 = true; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { w.잡음 = false; }); // 누르는 동안 멈춰서 손끝에서 안 빠져나가게
       b.addEventListener('blur', () => { w.보냄 = false; }); 단추누름(b, null, () => 말걸기(rid)); /* 땅을 막 누르던 손가락 밑에 임원이 오면 대화 대신 그쪽으로 걸음. 자판(detail 0)은 늘 대화 */ 누구.append(b); 임원.push(w);
     }
-    const 집들 = Object.keys(집앞); for (let i = 0; i < 5; i++) { const a = 집들[i], z = 집들[(i + 3) % 집들.length], 길 = 가는길(집앞[a], 집앞[z]), 몇 = Math.floor(길.length * (0.25 + i * 0.12)), p = 점[길[몇]]; 벌.push({ x: p[0], y: p[1], 곳: 길[몇], 길: [...길.slice(몇 + 1), 문(z)], 갈: z, 쉼: 0, n: i }); }
+    { const [x, y] = P.앉은주민; 동네사람.push({ x, y, 길: [], 앉음: true }); } for (const p of P.걷는주민) { const s = 가까운(p); 동네사람.push({ 집: s, 곳: s, x: 점[s][0], y: 점[s][1], 동네: 주민동네, 길: [], 쉼: Math.random(), 왼: false, 뒤: false, 온: 0, 걷: false }); }
+    const 집들 = Object.keys(집앞); for (let i = 0; i < 5; i++) { const a = 집들[i], z = 집들[(i + 3) % 집들.length], 길 = 가는길(집앞[a], 집앞[z]), 몇 = Math.floor(길.length * (0.25 + i * 0.12)), p = 점[길[몇]]; 벌.push({ x: p[0], y: p[1], 곳: 길[몇], 길: [...길.slice(몇 + 1), 문(z)], 갈: z, 쉼: 0, n: i, 온: 0 }); }
     for (const [k, 글] of 물음) { const b = el('button', '', 글); b.type = 'button'; b.addEventListener('click', () => 답(k, 글)); $('talk-ask').append(b); }
-    창.addEventListener('pointerdown', (e) => { 창눌림 = e.timeStamp; }, true); // 이어 누르던 손가락이 막 열린 창의 단추에 닿지 않게(자판은 그대로). 창이 열리기 전에 닿은 손가락의 눌림도 창으로 들어오므로 그때는 눌림 때로 봄
-    창.addEventListener('click', (e) => { if (e.detail && (창눌림 ?? e.timeStamp) - 연때 < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+    창.addEventListener('click', (e) => { if (e.detail && 연누름(연때)) { e.preventDefault(); e.stopPropagation(); } }, true); // 이어 누르던 손가락이 막 열린 창의 단추에 닿지 않게(자판은 그대로)
     $('talk-x').addEventListener('click', () => 끝()); 숫자바뀜();
   }
+  const 연바로 = () => !!말 && 연누름(연때);
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게
-  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 대화중: () => !!말, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 벌, 나, 갈수, 집앞 } };
+  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 대화중: () => !!말, 연바로, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 동네사람, 벌, 나, 갈수, 집앞 } };
 })();

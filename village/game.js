@@ -1,4 +1,4 @@
-// 몽글비 마을 구경판(B 호수 마을): 땅(풀·길·물·광장)은 켤 때 점 단위로 그리고, 집·나무·사람은 조각 한 장에서 꺼내 세운다.
+// 몽글비 마을 구경판(B 호수 마을): 땅(풀·길·물·광장)은 켤 때 점 단위로 그리고, 집·나무는 조각 한 장에서 꺼내 세운다. 사람은 사람그림.js.
 // 집을 누르면 방 안 · 임원 오늘 결재·반려 건수와 지금 하는 일(정해진 말) · 문의(카카오톡 채널). 임원을 누르면 미리 써 둔 글로 대화(주민.js·대화.js). 서버·명령은 없음.
 // 주소 값(캡처용): 때=밤 · 보기=한눈에 · 방=vp 등 · 이름표=0(가림) · 멈춤=1
 'use strict';
@@ -140,11 +140,11 @@ function draw(now) {
   live.push(...주민.목록(t));
   for (const [x, y] of P.연기 || []) live.push({ n: 'smoke', x: x + (Math.floor(t / 500) % 3), y: y - (Math.floor(t / 350) % 4), z: 9998 });
   const all = [...OBJ, ...live].sort((a, b) => a.z - b.z);
-  ctx.fillStyle = 'rgba(58,118,128,.32)'; for (const p of live) if (p.z < 9000) { ctx.beginPath(); ctx.ellipse(p.x - 3, p.z - 2, p.넓, p.넓 * 0.36, 0, 0, 7); ctx.fill(); }
+  for (const p of live) p.그림자?.();
   for (const p of all) p.그림 ? p.그림() : sprite(ctx, p.n, p.x, p.y, p.f);
   if (S.night) { // 밤: 온 마을을 짙은 밤색으로 곱하고, 창문·가로등 빛과 반딧불이만 다시 밝힘
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; const x0 = Math.round(o[0] * S.dpr), y0 = Math.round(o[1] * S.dpr), x1 = Math.round((o[0] + MW * S.Z) * S.dpr), y1 = Math.round((o[1] + MH * S.Z) * S.dpr); const N = (S.nightC ||= cnv(1, 1)), q = N.getContext('2d'); if (N.width !== cv.width || N.height !== cv.height) { N.width = cv.width; N.height = cv.height; }
-    q.setTransform(1, 0, 0, 1, 0, 0); q.imageSmoothingEnabled = false; q.fillStyle = P.밤색; q.fillRect(0, 0, N.width, N.height); q.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); q.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); 주민.등불(q); // 걷는 임원과 꿀벌은 저마다 작은 등불을 든 것처럼 둘레 밤색을 옅게
+    q.setTransform(1, 0, 0, 1, 0, 0); q.imageSmoothingEnabled = false; q.fillStyle = P.밤색; q.fillRect(0, 0, N.width, N.height); q.drawImage(lightC.h, x0, y0, x1 - x0, y1 - y0); q.setTransform(k, 0, 0, k, o[0] * S.dpr, o[1] * S.dpr); 주민.등불(q); // 사람과 꿀벌은 저마다 작은 등불을 든 것처럼 둘레 밤색을 옅게(두 모습이 똑같이)
     ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(N, 0, 0); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(lightC.c, 0, 0); // 빛 지도 가장자리가 번져 지도 끝에 밝은 줄이 생기지 않게
     ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const x = h2(i, 71) * MW, y = h2(i, 72) * MH, on = Math.sin(t / 700 + i * 1.7); if (on > 0 || still) { ctx.fillStyle = 'rgba(230,255,140,.8)'; ctx.fillRect(Math.round(x + Math.sin(t / 2100 + i) * 9), Math.round(y), 2, 2); } } // 반딧불이
     ctx.globalCompositeOperation = 'source-over';
@@ -169,7 +169,7 @@ setInterval(reloadLive, 180_000);
 const made = {};
 for (const [rid, d] of Object.entries(P.방)) { const b = el('button', 'plate', V.b[rid].name); b.type = 'button'; b.append(el('small')); 단추누름(b, rid, () => 주민.집가기(rid)); $('hot').append(b); made[rid] = [b, d]; }
 for (const [name, x, y] of P.빈땅) { const b = el('span', 'plate lot', `${name} 자리`); b.append(el('small', '', '짓는 중인 빈 땅')); $('hot').append(b); made[name] = [b, { 이름표: [x, y] }]; } // 계열사가 들어설 빈 땅: 덜 된 집이 아니라 공사 팻말
-if (window.소식함) { const b = el('button', 'plate box', window.소식함.이름); b.type = 'button'; 단추누름(b, null, () => window.소식함.열기(b)); $('hot').append(b); made.소식함 = [b, { 이름표: [430, 1037], 누름: [415, 1037, 445, 1076] }]; } // 우체국 옆 우체통(소식함.js)
+if (window.소식함) { const b = el('button', 'plate box', window.소식함.이름); b.type = 'button'; 단추누름(b, null, () => { 소식연때 = performance.now(); window.소식함.열기(b); }); $('hot').append(b); made.소식함 = [b, { 이름표: [430, 1037], 누름: [415, 1037, 445, 1076] }]; } // 우체국 옆 우체통(소식함.js)
 function plateNums() { for (const [rid, [b]] of Object.entries(made)) if (P.방[rid]) { const s = b.lastChild, v = plateText(rid); if (s.textContent !== v) { s.textContent = v; b._w = b._h = 0; } b.setAttribute('aria-label', `${V.b[rid].name}${v ? ', 오늘 ' + v : ''}. 누르면 집 안으로`); } }
 plateNums();
 function plates(o) {
@@ -237,7 +237,18 @@ const 걷자 = (x, y, 때) => { if (S.zone) return 방안.누름(x, y); 적음(�
 const 막눌림 = (때) => 때 - 땅때 < 700; // 앞 누름에서 0.7초 안이면 막 누르는 중
 const 집으로 = (집, 때, x, y) => { 적음(때, { 집, x, y }); 주민.집가기(집); };
 // 누름이 무엇인지는 손가락이 닿은 순간 정함(빨리 이어 누르면 다음 누름이 앞 누름의 click 보다 먼저 올 수 있음). 막 누르다 눌린 집은 땅으로 보되, 앞에 정한 집을 또 누르거나 같은 자리(24점 안)를 톡톡 누르면 그 집: 첫 누름에 화면이 움직여 밑에 딴것이 와도 들어가게
-const 정함 = (e, 집) => { const 막 = 막눌림(e.timeStamp); return { 막, 집: !막 ? 집 : 갈집 && (갈집.집 === 집 || Math.hypot(e.clientX - 갈집.x, e.clientY - 갈집.y) < 24) ? 갈집.집 : null }; };
+const 정함 = (e, 집) => {
+  if (갈집 && e.timeStamp - 땅때 < 톡톡 && Math.hypot(e.clientX - 갈집.x, e.clientY - 갈집.y) < 24) return { 막: true, 집: 갈집.집 }; // 천천히 두 번 톡톡도 그 집
+  const 막 = 막눌림(e.timeStamp); return { 막, 집: !막 ? 집 : 갈집?.집 === 집 ? 집 : null };
+};
+// 막 열린 창(대화·소식함)에 닿은 이어 누름인지: 열리고 0.5초 안이거나, 창을 연 그 자리를 또 톡톡 누른 것. 자판은 여기로 안 옴
+const 톡톡 = 900; let 앞누름 = null, 이누름 = null; // 톡톡: 같은 자리를 두 번 누른 것으로 보는 사이(밀리초). 마지막 두 누름의 때와 화면 자리
+const 연누름 = (연때) => !!이누름 && (이누름.때 - 연때 < 500 || (!!앞누름 && 앞누름.때 <= 연때 && 이누름.때 - 앞누름.때 < 톡톡 && Math.hypot(이누름.x - 앞누름.x, 이누름.y - 앞누름.y) < 24));
+addEventListener('pointerdown', (e) => { 앞누름 = 이누름; 이누름 = { 때: e.timeStamp, x: e.clientX, y: e.clientY }; }, true);
+let 소식연때 = -1e9; // 우체통을 톡톡 누른 두 번째가 막 열린 소식 줄에 닿아 새 창이 열리지 않게
+addEventListener('click', (e) => { if (e.detail && e.target.closest?.('#news') && 연누름(소식연때)) { e.preventDefault(); e.stopPropagation(); } }, true);
+// 땅이나 안내 글처럼 단추가 아닌 곳은 닿기만 해도 막 누르는 중으로 침(떼는 신호가 안 와도, 안내 상자를 연달아 누르다 우체통·임원에 닿아도 안 열리게). 누른 자리 처리 뒤에 적음
+addEventListener('pointerdown', (e) => { if (!S.zone && !e.target.closest?.('button,a,#talk,#news')) { 땅때 = Math.max(땅때, e.timeStamp); if (e.target !== cv) 갈집 = null; } });
 function 단추누름(b, 집, 할일) { // 이름표는 그 집, 임원은 null. 할일: 쉬었다 누르거나 자판으로 골랐을 때
   let 눌 = null;
   b.addEventListener('pointerdown', (e) => {
@@ -248,7 +259,7 @@ function 단추누름(b, 집, 할일) { // 이름표는 그 집, 임원은 null.
   b.addEventListener('click', (e) => {
     const 앞 = 눌; 눌 = null; if (!e.detail) return 할일();
     if (!앞) { if (!막눌림(e.timeStamp)) 할일(); return; } // 그림판에서 시작해 이미 처리된 누름의 click 이 곁의 단추로 온 것은 버림
-    if (앞.집) 집으로(앞.집, e.timeStamp, e.clientX, e.clientY); else if (앞.막) 걷자(e.clientX, e.clientY, e.timeStamp); else 할일();
+    if (앞.집) 집으로(앞.집, e.timeStamp, e.clientX, e.clientY); else if (앞.막) 걷자(e.clientX, e.clientY, e.timeStamp); else if (!주민.연바로()) 할일(); // 임원을 톡톡 누른 두 번째가 다시 그 임원에 닿으면 버림
   });
 }
 const 두손 = () => { const [a, b] = [...손.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; };
@@ -258,7 +269,7 @@ function 누르는동안(now) { // draw 가 매 프레임 부름
   if (누른.집) { if (!누른.감) { 누른.감 = true; 집으로(누른.집, now, 누른.x0, 누른.y0); } return; } // 집을 누른 채면 그 집으로
   if (now - 누른.앞 < 100) return; 누른.앞 = now; 누른.감 = true; 걷자(누른.x, 누른.y, now);
 }
-const 그림판누름 = (e) => { if (e.button || !e.isPrimary) return; cv.setPointerCapture(e.pointerId); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: S.zone ? null : 정함(e, hit(e)).집 }; };
+const 그림판누름 = (e) => { if (e.button || !e.isPrimary || 주민.연바로()) return; /* 임원을 톡톡 누른 두 번째가 땅에 닿아 막 연 대화를 닫지 않게 */ cv.setPointerCapture(e.pointerId); 누른 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, 때: performance.now(), 앞: -1e9, 감: false, 집: S.zone ? null : 정함(e, hit(e)).집 }; };
 cv.addEventListener('pointerdown', 그림판누름);
 addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; if (e.isPrimary) 손.clear(); 손.set(e.pointerId, [e.clientX, e.clientY]); if (손.size > 1 && !커져있음()) { 누른 = null; 벌림 = 두손(); } });
 addEventListener('pointermove', (e) => {
@@ -293,7 +304,7 @@ if (matchMedia('(hover: hover) and (min-width: 700px)').matches) $('room-hint').
 
 // ───────── 시작 ─────────
 (async () => {
-  [A, AL] = await Promise.all([img('img/조각.png'), img('img/조각-빛.png'), document.fonts.ready]);
+  [A, AL] = await Promise.all([img('img/조각.png'), img('img/조각-빛.png'), 사람그림.부르기(img), document.fonts.ready]);
   makeGround(); shadows(); lights(); 주민.시작(); tint(); view(S.over); if (Q.get('방') && P.방[Q.get('방')]) enter(Q.get('방'));
   const f = (n) => { draw(n); requestAnimationFrame(f); }; f(0); window.__ready = true; 방안.준비().catch(() => {}); // 방 그림은 마을이 뜬 뒤에 미리 부름
 })().catch(() => { $('hint').textContent = '마을 그림을 못 불러왔어요. 새로 고침해 주세요'; $('acts').hidden = true; });
