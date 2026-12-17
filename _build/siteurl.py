@@ -6,5 +6,9 @@ HOST = SITE.split("//")[1]
 OLD_HOST = "monglebee-works.github.io"   # 예전 주소. 남아 있으면 seo_check.py 가 알린다(저장소·내려받기 주소는 괜찮음)
 
 
+# 옛 주소로 들어온 손님을 같은 쪽의 새 주소로 보낸다(깃허브 페이지는 서버 넘기기를 못 해서 쪽마다 한 줄). 모든 쪽 <head> 맨 앞.
+MOVE = f'<script>if(location.hostname==="{OLD_HOST}")location.replace("{SITE}"+location.pathname+location.search+location.hash)</script>'
+
+
 def put(s):
     return s.replace("{{SITE}}", SITE).replace("{{HOST}}", HOST)

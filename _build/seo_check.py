@@ -1,7 +1,7 @@
 """검색 점검: 지어진 쪽(.html) 모두의 제목·설명·og·canonical·hreflang·구조화 데이터·noindex·사이트맵을 본다.  사용: python3 _build/seo_check.py [--list]
 문제 수를 출력하고, 문제가 있으면 끝 코드 1. --list 는 쪽마다 제목·설명을 탭으로 찍는다(전후 표 만들 때)."""
 import collections, html, json, pathlib, re, sys
-from siteurl import OLD_HOST, SITE
+from siteurl import MOVE, OLD_HOST, SITE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"404.html", "googlec4a351fd4dddfdac.html", "naver0773375c2d786dfac104ff315a969f24.html"}
@@ -30,7 +30,7 @@ def old_host():
         rel = p.relative_to(ROOT).as_posix()
         if p.suffix not in (".html", ".js", ".json", ".xml", ".txt", ".css", ".svg") or any(x.startswith((".", "_")) for x in p.relative_to(ROOT).parts) or rel == "diskone/appcast.xml":
             continue
-        if OLD_HOST in p.read_text(encoding="utf-8", errors="replace").replace("github.com/monglebee-works/" + OLD_HOST, ""):
+        if OLD_HOST in p.read_text(encoding="utf-8", errors="replace").replace("github.com/monglebee-works/" + OLD_HOST, "").replace(MOVE, ""):
             yield rel
 
 
