@@ -24,8 +24,8 @@ def _sample(p, lang, full=True):
             f'<div class="paper" lang="ko"><p class="s-title">{E(m["title"])}</p>{body}</div></figure>')
 
 
-def _btn(p, d):
-    return f'<a class="btn" href="{E(p["url"])}" target="_blank" rel="noopener">{d["shop.024"]}<span class="visually-hidden"> ({d["shop.028"]})</span></a>'
+def _btn(p, d, cls="btn"):
+    return f'<a class="{cls}" href="{E(p["url"])}" target="_blank" rel="noopener">{d["shop.024"]}<span class="visually-hidden"> ({d["shop.028"]})</span></a>'
 
 
 def grid(products, lang, d):
@@ -51,4 +51,4 @@ def mini(products, lang, d):
             f'<h3 id="shop-title">{E(pick(p["name"], lang))}</h3>'
             f'<p class="what">{E(pick(p["short"], lang))}</p>'
             f'<p class="price">{E(pick(p["price"], lang))}</p>'
-            f'<a class="btn paper" href="/shop/">{d["home.038"]}</a></aside>')
+            f'{_btn(p, d, "btn paper")}<p class="note">{d["shop.025"]}</p></aside>')
