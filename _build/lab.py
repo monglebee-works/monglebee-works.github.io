@@ -17,6 +17,9 @@ esc = html.escape
 
 LAUNCH = True   # 런칭 판: 미리보기 값 없이 만든다
 LOOK = "a"      # 시안 고르기: "a" 또는 "b"
+# 쪽마다 「쓴 글과 고른 파일은 기기 밖으로 안 나감」을 바닥에 쓸지. 서버로 보내는 도구를 더하면 그 쪽은 False 로 둔다(값이 없으면 False).
+LOCAL_ONLY = {"": True, "setting": True, "count": True, "resize": True, "pdf": True}
+LOCAL_LINE = "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요."
 
 
 def on():
@@ -107,8 +110,9 @@ def build(frame, lang_menu, ko):
         s = HEAD.format(look=LOOK, site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
                         desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip())
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        # 랩에는 광고를 붙이지 않는다: 바닥글의 광고 줄을 빼고 통계 문장을 바꾼다(공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」은 쓰지 않는다)
-        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요. 광고는 붙이지 않아요.")
+        # 바닥글: 친구 광고 줄은 지금 빼 둔다(광고 자리는 나중에 정함). 통계 문장 자리에는 기기 안에서만 도는 쪽(LOCAL_ONLY)에만 「기기 밖으로 안 나감」을 쓴다.
+        # 공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」·「광고 없음」은 쓰지 않는다.
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], LOCAL_LINE if LOCAL_ONLY.get(p["slug"], False) else "")
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
