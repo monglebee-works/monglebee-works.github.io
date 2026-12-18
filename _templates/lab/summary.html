@@ -1,0 +1,56 @@
+<header class="lab-head">
+<h1>요약</h1>
+<p class="lab-lead">뉴스 기사, 회의록, 긴 글을 붙여 넣으면 세 줄이나 한 문단으로 추려 드려요. 핵심 낱말만 뽑을 수도 있고, 추리는 일은 이 기기 안에서 해요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">요약할 글</h2>
+<label class="lab-label" for="txt">글 넣기(한국어, 2만 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr" placeholder="여기에 기사나 회의록을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<fieldset class="lab-q">
+<legend>길이 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="len" value="three" checked><span>세 줄</span></label>
+<label><input type="radio" name="len" value="para"><span>한 문단</span></label>
+<label><input type="radio" name="len" value="words"><span>핵심 낱말</span></label>
+</div>
+</fieldset>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="runBtn">세 줄 요약</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">결과</h2>
+<p class="lab-warn">참고용이에요. 빠진 내용이 있을 수 있어요.</p>
+<div class="lab-out">
+<p class="lab-level" id="kind"></p>
+<p class="lab-note" id="sum"></p>
+<div id="result"></div>
+<div id="chrome" hidden>
+<h3>크롬으로 새로 요약하기</h3>
+<p class="lab-note" id="chromeNote"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="chromeBtn">크롬으로 요약</button></div>
+<p class="lab-say" role="status" id="chromeSay"></p>
+<p class="lab-picked" id="chromeOut"></p>
+</div>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="copyBtn">요약 복사</button></div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h" hidden>
+<h2 id="ask-h">챗GPT·클로드에 물어보기</h2>
+<p class="lab-note">원문에 없는 말로 새로 요약받고 싶으면 아래 문장을 복사해 챗GPT나 클로드에 붙여 넣어 보세요. 붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->
