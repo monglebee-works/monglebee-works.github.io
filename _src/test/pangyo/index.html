@@ -83,7 +83,7 @@
   let st = null; const canvas = $('#cardCanvas'), src = $('#src');
   $('#chips').innerHTML = SAMPLES.map(s => `<button class="chip" type="button" lang="ko">${s[1]}</button>`).join('');
   $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; src.value = b.textContent; cnt(); run(); });
-  const cnt = () => { $('#cnt').textContent = `${[...src.value].length} / 100`; };
+  const cnt = () => { $('#cnt').textContent = `${src.value.length} / 100`; };
   src.addEventListener('input', cnt);
   // 사원증 모양 카드 안쪽: 위에 원래 말 두 줄, 아래에 판교어(칸에 맞게 글씨를 줄이고, 넘치면 …로 줄임)
   function inner(c, g, o) {
@@ -97,7 +97,7 @@
     c.fillStyle = col('night-3'); c.font = body(36); c.fillText(p.l2, ix, ly + 56);
     const y0 = ly + 56 + 28, room = bottom - 20 - y0; c.fillStyle = col('night-2');
     let [s2, l2] = fit(c, p.out, disp, 48, 30, iw, 0, room); const cap = Math.max(1, Math.floor(room / (s2 * 1.25)));
-    if (l2.length > cap) { l2 = l2.slice(0, cap); l2[cap - 1] = l2[cap - 1].replace(/.$/, '') + '…'; }
+    if (l2.length > cap) { l2 = l2.slice(0, cap); l2[cap - 1] = l2[cap - 1].replace(/.$/u, '') + '…'; }
     c.font = disp(s2); l2.forEach((t, i) => c.fillText(t, ix, y0 + s2 + i * s2 * 1.25));
   }
   const cardOpts = () => ({ inner, en, title: T.title, kicker: T.ckick, value: '', url: mgTest.shortUrl(), date: mgTest.date(), p: { l1: T.l1, l2: T.l2, src: st.src, out: st.out } });

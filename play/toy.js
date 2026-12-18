@@ -20,6 +20,7 @@
       s.className = 'toy-spark';
       s.style.cssText = `left:${x - 8}px;top:${y - 8}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:${COLORS[i % 4]}`;
       s.addEventListener('animationend', () => s.remove());
+      setTimeout(() => s.remove(), 1500);   // 애니메이션이 꺼진 기기(동작 줄이기)에서도 치운다
       document.body.append(s);
     }
   });

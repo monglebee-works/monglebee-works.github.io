@@ -13,7 +13,7 @@
   const keys = ROWS.map(r => r[0]).sort((a, b) => b.length - a.length);
   const MAPS = VOICES.map((v, i) => Object.fromEntries(ROWS.map(r => [r[0], r[i + 1]])));
   const JOSA = '이랑|으로|을|를|은|는|이|가|과|와|로|랑';
-  const RE = new RegExp('(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(요)?(' + JOSA + ')?', 'g');
+  const RE = new RegExp('(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(요)?(' + JOSA + ')?(?=[^가-힣]|$|(?:에서|에|도|만|까지|부터|처럼|보다|하|해|했|한|할|고|서|는데|네|지|죠|다|어|야|인|의|들))', 'g');
   function jong(w) { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c < 11172 ? c % 28 : 0; }
   function josa(w, j) {
     const t = jong(w), has = t > 0;
@@ -28,14 +28,15 @@
   const hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
   const jamoEnd = w => /[ㄱ-ㅣ]$/.test(w);   // ㅇㅋ 처럼 자모로 끝나면 조사를 붙이지 않는다
   function words(s, vi) {
-    return s.replace(RE, (m, k, yo, j) => {
+    return s.replace(RE, (m, k, yo, j, ...a) => {
+      const off = a[a.length - 2], str = a[a.length - 1]; if (/[가-힣]/.test(str[off - 1] || '')) return m;   // 낱말 가운데는 바꾸지 않는다(자동차·집중)
       const v = MAPS[vi][k];
       if (v === k) return m;
       return v + (j && !jamoEnd(v) ? josa(v, j) : '');   // 요는 값에 이미 말끝이 있어 떼고, 조사는 받침에 맞춘다
     });
   }
   function sentence(body, vi) {
-    const q = /\?$/.test(body), core = words(q ? body : body.replace(/[.!]+$/, ''), vi), h = hash(body), voice = VOICES[vi];
+    const q = /\?$/.test(body), core = words(q ? body : body.replace(/[.!]+$/, e => e.includes('..') ? e : ''), vi), h = hash(body), voice = VOICES[vi];
     for (const [re, vars] of ENDS[voice]) {
       const m = core.match(re);
       if (m) return core.replace(re, () => vars[h % vars.length].replace('{m}', m[0].replace(/\?$/, '')));
@@ -45,8 +46,8 @@
   }
   const tidy = s => s.replace(/~{2,}/g, '~');
   function translate(text, voice) {
-    const vi = VOICES.indexOf(voice), src = String(text).slice(0, MAX);
-    return (src.match(/[^.!?\n]+[.!?]*|\n/g) || []).map(p => (p === '\n' || !p.trim()) ? p : p.match(/^\s*/)[0] + tidy(sentence(p.trim(), vi))).join('').trim();
+    const vi = Math.max(0, VOICES.indexOf(voice)), src = Array.from(String(text)).slice(0, MAX).join('');
+    return (src.match(/(?:[^.!?\n]|\.(?=\d))+[.!?]*|\n/g) || []).map(p => (p === '\n' || !p.trim()) ? p : p.match(/^\s*/)[0] + tidy(sentence(p.trim(), vi))).join('').trim();
   }
   const api = { ROWS, VOICES, MAX, translate, count: vi => ROWS.filter(r => r[vi + 1] !== r[0]).length };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MG_GEN = api;

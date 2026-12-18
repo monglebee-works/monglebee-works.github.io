@@ -21,6 +21,7 @@
     var s = String(raw), i = s.lastIndexOf("@" + BASE + ":");
     if (i < 0) return null;
     var toks = s.slice(i + String(BASE).length + 2).replace(/\s+/g, "").split(","), prev = BASE, out = "";
+    if (toks.length === 1 && toks[0] === "") return "";   /* 빈 편지 */
     for (var k = 0; k < toks.length; k++) {
       if (toks[k] === "|") { out += " "; continue; }
       if (!/^[+-]?\d{1,7}$/.test(toks[k])) return null;
@@ -85,6 +86,7 @@
       var c = ch.charCodeAt(0);
       if (/[A-Za-z]/.test(ch)) { latin += ch; return; } /* 영어 낱말은 {} 로 감싸 되돌릴 때 한글로 바뀌지 않게 지킨다 */
       flush();
+      if (ch === "{" || ch === "}") { out += ch + ch; return; } /* 글 속의 중괄호는 두 번 써서 영어 표시와 구별한다 */
       if (c >= 0xAC00 && c <= 0xD7A3) {
         var n = c - 0xAC00;
         out += KEY[CHO[Math.floor(n / 588)]] + KEY[JUNG[Math.floor((n % 588) / 28)]] + (n % 28 ? KEY[JONG[n % 28]] : "");
@@ -119,6 +121,7 @@
     var s = String(text), i = 0;
     while (i < s.length) {
       var ch = s[i];
+      if ((ch === "{" || ch === "}") && s[i + 1] === ch) { done(); out += ch; i += 2; continue; }
       if (ch === "{") { var e = s.indexOf("}", i); if (e > i) { done(); out += s.slice(i + 1, e); i = e + 1; continue; } }
       var low = ch.toLowerCase();
       if (/[A-Za-z]/.test(ch)) jamo(LETTER[ch] || LETTER[low]); /* Shift 가 없는 글쇠의 대문자는 같은 낱자 */
@@ -150,9 +153,9 @@
 
   /* 카드에는 암호 덩어리 앞부분만(화면의 글과 같은 글자: window.__card.c 가 화면 글에 들어 있어야 한다) */
   function cardOpts() {
-    var c = cipher(); cardSnippet = c.slice(0, 64);
+    var c = cipher(); cardSnippet = Array.from(c).slice(0, 64).join("");
     root.__card = { c: cardSnippet, head: t("cardhead") };
-    return { en: isEn, title: t("title"), kicker: t("cardhead"), value: cardSnippet + (c.length > 64 ? "…" : ""), sub: t("cardsub"), url: root.mgTest.shortUrl(), date: root.mgTest.date() };
+    return { en: isEn, title: t("title"), kicker: t("cardhead"), value: cardSnippet + (Array.from(c).length > 64 ? "…" : ""), sub: t("cardsub"), url: root.mgTest.shortUrl(), date: root.mgTest.date() };
   }
   var draw = function () { return root.mgCard.draw(cvs, cardOpts()); };
 

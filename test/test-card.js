@@ -29,7 +29,7 @@
   function lines(c, t, max) {
     const out = []; let row = '';
     const add = (s, sep) => { const next = row ? row + sep + s : s; if (c.measureText(next).width > max && row) { out.push(row); row = s; } else row = next; };
-    for (const w of String(t).split(' ')) { if (c.measureText(w).width > max) for (const ch of w) add(ch, ''); else add(w, ' '); }
+    for (const w of String(t).split(' ')) { if (c.measureText(w).width > max) { if (row) { out.push(row); row = ''; } for (const ch of w) add(ch, ''); } else add(w, ' '); }
     if (row) out.push(row);
     return out;
   }

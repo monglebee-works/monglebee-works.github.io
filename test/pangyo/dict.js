@@ -32,8 +32,7 @@
   const keys = DICT.map(d => d[0]).sort((a, b) => b.length - a.length);      // 긴 말부터 맞춘다(회의실이 회의보다 먼저)
   const MAP = Object.fromEntries(DICT);
   const JOSA = '이랑|으로|을|를|은|는|이|가|과|와|로|랑';
-  const RE = new RegExp(`(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(${JOSA})?`, 'g');
-  const LATIN_JONG = /(ASAP|R&R|QA|AM 슬롯|PM 슬롯)$/;                       // 영문으로 끝나는 말 가운데 받침으로 읽는 것(알앤알·에이에스에이피)
+  const RE = new RegExp(`(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(${JOSA})?(?=[^가-힣]|$|(?:에서|에|도|만|까지|부터|처럼|보다|하|해|했|한|할|고|서|는데|네|지|죠|다|어|야|인|의|들))`, 'g');
   function jong(w) {
     const c = w.charCodeAt(w.length - 1) - 0xAC00;
     if (c >= 0 && c < 11172) return c % 28;                                  // 0 이면 받침 없음
@@ -51,7 +50,7 @@
   }
   const hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
 
-  function words(s) { return s.replace(RE, (m, k, j) => { const v = MAP[k]; return v + (j ? josa(v, j) : ''); }); }
+  function words(s) { return s.replace(RE, (m, k, j, ...a) => { const off = a[a.length - 2], str = a[a.length - 1]; if (/[가-힣]/.test(str[off - 1] || '')) return m; /* 낱말 가운데는 바꾸지 않는다(자동차·집중) */ const v = MAP[k]; return v + (j ? josa(v, j) : ''); }); }
   function ending(core, orig) {   // core: 말끝 부호를 뺀 문장, orig: 원래 문장(변형 고르기용)
     const h = hash(orig);
     for (const [re, vars] of ENDS) {
@@ -61,13 +60,13 @@
     return core + STATEMENT[h % STATEMENT.length];
   }
   function translate(text) {
-    const src = String(text).slice(0, MAX);
-    const parts = src.match(/[^.!?\n]+[.!?]*|\n/g) || [];
+    const src = Array.from(String(text)).slice(0, MAX).join('');
+    const parts = src.match(/(?:[^.!?\n]|\.(?=\d))+[.!?]*|\n/g) || [];
     return parts.map(p => {
       if (p === '\n' || !p.trim()) return p;
-      const lead = p.match(/^\s*/)[0], body = p.trim(), q = /\?$/.test(body), tailPunct = body.match(/[.!?]+$/);
+      const lead = p.match(/^\s*/)[0], body = p.trim(), q = /\?$/.test(body);
       const core = words(q ? body : body.replace(/[.!]+$/, ''));
-      const out = ending(q ? core : core, body);
+      const out = ending(core, body);
       const done = /[.!?]$/.test(out) ? out : out + '.';
       return lead + done.replace(/\.\.$/, '.');
     }).join('').trim();

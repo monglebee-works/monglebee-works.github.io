@@ -44,5 +44,6 @@
 </article></div>
 </main>
 <!--#footer--><!--/footer-->
+<script>(function(){var ls=["ko","en"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(p!=="ko"&&ls.indexOf(p)>=0)return p;var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){var b=n[i].split("-")[0];if(ls.indexOf(b)>=0)return b}return"ko"}function show(){var l=pick();document.querySelectorAll(".doc section[lang]").forEach(function(s){s.classList.toggle("on",s.lang===l)})}addEventListener("hashchange",show);show()})()</script>
 </body>
 </html>
