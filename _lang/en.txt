@@ -5278,13 +5278,13 @@ This is still in preparation, so the final design may differ.
 Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
 
 ## notice/hankan-next-update.007
-A screen in development (design sketch). Screens shown in Korean. The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
+This is a design sketch of a screen in development. Screens shown in Korean. The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
 
 ## notice/hankan-next-update.h1
 Diary
 
 ## notice/hankan-next-update.f01
-<strong>Dated diary</strong>: One page per day for your handwriting. The page-turning swipe effect appears only in the diary.
+<strong>Dated diary</strong>: One page per day for your handwriting. Turn the pages as you would in a paper diary.
 
 ## notice/hankan-next-update.f02
 <strong>Weather and mood</strong>: Pick the weather and your mood and keep them on that day’s page.
@@ -5332,13 +5332,13 @@ Screen and export
 Hangul AI Scoring Engine: Stricter Criteria
 
 ## notice/hankan-next-update.h4p
-Hankan scores your writing with a Hangul AI scoring engine that Monglebee built itself. It rates each piece of writing on five criteria: letter shape, stroke order, jamo placement, stroke angle and writing technique. The next update sharpens the separation between scores (before and after, on our test handwriting).
+Hankan scores your writing with a Hangul AI scoring engine that Monglebee built itself. It rates each piece of writing on five criteria: letter shape, stroke order, jamo placement, stroke angle and writing technique. The next update sharpens the separation between scores. The scores below compare the same test handwriting under the current criteria and the new ones.
 
 ## notice/hankan-next-update.s1
 <strong>Misread-letter check</strong>: Writing that reads as a different letter is also compared with that letter’s reference, and scores 0 if it matches it better. Writing that cannot be read is compared with neighboring letters that differ by one jamo. A “란” written in a “한” square goes from 88 to 0, and a “다” in a “나” square from 83 to 0.
 
 ## notice/hankan-next-update.s2
-<strong>Round score cap</strong>: A round’s score can be at most 10 points above the letter score. A sloppy letter that scored 48 and reached 74 on size and centering alone now gets 58.
+<strong>Round score cap</strong>: The score for one round of 8 squares can be at most 10 points above the letter score. A sloppy letter that scored 48 and reached 74 on size and centering alone now gets 58.
 
 ## notice/hankan-next-update.s3
 <strong>Latin-letter check</strong>: Writing with more stroke bends than the reference loses points. A scribbled A goes from 77 to 39, and an R from 82 to 68.
