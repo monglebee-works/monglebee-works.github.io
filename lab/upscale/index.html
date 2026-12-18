@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" data-look="a">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림 크게: 작은 사진·그림 2배·4배 키우기(업스케일) · 몽글비 AI 랩</title>
+<meta name="description" content="작은 사진·그림을 2배나 4배로 키워 PNG로 내려받아요. 그냥 늘린 것과 나란히 견줘 보고, 키우는 일은 기기 안에서 해서 사진이 우리 쪽으로 오지 않아요. 얼굴, 동물 털, 작은 글자는 어색해질 수 있다고 미리 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그림 크게">
+<meta property="og:description" content="작은 사진·그림을 2배나 4배로 키워 PNG로 내려받아요. 그냥 늘린 것과 나란히 견줘 보고, 키우는 일은 기기 안에서 해서 사진이 우리 쪽으로 오지 않아요. 얼굴, 동물 털, 작은 글자는 어색해질 수 있다고 미리 알려 드려요.">
+<meta property="og:url" content="https://monglebee.com/lab/upscale/">
+<meta property="og:image" content="https://monglebee.com/img/og/lab-upscale.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="lab">
+<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, 그림 크게">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/site-local.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "그림 키우기는 이 기기의 브라우저 안에서만 해요. 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 모델과 실행기 파일뿐이에요."}}, {"@type": "Question", "name": "어떤 그림에 잘 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "풍경, 물건, 큰 글씨 간판처럼 윤곽이 뚜렷한 작은 사진에서 그냥 늘린 것보다 가장자리가 또렷해져요. 실제 사진으로 해 보니 동물 털과 풀은 물감으로 칠한 듯 매끈해졌고, 사람 얼굴은 피부가 뭉개지고 이 모양이 어색해졌어요. 작은 글자는 획이 끊기거나 다른 글자처럼 바뀌었어요. 모델이 없던 무늬를 그려 넣기도 하니 결과를 꼭 확인해 주세요."}}, {"@type": "Question", "name": "사진 속 글자나 얼굴을 또렷하게 되살릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모델은 흐린 부분을 그럴듯하게 채울 뿐 원래 모습을 알아내지 못해요. 번호판·서류 글자나 사람을 알아보는 데 쓰면 안 돼요."}}, {"@type": "Question", "name": "큰 사진은 왜 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰에서도 멈추지 않게 긴 변 1,024px, 40만 화소까지만 받아요. 4배로 키우면 화소가 16배가 되어 메모리를 많이 쓰기 때문이에요. 그림은 128px 조각으로 나눠 차례로 키워서 한 번에 쓰는 메모리를 줄여요. 이미 큰 사진은 이미지 크기 조정으로 줄인 뒤 하거나 키우지 않아도 돼요."}}, {"@type": "Question", "name": "2배는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "모델은 늘 4배로 키우고, 2배는 그 결과를 부드럽게 반으로 줄여 만들어요. 그래서 배율을 바꿔도 다시 기다리지 않아요."}}, {"@type": "Question", "name": "어떤 모델을 쓰나요? 상업적으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "Real-ESRGAN의 작은 일반 모델(realesr-general-x4v3, BSD-3-Clause)을 ONNX로 옮긴 파일을 마이크로소프트 onnxruntime-web(MIT)으로 돌려요. 모두 상업적 사용을 허락하는 라이선스이고 라이선스 전문은 /assets/lab-upscale/ 와 /assets/lab-bg/ 에 두었어요. 사진 속 사람·물건·작품의 권리는 따로 확인해 주세요."}}, {"@type": "Question", "name": "처음에 무엇을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 한 번 모델(약 4.9MB)과 실행기(약 11MB)를 우리 사이트에서 받아요. 실행기는 배경 지우기와 같은 파일이라 그쪽을 써 봤다면 다시 받지 않을 수 있어요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요."}}]}</script>
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/upscale/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/upscale/">
+<link rel="canonical" href="https://monglebee.com/lab/upscale/">
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/upscale/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">그림 크게</li></ol></div></nav>
+<main id="main" class="lab-wrap">
+<header class="lab-head">
+<h1>그림 크게</h1>
+<p class="lab-lead">작은 사진·그림을 2배나 4배로 키워 PNG로 내려받게 해 드려요. 그냥 늘리면 흐려지는 가장자리를 AI 모델이 또렷하게 채워요. 키우는 일은 이 기기 안에서 하고, 사진은 우리 쪽으로 오지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">사진 고르기</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="fileErr" role="alert"></p>
+<p class="lab-note" id="scope">풍경, 물건, 큰 글씨 간판처럼 윤곽이 뚜렷한 작은 사진에 잘 맞아요. 동물 털·풀처럼 잔결은 물감으로 칠한 듯 매끈해지고, 사람 얼굴은 피부가 뭉개지거나 이가 어색해질 수 있어요. 작은 글자는 획이 끊기거나 다른 글자처럼 바뀌어요. 긴 변 1,024px, 40만 화소까지 키워요.</p>
+<p class="lab-note" id="sizeNote"></p>
+<fieldset class="lab-q">
+<legend>배율</legend>
+<div class="lab-pick">
+<label><input type="radio" name="scale" value="2" checked><span>2배</span></label>
+<label><input type="radio" name="scale" value="4"><span>4배</span></label>
+</div>
+</fieldset>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">결과</h2>
+<div class="lab-out">
+<p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
+<progress class="lab-bar" id="bar" max="1" value="0" aria-label="키우는 진행" hidden></progress>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="stopBtn" hidden>멈추기</button></div>
+<div id="cmp" hidden>
+<p class="lab-warn">참고용이에요. 없던 무늬가 생길 수 있으니 확인해 주세요.</p>
+<p class="lab-note">두 칸 모두 가운데 부분을 실제 크기로 보여 줘요. 칸 안을 밀어 다른 곳도 볼 수 있어요.</p>
+<div class="lab-upcmp">
+<figure><div class="lab-upview" tabindex="0" aria-label="그냥 늘린 그림, 밀어서 보기"><img loading="lazy" id="plain" alt=""></div><figcaption>그냥 늘림</figcaption></figure>
+<figure><div class="lab-upview" tabindex="0" aria-label="그림 크게 결과, 밀어서 보기"><img loading="lazy" id="sharp" alt=""></div><figcaption>그림 크게</figcaption></figure>
+</div>
+<p class="lab-note" id="note"></p>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="saveBtn" disabled>PNG 내려받기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">결과 알려 주기</h2>
+<p class="lab-note">해 본 결과 한 줄과 이 쪽 주소만 보내요. 넣은 글과 고른 파일은 보내지 않아요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">결과·주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<div class="lab-ad" data-ad-slot hidden></div>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이 도구 다음엔</h2>
+<ul class="lab-list"><li><a href="/lab/bg/"><strong>배경 지우기</strong><span>사진 배경을 지워 투명 PNG로</span></a></li><li><a href="/lab/resize/"><strong>이미지 크기 조정</strong><span>가로·세로·비율을 바꾸고 내려받기</span></a></li></ul>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol><li>사진 고르기를 눌러 작은 사진이나 그림 한 장을 골라요. 긴 변 1,024px, 40만 화소까지 돼요.</li><li>처음 한 번은 모델과 실행기를 받고, 그림을 조각으로 나눠 차례로 키워요. 진행 막대를 보며 기다리고, 그만하려면 멈추기를 눌러요.</li><li>그냥 늘린 것과 나란히 견줘 보고 2배·4배를 골라 PNG 내려받기를 눌러요.</li></ol>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="when-h">
+<h2 id="when-h">이럴 때 쓰세요</h2>
+<ul><li>예전에 받아 둔 작은 풍경 사진을 크게 보고 싶을 때</li><li>작은 물건 사진을 발표 자료에 크게 넣을 때</li><li>큰 글씨 간판·표지판 사진이 흐려서 윤곽을 또렷하게 하고 싶을 때</li><li>사진을 다른 사이트에 올리지 않고 키우고 싶을 때</li></ul>
+</section>
+<section class="lab-sec lab-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">자주 묻는 질문</h2>
+<details><summary>사진이 어디로 가나요?</summary><p>그림 키우기는 이 기기의 브라우저 안에서만 해요. 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 모델과 실행기 파일뿐이에요.</p></details>
+<details><summary>어떤 그림에 잘 맞나요?</summary><p>풍경, 물건, 큰 글씨 간판처럼 윤곽이 뚜렷한 작은 사진에서 그냥 늘린 것보다 가장자리가 또렷해져요. 실제 사진으로 해 보니 동물 털과 풀은 물감으로 칠한 듯 매끈해졌고, 사람 얼굴은 피부가 뭉개지고 이 모양이 어색해졌어요. 작은 글자는 획이 끊기거나 다른 글자처럼 바뀌었어요. 모델이 없던 무늬를 그려 넣기도 하니 결과를 꼭 확인해 주세요.</p></details>
+<details><summary>사진 속 글자나 얼굴을 또렷하게 되살릴 수 있나요?</summary><p>아니요. 모델은 흐린 부분을 그럴듯하게 채울 뿐 원래 모습을 알아내지 못해요. 번호판·서류 글자나 사람을 알아보는 데 쓰면 안 돼요.</p></details>
+<details><summary>큰 사진은 왜 안 되나요?</summary><p>휴대폰에서도 멈추지 않게 긴 변 1,024px, 40만 화소까지만 받아요. 4배로 키우면 화소가 16배가 되어 메모리를 많이 쓰기 때문이에요. 그림은 128px 조각으로 나눠 차례로 키워서 한 번에 쓰는 메모리를 줄여요. 이미 큰 사진은 이미지 크기 조정으로 줄인 뒤 하거나 키우지 않아도 돼요.</p></details>
+<details><summary>2배는 어떻게 만드나요?</summary><p>모델은 늘 4배로 키우고, 2배는 그 결과를 부드럽게 반으로 줄여 만들어요. 그래서 배율을 바꿔도 다시 기다리지 않아요.</p></details>
+<details><summary>어떤 모델을 쓰나요? 상업적으로 써도 되나요?</summary><p>Real-ESRGAN의 작은 일반 모델(realesr-general-x4v3, BSD-3-Clause)을 ONNX로 옮긴 파일을 마이크로소프트 onnxruntime-web(MIT)으로 돌려요. 모두 상업적 사용을 허락하는 라이선스이고 라이선스 전문은 /assets/lab-upscale/ 와 /assets/lab-bg/ 에 두었어요. 사진 속 사람·물건·작품의 권리는 따로 확인해 주세요.</p></details>
+<details><summary>처음에 무엇을 받나요?</summary><p>처음 한 번 모델(약 4.9MB)과 실행기(약 11MB)를 우리 사이트에서 받아요. 실행기는 배경 지우기와 같은 파일이라 그쪽을 써 봤다면 다시 받지 않을 수 있어요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.</p></details>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">그림 키우기는 이 기기 안에서 하고, 고른 사진은 우리 쪽으로 오지 않아요.</p>
+      </div>
+</footer>
+<script src="/mg-kakao.js" defer></script>
+<script src="/lab/lab.js" defer></script>
+<script src="/lab/upscale.js" defer></script>
+</body>
+</html>

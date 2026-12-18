@@ -1,0 +1,44 @@
+<header class="lab-head">
+<h1>그림 크게</h1>
+<p class="lab-lead">작은 사진·그림을 2배나 4배로 키워 PNG로 내려받게 해 드려요. 그냥 늘리면 흐려지는 가장자리를 AI 모델이 또렷하게 채워요. 키우는 일은 이 기기 안에서 하고, 사진은 우리 쪽으로 오지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">사진 고르기</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="fileErr" role="alert"></p>
+<p class="lab-note" id="scope">풍경, 물건, 큰 글씨 간판처럼 윤곽이 뚜렷한 작은 사진에 잘 맞아요. 동물 털·풀처럼 잔결은 물감으로 칠한 듯 매끈해지고, 사람 얼굴은 피부가 뭉개지거나 이가 어색해질 수 있어요. 작은 글자는 획이 끊기거나 다른 글자처럼 바뀌어요. 긴 변 1,024px, 40만 화소까지 키워요.</p>
+<p class="lab-note" id="sizeNote"></p>
+<fieldset class="lab-q">
+<legend>배율</legend>
+<div class="lab-pick">
+<label><input type="radio" name="scale" value="2" checked><span>2배</span></label>
+<label><input type="radio" name="scale" value="4"><span>4배</span></label>
+</div>
+</fieldset>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">결과</h2>
+<div class="lab-out">
+<p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
+<progress class="lab-bar" id="bar" max="1" value="0" aria-label="키우는 진행" hidden></progress>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="stopBtn" hidden>멈추기</button></div>
+<div id="cmp" hidden>
+<p class="lab-warn">참고용이에요. 없던 무늬가 생길 수 있으니 확인해 주세요.</p>
+<p class="lab-note">두 칸 모두 가운데 부분을 실제 크기로 보여 줘요. 칸 안을 밀어 다른 곳도 볼 수 있어요.</p>
+<div class="lab-upcmp">
+<figure><div class="lab-upview" tabindex="0" aria-label="그냥 늘린 그림, 밀어서 보기"><img id="plain" alt=""></div><figcaption>그냥 늘림</figcaption></figure>
+<figure><div class="lab-upview" tabindex="0" aria-label="그림 크게 결과, 밀어서 보기"><img id="sharp" alt=""></div><figcaption>그림 크게</figcaption></figure>
+</div>
+<p class="lab-note" id="note"></p>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="saveBtn" disabled>PNG 내려받기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<!--#lab-share-->
