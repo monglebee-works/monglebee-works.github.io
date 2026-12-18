@@ -5223,11 +5223,8 @@ https://apps.apple.com/kr/app/id6845081324
 ## home.og_title
 몽글비제작소 · AI 도구와 앱을 만드는 회사
 
-## home.og_desc_a
-앱을 만들고, 사진 변환·PDF·글자 수 같은 AI 도구를 무료로 내놓습니다. 직접 써 보고 재 본 것만.
-
-## home.og_desc_b
-앱을 만들고, AI 랩에서 사진 변환·PDF·글자 수 같은 도구를 무료로 내놓습니다. 직접 써 보고 재 본 것만.
+## home.og_desc
+앱 개발과 AI 도구. 사진 변환, PDF, 글자 수 세기를 AI 랩에서 바로 쓰세요.
 
 ## home.og_image
 /img/og-home.png

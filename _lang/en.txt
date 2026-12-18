@@ -5238,11 +5238,8 @@ Playground=/play/, Village chat and guestbook privacy notice
 ## home.og_title
 Monglebee Works · We build AI tools and apps
 
-## home.og_desc_a
-We build apps and give away free AI tools for photo conversion, PDFs and character counts. Only what we have used and measured ourselves.
-
-## home.og_desc_b
-We build apps and give away free tools in our AI Lab for photo conversion, PDFs and character counts. Only what we have used and measured ourselves.
+## home.og_desc
+We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.og_image
 /img/og-home-en.png
