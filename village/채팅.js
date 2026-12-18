@@ -37,7 +37,7 @@
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', T.title); log.tabIndex = 0; note.setAttribute('role', 'status'); help.setAttribute('role', 'alert'); restText.setAttribute('role', 'status');
   const safe = el('p', 'safe', T.safe); safe.id = 'chat-safe';
   const priv = el('a', '', T.priv); priv.href = en ? '/en/village/privacy.html' : '/village/privacy.html'; priv.target = '_blank'; priv.rel = 'noopener'; safe.append(' ', priv);
-  input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'chat-safe');
+  input.type = 'text'; input.placeholder = T.say; input.autocomplete = 'off'; input.enterKeyHint = 'send'; input.maxLength = 40; /* 서버가 양수 정수 maxLen을 주기 전 기본값(서버 MAX_LEN과 같음) */ input.setAttribute('aria-label', T.say); input.setAttribute('aria-describedby', 'chat-safe');
   const send = el('button', 'main', T.send); send.type = 'submit';
   const head = el('header'); head.append(title, count, btn('', T.fold, () => show(false)));
   const row = el('div', 'row'); row.append(input, send); form.append(me, row);

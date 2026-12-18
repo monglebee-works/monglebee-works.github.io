@@ -109,7 +109,7 @@ function size() {
   S.box = $('bar').getBoundingClientRect(); const up = S.box.top < S.vh / 2, bar = up ? 28 : S.vh - S.box.top, top = up ? S.box.bottom : $('top').getBoundingClientRect().bottom;
   const fit = Math.min((S.vw + (S.mini ? 16 : -32)) / MW, (S.vh - bar - top - 32) / MH);
   S.Z = S.over ? (S.mini ? Math.max(fit, Math.min((S.vh - bar - top - 24) / 1100, (S.vw - 16) / 1490)) : Math.max(fit, S.vw / GW, S.vh / GH)) : near() * (S.확 = Math.min(큰배, Math.max(작은배(), S.확))); S.bar = bar; S.mid = S.over ? (top + S.vh - bar) / 2 : S.vh / 2; // 휴대폰 한눈에: 지도 전체 폭이 아니라 집 여덟 채 상자(가로 1490)가 화면에 꼭 들어오는 크기
-  document.body.style.setProperty('--k', Math.max(1, S.Z)); $('b-size').hidden = S.over || Math.abs(S.확 - 1) < 0.005; S.머리 = $('top').getBoundingClientRect().right + 8;
+  document.body.style.setProperty('--k', Math.max(1, S.Z)); $('b-size').hidden = S.over || Math.abs(S.확 - 1) < 0.005; S.머리 = $('top').getBoundingClientRect().right + 8; S.챗 = null;
 }
 function 크게(배, x, y) { // 마을 그림만 배만큼 키우고 줄임. 화면 자리 (x, y) 에 보이던 땅은 그 자리에 둠
   if (S.zone || 주민.대화중()) return;
@@ -173,7 +173,8 @@ if (window.소식함) { const b = el('button', 'plate box', window.소식함.이
 function plateNums() { for (const [rid, [b]] of Object.entries(made)) if (P.방[rid]) { const s = b.lastChild, v = plateText(rid); if (s.textContent !== v) { s.textContent = v; b._w = b._h = 0; } b.setAttribute('aria-label', `${V.b[rid].name}${v ? ', 오늘 ' + v : ''}. 누르면 집 안으로`); } }
 plateNums();
 function plates(o) {
-  const put = [], list = Object.values(made).sort((p, q) => p[1].이름표[1] - q[1].이름표[1]);
+  if (!S.챗) { const r = document.querySelector('#chat .open')?.getBoundingClientRect(); if (r?.width) S.챗 = r; } // 「방문자 채팅」 단추 자리: 집 이름표가 그 뒤에 비치지 않게 아래로 비킴
+  const put = S.챗 ? [[S.챗.left, S.챗.top, S.챗.width, S.챗.height]] : [], list = Object.values(made).sort((p, q) => p[1].이름표[1] - q[1].이름표[1]);
   for (const [b, d] of list) {
     const [x, y] = d.이름표, w = (b._w ||= b.offsetWidth), h = (b._h ||= b.offsetHeight), R = d.누름 || [x - 60, y, x + 60, y + 60]; // 지붕이 화면 위로 잘리면 이름표는 집 옆 가운데 높이에(지붕을 덮거나 집 앞 길의 임원을 가리지 않게)
     let X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), Y = o[1] + y * S.Z - h - 2;
