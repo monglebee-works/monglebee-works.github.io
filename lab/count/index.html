@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko" data-look="a">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자 수 세기 · 몽글비 AI 랩</title>
+<meta name="description" content="공백 포함·제외 글자 수, 줄 수, 바이트, 엑스·스레드·인스타그램·유튜브 제목에 남은 글자를 바로 세요. 글은 기기 밖으로 나가지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="글자 수 세기">
+<meta property="og:description" content="공백 포함·제외 글자 수, 줄 수, 바이트, 엑스·스레드·인스타그램·유튜브 제목에 남은 글자를 바로 세요. 글은 기기 밖으로 나가지 않아요.">
+<meta property="og:url" content="https://monglebee.com/lab/count/">
+<meta property="og:image" content="https://monglebee.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="lab">
+<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, 글자 수 세기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/site-local.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/count/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/count/">
+<link rel="canonical" href="https://monglebee.com/lab/count/">
+</head>
+<body class="lab-page">
+<!--#header-->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/count/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">글자 수 세기</li></ol></div></nav>
+<!--/header-->
+<main id="main" class="lab-wrap">
+<header class="lab-head">
+<h1>글자 수 세기</h1>
+<p class="lab-lead">글을 붙여 넣으면 바로 세요. 글은 이 기기 밖으로 나가지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">쓰는 칸</h2>
+<label class="lab-label" for="txt">셀 글</label>
+<textarea class="lab-text" id="txt" placeholder="여기에 글을 쓰거나 붙여 넣어요."></textarea>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button></div>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h">결과</h2>
+<dl class="lab-stats" id="stats">
+<div><dt>공백 포함</dt><dd id="nAll">0</dd></div>
+<div><dt>공백 제외</dt><dd id="nNoSpace">0</dd></div>
+<div><dt>줄 수</dt><dd id="nLines">0</dd></div>
+<div><dt>바이트(UTF-8)</dt><dd id="nBytes">0</dd></div>
+</dl>
+<h3>SNS별 남은 글자(대략)</h3>
+<table class="lab-table">
+<thead><tr><th scope="col">어디에</th><th scope="col">한도</th><th scope="col">남은 글자</th></tr></thead>
+<tbody id="sns"></tbody>
+</table>
+<p class="lab-note">엑스는 한글과 이모지를 한 글자에 2로 세요. 한도는 바뀔 수 있으니 대략으로 봐 주세요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="copyBtn">결과 복사</button>
+<button type="button" class="lab-btn lab-quiet" id="saveBtn">결과 저장</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</section>
+
+<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">이 도구 알려 주기</h2>
+<p class="lab-note">도구 주소만 보내요. 쓴 글과 고른 파일은 주소에 들어가지 않아요. 받은 사람에게는 이 도구가 바로 열려요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이어서 하기</h2>
+<ul class="lab-list"><li><a href="/lab/setting/"><strong>세팅기</strong><span>질문 세 개로 우리가 재 본 세팅만 받기</span></a></li><li><a href="/lab/resize/"><strong>이미지 크기 조정</strong><span>가로·세로·비율을 바꾸고 내려받기</span></a></li><li><a href="/lab/pdf/"><strong>PDF로 만들기</strong><span>사진 여러 장을 PDF 하나로</span></a></li></ul>
+</section>
+
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol>
+<li>쓰는 칸에 글을 붙여 넣어요.</li>
+<li>쓰는 동안 숫자가 바로 바뀌어요.</li>
+<li>결과 복사나 결과 저장을 누르면 숫자만 담겨요. 글은 담기지 않아요.</li>
+</ol>
+<p>글자 수는 눈에 보이는 글자 하나를 1로 세요. 이모지 하나도 1이에요.</p>
+</section>
+</main>
+<!--#footer-->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <!-- -->
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">이 쪽에는 방문 통계도 광고도 붙이지 않아요.</p>
+      </div>
+</footer>
+<!--/footer-->
+<script src="/mg-kakao.js" defer></script>
+<script src="/lab/lab.js" defer></script>
+<script src="/lab/count.js" defer></script>
+</body>
+</html>

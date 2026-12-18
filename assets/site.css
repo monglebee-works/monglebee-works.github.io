@@ -819,6 +819,10 @@ body.toy-page main .intro { font-size: var(--text-md); }
 body.toy-page :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink) !important; outline-offset: 2px; }
 /* 지금 쪽: 꿀색 밑줄만으로는 대비가 낮아(1.42:1) 글자도 진하게 해서 색 말고도 알 수 있게 */
 .menu a[aria-current="page"], .menu-quick a[aria-current="page"] { font-weight: 600; }
+/* 「AI 랩」 옆 NEW: 꿀색 바탕·짙은 글자, 1.8초에 한 번 투명도만 살짝(0.72까지). 줄 높이를 늘리지 않게 글자 높이 안에서 */
+.nav-new { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 4px; background: var(--accent); color: var(--ink); font-family: var(--font-body); font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: 0; vertical-align: 2px; animation: nav-new 1.8s ease-in-out infinite; }
+@keyframes nav-new { 50% { opacity: 0.72; } }
+@media (prefers-reduced-motion: reduce) { .nav-new { animation: none; } }
 /* 쪽 제목 위 눈썹 글은 길 표시와 겹쳐 숨김(장난감·테스트 쪽) */
 body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; }
 /* 도구 점검 3차(taste-skill·avoid-ai-design) */

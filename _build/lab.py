@@ -1,5 +1,6 @@
-"""몽글비 AI 랩(/lab/): 미리보기일 때만 만든다.  LAB_PREVIEW=1 python3 _build/build.py
-- 미리보기가 아니면 /lab/ 폴더를 통째로 지운다(지난 미리보기 결과가 남아 공개되지 않게). 메뉴 칸·사이트맵 줄도 미리보기일 때만.
+"""몽글비 AI 랩(/lab/). LAUNCH = True 면 늘 만든다(메뉴·탭 줄·사이트맵 포함). False 면 LAB_PREVIEW=1 일 때만.
+- 만들지 않을 때는 /lab/ 폴더를 통째로 지운다(지난 결과가 남아 공개되지 않게).
+- 랩 첫 화면 「세팅기」 칸 모양 시안: LOOK = "a"(목록 줄, 기본) 또는 "b"(꿀색 큰 칸). 고르는 곳은 여기 한 줄, 모양은 lab.css 의 [data-look="b"].
 - 원본: _templates/lab/pages.json(쪽 목록·제목·설명) + _templates/lab/<이름>.html(본문) + lab.css·*.js(그대로 복사).
 - 모든 처리는 쓰는 사람 기기 안에서 한다. 그래서 바깥 요청이 생기는 구글 태그·바깥 글꼴을 넣지 않는다:
   사이트 모양(assets/site.css)은 @import(바깥 글꼴) 줄만 뺀 lab/site-local.css 로 복사해 쓴다. 카카오 공유는 누를 때만 SDK 를 받는다.
@@ -14,12 +15,16 @@ PAGES = []   # build() 가 채운다: 사이트맵에 넣을 주소 조각
 esc = html.escape
 
 
+LAUNCH = True   # 런칭 판: 미리보기 값 없이 만든다
+LOOK = "a"      # 시안 고르기: "a" 또는 "b"
+
+
 def on():
-    return os.environ.get("LAB_PREVIEW") == "1"
+    return LAUNCH or os.environ.get("LAB_PREVIEW") == "1"
 
 
 HEAD = """<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-look="{look}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,15 +79,6 @@ def tail(p, by):
     return SHARE.format(rows=rows)
 
 
-def home_strip(lang):
-    """홈 맨 위(쇼츠 바로가기 칸 앞)에 랩으로 가는 한 줄. 미리보기의 한국어 홈에서만, 쇼츠 칸과 같은 모양."""
-    if not (on() and lang == "ko"):
-        return ""
-    return ('<section class="playground on-night shorts-nav lab-strip" style="padding-block: var(--s6) 0" aria-labelledby="lab-t"><div class="container"><div class="pg-fidget">'
-            '<h2 id="lab-t">몽글비 AI 랩</h2><ul class="three"><li><a href="/lab/" style="--c: var(--honey)"><span class="fd-icon">'
-            '<img class="px" src="/img/px/jellybee-honey.svg" width="16" height="16" alt=""></span><span class="fd-name">쓸모 있는 AI 도구 열기</span></a></li></ul></div></div></section>\n')
-
-
 def build(frame, lang_menu, ko):
     """frame/lang_menu 는 build.py 의 것(머리글·바닥글·언어 칸을 같은 틀로). 구글 태그(gtm)는 일부러 넣지 않는다."""
     PAGES.clear()
@@ -108,7 +104,7 @@ def build(frame, lang_menu, ko):
         else:
             scripts = '<script src="/lab/lab.js" defer></script>\n' + scripts
         crumbs = "몽글비 AI 랩" if not p["slug"] else f'몽글비 AI 랩=/lab/, {p["name"]}'
-        s = HEAD.format(site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
+        s = HEAD.format(look=LOOK, site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
                         desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip())
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
         # 랩에는 광고·방문 통계를 붙이지 않는다: 바닥글의 광고 줄을 빼고 통계 문장을 바꾼다

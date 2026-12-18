@@ -156,3 +156,8 @@ html, body { overflow-x: clip; }
   .lab-btn, .lab-pick label { transition: none; }
   .lab-btn:active { transform: none; }
 }
+
+/* 시안 B(꿀색 큰 칸). 고르는 곳: _build/lab.py 의 LOOK. 기본은 시안 A(흰 칸) */
+[data-look="b"] .lab-feature { border-color: var(--lab-honey); background: var(--lab-honey); }
+[data-look="b"] .lab-proof { background: var(--lab-panel); }
+[data-look="b"] .lab-feature .lab-btn { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg); }

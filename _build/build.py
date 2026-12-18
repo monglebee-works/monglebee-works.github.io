@@ -122,8 +122,8 @@ def frame(s, d, missing):
     if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
         head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     head += crumbs(spec, d)
-    # AI 랩 메뉴 칸: 미리보기(LAB_PREVIEW=1)의 한국어 쪽에서만 보인다(_build/lab.py)
-    keep = lab.on() and d.get("_lang.locale", "").startswith("ko")
+    # AI 랩 칸(메뉴·탭 줄 맨 앞): 랩을 만들 때 모든 언어에. 영어 쪽도 한국어 /lab/ 로 간다(hreflang="ko"). 끄기는 _build/lab.py 의 LAUNCH
+    keep = lab.on()
     head = re.sub(r"([ \t]*)<!--lab-->(.*?)<!--/lab-->(\n?)", (lambda m: m.group(1) + m.group(2) + m.group(3)) if keep else "", head, flags=re.S)
     if not playground.SHOW_TEST:  # 테스트 칸 숨김(설정은 playground.py 의 SHOW_TEST 한 줄)
         head = re.sub(r"<!--test-->.*?<!--/test-->", "", head, flags=re.S)
@@ -480,7 +480,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = s.replace("<!--#shorts-nav-->", lab.home_strip(lang) + playground.shorts_nav(d))
+    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d))
     s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
