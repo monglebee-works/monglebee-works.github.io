@@ -49,12 +49,15 @@
   function candidates(text) {
     const k = [...new Set(K.keywords(text, 8).map(bare))], out = [];
     if (!k.length) return out;
-    const [a, b, c] = k;
-    out.push(ACT.test(a) ? `${a} 하는 법` : `${a} 알아보기`);
-    if (b) out.push(`${a}${josa(a, '과', '와')} ${b} 한눈에 보기`);
-    if (b && c) out.push(`${a} 이야기: ${b}·${c}`);
-    if (b) out.push(`처음 보는 사람을 위한 ${a} 안내`);
-    out.push(`${a}, 차근차근 살펴봐요`);
+    const [a, b, c] = k, one = ACT.test(a) ? `${a} 하는 법` : `${a} 알아보기`;
+    // 낱말 하나짜리 틀은 어느 글에나 맞아 쓸모가 적다: 낱말이 둘 넘으면 두 낱말을 엮은 틀을 앞에, 하나짜리는 맨 뒤 하나만
+    if (b) {
+      out.push(`${b}${josa(b, '과', '와')} 함께하는 ${a}`);
+      out.push(`${a}${josa(a, '과', '와')} ${b} 한눈에 보기`);
+      if (c) out.push(`${a} 이야기: ${b}·${c}`);
+      out.push(`${a}, ${b}부터 살펴봐요`);
+      out.push(one);
+    } else out.push(one, `${a}, 차근차근 살펴봐요`, `처음 보는 사람을 위한 ${a} 안내`);
     return [...new Set(out)];
   }
 
@@ -149,12 +152,15 @@
     if (!cs.length) {
       $('#cSum').textContent = '글에서 두 번 넘게 나온 낱말이 없어 후보를 만들지 못했어요. 글을 더 넣거나 아래 부탁 문장을 써 보세요.';
     }
+    // 한 줄에 「후보 · 글자 수 · 상태 · 넣기」(넣기는 작은 글자 단추, 누름 칸은 44px)
+    const SHORT = { ok: '다 보여요', cut: '잘려요', over: '한도 넘음' };
     cs.forEach(c => {
-      const r = measure(c, media()), li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('button');
-      p.className = 'lab-ti-head'; p.innerHTML = '<strong></strong><span class="lab-ti-n"></span>';
-      p.firstChild.textContent = c; p.lastChild.textContent = `${fmt(r.n)}자 · ${STATE[r.state]}`;
-      b.type = 'button'; b.className = 'lab-btn lab-quiet'; b.textContent = '내 후보에 넣기'; b.dataset.add = c;
-      li.append(p, b); list.append(li);
+      const r = measure(c, media()), li = document.createElement('li'), t = document.createElement('span'), n = document.createElement('span'), b = document.createElement('button');
+      li.className = 'lab-ti-row';
+      t.className = 'lab-ti-t'; t.textContent = c;
+      n.className = 'lab-ti-n'; n.textContent = `${fmt(r.n)}자 · ${SHORT[r.state]}`;
+      b.type = 'button'; b.className = 'lab-mini'; b.textContent = '넣기'; b.dataset.add = c; b.setAttribute('aria-label', `「${c}」 내 후보에 넣기`);
+      li.append(t, n, b); list.append(li);
     });
     if (move) { $('#out-h').focus({ preventScroll: true }); $('#out-h').scrollIntoView({ block: 'start' }); }
     window.lab.line = `몽글비 AI 랩 제목 만들기로 ${M.name} 제목 후보를 뽑아 봤어요.`;
@@ -176,7 +182,7 @@
     const b = e.target.closest('[data-add]'); if (!b) return;
     const have = lines(tBox.value);
     if (!have.includes(b.dataset.add)) tBox.value = have.concat(b.dataset.add).join('\n');
-    check(false); b.textContent = '넣었어요';   // 막지 않는다: 막으면 키보드 초점이 쪽 맨 앞으로 떨어진다(다시 눌러도 겹쳐 넣지 않음)
+    check(false); b.textContent = '넣음';   // 막지 않는다: 막으면 키보드 초점이 쪽 맨 앞으로 떨어진다(다시 눌러도 겹쳐 넣지 않음)
     $('#cSay').textContent = '위 「내 제목 후보」 칸에 넣고 길이를 다시 쟀어요.';
   });
   $('#ask').addEventListener('click', async e => {

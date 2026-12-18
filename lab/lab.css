@@ -191,6 +191,12 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-ti-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
 .lab-ti-n { color: var(--lab-soft); font-variant-numeric: tabular-nums; }
 .lab-ti li[data-state="over"] .lab-ti-head strong { text-decoration: underline 2px; text-underline-offset: 4px; }
+.lab-ti li.lab-ti-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }   /* 한 줄: 후보 · 글자 수·상태 · 넣기 */
+.lab-ti-t { flex: 1 1 0; min-width: 0; font-weight: 700; }
+.lab-ti-row .lab-ti-n { flex: none; font-size: 0.875rem; white-space: nowrap; }
+.lab-mini { min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; background: none; color: var(--lab-ink); font: 700 0.9375rem var(--lab-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.lab-mini:hover { text-decoration-thickness: 2px; }
+.lab-mini:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 2px; border-radius: 4px; }
 .lab-pv { display: grid; gap: 4px; padding: 12px var(--lab-pad); border: 1px solid var(--lab-hair); border-radius: var(--lab-r); background: var(--lab-panel); }
 .lab-pv-where { color: var(--lab-soft); font-size: 0.8125rem; }
 .lab-pv-title { font-weight: 700; }

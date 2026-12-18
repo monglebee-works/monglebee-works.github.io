@@ -39,7 +39,10 @@ for (const c of cs) {
   assert(!/\d/.test(c), '숫자가 들어간 후보: ' + c);
   assert.deepStrictEqual(T.hype(c), [], '과장 말이 들어간 후보: ' + c);
 }
-assert(cs[0].startsWith('도서관'), '가장 많이 나온 낱말이 앞에 오지 않음: ' + cs[0]);
+assert(cs[0].includes('도서관'), '가장 많이 나온 낱말이 첫 후보에 없음: ' + cs[0]);
+// 핵심 낱말이 둘 넘으면 첫 후보에 낱말이 둘 들어가고, 낱말 하나짜리 틀은 맨 뒤
+assert(cs[0].includes('도서관') && cs[0].includes('어린이'), '첫 후보에 낱말 둘이 없음: ' + cs[0]);
+assert.strictEqual(cs[cs.length - 1], '도서관 알아보기');
 assert(cs.includes('도서관 알아보기'));
 assert(!cs.some(c => /이것만|알면 돼요/.test(c)), '장담하는 틀: ' + cs);
 assert(cs.some(c => /도서관과 /.test(c)), '받침 조사: ' + cs);
