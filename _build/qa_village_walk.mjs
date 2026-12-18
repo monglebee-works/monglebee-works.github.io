@@ -263,6 +263,7 @@ for (const [엔진, 브] of 엔진들) { // 먼 집 톡톡, 주민 곁의 집, �
   await page.evaluate(() => { const n = 주민.살핌.나; window.__처음 = [n.x, n.y]; });
   // 손님은 처음 자리, 화면은 그 집으로 옮기고 집 그림에서 누를 자리를 고름. 곁: 임원 하나를 누를 자리의 왼쪽(-1)·오른쪽(1) 바로 옆에 세움. 나머지 임원은 늘 하던 대로 걸어 다님
   const 준비 = async (rid, 곁 = 0) => { await page.waitForTimeout(800); return page.evaluate(([rid, 곁]) => { 주민.끝(false); leave(); const n = 주민.살핌.나; n.길 = []; n.집 = null; [n.x, n.y] = __처음; const [x, y, c, d] = P.방[rid].누름, 빔 = (X, Y) => X > 10 && Y > 70 && X < innerWidth - 10 && Y < innerHeight - 120 && document.elementFromPoint(X, Y) === cv && hit({ clientX: X, clientY: Y }) === rid;
+    for (const w of 주민.살핌.임원) if (w.x > x - 40 && w.x < c + 40 && w.y > y && w.y < d + 120) { w.길 = []; [w.x, w.y] = __처음; } // 집 앞에 쉬는 임원이 누를 자리를 다 덮으면 시험할 집을 못 누름(임원 누르기는 따로 봄)
     pan((x + c) / 2, (y + d) / 2); draw(performance.now()); const o = origin(); let 자리 = null; for (let j = (y + d) / 2; j < d && !자리; j += 8) for (let i = (x + c) / 2; i < c && !자리; i += 8) { const X = o[0] + i * S.Z, Y = o[1] + j * S.Z; if (빔(X, Y)) 자리 = [X, Y]; }
     if (!자리 || !곁) return 자리; const w = 주민.살핌.임원[0]; w.길 = []; w.쉼 = 1e9; w.x = (자리[0] - o[0]) / S.Z; w.y = (자리[1] - o[1]) / S.Z + 20; draw(performance.now()); // 단추 크기를 재고 손끝에서 5점 비켜 세움
     const 칸 = w.단추.getBoundingClientRect(); w.x += (곁 < 0 ? 자리[0] - 5 - 칸.right : 자리[0] + 5 - 칸.left) / S.Z; draw(performance.now()); return 빔(...자리) ? 자리 : null; }, [rid, 곁]); };
