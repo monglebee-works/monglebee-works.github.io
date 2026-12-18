@@ -151,6 +151,20 @@ html, body { overflow-x: clip; }
 .lab-text[aria-invalid="true"] { border: 2px solid var(--lab-ink); }
 [tabindex="-1"]:focus { outline: none; }
 
+/* 맞춤법 검사: 고칠 곳 줄 */
+.lab-fixes { list-style: none; display: grid; border-top: 1px solid var(--lab-hair); }   /* 칸 속 칸 대신 줄 나눔 */
+.lab-fixes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--lab-hair); overflow-wrap: anywhere; }
+.lab-fixes li > :not(button) { grid-column: 1; }
+.lab-fixes li > button { grid-column: 2; grid-row: 1 / span 3; min-width: 120px; }
+.lab-fixes li.on del { text-decoration-color: var(--lab-ink); }
+.lab-fixes li.on button { border-color: var(--lab-ink); }
+.lab-fixes del { color: var(--lab-soft); }
+.lab-fixes ins { text-decoration: none; font-weight: 700; background: var(--lab-honey-pale); padding: 0 2px; }
+.lab-tag { justify-self: start; padding: 0 8px; border: 1px solid var(--lab-edge); border-radius: 4px; font-size: 0.875rem; color: var(--lab-soft); }
+.lab-fixes li[data-kind="띄어쓰기"] .lab-tag { border-style: dashed; }
+#fixed { min-height: 160px; background: var(--lab-bg); }   /* 읽기만 하는 칸 */
+@media (max-width: 480px) { .lab-fixes li { grid-template-columns: minmax(0, 1fr); } .lab-fixes li > button { grid-column: 1; grid-row: auto; width: 100%; } }
+
 /* 자주 묻는 질문 */
 .lab-faq details { border-bottom: 1px solid var(--lab-hair); }
 .lab-faq summary { min-height: 48px; padding: 12px 0; font-weight: 700; cursor: pointer; }
