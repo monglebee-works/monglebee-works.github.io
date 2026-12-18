@@ -32,7 +32,7 @@ body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate s
 /* 길을 걷는 임원: 짙은 이름표라 흰 집 이름표와 구별됨. 단추가 몸 전체를 덮어 누르는 자리는 늘 64×84 이상 */
 #who{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .npc{position:absolute;left:0;top:0;width:calc(64px*var(--k,1));height:calc(60px*var(--k,1) + 24px);padding:0;background:none;border:0;border-radius:12px;pointer-events:auto} /* --k: 마을을 키운 만큼 커진 사람 그림에 맞춤 */
-.npc span{position:absolute;left:50%;top:4px;transform:translateX(-50%);padding:0 8px;background:var(--ink);color:var(--surface);border-radius:6px;font-size:13px;line-height:20px;white-space:nowrap}
+.npc span{position:absolute;left:50%;top:calc(-6px*var(--k,1) - 5px);transform:translateX(-50%);padding:0 8px;background:var(--ink);color:var(--surface);border-radius:6px;font-size:13px;line-height:20px;white-space:nowrap}
 .npc:hover span{background:var(--honey);color:var(--ink)}
 body.mini .npc{width:44px;height:44px}body.mini .npc span{display:none}
 .plate.got{background:var(--honey)}
