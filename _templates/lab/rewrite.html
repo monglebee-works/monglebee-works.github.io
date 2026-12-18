@@ -1,0 +1,55 @@
+<header class="lab-head">
+<h1>문장 바꿔 쓰기</h1>
+<p class="lab-lead">글을 붙여 넣고 말투를 고르면 문장 끝맺음을 존댓말·반말·회사 말투로 바꿔 드려요. 바꾸지 않을 낱말을 정할 수 있고, 바꾸는 일은 이 기기 안에서 해요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">바꿔 쓸 글</h2>
+<label class="lab-label" for="txt">글 넣기(한국어, 2만 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr" placeholder="여기에 바꿔 쓸 글을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<fieldset class="lab-q">
+<legend>말투 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="tone" value="polite" checked><span>존댓말</span></label>
+<label><input type="radio" name="tone" value="casual"><span>반말</span></label>
+<label><input type="radio" name="tone" value="formal"><span>회사 말투</span></label>
+<label><input type="radio" name="tone" value="soft"><span>부드럽게</span></label>
+</div>
+</fieldset>
+<label class="lab-label" for="keep">바꾸지 않을 낱말(쉼표로 여러 개)</label>
+<input class="lab-input" id="keep" type="text" autocomplete="off" aria-describedby="keepNote" placeholder="예: 몽글비, 회의록">
+<p class="lab-note" id="keepNote">이 낱말이 든 문장 끝은 그대로 두고, 챗GPT·클로드 부탁 문장에도 넣어요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="runBtn">말투 바꾸기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">결과</h2>
+<p class="lab-warn">참고용이에요. 뜻이 달라질 수 있으니 꼭 다시 읽어 보세요.</p>
+<div class="lab-out">
+<p class="lab-level" id="kind"></p>
+<p class="lab-note" id="sum"></p>
+<p class="lab-key" aria-hidden="true"><span><mark class="lab-chg">꿀색 바탕</mark> 바꾼 곳</span><span><span class="lab-unsure">점선 밑줄</span> 그대로 둔 곳</span></p>
+<div class="lab-rewritten" id="result"></div>
+<p class="lab-note" id="more"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="copyBtn">바꾼 글 복사</button></div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h" hidden>
+<h2 id="ask-h">챗GPT·클로드에 물어보기</h2>
+<p class="lab-note">끝맺음만이 아니라 표현까지 새로 바꿔 쓰고 싶으면 아래 문장을 복사해 챗GPT나 클로드에 붙여 넣어 보세요. 고른 말투와 지킬 낱말이 문장에 들어가 있어요. 붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->

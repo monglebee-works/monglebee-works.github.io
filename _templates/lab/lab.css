@@ -169,6 +169,12 @@ html, body { overflow-x: clip; }
 .lab-picked { line-height: 1.7; overflow-wrap: anywhere; }
 ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-picked:empty { display: none; }
+/* 바꿔 쓰기: 바꾼 곳은 연한 꿀색 바탕, 확실하지 않아 그대로 둔 곳은 점선 밑줄 */
+.lab-rewritten { line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-chg { background: var(--lab-honey-pale); color: inherit; font-weight: 700; padding: 0 2px; border-radius: 2px; }
+.lab-unsure { text-decoration: underline dotted var(--lab-soft) 2px; text-underline-offset: 4px; }
+.lab-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.9375rem; color: var(--lab-soft); }
+.lab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lab-words { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .lab-words li { padding: 4px 12px; border: 1px solid var(--lab-edge); border-radius: var(--lab-r); background: var(--lab-honey-pale); font-weight: 700; }
 #chrome { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--lab-hair); }
