@@ -200,14 +200,17 @@ def frag(name, ko):
 
 def log_rows():
     lines = json.loads((SRC / "experiment.json").read_text(encoding="utf-8"))["lines"]
-    return "\n".join(f'<li>{esc(l["date"])} · {esc(l["stage"])} · {esc(l["what"])} {esc(l["balance"])}</li>' for l in lines)
+    if not lines:
+        return "<p>아직 기록이 없습니다. 실제로 돈을 쓰거나 벌었을 때 이 쪽에 한 줄 더합니다.</p>"
+    rows = "\n".join(f'<li>{esc(l["date"])} · {esc(l["stage"])} · {esc(l["what"])} {esc(l["balance"])}</li>' for l in lines)
+    return f'<ol class="lc-log">\n{rows}\n</ol>\n<p>다음 기록은 실제로 돈을 쓰거나 벌었을 때 이 쪽에 한 줄 더합니다.</p>'
 
 
 def build_sub(frame, lang_menu, ko):
     n = ko["lab.name"]; names = {"ko": ko.get("_lang.name", "한국어")}
     exp = frag("experiment", ko).replace("<!--LOG-->", log_rows())
     spec = [
-        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 임원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
+        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 직원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
          f"{n}=/lab/, 컨설팅", frag("consulting", ko)),
         ("lab/class/index.html", f"AI 강의 · {n}", "코딩을 몰라도 앱 하나는 만들어 봅니다. 바이브 코딩 첫걸음부터 AI 직원 만들기까지 다섯 과정을 소개합니다.", f"{n}=/lab/, 강의", frag("class", ko)),
         ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 기록이 생길 때마다 한 줄씩 남깁니다.", f"{n}=/lab/, 실험", exp),
@@ -223,7 +226,7 @@ def build_sub(frame, lang_menu, ko):
         PAGES.append(rel)
     # 제안서: 다른 하위 쪽과 같은 틀(머리글·바닥글·바탕·글꼴), 모양은 consult.css 의 .lc-prop
     ptitle = "컨설팅과 강의 제안서 · " + n
-    pdesc = "사장 1명과 AI 임원들이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다."
+    pdesc = "사장 1명과 AI 직원들이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다."
     path = "/lab/consulting/proposal/"
     body = frag("proposal", ko)
     s = SUBHEAD.replace('<main id="main" class="lc-wrap">', '<main id="main" class="lc-prop">').format(
