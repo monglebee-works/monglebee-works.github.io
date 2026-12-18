@@ -5390,3 +5390,21 @@ Read the preview
 
 ## notice/hankan-next-update.f16
 <strong>Editing dictated memos</strong>: Correct the text of a memo you dictated.
+
+## prompts.001
+AI Prompt Collection | Monglebee Works
+
+## prompts.002
+Full prompts from AI tools Monglebee Works showed in Shorts and tried ourselves. Copy and use them right away.
+
+## prompts.003
+AI Prompt Collection
+
+## prompts.p1
+Chrome Gemini skill prompt
+
+## prompts.p2
+AI search query check prompt
+
+## prompts.p3
+Home PC AI spec check prompt
