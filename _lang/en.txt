@@ -5269,7 +5269,7 @@ News=/notice/, Next update preview
 <span>Hankan</span>: A Preview of the Next Update to Our AI Handwriting Correction App
 
 ## notice/hankan-next-update.lead
-Here is a preview of the next update to Hankan, the app where AI corrects your handwriting. We are adding a dated diary to the practice book and refining the scoring criteria of our Hangul AI scoring engine so that scores tell your writing levels apart more clearly.
+Here is a preview of the next update to Hankan, the app where AI corrects your handwriting. We are adding a dated diary to the practice book and refining the scoring criteria of our Hangul AI scoring engine so that scores separate careful writing from careless writing more clearly.
 
 ## notice/hankan-next-update.005
 This is still in preparation, so the final design may differ.
@@ -5278,7 +5278,7 @@ This is still in preparation, so the final design may differ.
 Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
 
 ## notice/hankan-next-update.007
-A screen in development (design sketch). The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
+A screen in development (design sketch). Screens shown in Korean. The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
 
 ## notice/hankan-next-update.h1
 Diary
@@ -5326,13 +5326,13 @@ Screen and export
 <strong>Landscape and portrait layouts</strong>: The layout fits a tablet held either way. In portrait, a handle between the memo and the calendar switches between this week in one row and the whole month.
 
 ## notice/hankan-next-update.f13
-<strong>Handwriting font export</strong>: Download your handwriting as a font file (.ttf), install it on your computer and use it in documents (pass required).
+<strong>Handwriting font export</strong>: Download your handwriting as a font file (.ttf), install it on your computer and use it in documents (requires a pass).
 
 ## notice/hankan-next-update.h4
 Hangul AI Scoring Engine: Stricter Criteria
 
 ## notice/hankan-next-update.h4p
-Our own Hangul AI scoring engine scores five things: letter shape, stroke order, jamo placement, stroke angle and writing technique. The next update sharpens the separation between scores (before and after, on our test handwriting).
+Hankan scores your writing with a Hangul AI scoring engine that Monglebee built itself. It rates each piece of writing on five criteria: letter shape, stroke order, jamo placement, stroke angle and writing technique. The next update sharpens the separation between scores (before and after, on our test handwriting).
 
 ## notice/hankan-next-update.s1
 <strong>Misread-letter check</strong>: Writing that reads as a different letter is also compared with that letter’s reference, and scores 0 if it matches it better. Writing that cannot be read is compared with neighboring letters that differ by one jamo. A “란” written in a “한” square goes from 88 to 0, and a “다” in a “나” square from 83 to 0.
@@ -5381,3 +5381,12 @@ Read the preview
 
 ## notice/hankan-next-update.s6
 <strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.
+
+## notice/hankan-next-update.f14
+<strong>Correction notes</strong>: The shop owner reads what you wrote in the diary and leaves you a note.
+
+## notice/hankan-next-update.f15
+<strong>Collecting font material</strong>: Writing in the diary squares is collected on your device as material for your font, and you can see how many letters have been gathered. You can turn it on and off.
+
+## notice/hankan-next-update.f16
+<strong>Editing dictated memos</strong>: Correct the text of a memo you dictated.
