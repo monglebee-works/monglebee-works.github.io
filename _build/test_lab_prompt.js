@@ -60,4 +60,11 @@ assert.deepStrictEqual(P.privacy(blog), []);
 // 지어낸 숫자 없음: 고르지 않으면 틀에 숫자가 없다(길이·모양처럼 고른 값만)
 for (const t of Object.keys(P.TASKS)) assert(!/\d/.test(P.build(t, { topic: '도서관' }).replace(/\(1:1\)/, '')), t + ' 숫자');
 
+// 단추 막힘: 빈칸 있음 → 막힘 한 줄, 채움 → 풀림
+assert.strictEqual(P.gate(P.build('blog', {})), '빈칸 1곳을 채우면 복사할 수 있어요.');
+assert.strictEqual(P.gate(P.build('email', {})), '빈칸 2곳을 채우면 복사할 수 있어요.');
+assert.strictEqual(P.gate(P.build('blog', { topic: '도서관' })), '');
+assert.strictEqual(P.gate(''), '부탁 문장을 만들면 복사할 수 있어요.');
+assert.strictEqual(P.gate('😀✨'), '부탁 문장을 고치면 복사할 수 있어요.');
+
 console.log(`프롬프트 만들기 시험 통과: 일 ${Object.keys(P.TASKS).length}가지, 틀린 입력 6(+주제 길이·대괄호·줄바꿈), 개인정보 알림 3`);

@@ -93,7 +93,16 @@
     return '';
   }
 
-  const api = { TASKS, MAX, TOPIC_MAX, build, gaps, why, whyTopic, privacy, clean };
+  // 단추 위 한 줄: 막혀 있으면 왜 막혔는지 짧게, 풀려 있으면 ''
+  function gate(text) {
+    const t = (text || '').trim();
+    if (!t) return '부탁 문장을 만들면 복사할 수 있어요.';
+    const g = gaps(t);
+    if (g.length) return `빈칸 ${g.length}곳을 채우면 복사할 수 있어요.`;
+    return why(t) ? '부탁 문장을 고치면 복사할 수 있어요.' : '';
+  }
+
+  const api = { TASKS, MAX, TOPIC_MAX, build, gaps, why, gate, whyTopic, privacy, clean };
   if (typeof module !== 'undefined') { module.exports = api; return; }
   if (typeof document === 'undefined') return;
 
@@ -125,6 +134,10 @@
     $('#gap').textContent = g.length ? `채울 빈칸 ${g.length}곳: ${g.join(', ')}` : t.trim() ? '빈칸이 없어요. 복사해서 붙여 넣으면 돼요.' : '';
     $('#priv').textContent = p.length ? `${p.join('·')}처럼 보이는 글이 있어요. AI 사이트로 보내도 되는지 한 번 더 봐 주세요.` : '';
     $('#count').textContent = `${t.length.toLocaleString('ko-KR')}자`;
+    // 막힌 동안은 네 단추를 흐린 모양 + aria-disabled(누르면 지금처럼 무엇을 채울지 띄움), 풀리면 바로 평소 모양
+    const gt = gate(t);
+    $('#gate').textContent = gt;
+    document.querySelectorAll('#ask [data-ask]').forEach(b => b.setAttribute('aria-disabled', gt ? 'true' : 'false'));
   }
 
   function make(force) {

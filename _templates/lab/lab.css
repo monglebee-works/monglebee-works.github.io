@@ -185,6 +185,10 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 /* 제목 만들기: 제목마다 길이 줄 + 매체에서 보이는 모습(잘린 자리는 …). 매체 흉내는 바탕색 하나만 다르게 */
 .lab-text-short { min-height: 120px; }
 .lab-count { text-align: right; font-variant-numeric: tabular-nums; }
+/* 프롬프트 만들기: 빈칸이 남아 막힌 동안의 단추. 누르면 무엇을 채울지 알려 주므로 disabled 대신 aria-disabled */
+.lab-btn[aria-disabled="true"], .lab-btn[aria-disabled="true"]:hover { background: var(--lab-bg); border-color: var(--lab-hair); border-style: dashed; color: var(--lab-soft); cursor: not-allowed; }
+.lab-gate { font-weight: 700; font-size: 0.9375rem; }
+.lab-gate:empty { display: none; }
 .lab-ti { list-style: none; display: grid; gap: 0; }
 .lab-ti:empty { display: none; }
 .lab-ti li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--lab-hair); overflow-wrap: anywhere; }
