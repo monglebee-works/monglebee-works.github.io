@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko" data-look="a">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제목 만들기: 네이버 블로그·유튜브 쇼츠·인스타·카톡 제목 글자 수와 잘림 미리 보기 · 몽글비 AI 랩</title>
+<meta name="description" content="네이버 블로그, 유튜브 쇼츠, 인스타그램, 카톡 채널 메시지 제목의 글자 수를 재고 검색 결과나 피드에서 어디서 잘려 보이는지 미리 보여 줘요. 글에서 핵심 낱말을 뽑아 제목 후보를 만들고, 챗GPT·클로드·제미나이에 붙여 넣을 제목 부탁 문장도 만들어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="제목 만들기">
+<meta property="og:description" content="네이버 블로그, 유튜브 쇼츠, 인스타그램, 카톡 채널 메시지 제목의 글자 수를 재고 검색 결과나 피드에서 어디서 잘려 보이는지 미리 보여 줘요. 글에서 핵심 낱말을 뽑아 제목 후보를 만들고, 챗GPT·클로드·제미나이에 붙여 넣을 제목 부탁 문장도 만들어요.">
+<meta property="og:url" content="https://monglebee.com/lab/title/">
+<meta property="og:image" content="https://monglebee.com/img/og/lab-title.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="lab">
+<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, 제목 만들기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/site-local.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "매체별 글자 수는 어디서 나온 값인가요?", "acceptedAnswer": {"@type": "Answer", "text": "유튜브 제목 100자와 카톡 채널 메시지 제목 20자는 유튜브 고객센터와 카카오비즈니스 가이드에 나온 한도예요. 네이버 블로그 검색 결과와 유튜브 검색 결과, 인스타 피드에서 보이는 길이는 공식 안내가 없어서 「대략」으로 보여 드려요. 화면 크기와 글꼴에 따라 달라져요."}}, {"@type": "Question", "name": "글자 수는 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "공백을 넣어서 눈에 보이는 글자 하나를 한 자로 세요. 이모지도 한 자예요. 유튜브는 영문 기준 100자라고 안내해서, 한글 제목은 실제 화면에서 더 일찍 잘릴 수 있어요."}}, {"@type": "Question", "name": "제목 후보는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "넣은 글에서 두 번 넘게 나온 낱말을 골라 「○○ 알아보기」「○○ 하는 법」 같은 틀에 끼워요. 틀에는 숫자를 넣지 않고, 「충격」「무조건」 같은 과장 표현도 쓰지 않아요. 글에 없는 내용이 될 수 있으니 꼭 다시 읽어 보세요."}}, {"@type": "Question", "name": "넣은 글이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "길이 재기와 제목 후보 만들기, 부탁 문장 만들기는 이 기기의 브라우저 안에서만 해요. 넣은 글은 우리 쪽으로 오지 않아요. 부탁 문장을 챗GPT·클로드·제미나이에 붙여 넣는 순간부터는 글이 그 사이트로 가요."}}, {"@type": "Question", "name": "「과장으로 읽힐 수 있는 말」은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "내 제목 후보에 「충격」「역대급」「무조건」 같은 말이 들어 있으면 알려 드려요. 지우지는 않으니, 글 내용과 맞으면 그대로 써도 돼요."}}, {"@type": "Question", "name": "몇 자까지 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "제목은 한 번에 10줄까지 재요. 제목을 뽑을 글은 20자 넘게, 1만 자까지 봐요. 1만 자가 넘으면 앞 1만 자까지만 봐요."}}]}</script>
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/title/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/title/">
+<link rel="canonical" href="https://monglebee.com/lab/title/">
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/title/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">제목 만들기</li></ol></div></nav>
+<main id="main" class="lab-wrap">
+<header class="lab-head">
+<h1>제목 만들기</h1>
+<p class="lab-lead">네이버 블로그, 유튜브 쇼츠, 인스타그램, 카톡 채널 메시지에 올릴 제목의 길이를 재고, 검색 결과나 피드에서 어디서 잘려 보이는지 미리 보여 드려요. 글을 넣으면 핵심 낱말로 제목 후보도 만들어요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="m-h">
+<h2 id="m-h">어디에 올리나요</h2>
+<fieldset class="lab-q">
+<legend class="lab-sr">매체 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="media" value="naver" checked><span>네이버 블로그</span></label>
+<label><input type="radio" name="media" value="shorts"><span>유튜브 쇼츠</span></label>
+<label><input type="radio" name="media" value="insta"><span>인스타그램</span></label>
+<label><input type="radio" name="media" value="kakao"><span>카톡 채널 메시지</span></label>
+</div>
+</fieldset>
+<p class="lab-note" id="mediaNote"></p>
+</section>
+
+<section class="lab-sec" aria-labelledby="t-h">
+<h2 id="t-h">내 제목 후보</h2>
+<label class="lab-label" for="titles">한 줄에 하나씩(10줄까지)</label>
+<textarea class="lab-text lab-text-short" id="titles" aria-describedby="tErr" placeholder="예: 동네 도서관 주말 이용 안내&#10;아이와 가기 좋은 도서관 모임"></textarea>
+<p class="lab-err" id="tErr" role="alert"></p>
+<div class="lab-row"><button type="button" class="lab-btn" id="checkBtn">길이 재기</button></div>
+<p class="lab-say" role="status" id="tSum"></p>
+<ul class="lab-ti" id="tList"></ul>
+</section>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">글에서 제목 후보 만들기</h2>
+<label class="lab-label" for="txt">제목을 뽑을 글(한국어, 1만 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr" placeholder="여기에 블로그 글이나 영상 대본을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" id="runBtn">제목 후보 만들기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">제목 후보</h2>
+<p class="lab-warn">참고용이에요. 글 내용과 맞는지 꼭 확인해 주세요.</p>
+<div class="lab-out">
+<p class="lab-note" id="cSum"></p>
+<ul class="lab-ti" id="cList"></ul>
+<p class="lab-say" role="status" id="cSay"></p>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h" tabindex="-1">챗GPT·클로드·제미나이에 부탁하기</h2>
+<p class="lab-note">아래 문장을 복사해 붙여 넣으면 고른 매체의 길이에 맞춘 제목 후보를 받아요. 「지어낸 숫자 없이」「과장 없이」가 문장에 들어가 있어요. 붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">결과 알려 주기</h2>
+<p class="lab-note">해 본 결과 한 줄과 이 쪽 주소만 보내요. 넣은 글과 고른 파일은 보내지 않아요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">결과·주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<div class="lab-ad" data-ad-slot hidden></div>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이 도구 다음엔</h2>
+<ul class="lab-list"><li><a href="/lab/summary/"><strong>요약</strong><span>뉴스 기사·회의록을 세 줄로 추리기</span></a></li><li><a href="/lab/count/"><strong>글자 수 세기</strong><span>공백 포함·제외, 줄 수, SNS별 남은 글자</span></a></li></ul>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol><li>올릴 곳(네이버 블로그, 유튜브 쇼츠, 인스타그램, 카톡 채널 메시지)을 골라요.</li><li>생각해 둔 제목을 한 줄에 하나씩 넣고 길이 재기를 누르면, 글자 수와 잘려 보이는 모습이 나와요.</li><li>제목이 떠오르지 않으면 글을 넣고 제목 후보 만들기를 누르거나, 부탁 문장을 챗GPT·클로드·제미나이에 붙여 넣어요.</li></ol>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="when-h">
+<h2 id="when-h">이럴 때 쓰세요</h2>
+<ul><li>네이버 블로그 글 제목이 검색 결과에서 잘리는지 볼 때</li><li>유튜브 쇼츠 제목이 100자를 넘는지 볼 때</li><li>카톡 채널 메시지 제목을 20자 안에 맞출 때</li><li>인스타 본문 앞부분을 「더 보기」 전에 다 보이게 쓸 때</li></ul>
+</section>
+<section class="lab-sec lab-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">자주 묻는 질문</h2>
+<details><summary>매체별 글자 수는 어디서 나온 값인가요?</summary><p>유튜브 제목 100자와 카톡 채널 메시지 제목 20자는 유튜브 고객센터와 카카오비즈니스 가이드에 나온 한도예요. 네이버 블로그 검색 결과와 유튜브 검색 결과, 인스타 피드에서 보이는 길이는 공식 안내가 없어서 「대략」으로 보여 드려요. 화면 크기와 글꼴에 따라 달라져요.</p></details>
+<details><summary>글자 수는 어떻게 세나요?</summary><p>공백을 넣어서 눈에 보이는 글자 하나를 한 자로 세요. 이모지도 한 자예요. 유튜브는 영문 기준 100자라고 안내해서, 한글 제목은 실제 화면에서 더 일찍 잘릴 수 있어요.</p></details>
+<details><summary>제목 후보는 어떻게 만드나요?</summary><p>넣은 글에서 두 번 넘게 나온 낱말을 골라 「○○ 알아보기」「○○ 하는 법」 같은 틀에 끼워요. 틀에는 숫자를 넣지 않고, 「충격」「무조건」 같은 과장 표현도 쓰지 않아요. 글에 없는 내용이 될 수 있으니 꼭 다시 읽어 보세요.</p></details>
+<details><summary>넣은 글이 어디로 가나요?</summary><p>길이 재기와 제목 후보 만들기, 부탁 문장 만들기는 이 기기의 브라우저 안에서만 해요. 넣은 글은 우리 쪽으로 오지 않아요. 부탁 문장을 챗GPT·클로드·제미나이에 붙여 넣는 순간부터는 글이 그 사이트로 가요.</p></details>
+<details><summary>「과장으로 읽힐 수 있는 말」은 무엇인가요?</summary><p>내 제목 후보에 「충격」「역대급」「무조건」 같은 말이 들어 있으면 알려 드려요. 지우지는 않으니, 글 내용과 맞으면 그대로 써도 돼요.</p></details>
+<details><summary>몇 자까지 넣을 수 있나요?</summary><p>제목은 한 번에 10줄까지 재요. 제목을 뽑을 글은 20자 넘게, 1만 자까지 봐요. 1만 자가 넘으면 앞 1만 자까지만 봐요.</p></details>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">길이 재기와 제목 후보는 이 기기 안에서 만들고, 쓴 글은 우리 쪽으로 오지 않아요.</p>
+      </div>
+</footer>
+<script src="/mg-kakao.js" defer></script>
+<script src="/lab/lab.js" defer></script>
+<script src="/lab/summary.js" defer></script>
+<script src="/lab/title.js" defer></script>
+</body>
+</html>

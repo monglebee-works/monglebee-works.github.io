@@ -182,6 +182,23 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-words li { padding: 4px 12px; border: 1px solid var(--lab-edge); border-radius: var(--lab-r); background: var(--lab-honey-pale); font-weight: 700; }
 #chrome { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--lab-hair); }
 #chrome[hidden] { display: none; }
+/* 제목 만들기: 제목마다 길이 줄 + 매체에서 보이는 모습(잘린 자리는 …). 매체 흉내는 바탕색 하나만 다르게 */
+.lab-text-short { min-height: 120px; }
+.lab-ti { list-style: none; display: grid; gap: 0; }
+.lab-ti:empty { display: none; }
+.lab-ti li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--lab-hair); overflow-wrap: anywhere; }
+.lab-ti li .lab-btn { justify-self: start; }
+.lab-ti-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.lab-ti-n { color: var(--lab-soft); font-variant-numeric: tabular-nums; }
+.lab-ti li[data-state="over"] .lab-ti-head strong { text-decoration: underline 2px; text-underline-offset: 4px; }
+.lab-pv { display: grid; gap: 4px; padding: 12px var(--lab-pad); border: 1px solid var(--lab-hair); border-radius: var(--lab-r); background: var(--lab-panel); }
+.lab-pv-where { color: var(--lab-soft); font-size: 0.8125rem; }
+.lab-pv-title { font-weight: 700; }
+.lab-pv-shorts { background: var(--lab-ink); border-color: var(--lab-ink); }
+.lab-pv-shorts .lab-pv-where, .lab-pv-shorts .lab-pv-title { color: var(--lab-bg); }
+.lab-pv-insta .lab-pv-title { font-weight: 400; }
+.lab-pv-more { color: var(--lab-soft); }
+.lab-pv-kakao { border-radius: 16px; max-width: 320px; }
 
 /* 자주 묻는 질문 */
 .lab-faq details { border-bottom: 1px solid var(--lab-hair); }

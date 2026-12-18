@@ -1,0 +1,64 @@
+<header class="lab-head">
+<h1>제목 만들기</h1>
+<p class="lab-lead">네이버 블로그, 유튜브 쇼츠, 인스타그램, 카톡 채널 메시지에 올릴 제목의 길이를 재고, 검색 결과나 피드에서 어디서 잘려 보이는지 미리 보여 드려요. 글을 넣으면 핵심 낱말로 제목 후보도 만들어요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="m-h">
+<h2 id="m-h">어디에 올리나요</h2>
+<fieldset class="lab-q">
+<legend class="lab-sr">매체 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="media" value="naver" checked><span>네이버 블로그</span></label>
+<label><input type="radio" name="media" value="shorts"><span>유튜브 쇼츠</span></label>
+<label><input type="radio" name="media" value="insta"><span>인스타그램</span></label>
+<label><input type="radio" name="media" value="kakao"><span>카톡 채널 메시지</span></label>
+</div>
+</fieldset>
+<p class="lab-note" id="mediaNote"></p>
+</section>
+
+<section class="lab-sec" aria-labelledby="t-h">
+<h2 id="t-h">내 제목 후보</h2>
+<label class="lab-label" for="titles">한 줄에 하나씩(10줄까지)</label>
+<textarea class="lab-text lab-text-short" id="titles" aria-describedby="tErr" placeholder="예: 동네 도서관 주말 이용 안내&#10;아이와 가기 좋은 도서관 모임"></textarea>
+<p class="lab-err" id="tErr" role="alert"></p>
+<div class="lab-row"><button type="button" class="lab-btn" id="checkBtn">길이 재기</button></div>
+<p class="lab-say" role="status" id="tSum"></p>
+<ul class="lab-ti" id="tList"></ul>
+</section>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">글에서 제목 후보 만들기</h2>
+<label class="lab-label" for="txt">제목을 뽑을 글(한국어, 1만 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr" placeholder="여기에 블로그 글이나 영상 대본을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" id="runBtn">제목 후보 만들기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">제목 후보</h2>
+<p class="lab-warn">참고용이에요. 글 내용과 맞는지 꼭 확인해 주세요.</p>
+<div class="lab-out">
+<p class="lab-note" id="cSum"></p>
+<ul class="lab-ti" id="cList"></ul>
+<p class="lab-say" role="status" id="cSay"></p>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h" tabindex="-1">챗GPT·클로드·제미나이에 부탁하기</h2>
+<p class="lab-note">아래 문장을 복사해 붙여 넣으면 고른 매체의 길이에 맞춘 제목 후보를 받아요. 「지어낸 숫자 없이」「과장 없이」가 문장에 들어가 있어요. 붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->

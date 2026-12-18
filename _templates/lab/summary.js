@@ -51,8 +51,10 @@ function prompt(text, len) {
 }
 
 if (typeof module !== 'undefined') module.exports = { pick, keywords, why, prompt, LENGTH, MAX };
+if (typeof self !== 'undefined') self.labSummary = { keywords };   // 제목 만들기 쪽이 낱말 뽑기를 같이 쓴다
 
-if (typeof document !== 'undefined') (() => {
+// 화면 부분은 요약 쪽(길이 고르기가 있는 쪽)에서만 돈다
+if (typeof document !== 'undefined' && document.querySelector('input[name="len"]')) (() => {
   const { $, copy } = window.lab;
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const fmt = n => n.toLocaleString('ko-KR');
