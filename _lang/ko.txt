@@ -5311,7 +5311,7 @@ AI가 내 글씨를 교정하는 한칸 문방구의 다음 업데이트를 미�
 <strong>큰 화면 가로·세로 배치</strong>: 태블릿의 가로와 세로에 맞춰 배치합니다. 세로에서는 메모와 달력 사이 손잡이로 이번 주 한 줄과 한 달 달력을 오갑니다.
 
 ## notice/hankan-next-update.f13
-<strong>손글씨 폰트 파일 내보내기</strong>: 내 손글씨를 폰트 파일(.ttf)로 받아 컴퓨터에 설치해 문서에 쓸 수 있습니다(이용권).
+<strong>손글씨 폰트 파일 내보내기</strong>: 내 손글씨를 폰트 파일(.ttf)로 받아 맥에 설치해 문서에 쓸 수 있습니다(이용권).
 
 ## notice/hankan-next-update.h4
 한글 AI 평가엔진 채점 기준 고도화
@@ -5335,7 +5335,7 @@ AI가 내 글씨를 교정하는 한칸 문방구의 다음 업데이트를 미�
 <strong>칸 크기와 무관한 채점</strong>: 화면 크기에 따라 칸이 달라도 점수 차이가 없습니다. 168가지 경우로 시험했습니다.
 
 ## notice/hankan-next-update.end
-준비되는 대로 이곳 소식 칸에서 알려 드리겠습니다. 그동안에도 지금의 한칸 문방구는 그대로 사용할 수 있습니다.
+그동안 지금의 한칸 문방구는 그대로 쓸 수 있습니다.
 
 ## notice/hankan-next-update.a29
 <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>

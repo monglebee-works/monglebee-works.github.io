@@ -5326,7 +5326,7 @@ Screen and export
 <strong>Landscape and portrait layouts</strong>: The layout fits a tablet held either way. In portrait, a handle between the memo and the calendar switches between this week in one row and the whole month.
 
 ## notice/hankan-next-update.f13
-<strong>Handwriting font export</strong>: Download your handwriting as a font file (.ttf), install it on your computer and use it in documents (requires a pass).
+<strong>Handwriting font export</strong>: Download your handwriting as a font file (.ttf), install it on your Mac and use it in documents (requires a pass).
 
 ## notice/hankan-next-update.h4
 Hangul AI Scoring Engine: Stricter Criteria
@@ -5350,7 +5350,7 @@ Hankan scores your writing with a Hangul AI scoring engine that Monglebee built 
 <strong>Scoring independent of square size</strong>: Scores do not change when the squares are a different size on another screen. We tested 168 cases.
 
 ## notice/hankan-next-update.end
-We will announce it here in the news as soon as it is ready. Until then, the current Hankan keeps working as it does today.
+In the meantime, the current Hankan keeps working as it does today.
 
 ## notice/hankan-next-update.a29
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
