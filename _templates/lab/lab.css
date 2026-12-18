@@ -83,7 +83,7 @@ html, body { overflow-x: clip; }
 .lab-list a span { color: var(--lab-soft); font-size: 0.9375rem; }
 .lab-list a:hover strong { text-decoration-color: var(--lab-ink); }
 .lab-list a:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 0; }
-[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden], .lab-sec[hidden] { display: none; }
+[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden], .lab-sec[hidden], .lab-btn[hidden] { display: none; }
 /* 광고 자리: 광고가 없으면 높이 0으로 숨김(hidden). 광고를 붙일 때 hidden 을 뗀다 */
 .lab-ad[hidden], .lab-ad:empty { display: none; }
 
