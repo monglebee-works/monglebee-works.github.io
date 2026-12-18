@@ -1,4 +1,4 @@
-// 세팅기: 고른 항목의 세팅 부탁 글(에이전트에 통째로 붙여 넣는 글)을 그대로 보여 주고, 복사하거나 md 파일로 받는다.
+// AI 원클릭 세팅: 고른 항목의 세팅 부탁 글(에이전트에 통째로 붙여 넣는 글)을 그대로 보여 주고, 복사하거나 md 파일로 받는다.
 // 모든 글은 같은 뼈대(1 묻기 → 2 설치·설정 → 3 백업과 확인 → 4 시험 → 5 되돌리기)로 make() 가 짓는다. 서버로 보내는 길은 없다.
 // 명령과 주소는 각 항목 src 의 공식 안내에 있는 것만 쓴다. 항목을 더하려면 ITEMS 에 하나 더 넣으면 된다.
 // 핵심 함수는 node 에서도 돈다(_build/test_lab_setting.js).
@@ -348,7 +348,7 @@ ${it.src.map(([n, u]) => `- ${n}: ${u}`).join('\n')}
     $('#outWhere').textContent = `붙여 넣는 곳: ${it.where}. 글 ${lines(text)}줄.`;
     $('#paste').textContent = text;
     $('#outDone').textContent = '';
-    window.lab.line = `몽글비 AI 랩 세팅기에서 「${it.name}」 세팅 글을 받았어요.`;
+    window.lab.line = `몽글비 AI 랩 AI 원클릭 세팅에서 「${it.name}」 세팅 글을 받았어요.`;
   }
   // 주소 끝(#youtube 같은)으로 항목을 고른다: 처음 열 때와, 같은 쪽에서 주소 끝만 바뀔 때. 그때는 결과 제목까지 내려 준다
   const still = matchMedia('(prefers-reduced-motion: reduce)');

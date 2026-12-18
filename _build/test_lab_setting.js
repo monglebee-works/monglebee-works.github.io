@@ -1,4 +1,4 @@
-// 세팅기 시험: node _build/test_lab_setting.js
+// AI 원클릭 세팅 시험: node _build/test_lab_setting.js
 // 항목마다 글에 다섯 단계와 지킬 것이 다 있는지, 20줄 넘는지, 금지 낱말이 없는지, 주소가 공식 안내 주소인지 본다.
 const assert = require('assert');
 const S = require('../_templates/lab/setting.js');
@@ -35,4 +35,4 @@ for (const it of S.ITEMS) {
   // sudo 를 돌리라는 글 없음(보여 주고 묻기만)
   assert(!/sudo [a-z]/.test(t), `${it.id}: sudo 명령`);
 }
-console.log(`세팅기 시험 통과: 항목 ${S.ITEMS.length}개, 줄 수 ${S.ITEMS.map(i => S.lines(S.make(i))).join('·')}, 금지 낱말 ${BAN.length}개 중 0`);
+console.log(`AI 원클릭 세팅 시험 통과: 항목 ${S.ITEMS.length}개, 줄 수 ${S.ITEMS.map(i => S.lines(S.make(i))).join('·')}, 금지 낱말 ${BAN.length}개 중 0`);
