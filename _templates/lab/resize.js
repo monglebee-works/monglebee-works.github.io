@@ -10,7 +10,7 @@
 
   function clearOut(msg) {
     out = null; clearTimeout(timer); seq++;
-    const p = $('#prev'); if (p.src) URL.revokeObjectURL(p.src); p.removeAttribute('src'); p.hidden = true;
+    const p = $('#prev'); if (p.src) URL.revokeObjectURL(p.src); p.removeAttribute('src'); p.alt = ''; p.hidden = true;
     $('#saveBtn').disabled = true; $('#outDone').textContent = ''; $('#outSay').textContent = msg;
   }
   // 칸 값 확인: 정수 1~MAX 이면 숫자, 아니면 null 과 안내
