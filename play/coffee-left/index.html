@@ -325,7 +325,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function measure() {
     if (!/^\d\d:\d\d$/.test(off.value)) { msg.textContent = T.pick; return false; }
     const d = new Date(), now = d.getHours() * 60 + d.getMinutes(), [h, m] = off.value.split(':').map(Number);
-    const left = Math.max(0, h * 60 + m - now);
+    let diff = h * 60 + m - now; if (diff < -720) diff += 1440;   // 밤에 새벽 시각을 고르면 다음 날로 본다
+    const left = Math.max(0, diff);
     cups = 0; st = { left, at: `${pad(d.getHours())}:${pad(d.getMinutes())}` };
     msg.textContent = left ? '' : T.past;
     return true;

@@ -19,7 +19,7 @@
     s.onload = () => { try { if (!Kakao.isInitialized()) Kakao.init(CONF.key); } catch {} done(window.Kakao || null); };   // init 은 불러오자마자 한 번만
     s.onerror = () => done(null); document.head.append(s);
     setTimeout(() => done(null), 8000);
-  }));
+  }).then(K => { if (!K) loading = null; return K; }));   // 못 불러왔으면 다음 누름에 다시 시도
   async function sdk() {
     const K = await load(); if (!K) return null;
     try { if (!K.isInitialized()) K.init(CONF.key); return K.Share ? K : null; } catch { return null; }
@@ -32,7 +32,7 @@
       let img = ogOf(o.url);
       if (o.blob) try {   // 그림이 없으면(AI 랩 도구 공유) 올리지 않고 쪽 og 그림을 쓴다
         const dt = new DataTransfer(); dt.items.add(new File([o.blob], o.name, { type: 'image/png' }));
-        const r = await K.Share.uploadImage({ file: dt.files }); img = r.infos.original.url;
+        const r = await Promise.race([K.Share.uploadImage({ file: dt.files }), new Promise((_, no) => setTimeout(no, 10000))]); img = r.infos.original.url;
       } catch {}
       if (!img) return false;
       const t = TXT[L()], link = u => ({ mobileWebUrl: u, webUrl: u });

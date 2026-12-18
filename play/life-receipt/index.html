@@ -386,7 +386,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     if (ls.length < MIN) { msg.textContent = T.few(ls.length); day.focus(); return; }
     msg.textContent = day.value.split('\n').some(l => [...l.trim()].length > T.lineMax) ? T.cut : '';
     if (ls.length > MAX) { ls = ls.slice(0, MAX); msg.textContent = T.many; }
-    day.value = ls.join('\n');
     rc = roll(ls); render(false);
     result.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
     result.focus({ preventScroll: true });

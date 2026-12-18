@@ -272,7 +272,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     const li = document.querySelectorAll('#terms li');
     li[3].textContent = done ? T.done : caught() ? T.tired : tries ? T.plea[Math.min(tries, T.plea.length) - 1] : T.first;
     $('#tries').textContent = T.tries(tries);
-    $('#mood').textContent = T.mood + T.moods[Math.min(3, Math.floor(tries / limit * 4))];
+    $('#mood').textContent = T.mood + T.moods[Math.min(3, (limit ? Math.floor(tries / limit * 4) : 3))];
     btn.classList.toggle('tired', caught() && !done); btn.disabled = done;
     btn.textContent = done ? T.agreed : caught() ? T.tired_btn : T.btn;
     $('#stamp').hidden = !done; $('#rest').hidden = done || caught(); $('#result').hidden = !done;
