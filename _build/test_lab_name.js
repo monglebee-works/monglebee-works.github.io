@@ -27,7 +27,10 @@ assert(make('앱', 'fun', '메모').every(x => !/앱/.test(x.name)));
 // 넣은 낱말이 후보에 들어감, 만드는 방법 셋이 다 쓰임
 assert(make('빵집', 'warm', '보리').filter(x => x.name.includes('보리')).length >= 3);
 const ways = new Set(make('빵집', 'warm', '보리').concat(make('꽃집', 'fun')).map(x => x.way));
-assert(ways.has('낱말 엮기') && ways.has('줄임') && ways.has('소리 맞추기'), String([...ways]));
+assert(ways.has('낱말 엮기') && ways.has('소리 맞추기'), String([...ways]));
+assert.deepStrictEqual(make('반찬 가게', 'warm').filter(x => x.way === '줄임').map(x => x.name), ['반가']);
+assert.deepStrictEqual(make('빵집', 'warm', '하늘, 바다').filter(x => x.way === '줄임').map(x => x.name), ['하바 빵집']);
+assert(make('빵집', 'warm', '보리').some(x => x.name === '햇보리' && x.way === '낱말 엮기'));
 // 느낌이 다르면 후보가 다름
 assert.notDeepStrictEqual(make('카페', 'warm').map(x => x.name), make('카페', 'trust').map(x => x.name));
 
@@ -51,7 +54,13 @@ assert(!ALLW.includes('깡총') && ALLW.includes('깡충') && !ALLW.includes('�
 for (const w of WHATS) for (const f of Object.keys(FEEL)) for (const ws of WORDS) {
   const r = make(w, f, ws);
   for (const fw of FEEL[f].words) if (fw.length > 1) assert(r.filter(x => x.name.split(' ')[0].startsWith(fw)).length <= 1, `느낌 낱말 ${fw} 겹침: ${w}/${f}/${ws} ${r.map(x => x.name)}`);
-  for (const x of r.filter(x => x.way === '줄임')) assert(SHORTABLE.test(x.name), `뜻 없는 줄임: ${x.name}`);
+  // 줄임으로 표시된 후보는 넣은 낱말(없으면 하는 일 낱말)의 첫 글자들로만 되어 있다. 뒤에 하는 일을 붙였으면 그것은 뗀 뒤 본다
+  const srcs = (ws.split(',').map(x => x.trim()).filter(Boolean).length >= 2 ? ws.split(',').map(x => x.trim()).filter(Boolean) : w.split(' ')).slice(0, 3);
+  for (const x of r.filter(x => x.way === '줄임')) assert.strictEqual(x.name.split(' ')[0], srcs.map(z => z[0]).join(''), `줄임이 아닌데 줄임: ${x.name} (${srcs})`);
+  // 낱말 엮기로 표시된 후보는 넣은 낱말·하는 일·꾸러미 낱말(또는 그 첫 글자)만으로 되어 있다
+  const pieces = ALLW.concat(ALLW.map(z => z[0]), ws.split(',').map(x => x.trim()).filter(Boolean), w.split(' '), ['빵공방', '배움터', '찻집', '카페', '밥집', '식당', '꽃방', '머리방', '공부방', '빵집', '학원']);
+  const fits = t => !t || pieces.some(pc => pc && t.startsWith(pc) && fits(t.slice(pc.length)));
+  for (const x of r.filter(x => x.way === '낱말 엮기')) assert(x.name.split(' ').every(fits), `엮기 아닌데 엮기: ${x.name}`);
 }
 
 // 관문 2차 반려: 짧은 상표 이름이 말 앞에 붙어도 막고, 후보에도 안 나옴

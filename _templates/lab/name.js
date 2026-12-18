@@ -1,5 +1,5 @@
 // 이름 짓기(회사·가게·앱): 세 길, 서버로 보내는 길은 없다.
-// (1) 기기 안 규칙으로 이름 후보: 우리말 낱말 엮기, 줄임, 소리 맞추기. 낱말 꾸러미는 우리가 고른 우리말 낱말이다.
+// (1) 기기 안 규칙으로 이름 후보: 우리말 낱말 엮기, 줄임(넣은 말의 첫 글자들), 소리 맞추기. 낱말 꾸러미는 우리가 고른 우리말 낱말이다.
 // (2) 크롬 글쓰기 기능(Writer)이 있으면 기기 안에서 후보를 더 받는다. (3) 없으면 챗GPT·클로드·제미나이 부탁 문장.
 // 널리 알려진 상표·회사 이름은 넣은 낱말로도, 후보로도 내지 않는다. 상표 검색 결과는 가져오지 않고 키프리스로 보내기만 한다.
 // make·why·prompt 는 node 에서도 돈다(_build/test_lab_name.js).
@@ -81,9 +81,12 @@ function make(whatRaw, feel = 'warm', wordsRaw = '') {
   // 낱말 엮기(넣은 낱말만 덩그러니 남는 것은 이름이 아니라 빼고, 뒤에 붙일 말이 있을 때만 「낱말 하는 일」)
   add(tail(fw[0], t0), '낱말 엮기', fw[0]);
   if (u) { add(`${fw[1]}${u}`, '낱말 엮기', fw[1]); if (t1) add(`${u} ${t1}`, '낱말 엮기'); else add(`${u}${fw[2]}`, '낱말 엮기', fw[2]); }
-  // 줄임: 첫 글자만 떼어도 뜻이 서는 느낌 낱말 + 넣은 두 글자 넘는 낱말. 햇살+보리 → 햇보리. 그런 낱말이 없으면 만들지 않는다
+  // 낱말 엮기: 첫 글자만 떼어도 뜻이 서는 느낌 낱말의 앞 글자 + 넣은 낱말(햇살+보리 → 햇보리)
   const long = fw.find(w => [...w].length >= 2 && SHORTABLE.test(w) && !used.has(w));
-  if (long && u && [...u].length >= 2 && SYL.test(u)) add(`${first(long)}${u}`, '줄임', long);
+  if (long && u && [...u].length >= 2 && SYL.test(u)) add(`${first(long)}${u}`, '낱말 엮기', long);
+  // 줄임: 넣은 낱말이 둘 넘으면 그 첫 글자들, 아니면 하는 일이 두 낱말 넘을 때 그 첫 글자들만 모은다(반찬 가게 → 반가, 하늘·바다 → 하바)
+  const src = (words.length >= 2 ? words : what.split(' ')).slice(0, 3);
+  if (src.length >= 2 && src.every(w => [...w].length >= 2 && SYL.test(w))) add(tail(src.map(first).join(''), words.length >= 2 ? t0 : ''), '줄임');
   add(tail(fw[2], t1), '낱말 엮기', fw[2]);
   if (words[1]) add(`${u}${words[1]}`, '낱말 엮기');
   // 소리 맞추기: 넣은 낱말(없으면 하는 일)과 첫소리가 같은 느낌 낱말을 앞에. 재미있는 느낌이면 한 글자 소리를 겹쳐 쓴다(콩콩·퐁퐁)
@@ -140,7 +143,7 @@ function go(e) {
   $('#list').innerHTML = list.map(x => `<li class="lab-ti-row lab-nm"><span class="lab-ti-t">${esc(x.name)}</span><span class="lab-ti-n">${x.n}자</span>`
     + `<button type="button" class="lab-mini" data-copy="${esc(x.name)}" aria-label="「${esc(x.name)}」 복사">복사</button>`
     + `<button type="button" class="lab-mini" data-tm="${esc(x.name)}" aria-label="「${esc(x.name)}」 복사하고 키프리스 상표 검색 열기">상표 찾기</button>`
-    + `<span class="lab-nm-way">${x.way} · 상표·도메인은 따로 확인하세요</span></li>`).join('');
+    + `<span class="lab-nm-way">${x.way}</span></li>`).join('');   // 상표 확인 안내는 목록 위 알림에 한 번만
   $('#say').textContent = ''; $('#aiSay').textContent = ''; $('#aiResult').textContent = ''; $('#askSay').textContent = '';
   out.hidden = false;
   window.lab.line = `몽글비 AI 랩 이름 짓기로 ${FEEL[feel()].label} 느낌의 이름 후보를 만들어 봤어요.`;   // 넣은 말은 담지 않는다
