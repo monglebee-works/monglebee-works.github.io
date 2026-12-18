@@ -25,7 +25,7 @@
 
 /* 바깥 글꼴을 받지 않으므로 사이트의 세 글꼴 자리를 모두 시스템 고딕으로 */
 /* 사이트 머리글 「NEW」 표시를 랩 쪽에서만 11px 로(읽히는 최소 크기) */
-.lab-page .nav-new { font-size: 11px; }
+.lab-page .nav-new { font-size: 11px; animation: none; }
 .lab-page { --font-head: var(--lab-font); --font-body: var(--lab-font); --font-pixel: var(--lab-font); --font-display: var(--lab-font); background: var(--lab-bg); color: var(--lab-ink); font-family: var(--lab-font); }
 html, body { overflow-x: clip; }
 

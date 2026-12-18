@@ -147,7 +147,7 @@ def build(frame, lang_menu, ko):
         return 0
     OUT.mkdir(exist_ok=True)
     css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-    (OUT / "site-local.css").write_text(re.sub(r"^@import [^\n]*\n", "", css, flags=re.M), encoding="utf-8")
+    (OUT / "site-local.css").write_text(re.sub(r"^@import [^\n]*\n", "", css, flags=re.M).replace('"Hah' + 'mlet", ', ""), encoding="utf-8")
     for f in TPL.iterdir():
         if f.suffix in (".css", ".js"):
             shutil.copyfile(f, OUT / f.name)
@@ -200,7 +200,7 @@ def frag(name, ko):
 
 def log_rows():
     lines = json.loads((SRC / "experiment.json").read_text(encoding="utf-8"))["lines"]
-    return "\n".join(f'<li>{esc(l["date"])} · {l["day"]}일째 · {esc(l["balance"])}</li>' for l in lines)
+    return "\n".join(f'<li>{esc(l["date"])} · {esc(l["stage"])} · {esc(l["what"])} {esc(l["balance"])}</li>' for l in lines)
 
 
 def build_sub(frame, lang_menu, ko):
@@ -210,7 +210,7 @@ def build_sub(frame, lang_menu, ko):
         ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 임원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
          f"{n}=/lab/, 컨설팅", frag("consulting", ko)),
         ("lab/class/index.html", f"AI 강의 · {n}", "코딩을 몰라도 앱 하나는 만들어 봅니다. 바이브 코딩 첫걸음부터 AI 직원 만들기까지 다섯 과정을 소개합니다.", f"{n}=/lab/, 강의", frag("class", ko)),
-        ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 날마다 한 줄씩 기록합니다.", f"{n}=/lab/, 실험", exp),
+        ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 기록이 생길 때마다 한 줄씩 남깁니다.", f"{n}=/lab/, 실험", exp),
     ]
     for rel, title, desc, crumbs, body in spec:
         path = "/" + rel[:-len("index.html")]
@@ -221,9 +221,16 @@ def build_sub(frame, lang_menu, ko):
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
-    # 제안서: 손으로 만든 한 장 문서(인쇄용)를 그대로. canonical 만 더한다.
+    # 제안서: 다른 하위 쪽과 같은 틀(머리글·바닥글·바탕·글꼴), 모양은 consult.css 의 .lc-prop
+    ptitle = "컨설팅과 강의 제안서 · " + n
+    pdesc = "사장 1명과 AI 임원들이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다."
     path = "/lab/consulting/proposal/"
-    s = (SRC / "proposal.frag").read_text(encoding="utf-8").replace("{{lab.name}}", n)
-    s = s.replace("</title>", f'</title>\n<link rel="canonical" href="{SITE}{path}">', 1)
+    body = frag("proposal", ko)
+    s = SUBHEAD.replace('<main id="main" class="lc-wrap">', '<main id="main" class="lc-prop">').format(
+        site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(ptitle), desc=esc(pdesc), ogtitle="컨설팅과 강의 제안서",
+        crumbs=esc(f"{n}=/lab/, 컨설팅=/lab/consulting/, 제안서"), ogimg="/img/og.png", body=body)
+    s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu("lab/consulting/proposal/index.html", "ko", ["ko"], names, ko))
+    s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
+    s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
     out = ROOT / "lab/consulting/proposal/index.html"; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
     PAGES.append("lab/consulting/proposal/index.html")

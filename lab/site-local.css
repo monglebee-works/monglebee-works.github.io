@@ -25,7 +25,7 @@
   --honey: #E6BD55; --sky: #A9D0DE; --pink: #E290A6; --mint: #63B0AA; --tin: var(--pic-tin);
 
   /* --font-display 는 공유 카드 그림(canvas)이 html 에서 읽는 이름이라 main 값 그대로. 화면 안에서는 body 에서 --font-head 로 바뀐다 */
-  --font-display: "Hahmlet", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", ui-serif, serif;
+  --font-display: "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", ui-serif, serif;
   --font-head: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-body: "Gowun Dodum", "Apple SD Gothic Neo", system-ui, sans-serif;
   --font-pixel: "Galmuri11", "Apple SD Gothic Neo", "Gowun Dodum", system-ui, sans-serif; /* 로고·작은 꼬리표에만 */
