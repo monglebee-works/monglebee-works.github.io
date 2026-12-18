@@ -48,16 +48,29 @@ if (typeof window !== 'undefined' && window.lab) (() => {
       list.append(li);
     });
     $('#makeBtn').disabled = !items.length;
-    $('#outSay').textContent = items.length ? `사진 ${items.length}장, ${items.length}쪽 PDF가 돼요.` : '사진을 고르면 PDF를 만들 수 있어요.';
+    $('#outSay').textContent = items.length ? `사진 ${items.length}장, ${items.length}쪽 PDF가 돼요.${skipped.length ? ` 넣지 못한 파일 ${skipped.length}개는 빼요.` : ''}` : '사진을 고르면 PDF를 만들 수 있어요.';
   }
   function move(i, a) {
     if (a === 'del') { URL.revokeObjectURL(items[i].url); items.splice(i, 1); }
     else { const j = a === 'up' ? i - 1 : i + 1; [items[i], items[j]] = [items[j], items[i]]; }
     render(); $('#outDone').textContent = '';
   }
-  $('#files').addEventListener('change', e => {
-    [...e.target.files].filter(f => f.type.startsWith('image/')).forEach(file => items.push({ file, url: URL.createObjectURL(file) }));
-    e.target.value = ''; render();
+  // 고를 때 바로 열어 본다: 사진이 아니거나 열리지 않으면 목록에 넣지 않고 이름과 이유를 보여 준다(그래서 「N장, N쪽」이 실제 쪽 수와 같다)
+  const skipped = [];
+  function renderSkip() {
+    $('#skipBox').hidden = !skipped.length;
+    $('#skip').innerHTML = '';
+    skipped.forEach(x => { const li = document.createElement('li'); li.textContent = `${x.name}: ${x.why}`; $('#skip').append(li); });
+  }
+  $('#files').addEventListener('change', async e => {
+    const files = [...e.target.files]; e.target.value = '';
+    $('#outSay').textContent = '고른 파일을 열어 보는 중이에요.';
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) { skipped.push({ name: file.name, why: '사진 파일이 아니에요.' }); continue; }
+      try { (await createImageBitmap(file)).close(); items.push({ file, url: URL.createObjectURL(file) }); }
+      catch { skipped.push({ name: file.name, why: '사진을 열 수 없어요. 파일이 깨졌거나 이 브라우저가 못 여는 형식이에요.' }); }
+    }
+    render(); renderSkip(); $('#outDone').textContent = '';
   });
   async function jpeg(file) {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });

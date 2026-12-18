@@ -7,8 +7,8 @@
 <h2 id="in-h">쓰는 칸</h2>
 <label class="lab-file"><input type="file" id="file" accept="image/*"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
 <div class="lab-grid2">
-<div class="lab-sec"><label class="lab-label" for="w">가로(px)</label><input class="lab-num" id="w" type="number" inputmode="numeric" min="1" max="10000" disabled></div>
-<div class="lab-sec"><label class="lab-label" for="h">세로(px)</label><input class="lab-num" id="h" type="number" inputmode="numeric" min="1" max="10000" disabled></div>
+<div class="lab-sec"><label class="lab-label" for="w">가로(px)</label><input class="lab-num" id="w" type="number" inputmode="numeric" min="1" max="8000" aria-describedby="wErr" disabled><p class="lab-err" id="wErr" role="alert"></p></div>
+<div class="lab-sec"><label class="lab-label" for="h">세로(px)</label><input class="lab-num" id="h" type="number" inputmode="numeric" min="1" max="8000" aria-describedby="hErr" disabled><p class="lab-err" id="hErr" role="alert"></p></div>
 </div>
 <label class="lab-check"><input type="checkbox" id="keep" checked><span>비율 지키기</span></label>
 <div class="lab-row" role="group" aria-label="빠르게 줄이기">
@@ -39,5 +39,5 @@
 <li>가로나 세로 숫자를 바꾸거나 절반·긴 쪽 1080을 눌러요. 비율 지키기를 켜 두면 다른 쪽이 따라 바뀌어요.</li>
 <li>결과 내려받기를 누르면 바뀐 사진이 저장돼요.</li>
 </ol>
-<p>사진 속 위치 같은 정보(메타데이터)는 결과에 담기지 않아요.</p>
+<p>가로·세로는 1부터 8,000px까지 넣을 수 있어요. 사진 속 위치 같은 정보(메타데이터)는 결과에 담기지 않아요.</p>
 </section>
