@@ -247,8 +247,8 @@ const 연누름 = (연때) => !!이누름 && (이누름.때 - 연때 < 500 || (!
 addEventListener('pointerdown', (e) => { 앞누름 = 이누름; 이누름 = { 때: e.timeStamp, x: e.clientX, y: e.clientY }; }, true);
 let 소식연때 = -1e9; // 우체통을 톡톡 누른 두 번째가 막 열린 소식 줄에 닿아 새 창이 열리지 않게
 addEventListener('click', (e) => { if (e.detail && e.target.closest?.('#news') && 연누름(소식연때)) { e.preventDefault(); e.stopPropagation(); } }, true);
-// 땅이나 안내 글처럼 단추가 아닌 곳은 닿기만 해도 막 누르는 중으로 침(떼는 신호가 안 와도, 안내 상자를 연달아 누르다 우체통·임원에 닿아도 안 열리게). 누른 자리 처리 뒤에 적음
-addEventListener('pointerdown', (e) => { if (!S.zone && !e.target.closest?.('button,a,#talk,#news')) { 땅때 = Math.max(땅때, e.timeStamp); if (e.target !== cv) 갈집 = null; } });
+// 땅이나 안내 글처럼 단추가 아닌 곳은(채팅 판은 빼고) 닿기만 해도 막 누르는 중으로 침(떼는 신호가 안 와도, 안내 상자를 연달아 누르다 우체통·임원에 닿아도 안 열리게). 누른 자리 처리 뒤에 적음
+addEventListener('pointerdown', (e) => { if (!S.zone && !e.target.closest?.('button,a,#talk,#news,#chat')) { 땅때 = Math.max(땅때, e.timeStamp); if (e.target !== cv) 갈집 = null; } });
 function 단추누름(b, 집, 할일) { // 이름표는 그 집, 임원은 null. 할일: 쉬었다 누르거나 자판으로 골랐을 때
   let 눌 = null;
   b.addEventListener('pointerdown', (e) => {
