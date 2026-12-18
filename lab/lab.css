@@ -83,7 +83,7 @@ html, body { overflow-x: clip; }
 .lab-list a span { color: var(--lab-soft); font-size: 0.9375rem; }
 .lab-list a:hover strong { text-decoration-color: var(--lab-ink); }
 .lab-list a:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 0; }
-[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden], .lab-sec[hidden], .lab-btn[hidden] { display: none; }
+[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden], .lab-sec[hidden], .lab-btn[hidden], .lab-q[hidden], .lab-note[hidden] { display: none; }
 /* 광고 자리: 광고가 없으면 높이 0으로 숨김(hidden). 광고를 붙일 때 hidden 을 뗀다 */
 .lab-ad[hidden], .lab-ad:empty { display: none; }
 
@@ -184,6 +184,7 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 #chrome[hidden] { display: none; }
 /* 제목 만들기: 제목마다 길이 줄 + 매체에서 보이는 모습(잘린 자리는 …). 매체 흉내는 바탕색 하나만 다르게 */
 .lab-text-short { min-height: 120px; }
+.lab-count { text-align: right; font-variant-numeric: tabular-nums; }
 .lab-ti { list-style: none; display: grid; gap: 0; }
 .lab-ti:empty { display: none; }
 .lab-ti li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--lab-hair); overflow-wrap: anywhere; }

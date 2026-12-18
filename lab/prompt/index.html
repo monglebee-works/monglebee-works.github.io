@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko" data-look="a">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬프트 만들기: 챗GPT·클로드·제미나이 부탁 문장 만들기 · 몽글비 AI 랩</title>
+<meta name="description" content="블로그 글, 요약, 이메일, 그림처럼 하고 싶은 일을 고르고 읽을 사람·말투·길이·형식·피할 것을 채우면 챗GPT·클로드·제미나이에 붙여 넣을 부탁 문장(프롬프트)을 만들어요. 문장은 그대로 고쳐 쓸 수 있고, 채울 빈칸이 남으면 알려 줘요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="프롬프트 만들기">
+<meta property="og:description" content="블로그 글, 요약, 이메일, 그림처럼 하고 싶은 일을 고르고 읽을 사람·말투·길이·형식·피할 것을 채우면 챗GPT·클로드·제미나이에 붙여 넣을 부탁 문장(프롬프트)을 만들어요. 문장은 그대로 고쳐 쓸 수 있고, 채울 빈칸이 남으면 알려 줘요.">
+<meta property="og:url" content="https://monglebee.com/lab/prompt/">
+<meta property="og:image" content="https://monglebee.com/img/og/lab-prompt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="lab">
+<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, 프롬프트 만들기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/site-local.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "프롬프트가 뭐예요?", "acceptedAnswer": {"@type": "Answer", "text": "AI에게 보내는 부탁 문장이에요. 무엇을, 누구에게, 어떤 말투와 길이로 해 달라고 적을수록 원하는 답에 가까워져요."}}, {"@type": "Question", "name": "만든 문장을 고쳐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 부탁 문장 칸은 글칸이라 마음대로 고칠 수 있어요. 직접 고친 뒤에는 위 칸을 바꿔도 자동으로 덮어쓰지 않고, 「고른 대로 다시 만들기」를 누를 때만 새로 만들어요."}}, {"@type": "Question", "name": "[ ] 는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "채워야 할 빈칸이에요. 빈칸이 남아 있으면 복사하기 전에 무엇을 채울지 알려 드려요. 채우지 않을 거면 [ ]를 지우면 돼요."}}, {"@type": "Question", "name": "넣은 글이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "부탁 문장은 이 기기의 브라우저 안에서 만들고, 넣은 글은 우리 쪽으로 오지 않아요. 챗GPT·클로드·제미나이에 붙여 넣는 순간부터는 글이 그 사이트로 가요. 휴대폰 번호·주민등록번호·이메일 주소처럼 보이는 글이 있으면 한 번 더 알려 드려요."}}, {"@type": "Question", "name": "AI 답을 그대로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 답에는 틀린 사실이나 지어낸 숫자가 섞일 수 있어요. 부탁 문장에 「확실하지 않은 것은 지어내지 말아 달라」는 말을 넣어 두지만, 쓰기 전에 꼭 확인해 주세요."}}, {"@type": "Question", "name": "몇 자까지 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "주제는 200자까지, 부탁 문장은 2만 자까지예요. 긴 글은 부탁 문장 칸의 빈칸 자리에 바로 붙여 넣으면 돼요."}}]}</script>
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/prompt/">
+<link rel="canonical" href="https://monglebee.com/lab/prompt/">
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/prompt/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">프롬프트 만들기</li></ol></div></nav>
+<main id="main" class="lab-wrap">
+<header class="lab-head">
+<h1>프롬프트 만들기</h1>
+<p class="lab-lead">블로그 글, 요약, 이메일, 그림처럼 하고 싶은 일을 고르고 몇 칸을 채우면 챗GPT·클로드·제미나이에 붙여 넣을 부탁 문장을 만들어 드려요. 만든 문장은 그대로 고쳐 쓸 수 있어요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="task-h">
+<h2 id="task-h">무엇을 부탁하나요</h2>
+<fieldset class="lab-q">
+<legend class="lab-sr">하고 싶은 일 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="task" value="blog" checked><span>블로그 글</span></label>
+<label><input type="radio" name="task" value="summary"><span>요약</span></label>
+<label><input type="radio" name="task" value="email"><span>이메일</span></label>
+<label><input type="radio" name="task" value="image"><span>그림</span></label>
+</div>
+</fieldset>
+</section>
+
+<section class="lab-sec" aria-labelledby="fill-h">
+<h2 id="fill-h">몇 칸 채우기</h2>
+<div class="lab-q">
+<label class="lab-label" for="topic" id="topicLabel">글 주제</label>
+<input class="lab-input" id="topic" type="text" maxlength="400" autocomplete="off" aria-describedby="topicErr">
+<p class="lab-err" id="topicErr" role="alert"></p>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="who" id="whoLabel">읽을 사람</label>
+<input class="lab-input" id="who" type="text" autocomplete="off">
+</div>
+<div class="lab-grid2">
+<div class="lab-q">
+<label class="lab-label" for="tone" id="toneLabel">말투</label>
+<select class="lab-input" id="tone"></select>
+</div>
+<div class="lab-q" id="lengthBox">
+<label class="lab-label" for="length">길이</label>
+<select class="lab-input" id="length"></select>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="format" id="formatLabel">형식</label>
+<select class="lab-input" id="format"></select>
+</div>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="avoid">피할 것(안 적어도 돼요)</label>
+<input class="lab-input" id="avoid" type="text" autocomplete="off">
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">부탁 문장</h2>
+<p class="lab-warn">참고용이에요. AI 답은 틀릴 수 있으니 꼭 확인해 주세요.</p>
+<div class="lab-out">
+<label class="lab-label" for="tpl">고른 대로 만든 문장이에요. [ ] 안은 채울 빈칸이고, 다른 곳도 마음대로 고쳐도 돼요.</label>
+<textarea class="lab-text" id="tpl" aria-describedby="tplErr gap priv keep"></textarea>
+<p class="lab-err" id="tplErr" role="alert"></p>
+<p class="lab-note" id="gap"></p>
+<p class="lab-note" id="priv"></p>
+<p class="lab-note" id="keep" role="status"></p>
+<p class="lab-note lab-count" id="count"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="remake">고른 대로 다시 만들기</button></div>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h">챗GPT·클로드·제미나이에 붙여 넣기</h2>
+<p class="lab-note">붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-note" id="imgNote" hidden>그림은 챗GPT·제미나이에서 만들 수 있어요. 클로드는 그림을 만들지 않아요.</p>
+<p class="lab-say" role="status" id="say"></p>
+</section>
+
+<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">결과 알려 주기</h2>
+<p class="lab-note">해 본 결과 한 줄과 이 쪽 주소만 보내요. 넣은 글과 고른 파일은 보내지 않아요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">결과·주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<div class="lab-ad" data-ad-slot hidden></div>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이 도구 다음엔</h2>
+<ul class="lab-list"><li><a href="/lab/title/"><strong>제목 만들기</strong><span>블로그·쇼츠·인스타·카톡 제목 길이와 잘림 미리 보기</span></a></li><li><a href="/lab/summary/"><strong>요약</strong><span>뉴스 기사·회의록을 세 줄로 추리기</span></a></li></ul>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol><li>하고 싶은 일(블로그 글, 요약, 이메일, 그림)을 골라요.</li><li>주제와 읽을 사람을 적고 말투·길이·형식을 골라요. 피할 것이 있으면 적어요.</li><li>아래 글칸에 만들어진 부탁 문장을 마음대로 고친 뒤, [ ] 빈칸을 채우고 복사하거나 챗GPT·클로드·제미나이 단추로 열어 붙여 넣어요.</li></ol>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="when-h">
+<h2 id="when-h">이럴 때 쓰세요</h2>
+<ul><li>블로그 글 초안을 AI에 부탁하고 싶은데 어떻게 물어야 할지 모를 때</li><li>회의록이나 기사를 세 줄이나 표로 요약받고 싶을 때</li><li>받는 사람과 말투를 정해 이메일 초안을 받고 싶을 때</li><li>그림 만들기 AI에 그림 느낌과 모양을 정해 부탁할 때</li></ul>
+</section>
+<section class="lab-sec lab-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">자주 묻는 질문</h2>
+<details><summary>프롬프트가 뭐예요?</summary><p>AI에게 보내는 부탁 문장이에요. 무엇을, 누구에게, 어떤 말투와 길이로 해 달라고 적을수록 원하는 답에 가까워져요.</p></details>
+<details><summary>만든 문장을 고쳐도 되나요?</summary><p>네. 부탁 문장 칸은 글칸이라 마음대로 고칠 수 있어요. 직접 고친 뒤에는 위 칸을 바꿔도 자동으로 덮어쓰지 않고, 「고른 대로 다시 만들기」를 누를 때만 새로 만들어요.</p></details>
+<details><summary>[ ] 는 무엇인가요?</summary><p>채워야 할 빈칸이에요. 빈칸이 남아 있으면 복사하기 전에 무엇을 채울지 알려 드려요. 채우지 않을 거면 [ ]를 지우면 돼요.</p></details>
+<details><summary>넣은 글이 어디로 가나요?</summary><p>부탁 문장은 이 기기의 브라우저 안에서 만들고, 넣은 글은 우리 쪽으로 오지 않아요. 챗GPT·클로드·제미나이에 붙여 넣는 순간부터는 글이 그 사이트로 가요. 휴대폰 번호·주민등록번호·이메일 주소처럼 보이는 글이 있으면 한 번 더 알려 드려요.</p></details>
+<details><summary>AI 답을 그대로 써도 되나요?</summary><p>AI 답에는 틀린 사실이나 지어낸 숫자가 섞일 수 있어요. 부탁 문장에 「확실하지 않은 것은 지어내지 말아 달라」는 말을 넣어 두지만, 쓰기 전에 꼭 확인해 주세요.</p></details>
+<details><summary>몇 자까지 쓸 수 있나요?</summary><p>주제는 200자까지, 부탁 문장은 2만 자까지예요. 긴 글은 부탁 문장 칸의 빈칸 자리에 바로 붙여 넣으면 돼요.</p></details>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">부탁 문장은 이 기기 안에서 만들고, 쓴 글은 우리 쪽으로 오지 않아요.</p>
+      </div>
+</footer>
+<script src="/mg-kakao.js" defer></script>
+<script src="/lab/lab.js" defer></script>
+<script src="/lab/prompt.js" defer></script>
+</body>
+</html>

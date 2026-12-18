@@ -1,0 +1,78 @@
+<header class="lab-head">
+<h1>프롬프트 만들기</h1>
+<p class="lab-lead">블로그 글, 요약, 이메일, 그림처럼 하고 싶은 일을 고르고 몇 칸을 채우면 챗GPT·클로드·제미나이에 붙여 넣을 부탁 문장을 만들어 드려요. 만든 문장은 그대로 고쳐 쓸 수 있어요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="task-h">
+<h2 id="task-h">무엇을 부탁하나요</h2>
+<fieldset class="lab-q">
+<legend class="lab-sr">하고 싶은 일 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="task" value="blog" checked><span>블로그 글</span></label>
+<label><input type="radio" name="task" value="summary"><span>요약</span></label>
+<label><input type="radio" name="task" value="email"><span>이메일</span></label>
+<label><input type="radio" name="task" value="image"><span>그림</span></label>
+</div>
+</fieldset>
+</section>
+
+<section class="lab-sec" aria-labelledby="fill-h">
+<h2 id="fill-h">몇 칸 채우기</h2>
+<div class="lab-q">
+<label class="lab-label" for="topic" id="topicLabel">글 주제</label>
+<input class="lab-input" id="topic" type="text" maxlength="400" autocomplete="off" aria-describedby="topicErr">
+<p class="lab-err" id="topicErr" role="alert"></p>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="who" id="whoLabel">읽을 사람</label>
+<input class="lab-input" id="who" type="text" autocomplete="off">
+</div>
+<div class="lab-grid2">
+<div class="lab-q">
+<label class="lab-label" for="tone" id="toneLabel">말투</label>
+<select class="lab-input" id="tone"></select>
+</div>
+<div class="lab-q" id="lengthBox">
+<label class="lab-label" for="length">길이</label>
+<select class="lab-input" id="length"></select>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="format" id="formatLabel">형식</label>
+<select class="lab-input" id="format"></select>
+</div>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="avoid">피할 것(안 적어도 돼요)</label>
+<input class="lab-input" id="avoid" type="text" autocomplete="off">
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">부탁 문장</h2>
+<p class="lab-warn">참고용이에요. AI 답은 틀릴 수 있으니 꼭 확인해 주세요.</p>
+<div class="lab-out">
+<label class="lab-label" for="tpl">고른 대로 만든 문장이에요. [ ] 안은 채울 빈칸이고, 다른 곳도 마음대로 고쳐도 돼요.</label>
+<textarea class="lab-text" id="tpl" aria-describedby="tplErr gap priv keep"></textarea>
+<p class="lab-err" id="tplErr" role="alert"></p>
+<p class="lab-note" id="gap"></p>
+<p class="lab-note" id="priv"></p>
+<p class="lab-note" id="keep" role="status"></p>
+<p class="lab-note lab-count" id="count"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="remake">고른 대로 다시 만들기</button></div>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h">챗GPT·클로드·제미나이에 붙여 넣기</h2>
+<p class="lab-note">붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-note" id="imgNote" hidden>그림은 챗GPT·제미나이에서 만들 수 있어요. 클로드는 그림을 만들지 않아요.</p>
+<p class="lab-say" role="status" id="say"></p>
+</section>
+
+<!--#lab-share-->
