@@ -174,4 +174,56 @@ def build(frame, lang_menu, ko):
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
+    build_sub(frame, lang_menu, ko)
     return len(PAGES)
+
+
+# ---- 컨설팅·강의·AI 실험·제안서 (_src/lab/*.frag, 모양은 consult.css 의 lc- 이름: 도구 쪽 lab.css 와 겹치지 않게) ----
+SRC = ROOT / "_src" / "lab"
+SUBHEAD = HEAD.split("{ld}")[0].replace('<html lang="ko" data-look="{look}">', '<html lang="ko">').replace(
+    '<link rel="stylesheet" href="/lab/lab.css">', '<link rel="stylesheet" href="/lab/consult.css">') + """</head>
+<body class="lc-page">
+<!--#header--><!--/header-->
+<main id="main" class="lc-wrap">
+{body}
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>
+"""
+
+
+def frag(name, ko):
+    s = (SRC / f"{name}.frag").read_text(encoding="utf-8").replace("{{lab.name}}", ko["lab.name"])
+    return s.replace("<!--CONTACT-->", (SRC / "contact.frag").read_text(encoding="utf-8").strip())
+
+
+def log_rows():
+    lines = json.loads((SRC / "experiment.json").read_text(encoding="utf-8"))["lines"]
+    return "\n".join(f'<li>{esc(l["date"])} · {l["day"]}일째 · {esc(l["balance"])}</li>' for l in lines)
+
+
+def build_sub(frame, lang_menu, ko):
+    n = ko["lab.name"]; names = {"ko": ko.get("_lang.name", "한국어")}
+    exp = frag("experiment", ko).replace("<!--LOG-->", log_rows())
+    spec = [
+        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
+         f"{n}=/lab/, 컨설팅", frag("consulting", ko)),
+        ("lab/class/index.html", f"AI 강의 · {n}", "코딩을 몰라도 앱 하나는 만들어 봅니다. 바이브 코딩 첫걸음부터 AI 직원 만들기까지 다섯 과정을 소개합니다.", f"{n}=/lab/, 강의", frag("class", ko)),
+        ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 날마다 한 줄씩 기록합니다.", f"{n}=/lab/, 실험", exp),
+    ]
+    for rel, title, desc, crumbs, body in spec:
+        path = "/" + rel[:-len("index.html")]
+        s = SUBHEAD.format(site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(title), desc=esc(desc),
+                           ogtitle=esc(title.split(" · ")[0]), crumbs=esc(crumbs), ogimg="/img/og.png", body=body)
+        s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
+        s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
+        out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
+        PAGES.append(rel)
+    # 제안서: 손으로 만든 한 장 문서(인쇄용)를 그대로. canonical 만 더한다.
+    path = "/lab/consulting/proposal/"
+    s = (SRC / "proposal.frag").read_text(encoding="utf-8").replace("{{lab.name}}", n)
+    s = s.replace("</title>", f'</title>\n<link rel="canonical" href="{SITE}{path}">', 1)
+    out = ROOT / "lab/consulting/proposal/index.html"; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
+    PAGES.append("lab/consulting/proposal/index.html")

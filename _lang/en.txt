@@ -5411,3 +5411,6 @@ AI search query check prompt
 
 ## prompts.p3
 Home PC AI spec check prompt
+
+## lab.name
+Monglebee AI Lab

@@ -31,7 +31,10 @@ def read_lang(path):
             key = m.group(1); out[key] = []
         elif key:
             out[key].append(line)
-    return {k: "\n".join(v).strip("\n") for k, v in out.items()}
+    d = {k: "\n".join(v).strip("\n") for k, v in out.items()}
+    if "lab.name" in d:   # 큰 칸 이름은 lab.name 한 곳에서만 바꾼다
+        d = {k: v.replace("{{lab.name}}", d["lab.name"]) for k, v in d.items()}
+    return d
 
 
 def write_lang(path, d):

@@ -56,6 +56,8 @@ for p in pages:
         if not (t.is_file() or (t / "index.html").is_file()):
             broken.append(href)
     left = re.findall(r"\{\{[^}]*\}\}", s) + (hangul_left(s) if lang != "ko" and not toy else [])
+    if rel == "lab/consulting/proposal/index.html":  # 손으로 만든 한 장 제안서(인쇄용): 사이트 틀 대신 맨 위 길 표시(홈·AI 랩) 확인
+        home = frame = langs = 'class="mg-back"' in s and 'href="/lab/"' in s
     ok = home and frame and langs and not broken and not left
     bad += not ok
     print(f"| /{rel} | {'O' if home else 'X'} | {'O' if frame else 'X'} | {'O' if langs else 'X'} | "

@@ -1,0 +1,58 @@
+/* 몽글비 AI 랩 쪽(/lab/). 몽글브리핑 쪽(briefing.css)과 같은 종이 모양: 바탕 #F6F6F3, 꿀색 #FFC93C 하나(주 단추·밑줄), 선으로 나눈 목록. 이 쪽 전용 이름(--lc-) */
+:root {
+  --lc-bg: #F6F6F3; --lc-surface: #FFFFFF; --lc-ink: #1E1E22; --lc-ink-soft: #55555D; --lc-hair: #DCDBD5;
+  --lc-accent: #FFC93C; --lc-accent-2: #F3B61C;
+  --lc-title: "Galmuri11", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  --lc-body: "Gowun Dodum", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --lc-measure: 760px; --lc-gutter: 16px;
+}
+body.lc-page { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-body); }
+.lc-wrap { width: 100%; max-width: calc(var(--lc-measure) + 2 * var(--lc-gutter)); margin-inline: auto; padding: 48px var(--lc-gutter) 64px; font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
+.lc-wrap h1, .lc-wrap h2 { font-family: var(--lc-title); font-weight: 400; color: var(--lc-ink); min-width: 0; text-wrap: balance; }
+.lc-wrap h1 { font-size: 33px; line-height: 1.25; margin: 0; }
+.lc-wrap h2 { font-size: 22px; line-height: 1.35; margin: 48px 0 12px; padding-top: 24px; border-top: 1px solid var(--lc-hair); }
+.lc-wrap p { margin: 0 0 16px; }
+.lc-wrap a:focus-visible { outline: 3px solid var(--lc-ink); outline-offset: 2px; }
+.lc-head { margin-bottom: 32px; }
+.lc-kicker { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.lc-kicker a { color: var(--lc-ink-soft); }
+.lc-lead { margin: 16px 0 24px; font-size: 17px; line-height: 1.65; color: var(--lc-ink-soft); }
+.lc-sub { font-family: var(--lc-title); color: var(--lc-ink); }
+.lc-small { font-size: 14px; color: var(--lc-ink-soft); }
+.lc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--lc-accent); color: var(--lc-ink); border-radius: 10px; font-family: var(--lc-title); font-size: 14px; line-height: 1.5; text-decoration: none; }
+.lc-go:hover { background: var(--lc-accent-2); }
+.lc-link { display: inline-block; margin-left: 12px; color: var(--lc-ink); text-decoration: underline; text-decoration-color: var(--lc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.lc-more { margin-top: 24px; }
+.lc-more .lc-link { margin-left: 0; }
+
+.lc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lc-hair); }
+.lc-list li { border-bottom: 1px solid var(--lc-hair); }
+.lc-row { display: grid; gap: 8px; padding: 24px 0; color: inherit; text-decoration: none; }
+.lc-row strong { font-family: var(--lc-title); font-weight: 400; font-size: 22px; line-height: 1.35; }
+.lc-row span { color: var(--lc-ink-soft); }
+.lc-row:hover strong { text-decoration: underline; text-decoration-color: var(--lc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+.lc-stats { display: grid; grid-template-columns: 1fr; margin: 24px 0 0; border-top: 1px solid var(--lc-ink); }
+.lc-stats div { padding: 12px 0; border-bottom: 1px solid var(--lc-hair); }
+.lc-stats dt { font-family: var(--lc-title); font-size: 18px; line-height: 1.4; }
+.lc-stats dd { margin: 0; color: var(--lc-ink-soft); }
+.lc-facts, .lc-courses dl { display: grid; grid-template-columns: 1fr; margin: 0 0 16px; }
+.lc-facts dt, .lc-courses dt { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--lc-ink-soft); }
+.lc-facts dd, .lc-courses dd { margin: 0; }
+.lc-plain { margin: 0 0 16px; padding-left: 20px; }
+.lc-plain li { margin-bottom: 8px; }
+.lc-plain a { color: var(--lc-ink); text-decoration-color: var(--lc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.lc-courses { list-style: none; margin: 0; padding: 0; }
+.lc-courses li h2 { margin-top: 32px; }
+.lc-log { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--lc-ink); }
+.lc-log li { padding: 12px 0; border-bottom: 1px solid var(--lc-hair); font-family: var(--lc-title); font-size: 18px; line-height: 1.5; }
+
+@media (min-width: 600px) {
+  :root { --lc-gutter: 28px; }
+  .lc-wrap { padding-top: 64px; padding-bottom: 96px; }
+  .lc-wrap h1 { font-size: 44px; }
+  .lc-stats { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .lc-facts, .lc-courses dl { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; }
+  .lc-facts dt, .lc-courses dt { margin-top: 0; padding: 8px 0; }
+  .lc-facts dd, .lc-courses dd { padding: 8px 0; }
+}
