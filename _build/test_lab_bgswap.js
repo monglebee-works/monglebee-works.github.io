@@ -1,0 +1,54 @@
+// 배경 바꾸기 시험: node _build/test_lab_bgswap.js
+// 바탕 채우기·자리 계산, 우리가 정한 색만 쓰는지, 배경 지우기 가르기 코드와 모델을 같이 쓰는지 본다.
+const assert = require('assert');
+const fs = require('fs'), path = require('path');
+const { COLORS, GRADS, SCALE, cover, spot, fileName } = require('../_templates/lab/bgswap.js');
+const bg = require('../_templates/lab/bg.js');
+
+// 바탕 사진: 가운데를 기준으로 잘라 결과를 빈틈없이 채운다(비율 유지)
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+for (const [sw, sh, dw, dh] of [[4000, 3000, 1200, 900], [1000, 2000, 1200, 900], [3000, 1000, 800, 800], [64, 64, 4000, 3000]]) {
+  const c = cover(sw, sh, dw, dh);
+  assert(near(c.sw / c.sh, dw / dh), '비율');
+  assert(c.sx >= -1e-9 && c.sy >= -1e-9 && c.sx + c.sw <= sw + 1e-9 && c.sy + c.sh <= sh + 1e-9, '사진 안');
+  assert(near(c.sx, (sw - c.sw) / 2) && near(c.sy, (sh - c.sh) / 2), '가운데');
+  assert(near(c.sw, sw) || near(c.sh, sh), '한쪽은 다 씀');
+}
+// 자리: 100%·가운데면 원래 자리, 크기를 줄여도 가운데가 그대로
+assert.deepStrictEqual(spot(1200, 900, 100, 50, 50), { x: 0, y: 0, w: 1200, h: 900 });
+const s = spot(1200, 900, 50, 50, 50); assert(s.x === 300 && s.y === 225 && s.w === 600 && s.h === 450);
+const l = spot(1000, 1000, 40, 0, 100); assert(l.x === -200 && l.y === 800);
+assert(SCALE.min === 30 && SCALE.max === 150);
+assert.strictEqual(fileName('컵', 'image/jpeg'), '컵-배경바꿈.jpg');
+assert.strictEqual(fileName('컵', 'image/png'), '컵-배경바꿈.png');
+
+// 색은 우리가 정한 #RRGGBB 만(남의 그림·주소 없음), 이름이 겹치지 않음
+for (const c of COLORS) assert(/^#[0-9A-F]{6}$/.test(c.hex) && c.label, c.id);
+for (const g of GRADS) assert(/^#[0-9A-F]{6}$/.test(g.from) && /^#[0-9A-F]{6}$/.test(g.to) && g.from !== g.to, g.id);
+assert.strictEqual(new Set([...COLORS, ...GRADS].map(x => x.id)).size, COLORS.length + GRADS.length);
+assert(COLORS.some(c => c.hex === '#F6F6F3'), '몽글비 바탕색');
+
+// 같이 쓰기: 쪽은 bg.js 다음 bgswap.js 를 싣고, 새 모델을 넣지 않으며, 가르기는 bg.js 의 cut 을 부른다
+const lab = path.join(__dirname, '..', '_templates', 'lab');
+const page = JSON.parse(fs.readFileSync(path.join(lab, 'pages.json'), 'utf8')).find(p => p.slug === 'bgswap');
+assert.deepStrictEqual(page.js, ['bg.js', 'bgswap.js']);
+const js = fs.readFileSync(path.join(lab, 'bgswap.js'), 'utf8'), bgjs = fs.readFileSync(path.join(lab, 'bg.js'), 'utf8');
+assert(!/\.onnx|assets\//.test(js), '배경 바꾸기에 새 모델·파일 없음');
+assert(/self\.labBg/.test(js) && /await cut\(/.test(js));
+assert(/self\.labBg = \{[^}]*cut/.test(bgjs) && /getElementById\('afterBox'\)\) return/.test(bgjs), 'bg.js 가 가르기를 내주고 화면 부분은 배경 지우기 쪽에서만');
+assert(!fs.existsSync(path.join(__dirname, '..', 'assets', 'lab-bgswap')));
+assert(!/XMLHttpRequest|sendBeacon|method:\s*['"]POST|FormData|fetch\(|navigator\.share|url\(|https?:/.test(js), '밖으로 보내거나 남의 그림을 불러오는 코드');
+// 틀린 바탕 사진도 같은 검사를 거친다
+assert(bg.checkFile({ name: 'a.txt', type: 'text/plain', size: 3 }) && !bg.plan(10, 10).ok);
+// 받는 크기 안내가 사진 고르기 칸 바로 아래에 HTML 그대로 있다(배경 지우기와 같은 자리)
+const html = fs.readFileSync(path.join(lab, 'bgswap.html'), 'utf8');
+const after = html.slice(html.indexOf('id="file"'), html.indexOf('id="out-h"'));
+assert(/id="sizeNote">[^<]*약 15MB[^<]*와이파이/.test(after), '받는 크기 안내');
+assert(/머리카락·털 가장자리/.test(after), '약한 곳 안내');
+assert(html.includes('참고용이에요. 가장자리가 어색할 수 있으니 확인해 주세요.'));
+// 휴대폰에서도 미리보기 → 바탕 → 크기·위치 → 저장 순서(고르는 동안 결과가 보이게), 새 사진은 원래 자리부터
+const at = k => { const i = html.indexOf(k); assert(i > 0, k); return i; };
+assert(at('id="view"') < at('<legend>바탕</legend>') && at('<legend>바탕</legend>') < at('<legend>크기·위치</legend>') && at('<legend>크기·위치</legend>') < at('id="fmt"') && at('id="fmt"') < at('id="saveBtn"'), '순서');
+assert(/class="lab-swstick"><canvas[^>]*id="view"/.test(html), '미리보기 붙임 칸');
+assert(/function clearOut[\s\S]*?resetSpot\(\)/.test(js), '새 사진은 크기·위치를 처음으로');
+console.log('배경 바꾸기 시험 통과');

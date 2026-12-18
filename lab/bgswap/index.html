@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko" data-look="a">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배경 바꾸기: 사진 바탕을 단색·두 색 섞기·내 사진으로 · 몽글비 AI 랩</title>
+<meta name="description" content="사람·동물·물건 사진을 고르면 배경을 가르고 바탕을 단색, 두 색 섞기, 내 사진 가운데 골라 바꿔요. 크기와 위치를 옮기고 PNG·JPG로 내려받아요. 배경 지우기와 같은 모델로 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배경 바꾸기">
+<meta property="og:description" content="사람·동물·물건 사진을 고르면 배경을 가르고 바탕을 단색, 두 색 섞기, 내 사진 가운데 골라 바꿔요. 크기와 위치를 옮기고 PNG·JPG로 내려받아요. 배경 지우기와 같은 모델로 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
+<meta property="og:url" content="https://monglebee.com/lab/bgswap/">
+<meta property="og:image" content="https://monglebee.com/img/og/lab-bgswap.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="lab">
+<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, 배경 바꾸기">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/site-local.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "배경을 가르고 바탕을 바꾸는 일은 이 기기의 브라우저 안에서만 해요. 고른 사진과 바탕 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 배경을 가르는 모델과 실행기 파일뿐이에요."}}, {"@type": "Question", "name": "어떤 사진에 잘 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 뚜렷이 다를 때 잘 맞아요. 배경 지우기와 같은 모델이라, 실제 사진으로 해 보니 머리카락·털 가장자리에 원래 배경이 조금 남았고, 흰 바탕 위 흰 그릇이나 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 반쯤 투명해지거나 함께 지워졌어요. 새 바탕이 원래 배경과 색이 많이 다르면 가장자리가 더 눈에 띄니 결과를 꼭 확인해 주세요."}}, {"@type": "Question", "name": "증명사진 바탕을 바꿔도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "권하지 않아요. 머리카락 가장자리에 원래 배경이 조금 남을 수 있어서, 규격이 엄격한 증명사진은 사진관이나 정해진 방법으로 만드는 게 좋아요."}}, {"@type": "Question", "name": "바탕 색과 두 색 섞기는 어디서 가져왔나요?", "acceptedAnswer": {"@type": "Answer", "text": "우리가 고른 색으로 브라우저가 그 자리에서 칠해요. 남이 만든 그림이나 무늬는 넣지 않았어요. 색 고르기로 원하는 색을 골라 쓸 수도 있어요."}}, {"@type": "Question", "name": "내 사진을 바탕으로 넣으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "바탕 사진은 결과 크기(처음 고른 사진 크기)에 맞게 가운데를 기준으로 잘라 빈틈없이 채워요. 바탕 사진을 잘못 고르면 그 사진은 쓰지 않고 다시 고르라고 알려 드려요. 바탕 사진의 권리는 쓰는 분이 확인해 주세요."}}, {"@type": "Question", "name": "PNG와 JPG는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "PNG는 가장자리를 그대로 담고 파일이 커요. JPG는 파일이 작지만 가장자리에 살짝 얼룩이 생길 수 있어요. 결과 바탕은 늘 꽉 차 있어서 둘 다 투명한 부분은 없어요."}}, {"@type": "Question", "name": "처음에 무엇을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "배경 지우기와 같은 모델(U²-Net 작은 판, Apache-2.0, 약 4.4MB)과 실행기(onnxruntime-web, MIT, 약 11MB)를 우리 사이트에서 받아요. 배경 지우기를 써 봤다면 다시 받지 않을 수 있어요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요."}}]}</script>
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/bgswap/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/bgswap/">
+<link rel="canonical" href="https://monglebee.com/lab/bgswap/">
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/bgswap/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab" aria-current="page">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">배경 바꾸기</li></ol></div></nav>
+<main id="main" class="lab-wrap">
+<header class="lab-head">
+<h1>배경 바꾸기</h1>
+<p class="lab-lead">사진 속 사람·물건을 떼어 내고 바탕을 단색, 두 색 섞기, 내 사진 가운데 골라 바꿔 드려요. 크기와 위치를 옮기고 PNG나 JPG로 내려받아요. 바꾸는 일은 이 기기 안에서 하고, 사진은 우리 쪽으로 오지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">사진 고르기</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="fileErr" role="alert"></p>
+<p class="lab-note" id="scope">사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에 잘 맞아요. 머리카락·털 가장자리는 거칠거나 원래 배경이 조금 남을 수 있어요. 흰 바탕 위 흰 물건, 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 함께 지워지기 쉬워요. 새 바탕이 원래 배경과 색이 많이 다르면 가장자리가 더 눈에 띄어요.</p>
+<p class="lab-note" id="sizeNote">처음 한 번 모델과 실행기 약 15MB를 받아요(배경 지우기를 써 봤다면 다시 받지 않을 수 있어요). 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.</p>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">결과</h2>
+<div class="lab-out">
+<p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
+<div id="cmp" hidden>
+<p class="lab-warn">참고용이에요. 가장자리가 어색할 수 있으니 확인해 주세요.</p>
+<div class="lab-swstick"><canvas class="lab-swview" id="view" width="0" height="0" role="img" aria-label="바탕을 바꾼 사진 미리보기"></canvas></div>
+<p class="lab-note" id="note"></p>
+<fieldset class="lab-q">
+<legend>바탕</legend>
+<div class="lab-pick">
+<label><input type="radio" name="kind" value="color" checked><span>단색</span></label>
+<label><input type="radio" name="kind" value="grad"><span>두 색 섞기</span></label>
+<label><input type="radio" name="kind" value="photo"><span>내 사진</span></label>
+</div>
+</fieldset>
+<fieldset class="lab-q" id="colorBox">
+<legend>색</legend>
+<div class="lab-pick lab-swpick" id="colorPick">
+<label><input type="radio" name="color" value="custom" id="customPick"><span><i class="lab-sw" id="customSw" style="background:#BFD8C8"></i>고른 색</span></label>
+</div>
+<label class="lab-label" for="custom">색 고르기(누르면 「고른 색」으로 바뀌어요)</label>
+<input class="lab-color" type="color" id="custom" value="#BFD8C8">
+</fieldset>
+<fieldset class="lab-q" id="gradBox" hidden>
+<legend>두 색 섞기</legend>
+<div class="lab-pick lab-swpick" id="gradPick"></div>
+</fieldset>
+<div id="photoBox" hidden>
+<label class="lab-file"><input type="file" id="bgFile" accept="image/*" aria-describedby="bgErr"><strong>바탕 사진 고르기</strong><span class="lab-note" id="bgSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="bgErr" role="alert"></p>
+<p class="lab-note">바탕 사진은 결과 크기에 맞게 가운데를 기준으로 잘라 채워요.</p>
+</div>
+<fieldset class="lab-q">
+<legend>크기·위치</legend>
+<label class="lab-label" for="scale">크기 <span id="scaleSay">100%</span></label>
+<input class="lab-range" type="range" id="scale" min="30" max="150" step="5" value="100">
+<label class="lab-label" for="posX">가로 위치</label>
+<input class="lab-range" type="range" id="posX" min="0" max="100" value="50">
+<label class="lab-label" for="posY">세로 위치</label>
+<input class="lab-range" type="range" id="posY" min="0" max="100" value="50">
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="resetBtn">원래 자리로</button></div>
+</fieldset>
+<label class="lab-label" for="fmt">저장 형식</label>
+<select class="lab-input" id="fmt"><option value="image/png">PNG(가장자리 그대로)</option><option value="image/jpeg">JPG(파일이 작음)</option></select>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="saveBtn" disabled>내려받기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">결과 알려 주기</h2>
+<p class="lab-note">해 본 결과 한 줄과 이 쪽 주소만 보내요. 넣은 글과 고른 파일은 보내지 않아요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">결과·주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<div class="lab-ad" data-ad-slot hidden></div>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이 도구 다음엔</h2>
+<ul class="lab-list"><li><a href="/lab/bg/"><strong>배경 지우기</strong><span>사진 배경을 지워 투명 PNG로</span></a></li><li><a href="/lab/upscale/"><strong>그림 크게</strong><span>작은 사진을 2배·4배로 또렷하게</span></a></li></ul>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol><li>사진 고르기를 눌러 사진 한 장을 골라요. 사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진이 잘 돼요.</li><li>배경을 가른 결과가 나오면 바탕을 단색, 두 색 섞기, 내 사진 가운데 골라요. 내 사진은 바탕 사진 고르기로 한 장 더 골라요.</li><li>크기·가로 위치·세로 위치를 밀어 자리를 맞추고, PNG나 JPG를 골라 내려받기를 눌러요.</li></ol>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="when-h">
+<h2 id="when-h">이럴 때 쓰세요</h2>
+<ul><li>발표 자료·포스터에 넣을 사람·물건 사진의 바탕을 한 가지 색으로 맞출 때</li><li>반려동물 사진을 다른 풍경 사진 위에 얹어 보고 싶을 때</li><li>여러 물건 사진의 바탕을 같은 색으로 맞춰 한 줄로 늘어놓을 때</li><li>사진을 다른 사이트에 올리지 않고 바탕만 바꾸고 싶을 때</li></ul>
+</section>
+<section class="lab-sec lab-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">자주 묻는 질문</h2>
+<details><summary>사진이 어디로 가나요?</summary><p>배경을 가르고 바탕을 바꾸는 일은 이 기기의 브라우저 안에서만 해요. 고른 사진과 바탕 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 배경을 가르는 모델과 실행기 파일뿐이에요.</p></details>
+<details><summary>어떤 사진에 잘 맞나요?</summary><p>사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 뚜렷이 다를 때 잘 맞아요. 배경 지우기와 같은 모델이라, 실제 사진으로 해 보니 머리카락·털 가장자리에 원래 배경이 조금 남았고, 흰 바탕 위 흰 그릇이나 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 반쯤 투명해지거나 함께 지워졌어요. 새 바탕이 원래 배경과 색이 많이 다르면 가장자리가 더 눈에 띄니 결과를 꼭 확인해 주세요.</p></details>
+<details><summary>증명사진 바탕을 바꿔도 되나요?</summary><p>권하지 않아요. 머리카락 가장자리에 원래 배경이 조금 남을 수 있어서, 규격이 엄격한 증명사진은 사진관이나 정해진 방법으로 만드는 게 좋아요.</p></details>
+<details><summary>바탕 색과 두 색 섞기는 어디서 가져왔나요?</summary><p>우리가 고른 색으로 브라우저가 그 자리에서 칠해요. 남이 만든 그림이나 무늬는 넣지 않았어요. 색 고르기로 원하는 색을 골라 쓸 수도 있어요.</p></details>
+<details><summary>내 사진을 바탕으로 넣으면 어떻게 되나요?</summary><p>바탕 사진은 결과 크기(처음 고른 사진 크기)에 맞게 가운데를 기준으로 잘라 빈틈없이 채워요. 바탕 사진을 잘못 고르면 그 사진은 쓰지 않고 다시 고르라고 알려 드려요. 바탕 사진의 권리는 쓰는 분이 확인해 주세요.</p></details>
+<details><summary>PNG와 JPG는 무엇이 다른가요?</summary><p>PNG는 가장자리를 그대로 담고 파일이 커요. JPG는 파일이 작지만 가장자리에 살짝 얼룩이 생길 수 있어요. 결과 바탕은 늘 꽉 차 있어서 둘 다 투명한 부분은 없어요.</p></details>
+<details><summary>처음에 무엇을 받나요?</summary><p>배경 지우기와 같은 모델(U²-Net 작은 판, Apache-2.0, 약 4.4MB)과 실행기(onnxruntime-web, MIT, 약 11MB)를 우리 사이트에서 받아요. 배경 지우기를 써 봤다면 다시 받지 않을 수 있어요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.</p></details>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">배경 바꾸기는 이 기기 안에서 하고, 고른 사진은 우리 쪽으로 오지 않아요.</p>
+      </div>
+</footer>
+<script src="/mg-kakao.js" defer></script>
+<script src="/lab/lab.js" defer></script>
+<script src="/lab/bg.js" defer></script>
+<script src="/lab/bgswap.js" defer></script>
+</body>
+</html>
