@@ -1,0 +1,44 @@
+<header class="lab-head">
+<h1>글자 수 세기</h1>
+<p class="lab-lead">글을 붙여 넣으면 바로 세요. 글은 이 기기 밖으로 나가지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">쓰는 칸</h2>
+<label class="lab-label" for="txt">셀 글</label>
+<textarea class="lab-text" id="txt" placeholder="여기에 글을 쓰거나 붙여 넣어요."></textarea>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button></div>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h">결과</h2>
+<dl class="lab-stats" id="stats">
+<div><dt>공백 포함</dt><dd id="nAll">0</dd></div>
+<div><dt>공백 제외</dt><dd id="nNoSpace">0</dd></div>
+<div><dt>줄 수</dt><dd id="nLines">0</dd></div>
+<div><dt>바이트(UTF-8)</dt><dd id="nBytes">0</dd></div>
+</dl>
+<h3>SNS별 남은 글자(대략)</h3>
+<table class="lab-table">
+<thead><tr><th scope="col">어디에</th><th scope="col">한도</th><th scope="col">남은 글자</th></tr></thead>
+<tbody id="sns"></tbody>
+</table>
+<p class="lab-note">엑스는 한글과 이모지를 한 글자에 2로 세요. 한도는 바뀔 수 있으니 대략으로 봐 주세요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="copyBtn">결과 복사</button>
+<button type="button" class="lab-btn lab-quiet" id="saveBtn">결과 저장</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</section>
+
+<!--#lab-share-->
+
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol>
+<li>쓰는 칸에 글을 붙여 넣어요.</li>
+<li>쓰는 동안 숫자가 바로 바뀌어요.</li>
+<li>결과 복사나 결과 저장을 누르면 숫자만 담겨요. 글은 담기지 않아요.</li>
+</ol>
+<p>글자 수는 눈에 보이는 글자 하나를 1로 세요. 이모지 하나도 1이에요.</p>
+</section>

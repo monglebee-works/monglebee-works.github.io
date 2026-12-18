@@ -1,0 +1,43 @@
+<header class="lab-head">
+<h1>이미지 크기 조정</h1>
+<p class="lab-lead">사진의 가로·세로를 바꿔 내려받아요. 사진은 이 기기 밖으로 나가지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">쓰는 칸</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<div class="lab-grid2">
+<div class="lab-sec"><label class="lab-label" for="w">가로(px)</label><input class="lab-num" id="w" type="number" inputmode="numeric" min="1" max="10000" disabled></div>
+<div class="lab-sec"><label class="lab-label" for="h">세로(px)</label><input class="lab-num" id="h" type="number" inputmode="numeric" min="1" max="10000" disabled></div>
+</div>
+<label class="lab-check"><input type="checkbox" id="keep" checked><span>비율 지키기</span></label>
+<div class="lab-row" role="group" aria-label="빠르게 줄이기">
+<button type="button" class="lab-btn lab-quiet" data-scale="0.5" disabled>절반</button>
+<button type="button" class="lab-btn lab-quiet" data-long="1080" disabled>긴 쪽 1080</button>
+<button type="button" class="lab-btn lab-quiet" data-scale="1" disabled>원래대로</button>
+</div>
+<label class="lab-label" for="fmt">저장 형식</label>
+<select class="lab-input" id="fmt"><option value="image/jpeg">JPG(사진에 알맞음)</option><option value="image/png">PNG(글자·그림에 알맞음)</option><option value="image/webp">WEBP(용량 작음)</option></select>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h">결과</h2>
+<div class="lab-out">
+<img class="lab-preview" id="prev" alt="" hidden>
+<p id="outSay">사진을 고르면 여기에 결과가 보여요.</p>
+<div class="lab-row"><button type="button" class="lab-btn" id="saveBtn" disabled>결과 내려받기</button></div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<!--#lab-share-->
+
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol>
+<li>사진 고르기를 눌러 사진 한 장을 골라요.</li>
+<li>가로나 세로 숫자를 바꾸거나 절반·긴 쪽 1080을 눌러요. 비율 지키기를 켜 두면 다른 쪽이 따라 바뀌어요.</li>
+<li>결과 내려받기를 누르면 바뀐 사진이 저장돼요.</li>
+</ol>
+<p>사진 속 위치 같은 정보(메타데이터)는 결과에 담기지 않아요.</p>
+</section>

@@ -5231,3 +5231,6 @@ What the visitor chat and guestbook in Monglebee Village store, and when it is d
 
 ## village/privacy.021
 Playground=/play/, Village chat and guestbook privacy notice
+
+## lab.menu
+<a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab</a>

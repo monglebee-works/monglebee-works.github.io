@@ -5216,3 +5216,6 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## village/privacy.021
 놀이터=/play/, 마을 채팅·방명록 개인정보 안내
+
+## lab.menu
+<a href="/lab/" data-sec="lab">AI 랩</a>

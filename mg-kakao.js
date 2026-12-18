@@ -30,7 +30,7 @@
     try {
       const K = await sdk(); if (!K) return false;
       let img = ogOf(o.url);
-      try {
+      if (o.blob) try {   // 그림이 없으면(AI 랩 도구 공유) 올리지 않고 쪽 og 그림을 쓴다
         const dt = new DataTransfer(); dt.items.add(new File([o.blob], o.name, { type: 'image/png' }));
         const r = await K.Share.uploadImage({ file: dt.files }); img = r.infos.original.url;
       } catch {}

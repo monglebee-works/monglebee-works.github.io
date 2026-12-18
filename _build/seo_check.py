@@ -58,7 +58,7 @@ def main():
         if len(can) != 1: P(f"canonical {len(can)}개")
         elif can[0] != url(rel) and not noidx: P("canonical 이 제 주소 아님")
         hl = set(re.findall(r'<link rel="alternate" hreflang="([^"]+)"', s))
-        if not rel.startswith(("briefing/", "sigh/")) and not {"ko", "en", "x-default"} <= hl: P("hreflang 짝 모자람")
+        if not rel.startswith(("briefing/", "lab/", "sigh/")) and not {"ko", "en", "x-default"} <= hl: P("hreflang 짝 모자람")
         for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try: json.loads(j)
             except ValueError: P("JSON-LD 깨짐")

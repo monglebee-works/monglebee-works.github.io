@@ -19,6 +19,7 @@ from siteurl import HOST, SITE, put  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
+import lab  # noqa: E402
 import friend_banner  # noqa: E402
 import shop as shopdata  # noqa: E402
 
@@ -121,6 +122,9 @@ def frame(s, d, missing):
     if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
         head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     head += crumbs(spec, d)
+    # AI 랩 메뉴 칸: 미리보기(LAB_PREVIEW=1)의 한국어 쪽에서만 보인다(_build/lab.py)
+    keep = lab.on() and d.get("_lang.locale", "").startswith("ko")
+    head = re.sub(r"([ \t]*)<!--lab-->(.*?)<!--/lab-->(\n?)", (lambda m: m.group(1) + m.group(2) + m.group(3)) if keep else "", head, flags=re.S)
     if not playground.SHOW_TEST:  # 테스트 칸 숨김(설정은 playground.py 의 SHOW_TEST 한 줄)
         head = re.sub(r"<!--test-->.*?<!--/test-->", "", head, flags=re.S)
     else:
@@ -563,7 +567,7 @@ def sitemap(pages, all_langs):
         alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for rel in briefing.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
+    for rel in briefing.PAGES + lab.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -594,6 +598,7 @@ if __name__ == "__main__":
     print(f"한국어만 쪽 {ko_only(ko, all_langs, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
+    print(f"AI 랩 {lab.build(frame, lang_menu, ko)}쪽 만듦(미리보기일 때만, 한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     toys_data_js(ko, en)
     print(f"마을 소식함 소식 {village_news_js()}줄 만듦")

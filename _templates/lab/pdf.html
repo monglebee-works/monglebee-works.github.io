@@ -1,0 +1,33 @@
+<header class="lab-head">
+<h1>PDF로 만들기</h1>
+<p class="lab-lead">사진 여러 장을 고른 순서대로 PDF 하나로 묶어요. 사진은 이 기기 밖으로 나가지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">쓰는 칸</h2>
+<label class="lab-file"><input type="file" id="files" accept="image/*" multiple><strong>사진 고르기</strong><span class="lab-note" id="fileSay">여러 장을 한꺼번에 골라도 돼요. 더 고르면 뒤에 붙어요.</span></label>
+<ol class="lab-pages" id="list" aria-label="고른 사진 순서"></ol>
+<label class="lab-label" for="size">쪽 크기</label>
+<select class="lab-input" id="size"><option value="a4">A4 세로(사진을 쪽 안에 맞춤)</option><option value="fit">사진 비율대로(가로 A4 폭)</option></select>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h">결과</h2>
+<div class="lab-out">
+<p id="outSay">사진을 고르면 PDF를 만들 수 있어요.</p>
+<div class="lab-row"><button type="button" class="lab-btn" id="makeBtn" disabled>PDF 만들어 내려받기</button></div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<!--#lab-share-->
+
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol>
+<li>사진 고르기를 눌러 사진을 골라요. 휴대폰에서는 앨범에서 여러 장을 한 번에 고를 수 있어요.</li>
+<li>위·아래 단추로 순서를 바꾸고, 빼기로 필요 없는 사진을 빼요.</li>
+<li>PDF 만들어 내려받기를 누르면 사진 한 장이 한 쪽인 PDF가 저장돼요.</li>
+</ol>
+<p>큰 사진은 A4에 인쇄해도 선명한 크기(긴 쪽 2,480px)로 줄여서 넣어요.</p>
+</section>
