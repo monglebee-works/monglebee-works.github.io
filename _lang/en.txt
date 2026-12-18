@@ -5248,4 +5248,4 @@ We build apps and give away free tools in our AI Lab for photo conversion, PDFs 
 /img/og-home-en.png
 
 ## home.og_alt
-The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page apps
+The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons

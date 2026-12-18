@@ -2,7 +2,9 @@
 <!-- 홈 카톡·트위터 미리보기 그림(1200×630) 원본. 사이트 빌드와 따로, 브라우저로 찍어 img/og-home.png(·-en.png)로 둔다.
      찍는 법: 사이트 폴더를 127.0.0.1:8791 로 띄우고 http://127.0.0.1:8791/_templates/og/home.html?lang=ko (영어는 lang=en)
      를 창 1200×630·움직임 줄이기로 열어 화면 그대로 캡처. 글은 아래 T 한곳, 그림은 꿀벌 로봇(robot.png, 옛 og.png 에서 오려 냄)·
-     AI 랩 첫 화면(시안 A, iframe)·앱 화면 세 장(img/ 에 있는 것). 바탕 #F6F6F3, 꿀색은 로봇과 랩 화면 안의 것뿐. -->
+     AI 랩 첫 화면 위쪽(시안 A, iframe, 네 도구 이름이 든 첫 문장과 도구 찾기 칸까지)·앱 아이콘 셋. 바탕 #F6F6F3.
+     앱 아이콘은 각 앱 저장소의 것이라 여기 두지 않는다(icons/ 는 git 에서 뺌). 찍기 전에 icons/ 에 diskone.png(설치된 DiskOne.app 의 AppIcon.icns),
+     hankan.png(한칸 앱 AppIcon-1024.png), dayplanner.png(하루 한 장 앱 icon-1024.png)를 복사한다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -10,7 +12,7 @@
   :root { --bg: #F6F6F3; --ink: #1E1E22; --soft: #55555D; --hair: #D9D8D2; --panel: #FDFDFB; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Apple SD Gothic Neo", system-ui, sans-serif; }
-  .card { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; align-items: center; gap: 40px; height: 630px; padding: 0 64px 0 48px; }
+  .card { display: grid; grid-template-columns: 300px minmax(0, 1fr) 276px; align-items: center; gap: 40px; height: 630px; padding: 0 64px 0 48px; }
   .robot { width: 300px; height: auto; }
   h1 { font-size: 64px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
   html[lang="en"] h1 { font-size: 54px; letter-spacing: 0; }
@@ -18,9 +20,10 @@
   html[lang="en"] p { font-size: 32px; }
   ul { list-style: none; display: flex; gap: 16px; margin-top: 36px; padding: 0; }
   li { display: grid; gap: 8px; justify-items: center; font-size: 17px; font-weight: 600; color: var(--soft); }
-  li img { width: 92px; height: 92px; object-fit: cover; border: 1px solid var(--hair); border-radius: 20px; background: var(--panel); }
-  .lab { width: 260px; height: 520px; overflow: hidden; border: 2px solid var(--ink); border-radius: 22px; background: var(--panel); }
-  .lab iframe { width: 390px; height: 780px; border: 0; transform: scale(0.6667); transform-origin: 0 0; }
+  li img { width: 96px; height: 96px; border-radius: 22px; }
+  li img.mac { border-radius: 0; transform: scale(1.22); }   /* 맥 아이콘은 둥근 모양과 둘레 여백이 그림 안에 있다 */
+  .lab { width: 276px; height: 340px; overflow: hidden; border: 2px solid var(--ink); border-radius: 22px; background: var(--panel); }
+  .lab iframe { width: 390px; height: 480px; border: 0; transform: scale(0.7077); transform-origin: 0 0; }
 </style>
 </head>
 <body>
@@ -34,18 +37,18 @@
   <div class="lab"><iframe src="/lab/" title="AI 랩" tabindex="-1"></iframe></div>
 </div>
 <script>
-  // 글은 여기 한 곳. 앱 칸은 홈페이지에 있는 앱 화면을 정사각형으로 잘라 쓴다(따로 둔 앱 아이콘 파일이 없음).
+  // 글은 여기 한 곳. 앱은 홈페이지 앱 목록에 공개된 것만(디스크원·한칸 문방구·하루 한 장).
   const T = {
     ko: { name: "몽글비제작소", line: "앱을 만들고,<br>AI 랩에서 무료 도구를<br>내놓습니다",
-          apps: [["diskone-1.jpg", "디스크원"], ["hankan-story-06.jpg", "한칸 문방구"], ["day-planner-1.jpg", "하루 한 장"]] },
+          apps: [["diskone.png", "디스크원"], ["hankan.png", "한칸 문방구"], ["dayplanner.png", "하루 한 장"]] },
     en: { name: "Monglebee Works", line: "We build apps and<br>give away free tools<br>in our AI Lab",
-          apps: [["diskone-1.jpg", "DiskOne"], ["hankan-story-06.jpg", "Hankan"], ["day-planner-1.jpg", "Day on One Page"]] }
+          apps: [["diskone.png", "DiskOne"], ["hankan.png", "Hankan"], ["dayplanner.png", "Day on One Page"]] }
   };
   const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko", t = T[lang];
   document.documentElement.lang = lang;
   document.getElementById("name").textContent = t.name;
   document.getElementById("line").innerHTML = t.line;
-  document.getElementById("apps").innerHTML = t.apps.map(([f, n]) => `<li><img src="/img/${f}" alt="">${n}</li>`).join("");
+  document.getElementById("apps").innerHTML = t.apps.map(([f, n]) => `<li><img src="icons/${f}" alt=""${f === "diskone.png" ? ' class="mac"' : ""}>${n}</li>`).join("");
 </script>
 </body>
 </html>
