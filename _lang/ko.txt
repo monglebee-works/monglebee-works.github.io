@@ -2621,6 +2621,9 @@ SSD 용량
 ## diskone/ssd-life.over
 100년 넘게
 
+## diskone/ssd-life.under
+1개월도 안 돼요
+
 ## diskone/ssd-life.long
 생각보다 오래 가요
 
@@ -3176,7 +3179,7 @@ AI만 읽는 비밀편지
 300 (구형 일부)
 
 ## diskone/battery-life.err
-사이클 수는 0 이상, 최대 용량은 1~100 사이 숫자를 넣어 주세요.
+사이클 수는 0 이상, 최대 용량은 1~100 사이, 쓴 기간은 0보다 큰 숫자를 넣어 주세요.
 
 ## diskone/battery-life.go
 결과 보기

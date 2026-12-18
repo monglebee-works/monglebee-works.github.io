@@ -8,6 +8,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var screen = $("dp-screen"), hint = $("dp-hint"), live = $("dp-live"), go = $("dp-go");
+  if (!screen || !hint || !live || !go) return; /* 필요한 요소가 없으면 조용히 물러난다 */
   var names = screen.dataset.names.split("|"), ofTpl = screen.dataset.of;
   var i = 0, open = false, timer;
   var track = function (n, p) { if (window.mgTrack) window.mgTrack(n, p); };
@@ -39,6 +40,7 @@
   document.addEventListener("keydown", function (e) {
     if (!open) return;
     var k = e.key;
+    if ((k === " " || k === "Enter") && e.target.closest && e.target.closest("button, a")) return; // 단추·링크에서는 Enter·Space 가 그 단추를 누르게 둔다(Esc 는 그대로 끝냄)
     if (k === "Escape") close(false);
     else if (k === " " || k === "Enter" || k === "ArrowRight" || k === "ArrowDown" || k === "PageDown") move(1);
     else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || k === "Backspace") move(-1);

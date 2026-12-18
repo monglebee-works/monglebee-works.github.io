@@ -34,9 +34,10 @@
     err.hidden = !bad; [day, tbw].forEach(function (i) { if (bad) i.setAttribute("aria-invalid", "true"); else i.removeAttribute("aria-invalid"); });
     if (v === null) { box.textContent = ""; out.querySelector(".res-empty").hidden = false; return; }
     out.querySelector(".res-empty").hidden = true;
-    var big = v >= 100 ? t("over") : t("about").replace("{n}", fmt(v));
+    var big = v >= 100 ? t("over") : v < 0.1 ? t("under") : t("about").replace("{n}", fmt(v));
     var say = v >= 10 ? t("long") : v >= 3 ? t("mid") : t("short");
-    var f = t("formula").replace("{tbw}", tbw.value).replace("{day}", day.value).replace("{res}", big);
+    /* 식에는 계산에 쓴 숫자를 넣고, 치환은 함수 꼴로 해 $ 패턴이 풀리지 않게 한다 */
+    var f = t("formula").replace("{tbw}", function () { return parseFloat(tbw.value); }).replace("{day}", function () { return parseFloat(day.value); }).replace("{res}", function () { return big; });
     var q = v >= 10 ? t("q-long") : v >= 3 ? t("q-mid") : t("q-short");
     box.innerHTML = '<p class="res-say"></p><p class="res-big"></p><div class="res-bee"><img class="bee" alt="" width="48" height="48"><p class="res-quip"></p></div><p class="res-formula"></p>';
     box.children[0].textContent = say; box.children[1].textContent = big; box.children[3].textContent = f;

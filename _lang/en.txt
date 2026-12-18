@@ -2670,6 +2670,9 @@ about {n} years
 ## diskone/ssd-life.over
 over 100 years
 
+## diskone/ssd-life.under
+less than a month
+
 ## diskone/ssd-life.long
 It lasts longer than you might think
 
@@ -3225,7 +3228,7 @@ If you do not know, leave it as is. Most MacBooks are 1,000. See the table below
 300 (some older models)
 
 ## diskone/battery-life.err
-Enter a cycle count of 0 or more and a maximum capacity between 1 and 100.
+Enter a cycle count of 0 or more, a maximum capacity between 1 and 100, and months of use above 0.
 
 ## diskone/battery-life.go
 Show result

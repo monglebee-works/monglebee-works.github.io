@@ -3,9 +3,12 @@
   var root = document.getElementById("ck-test");
   if (!root) return;
   // 키보드가 달린 넓은 화면에서만 연다. 휴대폰·태블릿은 「맥에서 열어 주세요」 한 줄만 둔다.
-  if (!window.matchMedia("(min-width: 600px) and (pointer: fine)").matches) return;
-  root.querySelector(".ck-test-body").hidden = false;
-  root.querySelector(".ck-phone").hidden = true;
+  var mq = window.matchMedia("(min-width: 600px) and (pointer: fine)");
+  function apply() { /* 창 크기·키보드가 바뀌면 칸을 다시 열고 닫는다 */
+    root.querySelector(".ck-test-body").hidden = !mq.matches;
+    root.querySelector(".ck-phone").hidden = mq.matches;
+    if (!mq.matches && active) finish();
+  }
 
   var D = root.dataset, side = { L: D.l, R: D.r };
   var $ = function (id) { return document.getElementById(id); };
@@ -64,11 +67,13 @@
   var lastEsc = -1e9;
   function onKey(e) {
     if (!active) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return; // 다른 입력 칸에 치는 글자는 검사로 가져오지 않는다
     mark(e.code); // 맥 CapsLock 은 누를 때만·뗄 때만 신호가 오는 일이 있어 keydown·keyup 모두에서 본다
-    // esc 를 0.6초 안에 두 번 누르면 끝낸다(마우스 없이 끝낼 길). Tab 도 눌린 키로 세므로 막는다.
+    // esc 를 0.6초 안에 두 번 누르면 끝낸다(마우스 없이 끝낼 길). 
     if (e.type === "keydown" && e.code === "Escape" && !e.repeat) {
       if (e.timeStamp - lastEsc < 600) { lastEsc = -1e9; finish(); } else lastEsc = e.timeStamp;
     }
+    if (e.code === "Tab") return; // Tab 은 눌린 키로만 세고 막지 않는다(키보드로 끝내기 단추에 갈 수 있게)
     e.preventDefault(); // 스페이스·방향키·Tab 으로 화면이 움직이거나 ⌘R·⌘S·⌘P 같은 조합이 먹는 것을 막는다. shortcut: ⌘W·⌘Q·⌘T·⌘N 은 브라우저가 먼저 가져가 못 막는다
   }
   var guard = function (e) { e.preventDefault(); e.returnValue = ""; return ""; }; // ⌘W 같은 닫기 때 한 번 묻는다
@@ -102,14 +107,17 @@
   }
   againB.addEventListener("click", function () {
     Object.keys(keys).forEach(function (c) { keys[c].on = false; keys[c].el.classList.remove("on"); });
-    hit = 0; count(); resultEl.textContent = ""; againB.hidden = true; startB.hidden = false; startB.focus();
+    hit = 0; count(); resultEl.textContent = ""; resultEl.classList.remove("warn"); lastEsc = -1e9;
+    Object.keys(cells).forEach(function (n) { cells[n].classList.remove("on"); }); againB.hidden = true; startB.hidden = false; startB.focus();
   });
   count();
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply); else if (mq.addListener) mq.addListener(apply);
 
   // 트랙패드: 칸 위에서 클릭·두 손가락 스크롤·확대를 하면 해당 칸이 채워진다. 판정은 사람이 한다.
   var pad = $("tp-pad"), cells = {};
   [].forEach.call(document.querySelectorAll("#tp-list li"), function (li) { cells[li.dataset.tp] = li; });
-  var tp = function (n) { cells[n].classList.add("on"); };
+  var tp = function (n) { if (cells[n]) cells[n].classList.add("on"); };
   pad.addEventListener("click", function () { tp("click"); });
   pad.addEventListener("wheel", function (e) {
     e.preventDefault(); // 칸 위에서는 화면이 같이 움직이거나 브라우저 전체가 확대되지 않게 한다
