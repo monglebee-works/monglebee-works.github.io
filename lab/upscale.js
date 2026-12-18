@@ -177,5 +177,5 @@ views.forEach(v => v.addEventListener('scroll', () => { if (syncing) return; syn
 $('#stopBtn').addEventListener('click', () => { $('#file').value = ''; clearOut('멈췄어요. 결과는 남기지 않았어요. 다시 하려면 사진을 골라 주세요.'); $('#file').focus(); });
 $('#saveBtn').addEventListener('click', () => { if (out) { save(out.file, out.blob); $('#outDone').textContent = `${out.file} 로 내려받았어요.`; } });
 $('#clearBtn').addEventListener('click', () => { $('#file').value = ''; $('#fileErr').textContent = ''; $('#fileSay').textContent = 'JPG, PNG, WEBP 사진 한 장'; clearOut('사진을 고르면 여기에 결과가 보여요.'); $('#file').focus(); });
-$('#sizeNote').textContent = `처음 한 번 모델과 실행기 약 ${Math.round(MODEL_MB + RUNTIME_MB)}MB를 받아요(배경 지우기를 써 봤다면 실행기는 다시 받지 않을 수 있어요). 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.`;
+// 받는 크기 안내(#sizeNote)는 누르기 전에 보이게 HTML 에 그대로 적어 둔다(모델·실행기 크기를 바꾸면 같이 고친다)
 })();

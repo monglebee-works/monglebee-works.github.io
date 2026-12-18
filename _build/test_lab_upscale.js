@@ -60,4 +60,8 @@ const js = fs.readFileSync(path.join(__dirname, '..', '_templates', 'lab', 'upsc
 assert(js.includes("RT = '/assets/lab-bg/'"));
 assert(!/XMLHttpRequest|sendBeacon|method:\s*['"]POST|FormData|navigator\.share/.test(js), '밖으로 보내는 코드');
 assert.strictEqual((js.match(/fetch\(/g) || []).length, 1);
+// 데이터로 쓰는 사람이 누르기 전에 보게: 사진 고르기 칸 바로 아래 안내에 받는 크기가 HTML 그대로 있다
+const html = fs.readFileSync(path.join(__dirname, '..', '_templates', 'lab', 'upscale.html'), 'utf8');
+const after = html.slice(html.indexOf('id="file"'), html.indexOf('name="scale"'));
+assert(/id="sizeNote">[^<]*약 4\.9MB[^<]*약 11MB[^<]*와이파이/.test(after), '사진 고르기 칸 아래 받는 크기 안내');
 console.log('그림 크게 시험 통과');
