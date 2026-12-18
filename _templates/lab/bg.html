@@ -1,0 +1,42 @@
+<header class="lab-head">
+<h1>배경 지우기</h1>
+<p class="lab-lead">사진 한 장을 고르면 배경을 지우고 투명한 PNG로 내려받게 해 드려요. 배경을 지우는 일은 이 기기 안에서 하고, 사진은 우리 쪽으로 오지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">사진 고르기</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="fileErr" role="alert"></p>
+<p class="lab-note" id="scope">사람·물건처럼 한가운데 뚜렷한 것이 있는 사진에 잘 맞아요. 풍경, 글자가 많은 화면, 머리카락이 바람에 날리는 사진은 가장자리가 거칠 수 있어요.</p>
+<p class="lab-note" id="sizeNote"></p>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">결과</h2>
+<div class="lab-out">
+<p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
+<div id="cmp" hidden>
+<p class="lab-warn">참고용이에요. 가장자리가 어색할 수 있으니 확인해 주세요.</p>
+<div class="lab-bgcmp">
+<figure><img id="before" alt=""><figcaption>전</figcaption></figure>
+<figure><div class="lab-bgafter" id="afterBox" data-back="none"><img id="after" alt=""></div><figcaption>후</figcaption></figure>
+</div>
+<p class="lab-note" id="note"></p>
+<fieldset class="lab-q">
+<legend>바탕</legend>
+<div class="lab-pick">
+<label><input type="radio" name="back" value="none" checked disabled><span>투명</span></label>
+<label><input type="radio" name="back" value="white" disabled><span>흰색</span></label>
+<label><input type="radio" name="back" value="lab" disabled><span>몽글비 바탕색</span></label>
+</div>
+</fieldset>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="saveBtn" disabled>PNG 내려받기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<!--#lab-share-->

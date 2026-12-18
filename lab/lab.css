@@ -258,3 +258,16 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-nm .lab-mini { padding: 0 4px; }
 .lab-nm-way { flex-basis: 100%; padding-bottom: 4px; font-size: 0.875rem; color: var(--lab-soft); }
 .lab-input[aria-invalid="true"] { border: 2px solid var(--lab-ink); }
+/* 배경 지우기: 전/후 나란히, 투명 바탕은 바둑판으로 보인다 */
+#cmp { display: grid; gap: 12px; }
+#cmp[hidden] { display: none; }
+.lab-bgcmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.lab-bgcmp figure { display: grid; gap: 4px; margin: 0; align-content: start; }
+.lab-bgcmp figcaption { font-size: 0.875rem; color: var(--lab-soft); }
+.lab-bgcmp img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+.lab-bgcmp img:not([src]) { display: none; }
+.lab-bgcmp figure > img, .lab-bgafter { border: 1px solid var(--lab-hair); border-radius: var(--lab-r); overflow: hidden; }
+.lab-bgafter[data-back="none"] { background: repeating-conic-gradient(#E4E4E0 0% 25%, #FFFFFF 0% 50%) 0 0 / 16px 16px; }
+.lab-bgafter[data-back="white"] { background: #FFFFFF; }
+.lab-bgafter[data-back="lab"] { background: var(--lab-bg); }
+@media (max-width: 480px) { .lab-bgcmp { grid-template-columns: 1fr; } }   /* 휴대폰에서는 결과를 화면 폭으로 키워 가장자리를 보게 */
