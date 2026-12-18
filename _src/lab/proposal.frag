@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>몽글비제작소 컨설팅과 강의 제안서</title>
-<meta name="description" content="사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
+<meta name="description" content="사장 1명과 AI 임원들이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="컨설팅과 강의 제안서">
-<meta property="og:description" content="사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
+<meta property="og:description" content="사장 1명과 AI 임원들이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
 <meta property="og:url" content="https://monglebee.com/lab/consulting/proposal/">
 <meta property="og:image" content="https://monglebee.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -120,7 +120,7 @@ footer{padding:32px 0 48px;font-size:.9rem;color:var(--sub);border-top:1px solid
   <div class="hero">
     <div>
       <h1>AI가 일한 기록을 보고 여러분 회사를 세웁니다</h1>
-      <p class="lead">사장 1명이 AI 임원 9명과 회사를 굴립니다. 막힌 일과 푼 방법을 날마다 적어 둔 그 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
+      <p class="lead">사장 1명이 AI 임원들과 회사를 굴립니다. 막힌 일과 푼 방법을 날마다 적어 둔 그 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
     </div>
     <figure class="log" aria-label="AI 임원 결재 기록">
       <p class="log-cap">AI 임원이 결재한 기록</p>
@@ -132,12 +132,6 @@ footer{padding:32px 0 48px;font-size:.9rem;color:var(--sub);border-top:1px solid
 <section>
   <h2>따라 하기 어려운 이유: 모든 일이 기록으로 남아 있습니다</h2>
   <p>AI가 낸 결과는 AI 임원이 직접 결재했습니다. 틀린 것은 반려하고, 반려할 때마다 오답노트에 적었습니다. 이 기록은 날마다 빠짐없이 쌓였습니다.</p>
-  <div class="facts">
-    <div><strong>6곳</strong><span>결재대장을 따로 쓰는 AI 부서</span></div>
-    <div><strong>8개</strong><span>말 대신 막는 자동 검사 장치(훅)</span></div>
-    <div><strong>9명</strong><span>결재하고 검수하는 AI 임원</span></div>
-    <div><strong>513개</strong><span>깔아 두고 시험한 스킬(에이전트 129, 플러그인 33, MCP 22)</span></div>
-  </div>
   <p class="made">이 방식으로 실제로 만든 것: 앱스토어에 올린 앱, 홈페이지 놀이터, 유튜브 쇼츠 채널과 블로그 글.</p>
 </section>
 

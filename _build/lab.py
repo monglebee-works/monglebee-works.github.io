@@ -207,7 +207,7 @@ def build_sub(frame, lang_menu, ko):
     n = ko["lab.name"]; names = {"ko": ko.get("_lang.name", "한국어")}
     exp = frag("experiment", ko).replace("<!--LOG-->", log_rows())
     spec = [
-        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
+        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "사장 1명과 AI 임원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
          f"{n}=/lab/, 컨설팅", frag("consulting", ko)),
         ("lab/class/index.html", f"AI 강의 · {n}", "코딩을 몰라도 앱 하나는 만들어 봅니다. 바이브 코딩 첫걸음부터 AI 직원 만들기까지 다섯 과정을 소개합니다.", f"{n}=/lab/, 강의", frag("class", ko)),
         ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 날마다 한 줄씩 기록합니다.", f"{n}=/lab/, 실험", exp),

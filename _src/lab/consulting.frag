@@ -1,13 +1,10 @@
 <header class="lc-head"><p class="lc-kicker"><a href="/lab/">{{lab.name}}</a></p>
 <h1>AI 회사, 기록을 보고 따라 세우세요</h1>
-<p class="lc-lead">사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.</p>
+<p class="lc-lead">사장 1명과 AI 임원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.</p>
 <p><a class="lc-go" href="#mgb-contact-title">문의하기</a> <a class="lc-link" href="/lab/consulting/proposal/">제안서 보기</a></p></header>
 
 <h2>왜 우리 기록인가</h2>
 <p>AI를 한두 번 써 보는 것과 매일 일하게 만드는 것은 다릅니다. 우리는 AI가 한 일을 처음부터 기록으로 남겼습니다. AI가 한 결재와 실수를 처음부터 기록으로 남겼습니다. 이 기록은 하루아침에 생기지 않습니다.</p>
-<dl class="lc-stats">
-<div><dt>8개</dt><dd>말 대신 막는 자동 검사 장치</dd></div>
-</dl>
 
 <h2>AI 시스템 구축 컨설팅</h2>
 <p class="lc-sub">1인 AI 회사, 처음 세우는 것부터 막힌 곳 푸는 것까지</p>
