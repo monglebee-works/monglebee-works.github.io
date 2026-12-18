@@ -5,12 +5,12 @@
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>배경 지우기: 사진 배경을 투명 PNG로(누끼) · 몽글비 AI 랩</title>
-<meta name="description" content="사람·물건 사진을 고르면 배경을 지워 투명 PNG로 내려받아요. 바탕을 흰색이나 몽글비 바탕색으로 바꿀 수 있고, 전·후를 나란히 견줘 봐요. 배경 지우기는 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
+<meta name="description" content="사람·동물·물건 사진을 고르면 배경을 지워 투명 PNG로 내려받아요. 바탕을 흰색이나 몽글비 바탕색으로 바꿀 수 있고, 전·후를 나란히 견줘 봐요. 배경 지우기는 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="배경 지우기">
-<meta property="og:description" content="사람·물건 사진을 고르면 배경을 지워 투명 PNG로 내려받아요. 바탕을 흰색이나 몽글비 바탕색으로 바꿀 수 있고, 전·후를 나란히 견줘 봐요. 배경 지우기는 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
+<meta property="og:description" content="사람·동물·물건 사진을 고르면 배경을 지워 투명 PNG로 내려받아요. 바탕을 흰색이나 몽글비 바탕색으로 바꿀 수 있고, 전·후를 나란히 견줘 봐요. 배경 지우기는 기기 안에서 하고 사진은 우리 쪽으로 오지 않아요.">
 <meta property="og:url" content="https://monglebee.com/lab/bg/">
 <meta property="og:image" content="https://monglebee.com/img/og/lab-bg.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/lab/site-local.css">
 <link rel="stylesheet" href="/lab/lab.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "배경 지우기는 이 기기의 브라우저 안에서만 해요. 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 배경을 가르는 모델과 실행기 파일뿐이에요."}}, {"@type": "Question", "name": "어떤 사진에 잘 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람·물건처럼 한가운데 뚜렷한 것이 있고 배경과 잘 나뉘는 사진에 잘 맞아요. 풍경, 글자가 많은 화면, 머리카락이 날리는 사진, 배경과 색이 비슷한 물건은 가장자리가 거칠거나 남길 것이 지워질 수 있으니 결과를 꼭 확인해 주세요."}}, {"@type": "Question", "name": "큰 사진도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "긴 변이 4,000px보다 크면 4,000px로 줄여서 처리하고 그렇게 했다고 알려 드려요. 짧은 변이 64px보다 작은 사진과 30MB보다 큰 파일은 받지 않아요."}}, {"@type": "Question", "name": "처음에 무엇을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 한 번 배경을 가르는 모델(U²-Net 작은 판, 약 4.4MB)과 그 모델을 돌리는 실행기(onnxruntime-web, 약 11MB)를 우리 사이트에서 받아요. 그다음부터는 브라우저에 남아 있으면 다시 받지 않아요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요."}}, {"@type": "Question", "name": "어떤 모델을 쓰나요? 상업적으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "U²-Net의 작은 판(u2netp, Apache-2.0)을 rembg(MIT)가 내놓은 ONNX 파일로, 마이크로소프트의 onnxruntime-web(MIT)으로 돌려요. 모두 상업적 사용을 허락하는 라이선스이고, 라이선스 전문은 /assets/lab-bg/ 에 함께 두었어요. 만든 결과 사진을 쓰는 데에는 따로 제한이 없지만 사진 속 사람·물건의 권리는 따로 확인해 주세요."}}, {"@type": "Question", "name": "결과에 사진 정보가 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "찍은 곳 같은 사진 속 정보(메타데이터)는 결과 PNG에 담기지 않아요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "배경 지우기는 이 기기의 브라우저 안에서만 해요. 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 배경을 가르는 모델과 실행기 파일뿐이에요."}}, {"@type": "Question", "name": "어떤 사진에 잘 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 뚜렷이 다를 때 잘 맞아요. 실제 사진으로 해 보니 머리카락·털 가장자리는 거칠거나 원래 배경이 조금 남았어요. 흰 바탕 위의 흰 그릇처럼 배경과 색이 같은 부분, 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 반쯤 투명해지거나 함께 지워졌어요. 결과를 꼭 확인해 주세요."}}, {"@type": "Question", "name": "증명사진에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "권하지 않아요. 머리카락 가장자리에 원래 배경이 조금 남을 수 있어서, 규격이 엄격한 증명사진은 사진관이나 정해진 방법으로 만드는 게 좋아요."}}, {"@type": "Question", "name": "큰 사진도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "긴 변이 4,000px보다 크면 4,000px로 줄여서 처리하고 그렇게 했다고 알려 드려요. 짧은 변이 64px보다 작은 사진과 30MB보다 큰 파일은 받지 않아요."}}, {"@type": "Question", "name": "처음에 무엇을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 한 번 배경을 가르는 모델(U²-Net 작은 판, 약 4.4MB)과 그 모델을 돌리는 실행기(onnxruntime-web, 약 11MB)를 우리 사이트에서 받아요. 그다음부터는 브라우저에 남아 있으면 다시 받지 않아요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요."}}, {"@type": "Question", "name": "어떤 모델을 쓰나요? 상업적으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "U²-Net의 작은 판(u2netp, Apache-2.0)을 rembg(MIT)가 내놓은 ONNX 파일로, 마이크로소프트의 onnxruntime-web(MIT)으로 돌려요. 모두 상업적 사용을 허락하는 라이선스이고, 라이선스 전문은 /assets/lab-bg/ 에 함께 두었어요. 만든 결과 사진을 쓰는 데에는 따로 제한이 없지만 사진 속 사람·물건의 권리는 따로 확인해 주세요."}}, {"@type": "Question", "name": "결과에 사진 정보가 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "찍은 곳 같은 사진 속 정보(메타데이터)는 결과 PNG에 담기지 않아요."}}]}</script>
 <link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/bg/">
 <link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/bg/">
 <link rel="canonical" href="https://monglebee.com/lab/bg/">
@@ -73,7 +73,7 @@
 <h2 id="in-h">사진 고르기</h2>
 <label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
 <p class="lab-err" id="fileErr" role="alert"></p>
-<p class="lab-note" id="scope">사람·물건처럼 한가운데 뚜렷한 것이 있는 사진에 잘 맞아요. 풍경, 글자가 많은 화면, 머리카락이 바람에 날리는 사진은 가장자리가 거칠 수 있어요.</p>
+<p class="lab-note" id="scope">사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에 잘 맞아요. 머리카락·털 가장자리는 거칠거나 배경이 조금 남을 수 있어요. 흰 바탕 위 흰 물건, 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 함께 지워지기 쉬워요.</p>
 <p class="lab-note" id="sizeNote"></p>
 </section>
 
@@ -122,16 +122,17 @@
 </section>
 <section class="lab-sec lab-how" aria-labelledby="how-h">
 <h2 id="how-h">쓰는 법</h2>
-<ol><li>사진 고르기를 눌러 사진 한 장을 골라요. 사람·물건이 한가운데 뚜렷한 사진이 잘 돼요.</li><li>처음 한 번은 모델과 실행기(약 15MB)를 받고, 배경을 지운 결과가 전·후로 나란히 나와요.</li><li>바탕을 투명·흰색·몽글비 바탕색 가운데 고르고 PNG 내려받기를 눌러요.</li></ol>
+<ol><li>사진 고르기를 눌러 사진 한 장을 골라요. 사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진이 잘 돼요.</li><li>처음 한 번은 모델과 실행기(약 15MB)를 받고, 배경을 지운 결과가 전·후로 나란히 나와요.</li><li>바탕을 투명·흰색·몽글비 바탕색 가운데 고르고 PNG 내려받기를 눌러요.</li></ol>
 </section>
 <section class="lab-sec lab-how" aria-labelledby="when-h">
 <h2 id="when-h">이럴 때 쓰세요</h2>
-<ul><li>중고 거래·쇼핑몰에 올릴 물건 사진의 배경을 깔끔하게 할 때</li><li>증명사진처럼 사람 뒤 배경을 흰색으로 바꾸고 싶을 때</li><li>발표 자료·포스터에 사람이나 물건만 오려 넣을 때</li><li>사진을 다른 사이트에 올리지 않고 배경만 지우고 싶을 때</li></ul>
+<ul><li>발표 자료·포스터에 사람이나 동물, 물건만 오려 넣을 때</li><li>반려동물 사진으로 메신저 프로필이나 스티커 그림을 만들 때</li><li>배경과 색이 다른 물건을 통째로 찍은 사진의 배경을 지울 때</li><li>사진을 다른 사이트에 올리지 않고 배경만 지우고 싶을 때</li></ul>
 </section>
 <section class="lab-sec lab-faq" aria-labelledby="faq-h">
 <h2 id="faq-h">자주 묻는 질문</h2>
 <details><summary>사진이 어디로 가나요?</summary><p>배경 지우기는 이 기기의 브라우저 안에서만 해요. 사진은 우리 쪽이나 다른 서버로 가지 않고, 카카오톡 공유에도 담기지 않아요. 우리 사이트에서 받는 것은 배경을 가르는 모델과 실행기 파일뿐이에요.</p></details>
-<details><summary>어떤 사진에 잘 맞나요?</summary><p>사람·물건처럼 한가운데 뚜렷한 것이 있고 배경과 잘 나뉘는 사진에 잘 맞아요. 풍경, 글자가 많은 화면, 머리카락이 날리는 사진, 배경과 색이 비슷한 물건은 가장자리가 거칠거나 남길 것이 지워질 수 있으니 결과를 꼭 확인해 주세요.</p></details>
+<details><summary>어떤 사진에 잘 맞나요?</summary><p>사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 뚜렷이 다를 때 잘 맞아요. 실제 사진으로 해 보니 머리카락·털 가장자리는 거칠거나 원래 배경이 조금 남았어요. 흰 바탕 위의 흰 그릇처럼 배경과 색이 같은 부분, 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 반쯤 투명해지거나 함께 지워졌어요. 결과를 꼭 확인해 주세요.</p></details>
+<details><summary>증명사진에 써도 되나요?</summary><p>권하지 않아요. 머리카락 가장자리에 원래 배경이 조금 남을 수 있어서, 규격이 엄격한 증명사진은 사진관이나 정해진 방법으로 만드는 게 좋아요.</p></details>
 <details><summary>큰 사진도 되나요?</summary><p>긴 변이 4,000px보다 크면 4,000px로 줄여서 처리하고 그렇게 했다고 알려 드려요. 짧은 변이 64px보다 작은 사진과 30MB보다 큰 파일은 받지 않아요.</p></details>
 <details><summary>처음에 무엇을 받나요?</summary><p>처음 한 번 배경을 가르는 모델(U²-Net 작은 판, 약 4.4MB)과 그 모델을 돌리는 실행기(onnxruntime-web, 약 11MB)를 우리 사이트에서 받아요. 그다음부터는 브라우저에 남아 있으면 다시 받지 않아요. 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.</p></details>
 <details><summary>어떤 모델을 쓰나요? 상업적으로 써도 되나요?</summary><p>U²-Net의 작은 판(u2netp, Apache-2.0)을 rembg(MIT)가 내놓은 ONNX 파일로, 마이크로소프트의 onnxruntime-web(MIT)으로 돌려요. 모두 상업적 사용을 허락하는 라이선스이고, 라이선스 전문은 /assets/lab-bg/ 에 함께 두었어요. 만든 결과 사진을 쓰는 데에는 따로 제한이 없지만 사진 속 사람·물건의 권리는 따로 확인해 주세요.</p></details>

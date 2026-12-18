@@ -145,7 +145,7 @@ async function run(f) {
     for (let i = 0; i < alpha.length; i++) alpha[i] = big[i * 4];
     src = { w: pl.w, h: pl.h, rgba }; mask = alpha;
     const k = kept(m);
-    $('#note').textContent = [pl.note, k < 0.02 ? '남은 부분이 거의 없어요. 가운데 뚜렷한 사람이나 물건이 있는 사진에서 잘 돼요.' : k > 0.95 ? '배경을 거의 찾지 못했어요. 사람이나 물건과 배경이 뚜렷이 나뉜 사진에서 잘 돼요.' : ''].filter(Boolean).join(' ');
+    $('#note').textContent = [pl.note, k < 0.02 ? '남은 부분이 거의 없어요. 사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에서 잘 돼요.' : k > 0.95 ? '배경을 거의 찾지 못했어요. 사람이나 물건과 배경이 뚜렷이 나뉜 사진에서 잘 돼요.' : ''].filter(Boolean).join(' ');
     $('#outSay').textContent = `${fmt(pl.w)} × ${fmt(pl.h)} 사진의 배경을 지웠어요.`;
     $('#cmp').hidden = false; document.querySelectorAll('input[name="back"]').forEach(x => { x.disabled = false; });
     window.lab.line = '몽글비 AI 랩 배경 지우기로 사진 배경을 기기 안에서 지워 봤어요.';   // 사진은 담지 않는다
