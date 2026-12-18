@@ -6,7 +6,7 @@ window.방안 = (() => {
   const { 틀, 방 } = window.방자리, 조각표 = window.방조각, [OX, OY] = 틀.뒤모서리, [FA, FB] = 틀.바닥;
   const 빠르기 = 84, 작업걸음 = 40, 몸 = 6, 눈 = 8, 많아도 = 60; // 화면 점/초, 몸 반지름, 길 찾기 눈금, 서류를 쌓는 최대 장수(넘으면 숫자로만)
   const 칸A = Math.floor(FA / 눈), 칸B = Math.floor(FB / 눈), 이름표 = document.getElementById('room-tags');
-  let 조각 = null, 다옴 = false, 바탕 = {}, R = null, rid = null, 나 = null, 일꾼 = [], 막 = [], 눌린 = new Set(), 앞때 = 0, 눈길 = [0, 0], 둘러봄 = false, 화면 = null, 깃발 = null, 걸음했나 = false, 다음 = 0, 탈 = false;
+  let 조각 = null, 다옴 = false, 바탕 = {}, R = null, rid = null, 나 = null, 일꾼 = [], 막 = [], 눌린 = new Set(), 앞때 = 0, 눈길 = [0, 0], 둘러봄 = false, 화면 = null, 깃발 = null, 걸음했나 = false, 다음 = 0, 탈 = false, 들어간번 = 0; // 들어간번: 같은 방에 다시 들어가도 옛 시도의 늦은 실패를 버림
   const 점 = (a, b) => [OX + a - b, OY + (a + b) / 2], 땅 = (x, y) => { const u = x - OX, v = (y - OY) * 2; return [(u + v) / 2, (v - u) / 2]; };
 
   // ───────── 막힘과 길 ─────────
@@ -59,7 +59,7 @@ window.방안 = (() => {
   // ───────── 그리기 ─────────
   function 놓기(n, a, b, dy = 0) { const [x, y, w, h, ax, ay] = 조각표[n], [X, Y] = 점(a, b); ctx.drawImage(조각, x, y, w, h, Math.round(X) - ax, Math.round(Y) - ay - dy, w, h); }
   function 더미(a, b, n, 위) { // 한 건에 한 장. 다섯 장마다 조금씩 어긋나게
-    const k = Math.min(n, 많아도); for (let i = 0; i < k; i++) { const s = Math.floor(i / 5), x = Math.round(h2(s, a) * 3) - 1, y = Math.round(h2(a, s) * 3) - 1; 놓기(i % 2 ? 'sheet1' : 'sheet0', a + 4 + x, b + 4 + y, 13 + i); }
+    const k = Math.max(0, Math.min(n, 많아도)); for (let i = 0; i < k; i++) { const s = Math.floor(i / 5), x = Math.round(h2(s, a) * 3) - 1, y = Math.round(h2(a, s) * 3) - 1; 놓기(i % 2 ? 'sheet1' : 'sheet0', a + 4 + x, b + 4 + y, 13 + i); }
     if (k) { const s = Math.floor((k - 1) / 5); 놓기(위, a + 4 + Math.round(h2(s, a) * 3) - 1, b + 4 + Math.round(h2(a, s) * 3) - 1, 13 + k); }
   }
   function 사람(이름, i, w, 줄, 칸, dy = 0) { const [X, Y] = 점(w.a, w.b), x = Math.round(X), y = Math.round(Y); if (줄 < 4) { ctx.fillStyle = 'rgba(48,36,66,.26)'; ctx.beginPath(); ctx.ellipse(x - 2, y, 11, 4.5, 0, 0, 7); ctx.fill(); } 사람그림.그리기(ctx, 이름, i, 줄, 칸, x, y + dy); }
@@ -74,7 +74,7 @@ window.방안 = (() => {
   // 작업자 없는 방의 임원: 책상에서 도장을 찍거나(부사장) 장부를 넘김(경영관리). 지금 하는 일이 없으면 그대로 둠
   const 일책상 = { vpdesk: '도장', admdesk: '넘김' }, 종이 = {};
   function 판(fa, fb, 바탕, 테) { // 바닥에 누운 종이 한 장(점 단위로 미리 그려 둠)
-    const k = [fa, fb, 바탕].join(); if (종이[k]) return 종이[k];
+    const k = [fa, fb, 바탕, 테].join(); if (종이[k]) return 종이[k];
     const W = fa + fb + 2, H = Math.ceil((fa + fb) / 2) + 2, c = cnv(W, H), g = c.getContext('2d');
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = x - (fb + 1), v = (y - 1) * 2, a = (u + v) / 2, b = (v - u) / 2; if (a < 0 || b < 0 || a >= fa || b >= fb) continue; g.fillStyle = a < 1 || b >= fb - 1 ? 테 : 바탕; g.fillRect(x, y, 1, 1); }
     return (종이[k] = [c, fb + 1, 1]);
@@ -121,7 +121,7 @@ window.방안 = (() => {
     const l = 놓을것().map(([n, a, b]) => { const [, , , , , , fa, fb] = 조각표[n], 건 = n === 'tray_ok' ? 값('ok') : n === 'tray_wait' ? 대기장수() : null; return { a0: a, b0: b, a1: a + fa, b1: b + fb, 그림: () => { if (n === 'tray_wait') 판놓기(판(30, 34, 'rgba(58,40,70,.16)', 'rgba(58,40,70,.16)'), a - 4, b + 2, 0); // 바닥에 굽지 않은 받침 그림자
       놓기(n, a, b); 책상일(n, a, b, now); if (건) 더미(a, b, 건, n === 'tray_ok' ? 'top_ok' : 'top_wait'); } }; });
     const 몸통 = (w, 그림) => l.push({ a0: w.a - 4, b0: w.b - 4, a1: w.a + 4, b1: w.b + 4, 그림 });
-    if (e) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? -3 + 숙임(now) : 숨)); }
+    if (e && R.임원) { const [a, b] = R.임원, 숨 = !still && Math.floor(now / 700) % 4 === 0 ? -1 : 0; 몸통({ a, b }, () => 사람(rid, 0, { a, b }, 0, 0, R.앉은임원 ? -3 + 숙임(now) : 숨)); }
     일꾼.forEach((w, i) => 몸통(w, () => 일꾼그림(w, i, now)));
     몸통(나, () => { const [x, y] = 점(나.a, 나.b); ctx.strokeStyle = '#ffc93c'; ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 13, 6, 0, 0, 7); ctx.stroke(); 사람('손님', 손님모습, 나, 줄번(나), 나.걷 ? 걷칸(나.온, 빠르기) : 0); });
     for (const p of 차례(l)) p.그림();
@@ -137,11 +137,11 @@ window.방안 = (() => {
     if (!R) return; 이름표.hidden = !다옴 || !바탕[바탕이름()]; 이름표.replaceChildren();
     const 달기 = (a, b, 글, 높, 건, cls) => { const t = el('span', cls, 글); if (건 !== null) t.append(el('b', '', `${건}건`)); t._at = [a, b, 높]; 이름표.append(t); };
     if (R.더미) { 달기(R.더미.ok[0] + 15, R.더미.ok[1] + 15, '결재한 것', 20 + Math.min(값('ok') ?? 0, 많아도), 값('ok'), 'tag'); if (대기장수() !== null) 달기(R.더미.wait[0] + 15, R.더미.wait[1] + 15, '대기 중', 20 + 대기장수(), null, 'tag wait'); }
-    if (EXEC[rid]) 달기(...R.임원, EXEC[rid].name, 56, null, 'tag who');
+    if (EXEC[rid] && R.임원) 달기(...R.임원, EXEC[rid].name, 56, null, 'tag who');
   }
   function 이름표자리() { // 더미가 화면 가장자리에 걸리면 이름표는 잘리지 않게 안쪽으로
     const 곳 = [...이름표.children].map((t) => { const [a, b, h] = t._at, [x, y] = 점(a, b), 폭 = (t._w ||= t.offsetWidth), 반 = 폭 / 2 + 4, X = 원점[0] + x * 화면.z; return { t, 폭, 높: (t._h ||= t.offsetHeight), X: X > -10 && X < S.vw + 10 ? Math.min(Math.max(X, 반), S.vw - 반) : X, Y: ((Y) => (Y > 0 ? Math.max(Y, t._h + 4) : Y))(원점[1] + (y - h) * 화면.z) }; });
-    if (곳[1]?.t.classList.contains('wait')) { const [p, q] = 곳, 겹 = (p.폭 + q.폭) / 2 + 4 - (p.X - q.X); if (겹 > 0 && p.Y > q.Y - q.높 && q.Y > p.Y - p.높) q.X -= 겹; } // 두 더미 이름표가 겹치면 「대기 중」을 왼쪽으로 비킴
+    if (곳[1]?.t.classList.contains('wait')) { const [p, q] = 곳, 겹 = (p.폭 + q.폭) / 2 + 4 - (p.X - q.X); if (겹 > 0 && p.Y > q.Y - q.높 && q.Y > p.Y - p.높) q.X = Math.max(q.X - 겹, q.폭 / 2 + 4); } // 두 더미 이름표가 겹치면 「대기 중」을 왼쪽으로 비킴
     for (const { t, X, Y } of 곳) t.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px) translate(-50%,-100%)`;
   }
 
@@ -150,11 +150,11 @@ window.방안 = (() => {
   const 준비 = () => Promise.all([사람그림.부르기(그림), 조각 ? 0 : 그림('img/방조각.png').then((i) => { 조각 = i; })]).then(() => { 다옴 = true; });
   function 들어감(r) {
     rid = r; R = 방[r]; 눌린.clear(); 둘러봄 = false; 깃발 = null; 앞때 = performance.now(); 다음 = 앞때 + 1800; 탈 = false;
-    막 = 놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]); if (EXEC[r]) 막.push([R.임원[0] - 5, R.임원[1] - 5, 10, 10]);
+    막 = 놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]); if (EXEC[r] && R.임원) 막.push([R.임원[0] - 5, R.임원[1] - 5, 10, 10, '임원']); const 이번 = ++들어간번;
     나 = { a: R.시작[0], b: R.시작[1], 길: [], 뒤: true, 왼: false, 걷: false, 온: 0 };
     일꾼 = R.작업자.slice(0, EXEC[r]?.team ?? 0).map(([a, b]) => { const 옆 = [a - 26, b], [x, y] = R.더미.ok; return { a, b, 자리: [a, b], 갈길: [옆, ...길(옆, [x + 40, y + 15])], 때: '앉음', t: 0, 길: [], 온: 0, 뒤: false, 왼: false }; }); // 의자 뒤 통로로 빠져나와 더미 앞까지(더미에 가리지 않는 쪽)
     이름표쓰기(); 크기(); 카메라(null);
-    const f = 바탕이름(); Promise.all([준비(), 바탕[f] || 그림(`img/방안-${f}.png`).then((i) => { 바탕[f] = i; })]).catch(() => { if (rid !== r) return; 탈 = true; $('room-hint').textContent = '방 그림을 못 불러왔어요. 나갔다가 다시 들어와 주세요'; $('room-hint').hidden = false; });
+    const f = 바탕이름(); Promise.all([준비(), 바탕[f] || 그림(`img/방안-${f}.png`).then((i) => { 바탕[f] = i; })]).catch(() => { if (rid !== r || 이번 !== 들어간번) return; 탈 = true; $('room-hint').textContent = '방 그림을 못 불러왔어요. 나갔다가 다시 들어와 주세요'; $('room-hint').hidden = false; });
   }
   const 나감 = () => { rid = R = null; 눌린.clear(); 이름표.replaceChildren(); };
   function 누름(x, y) { if (이름표.hidden) return; /* 방 그림이 오기 전에는 원점이 없어 엉뚱한 곳으로 감 */ const p = 땅((x - 원점[0]) / 화면.z, (y - 원점[1]) / 화면.z); 나.길 = 길([나.a, 나.b], p); 깃발 = 나.길.at(-1) ?? null; 움직였음(); }
@@ -162,5 +162,5 @@ window.방안 = (() => {
   const 글쇠 = (e, 눌) => { if (!쪽[e.key]) return false; 눌 ? 눌린.add(e.key) : 눌린.delete(e.key); return true; };
   addEventListener('blur', () => 눌린.clear());
   // shortcut: 숫자가 바뀌어 받침이 새로 생긴 자리에 손님이 서 있으면 그 안에 남음. 드문 일이라 그대로 둠
-  return { 준비, 들어감, 나감, 그리기, 누름, 끌기, 글쇠, 크기: () => { if (R) { 크기(); 카메라(null); } }, 숫자바뀜: () => { if (R) 막 = [...놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]), ...막.filter((m) => m[2] === 10 && m[3] === 10)]; 이름표쓰기(); }, 안내: () => !걸음했나 || 탈, 살핌: () => ({ 나, 일꾼, 막, 빈, 길, 화면, 원점, 점, R }) };
+  return { 준비, 들어감, 나감, 그리기, 누름, 끌기, 글쇠, 크기: () => { if (R) { 크기(); 카메라(null); } }, 숫자바뀜: () => { if (R) 막 = [...놓을것().map(([n, a, b]) => [a, b, 조각표[n][6], 조각표[n][7]]), ...막.filter((m) => m[4] === '임원')]; 이름표쓰기(); }, 안내: () => !걸음했나 || 탈, 살핌: () => ({ 나, 일꾼, 막, 빈, 길, 화면, 원점, 점, R }) };
 })();

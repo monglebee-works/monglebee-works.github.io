@@ -72,7 +72,7 @@
   const find = (id) => log.querySelector(`[data-id="${Number(id)}"]`);
   const ON = {
     hello(m) {
-      clearTimeout(late); mine.add(m.uid); keep = m.keep; input.maxLength = m.maxLen; me.textContent = T.me(en ? m.name.en : m.name.ko);
+      clearTimeout(late); tries = 0; mine.add(m.uid); if (Number.isInteger(m.keep) && m.keep > 0) keep = m.keep; if (Number.isInteger(m.maxLen) && m.maxLen > 0) input.maxLength = m.maxLen; me.textContent = T.me(en ? m.name.en : m.name.ko);
       quiet.textContent = T.quiet(m.keepMin); log.replaceChildren(quiet); m.log.forEach(add);
     },
     seats(m) { seats = m; },
@@ -93,7 +93,7 @@
     const off = () => { if (w === ws) down(); };
     late = setTimeout(off, 10_000);
     w.onclose = off;
-    w.onmessage = (e) => { if (w !== ws) return; heard = true; if (e.data === 'pong') { tries = 0; return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (STOP.includes(m.t)) { stop = m.t; if (m.to !== undefined) nightTo = Number(m.to); return off(); } if (Object.hasOwn(ON, m.t)) { ON[m.t](m); view(true); } };
+    w.onmessage = (e) => { if (w !== ws) return; heard = true; if (e.data === 'pong') { tries = 0; return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (STOP.includes(m.t)) { stop = m.t; if (Number.isInteger(m.to) && m.to >= 0 && m.to < 24) nightTo = m.to; return off(); } if (Object.hasOwn(ON, m.t)) { ON[m.t](m); view(true); } };
     heard = true; clearInterval(beat);
     beat = setInterval(() => { if (w !== ws || !heard) return off(); heard = false; if (w.readyState === 1) w.send('ping'); }, 45_000);
   }

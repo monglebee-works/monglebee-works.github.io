@@ -27,7 +27,7 @@ window.소식함 = (() => {
   const SHOW = 50; // 화면에 두는 방명록 글 수(서버 BOOK_SHOW 와 같게)
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const btn = (cls, text, f) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', f); return b; };
-  const call = async (path, body) => { const r = await fetch(주소 + path, body ? { method: 'POST', body: JSON.stringify(body) } : {}); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const call = async (path, body) => { const r = await fetch(주소 + path, { ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}), cache: 'no-store', signal: AbortSignal.timeout?.(15_000) }); /* 연결이 멈춰도 15초 뒤 실패로 풀림 */ if (!r.ok) throw new Error(r.status); return r.json(); };
 
   let root = null, from = null, now = 0, busy = false;
   const tabs = [], panes = [], mine = new Set(); // mine: 이번에 내가 남긴 글(신고 단추를 달지 않음)
@@ -37,7 +37,7 @@ window.소식함 = (() => {
   // ───────── 몽글비 소식 ─────────
   function news() {
     const p = el('div', 'pane'), box = el('div', 'log'), rows = window.VILLAGE_NEWS?.[en ? 'en' : 'ko'] || [];
-    const link = (cls, href) => { const a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    const link = (cls, href) => { const a = el('a', cls); a.href = /^(https:\/\/|\/(?!\/))/.test(href) ? href : '#'; a.target = '_blank'; a.rel = 'noopener'; return a; };
     for (const n of rows) { const a = link('news', n.href), t = el('time', '', n.date); t.dateTime = n.day; const meta = el('span', 'meta'); meta.append(t, ` · ${n.tag}`); a.append(meta, el('strong', '', n.title), el('span', 'text', n.text)); box.append(a); }
     if (!rows.length) box.append(el('p', 'quiet', T.none));
     const all = link('all', (en ? '/en' : '') + 모두); all.textContent = T.all; box.append(all);
@@ -66,7 +66,7 @@ window.소식함 = (() => {
   }
   async function load() {
     const n = ++now; tell(T.loading);
-    try { const d = await call('/book'); if (n !== now) return; input.maxLength = d.maxLen; list.replaceChildren(...d.list.map(item)); lock(d.night !== null ? T.night(d.night) : d.closed ? T.closed : ''); tell(d.list.length ? '' : T.empty); list.scrollTop = 0; }
+    try { const d = await call('/book'); if (n !== now) return; if (Number.isInteger(d.maxLen) && d.maxLen > 0) input.maxLength = d.maxLen; list.replaceChildren(...d.list.map(item)); lock(d.night !== null ? T.night(d.night) : d.closed ? T.closed : ''); tell(d.list.length ? '' : T.empty); list.scrollTop = 0; }
     catch { if (n === now) tell(T.fail, true); }
   }
   // 힘들다는 글을 쓴 사람에게만 보이는 안내. 저절로 사라지지 않고 「닫기」를 눌러야 닫힌다
@@ -76,7 +76,7 @@ window.소식함 = (() => {
     busy = true; send.disabled = true;
     try {
       const d = await call('/book', { text });
-      if (d.ok) { mine.add(d.m.id); input.value = ''; list.prepend(item(d.m)); while (list.childElementCount > SHOW) list.lastChild.remove(); tell(''); list.scrollTop = 0; note.textContent = T.sent; }
+      if (d.ok) { now++; /* 불러오던 옛 목록이 늦게 와서 새 글을 지우지 않게 */ mine.add(d.m.id); input.value = ''; list.prepend(item(d.m)); while (list.childElementCount > SHOW) list.lastChild.remove(); tell(''); list.scrollTop = 0; note.textContent = T.sent; }
       else if (['night', 'closed', 'out'].includes(d.no)) lock(d.no === 'night' ? T.night(d.to) : T[d.no]);
       else if (d.no === 'help') { input.value = note.textContent = ''; care(); }
       else { note.textContent = T.no[d.no] || T.down; input.focus(); }
@@ -84,7 +84,7 @@ window.소식함 = (() => {
     busy = false; send.disabled = input.disabled;
   }
   async function report(id, d) {
-    try { const r = await call('/book/report', { id }); if (r.no === 'out') return lock(T.out); if (!r.ok) { note.textContent = T.no.fast; return; } if (d.contains(document.activeElement)) list.focus(); d.remove(); note.textContent = T.reported; if (!list.childElementCount) tell(T.empty); }
+    try { const r = await call('/book/report', { id }); if (r.no === 'out') return lock(T.out); if (!r.ok) { note.textContent = T.no.fast; return; } now++; if (list.childElementCount) tell(''); /* 불러오던 옛 목록을 버림 */ if (d.contains(document.activeElement)) list.focus(); d.remove(); note.textContent = T.reported; if (!list.childElementCount) tell(T.empty); }
     catch { note.textContent = T.down; }
   }
 

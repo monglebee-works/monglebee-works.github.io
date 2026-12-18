@@ -179,8 +179,8 @@ function plates(o) {
     let X = Math.min(Math.max(o[0] + x * S.Z - w / 2, 4), S.vw - w - 4), Y = o[1] + y * S.Z - h - 2;
     if (Y < (X < S.머리 ? 62 : 8)) { const r = o[0] + R[2] * S.Z + 4, m = Math.max(8, o[1] + ((R[1] + R[3]) / 2) * S.Z - h / 2); X = r + w < S.vw - 4 && !(m < S.box.bottom + 4 && m + h > S.box.top - 4 && r + w > S.box.left - 4 && r < S.box.right + 4) ? r : Math.max(4, o[0] + R[0] * S.Z - w - 4); Y = X < S.머리 ? Math.max(62, m) : m; }
     const cut = (p, q, r, t) => Math.max(0, Math.min(o[0] + R[2] * S.Z, r) - Math.max(o[0] + R[0] * S.Z, p)) * Math.max(0, Math.min(o[1] + R[3] * S.Z, t) - Math.max(o[1] + R[1] * S.Z, q)), seen = (cut(0, 0, S.vw, S.vh) - (S.over ? 0 : cut(S.box.left, S.box.top, S.box.right, S.box.bottom))) / ((R[2] - R[0]) * (R[3] - R[1]) * S.Z * S.Z); // 집이 판·화면 끝에 반 넘게 가리면 이름표도 숨김
-    const on = S.labels && seen > 0.6 && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
-    if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; put.push([X, Y, w, h]); } // 겹치면 아래로
+    let on = S.labels && seen > 0.6 && o[0] + R[2] * S.Z > 24 && o[0] + R[0] * S.Z < S.vw - 24 && o[1] + R[3] * S.Z > 60 && Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4) && !(S.mini && b.classList.contains('lot'));
+    if (on) { for (const [a, c, e, f] of put) if (X < a + e + 2 && X + w + 2 > a && Y < c + f + 2 && Y + h + 2 > c) Y = c + f + 2; on = Y + h < S.vh - 28 && !(Y + h > S.box.top - 4 && Y < S.box.bottom + 4 && X < S.box.right + 4 && X + w > S.box.left - 4); if (on) put.push([X, Y, w, h]); } // 겹치면 아래로, 밀려서 화면 끝·안내판에 걸리면 숨김
     b._x = X; b._y = Y; b.style.visibility = on ? '' : 'hidden'; b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`;
   }
 }
@@ -228,12 +228,12 @@ function leave() {
 $('room-more').addEventListener('toggle', 방안.크기);
 
 // ───────── 입력 ─────────
-function hit(e) { const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
+function hit(e) { if (!S.o) return null; /* 그림이 오기 전 */ const x = (e.clientX - S.o[0]) / S.Z, y = (e.clientY - S.o[1]) / S.Z; for (const [rid, d] of Object.entries(P.방)) { const [a, b, c, f] = d.누름; if (x >= a && x <= c && y >= b && y <= f) return rid; } return null; }
 const pan = (x, y) => { const hw = S.vw / 2 / S.Z, hh = S.vh / 2 / S.Z, cl = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v))); S.cam = [cl(x, hw, MW - hw), 세로(y, hh)]; };
 // 한 손가락(왼쪽 단추)은 걷기만: 짧게 누르면 그곳까지, 누르고 있으면 그쪽으로 계속(움직이면 따라감). 두 손가락은 마을 키우기·줄이기와 둘러보기. 휠도 키우기·줄이기
 const 손 = new Map(); let 땅때 = -1e9, 갈집 = null, 누른 = null, 벌림 = null, 벌림끝 = -1e9; // 닿아 있는 손가락들, 땅이나 집을 마지막에 누른 때와 그 집·화면 자리(땅이면 null), 걷기로 쓰는 하나, 두 손가락 상태
 const 적음 = (때, 집) => { 땅때 = 때; 갈집 = 집; };
-const 걷자 = (x, y, 때) => { if (S.zone) return 방안.누름(x, y); 적음(때, null); /* 처리된 때가 아니라 실제로 누른 때: 화면이 느려도 간격이 맞음 */ 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z); };
+const 걷자 = (x, y, 때) => { if (!S.o) return; if (S.zone) return 방안.누름(x, y); 적음(때, null); /* 처리된 때가 아니라 실제로 누른 때: 화면이 느려도 간격이 맞음 */ 주민.가기((x - S.o[0]) / S.Z, (y - S.o[1]) / S.Z); };
 const 막눌림 = (때) => 때 - 땅때 < 700; // 앞 누름에서 0.7초 안이면 막 누르는 중
 const 집으로 = (집, 때, x, y) => { 적음(때, { 집, x, y }); 주민.집가기(집); };
 // 누름이 무엇인지는 손가락이 닿은 순간 정함(빨리 이어 누르면 다음 누름이 앞 누름의 click 보다 먼저 올 수 있음). 막 누르다 눌린 집은 땅으로 보되, 앞에 정한 집을 또 누르거나 같은 자리(24점 안)를 톡톡 누르면 그 집: 첫 누름에 화면이 움직여 밑에 딴것이 와도 들어가게
@@ -248,11 +248,11 @@ addEventListener('pointerdown', (e) => { 앞누름 = 이누름; 이누름 = { �
 let 소식연때 = -1e9; // 우체통을 톡톡 누른 두 번째가 막 열린 소식 줄에 닿아 새 창이 열리지 않게
 addEventListener('click', (e) => { if (e.detail && e.target.closest?.('#news') && 연누름(소식연때)) { e.preventDefault(); e.stopPropagation(); } }, true);
 // 땅이나 안내 글처럼 단추가 아닌 곳은(채팅 판은 빼고) 닿기만 해도 막 누르는 중으로 침(떼는 신호가 안 와도, 안내 상자를 연달아 누르다 우체통·임원에 닿아도 안 열리게). 누른 자리 처리 뒤에 적음
-addEventListener('pointerdown', (e) => { if (!S.zone && !e.target.closest?.('button,a,#talk,#news,#chat')) { 땅때 = Math.max(땅때, e.timeStamp); if (e.target !== cv) 갈집 = null; } });
+addEventListener('pointerdown', (e) => { if (e.button) return; if (!S.zone && !e.target.closest?.('button,a,#talk,#news,#chat')) { 땅때 = Math.max(땅때, e.timeStamp); if (e.target !== cv) 갈집 = null; } });
 function 단추누름(b, 집, 할일) { // 이름표는 그 집, 임원은 null. 할일: 쉬었다 누르거나 자판으로 골랐을 때
   let 눌 = null;
   b.addEventListener('pointerdown', (e) => {
-    눌 = null; if (document.elementFromPoint(e.clientX, e.clientY) === cv) return 그림판누름(e); // 안드로이드 크롬은 손끝 곁의 단추로 누름을 끌어옴: 실제로 닿은 곳이 그림판이면 그림판 누름
+    눌 = null; if (e.button || !e.isPrimary) return; /* 오른쪽 단추·두 번째 손가락은 셈에 안 넣음 */ if (document.elementFromPoint(e.clientX, e.clientY) === cv) return 그림판누름(e); // 안드로이드 크롬은 손끝 곁의 단추로 누름을 끌어옴: 실제로 닿은 곳이 그림판이면 그림판 누름
     눌 = 정함(e, 집); if (눌.막 || 집) 적음(e.timeStamp, 눌.집 && { 집: 눌.집, x: e.clientX, y: e.clientY });
   });
   b.addEventListener('pointercancel', () => { 눌 = null; });
