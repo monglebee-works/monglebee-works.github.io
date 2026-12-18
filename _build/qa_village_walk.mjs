@@ -2,7 +2,7 @@
 // 컴퓨터(화살표 키·바닥 누르기)와 휴대폰 390x844(바닥 누르기)에서 바깥 마을 손님이 걷는지, 집에 들어가 방 안을 걷고 나온 뒤 다시 바깥을 걷는지 본다.
 // 멀리서 집을 누르면 바로 안 들어가고 문 앞까지 걸어간 뒤 들어가는지, 문 앞에서 누르면 바로 들어가는지, 길 아닌 풀밭까지 가는지, 호수 물에 안 들어가는지, 다리로 물을 건너는지도 본다.
 // 막 눌러도 브라우저 확대와 마을 크기가 그대로인지, 걷는 중 방향 바꾸기·누르고 있기·두 손가락·휠·「원래 크기」, 그림판이 한 색으로 차지 않는지도 본다. 끝에 웹킷으로 확대만 한 번 더 본다.
-// 집을 누른 바로 뒤 임원, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번), 먼 집 두 번 톡톡, 임원 곁의 집, 우체통 막 누르기·두 번 톡톡도 크롬·웹킷으로 본다.
+// 집을 누른 바로 뒤 임원, 채팅 판을 누른 바로 뒤 우체통·집, 막 누르는 중의 집, 작은 휴대폰 세 크기에서 아무 데나 60번 막 누르기(방·대화 0번), 먼 집 두 번 톡톡, 임원 곁의 집, 우체통 막 누르기·두 번 톡톡도 크롬·웹킷으로 본다.
 // 바깥 길·손님 자리는 주민.살핌, 방 안은 방안.살핌() 을 읽는다. 하나라도 실패하면 끝 코드 1.
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -310,6 +310,22 @@ for (const [엔진, 브] of 엔진들) for (const [w, h] of [[390, 844], [320, 5
     const t = await page.evaluate(() => { const w = 주민.살핌.임원[0]; w.쉼 = 1e9; w.길 = []; pan(w.x, w.y); draw(performance.now()); const r = w.단추.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * 0.6]; });
     await page.touchscreen.tap(...t); await page.waitForTimeout(틈); await page.touchscreen.tap(...t); await page.waitForTimeout(400); ok(dev, `임원 ${틈 / 1000}초 사이 두 번: 대화가 열린 채`, await page.evaluate(() => 주민.대화중() && document.getElementById('talk-q').hidden)); }
   ok(dev, '우체통 쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
+}
+for (const [엔진, 브] of 엔진들) for (const [w, h, mobile] of [[390, 844, true], [1280, 800, false]]) { // 채팅 판(글 칸이 아닌 제목)을 누른 바로 뒤 우체통·집: 채팅 판 누름은 막 누르기로 안 셈
+  await 한가할때(); const dev = `${엔진} ${mobile ? '휴대폰' : '컴퓨터'} ${w}x${h}`, ctx = await 브.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 2, locale: 'ko-KR' }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  const 톡 = (X, Y) => (mobile ? page.touchscreen.tap(X, Y) : page.mouse.click(X, Y));
+  const 판열고 = async () => { await page.goto(url); await page.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await page.waitForTimeout(1500); await page.evaluate(() => { for (const x of 주민.살핌.임원) x.쉼 = 1e9; }); await page.click('#chat > button.open'); await page.waitForTimeout(700); const r = await page.evaluate(() => document.getElementById('chat-h').getBoundingClientRect().toJSON()); return [r.x + 20, r.y + r.height / 2]; };
+  // 채팅 판에 안 가리는 아래쪽에 그것을 띄우고 그 자리를 돌려줌(가려 있으면 null)
+  const 띄움 = (sel, x, y) => page.evaluate(([sel, x, y]) => { pan(x, y - S.vh * 0.22 / S.Z); draw(performance.now()); const b = sel ? document.querySelector(sel) : null, o = origin(), r = b?.getBoundingClientRect(), X = b ? r.x + r.width / 2 : o[0] + x * S.Z, Y = b ? r.y + r.height / 2 : o[1] + y * S.Z, 위 = document.elementFromPoint(X, Y); return (b ? 위 === b || b.contains(위) : 위 === cv && !!hit({ clientX: X, clientY: Y })) ? [X, Y] : null; }, [sel, x, y]);
+  for (const 틈 of [200, 500]) {
+    const 판 = await 판열고(); const t = await 띄움('.plate.box', 430, 1050); await 톡(...판); await page.waitForTimeout(틈);
+    if (!t) { ok(dev, `채팅 판 누르고 ${틈 / 1000}초 뒤 우체통: 열림`, false, '우체통이 채팅 판에 가림'); continue; }
+    await 톡(...t); await page.waitForTimeout(700); ok(dev, `채팅 판 누르고 ${틈 / 1000}초 뒤 우체통: 열림`, await page.evaluate(() => { const n = document.getElementById('news'); return !!n && !n.hidden; }));
+    const 판2 = await 판열고(); const [x, y, c, d] = await page.evaluate(() => P.방.admin.누름); const h2 = await 띄움(null, (x + c) / 2, (y + d) / 2 + 10); await 톡(...판2); await page.waitForTimeout(틈);
+    if (!h2) { ok(dev, `채팅 판 누르고 ${틈 / 1000}초 뒤 집: 들어감`, false, '집이 채팅 판에 가림'); continue; }
+    await 톡(...h2); await page.waitForFunction(() => S.zone, null, { timeout: 30000 }).catch(() => {}); ok(dev, `채팅 판 누르고 ${틈 / 1000}초 뒤 집: 들어감`, await page.evaluate(() => S.zone === 'admin'), await page.evaluate(() => String(S.zone)));
+  }
+  ok(dev, '채팅 쪽 오류 없음', !errs.length, errs.join(' | ')); await ctx.close();
 }
 await browser.close();
 for (const [dev, vp, mobile] of wk ? [['웹킷 컴퓨터', { width: 1280, height: 800 }, false], ['웹킷 휴대폰', { width: 390, height: 844 }, true], ['웹킷 태블릿', { width: 820, height: 1180 }, true]] : []) {

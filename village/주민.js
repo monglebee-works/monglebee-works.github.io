@@ -166,6 +166,7 @@ window.주민 = (() => {
       const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 가림 = X < 8 || X > S.vw - 8 || Y < 40 || Y > S.vh - 24 || (X > S.box.left - 10 && X < S.box.right + 10 && Y > S.box.top - 2 && Y - 46 < S.box.bottom);
       w.단추.style.visibility = 가림 && document.activeElement !== w.단추 ? 'hidden' : ''; w.단추.style.transform = `translate(${Math.round(X)}px,${Math.round(Y + 6)}px) translate(-50%,-100%)`;
     }
+    { const 놓인 = []; for (const w of [...임원].sort((a, b) => (b === 말) - (a === 말) || b.y - a.y)) { const X = w.x * S.Z, Y = w.y * S.Z; let 위 = 0; while (놓인.some(([x, y]) => Math.abs(x - X) < 60 && Math.abs(y - (Y - 위)) < 22)) 위 += 22; const 숨 = !!말 && 위 > 0; w.단추.children[0].style.translate = 위 && !숨 ? `0 ${-위}px` : ''; w.단추.children[0].style.visibility = 숨 ? 'hidden' : ''; if (!숨) 놓인.push([X, Y - 위]); } } // 임원 둘이 가까이 서면 뒤쪽 이름표를 위로 비킴(겹쳐 읽히지 않게). 대화 중에는 말하는 임원 이름표가 제자리, 겹치는 다른 이름표는 잠깐 숨김(올리면 말풍선에 가림)
     for (const [b] of Object.values(made)) b.classList.toggle('under', 임원.some((w) => { const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 키 = S.mini ? 30 : 72 * Math.max(1, S.Z), 폭 = S.mini ? 11 : 24 * Math.max(1, S.Z); return X + 폭 > b._x && X - 폭 < b._x + b._w && Y > b._y && Y - 키 < b._y + b._h; }));
     if (!말) return;
     const w = 말, { X, 키, W, H, 좌, 위, 아래 } = 자(w, o), Y = o[1] + w.y * S.Z, 밑 = w.밑;

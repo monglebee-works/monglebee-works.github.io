@@ -46,7 +46,7 @@ body.mini .npc{width:44px;height:44px}body.mini .npc span{display:none}
 #talk h2{margin:0 64px 0 0;font-size:var(--t-sub);line-height:44px;font-weight:400;color:var(--soft);outline:none;box-shadow:none}
 #talk-x{position:absolute;right:8px;top:8px;min-width:56px;min-height:44px;background:none;border:0;border-radius:var(--r);font-size:var(--t-sub)}
 #talk-x:hover{background:var(--bg)}
-#talk-log{min-height:76px}
+#talk-log{min-height:48px} /* 두 줄: 첫 인사 아래가 비지 않게 */
 #talk p{margin:0;font-size:var(--t-body);line-height:24px;word-break:keep-all;overflow-wrap:anywhere}
 #talk #talk-q{margin-bottom:4px;color:var(--soft);font-size:var(--t-sub);line-height:20px}
 #talk-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
