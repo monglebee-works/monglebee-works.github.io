@@ -1,75 +1,38 @@
 <header class="lab-head">
 <h1>세팅기</h1>
-<p class="lab-lead">질문에 답하면 붙여 넣을 세팅 글이 통째로 나와요.</p>
+<p class="lab-lead">클로드 코드·코덱스 같은 AI 에이전트나 대화창에 통째로 붙여 넣는 세팅 글이에요. 붙여 넣으면 에이전트가 먼저 몇 가지를 묻고, 답에 맞춰 설치와 설정을 해요.</p>
 </header>
 
-<section class="lab-sec" aria-labelledby="item-h">
-<h2 id="item-h">사용량(토큰) 아끼는 세팅: 안 쓰는 기능 끄기</h2>
-<p class="lab-proof"><strong>우리 시험: 클로드 코드에서 첫 요청 입력 88% 줄어듦, 앱 화면은 확인 전</strong>
-<span>잰 곳: 클로드 코드, 빈 시험 자리(우리 설정·기억·연결 도구 끔). 같은 부탁 하나를 기능을 켜고 끈 채로 세 번씩 물었고, 첫 요청 입력이 평균 18,288토큰에서 2,198토큰으로 줄었어요. 바꿔 준 존댓말 문장은 전후가 같았어요.</span></p>
+<details class="lab-bone">
+<summary>붙여 넣으면 에이전트가 이 다섯 단계로 진행해요</summary>
+<ol class="lab-steps">
+<li><b>먼저 묻기</b><span>컴퓨터 종류, 쓰는 에이전트, 하려는 일, 저장 위치, 숙련도를 한 번에 하나씩 묻고 답을 기다려요.</span></li>
+<li><b>답에 맞춰 설치·설정</b><span>할 일 목록을 먼저 보여 주고 하나씩 해요. 명령은 공식 안내에 있는 것만 써요.</span></li>
+<li><b>바꾸기 전 백업과 확인</b><span>바꾸기 직전마다 「이렇게 바꿀게요, 괜찮아요?」라고 묻고, 있던 파일은 복사해 둬요.</span></li>
+<li><b>잘 됐는지 시험</b><span>설치한 것이 도는지, 만든 규칙을 읽는지 직접 돌려 봐요.</span></li>
+<li><b>되돌리는 법</b><span>바꾼 것과 백업 위치, 지우는 명령을 정리해 알려 줘요.</span></li>
+</ol>
+<p class="lab-note">비밀번호와 API 키는 묻지 않게, 결제와 유료 기능은 켜기 전에 꼭 묻게 써 두었어요.</p>
+</details>
+
+<section class="lab-sec" aria-labelledby="pick-h">
+<h2 id="pick-h">무엇을 세팅할까요</h2>
+<form id="picks" class="lab-picks" onsubmit="return false"></form>
 </section>
 
-<section class="lab-sec" aria-labelledby="ask-h">
-<h2 id="ask-h">쓰는 칸</h2>
-<form id="setForm" class="lab-sec" onsubmit="return false">
-<fieldset class="lab-q">
-<legend>1. 어디에서 AI를 쓰나요?</legend>
-<div class="lab-pick">
-<label><input type="radio" name="where" value="code" checked><span>클로드 코드</span></label>
-<label><input type="radio" name="where" value="app"><span>클로드 앱·웹</span></label>
-<label><input type="radio" name="where" value="gpt"><span>챗GPT</span></label>
-</div>
-</fieldset>
-<fieldset class="lab-q">
-<legend>2. 이번에 파일을 읽거나 고치게 하나요?</legend>
-<div class="lab-pick">
-<label><input type="radio" name="files" value="no" checked><span>아니요, 묻고 답하기만</span></label>
-<label><input type="radio" name="files" value="yes"><span>네, 파일도 다뤄요</span></label>
-</div>
-</fieldset>
-<fieldset class="lab-q">
-<legend>3. 얼마나 자주 이렇게 쓸까요?</legend>
-<div class="lab-pick">
-<label><input type="radio" name="often" value="once" checked><span>이번 한 번만</span></label>
-<label><input type="radio" name="often" value="always"><span>늘 짧은 이름으로</span></label>
-</div>
-</fieldset>
-</form>
-</section>
-
-<section class="lab-sec" aria-labelledby="out-h">
-<h2 id="out-h">붙여 넣을 글</h2>
-<div class="lab-out" id="out" aria-live="polite">
-<p id="outSay">클로드 코드를 켤 때 터미널에 이 줄을 붙여 넣어요.</p>
-<pre class="lab-paste" id="paste">claude --tools ""</pre>
-<p class="lab-note" id="outNote">이 줄로 켜면 도구 묶음 없이 대화만 해요. 파일 읽기·고치기와 명령 실행은 이 대화에서 못 해요. 되돌리려면 그냥 claude 로 켜면 돼요.</p>
-<div class="lab-row" id="outBtns">
-<button type="button" class="lab-btn" id="copyBtn">글 복사</button>
-<button type="button" class="lab-btn lab-quiet" id="saveBtn">글로 저장</button>
-</div>
+<section class="lab-sec" id="out" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">붙여 넣을 글: <span id="outName"></span></h2>
+<p class="lab-where" id="outWhere"></p>
+<p class="lab-warn">참고용이에요. 붙여 넣기 전에 한 번 읽어 보고, 바꾸기 전에 에이전트가 묻는지 확인해 주세요.</p>
+<div class="lab-out">
+<pre class="lab-paste" id="paste" tabindex="0" aria-label="붙여 넣을 세팅 글 전체"></pre>
+<div class="lab-row lab-stick">
+<button type="button" class="lab-btn" id="copyBtn">복사</button>
+<button type="button" class="lab-btn lab-quiet" id="saveBtn">md 파일로 받기</button>
 <p class="lab-say" role="status" id="outDone"></p>
 </div>
-</section>
-
-
-<section class="lab-sec" aria-labelledby="small-h">
-<h2 id="small-h">그 밖의 방법: 효과 작음(-11%·-4%)</h2>
-<p class="lab-note">같은 자리, 같은 방법으로 재 봤어요. 아래는 효과가 작아서 세팅으로 내놓지 않아요.</p>
-<ul class="lab-small">
-<li><b>「아니야, 다시」 대신 질문을 고쳐 다시 보내기: -11%</b><span>부탁, 고침, 이어 부탁 세 차례로 세 번씩 쟀어요. 차례가 많을수록 차이가 커질 수 있지만 그 길이는 재지 않았어요.</span></li>
-<li><b>15~20번째쯤 요약하고 새 대화로 옮기기: -4%</b><span>20차례 대화로 두 번씩 쟀어요. 요약 글이 길어서 20차례로는 거의 남는 게 없었어요.</span></li>
-<li><b>「토큰 90% 아낌」 소문(생각 단계 max 대신 high): 우리가 재 보니 8%</b><span>줄어든 것은 생각하며 쓴 글뿐이고, 질문을 읽는 양은 같았어요. 두 문제를 두 번씩 풀었고 전후 모두 정답이었어요.</span></li>
-</ul>
+<p class="lab-note"><a href="#pick-h" id="backPick">다른 항목 고르기</a></p>
+</div>
 </section>
 
 <!--#lab-share-->
-
-<section class="lab-sec lab-how" aria-labelledby="how-h">
-<h2 id="how-h">쓰는 법</h2>
-<ol>
-<li>질문 세 개에서 내 상황에 맞는 단추를 눌러요.</li>
-<li>나온 글을 복사해 터미널에 붙여 넣어요.</li>
-<li>세팅이 맞지 않는 상황이면 글 대신 그 이유가 나와요.</li>
-</ol>
-<p>숫자는 우리가 잰 그대로이고, 재지 않은 곳(클로드 앱 화면, 챗GPT)에는 숫자를 붙이지 않아요.</p>
-</section>

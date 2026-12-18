@@ -282,3 +282,19 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-bar { width: 100%; height: 12px; accent-color: var(--lab-ink); }
 .lab-bar[hidden] { display: none; }
 @media (max-width: 480px) { .lab-upcmp { grid-template-columns: 1fr; } .lab-upview { height: 240px; } }
+
+/* 세팅기: 다섯 단계(접어 둔 안내), 고르기 묶음, 붙여 넣는 곳 줄, 긴 글을 읽는 동안 화면 아래에 붙는 단추 줄 */
+.lab-bone { padding: 12px var(--lab-pad); border: 1px solid var(--lab-hair); border-radius: var(--lab-r); background: var(--lab-panel); }
+.lab-bone summary { padding: 12px 0; font-weight: 700; cursor: pointer; }   /* 기본 펼침 표시(삼각형)를 살리려고 display 는 건드리지 않음 */
+.lab-bone summary:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 2px; }
+.lab-bone[open] summary { margin-bottom: 8px; }
+.lab-bone .lab-note { margin-top: 12px; }
+.lab-steps { padding-left: 1.4em; display: grid; gap: 12px; }
+.lab-steps li { padding-left: 4px; }
+.lab-steps b { display: block; }
+.lab-steps span { color: var(--lab-soft); font-size: 0.9375rem; }
+.lab-picks { display: grid; gap: 20px; }
+.lab-where { font-weight: 700; }
+.lab-paste:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 3px; }
+.lab-stick .lab-say { flex-basis: 100%; }   /* 따라오는 단추 줄 안에서 복사·받기 결과를 바로 보이게 */
+.lab-stick { position: sticky; bottom: 0; margin: 0 calc(-1 * var(--lab-pad)); padding: 12px var(--lab-pad); background: var(--lab-panel); border-top: 1px solid var(--lab-hair); }
