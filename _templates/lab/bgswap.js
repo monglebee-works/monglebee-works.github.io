@@ -28,16 +28,45 @@ function spot(W, H, s, px, py) {
   const w = W * s / 100, h = H * s / 100;
   return { x: W * px / 100 - w / 2, y: H * py / 100 - h / 2, w, h };
 }
+// 가장자리 또렷하게: 알파 0.4 아래는 0, 0.6 위는 1, 그 사이만 이어서(가장자리 1~2px만 부드럽게). 흐린 곳이 반투명 덩어리로 남지 않게
+function crisp(alpha, lo = 102, hi = 153) {
+  const out = new Uint8ClampedArray(alpha.length);
+  for (let i = 0; i < alpha.length; i++) { const v = alpha[i]; out[i] = v <= lo ? 0 : v >= hi ? 255 : Math.round((v - lo) / (hi - lo) * 255); }
+  return out;
+}
+// 또렷하게 한 알파에서 가장 큰 덩어리의 2%보다 작은 떨어진 조각은 지운다(흐린 곳에서 떨어져 나온 얼룩). w×h 크기 배열을 고쳐서 돌려준다
+function dropBits(a, w, h, share = 0.02) {
+  const lab = new Int32Array(a.length).fill(-1), sizes = [], st = new Int32Array(a.length);
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === 0 || lab[i] >= 0) continue;
+    const id = sizes.length; let n = 0, top = 0; st[top++] = i; lab[i] = id;
+    while (top) {
+      const j = st[--top], x = j % w; n++;
+      for (const k of [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, j - w, j + w]) if (k >= 0 && k < a.length && a[k] && lab[k] < 0) { lab[k] = id; st[top++] = k; }
+    }
+    sizes.push(n);
+  }
+  let big = 0; for (const n of sizes) if (n > big) big = n;
+  const keep = big * share;
+  for (let i = 0; i < a.length; i++) if (lab[i] >= 0 && sizes[lab[i]] < keep) a[i] = 0;
+  return a;
+}
+// 떼어 낼 것을 뚜렷이 못 찾았는지: 남은 곳이 거의 없거나, 반쯤 투명한 곳이 남은 곳의 0.6배를 넘음(풍경·불빛 사진에서 재 봄)
+function vague(alpha) {
+  let k = 0, mid = 0;
+  for (const v of alpha) { if (v > 127) k++; if (v > 25 && v < 230) mid++; }
+  return k < alpha.length * 0.02 || mid > k * 0.6;
+}
 const fileName = (name, fmt) => `${name}-배경바꿈.${fmt === 'image/jpeg' ? 'jpg' : 'png'}`;
 
-const api = { COLORS, GRADS, SCALE, cover, spot, fileName };
+const api = { COLORS, GRADS, SCALE, cover, spot, crisp, dropBits, vague, fileName };
 if (typeof module !== 'undefined') { module.exports = api; return; }
 
 const { $, save } = window.lab;
 const { checkFile, plan, paint, cut, keptNote } = self.labBg;
 const fmt = n => n.toLocaleString('ko-KR');
 const pick = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
-let seq = 0, bseq = 0, fig = null, size = null, name = 'photo', bgImg = null, out = null, drawn = 0;
+let seq = 0, bseq = 0, cutOut = null, fig = null, size = null, name = 'photo', bgImg = null, out = null, drawn = 0;
 
 // 패널: 고른 바탕 종류에 맞는 것만 보인다
 const kinds = { color: '#colorBox', grad: '#gradBox', photo: '#photoBox' };
@@ -45,7 +74,7 @@ function showKind() { for (const [k, id] of Object.entries(kinds)) $(id).hidden 
 
 // 결과를 모두 비운다(새 사진·틀린 파일·지우기). 바탕 사진은 따로 둔다.
 function clearOut(msg) {
-  seq++; fig = null; size = null; out = null; window.lab.line = '';
+  seq++; cutOut = null; fig = null; $('#vague').hidden = true; size = null; out = null; window.lab.line = '';
   const v = $('#view'); v.width = v.height = 0;
   $('#cmp').hidden = true; $('#saveBtn').disabled = true; $('#outDone').textContent = ''; $('#note').textContent = '';
   $('#outSay').textContent = msg;
@@ -108,10 +137,9 @@ async function run(f) {
   try {
     const r = await cut(img, pl, say, () => mine === seq);
     if (!r) return;
-    const c = document.createElement('canvas'); c.width = r.w; c.height = r.h;
-    c.getContext('2d').putImageData(new ImageData(paint(r.rgba, r.alpha, 'none'), r.w, r.h), 0, 0);
-    fig = c; size = { w: r.w, h: r.h };
-    $('#note').textContent = [pl.note, keptNote(r.k)].filter(Boolean).join(' ');
+    cutOut = r; size = { w: r.w, h: r.h }; makeFig();
+    const v = vague(r.alpha); $('#vague').hidden = !v;
+    $('#note').textContent = [pl.note, v ? '' : keptNote(r.k)].filter(Boolean).join(' ');
     $('#cmp').hidden = false;
     window.lab.line = '몽글비 AI 랩 배경 바꾸기로 사진 바탕을 기기 안에서 바꿔 봤어요.';   // 사진은 담지 않는다
     draw();
@@ -121,6 +149,14 @@ async function run(f) {
     if (mine !== seq) return;
     clearOut(e && /runtime|model|fetch|network/i.test(e.message || '') ? '배경을 가르는 모델을 받지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.' : '이 브라우저에서 배경을 가르지 못했어요. 더 작은 사진으로 하거나 다른 브라우저로 해 보세요.');
   }
+}
+
+// 떼어 낸 사람·물건 그림: 「가장자리 또렷하게」를 켜면 반투명한 곳과 떨어진 작은 조각을 정리한 알파로
+function makeFig() {
+  if (!cutOut) return;
+  const r = cutOut, c = document.createElement('canvas'); c.width = r.w; c.height = r.h;
+  c.getContext('2d').putImageData(new ImageData(paint(r.rgba, $('#crisp').checked ? dropBits(crisp(r.alpha), r.w, r.h) : r.alpha, 'none'), r.w, r.h), 0, 0);
+  fig = c;
 }
 
 // 바탕 사진: 틀리면 앞 바탕 사진도 버리고(남아 있으면 무엇이 쓰였는지 헷갈림) 바탕 사진을 다시 고르게 한다
@@ -149,6 +185,7 @@ $('#bgFile').addEventListener('change', e => { setBack(e.target.files[0]); });
 document.querySelectorAll('input[name="kind"]').forEach(x => x.addEventListener('change', () => { showKind(); draw(); }));
 document.querySelectorAll('input[name="color"], input[name="grad"]').forEach(x => x.addEventListener('change', draw));
 $('#custom').addEventListener('input', () => { $('#customPick').checked = true; $('#customSw').style.background = $('#custom').value; draw(); });
+$('#crisp').addEventListener('change', () => { makeFig(); draw(); });
 for (const id of ['#scale', '#posX', '#posY']) $(id).addEventListener('input', draw);
 $('#resetBtn').addEventListener('click', () => { resetSpot(); draw(); });
 $('#saveBtn').addEventListener('click', () => {

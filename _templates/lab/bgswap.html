@@ -17,8 +17,10 @@
 <p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
 <div id="cmp" hidden>
 <p class="lab-warn">참고용이에요. 가장자리가 어색할 수 있으니 확인해 주세요.</p>
+<p class="lab-warn" id="vague" role="alert" hidden>떼어 낼 사람·동물·물건을 뚜렷이 찾지 못했어요. 엉뚱한 곳이 남거나 흐릿할 수 있어요. 사람·동물·물건이 또렷이 보이는 사진을 골라 주세요.</p>
 <div class="lab-swstick"><canvas class="lab-swview" id="view" width="0" height="0" role="img" aria-label="바탕을 바꾼 사진 미리보기"></canvas></div>
 <p class="lab-note" id="note"></p>
+<label class="lab-check"><input type="checkbox" id="crisp" checked> 가장자리 또렷하게(흐린 곳을 반쯤 투명하게 남기지 않아요)</label>
 <fieldset class="lab-q">
 <legend>바탕</legend>
 <div class="lab-pick">

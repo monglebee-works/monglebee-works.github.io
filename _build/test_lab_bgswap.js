@@ -2,7 +2,7 @@
 // 바탕 채우기·자리 계산, 우리가 정한 색만 쓰는지, 배경 지우기 가르기 코드와 모델을 같이 쓰는지 본다.
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
-const { COLORS, GRADS, SCALE, cover, spot, fileName } = require('../_templates/lab/bgswap.js');
+const { COLORS, GRADS, SCALE, cover, spot, crisp, dropBits, vague, fileName } = require('../_templates/lab/bgswap.js');
 const bg = require('../_templates/lab/bg.js');
 
 // 바탕 사진: 가운데를 기준으로 잘라 결과를 빈틈없이 채운다(비율 유지)
@@ -51,4 +51,19 @@ const at = k => { const i = html.indexOf(k); assert(i > 0, k); return i; };
 assert(at('id="view"') < at('<legend>바탕</legend>') && at('<legend>바탕</legend>') < at('<legend>크기·위치</legend>') && at('<legend>크기·위치</legend>') < at('id="fmt"') && at('id="fmt"') < at('id="saveBtn"'), '순서');
 assert(/class="lab-swstick"><canvas[^>]*id="view"/.test(html), '미리보기 붙임 칸');
 assert(/function clearOut[\s\S]*?resetSpot\(\)/.test(js), '새 사진은 크기·위치를 처음으로');
+// 가장자리 또렷하게: 0.4 아래 0, 0.6 위 255, 사이만 이어짐. 기본은 켬
+assert.deepStrictEqual([...crisp(Uint8ClampedArray.from([0, 90, 102, 128, 153, 200, 255]))], [0, 0, 0, 130, 255, 255, 255]);
+// 떨어진 작은 조각: 큰 덩어리(2,500칸)는 두고 1칸짜리 얼룩은 지운다
+{ const a = new Uint8ClampedArray(3600); for (let y = 0; y < 50; y++) for (let x = 0; x < 50; x++) a[y * 60 + x] = 255; a[3599] = 200; a[59] = 255;
+  const o = dropBits(a, 60, 60); assert(o[0] === 255 && o[49 * 60 + 49] === 255 && o[3599] === 0 && o[59] === 0, '조각 지움'); }
+assert(/id="crisp" checked/.test(html), '가장자리 또렷하게 기본 켬');
+// 떼어 낼 것을 못 찾은 사진: 남은 곳이 거의 없거나 반투명한 곳이 넓으면 안내를 띄운다
+const A = (on, half, n = 1000) => { const a = new Uint8ClampedArray(n); a.fill(255, 0, on); a.fill(120, on, on + half); return a; };
+assert(!vague(A(300, 30)), '사람 사진처럼 또렷함');
+assert(vague(A(10, 0)), '남은 곳이 거의 없음');
+assert(vague(A(80, 100)), '반투명 덩어리가 넓음');
+assert(/id="vague"[^>]*hidden>[^<]*뚜렷이 찾지 못했어요/.test(html), '못 찾음 안내');
+// 아주 큰 사진(6,000px 넘음)은 줄여서, 10×10 은 받지 않는다
+assert(bg.plan(6400, 4805).ok && bg.plan(6400, 4805).w === 4000 && /줄여서/.test(bg.plan(6400, 4805).note));
+assert(!bg.plan(10, 10).ok && /너무 작아요/.test(bg.plan(10, 10).msg));
 console.log('배경 바꾸기 시험 통과');
