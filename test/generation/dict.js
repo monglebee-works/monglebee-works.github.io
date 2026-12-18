@@ -42,6 +42,7 @@
       if (m) return core.replace(re, () => vars[h % vars.length].replace('{m}', m[0].replace(/\?$/, '')));
     }
     if (q) return core;
+    if (voice === 'senior' && /\.\.$/.test(core)) return core;   // 말줄임 뒤에는 물결·웃음을 붙이지 않는다
     return core + TAILS[voice][h % TAILS[voice].length];
   }
   const tidy = s => s.replace(/~{2,}/g, '~');

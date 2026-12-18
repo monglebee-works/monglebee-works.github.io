@@ -65,6 +65,7 @@
     return parts.map(p => {
       if (p === '\n' || !p.trim()) return p;
       const lead = p.match(/^\s*/)[0], body = p.trim(), q = /\?$/.test(body);
+      if (/\.\.$/.test(body)) return lead + words(body);   // 말줄임(..)으로 끝나면 말끝을 붙이지 않고 그대로 둔다
       const core = words(q ? body : body.replace(/[.!]+$/, ''));
       const out = ending(core, body);
       const done = /[.!?]$/.test(out) ? out : out + '.';

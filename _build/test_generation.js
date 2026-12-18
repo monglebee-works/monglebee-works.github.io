@@ -9,4 +9,5 @@ assert(G.translate("친구를 만나요", "mz").includes("찐친을"), "받침 �
 assert(!/undefined|\{m\}/.test(G.VOICES.map(v => G.translate("괜찮아? 알겠습니다. 도와줘!", v)).join("|")), "미치환 글자 없음");
 assert(G.translate("가".repeat(300), "senior").length <= G.MAX + 40, "100자까지");
 assert.strictEqual(G.translate("", "mz"), "");
+for (const v of G.VOICES) { const e = G.translate("했어요... 진짜?", v); assert(e.startsWith("했어요...") && !/\.\.\.[~^ㅋㅎ]/.test(e), v + ": 말줄임 뒤에 물결·웃음 없음: " + e); }
 console.log("세대 번역기 점검 통과", G.VOICES.map((v, i) => `${v} ${G.count(i)}개`).join(", "));

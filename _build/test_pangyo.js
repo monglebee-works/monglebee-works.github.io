@@ -14,4 +14,5 @@ assert(P.translate("점심 같이 먹자").includes("런치"), "점심→런치"
 assert(P.translate("가".repeat(300)).length <= P.MAX + 40, "입력은 100자까지만 바꾼다");
 assert.strictEqual(P.translate(""), "", "빈 입력");
 assert(!/undefined|\{m\}/.test(["일정 알려줘?", "오늘은 쉬어요.", "회의실 잡아 주세요!", "도와줘"].map(P.translate).join("|")), "빈 칸·미치환 글자 없음");
+const e = P.translate("빨라요... 진짜?"); assert(e.startsWith("빨라요... ") && !/빨라요\.(?!\.)/.test(e), "말줄임 묶음은 쪼개지 않는다: " + e);
 console.log("판교어 번역기 점검 통과 (사전 " + P.DICT.length + "개)");
