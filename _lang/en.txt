@@ -5314,7 +5314,7 @@ Connections and input
 <strong>Calendar events</strong>: See your device calendar’s events on the calendar and on that day’s page. Read-only.
 
 ## notice/hankan-next-update.f10
-<strong>Home Screen widgets</strong>: Three widgets: how many days you have been writing, a tap to write today’s page, and this month’s calendar.
+<strong>Home screen widgets</strong>: Three widgets: how many days you have been writing, a tap to write today’s page, and this month’s calendar.
 
 ## notice/hankan-next-update.f11
 <strong>Voice dictation</strong>: Speak to write in the memo area.
