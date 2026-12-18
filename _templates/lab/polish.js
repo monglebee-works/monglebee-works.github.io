@@ -50,13 +50,13 @@ function check(raw, who = 'boss', goal = 'soft') {
   const add = (at, from, to, kind, why) => out.push({ at, from, to, kind, why });
   const each = (re, fn) => { for (const m of text.matchAll(re)) fn(m); };
   if (formal) {
-    for (const s of SHORT) each(s.re, m => add(m.index, m[0], s.to, '줄임말', `「${m[0]}」${un(m[0])} 줄인 말이에요. ${WHO[who].to} 보내는 글은 풀어 쓰는 편이 읽기 좋아요.`));
-    each(DAYS, m => add(m.index, m[0], m[1] + '요일', '줄임말', `「${m[0]}」 대신 「${m[1]}요일」로 써요.`));
-    each(YEO, m => add(m.index + 1, '여', '요', '줄임말', '「-여」는 「-요」를 소리 나는 대로 쓴 꼴이에요.'));
-    each(YEOM, m => add(m.index, '염', '요', '줄임말', '「-염」은 「-요」를 귀엽게 쓴 꼴이에요.'));
-    each(JAMO, m => add(m.index, m[0], '', '자모', `「${m[0]}」 같은 웃음·울음 자모는 ${WHO[who].to} 보내는 글에서는 빼는 편이 무난해요.`));
-    each(MARKS, m => m[0][0] === '~' ? add(m.index, m[0], '', '문장부호', '물결표를 여러 개 이어 쓰면 들뜬 느낌이 나요. 빼는 편이 깔끔해요.')
-      : add(m.index, m[0], m[0].includes('?') ? '?' : '!', '문장부호', `「${m[0]}」처럼 부호를 이어 쓰면 들뜬 느낌이 나요. 하나면 충분해요.`));
+    for (const s of SHORT) each(s.re, m => add(m.index, m[0], s.to, '줄임말', `「${m[0]}」${un(m[0])} 줄인 말이에요.`));
+    each(DAYS, m => add(m.index, m[0], m[1] + '요일', '줄임말', '요일을 줄인 말이에요.'));
+    each(YEO, m => add(m.index + 1, '여', '요', '줄임말', '「-요」를 소리 나는 대로 쓴 꼴이에요.'));
+    each(YEOM, m => add(m.index, '염', '요', '줄임말', '「-요」를 귀엽게 쓴 꼴이에요.'));
+    each(JAMO, m => add(m.index, m[0], '', '자모', '웃음·울음 자모는 빼는 편이 무난해요.'));
+    each(MARKS, m => m[0][0] === '~' ? add(m.index, m[0], '', '문장부호', '물결표 여러 개는 들떠 보여요.')
+      : add(m.index, m[0], m[0].includes('?') ? '?' : '!', '문장부호', '부호는 하나면 충분해요.'));
     // 반말 끝맺음: 존댓말 사이에 섞였거나, 존댓말이 하나도 없을 때. 고칠 꼴은 글에 많이 쓴 존댓말(-니다·-요)로
     //  끝맺음 표(read)가 못 읽는 흔한 반말: -ㄹ게(보낼게 → 보낼게요), 받침 없는 말 + 야(몇 시야 → 표시만)
     const jong = ch => { const c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c < 11172 ? c % 28 : -1; };
@@ -68,23 +68,23 @@ function check(raw, who = 'boss', goal = 'soft') {
       if (e.r.style !== 'c' && e.r.style !== 'p') continue;
       let to = e.r.ge ? e.w + '요' : e.r.ya ? null : RW.endTo(e.r, target, e.q) ?? RW.endTo(e.r, 'y', e.q);   // 시키는 말은 -니다로 못 바꾸니 -요로
       if (to && /줘요$/.test(to)) to = to.slice(0, -2) + '주세요';   // 높여야 할 사람에게 「줘요」보다 「주세요」
-      add(e.at, e.w, to, '반말', (f + y ? '존댓말 사이에 반말 끝맺음이 섞였어요.' : `${WHO[who].to} 보내는 글인데 끝맺음이 반말이에요.`) + (to ? '' : ' 끝맺음을 직접 고쳐 주세요.'));
+      add(e.at, e.w, to, '반말', (f + y ? '존댓말 사이에 섞인 반말이에요.' : '끝맺음이 반말이에요.') + (to ? '' : ' 직접 고쳐 주세요.'));
     }
-    if (goal !== 'clear') each(COMMAND, m => { const to = m[1] + (m[2] === '하세요' ? '해 주세요' : '해 주십시오'); add(m.index, m[0], to, '시키는 말', `「${m[0]}」는 시키는 말로 들릴 수 있어요. 「${to}」로 바꾸면 부드러워요.`); });
-    if (who === 'guest') each(OBJ, m => add(m.index, m[0], m[0].startsWith('나오') ? (m[0].endsWith('어요') ? '나왔어요' : '나왔습니다') : m[0].replace(/이(세요|십니다)$/, (x, e) => e === '세요' ? '이에요' : '입니다'), '사물 높임', '높임은 사람에게만 써요. 물건·값에는 「-시-」를 빼요.'));
+    if (goal !== 'clear') each(COMMAND, m => { const to = m[1] + (m[2] === '하세요' ? '해 주세요' : '해 주십시오'); add(m.index, m[0], to, '시키는 말', '시키는 말로 들릴 수 있어요.'); });
+    if (who === 'guest') each(OBJ, m => add(m.index, m[0], m[0].startsWith('나오') ? (m[0].endsWith('어요') ? '나왔어요' : '나왔습니다') : m[0].replace(/이(세요|십니다)$/, (x, e) => e === '세요' ? '이에요' : '입니다'), '사물 높임', '물건·값에는 높임을 빼요.'));
     for (const [w, n] of REPEAT) {
       const hits = [...text.matchAll(new RegExp(w, 'g'))];
-      if (hits.length >= n) hits.slice(1).forEach(m => add(m.index, w, null, '겹침', `「${w}」가 ${hits.length}번 나와요. 한 번은 다른 말로 바꾸거나 빼 보세요.`));
+      if (hits.length >= n) hits.slice(1).forEach(m => add(m.index, w, null, '겹침', `${hits.length}번 나와요. 하나는 바꿔 보세요.`));
     }
   }
-  if (goal === 'clear') each(HEDGE, m => add(m.index, m[0], null, '흐린 말', `「${m[0].trim()}」는 뜻을 흐리게 해요. 분명하게 쓰려면 「~합니다」처럼 잘라 말해 보세요.`));
+  if (goal === 'clear') each(HEDGE, m => add(m.index, m[0], null, '흐린 말', '뜻을 흐리게 해요. 잘라 말해 보세요.'));
   // 너무 긴 문장
   const lim = goal === 'short' ? LONG.short : LONG.other;
   let sentences = 0;
   for (const m of text.matchAll(/[^.!?…\n]+[.!?…]*/g)) {
     const s = m[0].trim(); if (!/[가-힣a-z]/i.test(s)) continue;
     sentences++;
-    if ([...s].length > lim) add(m.index + m[0].indexOf(s), s, null, '긴 문장', `한 문장이 ${[...s].length}자예요. ${lim}자 안쪽으로 둘로 나누면 읽기 쉬워요.`);
+    if ([...s].length > lim) add(m.index + m[0].indexOf(s), s, null, '긴 문장', `${[...s].length}자예요. 둘로 나눠 보세요.`);
   }
   // 자리순, 겹치면 앞의 것(긴 문장은 다른 지적과 겹쳐도 남긴다: 표시만 하므로)
   out.sort((a, b) => a.at - b.at || b.from.length - a.from.length);
@@ -173,9 +173,10 @@ function go(e) {
   $('#sum').textContent = r.fixes.length ? `고칠 곳 ${fmt(r.fixes.length)}곳을 찾았어요.` : '규칙으로 찾은 고칠 곳이 없어요.';
   $('#sub').textContent = [`${WHO[who()].to} · ${GOAL[goal()].label}`, can < r.fixes.length ? `고칠 말을 정하지 않은 곳 ${fmt(r.fixes.length - can)}(직접 살펴봐요)` : '',
     (raw.trim().length > MAX ? `앞 ${fmt(MAX)}자까지만 봤어요` : '')].filter(Boolean).join(' · ');
+  // 한 줄 카드: 꼬리표 · 바꿀 말 · 오른쪽 글자 단추, 아래 설명 한 줄
   $('#fixes').innerHTML = r.fixes.map((f, i) => `<li data-n="${i}"><span class="lab-tag">${f.kind}</span>`
-    + (f.to == null ? `<p class="lab-pl-from">${esc(f.from.length > 40 ? f.from.slice(0, 40) + '…' : f.from)}</p>` : `<p><del>${esc(f.from)}</del> → <ins>${f.to ? esc(f.to) : '빼기'}</ins></p>`)
-    + `<p class="lab-note">${f.why}</p>${f.to == null ? '' : '<button type="button" class="lab-btn lab-quiet">받아들이기</button>'}</li>`).join('');
+    + (f.to == null ? `<p class="lab-pl-from">${esc(f.from)}</p>` : `<p class="lab-pl-chg"><del>${esc(f.from)}</del> → <ins>${f.to ? esc(f.to) : '빼기'}</ins></p>`)
+    + `${f.to == null ? '' : '<button type="button" class="lab-mini">받아들이기</button>'}<p class="lab-pl-why">${f.why}</p></li>`).join('');
   $('#fixArea').hidden = !can; $('#allBtn').hidden = !can;
   $('#aiSay').textContent = ''; $('#aiResult').textContent = ''; $('#aiCopy').hidden = true; $('#fixSay').textContent = ''; $('#askSay').textContent = '';
   out.hidden = false; draw(); fill();

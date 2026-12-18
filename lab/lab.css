@@ -245,5 +245,10 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 [data-look="b"] .lab-proof { background: var(--lab-panel); }
 [data-look="b"] .lab-feature .lab-btn { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg); }
 
-/* 문장 다듬기: 고칠 말이 없는 지적(긴 문장·겹침)은 원문 조각만 흐리게 */
-.lab-pl-from { color: var(--lab-soft); }
+/* 문장 다듬기: 지적 하나가 카드 한 장(꼬리표 · 바꿀 말 · 오른쪽 글자 단추 / 설명 한 줄). 맞춤법 검사(.lab-fixes만)는 그대로 */
+.lab-fixes.lab-pl li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; padding: 4px 0; }
+.lab-fixes.lab-pl li > * { grid-column: auto; grid-row: 1; }
+.lab-fixes.lab-pl li > .lab-pl-why { grid-column: 1 / -1; grid-row: 2; padding-bottom: 4px; font-size: 0.875rem; color: var(--lab-soft); }
+.lab-fixes.lab-pl li > button { grid-column: 3; grid-row: 1; width: auto; min-width: 44px; }
+.lab-fixes.lab-pl li.on .lab-mini { text-decoration-thickness: 2px; }
+.lab-fixes.lab-pl li > .lab-pl-from { min-width: 0; grid-column: 2 / -1; color: var(--lab-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 고칠 말이 없는 지적(긴 문장·겹침)은 원문 조각만 흐리게 한 줄 */
