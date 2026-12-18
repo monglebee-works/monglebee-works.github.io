@@ -130,8 +130,14 @@ def frame(s, d, missing):
     else:
         head = head.replace("<!--test-->", "").replace("<!--/test-->", "")
     foot = friend_banner.render(fill((PARTS / "footer.html").read_text(encoding="utf-8").strip(), d, missing), d, fill)
-    s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
-    return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
+    # 표시 주석(<!--#header--> 등)은 마지막에 strip.py 가 지우므로, 손으로 만든 쪽(놀이터·한숨)처럼 제자리에서 다시 만드는 쪽은 표시 없이 머리글·바닥글 덩어리 모양으로도 찾는다.
+    if "<!--#header-->" in s:
+        s = re.sub(r"<!--#header-->.*?<!--/header-->", lambda m: f"<!--#header-->\n{head}\n<!--/header-->", s, flags=re.S)
+    else:
+        s = re.sub(r'<a class="skip" href="#main">[^<]*</a>\s*<header class="site-head">.*?</header>(?:\s*<nav class="crumbs".*?</nav>)?', lambda m: head, s, count=1, flags=re.S)
+    if "<!--#footer-->" in s:
+        return re.sub(r"<!--#footer-->.*?<!--/footer-->", lambda m: f"<!--#footer-->\n{foot}\n<!--/footer-->", s, flags=re.S)
+    return re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: foot, s, count=1, flags=re.S)
 
 
 TOY_EN = re.compile(r'(data-ko="([^"]*)" data-en="([^"]*)"[^>]*>)\2')   # 안쪽 글이 한국어 그대로인 칸 → 영어로
@@ -607,3 +613,5 @@ if __name__ == "__main__":
     print(f"올리는 자리 설정(_headers·_redirects·robots.txt): .html 주소 {hosting()}개")
     import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
     print(f"검색 마무리 {seo.run(APPS, TESTS)}쪽 고침")
+    import strip  # noqa: E402  (맨 마지막: 나가는 모든 쪽에서 만든 사람용 주석을 지운다. 틀의 주석은 그대로)
+    print(f"만든 사람용 주석 지움: {strip.run()}쪽 고침")
