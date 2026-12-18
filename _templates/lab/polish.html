@@ -1,0 +1,73 @@
+<header class="lab-head">
+<h1>문장 다듬기</h1>
+<p class="lab-lead">보내기 전 이메일·카톡 글을 붙여 넣고 받는 사람과 목표를 고르면, 줄임말·느낌표 여러 개·반말 섞임·겹친 맺음말·너무 긴 문장을 찾아 고칠 말을 보여 드려요. 찾는 일은 이 기기 안에서 해요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">보낼 글</h2>
+<label class="lab-label" for="txt">글 넣기(5천 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr" placeholder="여기에 보낼 이메일이나 카톡 글을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<fieldset class="lab-q">
+<legend>받는 사람</legend>
+<div class="lab-pick">
+<label><input type="radio" name="who" value="boss" checked><span>윗사람</span></label>
+<label><input type="radio" name="who" value="biz"><span>거래처</span></label>
+<label><input type="radio" name="who" value="friend"><span>친구</span></label>
+<label><input type="radio" name="who" value="guest"><span>손님</span></label>
+</div>
+</fieldset>
+<fieldset class="lab-q">
+<legend>다듬는 목표</legend>
+<div class="lab-pick">
+<label><input type="radio" name="goal" value="soft" checked><span>부드럽게</span></label>
+<label><input type="radio" name="goal" value="short"><span>짧게</span></label>
+<label><input type="radio" name="goal" value="polite"><span>정중하게</span></label>
+<label><input type="radio" name="goal" value="clear"><span>분명하게</span></label>
+</div>
+</fieldset>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="runBtn">고칠 곳 찾기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">결과</h2>
+<p class="lab-warn">참고용이에요. 보내기 전에 꼭 다시 읽어 주세요.</p>
+<div class="lab-out">
+<p class="lab-level" id="sum" role="status"></p>
+<p class="lab-note" id="sub"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="allBtn">고칠 말 모두 받아들이기</button></div>
+<ul class="lab-fixes" id="fixes"></ul>
+<div id="fixArea">
+<label class="lab-label" for="fixed">고친 글(받아들인 것만 바뀌어요)</label>
+<textarea class="lab-text" id="fixed" readonly></textarea>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="copyFixed">고친 글 복사</button></div>
+<p class="lab-say" role="status" id="fixSay"></p>
+</div>
+<div id="ai" hidden>
+<h3>크롬으로 다듬기</h3>
+<p class="lab-note" id="aiNote"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="aiBtn">이 기기에서 다듬기</button></div>
+<p class="lab-say" role="status" id="aiSay"></p>
+<p class="lab-picked" id="aiResult"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="aiCopy" hidden>다듬은 글 복사</button></div>
+</div>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h" tabindex="-1">챗GPT·클로드·제미나이에 부탁하기</h2>
+<p class="lab-note">문장 전체를 새로 다듬고 싶으면 아래 문장을 복사해 챗GPT나 클로드, 제미나이에 붙여 넣어 보세요. 고른 받는 사람·목표와 찾은 고칠 곳이 문장에 들어가 있어요. 붙여 넣는 순간 글이 그 사이트로 가니, 이름·전화번호처럼 보내기 싫은 것은 먼저 지워 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->

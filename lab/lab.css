@@ -244,3 +244,6 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 [data-look="b"] .lab-feature { border-color: var(--lab-honey); background: var(--lab-honey); }
 [data-look="b"] .lab-proof { background: var(--lab-panel); }
 [data-look="b"] .lab-feature .lab-btn { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg); }
+
+/* 문장 다듬기: 고칠 말이 없는 지적(긴 문장·겹침)은 원문 조각만 흐리게 */
+.lab-pl-from { color: var(--lab-soft); }

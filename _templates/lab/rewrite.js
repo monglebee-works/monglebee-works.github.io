@@ -130,21 +130,26 @@ const LOOKS = /(다|요|까|죠|어|아|해|야|지|네|워|줘|봐|돼|게|래|
 const END = /([가-힣]+)(?=(["'”’」』)\]]*)((?:[ \t~ㅋㅎㅠㅜ^]|\p{Extended_Pictographic}|️|‍)*)([.!?…]|\n|$))/gu;
 
 // 글 전체를 고른 말투로. 돌려주는 것: parts [{t, k}] (k: '' 그대로, 'chg' 바꾼 곳, 'unsure' 확실하지 않아 둔 곳, 'keep' 지킬 낱말), 셈
+// 문장 끝 낱말마다 {w 낱말, at 자리, q 물음, end 마침표류가 있는지}. 문장 다듬기도 같이 쓴다.
+function* ends(text) {
+  for (const m of text.matchAll(END)) yield { w: m[1], at: m.index, q: m[4] === '?', end: /[.!?…]/.test(m[4]) || /[~ㅋㅎㅠㅜ^]|\p{Extended_Pictographic}/u.test(m[3]) };
+}
+// read 로 읽은 끝맺음을 고른 꼴(f·y·c)로. 바꿀 수 없으면 null(시키는 말일 수 있는 것은 -습니다로 안 바꿈)
+function endTo(r, target, q) {
+  if (r.forms[target] == null || (target === 'f' && (r.style === 'y' || r.style === 'c') && !r.okF && !q)) return null;
+  return r.pre + r.forms[target] + (target === 'f' ? (q ? '까' : '다') : '');
+}
+
 function convert(text, tone, keep = []) {
   const target = TONE[tone].style, parts = [], n = { chg: 0, unsure: 0, keep: 0 };
   let last = 0;
-  for (const m of text.matchAll(END)) {
-    const w = m[1], q = m[4] === '?', at = m.index;
-    const end = /[.!?…]/.test(m[4]) || /[~ㅋㅎㅠㅜ^]|\p{Extended_Pictographic}/u.test(m[3]);
-    let k = '', out = w;
+  for (const { w, at, q, end } of ends(text)) {
+    let k = '', out = w, to;
     if (keep.some(x => w.includes(x))) k = 'keep';
     else {
       const r = read(w, end);
       if (r && (r.style === target || (target === 'c' && r.style === 'p'))) k = '';
-      else if (r && r.forms[target] != null && !(target === 'f' && (r.style === 'y' || r.style === 'c') && !r.okF && !q)) {   // 시키는 말일 수 있으면 -습니다로 안 바꿈
-        out = r.pre + r.forms[target] + (target === 'f' ? (q ? '까' : '다') : '');
-        k = out === w ? '' : 'chg';
-      } else if (!r && target === 'c' && /요$/.test(w) && w.length > 1 && !/(세요|셔요|에요|예요)$/.test(w)) { out = w.slice(0, -1); k = 'chg'; }   // 해요체 → 해체: 끝의 요만 뗀다
+      else if (r && (to = endTo(r, target, q)) != null) { out = to; k = out === w ? '' : 'chg'; } else if (!r && target === 'c' && /요$/.test(w) && w.length > 1 && !/(세요|셔요|에요|예요)$/.test(w)) { out = w.slice(0, -1); k = 'chg'; }   // 해요체 → 해체: 끝의 요만 뗀다
       else if (!r && target === 'c' && /죠$/.test(w)) { out = w.slice(0, -1) + '지'; k = 'chg'; }
       else if (!r && target === 'c' && /다$/.test(w) && !/니다$/.test(w)) k = '';   // 해라체는 이미 반말
       else if (!r && target === 'y' && /(요|죠)$/.test(w)) k = '';   // 이미 존댓말
@@ -176,9 +181,10 @@ function prompt(text, tone, keep = [], soft = false) {
     .concat(['바꾼 글만 보여 주세요.', '', '글:', '"""', text, '"""']).join('\n');
 }
 
-if (typeof module !== 'undefined') module.exports = { convert, read, why, prompt, keepList, TONE, MAX };
+if (typeof module !== 'undefined') module.exports = { convert, read, ends, endTo, why, prompt, keepList, TONE, MAX };
+if (typeof self !== 'undefined') self.labRewrite = { read, ends, endTo };   // 문장 다듬기 쪽이 끝맺음 읽기를 같이 쓴다
 
-if (typeof document !== 'undefined') (() => {
+if (typeof document !== 'undefined' && document.getElementById('keep')) (() => {
   const { $, copy } = window.lab;
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const fmt = x => x.toLocaleString('ko-KR');
