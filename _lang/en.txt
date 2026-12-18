@@ -1295,7 +1295,7 @@ Apps=/apps/, Hankan=/hankan/, Terms of Use
 Monglebee
 
 ## home.001
-Monglebee | Free fun tests, web toys, Mac & iPad apps
+Monglebee Works | Apps and AI tools
 
 ## home.002
 A Secret Letter Only AI Can Read
@@ -1418,7 +1418,7 @@ Naver Blog
 Buy a coffee (KakaoPay)
 
 ## home.044
-Monglebee makes fun tests and web toys, plus Mac and iPad apps: DiskOne, a free Mac disk speed test and SSD health checker, and Day on One Page, a day planner.
+We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.045
 The Secret Letter test result: a Korean note turned into a string of numbers only an AI can read
