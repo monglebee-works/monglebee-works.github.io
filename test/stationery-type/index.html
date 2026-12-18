@@ -204,7 +204,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     en: { title: 'Which Stationery Item Am I?', kick: 'WHICH STATIONERY ITEM AM I?', no: (i, n) => `Question ${i} of ${n}`, good: 'Suits you', clash: 'Clashes with you', share: n => `I got “${n}”. Which stationery item are you?`, inv: 'Let’s find out which stationery item we are. Just ten questions!', aria: n => `Result card: ${n}`, who: (n, w) => `${n}: ${w}` }
   }[en ? 'en' : 'ko'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ans = [], qi = 0, res = null;
+  let ans = [], qi = 0, res = null, go = 0;   // go: 답을 누른 뒤 다음 문항으로 넘어가기 전 타이머(그동안 다음 누름은 무시)
   const canvas = $('#cardCanvas');
   function pick(a) {   // 답(0/1 배열) → 결과 번호
     const sum = [0, 0, 0], cnt = [0, 0, 0]; AXIS.forEach((ax, i) => { sum[ax] += a[i]; cnt[ax]++; });
@@ -218,11 +218,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     $('#back').hidden = qi === 0;
   }
   $('#opts').addEventListener('click', e => {
-    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    const b = e.target.closest('.opt'); if (!b || go) return; ans[qi] = +b.dataset.v;
     [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+    if (go) return; go = setTimeout(() => { go = 0; if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
   });
-  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  $('#back').addEventListener('click', () => { clearTimeout(go); go = 0; if (qi > 0) { qi--; ask(); } });
   const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], sub: res.tag[L], url: mgTest.shortUrl(), date: mgTest.date(),
     pair: [T.good, res.good[0][L], T.clash, res.clash[0][L], '/'] });
   const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], good: res.good[0][L], clash: res.clash[0][L], tag: res.tag[L] }; return mgCard.draw(canvas, o); };

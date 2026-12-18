@@ -11,7 +11,7 @@
 .ck-sec ul { list-style: none; padding: 0; display: grid; gap: var(--s2); }
 .ck-sec li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); }
 .ck-sec label { display: inline-flex; align-items: flex-start; gap: var(--s2); min-height: 32px; }
-.ck-sec input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin-top: .15em; flex: none; accent-color: var(--night); }
+.ck-sec input[type=checkbox], .ck-sec input[type=radio] { width: 1.25rem; height: 1.25rem; margin-top: .15em; flex: none; accent-color: var(--night); }
 .ck-blank { display: inline-flex; align-items: flex-end; gap: var(--s2); min-width: 16rem; }
 .ck-row { grid-auto-flow: column; justify-content: start; gap: var(--s5) !important; }
 .ck-memo { display: flex; align-items: flex-end; gap: var(--s2); margin-top: var(--s2); }
@@ -34,8 +34,9 @@ a.ref { text-decoration: underline; }
   .ck-sec h3 { font-size: 10.5pt; }
   .ck-sec ul { gap: 1mm; }
   .ck-sec label { min-height: 0; }
-  .ck-sec input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 3.5mm; height: 3.5mm; border: 0.3mm solid #000; margin-top: .3mm; }
-  .ck-sec input[type=checkbox]:checked { background: #000; }
+  .ck-sec input[type=checkbox], .ck-sec input[type=radio] { appearance: none; -webkit-appearance: none; width: 3.5mm; height: 3.5mm; border: 0.3mm solid #000; margin-top: .3mm; }
+  .ck-sec input[type=checkbox]:checked, .ck-sec input[type=radio]:checked { background: #000; }
+  .ck-sec input[type=radio] { border-radius: 50%; }
   a.ref { color: #000; text-decoration: none; font-size: 8.5pt; }
   a.ref::after { content: " → " attr(data-print); }
   .ck-foot { color: #000; margin-top: 3mm; font-size: 8pt; }

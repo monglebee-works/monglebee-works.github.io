@@ -275,7 +275,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       aria: n => `Result card: ${n}` }
   }[en ? 'en' : 'ko'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ans = [], qi = 0, res = null;
+  let ans = [], qi = 0, res = null, go = 0;   // go: 답을 누른 뒤 다음 문항으로 넘어가기 전 타이머(그동안 다음 누름은 무시)
   const canvas = $('#cardCanvas');
   function pick(a) {
     const score = [0, 0, 0, 0], last = [-1, -1, -1, -1];
@@ -293,11 +293,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     $('#back').hidden = qi === 0;
   }
   $('#opts').addEventListener('click', e => {
-    const b = e.target.closest('.opt'); if (!b) return; ans[qi] = +b.dataset.v;
+    const b = e.target.closest('.opt'); if (!b || go) return; ans[qi] = +b.dataset.v;
     [...$('#opts').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-    setTimeout(() => { if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
+    if (go) return; go = setTimeout(() => { go = 0; if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
   });
-  $('#back').addEventListener('click', () => { if (qi > 0) { qi--; ask(); } });
+  $('#back').addEventListener('click', () => { clearTimeout(go); go = 0; if (qi > 0) { qi--; ask(); } });
   // 카드 기록 칸: 유형별 픽셀 그림(코드로 그린 선물 상자·편지 등)를 가운데 크게 놓고 이름·재미용 줄을 아래에 둔다.
   const typeImgs = {}; const typeReady = Promise.all(RES.map(r => new Promise(ok => { const i = new Image(); i.onload = () => { typeImgs[r.key] = i; ok(); }; i.onerror = ok; i.src = `/img/px/test-gift-return-${r.key}.svg`; })));
   function inner(c, g, o) {
