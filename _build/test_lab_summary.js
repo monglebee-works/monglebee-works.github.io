@@ -1,4 +1,4 @@
-// AI 랩 「요약」 시험. 사용: node _build/test_lab_summary.js
+// 요약 낱말 뽑기 시험(요약 쪽은 내렸고, 제목 만들기가 summary.js 를 같이 쓴다). 사용: node _build/test_lab_summary.js
 // 추려 보기가 원문 문장만 원래 순서로 고르는지, 핵심 낱말, 틀린 입력 여섯 가지, 붙여 넣을 문장에 글 전문이 들어가는지 본다.
 const assert = require('assert');
 const { pick, keywords, why, prompt, LENGTH, MAX } = require('../_templates/lab/summary.js');

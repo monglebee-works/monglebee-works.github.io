@@ -1,4 +1,4 @@
-// 문장 바꿔 쓰기 시험: node _build/test_lab_rewrite.js
+// 말투 끝맺음 바꾸기 시험(바꿔 쓰기 쪽은 내렸고, 문장 다듬기가 rewrite.js 를 같이 쓴다): node _build/test_lab_rewrite.js
 // 말투마다 바꿀 것은 정확히 바꾸고, 헷갈리는 것은 그대로 두는지 본다.
 const assert = require('assert');
 const { convert, why, prompt, keepList, MAX } = require('../_templates/lab/rewrite.js');
