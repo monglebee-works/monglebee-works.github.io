@@ -5,4 +5,5 @@
 <ol class="lc-log">
 <!--LOG-->
 </ol>
+<p>다음 기록은 실제로 돈을 쓰거나 벌었을 때 이 쪽에 한 줄 더합니다.</p>
 <p><a class="lc-go" href="https://blog.naver.com/monglebeeworks/224514763018">네이버 글 읽기</a></p>

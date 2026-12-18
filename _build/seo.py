@@ -98,6 +98,8 @@ def fix(rel, s, apps, live_tests):
             s = s.replace("</head>", f'<script type="application/ld+json" id="mg-ld">{j}</script>\n</head>', 1)
     s = re.sub(r'(class="logo" href="[^"]*"><img) loading="lazy"', r"\1", s)  # 예전 빌드가 붙인 것 걷기(놀이터 쪽은 제 파일을 다시 읽음)
     s = lazy_after_first_section(s)
+    if rel == "lab/index.html":   # 랩 첫 쪽 바닥글은 하위 쪽과 같게: 도장·아이콘을 늦게 읽지 않는다(안 그러면 390 화면에서 빈 칸으로 보임)
+        i = s.find('<footer class="site-foot">'); s = s[:i] + s[i:].replace(' loading="lazy"', "")
     # 글꼴 css 는 그림을 그린 뒤 붙인다(글자는 기본 글꼴로 먼저 보이고 글꼴이 오면 바뀜). 자바스크립트가 꺼져 있으면 noscript 로.
     return FONTS.sub(lambda m: f'<link rel="stylesheet" href="{m[1]}" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="{m[1]}"></noscript>', s)
 

@@ -18,7 +18,7 @@ esc = html.escape
 LAUNCH = True   # 런칭 판: 미리보기 값 없이 만든다
 LOOK = "a"      # 시안 고르기: "a" 또는 "b"
 # 쪽마다 바닥 문장: True 면 LOCAL_LINE, 글이면 그 쪽만의 문장, 없거나 False 면 쓰지 않음. 서버로 보내는 도구를 더하면 그 쪽은 False 로 둔다(값이 없으면 False).
-LOCAL_ONLY = {"": True, "setting": True, "count": True, "resize": True, "pdf": True,
+LOCAL_ONLY = {"": False, "setting": True, "count": True, "resize": True, "pdf": True,
               "title": "길이 재기와 제목 후보는 이 기기 안에서 만들고, 쓴 글은 우리 쪽으로 오지 않아요.",
               "prompt": "부탁 문장은 이 기기 안에서 만들고, 쓴 글은 우리 쪽으로 오지 않아요.",
               "polish": "고칠 곳 찾기는 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요.",
