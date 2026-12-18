@@ -5249,3 +5249,135 @@ We make apps and AI tools. Convert photos, make PDFs and count characters in the
 
 ## home.og_alt
 The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons
+
+## notice/hankan-next-update.001
+Hankan: A Preview of the Next Update to Our AI Handwriting Correction App
+
+## notice/hankan-next-update.020
+A preview of the next update to Hankan, the app where AI corrects your handwriting: a dated diary, photo attachments, a diary lock and a stricter Hangul AI scoring engine.
+
+## notice/hankan-next-update.021
+News=/notice/, Next update preview
+
+## notice/hankan-next-update.002
+<a href="/notice/">Back to news</a>
+
+## notice/hankan-next-update.003
+<time datetime="2026-12-18">December 18, 2026</time> Notice
+
+## notice/hankan-next-update.004
+<span>Hankan</span>: A Preview of the Next Update to Our AI Handwriting Correction App
+
+## notice/hankan-next-update.lead
+Here is a preview of the next update to Hankan, the app where AI corrects your handwriting. We are adding a dated diary to the practice book and refining the scoring criteria of our Hangul AI scoring engine so that scores tell your writing levels apart more clearly.
+
+## notice/hankan-next-update.005
+This is still in preparation, so the final design may differ.
+
+## notice/hankan-next-update.006
+Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
+
+## notice/hankan-next-update.007
+A screen in development (design sketch). The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
+
+## notice/hankan-next-update.h1
+Diary
+
+## notice/hankan-next-update.f01
+<strong>Dated diary</strong>: One page per day for your handwriting. The page-turning swipe effect appears only in the diary.
+
+## notice/hankan-next-update.f02
+<strong>Weather and mood</strong>: Pick the weather and your mood and keep them on that day’s page.
+
+## notice/hankan-next-update.f03
+<strong>Monthly calendar</strong>: See the whole month at a glance.
+
+## notice/hankan-next-update.f04
+<strong>Practice and memo areas</strong>: Switch between practice squares and a memo area on the same page.
+
+## notice/hankan-next-update.f05
+<strong>Photo attachments</strong>: Add the day’s photo to the page.
+
+## notice/hankan-next-update.f06
+<strong>Drawing and stickers on photos</strong>: Draw on an added photo with the pen, and place stickers on the photo too.
+
+## notice/hankan-next-update.f07
+<strong>Diary lock</strong>: Choose face recognition, a fingerprint or the device passcode. You turn it on and off in Settings, and it is off at first. The app does not receive your face or fingerprint data.
+
+## notice/hankan-next-update.f08
+<strong>Stored on the device</strong>: Photos and diary pages are stored on your device.
+
+## notice/hankan-next-update.h2
+Connections and input
+
+## notice/hankan-next-update.f09
+<strong>Calendar events</strong>: See your device calendar’s events on the calendar and on that day’s page. Read-only.
+
+## notice/hankan-next-update.f10
+<strong>Home Screen widgets</strong>: Three widgets: how many days you have been writing, a tap to write today’s page, and this month’s calendar.
+
+## notice/hankan-next-update.f11
+<strong>Voice dictation</strong>: Speak to write in the memo area.
+
+## notice/hankan-next-update.h3
+Screen and export
+
+## notice/hankan-next-update.f12
+<strong>Landscape and portrait layouts</strong>: The layout fits a tablet held either way. In portrait, a handle between the memo and the calendar switches between this week in one row and the whole month.
+
+## notice/hankan-next-update.f13
+<strong>Handwriting font export</strong>: Download your handwriting as a font file (.ttf), install it on your computer and use it in documents (pass required).
+
+## notice/hankan-next-update.h4
+Hangul AI Scoring Engine: Stricter Criteria
+
+## notice/hankan-next-update.h4p
+Our own Hangul AI scoring engine scores five things: letter shape, stroke order, jamo placement, stroke angle and writing technique. The next update sharpens the separation between scores (before and after, on our test handwriting).
+
+## notice/hankan-next-update.s1
+<strong>Misread-letter check</strong>: Writing that reads as a different letter is also compared with that letter’s reference, and scores 0 if it matches it better. Writing that cannot be read is compared with neighboring letters that differ by one jamo. A “란” written in a “한” square goes from 88 to 0, and a “다” in a “나” square from 83 to 0.
+
+## notice/hankan-next-update.s2
+<strong>Round score cap</strong>: A round’s score can be at most 10 points above the letter score. A sloppy letter that scored 48 and reached 74 on size and centering alone now gets 58.
+
+## notice/hankan-next-update.s3
+<strong>Latin-letter check</strong>: Writing with more stroke bends than the reference loses points. A scribbled A goes from 77 to 39, and an R from 82 to 68.
+
+## notice/hankan-next-update.s4
+<strong>Square-by-square feedback</strong>: Each of the 8 squares gets its own score, with feedback on the lowest one. A result with only one square written is shown as “1 of 8 squares · empty squares score 0.”
+
+## notice/hankan-next-update.s5
+<strong>Scoring independent of square size</strong>: Scores do not change when the squares are a different size on another screen. We tested 168 cases.
+
+## notice/hankan-next-update.end
+We will announce it here in the news as soon as it is ready. Until then, the current Hankan keeps working as it does today.
+
+## notice/hankan-next-update.a29
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
+
+## notice/hankan-next-update.030
+About Hankan
+
+## notice/hankan-next-update.031
+<a class="btn paper" href="/notice/">Back to news</a>
+
+## notice.n0d
+December 18, 2026
+
+## notice.n0t
+Hankan: A Preview of the Next Update to Our AI Handwriting Correction App
+
+## notice.n0p
+We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
+
+## hankan.090
+Next update preview
+
+## hankan.091
+We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
+
+## hankan.092
+Read the preview
+
+## notice/hankan-next-update.s6
+<strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.

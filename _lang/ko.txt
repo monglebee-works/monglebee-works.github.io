@@ -5234,3 +5234,135 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## home.og_alt
 꿀벌 로봇과 몽글비 AI 랩 화면, 디스크원·한칸 문방구·하루 한 장 앱 아이콘
+
+## notice/hankan-next-update.001
+한칸 문방구: AI 악필 교정 앱의 다음 업데이트 미리 보기
+
+## notice/hankan-next-update.020
+AI가 내 글씨를 교정하는 한칸 문방구의 다음 업데이트를 미리 소개합니다. 날짜별 다이어리, 사진 첨부, 다이어리 잠금, 한글 AI 평가엔진 채점 기준 고도화.
+
+## notice/hankan-next-update.021
+소식=/notice/, 다음 업데이트 미리 보기
+
+## notice/hankan-next-update.002
+<a href="/notice/">소식 목록으로</a>
+
+## notice/hankan-next-update.003
+<time datetime="2026-12-18">2026년 12월 18일</time> 공지
+
+## notice/hankan-next-update.004
+<span>한칸 문방구</span>: AI 악필 교정 앱의 다음 업데이트 미리 보기
+
+## notice/hankan-next-update.lead
+AI가 내 글씨를 교정하는 한칸 문방구의 다음 업데이트를 미리 소개합니다. 글씨 연습장에 날짜별 다이어리를 더하고, 점수가 실력을 더 또렷하게 가르도록 한글 AI 평가엔진의 채점 기준을 한층 다듬고 있습니다.
+
+## notice/hankan-next-update.005
+준비 중인 내용이라 실제 구성은 달라질 수 있습니다.
+
+## notice/hankan-next-update.006
+다이어리 쪽 디자인 시안. 왼쪽에 12월 달력과 사진, 오른쪽에 날씨와 기분 고르기, 글씨 연습 칸이 있습니다.
+
+## notice/hankan-next-update.007
+개발 중인 화면(디자인 시안)이에요. 실제 화면과 다를 수 있어요. 사진: Mikael Colville-Andersen, CC0(위키미디어 공용)
+
+## notice/hankan-next-update.h1
+다이어리
+
+## notice/hankan-next-update.f01
+<strong>날짜별 다이어리</strong>: 날짜마다 한 쪽씩 글씨로 기록하며, 쪽을 쓸어 넘기는 효과는 다이어리에서만 나타납니다.
+
+## notice/hankan-next-update.f02
+<strong>날씨·기분 기록</strong>: 날씨와 기분을 골라 그날 쪽에 남깁니다.
+
+## notice/hankan-next-update.f03
+<strong>월간 달력</strong>: 그달 달력을 한눈에 봅니다.
+
+## notice/hankan-next-update.f04
+<strong>연습 칸·메모 칸 전환</strong>: 한 쪽 안에서 글씨 연습 칸과 메모 칸을 바꿔 가며 씁니다.
+
+## notice/hankan-next-update.f05
+<strong>사진 첨부</strong>: 그날의 사진을 쪽에 넣습니다.
+
+## notice/hankan-next-update.f06
+<strong>사진 위 필기와 스티커</strong>: 넣은 사진 위에 펜으로 그리고, 사진 위에도 스티커를 붙입니다.
+
+## notice/hankan-next-update.f07
+<strong>다이어리 잠금</strong>: 얼굴 인식, 지문, 기기 암호 중에서 고릅니다. 설정에서 켜고 끄며 처음에는 꺼져 있습니다. 얼굴·지문 정보는 앱이 받지 않습니다.
+
+## notice/hankan-next-update.f08
+<strong>기기 안 저장</strong>: 사진과 다이어리는 기기 안에 저장됩니다.
+
+## notice/hankan-next-update.h2
+연동과 입력
+
+## notice/hankan-next-update.f09
+<strong>일정 연동</strong>: 기기 캘린더의 일정을 달력과 그날 쪽에서 봅니다. 읽기만 가능합니다.
+
+## notice/hankan-next-update.f10
+<strong>홈 화면 위젯</strong>: 며칠째 쓰는 중인지 보여 주는 위젯, 눌러서 오늘 쪽을 쓰는 위젯, 이번 달 달력 위젯, 세 가지입니다.
+
+## notice/hankan-next-update.f11
+<strong>음성 받아쓰기</strong>: 메모 칸에 말로 씁니다.
+
+## notice/hankan-next-update.h3
+화면과 내보내기
+
+## notice/hankan-next-update.f12
+<strong>큰 화면 가로·세로 배치</strong>: 태블릿의 가로와 세로에 맞춰 배치합니다. 세로에서는 메모와 달력 사이 손잡이로 이번 주 한 줄과 한 달 달력을 오갑니다.
+
+## notice/hankan-next-update.f13
+<strong>손글씨 폰트 파일 내보내기</strong>: 내 손글씨를 폰트 파일(.ttf)로 받아 컴퓨터에 설치해 문서에 쓸 수 있습니다(이용권).
+
+## notice/hankan-next-update.h4
+한글 AI 평가엔진 채점 기준 고도화
+
+## notice/hankan-next-update.h4p
+자체 한글 AI 평가엔진은 자형·획순·자모 배치·획 각도·필기 기술, 다섯 갈래로 채점합니다. 다음 업데이트에서는 점수 변별력을 강화합니다(시험 글씨 기준 전·후 점수).
+
+## notice/hankan-next-update.s1
+<strong>오인식 글자 판정</strong>: 다른 글자로 읽힌 글씨는 그 글자의 견본과도 견주어, 더 닮았으면 0점으로 처리합니다. 읽히지 않는 글씨는 자모 하나만 다른 이웃 글자와 견줍니다. 「한」 칸에 쓴 「란」은 88점에서 0점으로, 「나」 칸에 쓴 「다」는 83점에서 0점으로 바뀝니다.
+
+## notice/hankan-next-update.s2
+<strong>판 점수 상한</strong>: 판 점수는 글자 점수보다 10점까지만 높을 수 있습니다. 대충 쓴 48점 글자가 크기와 가운데 맞춤만으로 74점이 되던 것이 58점이 됩니다.
+
+## notice/hankan-next-update.s3
+<strong>영문 필기 판정</strong>: 획 꺾임이 견본보다 많은 글씨는 감점합니다. 갈겨 쓴 A는 77점에서 39점으로, R은 82점에서 68점으로 바뀝니다.
+
+## notice/hankan-next-update.s4
+<strong>칸 단위 세부 평가</strong>: 8칸 각각의 점수와 가장 낮은 칸의 첨삭을 보여 줍니다. 한 칸만 쓴 결과는 「8칸 중 1칸 · 안 쓴 칸은 0점」으로 표시합니다.
+
+## notice/hankan-next-update.s5
+<strong>칸 크기와 무관한 채점</strong>: 화면 크기에 따라 칸이 달라도 점수 차이가 없습니다. 168가지 경우로 시험했습니다.
+
+## notice/hankan-next-update.end
+준비되는 대로 이곳 소식 칸에서 알려 드리겠습니다. 그동안에도 지금의 한칸 문방구는 그대로 사용할 수 있습니다.
+
+## notice/hankan-next-update.a29
+<a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
+## notice/hankan-next-update.030
+한칸 문방구 소개 보기
+
+## notice/hankan-next-update.031
+<a class="btn paper" href="/notice/">소식 목록으로</a>
+
+## notice.n0d
+2026년 12월 18일
+
+## notice.n0t
+한칸 문방구: AI 악필 교정 앱의 다음 업데이트 미리 보기
+
+## notice.n0p
+날짜별 다이어리, 사진 첨부, 다이어리 잠금, 한글 AI 평가엔진 채점 기준 고도화를 준비하고 있습니다.
+
+## hankan.090
+다음 업데이트 미리 보기
+
+## hankan.091
+날짜별 다이어리, 사진 첨부, 다이어리 잠금, 한글 AI 평가엔진 채점 기준 고도화를 준비하고 있습니다.
+
+## hankan.092
+미리 보기 읽기
+
+## notice/hankan-next-update.s6
+<strong>폰트 재료 선별</strong>: 기준을 넘은 글씨만 폰트 재료로 모아 11,172자 폰트를 만듭니다.
