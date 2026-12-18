@@ -83,6 +83,13 @@ window.주민 = (() => {
   const 아무 = (a) => a[Math.floor(Math.random() * a.length)];
   const 붙음 = (p, q, k = 배()) => Math.abs(p[0] - q[0]) < 56 * k && Math.abs(p[1] - q[1]) < 92 * k; // 두 사람 몸과 머리 위 이름표가 닿을 만큼 가까움(k: 사람 그림 한 점이 지도 몇 점인지. 휴대폰에서는 사람이 지도보다 크게 그려져 더 떼야 함)
   const 남들 = (w) => [...임원, ...동네사람, 나].filter((o) => o !== w);
+  const 집그림 = [], 보이는집표 = () => Object.values(made).map(([b]) => b).filter((b) => b.style.visibility !== 'hidden'); // 집 그림 상자(지도 점, 시작에서 채움), 보이는 집 이름표
+  const 화면안 = ([x, y]) => { const o = S.o, X = o[0] + x * S.Z, Y = o[1] + y * S.Z; return X > 50 && X < innerWidth - 50 && Y > 100 && Y < innerHeight * 0.68; }; // 옮겨 세울 때 보이는 자리를 먼저(320에서도 임원이 화면 밖으로 밀려나지 않게)
+  function 나쁜([x, y], w) { // 임원이 이 자리에 서면 이름표가 화면 끝에 반쯤 잘리거나, 집·등대 그림이나 집 이름표·맨 위 단추 띠에 닿거나, 집 이름표가 몸을 덮음(그러면 이름표가 집을 가리거나 숨게 됨)
+    const o = S.o; if (!o || S.mini || !w.단추) return false;
+    const Z = S.Z, K = Math.max(1, Z), X = o[0] + x * Z, Y = o[1] + y * Z, t = Y - 66 * K - 23, 반 = (w._tw || 64) / 2 + 4, 닿 = (a, b, c, d) => X + 반 > a && X - 반 < c && t + 24 > b && t - 4 < d;
+    return t < 62 || (X + 반 > 0 && X - 반 < 4) || (X - 반 < innerWidth && X + 반 > innerWidth - 4) || 집그림.some(([a, b, c, d]) => 닿(o[0] + a * Z, o[1] + b * Z, o[0] + c * Z, o[1] + d * Z)) || 보이는집표().some((b) => 닿(b._x, b._y, b._x + b._w, b._y + b._h) || (X + 20 * K > b._x && X - 20 * K < b._x + b._w && Y > b._y && Y - 60 * K < b._y + b._h));
+  }
 
   // ───────── 움직임 ─────────
   function 나아감(w, 초, 빠르기) { // 길 점을 차례로 밟음. 다 오면 true. 온: 걸어온 거리(발 그림을 고름)
@@ -90,20 +97,20 @@ window.주민 = (() => {
     while (w.길.length && 남 > 0) { const q = w.길[0], [x, y] = 점[q] ?? q, d = Math.hypot(x - w.x, y - w.y); if (Math.abs(y - w.y) > d * 0.25) w.뒤 = y < w.y; /* 옆으로 갈 때는 앞뒤를 바꾸지 않음 */ w.온 += Math.min(d, 남); if (d <= 남) { w.x = x; w.y = y; w.길.shift(); if (점[q]) w.곳 = q; 남 -= d; } else { if (Math.abs(x - w.x) > 1) w.왼 = x < w.x; w.x += (x - w.x) / d * 남; w.y += (y - w.y) / d * 남; 남 = 0; } }
     return !w.길.length;
   }
-  function 갈곳(w) { // 자기 집 둘레에서, 다른 임원이 있거나 갈 곳과 겹치지 않게
-    const 집 = 점[w.집], 다른 = 남들(w).flatMap((o) => [[o.x, o.y], 점[o.길.at(-1) ?? o.곳] ?? [o.x, o.y]]);
-    const 되는 = 점.map((_, i) => i).filter((i) => 점[i][0] > 0 && 거리(점[i], 집) < (w.동네 || 동네) && Math.hypot(점[i][0] - w.x, 점[i][1] - w.y) > 120 && 다른.every((p) => 거리(p, 점[i]) > 90 && !붙음(p, 점[i])));
-    if (!되는.length) return []; const 길 = 가는길(w.곳, 아무(되는)); if (길.some((i) => 거리(점[i], 집) > (w.동네 || 동네) * 1.3)) { w.쉼 = 1; return []; } return 길.slice(1); // 길 중간이 동네를 멀리 벗어나면 이번엔 안 감
+  function 갈곳(w) { // 자기 집 둘레에서, 다른 임원이 있거나 갈 곳과 겹치지 않게. 임원은 이름표가 집을 덮거나 숨는 자리로는 가지도 지나지도 않음(지금 그런 자리면 빠져나가는 길은 됨)
+    const 집 = 점[w.집], 다른 = 남들(w).flatMap((o) => [[o.x, o.y], 점[o.길.at(-1) ?? o.곳] ?? [o.x, o.y]]), 탈 = w.숨 || 나쁜([w.x, w.y], w);
+    const 되는 = 점.map((_, i) => i).filter((i) => 점[i][0] > 0 && 거리(점[i], 집) < (w.동네 || 동네) && Math.hypot(점[i][0] - w.x, 점[i][1] - w.y) > 120 && 다른.every((p) => 거리(p, 점[i]) > 90 && !붙음(p, 점[i])) && !나쁜(점[i], w));
+    if (!되는.length) { w.쉼 = 1; return []; } const 길 = 가는길(w.곳, 아무(되는)); if (길.some((i) => 거리(점[i], 집) > (w.동네 || 동네) * 1.3) || (!탈 && 길.some((i) => 나쁜(점[i], w)))) { w.쉼 = 1; return []; } return 길.slice(1); // 길 중간이 동네를 멀리 벗어나면 이번엔 안 감
   }
   function 비켜걷기(w, 초) { // 한 걸음 가 보고 남과 몸이 닿으면서 더 가까워지면 그 걸음을 무름. 1.5초 넘게 막히면 다른 곳으로
     const 전 = [w.x, w.y, w.길.slice(), w.곳, w.온, w.왼, w.뒤], 다 = 나아감(w, 초, 걸음);
     if (!남들(w).some((o) => 붙음([w.x, w.y], [o.x, o.y]) && 거리([w.x, w.y], [o.x, o.y]) < 거리([전[0], 전[1]], [o.x, o.y]))) { w.막 = 0; return 다; }
     [w.x, w.y, w.길, w.곳, w.온, w.왼, w.뒤] = 전; w.걷 = false; if ((w.막 = (w.막 || 0) + 초) > 1.5) { w.막 = 0; w.길 = []; w.쉼 = 0.3 + Math.random(); } return false;
   }
-  function 떼기() { // 처음 자리·화면 크기가 바뀐 뒤 몸이 닿게 서 있는 사람은 가까운 빈 길 점으로 옮김
-    const k = 배(); if (떼기.k === k) return; 떼기.k = k;
-    for (const w of [...임원, ...동네사람.filter((o) => !o.앉음)]) { if (w === 말 || !남들(w).some((o) => 붙음([w.x, w.y], [o.x, o.y], k))) continue;
-      let 곳 = -1, 멀 = Infinity; 점.forEach((p, i) => { const d = 거리(p, [w.x, w.y]); if (p[0] > 0 && d < 멀 && d < 600 && !나무뒤(p) && 남들(w).every((o) => !붙음(p, [o.x, o.y], k) && !(o.길.length && 붙음(p, 점[o.길.at(-1)] ?? o.길.at(-1), k)))) { 멀 = d; 곳 = i; } });
+  function 떼기() { // 처음 자리·화면 크기가 바뀐 뒤 몸이 닿게 서 있거나 이름표가 집을 덮는 자리에 선 사람은 가까운 빈 길 점으로 옮김(집 이름표가 새 화면에 놓인 뒤에 봄)
+    const k = 배(); if (떼기.k === k || Object.values(made).some(([b]) => !b._w)) return; 떼기.k = k;
+    for (const w of [...임원, ...동네사람.filter((o) => !o.앉음)]) { if (w === 말) continue; if (!남들(w).some((o) => 붙음([w.x, w.y], [o.x, o.y], k)) && !나쁜([w.x, w.y], w)) { if (w.길.some((i) => 나쁜(점[i], w))) w.길 = []; continue; } // 임원이 먼저 보이는 자리를 잡고, 걷는 주민은 뒤에 돌며 임원과 닿으면 비킴
+      let 곳 = -1, 멀 = Infinity; 점.forEach((p, i) => { const r = 거리(p, [w.x, w.y]), d = r + (화면안(p) ? 0 : 2000); if (p[0] > 0 && d < 멀 && r < 600 && !나무뒤(p) && !나쁜(p, w) && 남들(w).filter((o) => !w.단추 || o.단추 || o.앉음 || o === 나).every((o) => !붙음(p, [o.x, o.y], k) && !(o.길.length && 붙음(p, 점[o.길.at(-1)] ?? o.길.at(-1), k)))) { 멀 = d; 곳 = i; } });
       if (곳 >= 0) { [w.x, w.y] = 점[곳]; w.곳 = 곳; w.길 = []; } }
   }
   function 움직임(now) {
@@ -111,6 +118,7 @@ window.주민 = (() => {
     const 초 = Math.min(0.1, Math.max(0, (now - 앞때) / 1000)); 앞때 = now; 내걸음(초); if (still) return;
     for (const w of 임원) {
       w.걷 = false; if (w.잡음 || 말?.rid === w.rid || (올림 && w.단추.matches(':hover')) || (!w.보냄 && w.단추.matches(':focus-visible'))) continue; // 마우스를 올리거나 키보드로 고르면 기다림
+      if (!w.길.length && w.쉼 > 0.3 && (w.숨 || 나쁜([w.x, w.y], w))) w.쉼 = 0.3; // 이름표가 숨거나 집을 덮는 자리에서는 오래 쉬지 않고 옮김
       if (w.쉼 > 0) { w.쉼 -= 초; continue; }
       if (!w.길.length) w.길 = 갈곳(w);
       w.걷 = w.길.length > 0; if (비켜걷기(w, 초)) { w.쉼 = 1.5 + Math.random() * 3; w.걷 = false; }
@@ -180,12 +188,12 @@ window.주민 = (() => {
       const X = o[0] + w.x * S.Z, Y = o[1] + w.y * S.Z, 가림 = X < 8 || X > S.vw - 8 || Y < 40 || Y > S.vh - 24 || (X > S.box.left - 10 && X < S.box.right + 10 && Y > S.box.top - 2 && Y - 46 < S.box.bottom);
       w.단추.style.visibility = 가림 && document.activeElement !== w.단추 ? 'hidden' : ''; w.단추.style.transform = `translate(${Math.round(X)}px,${Math.round(Y + 6)}px) translate(-50%,-100%)`;
     }
-    { const 놓인 = [], 집표 = Object.values(made).map(([b]) => b).filter((b) => b.style.visibility !== 'hidden'), K = Math.max(1, S.Z), 키 = 66 * K + 23, 틈 = 4; // 키: 발에서 이름표 위끝까지(그림 칸 66점 위 + 이름표 20 + 틈 3). 틈: 이름표끼리·집 이름표와 늘 띄울 화면 점
+    { const 놓인 = [], 집표 = 보이는집표(), K = Math.max(1, S.Z), 키 = 66 * K + 23, 틈 = 4; // 키: 발에서 이름표 위끝까지(그림 칸 66점 위 + 이름표 20 + 틈 3). 틈: 이름표끼리·집 이름표와 늘 띄울 화면 점
       for (const w of [...임원].sort((a, b) => (b === 말) - (a === 말) || b.y - a.y)) {
         const X = w.x * S.Z, Y = w.y * S.Z, 반 = (w._tw ||= w.단추.children[0].offsetWidth) / 2, 표 = (위) => { const x = o[0] + X, y = o[1] + Y - 키 - 위; return 집표.some((b) => x + 반 + 틈 > b._x && x - 반 - 틈 < b._x + b._w && y + 20 + 틈 > b._y && y - 틈 < b._y + b._h); };
         let 위 = 0; while (위 <= 24 && (놓인.some(([x, y, h]) => Math.abs(x - X) < h + 반 + 틈 && Math.abs(y - (Y - 위)) < 20 + 틈) || (!말 && 표(위)))) 위 += 6; // 다른 이름표·집 이름표에 닿으면 위로 조금씩 비킴
         const 몸가림 = !말 && 집표.some((b) => Math.abs(o[0] + X - b._x - b._w / 2) < b._w / 2 - 6 * K && o[1] + Y - 30 * K > b._y && o[1] + Y - 30 * K < b._y + b._h), 숨 = 몸가림 || (위 > 0 && (!!말 || 위 > 24 || o[1] + Y - 키 - 위 < 62)); // 집 이름표가 몸을 덮었거나, 비킬 자리가 없거나 맨 위 단추 띠에 닿거나 대화 중이면 이름 글자만 잠깐 숨김(누르기·화면 읽기 이름은 그대로)
-        w.단추.children[0].style.translate = 위 && !숨 ? `0 ${-위}px` : ''; w.단추.children[0].style.visibility = 숨 ? 'hidden' : ''; if (!숨) 놓인.push([X, Y - 위, 반]);
+        w.단추.children[0].style.translate = 위 && !숨 ? `0 ${-위}px` : ''; w.단추.children[0].style.visibility = 숨 ? 'hidden' : ''; if (!말) w.숨 = 숨; if (!숨) 놓인.push([X, Y - 위, 반]);
       } }
     if (!말) return;
     const w = 말, { X, 키, W, H, 좌, 위, 아래 } = 자(w, o), Y = o[1] + w.y * S.Z, 밑 = w.밑;
@@ -222,6 +230,7 @@ window.주민 = (() => {
 
   const 나무뒤 = ([x, y]) => P.놓기.some(([n, X, Y]) => /^(oak|cherry|fir)/.test(n) && Math.abs(x - X) < SP[n][2] / 2 - 10 && Y > y && Y - y < SP[n][3]); // 첫 화면에서 임원이 나무에 가려 서 있지 않게
   function 시작() {
+    for (const [n, x, y] of P.놓기) if (/^h_/.test(n)) { const [, , W, H, ax, ay] = SP[n]; 집그림.push([x - ax, y - ay, x - ax + W, y - ay + H]); }
     길놓기(); 땅놓기(); [나.x, 나.y] = 점[가까운(P.손님)]; // 손님은 처음 자리 곁 길 위에서 시작
     for (const rid of Object.keys(EXEC)) if (P.방[rid] && window.대화[rid]) { // 집에서 호수 쪽으로 조금 걸어 나온 자리에서 시작(첫 화면에 여섯이 다 보이게)
       const b = el('button', 'npc'), 집 = 집앞[rid], s = 가는길(집, 가까운(P.처음)).slice(0, 18).findLast((i) => !나무뒤(점[i])) ?? 집, w = { rid, 집, 곳: s, x: 점[s][0], y: 점[s][1], 길: [], 쉼: Math.random() * 1.5, 단추: b, 왼: false, 뒤: false, 온: 0, 걷: false };
@@ -237,5 +246,5 @@ window.주민 = (() => {
   }
   const 연바로 = () => !!말 && 연누름(연때);
   const 여백 = () => (말 ? 500 : 0); // 대화하는 동안만 지도 위아래 바깥(숲)까지 옮길 수 있음: 작은 휴대폰에서 말풍선과 임원이 함께 들어가게
-  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 대화중: () => !!말, 연바로, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 동네사람, 벌, 나, 갈수, 집앞 } };
+  return { 시작, 여백, 움직임, 목록, 등불, 자리, 숫자바뀜, 끝, 말걸기, 대화중: () => !!말, 연바로, 가기, 집가기, 글쇠, 살핌: { 점, 이웃, 임원, 동네사람, 벌, 나, 갈수, 집앞, 나쁜 } };
 })();
