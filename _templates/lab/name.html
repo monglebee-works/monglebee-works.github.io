@@ -1,0 +1,60 @@
+<header class="lab-head">
+<h1>이름 짓기</h1>
+<p class="lab-lead">회사·가게·앱 이름이 필요할 때 하는 일과 느낌, 넣고 싶은 낱말을 적으면 우리말 낱말을 엮고 줄이고 소리를 맞춰 이름 후보를 만들어 드려요. 후보를 만드는 일은 이 기기 안에서 해요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">무엇의 이름인가요</h2>
+<label class="lab-label" for="what">하는 일(20자까지)</label>
+<input class="lab-input" id="what" type="text" autocomplete="off" aria-describedby="whatErr" placeholder="예: 빵집, 카페, 앱, 학원">
+<p class="lab-err" id="whatErr" role="alert"></p>
+<fieldset class="lab-q">
+<legend>느낌</legend>
+<div class="lab-pick">
+<label><input type="radio" name="feel" value="warm" checked><span>따뜻한</span></label>
+<label><input type="radio" name="feel" value="clean"><span>깔끔한</span></label>
+<label><input type="radio" name="feel" value="fun"><span>재미있는</span></label>
+<label><input type="radio" name="feel" value="trust"><span>믿음직한</span></label>
+</div>
+</fieldset>
+<label class="lab-label" for="words">들어갔으면 하는 낱말(쉼표로 세 개까지, 안 적어도 돼요)</label>
+<input class="lab-input" id="words" type="text" autocomplete="off" aria-describedby="wordsErr" placeholder="예: 보리, 별">
+<p class="lab-err" id="wordsErr" role="alert"></p>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="runBtn">이름 후보 만들기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">이름 후보</h2>
+<p class="lab-warn">참고용이에요. 쓰기 전에 상표와 같은 이름이 있는지 꼭 확인해 주세요.</p>
+<div class="lab-out">
+<p class="lab-note" id="sum"></p>
+<ul class="lab-ti" id="list"></ul>
+<p class="lab-say" role="status" id="say"></p>
+<p class="lab-note">「상표 찾기」는 이름을 복사하고 특허청 키프리스 상표 검색을 새 창으로 열어요. 검색칸에 붙여 넣으면 같은 이름이 있는지 볼 수 있어요. 우리가 검색 결과를 가져오지는 않아요. 도메인은 쓰려는 도메인 등록 업체에서 따로 찾아봐 주세요.</p>
+<div id="ai" hidden>
+<h3>크롬으로 더 받기</h3>
+<p class="lab-note" id="aiNote"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="aiBtn">이 기기에서 이름 더 받기</button></div>
+<p class="lab-say" role="status" id="aiSay"></p>
+<p class="lab-picked lab-rewritten" id="aiResult"></p>
+</div>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h" tabindex="-1">챗GPT·클로드·제미나이에 부탁하기</h2>
+<p class="lab-note">더 많은 후보와 뜻풀이가 필요하면 아래 문장을 복사해 붙여 넣어 보세요. 하는 일·느낌·낱말과 「널리 알려진 이름은 빼 주세요」가 문장에 들어가 있어요. AI가 지은 이름도 상표는 따로 확인해야 해요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->

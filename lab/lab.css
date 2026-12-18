@@ -252,3 +252,9 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-fixes.lab-pl li > button { grid-column: 3; grid-row: 1; width: auto; min-width: 44px; }
 .lab-fixes.lab-pl li.on .lab-mini { text-decoration-thickness: 2px; }
 .lab-fixes.lab-pl li > .lab-pl-from { min-width: 0; grid-column: 2 / -1; color: var(--lab-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 고칠 말이 없는 지적(긴 문장·겹침)은 원문 조각만 흐리게 한 줄 */
+
+/* 이름 짓기: 후보 한 줄(이름 · 글자 수 · 복사 · 상표 찾기) + 아래 작은 줄(만든 방법·확인 안내) */
+.lab-ti li.lab-nm { flex-wrap: wrap; row-gap: 0; padding: 4px 0; border-bottom: 1px solid var(--lab-hair); }
+.lab-nm .lab-mini { padding: 0 4px; }
+.lab-nm-way { flex-basis: 100%; padding-bottom: 4px; font-size: 0.875rem; color: var(--lab-soft); }
+.lab-input[aria-invalid="true"] { border: 2px solid var(--lab-ink); }
