@@ -5278,7 +5278,7 @@ This is still in preparation, so the final design may differ.
 Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
 
 ## notice/hankan-next-update.007
-This is a design sketch of a screen in development. Screens shown in Korean. The real screen may look different. Photo: Mikael Colville-Andersen, CC0 (Wikimedia Commons)
+This is a design sketch of a screen in development. Screens shown in Korean. The real screen may look different.
 
 ## notice/hankan-next-update.h1
 Diary
