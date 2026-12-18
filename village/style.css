@@ -36,7 +36,6 @@ body.mini .plate{min-height:24px;padding:0 6px;font-size:13px}body.mini .plate s
 .npc:hover span{background:var(--honey);color:var(--ink)}
 body.mini .npc{width:44px;height:44px}body.mini .npc span{display:none}
 .plate.got{background:var(--honey)}
-.plate.under{opacity:.5} /* 임원이 이름표 자리를 지나는 동안 비쳐 보임. 임원 단추가 위에 있어 나머지 자리는 그대로 눌림 */
 
 /* 말풍선 대화창: 임원 머리 위(자리가 없으면 발밑)에 붙고 꼬리가 임원을 가리킴 */
 #talk{position:fixed;left:0;top:0;width:min(360px,calc(100vw - 24px));padding:8px 16px 16px;background:var(--surface);border:2px solid var(--ink);border-radius:14px}
