@@ -5219,3 +5219,18 @@ https://apps.apple.com/kr/app/id6845081324
 
 ## lab.menu
 <a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a>
+
+## home.og_title
+몽글비제작소 · AI 도구와 앱을 만드는 회사
+
+## home.og_desc_a
+앱을 만들고, 사진 변환·PDF·글자 수 같은 AI 도구를 무료로 내놓습니다. 직접 써 보고 재 본 것만.
+
+## home.og_desc_b
+앱을 만들고, AI 랩에서 사진 변환·PDF·글자 수 같은 도구를 무료로 내놓습니다. 직접 써 보고 재 본 것만.
+
+## home.og_image
+/img/og-home.png
+
+## home.og_alt
+꿀벌 로봇과 몽글비 AI 랩 화면, 디스크원·한칸 문방구·하루 한 장 앱

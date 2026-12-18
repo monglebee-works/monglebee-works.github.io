@@ -5234,3 +5234,18 @@ Playground=/play/, Village chat and guestbook privacy notice
 
 ## lab.menu
 <a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a>
+
+## home.og_title
+Monglebee Works · We build AI tools and apps
+
+## home.og_desc_a
+We build apps and give away free AI tools for photo conversion, PDFs and character counts. Only what we have used and measured ourselves.
+
+## home.og_desc_b
+We build apps and give away free tools in our AI Lab for photo conversion, PDFs and character counts. Only what we have used and measured ourselves.
+
+## home.og_image
+/img/og-home-en.png
+
+## home.og_alt
+The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page apps
