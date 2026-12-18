@@ -17,9 +17,15 @@ esc = html.escape
 
 LAUNCH = True   # 런칭 판: 미리보기 값 없이 만든다
 LOOK = "a"      # 시안 고르기: "a" 또는 "b"
-# 쪽마다 「쓴 글과 고른 파일은 기기 밖으로 안 나감」을 바닥에 쓸지. 서버로 보내는 도구를 더하면 그 쪽은 False 로 둔다(값이 없으면 False).
-LOCAL_ONLY = {"": True, "setting": True, "count": True, "resize": True, "pdf": True}
+# 쪽마다 바닥 문장: True 면 LOCAL_LINE, 글이면 그 쪽만의 문장, 없거나 False 면 쓰지 않음. 서버로 보내는 도구를 더하면 그 쪽은 False 로 둔다(값이 없으면 False).
+LOCAL_ONLY = {"": True, "setting": True, "count": True, "resize": True, "pdf": True,
+              "ai-check": "검사는 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요."}   # 붙여 넣는 순간 다른 사이트로 간다는 안내와 부딪히지 않게
 LOCAL_LINE = "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요."
+
+
+def foot_line(slug):
+    v = LOCAL_ONLY.get(slug, False)
+    return v if isinstance(v, str) else (LOCAL_LINE if v else "")
 
 
 def on():
@@ -40,14 +46,14 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{ogtitle}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}{path}">
-<meta property="og:image" content="{site}/img/og.png">
+<meta property="og:image" content="{site}{ogimg}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="lab">
 <meta name="mg-crumbs" content="{crumbs}">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/lab/site-local.css">
 <link rel="stylesheet" href="/lab/lab.css">
-</head>
+{ld}</head>
 <body class="lab-page">
 <!--#header--><!--/header-->
 <main id="main" class="lab-wrap">
@@ -77,9 +83,55 @@ SHARE = """<section class="lab-sec lab-share" aria-labelledby="share-h">
 </section>"""
 
 
+# 도구 쪽 하나의 틀(2판): pages.json 에 "faq" 가 있는 쪽은 본문의 <!--#lab-share--> 자리에 아래 순서로 넣는다.
+# 결과 알려 주기(해 본 결과 한 줄 + 주소, 한 줄은 도구 js 가 window.lab.line 에 넣음) → 광고 자리(비워 두고 숨김) → 이 도구 다음엔(next 앞 둘)
+# → 쓰는 법(how) → 이럴 때 쓰세요(when) → 자주 묻는 질문(faq, 검색용 구조화 자료도 머리에). 바닥 문장은 LOCAL_ONLY.
+SHARE2 = """<section class="lab-sec lab-share" aria-labelledby="share-h">
+<h2 id="share-h">결과 알려 주기</h2>
+<p class="lab-note">해 본 결과 한 줄과 이 쪽 주소만 보내요. 넣은 글과 고른 파일은 보내지 않아요.</p>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
+<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
+<button type="button" class="lab-btn lab-quiet" data-share="copy">결과·주소 복사</button>
+</div>
+<p class="lab-say" role="status" data-share-say></p>
+</section>
+<div class="lab-ad" data-ad-slot hidden></div>
+<section class="lab-sec lab-next" aria-labelledby="next-h">
+<h2 id="next-h">이 도구 다음엔</h2>
+<ul class="lab-list">{rows}</ul>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="how-h">
+<h2 id="how-h">쓰는 법</h2>
+<ol>{how}</ol>
+</section>
+<section class="lab-sec lab-how" aria-labelledby="when-h">
+<h2 id="when-h">이럴 때 쓰세요</h2>
+<ul>{when}</ul>
+</section>
+<section class="lab-sec lab-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">자주 묻는 질문</h2>
+{faq}
+</section>"""
+
+
 def tail(p, by):
-    rows = "".join(f'<li><a href="/lab/{n}/"><strong>{esc(by[n]["name"])}</strong><span>{esc(by[n]["line"])}</span></a></li>' for n in p.get("next", []))
-    return SHARE.format(rows=rows)
+    nxt = p.get("next", [])[:2] if "faq" in p else p.get("next", [])
+    rows = "".join(f'<li><a href="/lab/{n}/"><strong>{esc(by[n]["name"])}</strong><span>{esc(by[n]["line"])}</span></a></li>' for n in nxt)
+    if "faq" not in p:
+        return SHARE.format(rows=rows)
+    li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    faq = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
+    return SHARE2.format(rows=rows, how=li(p["how"]), when=li(p["when"]), faq=faq)
+
+
+def ld(p):
+    """자주 묻는 질문을 검색용 구조화 자료(FAQPage)로. 쪽 안의 글과 같은 내용."""
+    if "faq" not in p:
+        return ""
+    d = {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
 def build(frame, lang_menu, ko):
@@ -108,11 +160,12 @@ def build(frame, lang_menu, ko):
             scripts = '<script src="/lab/lab.js" defer></script>\n' + scripts
         crumbs = "몽글비 AI 랩" if not p["slug"] else f'몽글비 AI 랩=/lab/, {p["name"]}'
         s = HEAD.format(look=LOOK, site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
-                        desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip())
+                        desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip(),
+                        ogimg=esc(p.get("ogimg", "/img/og.png")), ld=ld(p))
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
         # 바닥글: 친구 광고 줄은 지금 빼 둔다(광고 자리는 나중에 정함). 통계 문장 자리에는 기기 안에서만 도는 쪽(LOCAL_ONLY)에만 「기기 밖으로 안 나감」을 쓴다.
         # 공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」·「광고 없음」은 쓰지 않는다.
-        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], LOCAL_LINE if LOCAL_ONLY.get(p["slug"], False) else "")
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], foot_line(p["slug"]))
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)

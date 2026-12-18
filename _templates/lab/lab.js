@@ -40,17 +40,18 @@
   const say = $('[data-share-say]');
   const tell = m => { if (say) say.textContent = m; };
   document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
-    const url = pageUrl(), title = meta('og:title') || document.title, description = meta('og:description');
-    const kind = b.dataset.share;
+    // 결과 한 줄(window.lab.line)은 도구 js 가 결과를 낼 때 넣는다. 넣은 글·파일은 담지 않는다.
+    const url = pageUrl(), title = meta('og:title') || document.title, line = window.lab.line || '', description = line || meta('og:description');
+    const kind = b.dataset.share, both = line ? line + '\n' + url : url;
     if (kind === 'kakao') {
       tell('카카오톡을 여는 중이에요.');
       const ok = window.mgKakao && await mgKakao.share({ title, description, url, tryUrl: url, cta: '도구 열기' });
       if (ok) return tell('');
-      return tell((await copy(url)) ? '카카오톡을 열지 못해서 주소를 복사했어요. 대화방에 붙여 넣어 주세요.' : '카카오톡을 열지 못했어요. 주소 복사를 눌러 주세요.');
+      return tell((await copy(both)) ? '카카오톡을 열지 못해서 복사했어요. 대화방에 붙여 넣어 주세요.' : '카카오톡을 열지 못했어요. 복사 단추를 눌러 주세요.');
     }
     if (kind === 'sns' && navigator.share) {
-      try { await navigator.share({ title, url }); return tell(''); } catch (e) { if (e && e.name === 'AbortError') return tell(''); }
+      try { await navigator.share(line ? { title, text: line, url } : { title, url }); return tell(''); } catch (e) { if (e && e.name === 'AbortError') return tell(''); }
     }
-    tell((await copy(url)) ? '주소를 복사했어요. 원하는 곳에 붙여 넣어 주세요.' : '복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.');
+    tell((await copy(both)) ? (line ? '결과 한 줄과 주소를 복사했어요. 원하는 곳에 붙여 넣어 주세요.' : '주소를 복사했어요. 원하는 곳에 붙여 넣어 주세요.') : '복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.');
   }));
 })();

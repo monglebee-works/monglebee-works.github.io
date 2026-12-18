@@ -12,6 +12,7 @@
   --lab-edge: #85858B;              /* 누르거나 쓰는 칸의 테두리: 바탕 대비 3:1 넘게 */
   --lab-honey: var(--accent);       /* 꿀색 하나 */
   --lab-honey-deep: var(--accent-2);
+  --lab-honey-pale: #FFE9A8;        /* 형광 표시(AI 글 검사의 표시한 문장)에만 */
   --lab-kakao: var(--kakao);
   --lab-focus: var(--ink);
   --lab-font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
@@ -23,6 +24,8 @@
 }
 
 /* 바깥 글꼴을 받지 않으므로 사이트의 세 글꼴 자리를 모두 시스템 고딕으로 */
+/* 사이트 머리글 「NEW」 표시를 랩 쪽에서만 11px 로(읽히는 최소 크기) */
+.lab-page .nav-new { font-size: 11px; }
 .lab-page { --font-head: var(--lab-font); --font-body: var(--lab-font); --font-pixel: var(--lab-font); --font-display: var(--lab-font); background: var(--lab-bg); color: var(--lab-ink); font-family: var(--lab-font); }
 html, body { overflow-x: clip; }
 
@@ -80,7 +83,9 @@ html, body { overflow-x: clip; }
 .lab-list a span { color: var(--lab-soft); font-size: 0.9375rem; }
 .lab-list a:hover strong { text-decoration-color: var(--lab-ink); }
 .lab-list a:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 0; }
-[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden] { display: none; }
+[data-tool][hidden], .lab-row[hidden], .lab-paste[hidden], .lab-sec[hidden] { display: none; }
+/* 광고 자리: 광고가 없으면 높이 0으로 숨김(hidden). 광고를 붙일 때 hidden 을 뗀다 */
+.lab-ad[hidden], .lab-ad:empty { display: none; }
 
 /* 세팅기 대표 칸 */
 .lab-feature { padding: var(--lab-pad); border: 2px solid var(--lab-ink); border-radius: var(--lab-r); background: var(--lab-panel); }
@@ -134,8 +139,26 @@ html, body { overflow-x: clip; }
 .lab-pages .moves button:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 2px; }
 .lab-pages .moves button:disabled { opacity: 0.35; cursor: not-allowed; }
 
+/* AI 글 검사: 「참고용」 띠, 판단 한 줄, 표시한 문장 */
+.lab-warn { padding: 12px var(--lab-pad); border: 1px solid var(--lab-edge); border-radius: var(--lab-r); background: var(--lab-panel); font-weight: 700; }   /* 알림 줄: 단추와 다른 모양, 꿀색 없음 */
+.lab-warn::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--lab-ink); border-radius: 50%; vertical-align: 0; }
+.lab-level { font-size: 1.25rem; font-weight: 700; }
+.lab-out h3 { margin-top: 8px; }
+.lab-marks { list-style: none; display: grid; gap: 8px; }
+.lab-marks li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--lab-hair); overflow-wrap: anywhere; }
+.lab-marks mark { background: var(--lab-honey-pale); color: var(--lab-ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+.lab-marks span, .lab-marks .more { color: var(--lab-soft); font-size: 0.9375rem; }
+.lab-text[aria-invalid="true"] { border: 2px solid var(--lab-ink); }
+[tabindex="-1"]:focus { outline: none; }
+
+/* 자주 묻는 질문 */
+.lab-faq details { border-bottom: 1px solid var(--lab-hair); }
+.lab-faq summary { min-height: 48px; padding: 12px 0; font-weight: 700; cursor: pointer; }
+.lab-faq summary:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 2px; }
+.lab-faq details p { padding: 0 0 16px; color: var(--lab-soft); }
+
 /* 쓰는 법 */
-.lab-how ol { padding-left: 1.4em; display: grid; gap: 8px; }
+.lab-how ol, .lab-how ul { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-how p { color: var(--lab-soft); }
 
 /* 효과 작은 방법들 */
