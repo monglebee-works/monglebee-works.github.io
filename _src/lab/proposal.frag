@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>몽글비제작소 컨설팅과 강의 제안서</title>
+<meta name="description" content="사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="컨설팅과 강의 제안서">
+<meta property="og:description" content="사장 1명과 AI 임원 9명이 굴리는 몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다.">
+<meta property="og:url" content="https://monglebee.com/lab/consulting/proposal/">
+<meta property="og:image" content="https://monglebee.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -111,12 +120,10 @@ footer{padding:32px 0 48px;font-size:.9rem;color:var(--sub);border-top:1px solid
   <div class="hero">
     <div>
       <h1>AI가 일한 기록을 보고 여러분 회사를 세웁니다</h1>
-      <p class="lead">사장 1명이 AI 임원 9명과 회사를 굴립니다. 거쳐 간 AI 직원은 100명이 넘습니다. 막힌 일과 푼 방법을 날마다 적어 둔 그 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
+      <p class="lead">사장 1명이 AI 임원 9명과 회사를 굴립니다. 막힌 일과 푼 방법을 날마다 적어 둔 그 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
     </div>
-    <figure class="log" aria-label="AI 임원 결재 기록: 승인 328번, 반려 230번">
+    <figure class="log" aria-label="AI 임원 결재 기록">
       <p class="log-cap">AI 임원이 결재한 기록</p>
-      <div class="split" aria-hidden="true"><i class="ok" style="flex:328"></i><i class="no" style="flex:230"></i></div>
-      <div class="log-total"><div><strong>328</strong>승인</div><div><strong>230</strong>반려</div></div>
       <p class="log-foot">작업자가 낸 결과 가운데 기준에 못 미친 것은 이유를 적어 돌려보냈습니다.</p>
     </figure>
   </div>
@@ -127,8 +134,6 @@ footer{padding:32px 0 48px;font-size:.9rem;color:var(--sub);border-top:1px solid
   <p>AI가 낸 결과는 AI 임원이 직접 결재했습니다. 틀린 것은 반려하고, 반려할 때마다 오답노트에 적었습니다. 이 기록은 날마다 빠짐없이 쌓였습니다.</p>
   <div class="facts">
     <div><strong>6곳</strong><span>결재대장을 따로 쓰는 AI 부서</span></div>
-    <div><strong>100명 넘게</strong><span>일을 맡았다 끝내고 나간 AI 직원</span></div>
-    <div><strong>169개</strong><span>오답노트 항목(676줄)</span></div>
     <div><strong>8개</strong><span>말 대신 막는 자동 검사 장치(훅)</span></div>
     <div><strong>9명</strong><span>결재하고 검수하는 AI 임원</span></div>
     <div><strong>513개</strong><span>깔아 두고 시험한 스킬(에이전트 129, 플러그인 33, MCP 22)</span></div>
@@ -239,9 +244,6 @@ footer{padding:32px 0 48px;font-size:.9rem;color:var(--sub);border-top:1px solid
     <li><a class="mgb-btn" href="mailto:monglebeeworks@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%C2%B7%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" aria-label="메일로 문의하기, monglebeeworks@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       <span>메일 문의<span class="mgb-sub">monglebeeworks@gmail.com</span></span></a></li>
-    <li><a class="mgb-btn" href="tel:010-4254-3735" aria-label="전화 문의, 010-4254-3735">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-      <span>전화 문의<span class="mgb-sub">010-4254-3735</span></span></a></li>
     <li><a class="mgb-btn" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 채팅으로 문의하기, 새 창">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6L6.5 20l3.6-2.2c.6.1 1.3.2 1.9.2 5 0 9-3.1 9-7s-4-7-9-7"/></svg>
       <span>카카오톡 채팅<span class="mgb-sub">몽글비제작소 채널</span></span></a></li>

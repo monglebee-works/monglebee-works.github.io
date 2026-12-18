@@ -21,9 +21,6 @@
     <li><a class="mgb-btn" href="mailto:monglebeeworks@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%C2%B7%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" aria-label="메일로 문의하기, monglebeeworks@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       <span>메일 문의<span class="mgb-sub">monglebeeworks@gmail.com</span></span></a></li>
-    <li><a class="mgb-btn" href="tel:010-4254-3735" aria-label="전화 문의, 010-4254-3735">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-      <span>전화 문의<span class="mgb-sub">010-4254-3735</span></span></a></li>
     <li><a class="mgb-btn" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 채팅으로 문의하기, 새 창">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6L6.5 20l3.6-2.2c.6.1 1.3.2 1.9.2 5 0 9-3.1 9-7s-4-7-9-7"/></svg>
       <span>카카오톡 채팅<span class="mgb-sub">몽글비제작소 채널</span></span></a></li>
