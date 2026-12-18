@@ -30,6 +30,8 @@ for (const it of S.ITEMS) {
   }
   assert(it.src.length >= 1, `${it.id}: 출처 없음`);
   assert(/^세팅-[a-z-]+\.md$/.test(S.fileName(it)), S.fileName(it));
+  // 어미가 겹친 글자 틀림(쓸할·할할 등) 없음
+  assert(!/(쓸|할|볼|갈|올|줄|읽을|만들)할|을를|를을|은는|는은|요요/.test(t), `${it.id}: 겹친 어미 ${(t.match(/.{0,8}((쓸|할|볼|갈|올|줄|읽을|만들)할|을를|를을|은는|는은|요요).{0,8}/)||[])[0]}`);
   // sudo 를 돌리라는 글 없음(보여 주고 묻기만)
   assert(!/sudo [a-z]/.test(t), `${it.id}: sudo 명령`);
 }
