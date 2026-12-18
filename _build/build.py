@@ -480,7 +480,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d))
+    s = s.replace("<!--#shorts-nav-->", lab.home_strip(lang) + playground.shorts_nav(d))
     s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)

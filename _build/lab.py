@@ -74,6 +74,15 @@ def tail(p, by):
     return SHARE.format(rows=rows)
 
 
+def home_strip(lang):
+    """홈 맨 위(쇼츠 바로가기 칸 앞)에 랩으로 가는 한 줄. 미리보기의 한국어 홈에서만, 쇼츠 칸과 같은 모양."""
+    if not (on() and lang == "ko"):
+        return ""
+    return ('<section class="playground on-night shorts-nav lab-strip" style="padding-block: var(--s6) 0" aria-labelledby="lab-t"><div class="container"><div class="pg-fidget">'
+            '<h2 id="lab-t">몽글비 AI 랩</h2><ul class="three"><li><a href="/lab/" style="--c: var(--honey)"><span class="fd-icon">'
+            '<img class="px" src="/img/px/jellybee-honey.svg" width="16" height="16" alt=""></span><span class="fd-name">쓸모 있는 AI 도구 열기</span></a></li></ul></div></div></section>\n')
+
+
 def build(frame, lang_menu, ko):
     """frame/lang_menu 는 build.py 의 것(머리글·바닥글·언어 칸을 같은 틀로). 구글 태그(gtm)는 일부러 넣지 않는다."""
     PAGES.clear()
