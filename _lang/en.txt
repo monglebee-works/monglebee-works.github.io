@@ -5395,10 +5395,13 @@ Read the preview
 AI Prompt Collection | Monglebee Works
 
 ## prompts.002
-Full prompts from AI tools Monglebee Works showed in Shorts and tried ourselves. Copy and use them right away.
+Full prompts from AI tools Monglebee Works showed in Shorts and tried ourselves. Copy and use them right away. The prompts are written in Korean.
 
 ## prompts.003
 AI Prompt Collection
+
+## prompts.tag
+Naver Blog (Korean) · new tab
 
 ## prompts.p1
 Chrome Gemini skill prompt
