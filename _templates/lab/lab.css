@@ -122,7 +122,8 @@ html, body { overflow-x: clip; }
 .lab-table td:last-child { font-weight: 700; }
 .lab-table .over { box-shadow: inset 3px 0 0 var(--lab-ink); }
 .lab-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.lab-grid2 > .lab-sec { align-content: start; }   /* 한 칸에만 안내가 떠도 두 칸 윗줄이 맞게 */
+.lab-grid2 > .lab-sec, .lab-grid2 > .lab-q { align-content: start; }   /* 한 칸에만 안내가 떠도 두 칸 윗줄이 맞게 */
+h2[tabindex="-1"] { scroll-margin-top: 128px; }   /* 결과·부탁 칸으로 옮겨 갈 때 위 고정 머리에 제목이 가리지 않게 */
 .lab-preview[hidden] { display: none; }
 .lab-check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .lab-check input { width: 22px; height: 22px; accent-color: var(--lab-ink); }

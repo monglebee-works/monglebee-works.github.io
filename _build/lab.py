@@ -21,7 +21,8 @@ LOOK = "a"      # 시안 고르기: "a" 또는 "b"
 CHECK_LINE = "검사는 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요."
 LOCAL_ONLY = {"": True, "setting": True, "count": True, "resize": True, "pdf": True,
               "ai-check": CHECK_LINE, "spell": CHECK_LINE, "summary": "요약은 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요.",
-              "rewrite": "바꾸기는 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요."}   # 붙여 넣는 순간 다른 사이트로 간다는 안내와 부딪히지 않게
+              "rewrite": "바꾸기는 이 기기 안에서 하고, 쓴 글은 우리 쪽으로 오지 않아요.",
+              "translate": "부탁 문장은 이 기기 안에서 만들고, 쓴 글은 우리 쪽으로 오지 않아요."}   # 붙여 넣는 순간 다른 사이트로 간다는 안내와 부딪히지 않게
 LOCAL_LINE = "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요."
 
 

@@ -1,0 +1,76 @@
+<header class="lab-head">
+<h1>번역</h1>
+<p class="lab-lead">한국어와 영어·일본어·베트남어·중국어 사이를 옮겨요. 크롬의 번역 기능이 있으면 이 기기 안에서 바로 번역하고, 없으면 챗GPT·클로드·제미나이에 붙여 넣을 번역 부탁 문장을 만들어 드려요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">번역할 글</h2>
+<label class="lab-label" for="txt">글 넣기(1만 자까지)</label>
+<textarea class="lab-text" id="txt" aria-describedby="inErr found" placeholder="여기에 번역할 글을 붙여 넣어요."></textarea>
+<p class="lab-err" id="inErr" role="alert"></p>
+<div class="lab-grid2">
+<div class="lab-q">
+<label class="lab-label" for="from">원문 언어</label>
+<select class="lab-input" id="from">
+<option value="auto" selected>넣은 글로 알아내기</option>
+<option value="ko">한국어</option>
+<option value="en">영어</option>
+<option value="ja">일본어</option>
+<option value="vi">베트남어</option>
+<option value="zh">중국어(간체)</option>
+</select>
+<p class="lab-note" id="found" role="status"></p>
+</div>
+<div class="lab-q">
+<label class="lab-label" for="to">옮길 언어</label>
+<select class="lab-input" id="to">
+<option value="ko">한국어</option>
+<option value="en" selected>영어</option>
+<option value="ja">일본어</option>
+<option value="vi">베트남어</option>
+<option value="zh">중국어(간체)</option>
+</select>
+</div>
+</div>
+<fieldset class="lab-q">
+<legend>말투 고르기</legend>
+<div class="lab-pick">
+<label><input type="radio" name="tone" value="polite" checked><span>존댓말·정중하게</span></label>
+<label><input type="radio" name="tone" value="casual"><span>반말·편하게</span></label>
+</div>
+</fieldset>
+<div id="chrome" hidden>
+<p class="lab-note" id="chromeNote"></p>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="runBtn">번역 부탁 문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">글 지우기</button>
+</div>
+</section>
+
+<section class="lab-sec" id="out" aria-labelledby="out-h" hidden>
+<h2 id="out-h" tabindex="-1">결과</h2>
+<p class="lab-warn">참고용이에요. 중요한 글은 사람이 다시 확인해 주세요.</p>
+<div class="lab-out">
+<p class="lab-note" id="sum"></p>
+<p class="lab-say" role="status" id="say"></p>
+<p class="lab-picked" id="result"></p>
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="copyBtn" hidden>번역 복사</button></div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<section class="lab-sec" id="ask" aria-labelledby="ask-h">
+<h2 id="ask-h" tabindex="-1">챗GPT·클로드·제미나이에 부탁하기</h2>
+<p class="lab-note">아래 문장을 복사해 챗GPT나 클로드, 제미나이에 붙여 넣으면 번역해 줘요. 고른 언어·말투와 「고유 이름은 그대로」가 문장에 들어가 있어요. 붙여 넣는 순간 글이 그 사이트로 가니, 보내도 괜찮은 글인지 먼저 생각해 주세요.</p>
+<pre class="lab-paste" id="askText"></pre>
+<div class="lab-row">
+<button type="button" class="lab-btn lab-quiet" data-ask="copy">문장 복사</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://chatgpt.com/">복사하고 챗GPT 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://claude.ai/new">복사하고 클로드 열기</button>
+<button type="button" class="lab-btn lab-quiet" data-ask="https://gemini.google.com/app">복사하고 제미나이 열기</button>
+</div>
+<p class="lab-say" role="status" id="askSay"></p>
+</section>
+
+<!--#lab-share-->
