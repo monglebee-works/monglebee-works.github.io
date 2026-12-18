@@ -58,18 +58,7 @@ const kept = alpha => { let n = 0; for (const v of alpha) if (v > 127) n++; retu
 const api = { checkFile, plan, toInput, toAlpha, paint, kept, BACK, SIZE, LONG, SHORT };
 if (typeof module !== 'undefined') { module.exports = api; return; }
 
-const { $, save } = window.lab;
-const back = () => (document.querySelector('input[name="back"]:checked') || {}).value || 'none';
-let seq = 0, src = null, mask = null, name = 'photo', out = null, session = null, loading = null;
-
-// 결과를 모두 지운다(틀린 파일·새 사진·지우기). 앞 결과가 남지 않게 미리보기·내려받기·안내를 다 비운다.
-function clearOut(msg) {
-  seq++; src = null; mask = null; out = null; window.lab.line = '';   // 결과가 없으면 공유 문구도 비운다
-  for (const id of ['#before', '#after']) { const p = $(id); if (p.src) URL.revokeObjectURL(p.src); p.removeAttribute('src'); p.alt = ''; }
-  $('#cmp').hidden = true; $('#saveBtn').disabled = true; $('#outDone').textContent = ''; $('#note').textContent = '';
-  $('#outSay').textContent = msg; document.querySelectorAll('input[name="back"]').forEach(x => { x.disabled = true; });
-}
-
+let session = null, loading = null;
 // 실행기와 모델은 처음 한 번만 받는다. 받는 동안 몇 %인지 알린다.
 function load(say) {
   if (session) return Promise.resolve(session);
@@ -80,7 +69,7 @@ function load(say) {
     const r = await fetch(MODEL); if (!r.ok) throw new Error('model');
     const total = Number(r.headers.get('content-length')) || MODEL_MB * 1048576, parts = []; let got = 0;
     const rd = r.body.getReader();
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; say(`배경 지우기 모델을 받는 중이에요 ${Math.min(99, Math.round(got / total * 100))}%`); }
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; say(`배경을 가르는 모델을 받는 중이에요 ${Math.min(99, Math.round(got / total * 100))}%`); }
     const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
     say('모델을 준비하는 중이에요.');
     session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
@@ -88,6 +77,49 @@ function load(say) {
   })();
   loading.catch(() => { loading = null; });
   return loading;
+}
+
+// 연 사진(ImageBitmap)을 가른다: 원본(줄인 크기) RGBA, 같은 크기 알파, 남은 몫. 늦어진 작업이면(alive() 가 거짓) null.
+// 배경 지우기와 배경 바꾸기가 같이 쓴다. 캔버스가 메모리 한도에 걸리면 던지고, 부르는 쪽이 결과를 비운다.
+async function cut(img, pl, say, alive) {
+  const c = document.createElement('canvas'); c.width = pl.w; c.height = pl.h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, pl.w, pl.h);
+  const rgba = g.getImageData(0, 0, pl.w, pl.h).data;
+  const s = document.createElement('canvas'); s.width = s.height = SIZE;
+  const sg = s.getContext('2d', { willReadFrequently: true }); sg.drawImage(img, 0, 0, SIZE, SIZE);
+  const small = sg.getImageData(0, 0, SIZE, SIZE).data;
+  img.close && img.close();
+  const ses = await load(say);
+  if (!alive()) return null;
+  say('배경을 가르는 중이에요.');
+  const res = await ses.run({ [ses.inputNames[0]]: new ort.Tensor('float32', toInput(small), [1, 3, SIZE, SIZE]) });
+  if (!alive()) return null;
+  const m = toAlpha(res[ses.outputNames[0]].data);
+  // SIZE×SIZE 알파를 원본 크기로 늘린다(브라우저가 부드럽게 늘림)
+  const mc = document.createElement('canvas'); mc.width = mc.height = SIZE;
+  const md = new ImageData(SIZE, SIZE); for (let i = 0; i < m.length; i++) { md.data[i * 4] = md.data[i * 4 + 1] = md.data[i * 4 + 2] = m[i]; md.data[i * 4 + 3] = 255; }
+  mc.getContext('2d').putImageData(md, 0, 0);
+  const bc = document.createElement('canvas'); bc.width = pl.w; bc.height = pl.h;
+  const bg2 = bc.getContext('2d', { willReadFrequently: true }); bg2.imageSmoothingQuality = 'high'; bg2.drawImage(mc, 0, 0, pl.w, pl.h);
+  const big = bg2.getImageData(0, 0, pl.w, pl.h).data, alpha = new Uint8ClampedArray(pl.w * pl.h);
+  for (let i = 0; i < alpha.length; i++) alpha[i] = big[i * 4];
+  return { w: pl.w, h: pl.h, rgba, alpha, k: kept(m) };
+}
+// 남은 몫이 너무 적거나 많을 때 알려 줄 말
+const keptNote = k => k < 0.02 ? '남은 부분이 거의 없어요. 사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에서 잘 돼요.' : k > 0.95 ? '배경을 거의 찾지 못했어요. 사람이나 물건과 배경이 뚜렷이 나뉜 사진에서 잘 돼요.' : '';
+self.labBg = { checkFile, plan, paint, load, cut, keptNote, MODEL_MB, RUNTIME_MB };
+if (!document.getElementById('afterBox')) return;   // 배경 지우기 쪽이 아니면 가르기만 내주고 끝
+
+const { $, save } = window.lab;
+const back = () => (document.querySelector('input[name="back"]:checked') || {}).value || 'none';
+let seq = 0, src = null, mask = null, name = 'photo', out = null;
+
+// 결과를 모두 지운다(틀린 파일·새 사진·지우기). 앞 결과가 남지 않게 미리보기·내려받기·안내를 다 비운다.
+function clearOut(msg) {
+  seq++; src = null; mask = null; out = null; window.lab.line = '';   // 결과가 없으면 공유 문구도 비운다
+  for (const id of ['#before', '#after']) { const p = $(id); if (p.src) URL.revokeObjectURL(p.src); p.removeAttribute('src'); p.alt = ''; }
+  $('#cmp').hidden = true; $('#saveBtn').disabled = true; $('#outDone').textContent = ''; $('#note').textContent = '';
+  $('#outSay').textContent = msg; document.querySelectorAll('input[name="back"]').forEach(x => { x.disabled = true; });
 }
 
 function draw() {
@@ -120,32 +152,11 @@ async function run(f) {
   $('#fileSay').textContent = `${f.name}: ${fmt(img.width)} × ${fmt(img.height)}`;
   const say = t => { if (mine === seq) $('#outSay').textContent = t; };
   try {
-    // 원본(줄인 크기)과 모델용 SIZE×SIZE 두 벌. 캔버스가 메모리 한도에 걸려도 아래 catch 가 결과를 비운다
-    const c = document.createElement('canvas'); c.width = pl.w; c.height = pl.h;
-    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, pl.w, pl.h);
-    const rgba = g.getImageData(0, 0, pl.w, pl.h).data;
-    const s = document.createElement('canvas'); s.width = s.height = SIZE;
-    const sg = s.getContext('2d', { willReadFrequently: true }); sg.drawImage(img, 0, 0, SIZE, SIZE);
-    const small = sg.getImageData(0, 0, SIZE, SIZE).data;
-    img.close && img.close();
     const p0 = $('#before'); p0.src = URL.createObjectURL(f); p0.alt = '고른 사진(원본)';   // 원본 그대로: 투명 PNG 도 검게 바뀌지 않게
-    const ses = await load(say);
-    if (mine !== seq) return;
-    say('배경을 지우는 중이에요.');
-    const res = await ses.run({ [ses.inputNames[0]]: new ort.Tensor('float32', toInput(small), [1, 3, SIZE, SIZE]) });
-    if (mine !== seq) return;
-    const m = toAlpha(res[ses.outputNames[0]].data);
-    // SIZE×SIZE 알파를 원본 크기로 늘린다(브라우저가 부드럽게 늘림)
-    const mc = document.createElement('canvas'); mc.width = mc.height = SIZE;
-    const md = new ImageData(SIZE, SIZE); for (let i = 0; i < m.length; i++) { md.data[i * 4] = md.data[i * 4 + 1] = md.data[i * 4 + 2] = m[i]; md.data[i * 4 + 3] = 255; }
-    mc.getContext('2d').putImageData(md, 0, 0);
-    const bc = document.createElement('canvas'); bc.width = pl.w; bc.height = pl.h;
-    const bg2 = bc.getContext('2d', { willReadFrequently: true }); bg2.imageSmoothingQuality = 'high'; bg2.drawImage(mc, 0, 0, pl.w, pl.h);
-    const big = bg2.getImageData(0, 0, pl.w, pl.h).data, alpha = new Uint8ClampedArray(pl.w * pl.h);
-    for (let i = 0; i < alpha.length; i++) alpha[i] = big[i * 4];
-    src = { w: pl.w, h: pl.h, rgba }; mask = alpha;
-    const k = kept(m);
-    $('#note').textContent = [pl.note, k < 0.02 ? '남은 부분이 거의 없어요. 사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에서 잘 돼요.' : k > 0.95 ? '배경을 거의 찾지 못했어요. 사람이나 물건과 배경이 뚜렷이 나뉜 사진에서 잘 돼요.' : ''].filter(Boolean).join(' ');
+    const r = await cut(img, pl, say, () => mine === seq);
+    if (!r) return;
+    src = { w: r.w, h: r.h, rgba: r.rgba }; mask = r.alpha;
+    $('#note').textContent = [pl.note, keptNote(r.k)].filter(Boolean).join(' ');
     $('#outSay').textContent = `${fmt(pl.w)} × ${fmt(pl.h)} 사진의 배경을 지웠어요.`;
     $('#cmp').hidden = false; document.querySelectorAll('input[name="back"]').forEach(x => { x.disabled = false; });
     window.lab.line = '몽글비 AI 랩 배경 지우기로 사진 배경을 기기 안에서 지워 봤어요.';   // 사진은 담지 않는다
