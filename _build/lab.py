@@ -2,7 +2,7 @@
 - 만들지 않을 때는 /lab/ 폴더를 통째로 지운다(지난 결과가 남아 공개되지 않게).
 - 랩 첫 화면 「세팅기」 칸 모양 시안: LOOK = "a"(목록 줄, 기본) 또는 "b"(꿀색 큰 칸). 고르는 곳은 여기 한 줄, 모양은 lab.css 의 [data-look="b"].
 - 원본: _templates/lab/pages.json(쪽 목록·제목·설명) + _templates/lab/<이름>.html(본문) + lab.css·*.js(그대로 복사).
-- 모든 처리는 쓰는 사람 기기 안에서 한다. 그래서 바깥 요청이 생기는 구글 태그·바깥 글꼴을 넣지 않는다:
+- 모든 처리는 쓰는 사람 기기 안에서 한다. 그래서 우리 쪽에서는 구글 태그·바깥 글꼴을 넣지 않는다(공개 주소에는 클라우드플레어 방문 통계 꼬리표가 따로 붙는다):
   사이트 모양(assets/site.css)은 @import(바깥 글꼴) 줄만 뺀 lab/site-local.css 로 복사해 쓴다. 카카오 공유는 누를 때만 SDK 를 받는다.
 - 한국어만."""
 import html, json, os, pathlib, re, shutil
@@ -107,8 +107,8 @@ def build(frame, lang_menu, ko):
         s = HEAD.format(look=LOOK, site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
                         desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip())
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        # 랩에는 광고·방문 통계를 붙이지 않는다: 바닥글의 광고 줄을 빼고 통계 문장을 바꾼다
-        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "이 쪽에는 방문 통계도 광고도 붙이지 않아요.")
+        # 랩에는 광고를 붙이지 않는다: 바닥글의 광고 줄을 빼고 통계 문장을 바꾼다(공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」은 쓰지 않는다)
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요. 광고는 붙이지 않아요.")
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
