@@ -3934,6 +3934,9 @@ https://support.apple.com/ko-kr/117759
 ## briefing.menu
 <a href="/briefing/" data-sec="briefing">몽글브리핑</a>
 
+## tech.menu
+<a href="/tech/" data-sec="tech">기술 동향</a>
+
 ## briefing.h1
 몽글브리핑
 

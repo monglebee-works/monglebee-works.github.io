@@ -1,0 +1,25 @@
+/* Hallmark · custom (몽글비 디자인-약속서) · 기술 동향 목록·글 쪽. 바탕 #F6F6F3, 강조 #FFC93C 하나. 목록 줄은 1px 선으로 나눔, 그림자·남색 판 없음. 이 쪽 전용 이름(--tc-). */
+:root { --tc-bg: #F6F6F3; --tc-surface: #FFFFFF; --tc-ink: #1E1E22; --tc-soft: #55555D; --tc-hair: #DCDBD5; --tc-accent: #FFC93C;
+  --tc-title: "Galmuri11", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif; --tc-body: "Gowun Dodum", "Apple SD Gothic Neo", system-ui, sans-serif; --tc-gutter: 16px; }
+body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-body); }
+.tc-wrap { width: 100%; max-width: calc(720px + 2 * var(--tc-gutter)); margin-inline: auto; padding: 48px var(--tc-gutter) 64px; font-size: 16px; line-height: 1.75; }
+.tc-wrap h1, .tc-wrap h2 { font-family: var(--tc-title); font-weight: 400; overflow-wrap: break-word; text-wrap: balance; }
+.tc-wrap h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; }
+.tc-wrap h2 { font-size: 20px; line-height: 1.4; margin: 40px 0 8px; padding-top: 20px; border-top: 1px solid var(--tc-hair); }
+.tc-wrap p, .tc-wrap ul { margin: 0 0 16px; }
+.tc-wrap time { display: block; font-size: 14px; line-height: 1.5; color: var(--tc-soft); }
+.tc-wrap a:focus-visible { outline: 3px solid var(--tc-ink); outline-offset: 2px; }
+.tc-head p { margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: var(--tc-soft); }
+.tc-tag { display: inline-block; margin-top: 4px; padding: 0 10px; border: 1px solid var(--tc-hair); border-radius: 10px; background: var(--tc-surface); font-size: 14px; font-weight: 400; line-height: 1.6; }
+.tc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tc-hair); }
+.tc-list li { border-bottom: 1px solid var(--tc-hair); }
+.tc-row { display: grid; gap: 6px; justify-items: start; padding: 24px 0; color: inherit; text-decoration: none; }
+.tc-row strong { font-family: var(--tc-title); font-weight: 400; font-size: 20px; line-height: 1.4; overflow-wrap: break-word; }
+.tc-row span { color: var(--tc-soft); }
+.tc-row:hover strong { text-decoration: underline; text-decoration-color: var(--tc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.tc-row:focus-visible { outline: 3px solid var(--tc-ink); outline-offset: 2px; }
+.tc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--tc-accent); color: var(--tc-ink); border-radius: 10px; font-family: var(--tc-title); font-size: 14px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
+.tc-go:hover { background: #F3B61C; }
+.tc-nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--tc-hair); }
+.tc-nav a { color: var(--tc-soft); }
+@media (min-width: 600px) { :root { --tc-gutter: 28px; } .tc-wrap { padding-top: 64px; padding-bottom: 96px; } .tc-wrap h1 { font-size: 40px; } }

@@ -19,6 +19,7 @@ from siteurl import HOST, SITE, put  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
+import tech  # noqa: E402
 import lab  # noqa: E402
 import friend_banner  # noqa: E402
 import shop as shopdata  # noqa: E402
@@ -573,7 +574,7 @@ def sitemap(pages, all_langs):
         alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for rel in briefing.PAGES + lab.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
+    for rel in briefing.PAGES + tech.PAGES + lab.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -604,6 +605,7 @@ if __name__ == "__main__":
     print(f"한국어만 쪽 {ko_only(ko, all_langs, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
+    print(f"AI·IT 기술 동향 {tech.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"AI 랩 {lab.build(frame, lang_menu, ko)}쪽 만듦(미리보기일 때만, 한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     toys_data_js(ko, en)
