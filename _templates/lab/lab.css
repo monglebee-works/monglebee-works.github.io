@@ -306,7 +306,7 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 #colorBox[hidden], #gradBox[hidden], #photoBox[hidden] { display: none; }
 #photoBox { display: grid; gap: 8px; }
 /* 미리보기는 사이트 머리 줄 밑에 붙어 있어 바탕·크기를 고르는 동안 결과가 늘 보인다. 휴대폰에선 색 견본을 두 줄로 촘촘히 */
-.lab-swstick { position: sticky; top: var(--sw-top, 0px); z-index: 1; margin: 0 -8px; padding: 8px; background: var(--lab-panel); border-bottom: 1px solid var(--lab-hair); }
+.lab-swstick { position: sticky; top: var(--sw-top, 0px); z-index: 1; padding: 8px 0; background: var(--lab-panel); border-bottom: 1px solid var(--lab-hair); }
 .lab-swstick .lab-swview { max-height: 44vh; }
 @media (max-width: 480px) {
   .lab-swstick .lab-swview { max-height: 34vh; }
