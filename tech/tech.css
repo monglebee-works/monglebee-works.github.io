@@ -38,3 +38,4 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-series figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--tc-soft); }
 .tc-series blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--tc-accent); color: var(--tc-soft); } .tc-series blockquote p { margin: 0; }
 .tc-series ol, .tc-series ul { padding-left: 24px; } .tc-series li { margin-bottom: 8px; }
+.tc-series pre code { padding: 0; background: none; }
