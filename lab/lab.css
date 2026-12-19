@@ -1,4 +1,4 @@
-/* Hallmark · custom (app screen, 사이트 틀 위) · shape: app screen · idea: "작업대 위 공구 서랍: 회색 판 위에 칸마다 도구 하나, 꿀색은 지금 누를 단추에만" · signature: AI 원클릭 세팅의 「우리 시험」 숫자 칸과 붙여 넣을 글 상자 · palette: #F6F6F3 바탕 + 짙은 회색 글자 + 꿀색 #FFC93C 하나(사이트 :root 값 그대로) · type: 시스템 고딕 하나(바깥 글꼴 요청 없음) · nav: 사이트 머리줄 그대로 · footer: 사이트 바닥글 그대로 · v2.0.0 */
+/* Hallmark · custom (app screen, 사이트 틀 위) · shape: app screen · idea: "작업대 위 공구 서랍: 회색 판 위에 칸마다 도구 하나, 꿀색은 지금 누를 단추에만" · signature: AI 에이전트 원클릭 세팅기의 「우리 시험」 숫자 칸과 붙여 넣을 글 상자 · palette: #F6F6F3 바탕 + 짙은 회색 글자 + 꿀색 #FFC93C 하나(사이트 :root 값 그대로) · type: 시스템 고딕 하나(바깥 글꼴 요청 없음) · nav: 사이트 머리줄 그대로 · footer: 사이트 바닥글 그대로 · v2.0.0 */
 /* critique: 도구 쪽은 읽는 쪽이 아니라 손 쓰는 쪽이라, 큰 그림·카드 대신 입력 칸·결과·단추가 한 줄기로 내려온다. 꿀색은 쪽마다 주 단추 하나에만. */
 /* waive F7: 입력 칸·고르기 단추·목록 줄이 같은 칸 모양인 것은 모두 「손으로 고르는 칸」 한 역할이라서 */
 /* 색·글꼴·간격은 아래 :root 한 곳. 사이트 값(--bg·--ink·--accent …)은 /lab/site-local.css(= assets/site.css 에서 바깥 글꼴 줄만 뺀 것)에서 온다. */
@@ -19,7 +19,7 @@
   --lab-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --lab-max: 720px;
   --lab-r: 8px;
-  --lab-pad: 16px;                  /* 칸 안쪽 여백은 이 한 값(AI 원클릭 세팅 칸·결과 칸·사진 고르기·숫자 칸·붙여 넣을 글) */
+  --lab-pad: 16px;                  /* 칸 안쪽 여백은 이 한 값(AI 에이전트 원클릭 세팅기 칸·결과 칸·사진 고르기·숫자 칸·붙여 넣을 글) */
   --lab-dur: 120ms;
 }
 
@@ -87,7 +87,7 @@ html, body { overflow-x: clip; }
 /* 광고 자리: 광고가 없으면 높이 0으로 숨김(hidden). 광고를 붙일 때 hidden 을 뗀다 */
 .lab-ad[hidden], .lab-ad:empty { display: none; }
 
-/* AI 원클릭 세팅 대표 칸 */
+/* AI 에이전트 원클릭 세팅기 대표 칸 */
 .lab-feature { padding: var(--lab-pad); border: 2px solid var(--lab-ink); border-radius: var(--lab-r); background: var(--lab-panel); }
 .lab-proof { display: grid; gap: 4px; padding: var(--lab-pad); border: 1px solid var(--lab-hair); border-radius: var(--lab-r); background: var(--lab-bg); }
 .lab-proof strong { font-size: 1.0625rem; line-height: 1.45; }
@@ -283,7 +283,7 @@ ol.lab-picked { padding-left: 1.4em; display: grid; gap: 8px; }
 .lab-bar[hidden] { display: none; }
 @media (max-width: 480px) { .lab-upcmp { grid-template-columns: 1fr; } .lab-upview { height: 240px; } }
 
-/* AI 원클릭 세팅: 다섯 단계(접어 둔 안내), 고르기 묶음, 붙여 넣는 곳 줄, 긴 글을 읽는 동안 화면 아래에 붙는 단추 줄 */
+/* AI 에이전트 원클릭 세팅기: 다섯 단계(접어 둔 안내), 고르기 묶음, 붙여 넣는 곳 줄, 긴 글을 읽는 동안 화면 아래에 붙는 단추 줄 */
 .lab-bone { padding: 12px var(--lab-pad); border: 1px solid var(--lab-hair); border-radius: var(--lab-r); background: var(--lab-panel); }
 .lab-bone summary { padding: 12px 0; font-weight: 700; cursor: pointer; }   /* 기본 펼침 표시(삼각형)를 살리려고 display 는 건드리지 않음 */
 .lab-bone summary:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 2px; }
