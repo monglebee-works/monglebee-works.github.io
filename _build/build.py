@@ -80,8 +80,8 @@ def crumbs(spec, d):
         return ""
     items = [f'<li><a href="/">{d["_ui.home"]}</a></li>']
     for bit in [b.strip() for b in spec.split(",") if b.strip()]:
-        label, _, href = bit.partition("=")
-        label = html.escape(label.strip())
+        label, href = (re.fullmatch(r"(.*)=(/\S*)", bit) or re.fullmatch(r"(.*)()", bit)).groups()   # 주소는 끝의 「=/…」만, 제목 속 = 는 글자로 둔다
+        label = html.escape(html.unescape(label.strip()))   # 만드는 쪽이 이미 escape 한 값이라 한 번 풀어야 두 번 바뀌지 않음
         items.append(f'<li><a href="{href.strip()}">{label}</a></li>' if href else f'<li aria-current="page">{label}</li>')
     return f'\n<nav class="crumbs" aria-label="{d["_ui.crumbs"]}"><div class="container"><ol>{"".join(items)}</ol></div></nav>'
 

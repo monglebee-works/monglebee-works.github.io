@@ -20,4 +20,7 @@ try: page("f.md", base.replace("갈래: IT", "갈래: IT\n그림: 없는파일.p
 except AssertionError: pass
 h = tech.md("## 가\n\n문단 `a<b` **굵게**\n\n1. 첫째\n   ```python\n   x = 1\n   ```\n2. 둘째\n\n| 갈 | 래 |\n|---|---|\n| `1` | 2 |\n")
 assert "<h2>가</h2>" in h and "<code>a&lt;b</code>" in h and "<ol><li>첫째 <pre><code>x = 1</code></pre></li><li>둘째</li></ol>" in h and 'class="tc-scroll"' in h and "<td><code>1</code></td>" in h, h
+import build
+c = build.crumbs("기술=/tech/, '1'='1' & <b>", {"_ui.home": "홈", "_ui.crumbs": "길"})   # 제목 속 따옴표·=·& 가 한 번만 바뀌고 주소로 안 갈린다
+assert "<li aria-current=\"page\">&#x27;1&#x27;=&#x27;1&#x27; &amp; &lt;b&gt;</li>" in c and 'href="/tech/">기술<' in c and "&amp;#" not in c, c
 print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3, 그림 선택 칸, 연재 마크다운(소제목·목록 속 코드·표)")
