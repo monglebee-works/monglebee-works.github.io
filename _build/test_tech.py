@@ -12,4 +12,10 @@ for bad in [base.replace("갈래: IT", "갈래: 기타"), base.replace("원문: 
     try: page("c.md", bad)
     except AssertionError: continue
     raise SystemExit("틀린 글을 막지 못함")
-print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3")
+assert "tc-hero" not in page("d.md", base)
+(ROOT_IMG := pathlib.Path(tech.ROOT) / "tech" / "img").mkdir(exist_ok=True); (ROOT_IMG / "_t.png").write_bytes(b"x")
+try: assert 'src="/tech/img/_t.png"' in page("e.md", base.replace("갈래: IT", "갈래: IT\n그림: _t.png"))
+finally: (ROOT_IMG / "_t.png").unlink()
+try: page("f.md", base.replace("갈래: IT", "갈래: IT\n그림: 없는파일.png")); raise SystemExit("없는 그림을 막지 못함")
+except AssertionError: pass
+print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3, 그림 선택 칸")

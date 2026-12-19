@@ -18,6 +18,7 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-row span { color: var(--tc-soft); }
 .tc-row:hover strong { text-decoration: underline; text-decoration-color: var(--tc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .tc-row:focus-visible { outline: 3px solid var(--tc-ink); outline-offset: 2px; }
+.tc-hero { display: block; width: 100%; height: auto; margin: 0 0 24px; border-radius: 10px; }
 .tc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--tc-accent); color: var(--tc-ink); border-radius: 10px; font-family: var(--tc-title); font-size: 14px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
 .tc-go:hover { background: #F3B61C; }
 .tc-nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--tc-hair); }
