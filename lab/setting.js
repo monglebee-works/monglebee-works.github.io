@@ -4,7 +4,7 @@
 // 핵심 함수는 node 에서도 돈다(_build/test_lab_setting.js).
 (() => {
   const GROUPS = { install: '도구 설치', job: '하려는 일별 세팅', basic: '기본기' };
-  const AGENTS = '클로드 코드, 코덱스, 안티그래비티 같은 에이전트';
+  const WHERE = '클로드 코드·코덱스 채팅창';   // 글 위의 쓰는 법과 같은 말
 
   // 하려는 일별 세팅이 함께 쓰는 줄: 규칙 파일 고르기
   const RULE_FILE = '규칙 파일: 클로드 코드면 작업 폴더에 CLAUDE.md, 코덱스나 그 밖의 에이전트면 AGENTS.md를 만들어요. 내용은 제 답을 넣어 30줄 안팎으로 짧게 쓰고, 쓰기 전에 전체를 보여 주세요.';
@@ -13,8 +13,8 @@
   const ITEMS = [
     {
       id: 'claude-code', group: 'install', name: '클로드 코드 설치하기',
-      where: '클로드 앱·웹(claude.ai)이나 챗GPT 같은 대화창. 이미 다른 에이전트를 쓰고 있으면 거기에 붙여 넣어도 돼요',
-      goal: '제 컴퓨터에 클로드 코드를 깔고, 로그인하고, 작업 폴더에서 처음 켜 보는 데까지 함께 가 주세요.',
+      where: WHERE,
+      goal: '클로드 코드를 깔고 로그인해 처음 켜 보기',
       ask: ['하려는 일: 클로드 코드로 무엇을 하고 싶은지(글쓰기, 앱 만들기, 문서 정리 등)', '요금제: 클로드 유료 구독(Pro, Max 등)이나 Claude Console 계정이 있는지(있다/없다/모름만 물어 주세요)'],
       plan: [
         '터미널 여는 법부터 알려 주세요. 맥은 ⌘+스페이스를 누르고 「터미널」, 윈도우는 시작 단추를 누르고 「PowerShell」을 찾아 열어요.',
@@ -46,8 +46,8 @@
     },
     {
       id: 'codex', group: 'install', name: '코덱스(Codex) 설치하기',
-      where: `클로드 코드 같은 에이전트, 또는 클로드·챗GPT 대화창`,
-      goal: '제 컴퓨터에 오픈AI의 코덱스(터미널에서 쓰는 코딩 에이전트)를 깔고, 로그인하고, 작업 폴더에서 처음 켜 보는 데까지 함께 가 주세요.',
+      where: WHERE,
+      goal: '코덱스를 깔고 로그인해 처음 켜 보기',
       ask: ['하려는 일: 코덱스로 무엇을 하고 싶은지', '요금제: 챗GPT 유료 요금제(Plus, Pro, Business, Edu, Enterprise)가 있는지(있다/없다/모름만 물어 주세요)'],
       plan: [
         '이미 깔려 있는지 확인: codex --version (번호가 나오면 설치는 건너뛰어요)',
@@ -73,8 +73,8 @@
     },
     {
       id: 'orca', group: 'install', name: '오르카(Orca) 설치하기',
-      where: '클로드 코드 같은 에이전트',
-      goal: '여러 AI 에이전트(클로드 코드, 코덱스 등)를 한 화면에서 나란히 돌리는 데스크톱 앱 오르카(Orca)를 깔고, 제 작업 폴더를 넣어 에이전트 하나를 켜 보는 데까지 함께 가 주세요.',
+      where: WHERE,
+      goal: '오르카를 깔고 에이전트 하나 켜 보기',
       ask: ['하려는 일: 오르카로 무엇을 하고 싶은지(에이전트 여럿을 나란히 돌리기, 한 에이전트를 편하게 쓰기 등)', '이미 깔린 에이전트: 클로드 코드나 코덱스가 있는지(확인해도 되는지 묻고 claude --version, codex --version 으로 확인)', '깃(git): 깔려 있는지(확인해도 되는지 묻고 git --version 으로 확인)'],
       plan: [
         '오르카는 에이전트를 대신하지 않아요. 클로드 코드나 코덱스 같은 에이전트가 따로 있어야 하고, 각 에이전트의 요금제를 그대로 써요. 에이전트가 하나도 없으면 먼저 그 설치부터 하자고 말해 주세요.',
@@ -100,8 +100,8 @@
     },
     {
       id: 'youtube', group: 'job', name: '유튜브 영상 만들기 세팅',
-      where: AGENTS,
-      goal: '유튜브 영상 아이디어부터 대본, 자막, 썸네일 문구, 올린 기록까지 한 폴더에서 이어지게 세팅해 주세요.',
+      where: WHERE,
+      goal: '유튜브 아이디어·대본·자막·기록을 한 폴더에서 잇기',
       ask: ['하려는 일: 어떤 영상인지(쇼츠/긴 영상, 주제, 보는 사람, 얼굴이 나오는지)', '편집: 쓰는 편집 프로그램(캡컷, 프리미어 등, 없어도 돼요)과 영상 파일을 직접 자르거나 자막을 입힐 일이 있는지', '말투: 영상에서 쓰는 말투(존댓말/반말, 차분/신남)와 한 편 길이'],
       plan: [
         '작업 폴더 안에 「유튜브」 폴더를 만들고 그 안에 01-아이디어, 02-대본, 03-자막, 04-썸네일-문구, 05-올린-기록 폴더를 만들어요.',
@@ -126,8 +126,8 @@
     },
     {
       id: 'blog', group: 'job', name: '블로그 글쓰기 세팅',
-      where: AGENTS,
-      goal: '블로그 글감 모으기부터 초안, 다듬기, 올린 기록까지 한 폴더에서 이어지게 세팅해 주세요.',
+      where: WHERE,
+      goal: '블로그 글감·초안·다듬기·기록을 한 폴더에서 잇기',
       ask: ['하려는 일: 어느 블로그에 쓰는지(네이버 블로그, 티스토리, 워드프레스, 브런치 등)와 주제, 읽는 사람', '말투와 길이: 존댓말/반말, 한 편에 대략 몇 자', '사진: 글에 사진을 넣는지, 협찬이나 광고 글을 쓰는지'],
       plan: [
         '작업 폴더 안에 「블로그」 폴더를 만들고 그 안에 01-글감, 02-초안, 03-다듬은-글, 04-올린-기록 폴더를 만들어요.',
@@ -149,8 +149,8 @@
     },
     {
       id: 'app', group: 'job', name: '앱 만들기 세팅(웹 화면부터)',
-      where: AGENTS,
-      goal: '처음 만드는 앱을 작게 만들고 매번 확인하며 키워 갈 수 있게 작업 폴더와 규칙, 기록(깃)을 세팅해 주세요.',
+      where: WHERE,
+      goal: '작은 앱을 확인하며 키울 폴더·규칙·기록(깃) 세팅',
       ask: ['하려는 일: 만들고 싶은 앱(웹 화면, 휴대폰 앱, 반복 일을 줄이는 작은 프로그램 등). 처음이면 브라우저에서 여는 웹 화면부터 권해 주세요', '코딩 경험: 코드를 직접 써 본 적이 있는지'],
       plan: [
         '도구 확인(읽기만): git --version 과 node --version',
@@ -176,8 +176,9 @@
     },
     {
       id: 'docs', group: 'job', name: '문서 일 세팅(워드·엑셀·PPT·PDF)',
-      where: '클로드 코드가 가장 잘 맞아요. 코덱스나 다른 에이전트에서는 스킬 설치를 빼고 폴더와 규칙만 해요',
-      goal: '워드·엑셀·파워포인트·PDF 문서를 만들고 고치는 일을, 원본을 지키면서 할 수 있게 세팅해 주세요.',
+      where: WHERE,
+      note: '클로드 코드가 가장 잘 맞아요. 코덱스에서는 스킬 설치를 빼고 폴더와 규칙만 해요',
+      goal: '워드·엑셀·PPT·PDF를 원본 지키며 다루기',
       ask: ['하려는 일: 주로 다루는 문서(워드, 엑셀, 파워포인트, PDF, 한글)와 하는 일(새로 만들기, 고치기, 요약, 표 정리)', '민감한 내용: 개인정보나 회사 기밀이 들어간 문서인지(그렇다면 AI에 넣어도 되는지 회사 규칙을 먼저 확인하라고 말해 주세요)'],
       plan: [
         '작업 폴더 안에 「문서작업」 폴더를 만들고 그 안에 원본, 결과 폴더를 만들어요.',
@@ -201,8 +202,9 @@
     },
     {
       id: 'tokens', group: 'basic', name: '토큰(사용량) 아끼기',
-      where: '클로드 코드. 코덱스나 다른 에이전트에서는 습관 메모 부분만 해요',
-      goal: '같은 일을 하면서 사용량(토큰)을 덜 쓰도록 지금 설정을 살펴보고, 줄일 수 있는 곳을 하나씩 함께 고쳐 주세요.',
+      where: WHERE,
+      note: '코덱스에서는 습관 메모 부분만 해요',
+      goal: '사용량(토큰)이 새는 곳 찾아 줄이기',
       ask: ['하려는 일: 클로드 코드로 주로 하는 일과, 사용량 한도가 언제 빨리 차는지', '요금제: 어떤 요금제를 쓰는지(Pro, Max, API 등 이름만. 결제 정보는 묻지 마세요)'],
       plan: [
         '지금 상태 보기(읽기만): claude mcp list 로 연결된 MCP 서버, 그리고 규칙 파일(~/.claude/CLAUDE.md, 작업 폴더의 CLAUDE.md)이 있으면 몇 줄인지(wc -l).',
@@ -228,8 +230,8 @@
     },
     {
       id: 'claude-md', group: 'basic', name: '규칙 파일 CLAUDE.md 만들기',
-      where: '클로드 코드',
-      goal: '클로드 코드가 켤 때마다 읽는 규칙 파일(CLAUDE.md)을 제 답에 맞춰 짧게 만들어 주세요.',
+      where: WHERE,
+      goal: '클로드 코드 규칙 파일(CLAUDE.md) 짧게 만들기',
       ask: ['범위: 모든 폴더에 쓰는 규칙(~/.claude/CLAUDE.md)인지, 이 작업 폴더에만 쓰는 규칙(./CLAUDE.md)인지', '하려는 일: 클로드 코드로 주로 하는 일', '말투: 답을 받고 싶은 말(한국어, 존댓말, 짧게 등)', '꼭 지킬 것과 하지 말 것: 예) 바꾸기 전에 묻기, 지우기 전에 묻기, 영어 쓰지 않기'],
       plan: [
         '고른 자리에 CLAUDE.md가 이미 있는지 보고, 있으면 내용을 보여 주세요.',
@@ -249,8 +251,8 @@
     },
     {
       id: 'agents-md', group: 'basic', name: '규칙 파일 AGENTS.md 만들기(코덱스·여러 에이전트)',
-      where: '코덱스, 또는 클로드 코드 같은 에이전트',
-      goal: '코덱스 등 여러 에이전트가 함께 읽는 규칙 파일(AGENTS.md)을 제 답에 맞춰 짧게 만들어 주세요.',
+      where: WHERE,
+      goal: '여러 에이전트가 읽는 규칙 파일(AGENTS.md) 만들기',
       ask: ['함께 쓰는 에이전트: 코덱스, 클로드 코드, 그 밖의 것', '범위: 코덱스 전체에 쓰는 규칙(~/.codex/AGENTS.md)인지, 이 작업 폴더에만 쓰는 규칙(./AGENTS.md)인지', '하려는 일과 말투, 꼭 지킬 것과 하지 말 것'],
       plan: [
         '고른 자리에 AGENTS.md(코덱스 전체 자리라면 AGENTS.override.md 도)가 이미 있는지 보고, 있으면 내용을 보여 주세요.',
@@ -278,7 +280,10 @@
     return `reply_lang: ko
 request: ${q('아래 설정대로 먼저 하나씩 물어보고, 제 답에 맞춰 세팅해 주세요.')}
 agent: {role: setup_assistant, target: [claude-code, codex, antigravity], reply_lang: ko}
-task: {name: ${q(it.name)}, goal: ${q(it.goal)}, paste_in: ${q(it.where)}}
+task:
+  name: ${q(it.name)}
+  goal: ${q(it.goal)}
+  paste_in: ${q(it.where)}${it.note ? '\n  note: ' + q(it.note) : ''}
 interview:
   mode: one_question_at_a_time
   ask: [os, agent, goal, folder, skill_level]
@@ -302,7 +307,7 @@ verify:${arr(it.check)}
 on_fail: explain_simply_then_ask_before_fixing
 undo:${arr(it.undo)}
 sources:
-${it.src.map(([n, u]) => `  - {name: ${q(n)}, url: ${q(u)}}`).join('\n')}
+${it.src.map(([n, u]) => `  - name: ${q(n)}\n    url: ${q(u)}`).join('\n')}
 `;
   }
   const lines = s => s.trimEnd().split('\n').length;
@@ -320,7 +325,7 @@ ${it.src.map(([n, u]) => `  - {name: ${q(n)}, url: ${q(u)}}`).join('\n')}
   function show() {
     const it = now(), text = make(it);
     $('#outName').textContent = it.name;
-    $('#outWhere').textContent = `붙여 넣는 곳: ${it.where}. 글 ${lines(text)}줄.`;
+    $('#outWhere').textContent = `글 ${lines(text)}줄.`;
     $('#paste').textContent = text;
     $('#outDone').textContent = '';
     window.lab.line = `몽글비 AI 랩 AI 에이전트 원클릭 세팅기에서 「${it.name}」 세팅 글을 받았어요.`;

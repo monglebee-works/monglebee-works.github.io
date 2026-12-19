@@ -143,7 +143,6 @@ h2[tabindex="-1"] { scroll-margin-top: 128px; }   /* 결과·부탁 칸으로 �
 
 /* AI 글 검사: 「참고용」 띠, 판단 한 줄, 표시한 문장 */
 .lab-warn { padding: 12px var(--lab-pad); border: 1px solid var(--lab-edge); border-radius: var(--lab-r); background: var(--lab-panel); font-weight: 700; }   /* 알림 줄: 단추와 다른 모양, 꿀색 없음 */
-.lab-warn::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--lab-ink); border-radius: 50%; vertical-align: 0; }
 .lab-level { font-size: 1.25rem; font-weight: 700; }
 .lab-out h3 { margin-top: 8px; }
 .lab-marks { list-style: none; display: grid; gap: 8px; }
