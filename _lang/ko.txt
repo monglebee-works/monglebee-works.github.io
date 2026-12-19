@@ -2282,7 +2282,7 @@ AI의 도움을 받아 한 사람이 만든 맥 전용 앱이에요. 디스크 �
 6. <b>바뀔 때:</b> 방침이 바뀌면 이 페이지와 앱 업데이트 설명에 알립니다.
 
 ## sticker-maker/privacy.012
-7. <b>문의:</b> 몽글비제작소 monglebeekorea@gmail.com · {{SITE}}/sticker-maker/
+7. <b>문의:</b> 몽글비제작소 support@monglebee.com · {{SITE}}/sticker-maker/
 
 ## day-planner/privacy.004
 시행일: 2026-12-09 · 만든 곳: 몽글비제작소(Monglebee Works)
@@ -4951,7 +4951,7 @@ https://apps.apple.com/kr/app/id6845081324
 8. 문의
 
 ## commuterecap/privacy.026
-몽글비제작소 · monglebeekorea@gmail.com
+몽글비제작소 · support@monglebee.com
 
 ## commuterecap/privacy.027
 출근길 결산은 건강 앱의 걸음 기록을 기기 안에서만 읽고 밖으로 보내지 않습니다.

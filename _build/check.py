@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MUST = ["https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.5/DiskOne-1.0.5.dmg",
         "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com", "https://pf.kakao.com/_fnmxmX/chat",
         "https://buymeacoffee.com/monglebee", "https://qr.kakaopay.com/Ej9CKMJr5", "https://forms.gle/jWrK1m8yUphV5yp27",
-        "mailto:monglebeekorea@gmail.com"]
+        "mailto:hello@monglebee.com"]
 
 
 def hangul_left(src):

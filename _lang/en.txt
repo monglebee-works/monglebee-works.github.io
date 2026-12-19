@@ -2305,7 +2305,7 @@ Effective: 2026-12-09
 6. <b>Changes:</b> If this policy changes, we will announce it on this page and in the app's update notes.
 
 ## sticker-maker/privacy.012
-7. <b>Contact:</b> Monglebee Works monglebeekorea@gmail.com · {{SITE}}/sticker-maker/
+7. <b>Contact:</b> Monglebee Works support@monglebee.com · {{SITE}}/sticker-maker/
 
 ## day-planner/privacy.004
 Effective: 2026-12-09 · Made by: Monglebee Works
@@ -4966,7 +4966,7 @@ If this policy changes, we will post the new version here with its date.
 8. Contact
 
 ## commuterecap/privacy.026
-Monglebee Works · monglebeekorea@gmail.com
+Monglebee Works · support@monglebee.com
 
 ## commuterecap/privacy.027
 Commute Recap reads your step records from Apple Health only on your device and never sends them anywhere.
