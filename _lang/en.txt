@@ -3155,7 +3155,10 @@ No reviews yet. Be the first to leave one.
 Write a review
 
 ## reviews.note
-You can write after signing in with Naver (one review per person). If you joined the DiskOne comment event, please be sure to enter your email address. We use the email address only to send you the code and never publish it.
+You can write after signing in with Naver (one review per person).
+
+## reviews.noteevent
+If you joined the DiskOne comment event, please be sure to enter your email address. We use the email address only to send you the code and never publish it.
 
 ## reviews.stars
 Rating %n out of 5
