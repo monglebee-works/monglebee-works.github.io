@@ -53,9 +53,15 @@ assert(/class="lab-swstick"><canvas[^>]*id="view"/.test(html), '미리보기 붙
 assert(/function clearOut[\s\S]*?resetSpot\(\)/.test(js), '새 사진은 크기·위치를 처음으로');
 // 가장자리 또렷하게: 0.4 아래 0, 0.6 위 255, 사이만 이어짐. 기본은 켬
 assert.deepStrictEqual([...crisp(Uint8ClampedArray.from([0, 90, 102, 128, 153, 200, 255]))], [0, 0, 0, 130, 255, 255, 255]);
-// 떨어진 작은 조각: 큰 덩어리(2,500칸)는 두고 1칸짜리 얼룩은 지운다
+// 떨어진 작은 조각: 큰 덩어리(2,500칸)는 두고 1칸짜리 얼룩은 지운다. 옅은 다리(값 60)로 이어진 조각도 떨어진 것으로 센다
 { const a = new Uint8ClampedArray(3600); for (let y = 0; y < 50; y++) for (let x = 0; x < 50; x++) a[y * 60 + x] = 255; a[3599] = 200; a[59] = 255;
-  const o = dropBits(a, 60, 60); assert(o[0] === 255 && o[49 * 60 + 49] === 255 && o[3599] === 0 && o[59] === 0, '조각 지움'); }
+  for (let x = 50; x < 56; x++) a[20 * 60 + x] = 60; a[20 * 60 + 56] = 255; a[20 * 60 + 57] = 255;   // 다리 끝 조각
+  a[50 * 60 + 50] = 255;   // 대각선으로만 붙은 칸은 이어진 것
+  const o = dropBits(a, 60, 60);
+  assert(o[0] === 255 && o[49 * 60 + 49] === 255 && o[3599] === 0 && o[59] === 0, '조각 지움');
+  assert(o[20 * 60 + 57] === 0 && o[20 * 60 + 56] === 0, '옅은 다리로 이어진 조각도 지움');
+  assert(o[20 * 60 + 50] === 60 && o[20 * 60 + 53] === 0, '덩어리 2px 안 옅은 가장자리만 남김');
+  assert(o[50 * 60 + 50] === 255, '대각선 이어짐'); }
 assert(/id="crisp" checked/.test(html), '가장자리 또렷하게 기본 켬');
 // 떼어 낼 것을 못 찾은 사진: 남은 곳이 거의 없거나 반투명한 곳이 넓으면 안내를 띄운다
 const A = (on, half, n = 1000) => { const a = new Uint8ClampedArray(n); a.fill(255, 0, on); a.fill(120, on, on + half); return a; };

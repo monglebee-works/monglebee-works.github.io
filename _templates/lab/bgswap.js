@@ -34,21 +34,33 @@ function crisp(alpha, lo = 102, hi = 153) {
   for (let i = 0; i < alpha.length; i++) { const v = alpha[i]; out[i] = v <= lo ? 0 : v >= hi ? 255 : Math.round((v - lo) / (hi - lo) * 255); }
   return out;
 }
-// 또렷하게 한 알파에서 가장 큰 덩어리의 2%보다 작은 떨어진 조각은 지운다(흐린 곳에서 떨어져 나온 얼룩). w×h 크기 배열을 고쳐서 돌려준다
-function dropBits(a, w, h, share = 0.02) {
-  const lab = new Int32Array(a.length).fill(-1), sizes = [], st = new Int32Array(a.length);
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] === 0 || lab[i] >= 0) continue;
-    const id = sizes.length; let n = 0, top = 0; st[top++] = i; lab[i] = id;
+// 또렷하게 한 알파에서 떨어진 조각을 지운다: 진한 곳(절반 넘음)을 8방향 이어짐으로 세어 가장 큰 덩어리의 share(1%) 보다 작은 덩어리는 버리고(컵 옆 커피콩 1.65%는 남고 신발 옆 떠 있는 조각 0.41%는 지워짐),
+// 남긴 덩어리에서 2px 안의 옅은 가장자리만 살린다(옅은 다리로 이어져 조각이 살아남지 않게). w×h 크기 배열을 고쳐서 돌려준다
+function dropBits(a, w, h, share = 0.01) {
+  const n = a.length, lab = new Int32Array(n).fill(-1), sizes = [], st = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    if (a[i] <= 127 || lab[i] >= 0) continue;
+    const id = sizes.length; let c = 0, top = 0; st[top++] = i; lab[i] = id;
     while (top) {
-      const j = st[--top], x = j % w; n++;
-      for (const k of [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, j - w, j + w]) if (k >= 0 && k < a.length && a[k] && lab[k] < 0) { lab[k] = id; st[top++] = k; }
+      const j = st[--top], x = j % w; c++;
+      for (let dy = -w; dy <= w; dy += w) for (let dx = -1; dx <= 1; dx++) {
+        if ((dx < 0 && x === 0) || (dx > 0 && x === w - 1)) continue;
+        const k = j + dy + dx; if (k >= 0 && k < n && a[k] > 127 && lab[k] < 0) { lab[k] = id; st[top++] = k; }
+      }
     }
-    sizes.push(n);
+    sizes.push(c);
   }
-  let big = 0; for (const n of sizes) if (n > big) big = n;
-  const keep = big * share;
-  for (let i = 0; i < a.length; i++) if (lab[i] >= 0 && sizes[lab[i]] < keep) a[i] = 0;
+  let big = 0; for (const c of sizes) if (c > big) big = c;
+  let near = new Uint8Array(n);
+  for (let i = 0; i < n; i++) near[i] = lab[i] >= 0 && sizes[lab[i]] >= big * share ? 1 : 0;
+  for (let r = 0; r < 2; r++) {   // 2px 넓힌다
+    const nx = near.slice();
+    for (let i = 0; i < n; i++) if (!near[i]) { const x = i % w;
+      for (const k of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, x > 0 ? i - w - 1 : -1, x < w - 1 ? i - w + 1 : -1, x > 0 ? i + w - 1 : -1, x < w - 1 ? i + w + 1 : -1])
+        if (k >= 0 && k < n && near[k]) { nx[i] = 1; break; } }
+    near = nx;
+  }
+  for (let i = 0; i < n; i++) if (!near[i]) a[i] = 0;
   return a;
 }
 // 떼어 낼 것을 뚜렷이 못 찾았는지: 남은 곳이 거의 없거나, 반쯤 투명한 곳이 남은 곳의 0.6배를 넘음(풍경·불빛 사진에서 재 봄)
