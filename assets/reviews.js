@@ -4,8 +4,6 @@
 (function () {
   var CONFIG = {
     csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS8fUPBrShRLoJxbUF1Gls7tDWkPvNjjSleHdgCsekztCHu9eLmpxVl684mZ-4xj0JbogGgwjPrAHSb/pub?gid=1836313922&single=true&output=csv",
-    form: "https://docs.google.com/forms/d/e/1FAIpQLSfbhzRr_HdcfoQrHlPo-y7FMK75ujQnuHGRVzjbsfzWbzEWGw/viewform",
-    appEntry: "entry.2143790938",             // 폼의 「어떤 앱인가요?」 칸 번호
     apps: { diskone: "디스크원", hankan: "한칸 문방구" }, // 폼 보기 이름 = 시트 「앱」 칸 값
     max: 10
   };
@@ -40,14 +38,11 @@
       list.appendChild(li);
     });
     empty.hidden = mine.length > 0;
-    sec.hidden = false;
   }
 
   function start(sec) {
     var key = sec.getAttribute("data-rv-app"), name = Object.prototype.hasOwnProperty.call(CONFIG.apps, key) ? CONFIG.apps[key] : null;
     if (!name) return;
-    var btn = sec.querySelector(".rv-btn");
-    if (btn) btn.href = CONFIG.form + "?usp=pp_url&" + CONFIG.appEntry + "=" + encodeURIComponent(name);
     fetch(CONFIG.csv).then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (t) { render(sec, name, parseCsv(t)); })
       .catch(function () { render(sec, name, []); }); // 읽기 실패: 빈 목록 문장과 후기 남기기 단추는 그대로 보임
