@@ -18,4 +18,6 @@ try: assert 'src="/tech/img/_t.png"' in page("e.md", base.replace("갈래: IT", 
 finally: (ROOT_IMG / "_t.png").unlink()
 try: page("f.md", base.replace("갈래: IT", "갈래: IT\n그림: 없는파일.png")); raise SystemExit("없는 그림을 막지 못함")
 except AssertionError: pass
-print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3, 그림 선택 칸")
+h = tech.md("## 가\n\n문단 `a<b` **굵게**\n\n1. 첫째\n   ```python\n   x = 1\n   ```\n2. 둘째\n\n| 갈 | 래 |\n|---|---|\n| `1` | 2 |\n")
+assert "<h2>가</h2>" in h and "<code>a&lt;b</code>" in h and "<ol><li>첫째 <pre><code>x = 1</code></pre></li><li>둘째</li></ol>" in h and 'class="tc-scroll"' in h and "<td><code>1</code></td>" in h, h
+print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3, 그림 선택 칸, 연재 마크다운(소제목·목록 속 코드·표)")

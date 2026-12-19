@@ -24,3 +24,17 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--tc-hair); }
 .tc-nav a { color: var(--tc-soft); }
 @media (min-width: 600px) { :root { --tc-gutter: 28px; } .tc-wrap { padding-top: 64px; padding-bottom: 96px; } .tc-wrap h1 { font-size: 40px; } }
+/* 연재(보안 노트): 코드·표는 가로로 넘겨 보고, 쪽 전체는 밀리지 않게 */
+.tc-series-link { margin: -16px 0 24px; } .tc-series-link a { color: var(--tc-ink); text-decoration-color: var(--tc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.tc-series h1 { margin-bottom: 8px; } .tc-series { min-width: 0; }
+.tc-series pre { max-width: 100%; overflow-x: auto; margin: 0 0 16px; padding: 12px 16px; background: var(--tc-surface); border: 1px solid var(--tc-hair); border-radius: 10px; font-size: 14px; line-height: 1.6; }
+.tc-series li pre { margin-top: 8px; } .tc-series code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+.tc-series p code, .tc-series li code, .tc-series td code { padding: 0 4px; background: #ECEBE5; border-radius: 4px; overflow-wrap: anywhere; }
+.tc-scroll { max-width: 100%; overflow-x: auto; margin: 0 0 16px; } .tc-scroll:focus-visible { outline: 3px solid var(--tc-ink); outline-offset: 2px; }
+.tc-series table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; line-height: 1.5; background: var(--tc-surface); }
+.tc-series th, .tc-series td { padding: 8px 12px; border: 1px solid var(--tc-hair); text-align: left; vertical-align: top; }
+.tc-series th { background: #ECEBE5; font-weight: 400; }
+.tc-series figure { margin: 0 0 24px; } .tc-series figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--tc-hair); border-radius: 10px; }
+.tc-series figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--tc-soft); }
+.tc-series blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--tc-accent); color: var(--tc-soft); } .tc-series blockquote p { margin: 0; }
+.tc-series ol, .tc-series ul { padding-left: 24px; } .tc-series li { margin-bottom: 8px; }

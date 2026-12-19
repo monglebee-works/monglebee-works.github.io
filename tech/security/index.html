@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽글비 보안 노트 · AI·IT 기술 동향</title>
+<meta name="description" content="해킹 원리를 연습 서버에서 직접 재현해 보고, 막는 방법까지 쉬운 말로 적어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="몽글비 보안 노트">
+<meta property="og:description" content="해킹 원리를 연습 서버에서 직접 재현해 보고, 막는 방법까지 쉬운 말로 적어요.">
+<meta property="og:url" content="https://monglebee.com/tech/security/">
+<meta property="og:image" content="https://monglebee.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/">
+<link rel="canonical" href="https://monglebee.com/tech/security/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/tech/" data-sec="tech" aria-current="page">기술 동향</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/tech/" data-sec="tech" aria-current="page">기술 동향</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li aria-current="page">몽글비 보안 노트</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<header class="tc-head"><h1>몽글비 보안 노트</h1><p>해킹 원리를 연습 서버에서 직접 재현해 보고, 막는 방법까지 쉬운 말로 적어요.</p></header>
+<ol class="tc-list"><li><a class="tc-row" href="/tech/security/01-sql-injection/"><time datetime="2026-12-19">2026년 12월 19일</time><strong>&#x27;1&#x27;=&#x27;1&#x27; — 서른 살 먹은 한 줄이 오늘도 문을 여는 이유</strong><span>입력값을 쿼리 문자열에 그대로 이어 붙이는 낡은 습관 하나가 로그인 검증을 통째로 무너뜨리는 과정을 연습 서버에서 재현하고, 막는 방법을 우선순위대로 정리했다.</span></a></li></ol>
+<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
