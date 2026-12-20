@@ -125,7 +125,7 @@ Monglebee Works X
 <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
 
 ## common.028
-© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
+© 2026 Monglebee Works.
 
 ## common.041
 We use Google Analytics for visit statistics.
@@ -167,7 +167,7 @@ Page not found | Monglebee Works
 This page isn't in the workshop
 
 ## 404.003
-The address may have changed, or the Jellybees haven't built this page yet. Try the home page or the footer below.
+The address may have changed, or this page hasn't been built yet. Try the home page or the footer below.
 
 ## 404.004
 Go home
@@ -842,7 +842,7 @@ Captain Bee
 Great work. Just one more!
 
 ## friends.012
-Director of an odd little lab, and the boss who works through the night with the Jellybees, patting shoulders. Always seen from behind: instead of a face, he shows you a back hard at work.
+Director of an odd little lab. Always seen from behind: instead of a face, he shows you a back hard at work.
 
 ## friends.013
 How to spot him
@@ -1571,7 +1571,7 @@ Coming soon
 Classes
 
 ## notice.011
-A place to share how we build apps with the Jellybees and how to use the academy tools. When it opens, we'll announce it here and on our KakaoTalk channel.
+A place to share how we build apps and how to use the academy tools. When it opens, we'll announce it here and on our KakaoTalk channel.
 
 ## notice.012
 Monglebee Works notices, news, blog and classes.
@@ -1730,7 +1730,7 @@ How Monglebee Works, a studio for apps, AI tools and security notes, came to be,
 Mission
 
 ## story.004
-It starts with something that bugged Captain Bee. We build what's missing, or fix what's there. Lots of it looks useless. The Jellybees build it; Captain Bee checks it last.
+It starts with something that bugged Captain Bee. We build what's missing, or fix what's there. Lots of it looks useless.
 
 ## story.005
 The story in six chapters
@@ -1817,13 +1817,13 @@ Jellybee welfare
 A hive that takes AI welfare (half) seriously. Squishy at rest, suited up at work.
 
 ## story.033
-Our worker bees never get nagged about tokens.
+Our Jellybees never get nagged about tokens.
 
 ## story.034
 Yes, our AI have paid leave. Well, pretend leave. We mean it anyway.
 
 ## story.035
-Captain Bee doesn't just sip honey. He works the night shift too, patting shoulders.
+Captain Bee doesn't just sip honey. He stays up through the night too, patting shoulders.
 
 ## story.036
 Paid features are honey money: they keep Captain Bee fed and pay for the next app and the Jellybees' snacks (server bills).
