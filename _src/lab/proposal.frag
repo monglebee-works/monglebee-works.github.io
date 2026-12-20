@@ -1,7 +1,7 @@
 <div class="pr"><header class="pr-top">
   <p class="pr-brand"><b>몽글비제작소</b> · 2026년 12월 제안서</p>
   <h1>AI가 일한 기록을 보고 여러분 회사를 세웁니다</h1>
-  <p class="lead">사장 1명이 AI 직원들과 회사를 굴립니다. 막힌 일과 푼 방법을 적어 둔 그 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
+  <p class="lead">막힌 일과 푼 방법을 적어 둔 기록으로 1인 AI 회사 구축 컨설팅과 AI 강의를 합니다.</p>
 </header>
 
 <section class="pr-sec">

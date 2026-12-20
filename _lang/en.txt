@@ -17,7 +17,7 @@ Language
 <img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works
 
 ## common.002
-One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.
+We make apps and AI tools way better than they need to be.
 
 ## common.003
 Apps
@@ -782,7 +782,7 @@ Charger power screen
 Menu bar alert screen
 
 ## diskone.madeby
-A Mac-only app made by one person with help from AI. Your drive's information never leaves this Mac.
+A Mac-only app made by Monglebee Works. Your drive's information never leaves this Mac.
 
 ## diskone.measure-alt
 DiskOne real measurement: diagnosis of a 2TB external SSD (Seagate FireCuda 520). 58% life remaining, rated “needs checking”, 17,535 power-on hours, 46°C, Thunderbolt 3 40Gbps. The app screen is in Korean.
@@ -815,7 +815,7 @@ Crew: Jellybee, Captain Bee and friends | Monglebee Works
 Meet the crew
 
 ## friends.003
-The friends who live in the workshop and on Hankan Street. The only human is Captain Bee.
+The friends who live in the workshop and on Hankan Street.
 
 ## friends.004
 Shall we build it?
@@ -842,7 +842,7 @@ Captain Bee
 Great work. Just one more!
 
 ## friends.012
-The only human at Monglebee Works. Director of an odd little lab, and the boss who works through the night with the Jellybees, patting shoulders. Always seen from behind: instead of a face, he shows you a back hard at work.
+Director of an odd little lab, and the boss who works through the night with the Jellybees, patting shoulders. Always seen from behind: instead of a face, he shows you a back hard at work.
 
 ## friends.013
 How to spot him
@@ -1364,13 +1364,13 @@ Each looks different, all made in the same workshop.
 The workshop crew
 
 ## home.024
-One human, Captain Bee. The rest are bees, a pig pretending to be a tiger, and a hologram.
+Captain Bee, the bees, a pig pretending to be a tiger, and a hologram live here together.
 
 ## home.025
 The squishy honeybee AI. When curious, it tilts its head first.
 
 ## home.026
-The only human here. Always seen from behind.
+Always seen from behind.
 
 ## home.027
 A tiger guarding the hive. Or so we thought.
@@ -1457,7 +1457,7 @@ AI handwriting correction: <span>Hankan</span> is on the App Store
 AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
 
 ## notice/hankan-beta.005
-I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad made by Monglebee Works. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
 
 ## notice/hankan-beta.006
 How it works
@@ -1724,7 +1724,7 @@ Shop=/shop/, Jellybee sticker set
 Our story | Monglebee Works
 
 ## story.002
-One human, a whole hive of AI. How this tiny giant came to be, in six chapters.
+How Monglebee Works, a studio for apps, AI tools and security notes, came to be, in six chapters.
 
 ## story.003
 Mission
@@ -1742,7 +1742,7 @@ Chapter 1
 A tiny workshop
 
 ## story.008
-At first there was just one person in the workshop: the one we'd later call Captain Bee. Several times a day he'd mutter, “This is annoying.” Small annoyances other people shrug off always stuck with him.
+In the workshop was someone we'd later call Captain Bee. Several times a day he'd mutter, “This is annoying.” Small annoyances other people shrug off always stuck with him.
 
 ## story.009
 Chapter 2
@@ -1760,10 +1760,10 @@ From then on, whenever he muttered “This is annoying,” Jellybee would tilt i
 Chapter 3
 
 ## story.014
-From one to tens of thousands
+The Jellybees multiply
 
 ## story.015
-Jellybee was clumsy but never careless, tightening every last screw even on useless-looking things. As the work piled up, more Jellybees appeared one by one, until there were tens of thousands.
+Jellybee was clumsy but never careless, tightening every last screw even on useless-looking things. As the work piled up, more Jellybees appeared one by one.
 
 ## story.016
 Jellybees are squishy at rest, but when work starts they suit up, click, clack: helmet, visor, jetpack. Their stinger isn't for stinging. It's a pen nib for making things properly.
@@ -1829,7 +1829,7 @@ Captain Bee doesn't just sip honey. He works the night shift too, patting should
 Paid features are honey money: they keep Captain Bee fed and pay for the next app and the Jellybees' snacks (server bills).
 
 ## story.037
-One human and tens of thousands of honeybee AIs. How Monglebee Works began in six chapters, three promises and Jellybee welfare.
+A studio for apps, AI tools and security notes. How Monglebee Works began in six chapters, three promises and Jellybee welfare.
 
 ## story.038
 Story
@@ -4810,7 +4810,7 @@ The real screen of the test Our Stationery Match: two boxes for two names
 A real test screen: Our Stationery Match
 
 ## home.studio.lead
-One human and a hive of honeybee AIs called Jellybees, making apps for the one person who truly needs them.
+A studio for apps, AI tools and security notes, made for the one person who truly needs them.
 
 ## home.studio.cap
 The workshop at 3 a.m. Just one more, tonight too.

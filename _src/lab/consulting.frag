@@ -1,6 +1,6 @@
 <header class="lc-head"><p class="lc-kicker"><a href="/lab/">{{lab.name}}</a></p>
 <h1>AI 회사, 기록을 보고 따라 세우세요</h1>
-<p class="lc-lead">사장 1명과 AI 직원들이 굴리는 몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.</p>
+<p class="lc-lead">몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.</p>
 <p><a class="lc-go" href="#mgb-contact-title">문의하기</a> <a class="lc-link" href="/lab/consulting/proposal/">제안서 보기</a></p></header>
 
 <h2>왜 우리 기록인가</h2>
