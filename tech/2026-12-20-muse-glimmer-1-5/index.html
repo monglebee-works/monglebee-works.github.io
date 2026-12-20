@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인터넷 없이 내 컴퓨터에서 도는 AI: 메타 Muse Glimmer 1.5 · AI·IT 기술 동향</title>
+<meta name="description" content="메타가 게임용 그래픽카드 한 장이나 메모리 32GB 맥에서 돌릴 수 있는 300억 매개변수 공개 모델을 내놓았다. 코딩과 여러 단계 작업을 맡기는 쪽에서 1.0보다 크게 나아졌다고 메타는 밝혔다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인터넷 없이 내 컴퓨터에서 도는 AI: 메타 Muse Glimmer 1.5">
+<meta property="og:description" content="메타가 게임용 그래픽카드 한 장이나 메모리 32GB 맥에서 돌릴 수 있는 300억 매개변수 공개 모델을 내놓았다. 코딩과 여러 단계 작업을 맡기는 쪽에서 1.0보다 크게 나아졌다고 메타는 밝혔다.">
+<meta property="og:url" content="https://monglebee.com/tech/2026-12-20-muse-glimmer-1-5/">
+<meta property="og:image" content="https://monglebee.com/tech/img/2026-12-20-muse-glimmer-1-5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 인터넷 없이 내 컴퓨터에서 도는 AI: 메타 Muse Glimmer 1.5">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/2026-12-20-muse-glimmer-1-5/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/2026-12-20-muse-glimmer-1-5/">
+<link rel="canonical" href="https://monglebee.com/tech/2026-12-20-muse-glimmer-1-5/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/tech/" data-sec="tech" aria-current="page">기술 동향</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/2026-12-20-muse-glimmer-1-5/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
+  <li><a href="/apps/" data-sec="apps">앱</a></li>
+  <li><a href="/play/" data-sec="play">놀이터</a></li>
+  <li><a href="/test/" data-sec="test">테스트</a></li>
+  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
+  <li><a href="/tech/" data-sec="tech" aria-current="page">기술 동향</a></li>
+  <li><a href="/notice/" data-sec="notice">소식</a></li>
+  <li><a href="/story/" data-sec="story">이야기</a></li>
+  <li><a href="/shop/" data-sec="shop">상점</a></li>
+  <li><a href="/day-planner/">하루 한 장</a></li>
+  <li><a href="/commuterecap/">출근길 결산</a></li>
+  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li aria-current="page">인터넷 없이 내 컴퓨터에서 도는 AI: 메타 Muse Glimmer 1.5</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post"><img class="tc-hero" src="/tech/img/2026-12-20-muse-glimmer-1-5.jpg" alt="">
+<header><b class="tc-tag">AI</b><h1>인터넷 없이 내 컴퓨터에서 도는 AI: 메타 Muse Glimmer 1.5</h1><time datetime="2026-12-20">2026년 12월 20일</time></header>
+<section><h2>무엇이 나왔나</h2><p>메타가 12월 18일(미국 시각) 내려받아 쓰는 공개 모델 Muse Glimmer 1.5를 내놓았다.</p></section>
+<section><h2>뭐가 새로운가</h2><ul><li>내 컴퓨터에서 돈다. 300억 매개변수짜리 모델인데 게임용 그래픽카드 한 장을 단 PC나 맥에서 돌아가게 만들었다. 한 번 내려받으면 인터넷이 끊겨도 쓸 수 있다고 메타는 설명한다. 원문에는 와이파이를 끈 맥북 프로(M5 Max, 메모리 64GB)에서 이 모델이 웹 페이지를 만드는 실제 화면 녹화가 실려 있다.</li><li>무게를 줄인 판이 함께 나왔다. 메모리를 덜 쓰도록 줄인 INT4·NVFP4 두 가지 판을 같이 냈고 원래 판보다 떨어지는 정도는 16개 평가 평균으로 각각 2.0%, 1.3%라고 적었다. 4비트로 압축해 기억 공간을 줄인 설정(4비트 KV 캐시)에서는 메모리 32GB로 100만 토큰 길이의 글을 한 번에 기억할 수 있고 같은 4비트 판 기준으로 24GB 그래픽카드는 512K(약 52만) 토큰까지 담으며 사진 읽는 부분을 CPU로 넘기면 100만 토큰도 된다고 한다.</li><li>코딩과 여러 단계 작업 실력이 크게 올랐다. 메타가 밝힌 코딩 평가 DeepSWE v1.1 점수는 1.0의 4.4에서 1.5의 74.1로 올랐다. 메타가 고른 평가 17개 중 15개에서 표에 함께 실린 다른 회사 공개 모델 셋(Inkling 2 Mini, Qwen 3.8-27B, Qwen4-35B-A3B)과 이전 판 1.0보다 높았다. 모두 메타가 직접 고르고 잰 숫자다.</li><li>글자뿐 아니라 사진과 영상도 받아 읽는다. 생각을 얼마나 깊게 할지 low부터 xhigh까지 고르는 기능은 1.0에서 그대로 이어졌다.</li><li>마음대로 고쳐 쓸 수 있다. 상업적 사용도 허락하는 Apache 2.0 허가로 풀었고 내 컴퓨터에서 돌리는 프로그램 muse-inference도 깃허브에 공개했다. llama.cpp·ExecuTorch에서도 돌아가고 vLLM·SGLang으로 서비스할 수 있다고 한다.</li></ul></section>
+<section><h2>누구에게 쓸모 있나</h2><ul><li>회사 자료를 밖으로 보내기 꺼리는 사람: 모델이 내 컴퓨터 안에서만 돌기 때문에 문서나 장부를 다른 회사 서버에 올리지 않고 AI에게 맡길 수 있다. 원문 예시에도 가계부 파일 다섯 개를 주고 한 파일짜리 대시보드 앱을 만들게 하는 장면이 있다.</li><li>인터넷이 불안한 곳에서 일하는 사람: 비행기 안이나 현장처럼 연결이 끊기는 곳에서도 코딩 도우미로 쓸 수 있다.</li><li>앱·서비스 개발자: 공개 허가가 넓어 자기 서비스에 넣거나 TorchTitan으로 더 가르쳐 쓸 수 있다.</li><li>집에 좋은 컴퓨터가 있는 사람: 메타가 밝힌 4비트 판 지원 표에서 가장 작은 칸은 24GB 그래픽카드(RTX 4090, RX 7900 XTX, Arc Pro B60) 또는 32GB 맥(M4·M5)이다. 이보다 작은 컴퓨터에서 얼마나 잘 도는지는 원문에 없다.</li></ul><p>조심할 점도 있다. 성적표는 모두 메타가 직접 고른 평가와 비교 상대로 만든 것이다. 메타는 안전 기준에 따라 평가해 공개 기준을 넘겼다고 했지만 자세한 결과는 따로 낸 모델 카드에 있다. 한국어를 얼마나 잘하는지는 원문에 따로 적혀 있지 않다.</p></section>
+<section><h2>원문 주소</h2><p><a class="tc-go" href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener">원문 보기 · research.meta.ai</a></p></section>
+</article>
+<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>앱</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
+          <li><a href="/day-planner/">하루 한 장</a></li>
+          <li><a href="/spacethief/">용량 도둑</a></li>
+          <li><a href="/malangbee/">말랑벌</a></li>
+          <li><a href="/sticker-maker/">스티커 만들기</a></li>
+          <li><a href="/commuterecap/">출근길 결산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+        <h2 class="foot-sub">정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>몽글비</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/friends/">친구들</a></li>
+          <li><a href="/brand/">브랜드 책</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>연락</h2>
+        <ul>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
+          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
