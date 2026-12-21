@@ -404,6 +404,10 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 @media (max-width: 360px) { .foot-socials { max-width: 188px; } }
 .foot-bottom { margin-top: var(--s7); padding-top: var(--s4); border-top: var(--line); font-size: var(--text-sm); color: var(--ink-soft); }
 .foot-bottom + .foot-bottom { margin-top: var(--s2); padding-top: 0; border-top: 0; }
+/* 사업자 정보 줄(12/21): 칸마다 떨어뜨려 적고, 확인 전 칸은 점선 밑줄 */
+.foot-biz { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+.foot-biz a { color: inherit; }
+.biz-tbd { border-bottom: 1px dashed currentColor; }
 
 /* ── 홈 놀이터 (_build/playground.py) ───────────────────────── */
 .playground { padding-block: var(--s8); }
@@ -639,6 +643,8 @@ body.toy-page :is(.others, .mgs-others) .toy { background: none; border: 0; bord
   .menu a { min-height: 52px; width: 100%; font-size: var(--text-md); color: var(--ink); border-bottom: var(--line); }
   .menu a.menu-kakao { margin: var(--s2) 0 0; justify-content: center; }
   .menu-quick { display: block; border-top: var(--line); }
+  .site-head:has(.menu-wrap[open]) .menu-quick { display: none; }  /* 메뉴가 열리면 같은 항목 탭 줄은 숨김 */
+  .menu-wrap[open] .menu-toggle::before { content: ""; position: fixed; inset: 65px 0 0; z-index: -1; background: color-mix(in srgb, var(--ink) 45%, transparent); cursor: default; }  /* 패널 밖 덮개(머리글 64px+선 아래부터), 누르면 summary 라 닫힘 */
   .menu-quick ul { list-style: none; display: flex; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
   .menu-quick li { flex: 1; }
   .menu-quick a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--font-display); font-size: var(--text-md); text-decoration: none; color: var(--ink-soft); }
@@ -863,3 +869,20 @@ body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; 
   .vlg-btn { grid-column: 1 / -1; justify-content: center; margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .vlg-a, .vlg-btn { transition: none; } }
+
+/* ── 통합기획안 3-2 (12/21): 위 메뉴의 인증원 준비 중 칸, 인증원 띠(이름과 준비 중 단추만). 모든 쪽이 읽어서 여기 둔다 ── */
+.menu-soon { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 44px; padding: 0 var(--s2); font-size: var(--text-sm); color: var(--ink-soft); cursor: default; }
+.menu-soon small { font-size: 0.75rem; padding: 0 var(--s2); border: var(--line); border-radius: var(--radius-sm); white-space: nowrap; }
+/* 인증원 색(통합기획안 5.7 딥 네이비 #0B1B3B)은 몽글비 쪽에서 이 띠에만 쓴다 */
+:root { --kaei-navy: #0B1B3B; --kaei-ink: #FFFFFF; --kaei-soft: #D8DEEA; --kaei-line: #8C97AD; }
+.kaei-band { background: var(--kaei-navy); color: var(--kaei-ink); padding-block: var(--s8); }
+.kaei-band .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: center; }
+.kaei-title { font-family: var(--font-head); font-weight: 700; font-size: var(--text-h2); line-height: 1.35; text-wrap: balance; max-width: 34ch; }
+.btn.kaei-soon { background: transparent; color: var(--kaei-soft); border: 1px dashed var(--kaei-line); cursor: default; flex-direction: column; gap: 0; min-height: 56px; }
+.btn.kaei-soon:hover { background: transparent; }
+.btn.kaei-soon small { font-size: 0.75rem; font-weight: 400; color: var(--kaei-soft); }
+@media (max-width: 760px) { .kaei-band .container { grid-template-columns: minmax(0, 1fr); } .kaei-title { font-size: var(--text-lg); } }
+/* 위 메뉴 글씨: 흐리지 않게(마감 관문 12/21), 휴대폰 위 줄 문의 단추 */
+.menu a { color: var(--ink); font-size: 0.9375rem; }
+.head-contact { display: none; }
+@media (max-width: 1023px) { .head-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); background: var(--accent); color: var(--ink); border-radius: var(--radius); font-family: var(--font-head); font-weight: 600; font-size: var(--text-sm); text-decoration: none; } .head-contact + .menu-wrap { margin-left: 0; } }

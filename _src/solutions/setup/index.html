@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{st.title}}</title>
+<meta name="description" content="{{st.desc}}">
+<link rel="canonical" href="{{SITE}}/solutions/setup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{st.title}}">
+<meta property="og:description" content="{{st.desc}}">
+<meta property="og:url" content="{{SITE}}/solutions/setup/">
+<meta property="og:image" content="{{SITE}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="solutions">
+<meta name="mg-crumbs" content="{{sl.crumb}}=/solutions/, {{sl.s.name}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+</head>
+<body class="corp">
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">{{sl.s.name}}</h1>
+      <p class="lead">{{st.lead}}</p>
+      <div class="actions">{{sl.s.btn}}</div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-label="{{sl.s.name}}">
+  <div class="container two">
+    <div>
+      <h2 class="sec-t">{{st.do.t}}</h2>
+      <ol class="checks">
+{{st.do}}
+      </ol>
+    </div>
+    <div>
+      <h2 class="sec-t">{{st.self.t}}</h2>
+      <p class="body-l">{{st.self.p}}</p>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

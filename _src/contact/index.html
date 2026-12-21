@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ct.title}}</title>
+<meta name="description" content="{{ct.desc}}">
+<link rel="canonical" href="{{SITE}}/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ct.title}}">
+<meta property="og:description" content="{{ct.desc}}">
+<meta property="og:url" content="{{SITE}}/contact/">
+<meta property="og:image" content="{{SITE}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="contact">
+<meta name="mg-crumbs" content="{{ct.crumb}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+</head>
+<body class="corp">
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">{{ct.h1}}</h1>
+      <p class="lead">{{ct.lead}}</p>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="pick-t">
+  <div class="container two">
+    <div>
+      <h2 id="pick-t" class="sec-t">{{ct.pick}}</h2>
+      <ul class="topics">
+{{ct.topics}}
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec-t">{{ct.ways}}</h2>
+      <div class="actions stack">{{ct.mail}}{{ct.kakao}}</div>
+      <p class="note-p">{{ct.app}}</p>
+      <p class="aside-note">{{ct.kaei}}</p>
+    </div>
+  </div>
+</section>
+<script>
+// ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다
+(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});}})();
+</script>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

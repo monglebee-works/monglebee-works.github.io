@@ -206,24 +206,35 @@ def log_rows():
     return f'<ol class="lc-log">\n{rows}\n</ol>\n<p>다음 기록은 실제로 돈을 쓰거나 벌었을 때 이 쪽에 한 줄 더합니다.</p>'
 
 
+MOVED = {"lab/consulting/index.html": "/solutions/consulting/", "lab/class/index.html": "/solutions/course/"}
+
+
 def build_sub(frame, lang_menu, ko):
     n = ko["lab.name"]; names = {"ko": ko.get("_lang.name", "한국어")}
     exp = frag("experiment", ko).replace("<!--LOG-->", log_rows())
     spec = [
-        ("lab/consulting/index.html", f"AI 시스템 구축 컨설팅 · {n}", "몽글비제작소가 그동안 막히고 푼 기록을 바탕으로 1인 AI 회사 구축을 돕고, 바이브 코딩 첫걸음부터 강의합니다.",
-         f"{n}=/lab/, 컨설팅", frag("consulting", ko)),
-        ("lab/class/index.html", f"AI 강의 · {n}", "코딩을 몰라도 앱 하나는 만들어 봅니다. 바이브 코딩 첫걸음부터 AI 직원 만들기까지 다섯 과정을 소개합니다.", f"{n}=/lab/, 강의", frag("class", ko)),
+        # 컨설팅·강의는 솔루션으로 옮김(통합기획안 3-2). 옛 주소 /lab/consulting/·/lab/class/ 는 아래 MOVED 가 넘김 쪽으로 남긴다
+        ("solutions/consulting/index.html", "1인 AI 회사 구축 컨설팅 · 몽글비제작소 솔루션", "사장님이 매일 손으로 하던 반복 업무를 AI 도구에 맡길 수 있게, 가게의 일 흐름에 맞춰 함께 세팅합니다.",
+         "솔루션=/solutions/, 1인 AI 회사 구축 컨설팅", frag("consulting", ko)),
+        ("solutions/course/index.html", "AI 직원 만들기 강의 · 몽글비제작소 솔루션", "코딩을 몰라도 내 일을 돕는 AI 직원 하나를 직접 만들어 봅니다. 바이브 코딩 첫걸음부터 다섯 과정을 소개합니다.", "솔루션=/solutions/, AI 직원 만들기 강의", frag("class", ko)),
         ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 기록이 생길 때마다 한 줄씩 남깁니다.", f"{n}=/lab/, 실험", exp),
     ]
     for rel, title, desc, crumbs, body in spec:
         path = "/" + rel[:-len("index.html")]
         s = SUBHEAD.format(site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(title), desc=esc(desc),
                            ogtitle=esc(title.split(" · ")[0]), crumbs=esc(crumbs), ogimg="/img/og.png", body=body)
+        if rel.startswith("solutions/"):
+            s = s.replace('content="lab"', 'content="solutions"', 1)
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
         s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
+    for old_rel, to in MOVED.items():   # 옛 주소는 살려 두고 새 주소로 넘긴다(카톡·검색으로 퍼진 링크용)
+        out = ROOT / old_rel; out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>옮겼습니다 · 몽글비제작소</title>\n'
+                       f'<link rel="canonical" href="{SITE}{to}">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url={to}">\n</head>\n'
+                       f'<body><p>이 쪽은 <a href="{to}">{SITE}{to}</a> 로 옮겼습니다.</p></body>\n</html>\n', encoding="utf-8")
     # 제안서: 다른 하위 쪽과 같은 틀(머리글·바닥글·바탕·글꼴), 모양은 consult.css 의 .lc-prop
     ptitle = "컨설팅과 강의 제안서 · " + n
     pdesc = "몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다."

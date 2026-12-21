@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pb.title}}</title>
+<meta name="description" content="{{pb.desc}}">
+<link rel="canonical" href="{{SITE}}/solutions/playbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{pb.title}}">
+<meta property="og:description" content="{{pb.desc}}">
+<meta property="og:url" content="{{SITE}}/solutions/playbook/">
+<meta property="og:image" content="{{SITE}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="solutions">
+<meta name="mg-crumbs" content="{{sl.crumb}}=/solutions/, {{sol.p.name}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+</head>
+<body class="corp">
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">{{sol.p.name}}</h1>
+      <p class="lead">{{pb.lead}}</p>
+      <div class="actions">{{sl.p.buy}}{{sol.p.btn}}</div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-label="{{sol.p.name}}">
+  <div class="container two">
+    <div>
+      <h2 class="sec-t">{{pb.what}}</h2>
+      <p class="body-l">{{pb.what.p}}</p>
+    </div>
+    <div>
+      <h2 class="sec-t">{{pb.facts.t}}</h2>
+      <dl class="facts-dl">{{pb.facts}}</dl>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{sl.title}}</title>
+<meta name="description" content="{{sl.desc}}">
+<link rel="canonical" href="{{SITE}}/solutions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{sl.title}}">
+<meta property="og:description" content="{{sl.desc}}">
+<meta property="og:url" content="{{SITE}}/solutions/">
+<meta property="og:image" content="{{SITE}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="solutions">
+<meta name="mg-crumbs" content="{{sl.crumb}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+</head>
+<body class="corp">
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">{{hm.sol.t}}</h1>
+      <p class="lead">{{sl.lead}}</p>
+    </div>
+  </div>
+</section>
+<section class="band sol-list" aria-label="{{sl.crumb}}">
+  <div class="container">
+    <article class="sol" id="consulting" aria-labelledby="c-t">
+      <div class="sol-head"><h2 id="c-t">{{sol.c.name}}</h2></div>
+      <div class="sol-body">
+        <p class="one">{{sol.c.one}}</p>
+        <dl class="facts-dl">
+          <dt>{{sl.who}}</dt><dd>{{sl.c.who}}</dd>
+          <dt>{{sl.how}}</dt><dd>{{sl.c.how}}</dd>
+          <dt>{{sl.price}}</dt><dd>{{sl.c.price}}</dd>
+        </dl>
+        <div class="actions">{{sol.c.btn}}{{sl.c.more}}</div>
+      </div>
+    </article>
+    <article class="sol" id="course" aria-labelledby="k-t">
+      <div class="sol-head"><h2 id="k-t">{{sol.k.name}}</h2></div>
+      <div class="sol-body">
+        <p class="one">{{sol.k.one}}</p>
+        <dl class="facts-dl">
+          <dt>{{sl.who}}</dt><dd>{{sl.k.who}}</dd>
+          <dt>{{sl.how}}</dt><dd>{{sl.k.how}}</dd>
+          <dt>{{sl.price}}</dt><dd>{{sl.k.price}}</dd>
+        </dl>
+        <div class="actions">{{sol.k.btn}}</div>
+      </div>
+    </article>
+    <article class="sol" id="playbook" aria-labelledby="p-t">
+      <div class="sol-head"><h2 id="p-t">{{sol.p.name}}</h2></div>
+      <div class="sol-body">
+        <p class="one">{{sol.p.one}}</p>
+        <p class="sub">{{sol.p.facts}}</p>
+        <div class="actions">{{sl.p.buy}}{{sol.p.btn}}{{sl.p.more}}</div>
+      </div>
+    </article>
+    <article class="sol sol-small" id="setup" aria-labelledby="s-t">
+      <div class="sol-head"><span class="num">{{sl.more}}</span><h2 id="s-t">{{sl.s.name}}</h2></div>
+      <div class="sol-body">
+        <p class="one">{{sl.s.one}}</p>
+        <div class="actions">{{sl.s.btn}}{{sl.s.more}}</div>
+      </div>
+    </article>
+    <article class="sol sol-small" id="academy" aria-labelledby="a-t">
+      <div class="sol-head"><span class="num">{{sl.more}}</span><h2 id="a-t">{{sl.a.name}}</h2></div>
+      <div class="sol-body">
+        <p>{{sl.a.one}}</p>
+        <div class="actions">{{sl.a.btn}}</div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="band" aria-labelledby="faq-t">
+  <div class="container two">
+    <div>
+      <h2 id="faq-t" class="sec-t">{{sl.faq.t}}</h2>
+      <dl class="faq">
+{{sl.faq}}
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

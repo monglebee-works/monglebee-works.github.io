@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{in.title}}</title>
+<meta name="description" content="{{in.desc}}">
+<link rel="canonical" href="{{SITE}}/insight/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{404.007}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{in.title}}">
+<meta property="og:description" content="{{in.desc}}">
+<meta property="og:url" content="{{SITE}}/insight/">
+<meta property="og:image" content="{{SITE}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="insight">
+<meta name="mg-crumbs" content="{{in.crumb}}">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+</head>
+<body class="corp">
+<!--#header--><!--/header-->
+<main id="main">
+<section class="page-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">{{in.h1}}</h1>
+      <p class="lead">{{in.lead}}</p>
+      {{in.lang}}
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="tech-t">
+  <div class="container">
+    <div class="sec-row"><h2 id="tech-t" class="sec-t">{{in.tech.t}}</h2>{{in.tech.all}}</div>
+    <!--#insight-tech-->
+  </div>
+</section>
+<section class="band" aria-labelledby="sec-t">
+  <div class="container">
+    <div class="sec-row"><h2 id="sec-t" class="sec-t">{{in.sec.t}}</h2>{{in.sec.all}}</div>
+    <p class="sec-lead">{{in.sec.p}}</p>
+    <!--#insight-security-->
+  </div>
+</section>
+<section class="band" aria-labelledby="brf-t">
+  <div class="container">
+    <div class="sec-row"><h2 id="brf-t" class="sec-t">{{in.brf.t}}</h2>{{in.brf.all}}</div>
+    <!--#insight-briefing-->
+  </div>
+</section>
+<section class="band" aria-labelledby="lab-t">
+  <div class="container">
+    <div class="sec-row"><h2 id="lab-t" class="sec-t">{{in.lab.t}}</h2>{{in.lab.all}}</div>
+    <!--#insight-lab-->
+  </div>
+</section>
+<!--#kaei-band-insight-->
+</main>
+<!--#footer--><!--/footer-->
+</body>
+</html>

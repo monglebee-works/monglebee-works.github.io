@@ -40,6 +40,7 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 
 APPS = appdata.load()
+INSIGHT = tech.insight_parts()   # 첫 화면·/insight/ 의 최근 글(한국어 글이라 영어판에도 그대로)
 SHOP = shopdata.load()
 TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
@@ -114,13 +115,19 @@ def lang_menu(rel, lang, all_langs, names, d):
             f'<ul>{items}</ul></details>')
 
 
+# 위 메뉴 다섯 칸(회사·제품·솔루션·AI 인사이트·인증원)에 옛 갈래(mg-section)를 묶는다. 놀이터·테스트(젤리비 서랍)는 메뉴 칸이 없어 표시 없음.
+SEC_MENU = {"story": "about", "notice": "about", "brand": "about", "friends": "about", "shop": "apps",
+            "tech": "insight", "briefing": "insight", "lab": "insight", "play": "", "test": ""}
+
+
 def frame(s, d, missing):
     """<!--#header--> <!--#footer--> 자리에 머리글(메뉴·길 표시)·바닥글을 끼운다. 다시 돌려도 같은 결과."""
     menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
     sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
     spec = (re.search(r'<meta name="mg-crumbs" content="([^"]*)"', s) or [None, ""])[1]
     head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu)
-    if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
+    sec = SEC_MENU.get(sec, sec)  # 옛 갈래 이름 → 새 위 메뉴 칸(통합기획안 3-2)
+    if sec:  # 위쪽 메뉴와 휴대폰 앞 네 칸 모두에 현재 칸 표시
         head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     head += crumbs(spec, d)
     # AI 랩 칸(메뉴·탭 줄 맨 앞): 랩을 만들 때 모든 언어에. 영어 쪽도 한국어 /lab/ 로 간다(hreflang="ko"). 끄기는 _build/lab.py 의 LAUNCH
@@ -480,8 +487,14 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
     # 한국어판에만 있는 덩어리(앱스토어용 영어 병기)는 다른 언어판에서 뺀다.
     s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
+    s = s.replace("<!--#top-apps-->", (PARTS / "top-apps.html").read_text(encoding="utf-8"))   # 대표 앱 둘(첫 화면·/apps/ 같이)
+    band = (PARTS / "kaei-band.html").read_text(encoding="utf-8")   # 인증원 띠(통합기획안 4-1): 몽글비 쪽에서 인증원 색이 나오는 유일한 자리
+    s = s.replace("<!--#kaei-band-->", band).replace("<!--#kaei-band-insight-->", band)
     s = s.replace("<!--#diskone-store-->", diskone_store(lang))
     s = fill(s, d, missing)
+    for k, v in INSIGHT.items():   # 영어 첫 화면은 한국어 글 목록 대신 안내 한 줄(인사이트 쪽은 「한국어 글」 안내와 함께 목록)
+        en_note = {"<!--#home-insight-->": "hm.ins.note", "<!--#insight-lab-->": "in.lab.note"}.get(k) if lang != "ko" else None
+        s = s.replace(k, d[en_note] if en_note else v if lang == "ko" else v.replace('<b class="tag">보안 노트</b>', '<b class="tag">Security note</b>'))   # 랩 도구는 한국어뿐이라 영어판엔 안내 한 줄
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#shop-products-->", shopdata.grid(SHOP, lang, d)).replace("<!--#shop-mini-->", shopdata.mini(SHOP, lang, d))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))

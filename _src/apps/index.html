@@ -22,31 +22,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
 </head>
-<body>
+<body class="corp">
 <!--#header--><!--/header-->
 <main id="main">
-<section class="page-head on-night" aria-labelledby="t">
+<section class="page-head" aria-labelledby="t">
   <div class="container">
     <div>
-      <h1 id="t">{{404.005}}</h1>
-      <p class="lead">{{apps.002}}</p>
+      <h1 id="t">{{ap.h1}}</h1>
+      <p class="lead">{{ap.lead}}</p>
     </div>
-    <img class="art px" src="/img/px/jellybee-shift-honey.svg" width="200" height="200" alt="">
   </div>
 </section>
-<section class="band cream-2" aria-label="{{apps.026}}">
+<section class="band" aria-labelledby="top-t">
   <div class="container">
-    <!-- 앱 카드는 _src/apps.json 에서 만들어 들어간다 (앱을 더하려면 그 파일에 한 줄) -->
+    <h2 id="top-t" class="sec-t">{{hm.top.t}}</h2>
+    <!--#top-apps-->
+  </div>
+</section>
+<section class="band" aria-label="{{ap.rest}}">
+  <div class="container">
+    <!-- 나머지 앱 카드는 _src/apps.json 에서 만들어 들어간다 (앱을 더하려면 그 파일에 한 줄) -->
     <!--#apps-grid-->
-    <article class="shelf-item next" aria-labelledby="next-title">
-      <img class="stamp px" src="/img/px/stamp-soon.svg" width="200" height="110" alt="{{apps.030}}">
-      <div class="shelf-text">
-        <h3 id="next-title">{{apps.022}}</h3>
-        <p>{{apps.023}}</p>
-        <div class="actions"><a class="btn paper" href="https://pf.kakao.com/_fnmxmX/chat">{{apps.024}}</a></div>
-      </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="ac-t">
+  <div class="container">
+    <article class="sol sol-small" aria-labelledby="ac-t">
+      <div class="sol-head"><h2 id="ac-t">{{ap.academy.t}}</h2></div>
+      <div class="sol-body"><p>{{apps.019}}</p><div class="actions"><a class="btn line" href="/apps/academy.html">{{apps.020}}</a><a class="btn line" href="/solutions/">{{hm.cta.sol}}</a></div></div>
     </article>
+  </div>
+</section>
+<section class="drawer-line" aria-label="{{foot.drawer}}">
+  <div class="container">
+    <img class="px" src="/img/px/jellybee.svg" width="40" height="40" alt="">
+    <p>{{ap.drawer}}</p>
+    {{hm.drawer.go}}
   </div>
 </section>
 </main>

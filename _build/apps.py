@@ -97,23 +97,6 @@ def card(a, lang, d, today):
         f'<div class="actions">{get_btn(a, lang, d)}</div></div></li>')
 
 
-def feat_app(apps):
-    cand = [a for a in apps if a["status"] == "out" and a.get("free") and a.get("released") and not a.get("toy")]
-    return max(cand, key=lambda x: x["released"]) if cand else None
-
-
-def featured(apps, lang, d, today):
-    a = feat_app(apps)
-    if not a:
-        return ""
-    return (
-        f'<section class="app-new" aria-labelledby="new-t"><h2 id="new-t">{d["apps.031"]}</h2>'
-        f'<article class="app-feat"><figure class="app-pic">{pic(a, lang, d)}</figure>'
-        f'<div class="app-body"><div class="facts">{tags(a, lang, d, today)}</div>'
-        f'<h3>{E(pick(a["name"], lang))}</h3><p class="one">{E(pick(a["one"], lang))}</p>'
-        f'<p class="only">{only_line(a, lang, d)}</p>'
-        f'<div class="actions">{get_btn(a, lang, d)}<a class="btn line" href="{url(a)}">{d["apps.042"]}</a></div></div></article></section>')
-
 
 JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button'),c=document.querySelectorAll('.app-card');"
       "b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;"
@@ -122,21 +105,19 @@ JS = ("<script>(function(){var b=document.querySelectorAll('.app-filter button')
       "document.querySelectorAll('.tag.new').forEach(function(t){if((Date.now()-new Date(t.dataset.released))/864e5>=14)t.remove()})})();</script>")
 
 
+TOP = ("diskone", "hankan", "academy")
+
+
 def grid(apps, lang, d, today):
-    real = [a for a in apps if not a.get("toy")]  # 진짜 앱 먼저, 웹 장난감(toy)은 맨 뒤
-    fa = feat_app(apps)
-    order = [a for st in ("out", "beta", "soon") for a in real if a["status"] == st] + [a for a in apps if a.get("toy")]
+    # 제품 쪽(통합기획안 3-3 (3)): 대표 앱 둘(_parts/top-apps.html)·학원용은 따로 칸이 있어 빼고, 웹 장난감(toy)은 젤리비 서랍(/play/)으로 보낸다
+    real = [a for a in apps if not a.get("toy") and a["slug"] not in TOP]
+    order = [a for st in ("out", "beta", "soon") for a in real if a["status"] == st]
     chips = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{d[v]}</button>'
-                    for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037"), ("web", "apps.049")))
-    return (f'{featured(apps, lang, d, today)}<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["apps.040"]}</h2>'
+                    for k, v in (("all", "apps.038"), ("mac", "apps.035"), ("iphone", "apps.036"), ("ipad", "apps.037")))
+    return (f'<section class="app-all" aria-labelledby="all-t"><h2 id="all-t">{d["ap.rest"]}</h2>'
             f'<div class="app-filter" role="group" aria-label="{d["apps.039"]}">{chips}</div>'
-            f'<ul class="app-grid">{"".join(feat_card(a, lang, d, today, fa) for a in order)}</ul></section>{JS}')
+            f'<ul class="app-grid">{"".join(card(a, lang, d, today) for a in order)}</ul></section>{JS}')
 
-
-def feat_card(a, lang, d, today, fa):
-    """큰 칸에 나온 앱은 「전체」 목록 줄에서 숨기고, 기기 거르기를 누르면 보인다."""
-    c = card(a, lang, d, today)
-    return c.replace('<li class="app-card', '<li data-feat hidden class="app-card', 1) if a is fa else c
 
 
 def detail(a, lang, d, today):

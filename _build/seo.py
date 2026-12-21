@@ -85,11 +85,13 @@ def lazy_after_first_section(s):
 def fix(rel, s, apps, live_tests):
     s = LD.sub("", s)
     # canonical 은 쪽마다 제 주소 하나(놀이터 영어판은 한국어 쪽을 읽어 지으므로 겹치지 않게 늘 새로 단다)
+    moved = re.search(r'<link rel="canonical" href="([^"]+)"', s) if 'content="0; url=/' in s else None  # 사이트 안 넘김 쪽(lab.py MOVED)은 새 주소를 대표로 둔다
     s = re.sub(r'<link rel="canonical"[^>]*>\n?', "", s)
-    s = s.replace("</head>", f'<link rel="canonical" href="{url_of(rel)}">\n</head>', 1)
+    s = s.replace("</head>", f'<link rel="canonical" href="{moved[1] if moved else url_of(rel)}">\n</head>', 1)
     # 글자 종류 표시는 <head> 맨 앞에: 통계 코드 뒤면 첫 1024바이트를 넘는데, 새 자리는 응답에 charset 을 적지 않아 글자가 깨질 수 있다
     # 그 바로 뒤에 옛 주소 손님을 새 주소로 보내는 한 줄(siteurl.MOVE). 통계 코드보다 먼저 돌아 옛 주소 방문은 세지 않는다
-    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("<head>", '<head>\n<meta charset="utf-8">\n' + MOVE, 1)
+    s = re.sub(r'\n?<meta name="color-scheme"[^>]*>', "", s)  # 사파리 적응형 다크 모드가 밝은 쪽을 멋대로 어둡게 바꾸지 않게(light only)
+    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("<head>", '<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light only">\n' + MOVE, 1)
     s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m[1])}</title>", s, count=1, flags=re.S)
     if 'name="robots" content="noindex' not in s:
         g = ld_for(rel, s, apps, live_tests)

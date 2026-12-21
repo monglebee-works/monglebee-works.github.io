@@ -15,6 +15,9 @@ TAGS = {"AI": "AI", "IT": "IT", "앱 개발": "앱 개발에 바로 쓸 것"}   
 NEED = ["날짜", "제목", "요약", "갈래", "무엇", "원문"]
 SEC = ["뭐가 새로운가", "누구에게 쓸모 있나", "우리가 써 본 결과"]   # 마지막 칸만 비어 있으면 숨김
 SERIES = {"security": ("몽글비 보안 노트", "해킹 원리를 연습 서버에서 직접 재현해 보고, 막는 방법까지 쉬운 말로 적어요.")}
+# 목록 위 갈래 줄(통합기획안 3-3 (5)): 글이 적어 주제별 거르기 대신 AI 인사이트 세 줄기로 가는 줄
+FILTER = ('<nav class="tc-filter" aria-label="AI 인사이트 갈래"><a href="/tech/" aria-current="page">기술 동향 전체</a>'
+          '<a href="/tech/security/">몽글비 보안 노트</a><a href="/briefing/">몽글브리핑</a><a href="/lab/">AI 랩 무료 도구</a></nav>\n')
 H1, LEAD = "AI·IT 기술 동향", "새로 나온 AI·IT 소식 가운데 쓸모 있는 것만 골라, 무엇이 새로운지 쉬운 말로 적어요."
 
 
@@ -128,7 +131,7 @@ def build(frame, gtm, lang_menu, ko):
     ps = posts(); PAGES.clear()
     head = briefing.HEAD.replace('{site}/img/og.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
     pages = [("tech/index.html", dict(ogimg="/img/og.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
-              f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + "".join(f'<p class="tc-series-link"><a href="/tech/{n}/">연재 · {t[0]} →</a></p>' for n, t in SERIES.items()) + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
+              f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + FILTER + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
     for p in ps:
         pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
     for name, (sh1, slead) in SERIES.items():
@@ -140,7 +143,9 @@ def build(frame, gtm, lang_menu, ko):
             pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
                           f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n<nav class="tc-nav"><a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
     names = {"ko": ko.get("_lang.name", "한국어")}
+    band = re.sub(r"\{\{([\w.]+)\}\}", lambda x: ko[x[1]], (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8"))
     for rel, m, body in pages:
+        body += "\n" + band   # AI 인사이트 글 아래 공통 인증원 띠(통합기획안 4-1의 3)
         path = "/" + rel[:-len("index.html")]
         s = head.format(site=SITE, path=path, site_name=esc(ko["404.007"]), body=body, **{k: esc(v) for k, v in m.items()})
         s = gtm(frame(s, ko, set())).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
@@ -148,3 +153,37 @@ def build(frame, gtm, lang_menu, ko):
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
     return len(pages)
+
+
+# ---- 첫 화면·/insight/ 에 끼우는 최근 글 목록(통합기획안 3-3 (1)5·(5)). build.py 의 build_page 가 <!--#home-insight--> 등 자리에 넣는다 ----
+def _li(url, day, title, line, tag=""):
+    t = f'<b class="tag">{esc(tag)}</b>' if tag else ""
+    return (f'<li><a href="{url}"><time class="mono" datetime="{day}">{day.replace("-", ".")}</time>'
+            f'<div>{t}<h3>{esc(title)}</h3><p>{esc(line)}</p></div></a></li>')
+
+
+def _ul(items):
+    return '<ul class="posts ins-posts">' + "".join(items) + "</ul>"
+
+
+def _first(t):
+    """도구 설명의 첫 문장만(두 줄에서 말 중간에 잘리지 않게)."""
+    s = re.split(r"(?<=[.요다])\s", t)[0]
+    # 회사 층(인사이트)에선 「~합니다」로. shortcut: 랩 도구 설명 끝맺음 세 가지만, 새 끝맺음이 생기면 여기에 더한다
+    for a, b in (("줘요.", "줍니다."), ("만들어요.", "만듭니다."), ("내려받아요.", "내려받습니다.")):
+        s = s.replace(a, b)
+    return s
+
+
+def insight_parts():
+    import json
+    ps = posts()
+    sec = sorted(sposts("security"), key=lambda p: p["날짜"], reverse=True)
+    tech = [_li(f'/tech/{p["slug"]}/', p["날짜"], p["제목"], p["요약"], TAGS[p["갈래"]]) for p in ps]
+    secs = [_li(f'/tech/security/{p["slug"]}/', p["날짜"], p["제목"], p["요약"], "보안 노트") for p in sec]
+    brf = [_li(f'/briefing/{p["n"]}/', p["day"], p["title"], p.get("sum", "")) for p in briefing.posts()[:2]]
+    tools = [p for p in json.loads((ROOT / "_templates" / "lab" / "pages.json").read_text(encoding="utf-8")) if p["slug"]][:6]
+    lab = '<ul class="tool-grid">' + "".join(f'<li><a href="/lab/{p["slug"]}/"><strong>{esc(p.get("name") or p["title"].split(":")[0])}</strong><span>{esc(_first(p["desc"]))}</span></a></li>' for p in tools) + "</ul>"
+    home = tech[:1] + secs[:1] + tech[1:2]   # 가운데 하나는 보안 노트 최신 글
+    return {"<!--#home-insight-->": _ul(home), "<!--#insight-tech-->": _ul(tech[:5]), "<!--#insight-security-->": _ul(secs[:3]),
+            "<!--#insight-briefing-->": _ul(brf), "<!--#insight-lab-->": lab}

@@ -130,6 +130,9 @@ Monglebee Works X
 ## common.041
 We use Google Analytics for visit statistics.
 
+## foot.biz
+<span>Business registration no. 164-56-01066</span><span>Contact <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
+
 ## common.029
 Skip to content
 
@@ -1325,25 +1328,25 @@ The real test screen (English version).
 Why we make things
 
 ## home.011
-Apps that look useless to the world, but someone out there truly needs. Made way too well, for just one person.
+We turn clear needs into products, even when few people share them, and hold small features to the same standard.
 
 ## home.012
 It always starts with Captain Bee muttering, “This is annoying.” When his handwriting looks off, or when checking a drive's speed means opening two apps. Then Jellybee tilts its head and takes off: “Shall we build it?”
 
 ## home.013
-Whatever we make, we make it properly
+Checked before release
 
 ## home.014
 Even the useless-looking things, down to the last screw.
 
 ## home.015
-If one person needs it, we build it
+Clear needs, even small ones
 
 ## home.016
 That alone is reason enough.
 
 ## home.017
-Prices first, honestly
+Prices stated up front
 
 ## home.018
 DiskOne has every feature free until December 31. For anything paid, we always tell you before you pay.
@@ -1430,7 +1433,7 @@ Latest news
 Captain Bee: a honey jar in the apron, one finger raised
 
 ## home.048
-Three promises
+Operating principles
 
 ## home.049
 Jellybee switching into work mode
@@ -1730,7 +1733,7 @@ How Monglebee Works, a studio for apps, AI tools and security notes, came to be,
 Mission
 
 ## story.004
-It starts with something that bugged Captain Bee. We build what's missing, or fix what's there. Lots of it looks useless.
+We start from problems we have run into ourselves, then build the missing tool or improve an existing one.
 
 ## story.005
 The story in six chapters
@@ -1802,34 +1805,16 @@ What Monglebee Works makes may look useless to the world, but someone out there 
 Chapter 5: the workshop at 3 a.m.
 
 ## story.028
-Even the useless-looking things, way too well.
+Every feature is checked on a real screen before release.
 
 ## story.029
-If even one person truly needs it, we build it.
+When a need is clear, we build for it even if few people share it.
 
 ## story.030
-Paid options are only extras, and we always tell you before you pay.
-
-## story.031
-Jellybee welfare
-
-## story.032
-A hive that takes AI welfare (half) seriously. Squishy at rest, suited up at work.
-
-## story.033
-Our Jellybees never get nagged about tokens.
-
-## story.034
-Yes, our AI have paid leave. Well, pretend leave. We mean it anyway.
-
-## story.035
-Captain Bee doesn't just sip honey. He stays up through the night too, patting shoulders.
-
-## story.036
-Paid features are honey money: they keep Captain Bee fed and pay for the next app and the Jellybees' snacks (server bills).
+Basic features are free. Prices for paid features are stated before you pay.
 
 ## story.037
-A studio for apps, AI tools and security notes. How Monglebee Works began in six chapters, three promises and Jellybee welfare.
+How Monglebee Works, a studio for apps, AI tools and security notes, began: six chapters and our operating principles.
 
 ## story.038
 Story
@@ -1839,9 +1824,6 @@ Monglebee Works stamp
 
 ## story.040
 Pixel art of the workshop at 3 a.m.
-
-## story.041
-Jellybee transforming for work
 
 ## apps.031
 New free app
@@ -5420,3 +5402,518 @@ Home PC AI spec check prompt
 
 ## lab.name
 Monglebee AI Lab
+
+## nav.about
+<a href="/about/" data-sec="about">Company</a>
+
+## nav.apps
+<a href="/apps/" data-sec="apps">Products</a>
+
+## nav.solutions
+<a href="/solutions/" data-sec="solutions">Solutions</a>
+
+## nav.insight
+<a href="/insight/" data-sec="insight">AI Insight</a>
+
+## nav.insight.short
+<a href="/insight/" data-sec="insight">Insight</a>
+
+## nav.kaei
+KAEI
+
+## nav.soon
+Coming soon
+
+## nav.contact
+<a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
+
+## foot.line
+A technology company that builds everything from small apps to AI adoption, properly to the last detail.
+
+## foot.company
+Company
+
+## foot.about
+<a href="/about/">About</a>
+
+## foot.contact
+<a href="/contact/">Contact</a>
+
+## foot.products
+Products
+
+## foot.solutions
+<a href="/solutions/">Solutions</a>
+
+## foot.drawer
+Jellybee's Drawer
+
+## foot.play
+<a href="/play/">Playground</a>
+
+## foot.test
+<a href="/test/">Tests</a>
+
+## foot.village
+<a href="/village/">Monglebee Village</a>
+
+## kaei.band.aria
+About the Korea AI Education Institute
+
+## kaei.band.name
+KAEI · KAIQ certification
+
+## kaei.band.btn
+<span class="btn kaei-soon" aria-disabled="true">About KAIQ certification <small>Site coming soon</small></span>
+
+## hm.title
+Monglebee Works | From small apps to AI adoption
+
+## hm.desc
+Monglebee Works makes iPad and Mac apps and helps teams and academies bring AI into their daily work.
+
+## hm.h1
+From small apps to AI adoption, built properly to the last detail.
+
+## hm.lead
+Monglebee Works makes iPad and Mac apps and helps teams and academies bring AI into their daily work.
+
+## hm.cta.sol
+See solutions
+
+## hm.cta.apps
+See our apps
+
+## hm.top.t
+Main products
+
+## hm.top.p
+Two apps for iPad and Mac.
+
+## top.hk.sub
+Our own AI scoring engine · iPad and Apple Pencil
+
+## top.hk.tag
+iPad
+
+## top.do.sub
+Mac SSD health and speed on one screen
+
+## top.do.tag
+Mac
+
+## top.more
+Details
+
+## hm.sol.t
+Three ways to bring AI into your work
+
+## hm.sol.p
+We help small shops, small teams and academies hand their daily repeat work to AI tools.
+
+## sol.c.name
+AI company setup consulting
+
+## sol.c.one
+We set up AI tools around how your shop actually works, so the repeat work you do by hand every day can go to them.
+
+## sol.c.btn
+<a class="btn" href="/contact/?topic=consulting">Ask for a consultation</a>
+
+## sol.k.name
+Build-your-AI-staff course
+
+## sol.k.one
+No coding needed. You build one AI helper for your own work, by hand.
+
+## sol.k.btn
+<a class="btn line" href="/solutions/course/" hreflang="ko">Course details (Korean)</a>
+
+## sol.p.name
+AI Staff Mistake Notes: Starter Pack
+
+## sol.p.one
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one.
+
+## sol.p.facts
+28-page PDF in Korean, 9,900 KRW, sold on Postype
+
+## sol.p.btn
+<a class="btn line" href="/shop/item.html">Free sample</a>
+
+## hm.academy
+For academies there is also the <a href="/apps/academy.html">Bobby-ssam academy manager</a>: substitutes, leave and timetables on one screen.
+
+## hm.ins.t
+Latest AI tech news
+
+## hm.ins.all
+<a class="btn line" href="/tech/" hreflang="ko">All tech news (Korean)</a>
+
+## hm.ins.sec
+<a class="btn line" href="/tech/security/" hreflang="ko">Security Notes (Korean)</a>
+
+## hm.pr.t
+Operating principles
+
+## hm.pr1.t
+Checked before release
+
+## hm.pr1.p
+Every feature is checked on a real screen before release.
+
+## hm.pr2.t
+Clear needs, even small ones
+
+## hm.pr2.p
+When a need is clear, we build for it even if few people share it.
+
+## hm.pr3.t
+Prices stated up front
+
+## hm.pr3.p
+Basic features are free. Prices for paid features are stated before you pay.
+
+## hm.pr.go
+<a class="btn line" href="/about/">About us</a>
+
+## hm.drawer
+Web toys and tests are collected in Jellybee's Drawer.
+
+## hm.drawer.go
+<a class="btn line" href="/play/">Open the drawer</a>
+
+## ab.title
+About · Monglebee Works
+
+## ab.desc
+Monglebee Works builds everything from small apps to AI adoption, properly to the last detail. What we do, our promises, how we work, and company details.
+
+## ab.crumb
+About
+
+## ab.h1
+Monglebee Works is a technology company that builds everything from small apps to AI adoption, properly to the last detail.
+
+## ab.lead
+We make iPad and Mac apps and help teams and academies adopt AI.
+
+## ab.do.t
+What we do
+
+## ab.do1
+<a href="/apps/">Products</a>
+
+## ab.do1.p
+Apps for iPad, Mac and iPhone. Our main products are Hankan, a handwriting coach, and DiskOne, a Mac SSD checker.
+
+## ab.do2
+<a href="/solutions/">Solutions</a>
+
+## ab.do2.p
+Consulting, courses, guides and setup that help small shops, teams and academies bring AI into their work.
+
+## ab.do3
+<a href="/insight/">AI Insight</a>
+
+## ab.do3.p
+AI tech news and security notes, plus free no-install tools in the AI Lab.
+
+## ab.why.t
+Why we build
+
+## ab.why.q
+We turn clear needs into products, even when few people share them, and hold small features to the same standard.
+
+## ab.pr.t
+Operating principles
+
+## ab.pr1.t
+Checked before release
+
+## ab.pr1.p
+Every feature is checked on a real screen before release.
+
+## ab.pr2.t
+Clear needs, even small ones
+
+## ab.pr2.p
+When a need is clear, we build for it even if few people share it.
+
+## ab.pr3.t
+Prices stated up front
+
+## ab.pr3.p
+Basic features are free. Prices for paid features are stated before you pay.
+
+## ab.way.t
+How we work
+
+## ab.way1
+We check every result on a real screen before release.
+
+## ab.way2
+Anything we could not verify is stated as unverified.
+
+## ab.way3
+Prices and paid features are stated before you pay.
+
+## ab.info.t
+Company details
+
+## ab.info.name
+Name
+
+## ab.info.name.v
+Monglebee Works (몽글비제작소)
+
+## ab.info.mail
+Email
+
+## ab.info.kakao
+KakaoTalk
+
+## ab.info.kakao.v
+<a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk channel “몽글비제작소”</a>
+
+## sl.title
+Solutions: three ways to bring AI into your work · Monglebee Works
+
+## sl.desc
+AI company setup consulting, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.
+
+## sl.crumb
+Solutions
+
+## sl.lead
+We help small shops, small teams and academies hand their daily repeat work to AI tools and catch AI mistakes before they happen. Sessions are currently held in Korean.
+
+## sl.who
+For
+
+## sl.how
+How
+
+## sl.price
+Price
+
+## sl.c.who
+Owners and small teams who answer inquiries, sort schedules and make documents by hand every day
+
+## sl.c.how
+Consultation → diagnosis → setup → review. You can start with a short session on a single issue.
+
+## sl.c.price
+Stated after we confirm the scope, before work starts.
+
+## sl.c.more
+<a class="btn line" href="/solutions/consulting/" hreflang="ko">Details (Korean)</a>
+
+## sl.k.who
+From first-time coders to teams who want to hand repeat work to AI
+
+## sl.k.how
+Five courses, online or in person, scheduled around you.
+
+## sl.k.price
+Stated after we confirm the course and group size, before the course begins.
+
+## sl.p.buy
+<a class="btn" href="https://www.postype.com/@monglebeeworks/post/23867965" target="_blank" rel="noopener">Buy on Postype ↗</a>
+
+## sl.p.more
+<a class="btn line" href="/solutions/playbook/">Details</a>
+
+## sl.s.name
+AI tool setup
+
+## sl.s.one
+We configure AI tools such as Claude Code and Codex for your team's work.
+
+## sl.s.btn
+<a class="btn" href="/contact/?topic=setup">Ask about setup</a>
+
+## sl.s.more
+<a class="btn line" href="/solutions/setup/">Details</a>
+
+## sl.a.name
+For academies: Bobby-ssam academy manager
+
+## sl.a.one
+Substitute teachers, leave and timetables on one screen.
+
+## sl.a.btn
+<a class="btn line" href="/apps/academy.html">Details</a>
+
+## sl.faq.t
+Common questions
+
+## sl.faq
+<dt>When will I know the price?</dt><dd>After we confirm the scope, before work starts. Fixed prices, like the Mistake Notes pack, are listed on this page.</dd>
+<dt>Can it be done remotely?</dt><dd>We start over KakaoTalk or email. Whether we meet in person or by video is decided in that first talk.</dd>
+<dt>Who holds the rights to the results?</dt><dd>The scope of use for the configuration files and documents is agreed in writing before work starts.</dd>
+
+## pb.title
+AI Staff Mistake Notes: Starter Pack · Monglebee Works
+
+## pb.desc
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one. 28-page PDF in Korean, 9,900 KRW, sold on Postype.
+
+## pb.lead
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one, in one PDF.
+
+## pb.what
+What's inside
+
+## pb.what.p
+Twenty mistake types, each with one real scene and the one line that stops it next time. “Type 2. Not checking line by line against the source” is free as a sample.
+
+## pb.facts.t
+Purchase details
+
+## pb.facts
+<dt>Format</dt><dd>28-page PDF in Korean</dd><dt>Price</dt><dd>9,900 KRW</dd><dt>Sold on</dt><dd>Postype (Monglebee Works channel)</dd>
+
+## st.title
+AI tool setup · Monglebee Works solutions
+
+## st.desc
+We configure AI tools such as Claude Code and Codex for your team's work. To do it yourself, use the free setup tool in the AI Lab.
+
+## st.lead
+We configure AI tools such as Claude Code and Codex for your team's work.
+
+## st.do.t
+What we do
+
+## st.do
+<li>Hear what your team does and decide which tool gets which job.</li>
+<li>Write the rules and the don'ts the tools must always follow.</li>
+<li>Hand them real work for the first few days and fix what goes off.</li>
+
+## st.self.t
+Try it yourself
+
+## st.self.p
+Simple setups can be made for free with the <a href="/lab/setting/" hreflang="ko">one-click AI agent setup tool in the AI Lab (Korean)</a>. If you need help, contact us.
+
+## in.title
+AI Insight: AI and security news we checked ourselves, plus free tools · Monglebee Works
+
+## in.desc
+AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.
+
+## in.crumb
+AI Insight
+
+## in.h1
+AI Insight
+
+## in.lead
+AI and security news we checked ourselves, plus free tools.
+
+## in.tech.t
+AI tech news
+
+## in.tech.all
+<a class="btn line" href="/tech/" hreflang="ko">See all</a>
+
+## in.sec.t
+Monglebee Security Notes
+
+## in.sec.p
+We reproduce each issue on a practice server and write down the order to block it.
+
+## in.sec.all
+<a class="btn line" href="/tech/security/" hreflang="ko">All security notes</a>
+
+## in.brf.t
+Monglebriefing
+
+## in.brf.all
+<a class="btn line" href="/briefing/" hreflang="ko">All issues</a>
+
+## in.lab.t
+AI Lab: free tools, no install
+
+## in.lab.all
+<a class="btn line" href="/lab/" hreflang="ko">All tools</a>
+
+## in.lab.note
+<p class="note">The tools are in Korean only for now. Use the button above to open AI Lab.</p>
+
+## in.lang
+<p class="note">Articles are written in Korean. Titles below are shown as published.</p>
+
+## ct.title
+Contact · Monglebee Works
+
+## ct.desc
+We take questions about consulting, courses, AI setup and our apps by email or KakaoTalk.
+
+## ct.crumb
+Contact
+
+## ct.h1
+Contact
+
+## ct.lead
+Choose a topic and write to us by email or KakaoTalk. We will reply after reviewing your message.
+
+## ct.pick
+Topic
+
+## ct.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI company setup, work automation</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI setup</strong><span>Claude Code and Codex setup</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BApp%5D" data-topic="app"><strong>Apps</strong><span>How-to, bug reports, refunds and payments</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BOther%5D" data-topic="etc"><strong>Other</strong><span>Partnerships, press, anything else</span></a></li>
+
+## ct.ways
+How to reach us
+
+## ct.mail
+<a class="btn" href="mailto:hello@monglebee.com">Email · hello@monglebee.com</a>
+
+## ct.kakao
+<a class="btn line" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">Ask on KakaoTalk ↗</a>
+
+## ct.app
+App how-tos are in <a href="/diskone/help/">DiskOne help</a> and <a href="/hankan/support.html">Hankan support</a>.
+
+## ct.kaei
+For KAIQ certification, please contact KAEI. KAEI's contact desk is being prepared with its site.
+
+## play.drawer
+Odd things that look useless but are made properly
+
+## play.lab
+<a class="btn line" href="/lab/experiment/" hreflang="ko">AI 200,000-won experiment (Korean)</a>
+
+## ap.h1
+Apps made by Monglebee Works
+
+## ap.lead
+Basic features are free. Prices for paid features are stated before you pay.
+
+## ap.rest
+More apps
+
+## ap.academy.t
+For academies: Bobby-ssam academy manager
+
+## ap.drawer
+Web toys are collected in Jellybee's Drawer.
+
+## top.do.alt
+DiskOne diagnosis screen: an external SSD at 58% life left, estimated years by usage, hours, temperature and connection
+
+## nav.contact.short
+Contact
+
+## sl.more
+Also
+
+## hm.ins.note
+<p class="aside-line">We write our AI tech news and Security Notes in Korean. <a href="/insight/">See AI Insight</a> for the latest titles.</p>
