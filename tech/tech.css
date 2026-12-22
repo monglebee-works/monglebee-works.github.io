@@ -35,6 +35,7 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-series table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; line-height: 1.5; background: var(--tc-surface); }
 .tc-series th, .tc-series td { padding: 8px 12px; border: 1px solid var(--tc-hair); text-align: left; vertical-align: top; }
 .tc-series th { background: #ECEBE5; font-weight: 400; }
+@media (max-width: 599px) { .tc-series table { min-width: 0; font-size: 14px; } .tc-series th, .tc-series td { padding: 8px 6px; word-break: keep-all; } }   /* 휴대폰에서 마지막 열까지 보이게 */
 .tc-series figure { margin: 0 0 24px; } .tc-series figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--tc-hair); border-radius: 10px; }
 .tc-series figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--tc-soft); }
 .tc-series blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--tc-accent); color: var(--tc-soft); } .tc-series blockquote p { margin: 0; }
