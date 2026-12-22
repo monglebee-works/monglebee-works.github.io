@@ -671,7 +671,7 @@ body.toy-page :is(.others, .mgs-others) .toy { background: none; border: 0; bord
 /* ── 휴대폰 ───────────────────────── */
 @media (max-width: 599px) {
   :root { --gutter: 16px; --s8: 48px; --s9: 64px; --text-hero: 2rem; --text-h2: 1.5rem; --text-h3: 1.125rem; --text-lg: 1.125rem; }
-  .logo { font-size: var(--text-sm); gap: var(--s2); white-space: nowrap; }   /* 영어 「Monglebee Works」도 한 줄, 360px 에서도 옆 단추와 안 겹침 */
+  .logo { font-size: var(--text-sm); gap: var(--s2); white-space: nowrap; }
   .logo img { width: 28px; height: 28px; }
   .site-head .container { gap: var(--s2); }
   .site-head .menu-toggle, .site-head .lang-pick summary { padding-inline: var(--s2); }
@@ -885,3 +885,4 @@ body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; 
 .menu a { color: var(--ink); font-size: 0.9375rem; }
 .head-contact { display: none; }
 @media (max-width: 1023px) { .head-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); background: var(--accent); color: var(--ink); border-radius: var(--radius); font-family: var(--font-head); font-weight: 600; font-size: var(--text-sm); text-decoration: none; } .head-contact + .menu-wrap { margin-left: 0; } }
+@media (max-width: 599px) { .site-head:lang(en) .container { gap: var(--s1); } .site-head:lang(en) .logo { white-space: normal; line-height: 1.15; } .site-head:lang(en) .head-contact { padding-inline: var(--s2); } }  /* 영어는 글자가 길어 좁을 때만 로고를 두 줄로 */
