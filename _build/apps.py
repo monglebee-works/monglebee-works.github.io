@@ -141,7 +141,7 @@ def detail(a, lang, d, today):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{one}">
 <meta property="og:url" content="{SITE}{page}">
-<meta property="og:image" content="{SITE}/img/og.png">
+<meta property="og:image" content="{SITE}/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="apps">
 <meta name="mg-crumbs" content="{d["common.003"]}=/apps/, {name}">

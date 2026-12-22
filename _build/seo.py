@@ -38,7 +38,7 @@ def ld_for(rel, s, apps, live_tests):
     path = rel[3:] if lang == "en" else rel
     url, desc, home = url_of(rel), meta(s, "name", "description"), f"{SITE}{'/en' if lang == 'en' else ''}/"
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": NAME, "alternateName": ALSO,  # 한 단체는 한·영 쪽 모두 같은 이름
-           "url": f"{SITE}/", "logo": f"{SITE}/img/og.png", "sameAs": SAME_AS}
+           "url": f"{SITE}/", "logo": f"{SITE}/img/og-security.png", "sameAs": SAME_AS}
     if path == "index.html":
         return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": NAME, "alternateName": ALSO, "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
     slug = path.split("/")[0]

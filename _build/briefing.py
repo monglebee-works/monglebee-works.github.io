@@ -69,7 +69,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{ogtitle}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}{path}">
-<meta property="og:image" content="{site}/img/og.png">
+<meta property="og:image" content="{site}/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="briefing">
 <meta name="mg-crumbs" content="{crumbs}">

@@ -18,7 +18,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{{{{SITE}}}}/{url}">
-<meta property="og:image" content="{{{{SITE}}}}/img/og.png">
+<meta property="og:image" content="{{{{SITE}}}}/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="{sec}">
 <meta name="mg-crumbs" content="{crumbs}">

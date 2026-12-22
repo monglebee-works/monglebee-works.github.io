@@ -166,7 +166,7 @@ def build(frame, lang_menu, ko):
         crumbs = "몽글비 AI 랩" if not p["slug"] else f'몽글비 AI 랩=/lab/, {p["name"]}'
         s = HEAD.format(look=LOOK, site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(p["title"]), ogtitle=esc(p["og"]),
                         desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip(),
-                        ogimg=esc(p.get("ogimg", "/img/og.png")), ld=ld(p))
+                        ogimg=esc(p.get("ogimg", "/img/og-security.png")), ld=ld(p))
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
         # 바닥글: 친구 광고 줄은 지금 빼 둔다(광고 자리는 나중에 정함). 통계 문장 자리에는 기기 안에서만 도는 쪽(LOCAL_ONLY)에만 「기기 밖으로 안 나감」을 쓴다.
         # 공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」·「광고 없음」은 쓰지 않는다.
@@ -222,7 +222,7 @@ def build_sub(frame, lang_menu, ko):
     for rel, title, desc, crumbs, body in spec:
         path = "/" + rel[:-len("index.html")]
         s = SUBHEAD.format(site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(title), desc=esc(desc),
-                           ogtitle=esc(title.split(" · ")[0]), crumbs=esc(crumbs), ogimg="/img/og.png", body=body)
+                           ogtitle=esc(title.split(" · ")[0]), crumbs=esc(crumbs), ogimg="/img/og-security.png", body=body)
         if rel.startswith("solutions/"):
             s = s.replace('content="lab"', 'content="solutions"', 1)
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
@@ -242,7 +242,7 @@ def build_sub(frame, lang_menu, ko):
     body = frag("proposal", ko)
     s = SUBHEAD.replace('<main id="main" class="lc-wrap">', '<main id="main" class="lc-prop">').format(
         site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(ptitle), desc=esc(pdesc), ogtitle="컨설팅과 강의 제안서",
-        crumbs=esc(f"{n}=/lab/, 컨설팅=/lab/consulting/, 제안서"), ogimg="/img/og.png", body=body)
+        crumbs=esc(f"{n}=/lab/, 컨설팅=/lab/consulting/, 제안서"), ogimg="/img/og-security.png", body=body)
     s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu("lab/consulting/proposal/index.html", "ko", ["ko"], names, ko))
     s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
     s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)

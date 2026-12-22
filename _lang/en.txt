@@ -5233,7 +5233,7 @@ Monglebee Works · Security and AI
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.og_image
-/img/og-home-en.png
+/img/og-home-security-en.png
 
 ## home.og_alt
 The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons

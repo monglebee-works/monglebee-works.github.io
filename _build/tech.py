@@ -131,18 +131,18 @@ def post_body(p):
 
 def build(frame, gtm, lang_menu, ko):
     ps = posts(); PAGES.clear()
-    head = briefing.HEAD.replace('{site}/img/og.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
-    pages = [("tech/index.html", dict(ogimg="/img/og.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
+    head = briefing.HEAD.replace('{site}/img/og-security.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
+    pages = [("tech/index.html", dict(ogimg="/img/og-security.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
               f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + FILTER + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
     for p in ps:
-        pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
+        pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
     for name, (sh1, slead) in SERIES.items():
         sp = sposts(name)
-        pages.append((f"tech/{name}/index.html", dict(ogimg="/img/og.png", title=f"{sh1} · {H1}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{H1}=/tech/, {sh1}"),
+        pages.append((f"tech/{name}/index.html", dict(ogimg="/img/og-security.png", title=f"{sh1} · {H1}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{H1}=/tech/, {sh1}"),
                       f'<header class="tc-head"><h1>{sh1}</h1><p>{slead}</p></header>\n<ol class="tc-list">' + "".join(
                           f'<li><a class="tc-row" href="/tech/{name}/{p["slug"]}/"><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time><strong>{esc(p["제목"])}</strong><span>{esc(p["요약"])}</span></a></li>' for p in sp) + '</ol>\n<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>'))
         for p in sp:
-            pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
+            pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
                           f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n<nav class="tc-nav"><a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
     names = {"ko": ko.get("_lang.name", "한국어")}
     band = re.sub(r"\{\{([\w.]+)\}\}", lambda x: ko[x[1]], (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8"))
