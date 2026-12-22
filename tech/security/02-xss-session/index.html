@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키 · 몽글비 보안 노트</title>
+<meta name="description" content="댓글 한 줄이 남의 브라우저에서 코드로 실행되는 과정을 연습 서버의 방 일곱 개에서 견주었다. HttpOnly로 막히는 것과 막히지 않는 것을 가르고, 막는 방법을 순서대로 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키">
+<meta property="og:description" content="댓글 한 줄이 남의 브라우저에서 코드로 실행되는 과정을 연습 서버의 방 일곱 개에서 견주었다. HttpOnly로 막히는 것과 막히지 않는 것을 가르고, 막는 방법을 순서대로 정리했다.">
+<meta property="og:url" content="https://monglebee.com/tech/security/02-xss-session/">
+<meta property="og:image" content="https://monglebee.com/tech/img/security-02-raw.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트=/tech/security/, 쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/02-xss-session/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/02-xss-session/">
+<link rel="canonical" href="https://monglebee.com/tech/security/02-xss-session/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/02-xss-session/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/security/">몽글비 보안 노트</a></li><li aria-current="page">쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키</h1><time datetime="2026-12-22">2026년 12월 22일</time></header>
+<blockquote><p>몽글비 보안 노트 #2 · XSS와 세션</p></blockquote>
+<p>지난 노트에서는 입력값이 데이터베이스의 명령으로 바뀌는 문제를 다뤘습니다. 이번에는 입력값이 <strong>다른 사람의 브라우저</strong>에서 코드로 바뀝니다. 크로스 사이트 스크립팅, 줄여서 XSS라고 부릅니다. OWASP의 2025년판 열 가지 위험 목록에서는 SQL 주입과 함께 「A05 Injection」에 들어 있고, OWASP가 이 항목에서 센 XSS 취약점(CVE)만 3만 건이 넘습니다.</p>
+<p>세션 쿠키에 HttpOnly를 켜 두면 XSS가 나도 괜찮다는 말이 있습니다. 연습 서버에서 확인해 보니 쿠키는 지켜졌습니다. 그런데 로그인한 사람의 별명은 바뀌어 있었습니다.</p>
+<h2>1. 취약점의 뿌리: 글과 태그를 가르지 않음</h2>
+<p>방명록이 댓글을 이렇게 화면에 붙인다고 하겠습니다.</p>
+<pre><code>row = &quot;&lt;li&gt;%s&lt;/li&gt;&quot; % comment</code></pre>
+<p>댓글에 <code>&lt;</code>가 들어 있으면 브라우저는 거기서부터 태그로 읽습니다. 서버가 쓴 태그와 방문자가 쓴 태그를 가를 방법이 브라우저에는 없습니다. 그래서 댓글 속 코드가 그 사이트의 코드로 실행됩니다.</p>
+<p>브라우저는 원래 한 사이트의 코드가 다른 사이트의 자료를 보지 못하게 막습니다(동일 출처 정책). XSS로 끼어든 코드는 이미 그 사이트 안에서 돌기 때문에 이 벽으로는 막을 수 없습니다.</p>
+<p>들어오는 길은 셋으로 나눕니다.</p>
+<ul><li><strong>저장형</strong>: 댓글이나 별명처럼 서버에 남은 글이 볼 때마다 실행됩니다. 그 화면을 여는 사람이 모두 겪습니다.</li><li><strong>반사형</strong>: 검색어처럼 주소나 양식에 담긴 글을 서버가 화면에 되돌려 줄 때 실행됩니다.</li><li><strong>DOM 기반</strong>: 서버를 거치지 않고 화면의 자바스크립트가 주소 속 글을 <code>innerHTML</code> 같은 곳에 넣을 때 실행됩니다.</li></ul>
+<h2>2. 세션 쿠키를 노리는 까닭</h2>
+<p>로그인에 성공하면 서버는 짐작하기 어려운 긴 번호를 쿠키로 줍니다. 그다음부터는 이 번호만 보고 같은 사람으로 여깁니다. 번호가 새어 나가면 비밀번호와 2차 인증을 다시 묻지 않고 문이 열릴 수 있습니다.</p>
+<p><code>HttpOnly</code>는 자바스크립트가 이 쿠키를 읽지 못하게 하는 표시입니다. 다만 MDN의 설명에는 한 줄이 더 있습니다. HttpOnly 쿠키도 자바스크립트가 <code>fetch()</code>로 보내는 요청에는 그대로 실립니다. 별명이 바뀐 까닭이 여기에 있습니다.</p>
+<h2>3. 연습 서버에서 견준 방 일곱 개</h2>
+<p>2026년 12월 22일에 저희 컴퓨터 안에서만 열리는 연습 방명록을 만들고 크로미움 159로 열어 보았습니다. 댓글 자리에는 그림 태그를 넣었습니다. 없는 그림을 부르면 <code>onerror</code>에 적힌 코드가 실행됩니다. 이 코드는 쿠키를 읽어 보고, 로그인한 사람의 별명을 바꾸는 요청을 보냅니다. 쿠키에는 모두 <code>SameSite=Lax</code>를 붙였습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th>방</th><th>다르게 한 것</th><th>코드 실행</th><th>쿠키 읽기</th><th>별명</th></tr></thead><tbody><tr><td>1</td><td>댓글을 그대로 출력, HttpOnly 없음</td><td>됨</td><td><strong>읽힘</strong></td><td><strong>바뀜</strong></td></tr><tr><td>2</td><td>댓글을 그대로 출력, HttpOnly 있음</td><td>됨</td><td>못 읽음</td><td><strong>바뀜</strong></td></tr><tr><td>3</td><td>출력할 때 <code>&lt;</code>를 <code>&amp;lt;</code>로 바꿔 씀</td><td>안 됨</td><td>못 읽음</td><td>그대로</td></tr><tr><td>4</td><td>댓글을 그대로 출력, CSP(nonce) 켬</td><td>막힘</td><td>못 읽음</td><td>그대로</td></tr><tr><td>5</td><td>주소의 # 뒤 글을 <code>innerHTML</code>로 넣음</td><td>됨</td><td>못 읽음</td><td><strong>바뀜</strong></td></tr><tr><td>6</td><td>같은 글을 <code>textContent</code>로 넣음</td><td>안 됨</td><td>못 읽음</td><td>그대로</td></tr><tr><td>7</td><td><code>innerHTML</code> 그대로, Trusted Types 강제</td><td>막힘</td><td>못 읽음</td><td>그대로</td></tr></tbody></table></div>
+<p>3번부터 7번까지는 모두 HttpOnly를 켰습니다.</p>
+<figure><img src="/tech/img/security-02-raw.png" alt="연습 방명록에서 별명 자리가 「실행됨」으로 바뀌고 댓글 자리에 깨진 그림이 보이는 화면"><figcaption>그대로 출력한 방: 댓글 속 코드가 실행되어 별명 자리의 글이 바뀜(그림용으로 화면 글만 바꾸는 코드를 씀)</figcaption></figure>
+<figure><img src="/tech/img/security-02-escaped.png" alt="연습 방명록에서 별명은 그대로이고 댓글 자리에 태그가 글자로 보이는 화면"><figcaption>바꿔 쓴 방: 같은 댓글이 글자로만 보임</figcaption></figure>
+<p><strong>2번 방</strong>을 눈여겨봐 주십시오. 코드는 쿠키 번호를 읽지 못했습니다. 읽을 필요도 없었습니다. 요청을 보내면 브라우저가 쿠키를 알아서 실어 주기 때문입니다. <code>SameSite=Lax</code>도 도움이 되지 않았습니다. 이 표시는 다른 사이트에서 시작된 요청을 가려내는데, 이번 요청은 같은 사이트 안에서 나갔습니다.</p>
+<p><strong>4번과 7번 방</strong>은 막힌 자리가 다릅니다. 4번에서는 댓글 속 그림 태그가 화면에 들어갔고, 브라우저가 코드 실행만 거절했습니다. 7번에서는 글을 화면에 넣는 일부터 거절당했고 콘솔에 <code>This document requires &#x27;TrustedHTML&#x27; assignment.</code>라고 남았습니다.</p>
+<h2>4. 방어 (우선순위 순)</h2>
+<ol><li><strong>출력할 때 자리에 맞게 바꿔 쓴다</strong> — 뿌리를 고치는 방법입니다. 템플릿 엔진의 자동 변환을 켜 두고, 화면의 자바스크립트에서는 <code>textContent</code>를 씁니다. HTML 본문, 속성, 링크 주소는 바꿔 쓰는 규칙이 서로 다릅니다. 스크립트 안에는 방문자가 쓴 글을 넣지 않습니다. <pre><code>from html import escape
+row = &quot;&lt;li&gt;%s&lt;/li&gt;&quot; % escape(comment)</code></pre></li><li><strong>서식을 받아야 하면 검증된 정화 도구를 쓴다</strong> — 굵은 글씨나 링크를 허용하는 게시판이 여기에 듭니다. OWASP는 DOMPurify를 권하고, 꾸준히 새 판으로 올리라고 덧붙입니다.</li><li><strong>CSP를 nonce 방식으로 켠다</strong> — 서버가 화면을 줄 때마다 새 번호를 만들고 그 번호가 붙은 스크립트만 실행하게 합니다. MDN과 OWASP는 CSP를 한 겹 더 두는 방어로 설명합니다. 1번을 먼저 하고 그 위에 얹습니다. <pre><code>Content-Security-Policy: script-src &#x27;nonce-{매번 새 번호}&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;</code></pre></li><li><strong>Trusted Types로 위험한 자리를 잠근다</strong> — <code>innerHTML</code> 같은 곳에 검사를 거치지 않은 글을 넣지 못하게 합니다. MDN에 따르면 2026년 2월부터 주요 브라우저의 최신판에서 모두 쓸 수 있습니다. 예전 코드가 많다면 <code>Content-Security-Policy-Report-Only</code>로 걸리는 곳부터 모읍니다.</li><li><strong>쿠키 표시를 빠짐없이 붙인다</strong> — 번호가 밖으로 새는 피해를 줄입니다. 로그인한 직후에는 세션 번호를 새로 만듭니다. <pre><code>Set-Cookie: __Host-sid={새 번호}; Path=/; Secure; HttpOnly; SameSite=Lax</code></pre></li><li><strong>중요한 일 앞에서는 다시 확인한다</strong> — 비밀번호나 메일 주소를 바꾸기 전에 비밀번호나 패스키를 한 번 더 묻습니다. 2번 방 같은 일이 생겨도 계정을 통째로 잃는 일은 막을 수 있습니다.</li></ol>
+<h2>5. 아직 써 보지 않은 것: 기기에 묶는 세션</h2>
+<p>훔친 쿠키를 다른 컴퓨터에서 쓰지 못하게 하는 기술도 나왔습니다. 구글은 윈도우용 크롬 145부터 「기기 결합 세션 자격 증명(DBSC)」을 쓸 수 있다고 알렸습니다. 로그인할 때 기기 안에 열쇠를 만들고, 수명이 짧은 쿠키를 새로 받을 때마다 그 열쇠를 가졌는지 확인하는 방식입니다.</p>
+<p>저희는 아직 이 기술을 적용해 보지 않았습니다. 원리로 미루어 보면 쿠키를 다른 기기로 가져가는 공격에는 힘을 쓰지만, 2번 방처럼 피해자의 브라우저 안에서 바로 요청을 보내는 일은 따로 막아야 합니다. 직접 적용해 본 뒤에 결과를 다시 적겠습니다.</p>
+<h2>6. 내 서비스에서 확인할 다섯 가지</h2>
+<ul><li>댓글, 별명, 파일 이름, 검색어를 화면에 낼 때 자동 변환이 켜져 있습니까?</li><li>코드에서 <code>innerHTML</code>, <code>document.write</code>, <code>|safe</code>, <code>dangerouslySetInnerHTML</code>을 찾아 방문자가 쓴 글이 들어가는 곳이 있습니까?</li><li>관리자 화면도 같은 규칙을 따릅니까? 문의 글을 여는 사람은 대개 관리자입니다.</li><li>세션 쿠키에 <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>가 모두 붙어 있습니까?</li><li>비밀번호와 메일 주소를 바꾸기 전에 본인인지 다시 묻습니까?</li></ul>
+<h2>맺음</h2>
+<p>HttpOnly는 쿠키 번호를 지켜 줍니다. 로그인한 사람의 이름으로 일어나는 일까지 지키려면 코드가 끼어들 자리부터 없애야 합니다. 다음 노트에서는 방문자가 누른 적 없는 요청이 다른 사이트에서 날아오는 CSRF를 다룹니다.</p>
+<p>※ 모든 실험은 저희 컴퓨터 안에서만 열리는 연습 서버에서 했고, 크로미움 159에서만 확인했습니다. 다른 브라우저의 결과는 확인하지 않았습니다. 정보통신망법 제48조 제1항은 정당한 접근권한 없이 또는 허용된 접근권한을 넘어 정보통신망에 침입하는 것을 금지합니다. 남의 서비스는 먼저 허락을 받고 정한 범위 안에서만 점검해야 합니다.</p>
+<h2>참고한 원문</h2>
+<ul><li>OWASP Top 10:2025, A05 Injection: <a href="https://owasp.org/Top10/2025/A05_2025-Injection/" rel="noopener">https://owasp.org/Top10/2025/A05_2025-Injection/</a></li><li>MDN, Set-Cookie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie</a></li><li>MDN, 크로스 사이트 스크립팅: <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS</a></li><li>MDN, 콘텐츠 보안 정책(CSP): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</a></li><li>MDN, Trusted Types API: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API</a></li><li>OWASP, XSS 방지 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</a></li><li>OWASP, 세션 관리 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html</a></li><li>크롬 개발자 블로그, DBSC 윈도우 공개: <a href="https://developer.chrome.com/blog/dbsc-windows-announcement" rel="noopener">https://developer.chrome.com/blog/dbsc-windows-announcement</a></li><li>정보통신망법 제48조: <a href="https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률/제48조" rel="noopener">https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률/제48조</a></li></ul>
+</article>
+<nav class="tc-nav"><a href="/tech/security/">몽글비 보안 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+</body>
+</html>

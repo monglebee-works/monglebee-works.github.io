@@ -1727,7 +1727,7 @@ Shop=/shop/, Jellybee sticker set
 Our story | Monglebee Works
 
 ## story.002
-How Monglebee Works, a studio for apps, AI tools and security notes, came to be, in six chapters.
+How Monglebee Works, a company working on security and AI, came to be, in six chapters.
 
 ## story.003
 Mission
@@ -1814,7 +1814,7 @@ When a need is clear, we build for it even if few people share it.
 Basic features are free. Prices for paid features are stated before you pay.
 
 ## story.037
-How Monglebee Works, a studio for apps, AI tools and security notes, began: six chapters and our operating principles.
+How Monglebee Works, a company working on security and AI, began: six chapters and our operating principles.
 
 ## story.038
 Story
@@ -5227,7 +5227,7 @@ Playground=/play/, Village chat and guestbook privacy notice
 <a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a>
 
 ## home.og_title
-Monglebee Works · We build AI tools and apps
+Monglebee Works · Security and AI
 
 ## home.og_desc
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
@@ -5425,7 +5425,7 @@ Monglebee AI Lab
 <a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
 
 ## foot.line
-A technology company that builds everything from small apps to AI adoption, properly to the last detail.
+A security and AI company. We study how attacks work and how to stop them, and build safe AI and apps.
 
 ## foot.company
 Company
@@ -5467,16 +5467,16 @@ Korea AI Education Institute (KAEI) certification
 <a class="btn" href="https://kaei.monglebee.com/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
 
 ## hm.title
-Monglebee Works | From small apps to AI adoption
+Monglebee Works | Security and AI
 
 ## hm.desc
-Monglebee Works makes iPad and Mac apps and helps teams and academies bring AI into their daily work.
+Monglebee Works is a security and AI company. We publish how attacks work and how to stop them, help teams and academies use AI safely, and make iPad and Mac apps.
 
 ## hm.h1
-From small apps to AI adoption, built properly to the last detail.
+We study how systems break, and build AI that is safe to use.
 
 ## hm.lead
-Monglebee Works makes iPad and Mac apps and helps teams and academies bring AI into their daily work.
+Monglebee Works is a security and AI company. We publish how attacks work and how to stop them, help teams and academies use AI safely, and make iPad and Mac apps.
 
 ## hm.cta.sol
 See solutions
@@ -5512,7 +5512,7 @@ Three ways to bring AI into your work
 We help small shops, small teams and academies hand their daily repeat work to AI tools.
 
 ## sol.c.name
-AI company setup consulting
+AI adoption consulting for small companies
 
 ## sol.c.one
 We set up AI tools around how your shop actually works, so the repeat work you do by hand every day can go to them.
@@ -5587,19 +5587,25 @@ Web toys and tests are collected in Jellybee's Drawer.
 About · Monglebee Works
 
 ## ab.desc
-Monglebee Works builds everything from small apps to AI adoption, properly to the last detail. What we do, our promises, how we work, and company details.
+Monglebee Works is a company that works on security and AI together. What we do, our promises, how we work, and company details.
 
 ## ab.crumb
 About
 
 ## ab.h1
-Monglebee Works is a technology company that builds everything from small apps to AI adoption, properly to the last detail.
+Monglebee Works is a company that works on security and AI together.
 
 ## ab.lead
-We make iPad and Mac apps and help teams and academies adopt AI.
+The deeper AI goes into daily work, the more there is to protect. We study why attacks work, publish how to stop them, and hold our own products and AI setups to the same standard.
 
 ## ab.do.t
 What we do
+
+## ab.do0
+Security research
+
+## ab.do0.p
+We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes. Each note says what we reproduced and what we have not tried yet.
 
 ## ab.do1
 <a href="/apps/">Products</a>
@@ -5617,7 +5623,7 @@ Consulting, courses, guides and setup that help small shops, teams and academies
 <a href="/insight/">AI Insight</a>
 
 ## ab.do3.p
-AI tech news and security notes, plus free no-install tools in the AI Lab.
+AI tech news we check at the source, plus free no-install tools in the AI Lab.
 
 ## ab.why.t
 Why we build
@@ -5680,7 +5686,7 @@ KakaoTalk
 Solutions: three ways to bring AI into your work · Monglebee Works
 
 ## sl.desc
-AI company setup consulting, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.
+AI adoption consulting for small companies, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.
 
 ## sl.crumb
 Solutions
@@ -5798,7 +5804,7 @@ Try it yourself
 Simple setups can be made for free with the <a href="/lab/setting/" hreflang="ko">one-click AI agent setup tool in the AI Lab (Korean)</a>. If you need help, contact us.
 
 ## in.title
-AI Insight: AI and security news we checked ourselves, plus free tools · Monglebee Works
+AI Insight: Security and AI articles checked at the source, plus free tools · Monglebee Works
 
 ## in.desc
 AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.
@@ -5810,7 +5816,7 @@ AI Insight
 AI Insight
 
 ## in.lead
-AI and security news we checked ourselves, plus free tools.
+Security and AI articles checked at the source, plus free tools.
 
 ## in.tech.t
 AI tech news
@@ -5822,7 +5828,7 @@ AI tech news
 Monglebee Security Notes
 
 ## in.sec.p
-We reproduce each issue on a practice server and write down the order to block it.
+We explain how each attack works and the order to block it. What we reproduced ourselves is marked.
 
 ## in.sec.all
 <a class="btn line" href="/tech/security/" hreflang="ko">All security notes</a>
@@ -5864,7 +5870,7 @@ Choose a topic and write to us by email or KakaoTalk. We will reply after review
 Topic
 
 ## ct.topics
-<li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI company setup, work automation</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI setup</strong><span>Claude Code and Codex setup</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BApp%5D" data-topic="app"><strong>Apps</strong><span>How-to, bug reports, refunds and payments</span></a></li>

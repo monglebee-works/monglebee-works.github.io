@@ -14,7 +14,7 @@ PAGES = []
 TAGS = {"AI": "AI", "IT": "IT", "앱 개발": "앱 개발에 바로 쓸 것"}   # 머리말 갈래 값 → 화면 글자
 NEED = ["날짜", "제목", "요약", "갈래", "무엇", "원문"]
 SEC = ["뭐가 새로운가", "누구에게 쓸모 있나", "우리가 써 본 결과"]   # 마지막 칸만 비어 있으면 숨김
-SERIES = {"security": ("몽글비 보안 노트", "해킹 원리를 연습 서버에서 직접 재현해 보고, 막는 방법까지 쉬운 말로 적어요.")}
+SERIES = {"security": ("몽글비 보안 노트", "해킹이 통하는 원리와 막는 방법을 적습니다. 연습 서버에서 재현한 것과 아직 해 보지 않은 것을 글마다 밝힙니다.")}
 # 목록 위 갈래 줄(통합기획안 3-3 (5)): 글이 적어 주제별 거르기 대신 AI 인사이트 세 줄기로 가는 줄
 FILTER = ('<nav class="tc-filter" aria-label="AI 인사이트 갈래"><a href="/tech/" aria-current="page">기술 동향 전체</a>'
           '<a href="/tech/security/">몽글비 보안 노트</a><a href="/briefing/">몽글브리핑</a><a href="/lab/">AI 랩 무료 도구</a></nav>\n')
@@ -46,7 +46,9 @@ def blocks(s):
 
 
 def inl(t):
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(t)))
+    # 코드 칸은 그대로, 맨 https 주소는 링크로(끝의 괄호·마침표 등은 빼고)
+    t = re.sub(r"`([^`]+)`|(https://(?:[^\s<&]|&amp;)*[^\s<&.,;:!?)])", lambda m: f"<code>{m[1]}</code>" if m[1] is not None else f'<a href="{m[2]}" rel="noopener">{m[2]}</a>', esc(t))
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
 
 def md(src):

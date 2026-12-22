@@ -214,8 +214,8 @@ def build_sub(frame, lang_menu, ko):
     exp = frag("experiment", ko).replace("<!--LOG-->", log_rows())
     spec = [
         # 컨설팅·강의는 솔루션으로 옮김(통합기획안 3-2). 옛 주소 /lab/consulting/·/lab/class/ 는 아래 MOVED 가 넘김 쪽으로 남긴다
-        ("solutions/consulting/index.html", "1인 AI 회사 구축 컨설팅 · 몽글비제작소 솔루션", "사장님이 매일 손으로 하던 반복 업무를 AI 도구에 맡길 수 있게, 가게의 일 흐름에 맞춰 함께 세팅합니다.",
-         "솔루션=/solutions/, 1인 AI 회사 구축 컨설팅", frag("consulting", ko)),
+        ("solutions/consulting/index.html", "소규모 회사 AI 도입 컨설팅 · 몽글비제작소 솔루션", "사장님이 매일 손으로 하던 반복 업무를 AI 도구에 맡길 수 있게, 가게의 일 흐름에 맞춰 함께 세팅합니다.",
+         "솔루션=/solutions/, 소규모 회사 AI 도입 컨설팅", frag("consulting", ko)),
         ("solutions/course/index.html", "AI 직원 만들기 강의 · 몽글비제작소 솔루션", "코딩을 몰라도 내 일을 돕는 AI 직원 하나를 직접 만들어 봅니다. 바이브 코딩 첫걸음부터 다섯 과정을 소개합니다.", "솔루션=/solutions/, AI 직원 만들기 강의", frag("class", ko)),
         ("lab/experiment/index.html", f"AI 20만 원 실험실 · {n}", "AI 비서들이 20만 원을 스스로 벌어올 수 있는지 기록이 생길 때마다 한 줄씩 남깁니다.", f"{n}=/lab/, 실험", exp),
     ]
@@ -237,7 +237,7 @@ def build_sub(frame, lang_menu, ko):
                        f'<body><p>이 쪽은 <a href="{to}">{SITE}{to}</a> 로 옮겼습니다.</p></body>\n</html>\n', encoding="utf-8")
     # 제안서: 다른 하위 쪽과 같은 틀(머리글·바닥글·바탕·글꼴), 모양은 consult.css 의 .lc-prop
     ptitle = "컨설팅과 강의 제안서 · " + n
-    pdesc = "몽글비제작소가 기록을 바탕으로 1인 AI 회사 구축 컨설팅과 AI 강의를 제안합니다."
+    pdesc = "몽글비제작소가 기록을 바탕으로 소규모 회사 AI 도입 컨설팅과 AI 강의를 제안합니다."
     path = "/lab/consulting/proposal/"
     body = frag("proposal", ko)
     s = SUBHEAD.replace('<main id="main" class="lc-wrap">', '<main id="main" class="lc-prop">').format(

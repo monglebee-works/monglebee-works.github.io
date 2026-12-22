@@ -1,5 +1,5 @@
 <header class="lc-head"><p class="lc-kicker"><a href="/solutions/">솔루션</a></p>
-<h1>1인 AI 회사 구축 컨설팅</h1>
+<h1>소규모 회사 AI 도입 컨설팅</h1>
 <p class="lc-lead">사장님이 매일 손으로 하던 반복 업무를 AI 도구에 맡길 수 있게, 가게의 일 흐름에 맞춰 함께 세팅합니다.</p>
 <p><a class="lc-go" href="#mgb-contact-title">상담 요청</a></p></header>
 

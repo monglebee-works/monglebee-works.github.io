@@ -20,6 +20,8 @@ try: page("f.md", base.replace("갈래: IT", "갈래: IT\n그림: 없는파일.p
 except AssertionError: pass
 h = tech.md("## 가\n\n문단 `a<b` **굵게**\n\n1. 첫째\n   ```python\n   x = 1\n   ```\n2. 둘째\n\n| 갈 | 래 |\n|---|---|\n| `1` | 2 |\n")
 assert "<h2>가</h2>" in h and "<code>a&lt;b</code>" in h and "<ol><li>첫째 <pre><code>x = 1</code></pre></li><li>둘째</li></ol>" in h and 'class="tc-scroll"' in h and "<td><code>1</code></td>" in h, h
+l = tech.inl("원문: https://a.kr/x?a=1&b=2. (https://b.kr/y) `https://c.kr` \"https://d.kr\"")   # 맨 주소만 링크, 끝 문장부호·괄호·따옴표 빼고, 코드 칸 그대로
+assert '<a href="https://a.kr/x?a=1&amp;b=2" rel="noopener">https://a.kr/x?a=1&amp;b=2</a>.' in l and '<a href="https://b.kr/y" rel="noopener">https://b.kr/y</a>)' in l and "<code>https://c.kr</code>" in l and 'href="https://d.kr"' in l, l
 import build
 c = build.crumbs("기술=/tech/, '1'='1' & <b>", {"_ui.home": "홈", "_ui.crumbs": "길"})   # 제목 속 따옴표·=·& 가 한 번만 바뀌고 주소로 안 갈린다
 assert "<li aria-current=\"page\">&#x27;1&#x27;=&#x27;1&#x27; &amp; &lt;b&gt;</li>" in c and 'href="/tech/">기술<' in c and "&amp;#" not in c, c

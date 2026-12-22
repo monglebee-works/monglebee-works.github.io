@@ -17,12 +17,12 @@ if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()
 else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Insight: AI and security news we checked ourselves, plus free tools</title>
+<title>AI Insight: Security and AI articles checked at the source, plus free tools</title>
 <meta name="description" content="AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="AI Insight: AI and security news we checked ourselves, plus free tools · Monglebee Works">
+<meta property="og:title" content="AI Insight: Security and AI articles checked at the source, plus free tools · Monglebee Works">
 <meta property="og:description" content="AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.">
 <meta property="og:url" content="https://monglebee.com/en/insight/">
 <meta property="og:image" content="https://monglebee.com/img/og.png">
@@ -73,7 +73,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div>
       <h1 id="t">AI Insight</h1>
-      <p class="lead">AI and security news we checked ourselves, plus free tools.</p>
+      <p class="lead">Security and AI articles checked at the source, plus free tools.</p>
       <p class="note">Articles are written in Korean. Titles below are shown as published.</p>
     </div>
   </div>
@@ -87,8 +87,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="band" aria-labelledby="sec-t">
   <div class="container">
     <div class="sec-row"><h2 id="sec-t" class="sec-t">Monglebee Security Notes</h2><a class="btn line" href="/tech/security/" hreflang="ko">All security notes</a></div>
-    <p class="sec-lead">We reproduce each issue on a practice server and write down the order to block it.</p>
-    <ul class="posts ins-posts"><li><a href="/tech/security/01-sql-injection/"><time class="mono" datetime="2026-12-19">2026.12.19</time><div><b class="tag">Security note</b><h3>&#x27;1&#x27;=&#x27;1&#x27; — 서른 살 먹은 한 줄이 오늘도 문을 여는 이유</h3><p>입력값을 쿼리 문자열에 그대로 이어 붙이는 낡은 습관 하나가 로그인 검증을 통째로 무너뜨리는 과정을 연습 서버에서 재현하고, 막는 방법을 우선순위대로 정리했다.</p></div></a></li></ul>
+    <p class="sec-lead">We explain how each attack works and the order to block it. What we reproduced ourselves is marked.</p>
+    <ul class="posts ins-posts"><li><a href="/tech/security/02-xss-session/"><time class="mono" datetime="2026-12-22">2026.12.22</time><div><b class="tag">Security note</b><h3>쿠키는 지켰는데 별명이 바뀌었습니다: XSS와 세션 쿠키</h3><p>댓글 한 줄이 남의 브라우저에서 코드로 실행되는 과정을 연습 서버의 방 일곱 개에서 견주었다. HttpOnly로 막히는 것과 막히지 않는 것을 가르고, 막는 방법을 순서대로 정리했다.</p></div></a></li><li><a href="/tech/security/01-sql-injection/"><time class="mono" datetime="2026-12-19">2026.12.19</time><div><b class="tag">Security note</b><h3>&#x27;1&#x27;=&#x27;1&#x27; — 서른 살 먹은 한 줄이 오늘도 문을 여는 이유</h3><p>입력값을 쿼리 문자열에 그대로 이어 붙이는 낡은 습관 하나가 로그인 검증을 통째로 무너뜨리는 과정을 연습 서버에서 재현하고, 막는 방법을 우선순위대로 정리했다.</p></div></a></li></ul>
   </div>
 </section>
 <section class="band" aria-labelledby="brf-t">
@@ -116,7 +116,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
-        <p>A technology company that builds everything from small apps to AI adoption, properly to the last detail.</p>
+        <p>A security and AI company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
