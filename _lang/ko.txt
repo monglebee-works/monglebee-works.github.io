@@ -5404,10 +5404,7 @@ AI 검색어 확인 프롬프트
 <a href="/insight/" data-sec="insight">인사이트</a>
 
 ## nav.kaei
-한국AI교육인증원
-
-## nav.soon
-준비 중
+<a href="https://kaei.monglebee.com/">한국AI교육인증원</a>
 
 ## nav.contact
 <a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a>

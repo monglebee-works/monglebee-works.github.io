@@ -870,9 +870,7 @@ body.toy-page main > .eyebrow, body.toy-page .col-a > .eyebrow { display: none; 
 }
 @media (prefers-reduced-motion: reduce) { .vlg-a, .vlg-btn { transition: none; } }
 
-/* ── 통합기획안 3-2 (12/21): 위 메뉴의 인증원 준비 중 칸, 인증원 띠(이름과 준비 중 단추만). 모든 쪽이 읽어서 여기 둔다 ── */
-.menu-soon { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 44px; padding: 0 var(--s2); font-size: var(--text-sm); color: var(--ink-soft); cursor: default; }
-.menu-soon small { font-size: 0.75rem; padding: 0 var(--s2); border: var(--line); border-radius: var(--radius-sm); white-space: nowrap; }
+/* ── 통합기획안 3-2 (12/21): 인증원 띠. 모든 쪽이 읽어서 여기 둔다 ── */
 /* 인증원 색(통합기획안 5.7 딥 네이비 #0B1B3B)은 몽글비 쪽에서 이 띠에만 쓴다 */
 :root { --kaei-navy: #0B1B3B; --kaei-ink: #FFFFFF; --kaei-soft: #D8DEEA; --kaei-line: #8C97AD; }
 .kaei-band { background: var(--kaei-navy); color: var(--kaei-ink); padding-block: var(--s8); }

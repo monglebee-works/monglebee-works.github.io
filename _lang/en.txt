@@ -5419,10 +5419,7 @@ Monglebee AI Lab
 <a href="/insight/" data-sec="insight">Insight</a>
 
 ## nav.kaei
-KAEI
-
-## nav.soon
-Coming soon
+<a href="https://kaei.monglebee.com/" hreflang="ko">KAEI</a>
 
 ## nav.contact
 <a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
