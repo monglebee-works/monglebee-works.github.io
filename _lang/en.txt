@@ -5464,10 +5464,10 @@ Jellybee's Drawer
 About the Korea AI Education Institute
 
 ## kaei.band.name
-KAEI · KAIQ certification
+Korea AI Education Institute (KAEI) certification
 
 ## kaei.band.btn
-<span class="btn kaei-soon" aria-disabled="true">About KAIQ certification <small>Site coming soon</small></span>
+<a class="btn" href="https://kaei.monglebee.com/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
 
 ## hm.title
 Monglebee Works | From small apps to AI adoption
@@ -5886,7 +5886,7 @@ How to reach us
 App how-tos are in <a href="/diskone/help/">DiskOne help</a> and <a href="/hankan/support.html">Hankan support</a>.
 
 ## ct.kaei
-For KAIQ certification, please contact KAEI. KAEI's contact desk is being prepared with its site.
+For certification, please contact KAEI. KAEI's contact desk is being prepared.
 
 ## play.drawer
 Odd things that look useless but are made properly
