@@ -72,8 +72,8 @@ def md(src):
         elif l.startswith("|"):
             rows = []
             while i < len(L) and L[i].startswith("|"): rows.append([c.strip() for c in L[i].strip().strip("|").split("|")]); i += 1
-            td = lambda r, t: "<tr>" + "".join(f"<{t}>{inl(c)}</{t}>" for c in r) + "</tr>"
-            out.append('<div class="tc-scroll" tabindex="0"><table>' + f"<thead>{td(rows[0], 'th')}</thead><tbody>{''.join(td(r, 'td') for r in rows[2:])}</tbody></table></div>")
+            td = lambda r, t: "<tr>" + "".join(f"<{t}>{inl(c)}</{t[:2]}>" for c in r) + "</tr>"
+            out.append('<div class="tc-scroll" tabindex="0"><table>' + "<thead>" + td(rows[0], 'th scope="col"') + f"</thead><tbody>{''.join(td(r, 'td') for r in rows[2:])}</tbody></table></div>")
         elif m := re.match(r'!\[(.*?)\]\((\S+?)(?: "(.*)")?\)$', l):
             assert (ROOT / "tech" / "img" / m[2]).is_file(), f"그림 파일이 없어요: tech/img/{m[2]}"
             out.append(f'<figure><img src="/tech/img/{esc(m[2])}" alt="{esc(m[1])}">' + (f"<figcaption>{inl(m[3])}</figcaption>" if m[3] else "") + "</figure>"); i += 1
@@ -141,9 +141,10 @@ def build(frame, gtm, lang_menu, ko):
         pages.append((f"tech/{name}/index.html", dict(ogimg="/img/og-security.png", title=f"{sh1} · {H1}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{H1}=/tech/, {sh1}"),
                       f'<header class="tc-head"><h1>{sh1}</h1><p>{slead}</p></header>\n<ol class="tc-list">' + "".join(
                           f'<li><a class="tc-row" href="/tech/{name}/{p["slug"]}/"><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time><strong>{esc(p["제목"])}</strong><span>{esc(p["요약"])}</span></a></li>' for p in sp) + '</ol>\n<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>'))
-        for p in sp:
+        for i, p in enumerate(sp):
+            prev = f'<a href="/tech/{name}/{sp[i-1]["slug"]}/">앞 노트: {esc(sp[i-1]["제목"])}</a> · ' if i else ""
             pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
-                          f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n<nav class="tc-nav"><a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
+                          f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n<nav class="tc-nav">{prev}<a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
     names = {"ko": ko.get("_lang.name", "한국어")}
     band = re.sub(r"\{\{([\w.]+)\}\}", lambda x: ko[x[1]], (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8"))
     for rel, m, body in pages:
