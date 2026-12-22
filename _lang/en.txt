@@ -5436,6 +5436,9 @@ Company
 ## foot.about
 <a href="/about/">About</a>
 
+## foot.kaei
+
+
 ## foot.contact
 <a href="/contact/">Contact</a>
 

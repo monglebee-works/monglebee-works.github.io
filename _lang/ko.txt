@@ -5421,6 +5421,9 @@ AI 검색어 확인 프롬프트
 ## foot.about
 <a href="/about/">회사 소개</a>
 
+## foot.kaei
+<li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+
 ## foot.contact
 <a href="/contact/">문의</a>
 
