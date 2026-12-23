@@ -3,10 +3,9 @@
 (function () {
   var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (day !== "2026-12-24" && day !== "2026-12-25") return;
-  var en = document.documentElement.lang === "en", eve = day === "2026-12-24";
-  var t = en
-    ? ["Merry Christmas!", eve ? "Have a warm and cozy night." : "Have a warm and happy day.", "Close"]
-    : ["메리 크리스마스!", eve ? "따뜻하고 포근한 밤 보내세요." : "따뜻하고 즐거운 하루 보내세요.", "닫기"];
+  var t = document.documentElement.lang === "en"
+    ? ["Merry Christmas!", "Thank you for being with Monglebee this year.<br>Wishing you a warm and cozy holiday.", "Close"]
+    : ["메리 크리스마스!", "한 해 동안 몽글비를 아껴 주셔서 고맙습니다.<br>오늘 밤은 따뜻한 사람들과 포근하게 보내세요.", "닫기"];
   var bulbs = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="18"><path d="M0 3Q24 11 48 3T96 3" fill="none" stroke="#55555D" stroke-width="1.2"/><g stroke="#55555D" stroke-width="1"><rect x="14" y="7" width="7" height="9" rx="3.5" fill="#FFC93C"/><rect x="44.5" y="4" width="7" height="9" rx="3.5" fill="#C8473F"/><rect x="75" y="7" width="7" height="9" rx="3.5" fill="#3E8F66"/></g></svg>');
   var flake = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 20"><path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5" stroke="#5E8FAE" stroke-width="1.8" stroke-linecap="round"/></svg>');
   var hat = '<svg class="xm-hat" aria-hidden="true" viewBox="0 0 44 34"><path d="M4 26C8 10 20 2 34 6L40 18 32 14C26 12 22 18 22 26Z" fill="#C8473F"/><rect x="2" y="24" width="24" height="7" rx="3.5" fill="#FDFDFB" stroke="#DCDBD5"/><circle cx="39" cy="20" r="4" fill="#FDFDFB" stroke="#DCDBD5"/></svg>';
@@ -17,13 +16,13 @@
     ".xm-snow i{position:absolute;top:-20px;background:url('" + flake + "') center/contain no-repeat;opacity:.55;animation:xm-fall linear infinite}" +
     "@keyframes xm-fall{to{transform:translateY(105vh)}}" +
     "@media (prefers-reduced-motion:reduce){.xm-snow{display:none}}" +
-    ".xm-card{border:var(--line);border-radius:var(--radius-lg);background:var(--surface);color:var(--ink);padding:0;max-width:min(320px,calc(100vw - 32px))}" +
+    ".xm-card{border:var(--line);border-radius:var(--radius-lg);background:var(--surface);color:var(--ink);padding:0;max-width:min(400px,calc(100vw - 24px))}" +
     ".xm-card::backdrop{background:rgb(30 30 34/.35)}" +
     ".xm-in{padding:var(--s6) var(--s5) var(--s5);text-align:center}" +
     ".xm-bee{position:relative;width:72px;margin:0 auto var(--s4)}.xm-hb{position:relative;display:inline-block}" +
     ".xm-hat{position:absolute;left:28%;top:-17%;width:61%;height:auto}" +
     ".xm-t{font-family:var(--font-head);font-weight:700;font-size:var(--text-lg);margin:0}" +
-    ".xm-p{font-family:var(--font-body);color:var(--ink-soft);margin:var(--s2) 0 var(--s5)}";
+    ".xm-p{font-family:var(--font-body);color:var(--ink-soft);margin:var(--s2) 0 var(--s5);word-break:keep-all;text-wrap:balance}";
   document.head.appendChild(css);
 
   var head = document.querySelector(".site-head");
