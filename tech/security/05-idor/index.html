@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR · 몽글비 보안 노트</title>
+<meta name="description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법 네 가지가 어디서 새는지 연습 서버에서 재고, 빠진 기능을 찾아내는 시험까지 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR">
+<meta property="og:description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법 네 가지가 어디서 새는지 연습 서버에서 재고, 빠진 기능을 찾아내는 시험까지 정리했다.">
+<meta property="og:url" content="https://monglebee.com/tech/security/05-idor/">
+<meta property="og:image" content="https://monglebee.com/img/og-security.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트=/tech/security/, 주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/05-idor/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/05-idor/">
+<link rel="canonical" href="https://monglebee.com/tech/security/05-idor/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/05-idor/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/security/">몽글비 보안 노트</a></li><li aria-current="page">주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR</h1><time datetime="2026-12-24">2026년 12월 24일</time></header>
+<blockquote><p>몽글비 보안 노트 #5 · IDOR와 주인 확인</p></blockquote>
+<p>내 주문서의 주소가 <code>/orders/14</code>로 끝난다고 하겠습니다. 14를 13으로 바꾸면 무엇이 보여야 할까요. 「없는 주문입니다」가 나와야 하는데 다른 손님의 이름과 배송지가 나오는 서비스가 있습니다.</p>
+<p>이 구멍에는 특별한 도구가 필요 없습니다. 그래서 가볍게 보이지만 OWASP의 API 보안 위험 목록(2023년판)에서 1번을 차지하고, 웹 전체를 다루는 2025년판 목록에서도 1번 「A01 접근 통제 실패」에 들어 있습니다. OWASP는 검사한 애플리케이션 모두에서 어떤 꼴로든 접근 통제 문제가 나왔다고 적었습니다. 보통 IDOR(안전하지 않은 직접 객체 참조)라고 부르고, API 쪽에서는 BOLA라고도 합니다.</p>
+<h2>1. 취약점의 뿌리: 묻지 않은 두 번째 질문</h2>
+<p>서버가 요청을 받으면 두 가지를 물어야 합니다.</p>
+<ul><li><strong>누구입니까?</strong> 로그인으로 확인합니다.</li><li><strong>이 주문을 볼 수 있는 사람입니까?</strong> 주문마다 따로 확인해야 합니다.</li></ul>
+<p>첫 번째 질문은 프레임워크가 대신 해 주는 때가 많습니다. 두 번째 질문은 그 서비스만의 규칙이라 만드는 사람이 직접 적어야 합니다. 아래 코드에는 두 번째 질문이 없습니다.</p>
+<pre><code>@login_required
+def order_page(order_id):
+    return db.one(&quot;SELECT * FROM orders WHERE id = ?&quot;, order_id)</code></pre>
+<p>로그인한 사람만 들어오고, SQL 주입도 막혀 있습니다. 화면에서 버튼을 눌러 보는 시험은 모두 통과합니다. 화면에는 자기 주문의 버튼만 나오기 때문입니다.</p>
+<h2>2. 확인하는 방법 네 가지</h2>
+<p>회원마다 주문이 열 건씩 있는 가게를 떠올려 보겠습니다. 한 회원이 주문 번호를 1번부터 차례로 넣습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">서버가 확인하는 것</th><th scope="col">남의 주문이 열리나</th><th scope="col">함께 알려 주는 것</th></tr></thead><tbody><tr><td>로그인만</td><td>열림</td><td>모든 주문</td></tr><tr><td>로그인과 주소 속 회원 번호</td><td>열림</td><td>모든 주문</td></tr><tr><td>주문을 꺼낸 뒤 주인을 견주고, 다르면 403</td><td>안 열림</td><td>어느 번호가 실제로 있는지</td></tr><tr><td>처음부터 내 주문 가운데에서만 찾음</td><td>안 열림</td><td>없음</td></tr></tbody></table></div>
+<p><strong>둘째 방법</strong>의 주소는 <code>/users/1/orders/14</code>처럼 생겼습니다. 서버는 1이 로그인한 사람의 번호와 같은지 확인합니다. 14번 주문이 1번 회원의 것인지는 확인하지 않습니다. 확인하는 코드가 눈에 보이니 다 된 것처럼 느껴지는 자리입니다. OWASP도 세션의 회원 번호와 주소의 번호를 견주는 것만으로는 일부 경우만 막을 수 있다고 적었습니다.</p>
+<p><strong>셋째 방법</strong>은 남의 주문을 내주지 않습니다. 그런데 있는 주문에는 403(권한 없음), 없는 주문에는 404(없음)라고 다르게 답하면 어느 번호가 실제로 있는지 셀 수 있습니다. 주문 번호를 차례로 매기는 가게라면 하루에 몇 건이 팔리는지까지 짐작하게 됩니다. <strong>넷째 방법</strong>은 남의 주문과 없는 주문에 똑같이 404로 답합니다.</p>
+<h2>3. 연습 서버에서 잰 결과</h2>
+<p>2026년 12월 24일에 저희 연습 서버에 가게를 하나 만들었습니다. 지어낸 회원 네 명이 주문을 열 건씩, 모두 40건 가지고 있습니다. 1번부터 10번까지가 자기 주문인 회원으로 로그인해 주문 번호 1번부터 60번까지를 네 방법에서 모두 열어 봤습니다. 41번부터 60번까지는 없는 주문입니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">서버가 확인하는 것</th><th scope="col">열린 주문</th><th scope="col">그중 남의 것</th><th scope="col">403</th><th scope="col">404</th></tr></thead><tbody><tr><td>로그인만</td><td>40건</td><td><strong>30건</strong></td><td>0건</td><td>20건</td></tr><tr><td>로그인과 주소 속 회원 번호</td><td>40건</td><td><strong>30건</strong></td><td>0건</td><td>20건</td></tr><tr><td>꺼낸 뒤 주인을 견주고, 다르면 403</td><td>10건</td><td>0건</td><td>30건</td><td>20건</td></tr><tr><td>처음부터 내 주문에서만 찾음</td><td>10건</td><td>0건</td><td>0건</td><td>50건</td></tr></tbody></table></div>
+<p>첫째와 둘째 방법의 결과가 똑같습니다. 주소의 회원 번호를 견주는 코드가 있어도 남의 주문 30건이 모두 열렸습니다.</p>
+<p>셋째 방법은 한 건도 내주지 않았습니다. 그런데 403이 온 번호가 30개, 404가 온 번호가 20개입니다. 답의 번호만 세어도 남의 주문이 30건 있다는 것을 알 수 있습니다. 넷째 방법에서는 남의 주문 30건과 없는 주문 20건이 모두 404라서 둘을 가를 수 없었습니다. 주인 확인을 꺼낸 뒤에 하면 주문이 있다는 사실이 드러나고, 처음부터 내 것만 찾으면 그 사실까지 가려집니다.</p>
+<h2>4. 번호를 길고 무작위로 바꾸면 되지 않을까</h2>
+<p>차례대로 매긴 번호 대신 <code>UUID</code> 같은 긴 무작위 번호를 쓰자는 말이 먼저 나옵니다. 번호를 차례로 넣어 보는 방법은 통하지 않게 됩니다.</p>
+<p>그래도 주소를 아는 사람은 열 수 있습니다. 서버가 주인을 묻지 않는 것은 그대로이기 때문입니다. 주소는 생각보다 여러 곳에 남습니다. 메일, 메신저, 화면 캡처, 방문 기록, 서버 기록이 그렇습니다. 다른 API의 응답에 번호가 섞여 나오는 일도 있습니다.</p>
+<p>UUID의 표준인 RFC 9562에도 같은 경고가 있습니다. UUID를 가지고 있다는 사실만으로 접근을 허락하는 용도로는 쓰지 말라고 「MUST NOT」으로 못 박았습니다. 무작위 번호는 짐작을 어렵게 하는 한 겹으로 두고, 주인 확인은 그대로 해야 합니다.</p>
+<h2>5. 빠진 곳은 대개 옆 기능에 있음</h2>
+<p>주문서 화면을 고쳤다고 끝나지 않습니다. 같은 주문을 다루는 기능이 여럿이기 때문입니다. 보기, 취소, 영수증 받기, 다시 주문, 배송지 고치기가 저마다 주문 번호를 받습니다. 회원 둘을 만들어 모든 기능을 두드리는 시험을 두면 빠진 곳을 찾을 수 있습니다. 아래는 짜임을 보여 주는 예입니다.</p>
+<pre><code>def test_other_member_is_refused():
+    for name, call in features.items():
+        assert call(user=owner, order=1).ok, name        # 주인은 되어야 함
+        assert not call(user=stranger, order=1).ok, name  # 남은 안 되어야 함</code></pre>
+<p>주인으로 먼저 불러 보는 줄이 중요합니다. 이 줄이 없으면 기능이 고장 나서 모두 거절하는 때에도 시험이 통과합니다.</p>
+<h2>6. 방어 (우선순위 순)</h2>
+<ol><li><strong>자료를 꺼내는 조건에 주인을 넣는다.</strong> 꺼낸 뒤에 견주는 코드는 한 번 빠뜨리면 그대로 샙니다. 처음부터 내 것 가운데에서 찾으면 빠뜨릴 자리가 줄어듭니다. <pre><code>db.one(&quot;SELECT * FROM orders WHERE id = ? AND owner_id = ?&quot;, order_id, session.user_id)</code></pre> <code>session.user_id</code>는 서버가 세션에서 꺼낸 값이어야 합니다. 주소나 요청 본문에 적힌 회원 번호를 쓰면 처음으로 돌아갑니다.</li><li><strong>확인을 한곳에 모은다.</strong> 화면마다 적지 말고 자료를 꺼내는 층에 둡니다. 데이터베이스가 줄 단위 권한을 지원하면 거기에도 같은 규칙을 겁니다.</li><li><strong>적지 않은 것은 거절한다.</strong> 새 기능을 만들 때 권한 규칙을 정하지 않으면 열리지 않게 해 둡니다.</li><li><strong>두 회원으로 두드리는 시험을 배포 앞에 둔다.</strong> 보기, 고치기, 지우기, 파일 받기, 묶음 받기를 모두 넣습니다. 실패하면 배포를 막습니다.</li><li><strong>짐작하기 어려운 번호를 쓴다.</strong> 밖에 보이는 주소에는 무작위 번호를 씁니다. 앞의 네 가지를 한 다음에 더하는 겹입니다.</li><li><strong>거절한 기록을 본다.</strong> 한 사람이 짧은 시간에 거절을 수십 번 받았다면 번호를 훑는 중일 수 있습니다. 횟수를 제한하고 알림을 겁니다.</li></ol>
+<h2>7. 내 서비스에서 확인할 다섯 가지</h2>
+<ul><li>시험용 회원 둘을 만들어 한쪽의 주소를 다른 쪽에서 열어 봤습니까?</li><li>화면은 막히는데 PDF, 엑셀, 사진 주소는 로그인 없이도 열리지 않습니까?</li><li>요청 본문에 든 회원 번호나 주문 번호를 바꿔 보내면 어떻게 됩니까?</li><li>남의 자료와 없는 자료에 다르게 답하고 있지 않습니까?</li><li>관리자 기능의 주소를 일반 회원이 바로 넣으면 거절합니까?</li></ul>
+<p>마지막 질문은 이번 글의 IDOR와 조금 다른 문제입니다. 쓸 수 없는 기능을 쓰는 것이라 OWASP는 「기능 수준 권한 문제(BFLA)」로 따로 나눕니다. 시험은 같은 방법으로 함께 할 수 있습니다.</p>
+<h2>맺음</h2>
+<p>로그인은 문 앞에서 한 번 묻는 일이고, 주인 확인은 서랍을 열 때마다 묻는 일입니다. 오늘 쓰는 서비스에 시험용 회원 둘만 만들어도 바로 확인해 볼 수 있습니다. 다음 노트에서는 서버에게 주소를 건네 대신 열게 하는 SSRF를 다룹니다.</p>
+<p>※ 3절의 실험은 저희 연습 서버 안에서만 했고, 회원과 주문은 모두 지어낸 것입니다. 나머지는 공개된 안내와 표준 문서를 풀어 쓴 것이며, 무작위 번호와 두 회원 시험은 직접 재 보지 않았습니다. 남의 서비스에서 번호를 바꿔 보는 일은 자료를 하나만 열어 봤더라도 허락 없는 접근이 될 수 있습니다. 본인이 운영하거나 허락을 받은 서비스에서만 시험해야 합니다.</p>
+<h2>참고한 원문</h2>
+<ul><li>OWASP API Security Top 10 2023, API1 Broken Object Level Authorization: <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" rel="noopener">https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/</a></li><li>OWASP Top 10:2025, A01 Broken Access Control: <a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" rel="noopener">https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/</a></li><li>OWASP, IDOR 방지 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html</a></li><li>OWASP, 권한 시험 자동화 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html</a></li><li>RFC 9562, UUID: <a href="https://www.rfc-editor.org/rfc/rfc9562.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc9562.html</a></li></ul>
+</article>
+<nav class="tc-nav"><a href="/tech/security/04-indirect-prompt-injection/">앞 노트: AI가 읽은 글이 명령이 될 때: 간접 프롬프트 주입</a> · <a href="/tech/security/">몽글비 보안 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+</body>
+</html>
