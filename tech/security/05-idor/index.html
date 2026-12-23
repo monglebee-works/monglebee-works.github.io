@@ -18,12 +18,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR · 몽글비 보안 노트</title>
-<meta name="description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법 네 가지가 어디서 새는지 연습 서버에서 재고, 빠진 기능을 찾아내는 시험까지 정리했다.">
+<meta name="description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법이 어디서 새는지 연습 서버의 결과와 함께 보고, 빠진 기능을 찾아내는 시험까지 정리했다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="주소의 숫자 하나를 바꾸면: 남의 주문서가 열리는 IDOR">
-<meta property="og:description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법 네 가지가 어디서 새는지 연습 서버에서 재고, 빠진 기능을 찾아내는 시험까지 정리했다.">
+<meta property="og:description" content="로그인했는지만 보고 그 주문의 주인인지 묻지 않으면 주소의 번호만 바꿔도 남의 자료가 열린다. 흔히 쓰는 확인 방법이 어디서 새는지 연습 서버의 결과와 함께 보고, 빠진 기능을 찾아내는 시험까지 정리했다.">
 <meta property="og:url" content="https://monglebee.com/tech/security/05-idor/">
 <meta property="og:image" content="https://monglebee.com/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -89,10 +89,10 @@ def order_page(order_id):
 <p><strong>둘째 방법</strong>의 주소는 <code>/users/1/orders/14</code>처럼 생겼습니다. 서버는 1이 로그인한 사람의 번호와 같은지 확인합니다. 14번 주문이 1번 회원의 것인지는 확인하지 않습니다. 확인하는 코드가 눈에 보이니 다 된 것처럼 느껴지는 자리입니다. OWASP도 세션의 회원 번호와 주소의 번호를 견주는 것만으로는 일부 경우만 막을 수 있다고 적었습니다.</p>
 <p><strong>셋째 방법</strong>은 남의 주문을 내주지 않습니다. 그런데 있는 주문에는 403(권한 없음), 없는 주문에는 404(없음)라고 다르게 답하면 어느 번호가 실제로 있는지 셀 수 있습니다. 주문 번호를 차례로 매기는 가게라면 하루에 몇 건이 팔리는지까지 짐작하게 됩니다. <strong>넷째 방법</strong>은 남의 주문과 없는 주문에 똑같이 404로 답합니다.</p>
 <h2>3. 연습 서버에서 잰 결과</h2>
-<p>2026년 12월 24일에 저희 연습 서버에 가게를 하나 만들었습니다. 지어낸 회원 네 명이 주문을 열 건씩, 모두 40건 가지고 있습니다. 1번부터 10번까지가 자기 주문인 회원으로 로그인해 주문 번호 1번부터 60번까지를 네 방법에서 모두 열어 봤습니다. 41번부터 60번까지는 없는 주문입니다.</p>
-<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">서버가 확인하는 것</th><th scope="col">열린 주문</th><th scope="col">그중 남의 것</th><th scope="col">403</th><th scope="col">404</th></tr></thead><tbody><tr><td>로그인만</td><td>40건</td><td><strong>30건</strong></td><td>0건</td><td>20건</td></tr><tr><td>로그인과 주소 속 회원 번호</td><td>40건</td><td><strong>30건</strong></td><td>0건</td><td>20건</td></tr><tr><td>꺼낸 뒤 주인을 견주고, 다르면 403</td><td>10건</td><td>0건</td><td>30건</td><td>20건</td></tr><tr><td>처음부터 내 주문에서만 찾음</td><td>10건</td><td>0건</td><td>0건</td><td>50건</td></tr></tbody></table></div>
-<p>첫째와 둘째 방법의 결과가 똑같습니다. 주소의 회원 번호를 견주는 코드가 있어도 남의 주문 30건이 모두 열렸습니다.</p>
-<p>셋째 방법은 한 건도 내주지 않았습니다. 그런데 403이 온 번호가 30개, 404가 온 번호가 20개입니다. 답의 번호만 세어도 남의 주문이 30건 있다는 것을 알 수 있습니다. 넷째 방법에서는 남의 주문 30건과 없는 주문 20건이 모두 404라서 둘을 가를 수 없었습니다. 주인 확인을 꺼낸 뒤에 하면 주문이 있다는 사실이 드러나고, 처음부터 내 것만 찾으면 그 사실까지 가려집니다.</p>
+<p>2026년 12월 24일에 저희 연습 서버에 가게를 하나 만들었습니다. 지어낸 회원 네 명이 주문을 열 건씩, 모두 40건 가지고 있습니다. 1번부터 10번까지가 자기 주문인 회원으로 로그인해 주문 번호 1번부터 60번까지를 세 가지 방법에서 모두 열어 봤습니다. 41번부터 60번까지는 없는 주문입니다. 2절의 둘째 방법은 이번에 재지 않았습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">서버가 확인하는 것</th><th scope="col">열린 주문</th><th scope="col">그중 남의 것</th><th scope="col">403</th><th scope="col">404</th></tr></thead><tbody><tr><td>로그인만</td><td>40건</td><td><strong>30건</strong></td><td>0건</td><td>20건</td></tr><tr><td>꺼낸 뒤 주인을 견주고, 다르면 403</td><td>10건</td><td>0건</td><td>30건</td><td>20건</td></tr><tr><td>처음부터 내 주문에서만 찾음</td><td>10건</td><td>0건</td><td>0건</td><td>50건</td></tr></tbody></table></div>
+<p>로그인만 확인하자 남의 주문 30건이 모두 열렸습니다.</p>
+<p>꺼낸 뒤에 주인을 견준 방법은 남의 주문을 한 건도 내주지 않았습니다. 그런데 403이 온 번호가 30개, 404가 온 번호가 20개입니다. 답의 번호만 세어도 남의 주문이 30건 있다는 것을 알 수 있습니다. 처음부터 내 주문에서만 찾은 방법에서는 남의 주문 30건과 없는 주문 20건이 모두 404라서 둘을 가를 수 없었습니다. 주인 확인을 꺼낸 뒤에 하면 주문이 있다는 사실이 드러나고, 처음부터 내 것만 찾으면 그 사실까지 가려집니다.</p>
 <h2>4. 번호를 길고 무작위로 바꾸면 되지 않을까</h2>
 <p>차례대로 매긴 번호 대신 <code>UUID</code> 같은 긴 무작위 번호를 쓰자는 말이 먼저 나옵니다. 번호를 차례로 넣어 보는 방법은 통하지 않게 됩니다.</p>
 <p>그래도 주소를 아는 사람은 열 수 있습니다. 서버가 주인을 묻지 않는 것은 그대로이기 때문입니다. 주소는 생각보다 여러 곳에 남습니다. 메일, 메신저, 화면 캡처, 방문 기록, 서버 기록이 그렇습니다. 다른 API의 응답에 번호가 섞여 나오는 일도 있습니다.</p>
@@ -111,7 +111,7 @@ def order_page(order_id):
 <p>마지막 질문은 이번 글의 IDOR와 조금 다른 문제입니다. 쓸 수 없는 기능을 쓰는 것이라 OWASP는 「기능 수준 권한 문제(BFLA)」로 따로 나눕니다. 시험은 같은 방법으로 함께 할 수 있습니다.</p>
 <h2>맺음</h2>
 <p>로그인은 문 앞에서 한 번 묻는 일이고, 주인 확인은 서랍을 열 때마다 묻는 일입니다. 오늘 쓰는 서비스에 시험용 회원 둘만 만들어도 바로 확인해 볼 수 있습니다. 다음 노트에서는 서버에게 주소를 건네 대신 열게 하는 SSRF를 다룹니다.</p>
-<p>※ 3절의 실험은 저희 연습 서버 안에서만 했고, 회원과 주문은 모두 지어낸 것입니다. 나머지는 공개된 안내와 표준 문서를 풀어 쓴 것이며, 무작위 번호와 두 회원 시험은 직접 재 보지 않았습니다. 남의 서비스에서 번호를 바꿔 보는 일은 자료를 하나만 열어 봤더라도 허락 없는 접근이 될 수 있습니다. 본인이 운영하거나 허락을 받은 서비스에서만 시험해야 합니다.</p>
+<p>※ 3절의 실험은 저희 연습 서버 안에서만 했고, 회원과 주문은 모두 지어낸 것입니다. 나머지는 공개된 안내와 표준 문서를 풀어 쓴 것이며, 주소 속 회원 번호를 견주는 방법과 무작위 번호, 두 회원 시험은 직접 재 보지 않았습니다. 남의 서비스에서 번호를 바꿔 보는 일은 자료를 하나만 열어 봤더라도 허락 없는 접근이 될 수 있습니다. 본인이 운영하거나 허락을 받은 서비스에서만 시험해야 합니다.</p>
 <h2>참고한 원문</h2>
 <ul><li>OWASP API Security Top 10 2023, API1 Broken Object Level Authorization: <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" rel="noopener">https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/</a></li><li>OWASP Top 10:2025, A01 Broken Access Control: <a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" rel="noopener">https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/</a></li><li>OWASP, IDOR 방지 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html</a></li><li>OWASP, 권한 시험 자동화 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html</a></li><li>RFC 9562, UUID: <a href="https://www.rfc-editor.org/rfc/rfc9562.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc9562.html</a></li></ul>
 </article>
