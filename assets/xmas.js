@@ -40,7 +40,7 @@
   document.body.appendChild(snow);
 
   var seen = false;
-  try { seen = localStorage.getItem("mb_xmas") === day; } catch (e) {}
+  try { seen = localStorage.getItem("mb_xmas2") === day; } catch (e) {}
   if (seen || !window.HTMLDialogElement) return;
   var d = document.createElement("dialog"), back = document.activeElement;
   d.className = "xm-card"; d.setAttribute("aria-labelledby", "xm-t");
@@ -49,7 +49,7 @@
   document.body.appendChild(d);
   d.querySelector("button").onclick = function () { d.close(); };
   d.onclick = function (e) { if (e.target === d) d.close(); }; // 카드 바깥(배경) 누르기
-  d.onclose = function () { try { localStorage.setItem("mb_xmas", day); } catch (e) {} d.remove(); if (back && back.focus) back.focus(); };
+  d.onclose = function () { try { localStorage.setItem("mb_xmas2", day); } catch (e) {} d.remove(); if (back && back.focus) back.focus(); };
   d.showModal();
   d.querySelector("button").focus();
 })();
