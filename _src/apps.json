@@ -233,17 +233,13 @@
   },
   {
    "slug": "spacethief",
-   "status": "soon",
+   "status": "out",
    "free": true,
-   "released": "",
+   "released": "2026-12-23",
    "devices": [
     "mac"
    ],
    "page": "/spacethief/",
-   "badge": {
-    "ko": "심사 중",
-    "en": "In review"
-   },
    "pic": "/img/spacethief-1.jpg",
    "pic_size": [
     1200,
@@ -262,10 +258,13 @@
     "en": "Space Thief menu bar screen"
    },
    "get": {
-    "url": "",
+    "url": {
+     "ko": "https://apps.apple.com/kr/app/id6845074372",
+     "en": "https://apps.apple.com/app/id6845074372"
+    },
     "label": {
-     "ko": "",
-     "en": ""
+     "ko": "앱스토어에서 받기",
+     "en": "Get it on the App Store"
     }
    }
   },
