@@ -1429,6 +1429,51 @@ AI만 읽는 비밀편지 테스트 결과 화면: 「떡볶이 먹자」 편지
 ## home.051
 바지사장 태호: 호랑이 탈을 쓴 돼지
 
+## notice/hankan-thanks.001
+한칸 문방구를 아껴 주셔서 감사합니다 | 몽글비제작소
+
+## notice/hankan-thanks.020
+한칸 문방구의 큰 업데이트를 준비하고 있습니다. 새 화면, 달력 다이어리, 필사, 사인 연습, 새 스티커.
+
+## notice/hankan-thanks.021
+소식=/notice/, 한칸 문방구 감사 인사
+
+## notice/hankan-thanks.002
+<a href="/notice/">소식 목록으로</a>
+
+## notice/hankan-thanks.003
+<time datetime="2026-12-23">2026년 12월 23일</time> 공지
+
+## notice/hankan-thanks.004
+한칸 문방구를 아껴 주셔서 감사합니다
+
+## notice/hankan-thanks.lead
+화면을 새로 꾸미고 달력 다이어리와 필사, 사인 연습, 새 스티커를 담은 큰 업데이트를 준비하고 있습니다.
+
+## notice/hankan-thanks.005
+쓰기도 더 편해집니다.
+
+## notice/hankan-thanks.006
+연말에는 앱스토어 심사가 평소보다 오래 걸릴 수 있으니 조금만 기다려 주세요.
+
+## notice/hankan-thanks.017
+<a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
+## notice/hankan-thanks.018
+한칸 문방구 소개 보기
+
+## notice/hankan-thanks.019
+<a class="btn paper" href="/notice/">소식 목록으로</a>
+
+## notice.ntd
+2026년 12월 23일
+
+## notice.ntt
+한칸 문방구를 아껴 주셔서 감사합니다
+
+## notice.ntp
+새 화면과 달력 다이어리를 담은 큰 업데이트를 준비하고 있습니다.
+
 ## notice/hankan-beta.001
 AI가 내 글씨를 교정해 줘요: 한칸 문방구, 앱스토어에서 만나요
 

@@ -1444,6 +1444,51 @@ Captain Bee: a honey jar in the apron, one finger raised
 ## home.051
 Baji-Sajang Taeho: a pig in a tiger suit
 
+## notice/hankan-thanks.001
+Thank you for using Hankan | Monglebee Works
+
+## notice/hankan-thanks.020
+A big Hankan update is in the works: a new look, a calendar diary, copywork, signature practice and new stickers.
+
+## notice/hankan-thanks.021
+News=/notice/, Thank you from Hankan
+
+## notice/hankan-thanks.002
+<a href="/notice/">Back to news</a>
+
+## notice/hankan-thanks.003
+<time datetime="2026-12-23">December 23, 2026</time> Notice
+
+## notice/hankan-thanks.004
+Thank you for using Hankan
+
+## notice/hankan-thanks.lead
+We are working on a big update with a new look, a calendar diary, copywork, signature practice and new stickers.
+
+## notice/hankan-thanks.005
+Writing will feel easier, too.
+
+## notice/hankan-thanks.006
+App Store review can take longer than usual at the end of the year, so please bear with us a little longer.
+
+## notice/hankan-thanks.017
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
+
+## notice/hankan-thanks.018
+About Hankan
+
+## notice/hankan-thanks.019
+<a class="btn paper" href="/notice/">Back to news</a>
+
+## notice.ntd
+December 23, 2026
+
+## notice.ntt
+Thank you for using Hankan
+
+## notice.ntp
+A big update with a new look and a calendar diary is in the works.
+
 ## notice/hankan-beta.001
 AI handwriting correction: Hankan is on the App Store
 
