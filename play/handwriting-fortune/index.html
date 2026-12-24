@@ -283,10 +283,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     colors: [['꿀색', 'honey'], ['하늘색', 'sky'], ['분홍색', 'pink'], ['민트색', 'mint'], ['크림색', 'paper']]
   };
 
-  const $ = s => document.querySelector(s), css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  const $ = s => document.querySelector(s), css = n => getComputedStyle(document.body).getPropertyValue('--' + n).trim();
   const pad = $('#pad'), ctx = pad.getContext('2d'), wrap = $('#padWrap'), go = $('#go'), share = $('#share'), card = $('#cardCanvas');
   pad.setAttribute('aria-label', T.pad);
-  let strokes = [], cur = null, fortune = null, lastIdx = -1;
+  let strokes = [], cur = null, pid = 0, fortune = null, lastIdx = -1;
+  const blank = $('#result').innerHTML;
 
   // 무작위: 브라우저 난수. 직전과 같은 문장은 피한다. 글씨 모양은 전혀 쓰지 않는다.
   const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -318,17 +319,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   function ink() { wrap.classList.toggle('inked', strokes.length > 0); go.disabled = strokes.length === 0; }
   pad.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
-    e.preventDefault(); pad.setPointerCapture(e.pointerId);
+    if (e.button > 0 || (cur && e.pointerType !== 'pen')) return;   // 쓰는 중에 닿은 다른 손가락·손바닥은 무시
+    e.preventDefault(); pad.setPointerCapture(e.pointerId); pid = e.pointerId;
+    if (!strokes.length) { const r = pad.getBoundingClientRect(); pad.style.cssText = `max-width:${r.width}px;height:auto;aspect-ratio:${r.width}/${r.height}`; }   // 화면을 돌려도 글씨가 늘어나지 않게
     cur = [pt(e)]; strokes.push(cur); seg(cur); ink();
   });
   pad.addEventListener('pointermove', e => {
-    if (!cur) return;
+    if (!cur || e.pointerId !== pid) return;
     for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { cur.push(pt(c)); seg(cur); }
   });
-  const end = () => { cur = null; };
+  const end = e => { if (e.pointerId === pid) cur = null; };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
-  $('#clear').addEventListener('click', () => { strokes = []; cur = null; redraw(); ink(); });
+  $('#clear').addEventListener('click', () => { strokes = []; cur = fortune = null; pad.style.cssText = ''; redraw(); ink(); $('#result').innerHTML = blank; share.disabled = true; paint(); });
   window.addEventListener('resize', redraw);
 
   function dateText() { return new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()); }

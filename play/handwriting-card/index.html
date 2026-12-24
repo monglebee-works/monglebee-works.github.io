@@ -315,7 +315,7 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     const col = n => X[n];
   const pad = $('#pad'), bandC = $('#band'), wrap = $('#padWrap'), card = $('#cardCanvas'), share = $('#share'), undoB = $('#undo'), clearB = $('#clear');
   const ctx = pad.getContext('2d'), bctx = bandC.getContext('2d');
-  let cardI = 0, penK = CARDS[0].ink, widthI = 1, strokes = [], cur = null, wiped = null, first = true, lastPen = -1e9;   // lastPen: 마지막으로 펜이 닿은 때(손바닥 무시용)
+  let cardI = 0, penK = CARDS[0].ink, widthI = 1, strokes = [], cur = null, pid = 0, wiped = null, first = true, lastPen = -1e9;   // lastPen: 마지막으로 펜이 닿은 때(손바닥 무시용)
 
   // ---- 카드 그림(1080x1350 기준 좌표, c 는 비율이 맞춰진 컨텍스트) ----
   function rnd(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
@@ -344,9 +344,11 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     }
     if (d.art === 'star') { star(c, 120, 140, 16, col('pink')); star(c, W - 330, 120, 10, col('paper')); star(c, 130, by, 18, col('paper')); star(c, W - 130, by - 10, 16, col('pink')); star(c, 300, by + 20, 10, col('paper')); star(c, W - 300, by + 10, 10, col('paper')); }
   }
+  // 바탕과 거의 같은 색 펜은 그 카드의 처음 펜 색으로 그린다(카드를 바꿔도 쓴 글씨가 보이게)
+  const inkCol = k => { const hex = n => [1, 3, 5].map(i => parseInt(col(n).slice(i, i + 2), 16)), d = CARDS[cardI], b = hex(d.bg); return col(Math.hypot(...hex(k).map((v, i) => v - b[i])) < 60 ? d.ink : k); };
   function paintStroke(c, s) {
     const p = s.pts;
-    c.strokeStyle = c.fillStyle = col(s.c); c.lineCap = c.lineJoin = 'round'; c.setLineDash([]);
+    c.strokeStyle = c.fillStyle = inkCol(s.c); c.lineCap = c.lineJoin = 'round'; c.setLineDash([]);
     if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * PH, p[0][2] / 2, 0, 7); c.fill(); return; }
     for (let i = 1; i < p.length; i++) piece(c, s, i);
     tail(c, s);
@@ -354,9 +356,9 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   const mid = (a, b) => [(a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * PH];
   function piece(c, s, i) {   // 점 i-1 을 모서리로 하는 부드러운 한 조각
     const p = s.pts, q = p[i - 1], a = i === 1 ? [q[0] * W, q[1] * PH] : mid(p[i - 2], q), m = mid(q, p[i]);
-    c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = q[2]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(q[0] * W, q[1] * PH, m[0], m[1]); c.stroke();
+    c.strokeStyle = inkCol(s.c); c.lineCap = 'round'; c.lineWidth = q[2]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(q[0] * W, q[1] * PH, m[0], m[1]); c.stroke();
   }
-  function tail(c, s) { const p = s.pts, n = p.length, a = mid(p[n - 2], p[n - 1]); c.strokeStyle = col(s.c); c.lineCap = 'round'; c.lineWidth = p[n - 1][2]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(p[n - 1][0] * W, p[n - 1][1] * PH); c.stroke(); }
+  function tail(c, s) { const p = s.pts, n = p.length, a = mid(p[n - 2], p[n - 1]); c.strokeStyle = inkCol(s.c); c.lineCap = 'round'; c.lineWidth = p[n - 1][2]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(p[n - 1][0] * W, p[n - 1][1] * PH); c.stroke(); }
   const FONT = { d: s => `400 ${s}px "Galmuri11", "Gowun Dodum", sans-serif`, b: s => `400 ${s}px "Gowun Dodum", "Apple SD Gothic Neo", sans-serif` };   // 카드 그림 글꼴(사이트 틀 글꼴과 따로)
   function stamp(c, low) {   // 「손으로 썼어요」 구석 도장(획 아래에 깔려 획이 가려지지 않는다)
     c.save(); c.textBaseline = 'alphabetic';
@@ -402,23 +404,23 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
     if (window.mgShare) mgShare.note(card, { title: T.shareTitle, value: '', sub: '' }, exportCard);
   }
   pad.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
+    if (e.button > 0 || (cur && e.pointerType !== 'pen')) return;   // 쓰는 중에 닿은 다른 손가락·손바닥은 무시
     if (e.pointerType === 'pen') lastPen = performance.now();
     else if (e.pointerType === 'touch' && performance.now() - lastPen < 2500) return;   // 펜으로 쓰는 중 손바닥이 닿은 건 무시
-    e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch {}
+    e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch {} pid = e.pointerId;
     cur = { c: penK, pts: [] }; add(cur, pt(e)); strokes.push(cur); wiped = null;
     const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
-    if (cur.pts.length === 1) { ctx.fillStyle = col(cur.c); ctx.beginPath(); ctx.arc(cur.pts[0][0] * W, cur.pts[0][1] * PH, cur.pts[0][2] / 2, 0, 7); ctx.fill(); }
+    if (cur.pts.length === 1) { ctx.fillStyle = inkCol(cur.c); ctx.beginPath(); ctx.arc(cur.pts[0][0] * W, cur.pts[0][1] * PH, cur.pts[0][2] / 2, 0, 7); ctx.fill(); }
     if (first) { first = false; window.mgTrack && mgTrack('hwcard_write', { card: CARDS[cardI].k }); }
     state();
   });
   pad.addEventListener('pointermove', e => {
     if (e.pointerType === 'pen') lastPen = performance.now();
-    if (!cur) return;
+    if (!cur || e.pointerId !== pid) return;
     const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const c of (evs.length ? evs : [e])) { if (cur.pts.length && add(cur, pt(c)) && cur.pts.length > 1) piece(ctx, cur, cur.pts.length - 1); }
   });
-  const end = () => { if (!cur) return; if (cur.pts.length > 1) { const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); tail(ctx, cur); } cur = null; };
+  const end = e => { if (!cur || e.pointerId !== pid) return; if (cur.pts.length > 1) { const s = pad.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); tail(ctx, cur); } cur = null; };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
   pad.addEventListener('contextmenu', e => e.preventDefault());
   let flip = false;   // 같은 안내를 연달아 해도 스크린리더가 다시 읽도록 끝에 보이지 않는 공백을 번갈아 붙인다. 바로 채워서 읽는 쪽이 빈 글을 보지 않는다
