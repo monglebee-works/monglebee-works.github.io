@@ -360,8 +360,8 @@
   <url><loc>https://monglebee.com/tech/security/01-sql-injection/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://monglebee.com/tech/security/02-xss-session/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://monglebee.com/tech/security/03-csrf-samesite/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://monglebee.com/tech/security/04-indirect-prompt-injection/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://monglebee.com/tech/security/05-idor/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://monglebee.com/tech/security/04-indirect-prompt-injection/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://monglebee.com/tech/security/05-idor/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://monglebee.com/tech/security/06-ssrf/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://monglebee.com/tech/security/07-echoleak/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://monglebee.com/tech/security/08-zip-slip/</loc><lastmod>2026-12-25</lastmod></url>

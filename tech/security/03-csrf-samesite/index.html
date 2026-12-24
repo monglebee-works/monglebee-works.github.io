@@ -74,7 +74,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>누른 적 없는 버튼: CSRF와 SameSite 쿠키</h1><time datetime="2026-12-24">2026년 12월 24일</time></header>
 <blockquote><p>몽글비 보안 노트 #3 · CSRF와 SameSite</p></blockquote>
 <p>지난 노트의 XSS는 공격자의 코드가 우리 사이트 안에서 도는 문제였습니다. 이번에는 코드가 한 줄도 들어오지 않습니다. 로그인한 사람이 <strong>다른 사이트</strong>를 열었을 뿐인데, 그 사이트가 보낸 요청이 우리 서버에서 본인의 요청으로 처리됩니다. 사이트 간 요청 위조, 줄여서 CSRF라고 부릅니다. OWASP의 2025년판 열 가지 위험 목록에서는 1번인 「A01 접근 통제 실패」에 들어 있습니다.</p>
-<p>쿠키에 <code>SameSite</code>를 붙이면 끝난다는 설명이 많습니다. 그런데 가장 엄격한 <code>Strict</code>를 붙여도 지나가는 요청이 있습니다. 이번 노트에는 저희가 직접 잰 결과가 없고, OWASP와 브라우저 문서에 적힌 동작을 따라갑니다.</p>
+<p>쿠키에 <code>SameSite</code>를 붙이면 끝난다는 설명이 많습니다. 그런데 가장 엄격한 <code>Strict</code>를 붙여도 지나가는 요청이 있습니다. 이번 노트에는 저희가 잰 결과를 싣지 않았고, OWASP와 브라우저 문서에 적힌 동작을 따라갑니다.</p>
 <h2>1. 취약점의 뿌리: 쿠키는 누가 시켰는지 말해 주지 않음</h2>
 <p>브라우저는 요청을 보낼 때 받는 사이트의 쿠키를 알아서 실어 줍니다. 그 요청을 어느 화면이 시작했는지는 쿠키에 적혀 있지 않습니다. 서버가 쿠키만 보고 처리하면 아래 두 요청을 가를 수 없습니다.</p>
 <ul><li>본인이 우리 화면에서 「별명 바꾸기」를 눌러 보낸 요청</li><li>본인이 열어 둔 다른 사이트의 화면이 같은 주소로 보낸 요청</li></ul>
@@ -104,7 +104,7 @@ if not hmac.compare_digest(form.get(&quot;csrf_token&quot;, &quot;&quot;), sessi
 <ul><li>별명, 메일 주소, 주문을 바꾸는 주소를 브라우저 주소창에 바로 넣었을 때 처리되는 것이 있습니까?</li><li>양식에서 토큰 칸을 지우고 보내면 서버가 거절합니까?</li><li>세션 쿠키에 <code>SameSite</code>가 적혀 있습니까? 개발자 도구에서 빈칸으로 보이면 기본값에 맡긴 상태입니다.</li><li>우리 도메인의 하위 주소 가운데 남이 글이나 화면을 올릴 수 있는 곳이 있습니까?</li><li>크롬에서만 시험하지 않았습니까? 로그인한 직후와 몇 분 뒤에 결과가 같습니까?</li></ul>
 <h2>맺음</h2>
 <p>SameSite는 브라우저가 거들어 주는 한 겹입니다. 요청을 받아들일지는 서버가 정해야 하고, 그러려면 쿠키 말고도 확인할 것이 하나 더 있어야 합니다. 다음 노트에서는 사람이 쓴 글을 읽던 AI가 글 속의 말을 지시로 따르는 간접 프롬프트 주입을 다룹니다.</p>
-<p>※ 이 글은 공개된 안내와 브라우저 문서를 풀어 쓴 것이고, 저희가 직접 재 보지는 않았습니다. 브라우저의 기본값은 판이 바뀌면 달라질 수 있으니 쓰는 브라우저에서 확인해 주십시오. 남의 서비스는 먼저 허락을 받고 정한 범위 안에서만 점검해야 합니다.</p>
+<p>※ 이 글은 공개된 안내와 브라우저 문서를 풀어 쓴 것이고, 저희가 잰 결과는 싣지 않았습니다. 브라우저의 기본값은 판이 바뀌면 달라질 수 있으니 쓰는 브라우저에서 확인해 주십시오. 남의 서비스는 먼저 허락을 받고 정한 범위 안에서만 점검해야 합니다.</p>
 <h2>참고한 원문</h2>
 <ul><li>OWASP Top 10:2025, A01 Broken Access Control: <a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" rel="noopener">https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/</a></li><li>OWASP, CSRF 방지 안내: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</a></li><li>MDN, CSRF: <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF</a></li><li>MDN, Set-Cookie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie</a></li><li>MDN, Sec-Fetch-Site: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</a></li><li>web.dev, SameSite 쿠키 설명: <a href="https://web.dev/articles/samesite-cookies-explained" rel="noopener">https://web.dev/articles/samesite-cookies-explained</a></li><li>크로미움, SameSite 자주 묻는 질문: <a href="https://www.chromium.org/updates/same-site/faq/" rel="noopener">https://www.chromium.org/updates/same-site/faq/</a></li></ul>
 </article>
