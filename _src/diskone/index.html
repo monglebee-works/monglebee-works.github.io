@@ -108,6 +108,7 @@
         <label>{{diskone.rv.name}}<input name="name" maxlength="30" autocomplete="nickname"></label>
         <label>{{diskone.rv.email}}<input name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="rv-why"></label>
         <p class="note" id="rv-why">{{diskone.rv.event}} {{diskone.rv.why}}</p>
+        <label class="rv-agree"><input type="checkbox" required autocomplete="off"><span>{{diskone.rv.agree}}</span></label>
         <button class="btn">{{diskone.rv.send}}</button>
       </form>
       <p class="rv-say" role="status" tabindex="-1" data-send="{{diskone.rv.send}}" data-again="{{diskone.rv.again}}" data-wait="{{diskone.rv.wait}}" data-sent="{{diskone.rv.sent}}" data-ok="{{diskone.rv.ok}}" data-held="{{diskone.rv.held}}" data-dup="{{diskone.rv.dup}}" data-wrong="{{diskone.rv.wrong}}" data-old="{{diskone.rv.old}}" data-end="{{diskone.rv.end}}" data-many="{{diskone.rv.many}}" data-full="{{diskone.rv.full}}" data-bad="{{diskone.rv.bad}}" data-off="{{diskone.rv.off}}"></p>

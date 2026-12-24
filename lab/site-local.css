@@ -549,8 +549,10 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .rv-form { display: grid; gap: var(--s4); margin-top: var(--s4); }
 .rv-form[hidden] { display: none; }
 .rv-form > label { display: grid; gap: var(--s2); font-weight: 600; }
-.rv-form :is(textarea, label > input:not([type=radio])) { width: 100%; min-height: 48px; padding: var(--s2) var(--s4); font: inherit; font-weight: 400; color: var(--ink); background: var(--sticker-edge); border: 1px solid var(--ink-soft); border-radius: var(--radius); }
+.rv-form :is(textarea, label > input:not([type=radio], [type=checkbox])) { width: 100%; min-height: 48px; padding: var(--s2) var(--s4); font: inherit; font-weight: 400; color: var(--ink); background: var(--sticker-edge); border: 1px solid var(--ink-soft); border-radius: var(--radius); }
 .rv-form textarea { resize: vertical; }
+.rv-form .rv-agree { display: flex; align-items: center; justify-self: start; min-height: 48px; cursor: pointer; }
+.rv-agree input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
 .rv-form .btn { justify-self: start; }
 .rv-form .btn[aria-disabled="true"] { cursor: wait; }
 /* 별: 고른 별과 그 앞의 별을 채운다. 단추는 별 위에 투명하게 깔려 글쇠(좌우)로도 고른다 */
