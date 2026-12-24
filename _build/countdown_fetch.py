@@ -86,6 +86,8 @@ def main():
         out.append({"id": name, "ko": name, "en": EN[name], "now": v,
                     "alt": alt and {k: alt[k] for k in ("ko", "en", "lvl")}})
         print(f"  {name}: {v and v['lvl']} → 옆 {alt and alt['ko']}")
+    if not any(v["now"] for v in out):   # 여섯 곳이 모두 비면 저장하지 않고 실패로 끝낸다(앞서 받은 값이 남고, run.sh 가 다시 시도·알림)
+        sys.exit("여섯 장소가 모두 비어 저장하지 않았어요")
     data = {"fetched": datetime.datetime.now().astimezone().isoformat(timespec="minutes"), "venues": out}
     text = json.dumps(data, ensure_ascii=False, indent=1)
     assert key not in text  # 키가 파일로 새지 않게
