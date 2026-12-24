@@ -28,6 +28,7 @@
 .calc-src a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .calc-cta { background: var(--night); color: var(--paper); box-shadow: var(--shadow); }
 .calc-cta .btn { border-color: var(--night-2); }
+.calc-cta .note { color: var(--tin); }
 .calc-cta p + p { margin-top: var(--s2); }
 @media (max-width: 599px) { .calc-card { padding: var(--s4); } .band.calc-band { padding-block: var(--s7); } }
 
