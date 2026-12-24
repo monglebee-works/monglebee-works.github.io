@@ -135,13 +135,33 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </section>
 
-<section class="band reviews" id="reviews" data-rv-app="diskone" data-stars="Rating %n out of 5" aria-labelledby="rv">
+<section class="band reviews" id="reviews" data-stars="Rating %n out of 5" aria-labelledby="rv">
   <div class="container">
-    <div class="band-head"><h2 id="rv">User reviews</h2><p>Notes from people who tried it. Only posts we have checked appear here.</p></div>
+    <div class="band-head"><h2 id="rv">User reviews</h2><p>Notes from people who tried it.</p></div>
     <ul class="rv-list"></ul>
-    <p class="rv-empty note">No reviews yet. Be the first to leave one.</p>
-    <p class="actions"><a class="btn line rv-btn" href="https://naver.me/FRoJErig">Write a review</a></p>
-    <p class="note" style="margin-top: var(--s2)">You can write after signing in with Naver (one review per person). If you joined the DiskOne comment event, please be sure to enter your email address. We use the email address only to send you the code and never publish it.</p>
+    <p class="rv-empty note" data-off="Reviews cannot be loaded right now.">No reviews yet. Be the first to leave one.</p>
+    <div class="rv-box" hidden>
+      <h3 id="rv-h">Write a review</h3>
+      <form class="rv-form" id="rv-write" aria-labelledby="rv-h">
+        <fieldset class="rv-rate"><legend>Rating</legend>
+          <label><input type="radio" name="stars" value="1" required><span class="visually-hidden">1 out of 5</span></label>
+          <label><input type="radio" name="stars" value="2" required><span class="visually-hidden">2 out of 5</span></label>
+          <label><input type="radio" name="stars" value="3" required><span class="visually-hidden">3 out of 5</span></label>
+          <label><input type="radio" name="stars" value="4" required><span class="visually-hidden">4 out of 5</span></label>
+          <label><input type="radio" name="stars" value="5" required><span class="visually-hidden">5 out of 5</span></label>
+        </fieldset>
+        <label>Review<textarea name="text" rows="5" maxlength="600" required></textarea></label>
+        <label>Nickname (optional)<input name="name" maxlength="30" autocomplete="nickname"></label>
+        <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="rv-why"></label>
+        <p class="note" id="rv-why">If you joined the DiskOne comment event, please be sure to enter your email address. We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address after all event codes are sent. If you post later, we delete it as soon as you are confirmed. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.</p>
+        <button class="btn">Post review</button>
+      </form>
+      <p class="rv-say" role="status" tabindex="-1" data-send="Post review" data-again="Send a new code" data-wait="One moment, please." data-sent="We sent a six-digit code to that address. Enter it within 10 minutes. If you do not see the email, check your spam folder." data-ok="Your review is up. Thank you." data-held="Thank you. We will check this one before posting it." data-dup="This email address has already been used for a review. Each address can post once." data-wrong="That code does not match. Check the email and try again." data-old="That code has expired. Press Post review to get a new one." data-end="That code was wrong five times and no longer works. Press Post review to get a new one." data-many="Too many codes were requested. Please try again later." data-full="We have sent all the confirmation emails we can today. Please try again tomorrow." data-bad="Please check the rating, review and email address." data-off="We cannot post it right now. Your text is still here, so please try again in a moment."></p>
+      <form class="rv-form" id="rv-code" hidden>
+        <label>Six-digit code from the email<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <button class="btn">Confirm</button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -222,7 +242,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
   </div>
 </footer>
-<script src="/assets/reviews.js" defer></script>
+<script src="/assets/diskone-reviews.js" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';

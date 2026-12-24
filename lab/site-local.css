@@ -536,7 +536,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .does-yes { border-color: var(--ink) !important; }
 .does h3 { font-size: var(--text-lg); margin-bottom: var(--s2); }
 
-/* 이용 후기 칸 (assets/reviews.js) */
+/* 이용 후기 칸 (assets/reviews.js, 디스크원은 assets/diskone-reviews.js) */
 .reviews .rv-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin-bottom: var(--s6); }
 .rv-item { background: var(--surface); border: var(--line); border-radius: var(--radius-lg); padding: var(--s4) var(--s5); }
 .rv-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s2); align-items: baseline; margin-bottom: var(--s2); font-size: var(--text-sm); }
@@ -545,6 +545,24 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .rv-date { color: var(--ink-soft); margin-left: auto; }
 .rv-text { white-space: pre-line; overflow-wrap: anywhere; }
 .rv-empty { margin-bottom: var(--s5); }
+.rv-box { max-width: 640px; background: var(--surface); border: var(--line); border-radius: var(--radius-lg); padding: var(--s5); }
+.rv-form { display: grid; gap: var(--s4); margin-top: var(--s4); }
+.rv-form[hidden] { display: none; }
+.rv-form > label { display: grid; gap: var(--s2); font-weight: 600; }
+.rv-form :is(textarea, label > input:not([type=radio])) { width: 100%; min-height: 48px; padding: var(--s2) var(--s4); font: inherit; font-weight: 400; color: var(--ink); background: var(--sticker-edge); border: 1px solid var(--ink-soft); border-radius: var(--radius); }
+.rv-form textarea { resize: vertical; }
+.rv-form .btn { justify-self: start; }
+.rv-form .btn[aria-disabled="true"] { cursor: wait; }
+/* 별: 고른 별과 그 앞의 별을 채운다. 단추는 별 위에 투명하게 깔려 글쇠(좌우)로도 고른다 */
+.rv-rate { display: flex; margin: 0; padding: 0; border: 0; }
+.rv-rate legend { padding: 0; font-weight: 600; }
+.rv-rate label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; font-size: var(--text-h2); line-height: 1; border-radius: var(--radius); }
+.rv-rate label::before { content: "☆" / ""; }
+.rv-rate label:has(input:checked)::before, .rv-rate label:has(~ label input:checked)::before { content: "★" / ""; }
+.rv-rate label:has(:focus-visible) { outline: 3px solid var(--ink); }
+.rv-rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rv-say:not(:empty) { margin-top: var(--s4); font-weight: 600; }
+.rv-say:focus { outline: none; } /* 누르는 것이 아니라 읽어 주려고 초점만 옮기는 글 */
 
 /* ── 놀이터 장난감·테스트 쪽 (play/<장난감>/, test/<이름>/) ── */
 /* 쪽 바탕은 사이트와 같은 중립 회색. 장난감 본문(main)은 「진열창 안의 장난감 화면」 한 장: 밤 색 둥근 판 위에 그 장난감의 원래 색이 그대로 산다.

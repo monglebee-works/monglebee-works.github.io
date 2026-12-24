@@ -3184,14 +3184,86 @@ Write a review
 ## reviews.note
 You can write after signing in with Naver (one review per person).
 
-## reviews.noteevent
-If you joined the DiskOne comment event, please be sure to enter your email address. We use the email address only to send you the code and never publish it.
-
 ## reviews.stars
 Rating %n out of 5
 
 ## reviews.btnplay
 Write a Playground review
+
+## diskone.rv.sub
+Notes from people who tried it.
+
+## diskone.rv.why
+We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address after all event codes are sent. If you post later, we delete it as soon as you are confirmed. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.
+
+## diskone.rv.event
+If you joined the DiskOne comment event, please be sure to enter your email address.
+
+## diskone.rv.rate
+Rating
+
+## diskone.rv.point
+ out of 5
+
+## diskone.rv.text
+Review
+
+## diskone.rv.name
+Nickname (optional)
+
+## diskone.rv.email
+Email address
+
+## diskone.rv.send
+Post review
+
+## diskone.rv.again
+Send a new code
+
+## diskone.rv.code
+Six-digit code from the email
+
+## diskone.rv.check
+Confirm
+
+## diskone.rv.wait
+One moment, please.
+
+## diskone.rv.sent
+We sent a six-digit code to that address. Enter it within 10 minutes. If you do not see the email, check your spam folder.
+
+## diskone.rv.ok
+Your review is up. Thank you.
+
+## diskone.rv.held
+Thank you. We will check this one before posting it.
+
+## diskone.rv.dup
+This email address has already been used for a review. Each address can post once.
+
+## diskone.rv.wrong
+That code does not match. Check the email and try again.
+
+## diskone.rv.old
+That code has expired. Press Post review to get a new one.
+
+## diskone.rv.end
+That code was wrong five times and no longer works. Press Post review to get a new one.
+
+## diskone.rv.many
+Too many codes were requested. Please try again later.
+
+## diskone.rv.full
+We have sent all the confirmation emails we can today. Please try again tomorrow.
+
+## diskone.rv.bad
+Please check the rating, review and email address.
+
+## diskone.rv.off
+We cannot post it right now. Your text is still here, so please try again in a moment.
+
+## diskone.rv.nolist
+Reviews cannot be loaded right now.
 
 
 ## diskone/battery-life.title

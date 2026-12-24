@@ -89,13 +89,33 @@
   </div>
 </section>
 
-<section class="band reviews" id="reviews" data-rv-app="diskone" data-stars="{{reviews.stars}}" aria-labelledby="rv">
+<section class="band reviews" id="reviews" data-stars="{{reviews.stars}}" aria-labelledby="rv">
   <div class="container">
-    <div class="band-head"><h2 id="rv">{{reviews.title}}</h2><p>{{reviews.sub}}</p></div>
+    <div class="band-head"><h2 id="rv">{{reviews.title}}</h2><p>{{diskone.rv.sub}}</p></div>
     <ul class="rv-list"></ul>
-    <p class="rv-empty note">{{reviews.empty}}</p>
-    <p class="actions"><a class="btn line rv-btn" href="https://naver.me/FRoJErig">{{reviews.btn}}</a></p>
-    <p class="note" style="margin-top: var(--s2)">{{reviews.note}} {{reviews.noteevent}}</p>
+    <p class="rv-empty note" data-off="{{diskone.rv.nolist}}">{{reviews.empty}}</p>
+    <div class="rv-box" hidden>
+      <h3 id="rv-h">{{reviews.btn}}</h3>
+      <form class="rv-form" id="rv-write" aria-labelledby="rv-h">
+        <fieldset class="rv-rate"><legend>{{diskone.rv.rate}}</legend>
+          <label><input type="radio" name="stars" value="1" required><span class="visually-hidden">1{{diskone.rv.point}}</span></label>
+          <label><input type="radio" name="stars" value="2" required><span class="visually-hidden">2{{diskone.rv.point}}</span></label>
+          <label><input type="radio" name="stars" value="3" required><span class="visually-hidden">3{{diskone.rv.point}}</span></label>
+          <label><input type="radio" name="stars" value="4" required><span class="visually-hidden">4{{diskone.rv.point}}</span></label>
+          <label><input type="radio" name="stars" value="5" required><span class="visually-hidden">5{{diskone.rv.point}}</span></label>
+        </fieldset>
+        <label>{{diskone.rv.text}}<textarea name="text" rows="5" maxlength="600" required></textarea></label>
+        <label>{{diskone.rv.name}}<input name="name" maxlength="30" autocomplete="nickname"></label>
+        <label>{{diskone.rv.email}}<input name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="rv-why"></label>
+        <p class="note" id="rv-why">{{diskone.rv.event}} {{diskone.rv.why}}</p>
+        <button class="btn">{{diskone.rv.send}}</button>
+      </form>
+      <p class="rv-say" role="status" tabindex="-1" data-send="{{diskone.rv.send}}" data-again="{{diskone.rv.again}}" data-wait="{{diskone.rv.wait}}" data-sent="{{diskone.rv.sent}}" data-ok="{{diskone.rv.ok}}" data-held="{{diskone.rv.held}}" data-dup="{{diskone.rv.dup}}" data-wrong="{{diskone.rv.wrong}}" data-old="{{diskone.rv.old}}" data-end="{{diskone.rv.end}}" data-many="{{diskone.rv.many}}" data-full="{{diskone.rv.full}}" data-bad="{{diskone.rv.bad}}" data-off="{{diskone.rv.off}}"></p>
+      <form class="rv-form" id="rv-code" hidden>
+        <label>{{diskone.rv.code}}<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <button class="btn">{{diskone.rv.check}}</button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -109,7 +129,7 @@
 </section>
 </main>
 <!--#footer--><!--/footer-->
-<script src="/assets/reviews.js" defer></script>
+<script src="/assets/diskone-reviews.js" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';
