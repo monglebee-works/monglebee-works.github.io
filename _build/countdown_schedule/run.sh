@@ -1,9 +1,10 @@
 #!/bin/bash
 # 12/31 서울 카운트다운 길잡이 자료 갱신 예약(launchd 가 10분마다 부른다: 아래 시간표에 맞을 때만 일한다).
-#  - 지금 ~ 12/31 17시: 08~23시와 밤 12시(자정) 시간대마다 한 번(그 시에 처음 불렸을 때. 맥이 자다 깨도 그 시에 한 번)
-#  - 12/31 18:00 ~ 1/1 01:00: 10분마다
+#  - 지금 ~ 12/30: 08~23시와 밤 12시(자정) 시간대마다 한 번(그 시에 처음 불렸을 때. 맥이 자다 깨도 그 시에 한 번). 12/31 낮은 08·10·12·14·16시
+#  - 12/31 17:30 ~ 1/1 01:00: 매시 00·10·30·40분(평균 15분). 실패하면 1분 뒤 한 번 더(사이가 20분인 곳도 30분 기준 안쪽)
+#  - 서울시 요청은 하루 800건까지(한 번에 19건으로 센다. 넘으면 쉰다). 일반 인증키 하루 한도는 공식 안내에 없다
 #  - 1/1 01:00 이후: 예약을 스스로 내리고 끝
-#  - 12/31 17:50 ~ 1/1 01:10: caffeinate 로 맥 잠자기를 막는다(시간이 되면 스스로 꺼짐)
+#  - 12/31 17:20 ~ 1/1 01:10: caffeinate 로 맥 잠자기를 막는다(시간이 되면 스스로 꺼짐)
 # 한 번 할 일: 별도 클론에서 fetch → origin/main 위에 data.json 만 바꿔 커밋 → 푸시(monglebee-works 토큰).
 # 키는 키체인에서만 읽고 어디에도 찍지 않는다. 키가 data.json 에 섞였으면 푸시하지 않는다.
 # 시험: DRY_RUN=1(푸시·알림 안 함, 커밋까지만) FORCE=1(시간표 무시) NOW=YYYYmmddHHMM(시각 흉내)
@@ -28,7 +29,7 @@ log() { echo "$(date '+%m-%d %H:%M') $*"; }
 # 시간표
 now=${NOW:-$(date +%Y%m%d%H%M)}; hh=${now:8:2}; hour_tag=${now:0:10}
 # 잠자기 막기: 12/31 17:50 ~ 1/1 01:10. 이미 돌고 있으면 그대로 둔다(-t 로 01:10 에 스스로 끝남)
-if [ "$now" -ge 202612311750 ] && [ "$now" -lt 202701010110 ]; then
+if [ "$now" -ge 202612311720 ] && [ "$now" -lt 202701010110 ]; then
   if ! { [ -f "$HOME_DIR/caffeinate.pid" ] && kill -0 "$(cat "$HOME_DIR/caffeinate.pid")" 2>/dev/null; }; then
     secs=$(( $(date -j -f %Y%m%d%H%M 202701010110 +%s) - $(date -j -f %Y%m%d%H%M "$now" +%s) ))
     if [ "${DRY_RUN:-0}" = 1 ]; then log "시험: 잠자기 막기 ${secs}초 켤 자리"
@@ -43,9 +44,11 @@ if [ "$now" -ge 202701010100 ]; then
   exit 0
 fi
 if [ "${FORCE:-0}" != 1 ]; then
-  if [ "$now" -ge 202612311800 ]; then :   # 12/31 저녁~1/1 01시: 10분마다
+  if [ "$now" -ge 202612311730 ]; then   # 12/31 17:30~1/1 01시: 매시 00·10·30·40분
+    case "${now:10:1}" in 2|5) exit 0 ;; esac
   else
     case "$hh" in 01|02|03|04|05|06|07) exit 0 ;; esac   # 08~23시와 00시(전날 밤 12시) 정각대만
+    [ "${now:0:8}" = 20261231 ] && case "$hh" in 09|11|13|15|17) exit 0 ;; esac   # 12/31 낮은 두 시간에 한 번(하루 800건 안쪽)
     [ "$(cat "$HOME_DIR/last_hour" 2>/dev/null)" = "$hour_tag" ] && exit 0   # 이 시에 이미 했음
   fi
 fi
@@ -53,6 +56,9 @@ fi
 fail() {
   n=$(( $(cat "$HOME_DIR/fails" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$HOME_DIR/fails"
   log "실패(${n}번째 연속): ${1}"
+  if [ "${RETRY:-0}" = 0 ] && [ "$now" -ge 202612311730 ] && [ "$now" -lt 202701010100 ]; then   # 12/31 저녁: 1분 뒤 같은 차례로 한 번 더
+    sleep "${RETRY_WAIT:-60}"; NOW=$now RETRY=1 exec /bin/bash "$0"
+  fi
   if [ "$n" -eq 2 ] && [ "${DRY_RUN:-0}" != 1 ]; then
     "$ORCA" orchestration send --to "$(cat "$HOME_DIR/alert_to")" --type question \
       --subject "카운트다운 자료 갱신 두 번 연속 실패" \
@@ -68,6 +74,10 @@ cd "$CLONE" || fail "클론 폴더 없음"
 git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH" && git clean -qfd || fail "fetch 실패($BRANCH)"
 
 # 가져오기(키는 스크립트가 키체인에서 읽는다)
+# 서울시 요청 하루 800건까지: countdown_fetch.py 가 한 번에 19건(장소 6 + 옆 장소 13)을 부른다. 다시 시도도 센다
+calls="$HOME_DIR/calls_${now:0:8}"; c=$(cat "$calls" 2>/dev/null || echo 0)
+[ $((c + 19)) -gt 800 ] && { log "오늘 서울시 요청 ${c}건: 800건을 넘지 않게 쉼"; exit 0; }
+echo $((c + 19)) > "$calls"
 eval "${FETCH_CMD:-python3 _build/countdown_fetch.py}" >> "$HOME_DIR/fetch.log" 2>&1 || fail "가져오기 실패"
 
 # 확인: 바뀐 파일은 data.json 하나뿐, 키 글자가 없을 것

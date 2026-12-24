@@ -286,8 +286,9 @@ html{scroll-behavior:smooth}
     const got = Date.parse(data.fetched), first = data.venues.find(v => v.now);
     const seoul = first ? Date.parse(first.now.time.replace(' ', 'T') + ':00+09:00') : got;
     const st = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
-    // 오래된 자료: 평소 2시간, 12/31 오후 6시부터는 30분이 지나면 「지금」 문구와 추천을 끈다
-    const NOW = now(), limit = NOW >= Date.parse(`${KST(NOW).y - (KST(NOW).m === 1 ? 1 : 0)}-12-31T18:00:00+09:00`) ? 30 * 60e3 : 2 * 3600e3, stale = NOW - got > limit;
+    // 오래된 자료: 평소 2시간, 12/31 낮은 2시간 30분(두 시간에 한 번 받음), 오후 6시부터는 30분이 지나면 「지금」 문구와 추천을 끈다
+    const NOW = now(), eve = Date.parse(`${KST(NOW).y - (KST(NOW).m === 1 ? 1 : 0)}-12-31T18:00:00+09:00`);
+    const limit = NOW >= eve ? 30 * 60e3 : NOW >= eve - 18 * 3600e3 ? 2.5 * 3600e3 : 2 * 3600e3, stale = NOW - got > limit;
     // 서울시 혼잡 단계 순(같으면 원래 순서). 사람 수는 넓이가 달라 줄 세우는 데 쓰지 않는다
     const vs = data.venues.map((v, i) => [v, i]).sort((a, b) => ((a[0].now ? RANK[a[0].now.lvl] || 9 : 99) - (b[0].now ? RANK[b[0].now.lvl] || 9 : 99)) || a[1] - b[1]).map(x => x[0]);
     const live = vs.filter(v => v.now), allSame = live.length > 1 && live.every(v => v.now.lvl === live[0].now.lvl);
