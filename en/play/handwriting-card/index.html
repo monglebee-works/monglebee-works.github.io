@@ -457,8 +457,10 @@ body.toy-page #mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
   });
 
   // ---- 저장·공유용 카드 그림: 공유 줄(toy-share.js)이 저장·공유 직전에 이 함수를 부른다 ----
-  const fontsFor = () => document.fonts ? Promise.all([FONT.d(46), FONT.d(44), FONT.b(40), FONT.b(64)].map(f => document.fonts.load(f, T.mark + T.works + T.app + ADDR + T.conf).catch(() => {}))) : Promise.resolve();
-  async function exportCard() { await fontsFor(); const c = card.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); paintAll(c); }
+  const sheets = Promise.all([...document.querySelectorAll('link[media="print"][onload]')].map(l => new Promise(ok => { l.addEventListener('load', ok); l.addEventListener('error', ok); })));   // 아직 안 온 글꼴 스타일
+  const fontsFor = () => document.fonts ? sheets.then(() => Promise.all([FONT.d(46), FONT.d(44), FONT.b(40), FONT.b(64)].map(f => document.fonts.load(f, T.mark + T.works + T.app + ADDR + T.conf).catch(() => {})))) : Promise.resolve();
+  async function exportCard() { await Promise.race([fontsFor(), new Promise(ok => setTimeout(ok, 4000))]);   // 글꼴이 끝내 안 와도 4초 뒤에는 저장한다(5초를 넘기면 공유창이 막힌다)
+    const c = card.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); paintAll(c); }
   share.addEventListener('click', async () => {   // 공유 줄이 안 붙었을 때를 위한 대비(보통은 공유 줄이 이 단추를 대신한다)
     await exportCard(); card.toBlob(async blob => { if (blob) await mgImage.send(blob, 'monglebee-handwriting-card.png', { share: true }); }, 'image/png');
   });
