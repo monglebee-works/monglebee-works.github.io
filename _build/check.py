@@ -64,6 +64,12 @@ for p in pages:
           f"{', '.join(sorted(broken)) or '없음'} | {' / '.join(left[:3]) or '없음'} |")
 missing = [u for u in MUST if u not in allsrc]
 print(f"\n페이지 {len(pages)}쪽, 문제 있는 페이지 {bad}쪽. 빠진 바깥 링크: {', '.join(missing) or '없음'}")
+import email.utils, xml.etree.ElementTree as ET  # noqa: E402  rss.xml: xml로 읽힘, 30편 안쪽, 주소가 우리 쪽 실제 파일, 날짜가 새것부터
+its = ET.parse(ROOT / "rss.xml").getroot().findall("channel/item")
+days = [email.utils.parsedate_to_datetime(i.findtext("pubDate")) for i in its]
+rss_bad = [u for u in (i.findtext("link") for i in its) if not u.startswith("https://monglebee.com/") or not (ROOT / u[22:] / "index.html").is_file()]
+rss_bad += [] if 0 < len(its) <= 30 and days == sorted(days, reverse=True) else ["편수·날짜 순서"]
+print(f"rss.xml {len(its)}편, 문제: {', '.join(rss_bad) or '없음'}")
 import fontcheck  # noqa: E402  놀이터 기록 카드 글꼴에 모든 글자가 있는지
 font_bad = fontcheck.main()
-sys.exit(1 if bad or missing or font_bad else 0)
+sys.exit(1 if bad or missing or font_bad or rss_bad else 0)

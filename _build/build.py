@@ -514,6 +514,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
     s = s.replace("</head>", alt + "</head>", 1)
     if drawer(rel): s = noindex(s)
+    if rel == "index.html" and lang == "ko": s = s.replace("</head>", tech.RSS_LINK + "</head>", 1)   # 한국어 첫 화면에 새 글 목록(rss.xml) 줄
     out = ROOT / url_of(rel, lang).lstrip("/")
     out = out / "index.html" if str(out).endswith("/") or url_of(rel, lang).endswith("/") else out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -630,3 +631,4 @@ if __name__ == "__main__":
     print(f"검색 마무리 {seo.run(APPS, TESTS)}쪽 고침")
     import strip  # noqa: E402  (맨 마지막: 나가는 모든 쪽에서 만든 사람용 주석을 지운다. 틀의 주석은 그대로)
     print(f"만든 사람용 주석 지움: {strip.run()}쪽 고침")
+    print(f"rss.xml 새 글 {tech.rss()}편")

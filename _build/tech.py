@@ -152,7 +152,7 @@ def build(frame, gtm, lang_menu, ko):
         path = "/" + rel[:-len("index.html")]
         s = head.format(site=SITE, path=path, site_name=esc(ko["404.007"]), body=body, **{k: esc(v) for k, v in m.items()})
         s = gtm(frame(s, ko, set())).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
+        s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n' + (RSS_LINK if m["ogtype"] == "website" else "") + '</head>', 1)   # 목록 쪽(기술 동향·보안 노트)에만 RSS 줄
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
     return len(pages)
@@ -190,3 +190,22 @@ def insight_parts():
     home = tech[:1] + secs[:1] + tech[1:2]   # 가운데 하나는 보안 노트 최신 글
     return {"<!--#home-insight-->": _ul(home), "<!--#insight-tech-->": _ul(tech[:5]), "<!--#insight-security-->": _ul(secs[:3]),
             "<!--#insight-briefing-->": _ul(brf), "<!--#insight-lab-->": lab}
+
+
+# ---- /rss.xml: 기술 동향·보안 노트·몽글브리핑 한국어 글 최근 30편(새 글부터). build.py 가 맨 끝에 부른다(만든 쪽의 noindex 를 보려고) ----
+RSS_LINK = f'<link rel="alternate" type="application/rss+xml" title="몽글비제작소 새 글" href="{SITE}/rss.xml">\n'
+
+
+def rss(n=30):
+    import datetime, email.utils
+    today = datetime.date.today().isoformat()
+    items = [(p["날짜"], f'/tech/{p["slug"]}/', p["제목"], p["요약"]) for p in posts()]
+    items += [(p["날짜"], f'/tech/{k}/{p["slug"]}/', p["제목"], p["요약"]) for k in SERIES for p in sorted(sposts(k), key=lambda p: p["slug"], reverse=True)]
+    items += [(p["day"], f'/briefing/{p["n"]}/', p["title"], p.get("sum", "")) for p in briefing.posts()]
+    items = [i for i in items if i[0] <= today and 'name="robots" content="noindex' not in (ROOT / i[1].strip("/") / "index.html").read_text(encoding="utf-8")]   # 공개 전(오늘 뒤 날짜)·noindex 쪽은 빼기
+    items = sorted(items, key=lambda i: i[0], reverse=True)[:n]
+    day = lambda d: email.utils.format_datetime(datetime.datetime.fromisoformat(d).replace(tzinfo=datetime.timezone(datetime.timedelta(hours=9))))
+    rows = "".join(f"<item><title>{esc(t)}</title><link>{SITE}{u}</link><guid isPermaLink=\"true\">{SITE}{u}</guid><pubDate>{day(d)}</pubDate><description>{esc(s)}</description></item>\n" for d, u, t, s in items)
+    (ROOT / "rss.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n<title>몽글비제작소 새 글</title>\n<link>{SITE}/</link>\n'
+                                  f"<description>AI·IT 기술 동향, 몽글비 보안 노트, 몽글브리핑의 새 글</description>\n<language>ko</language>\n{rows}</channel>\n</rss>\n", encoding="utf-8")
+    return len(items)
