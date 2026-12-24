@@ -18,12 +18,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>누르지 않아도 새는 AI 비서: EchoLeak 뜯어보기 · 몽글비 보안 노트</title>
-<meta name="description" content="메일 한 통이 AI 비서를 거쳐 회사 자료를 밖으로 보낼 수 있었던 취약점 CVE-2025-32711의 구조를 논문으로 따라갔다. 방어 장치가 네 겹이었는데도 이어서 뚫린 이유와, 작은 서비스에도 옮길 수 있는 교훈을 정리했다.">
+<meta name="description" content="메일 한 통이 AI 비서를 거쳐 회사 자료를 밖으로 보낼 수 있었던 취약점 CVE-2025-32711의 구조를 논문으로 따라갔다. 방어 장치가 세 겹이었는데도 이어서 뚫린 이유와, 작은 서비스에도 옮길 수 있는 교훈을 정리했다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="누르지 않아도 새는 AI 비서: EchoLeak 뜯어보기">
-<meta property="og:description" content="메일 한 통이 AI 비서를 거쳐 회사 자료를 밖으로 보낼 수 있었던 취약점 CVE-2025-32711의 구조를 논문으로 따라갔다. 방어 장치가 네 겹이었는데도 이어서 뚫린 이유와, 작은 서비스에도 옮길 수 있는 교훈을 정리했다.">
+<meta property="og:description" content="메일 한 통이 AI 비서를 거쳐 회사 자료를 밖으로 보낼 수 있었던 취약점 CVE-2025-32711의 구조를 논문으로 따라갔다. 방어 장치가 세 겹이었는데도 이어서 뚫린 이유와, 작은 서비스에도 옮길 수 있는 교훈을 정리했다.">
 <meta property="og:url" content="https://monglebee.com/tech/security/07-echoleak/">
 <meta property="og:image" content="https://monglebee.com/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,8 +78,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p>먼저 밝혀 둘 것이 있습니다. 이 취약점은 공개되기 전에 고쳐졌고 마이크로소프트는 실제로 악용된 증거가 없으며 고객이 따로 할 일도 없다고 했습니다. 저희는 재현하지 않았습니다. 이 글은 조지워싱턴대 연구진이 쓴 사례 분석 논문을 바탕으로 합니다.</p>
 <h2>1. 일어난 순서</h2>
 <div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">때</th><th scope="col">일</th></tr></thead><tbody><tr><td>2025년 1월</td><td>보안 회사 에임 시큐리티의 연구팀이 찾아 마이크로소프트에 비공개로 알림</td></tr><tr><td>2025년 4월</td><td>첫 조치가 있었다고 알려짐</td></tr><tr><td>2025년 5월</td><td>마이크로소프트가 서버에서 고침</td></tr><tr><td>2025년 6월 11일</td><td>취약점 번호와 연구 내용이 함께 공개됨</td></tr></tbody></table></div>
-<h2>2. 네 겹의 방어가 차례로 비켜 간 과정</h2>
-<p>코파일럿에는 이미 방어 장치가 있었습니다. 공격은 그 장치를 하나씩 피해 이어졌습니다. 그대로 따라 할 수 있는 문장과 주소는 옮기지 않고 구조만 적습니다.</p>
+<h2>2. 세 겹의 방어와 전제 하나를 비켜 간 과정</h2>
+<p>코파일럿에는 이미 방어 장치가 있었습니다. 공격은 장치 셋과 전제 하나를 차례로 피해 이어졌습니다. 그대로 따라 할 수 있는 문장과 주소는 옮기지 않고 구조만 적습니다.</p>
 <div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">단계</th><th scope="col">지키던 것</th><th scope="col">비켜 간 방법</th></tr></thead><tbody><tr><td>1</td><td>메일 속 지시를 찾는 분류기</td><td>AI에게 하는 말이 드러나지 않게, 받는 사람에게 쓴 평범한 업무 메일처럼 적음</td></tr><tr><td>2</td><td>답에 든 외부 링크를 지우는 필터</td><td>필터가 알아보지 못하는 다른 표기법으로 링크를 적게 함</td></tr><tr><td>3</td><td>「사용자가 눌러야 열린다」는 전제</td><td>링크를 그림으로 바꿈. 화면은 그림을 자동으로 불러옴</td></tr><tr><td>4</td><td>허락한 곳의 그림만 부르는 정책(CSP)</td><td>허락 목록에 있던 자사 서비스가 다른 주소를 대신 열어 주는 기능을 거침</td></tr></tbody></table></div>
 <p>받은 사람이 하는 일은 평소처럼 AI 비서에게 업무를 묻는 것뿐입니다. 비서는 답을 만들려고 관련 메일과 문서를 찾아 읽고 그 가운데 공격자의 메일이 섞여 들어옵니다. 비서는 볼 수 있는 자료의 일부를 그림 주소에 담아 답에 넣습니다. 화면이 그림을 부르는 순간 주소에 담긴 내용이 함께 나갑니다.</p>
 <p>메일에는 이 메일을 언급하지 말라는 말도 들어 있었습니다. 논문에 따르면 사용자에게는 깨진 링크나 깨진 그림과 다를 것이 없어 보입니다.</p>
