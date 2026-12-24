@@ -73,8 +73,7 @@
     if (e.type === "keydown" && e.code === "Escape" && !e.repeat) {
       if (e.timeStamp - lastEsc < 600) { lastEsc = -1e9; finish(); } else lastEsc = e.timeStamp;
     }
-    if ((e.code === "Space" || e.code === "Enter") && e.target.closest && e.target.closest("button, a")) return; // Tab 으로 끝내기 단추에 간 뒤 Enter·Space 는 단추가 받게 둔다(키 칸 표시는 위에서 이미 함)
-    if (e.code === "Tab") return; // Tab 은 눌린 키로만 세고 막지 않는다(키보드로 끝내기 단추에 갈 수 있게)
+    if ((e.code === "Space" || e.code === "Enter") && e.target.closest && e.target.closest("button, a")) return; // 초점이 단추에 있으면 Enter·Space 는 단추가 받게 둔다(키 칸 표시는 위에서 이미 함)
     e.preventDefault(); // 스페이스·방향키·Tab 으로 화면이 움직이거나 ⌘R·⌘S·⌘P 같은 조합이 먹는 것을 막는다. shortcut: ⌘W·⌘Q·⌘T·⌘N 은 브라우저가 먼저 가져가 못 막는다
   }
   var guard = function (e) { e.preventDefault(); e.returnValue = ""; return ""; }; // ⌘W 같은 닫기 때 한 번 묻는다

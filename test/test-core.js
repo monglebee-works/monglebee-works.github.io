@@ -29,6 +29,14 @@
     $('#othersBox').hidden = !pick.length;
   }
 
+  // 두 번 누른 둘째 누름이 바뀐 문항이나 로고 링크에 닿지 않게, 문항을 넘긴 뒤 0.5초 안의 누름은 버린다(키보드는 detail 0 이라 그대로)
+  let turned = -1e9;
+  document.addEventListener('click', e => {
+    if (!e.detail) return;
+    if (e.timeStamp - turned < 500) { e.preventDefault(); e.stopPropagation(); }
+    else if (e.target.closest('#quiz .opt, #next')) turned = e.timeStamp;
+  }, true);
+
   // o: { canvas, draw(): 카드를 지금 결과로 다시 그리고 끝나면 이행, file: 파일 이름(.png 뺀), title, text(): 같이 보낼 글(결과 이름+질문),
   //      url(): 결과 주소(/test/<이름>/r/<결과>/), invite(): 친구에게 보낼 시작 주소(없으면 시작 쪽 주소), again(): 처음 화면으로 }
   function setup(o) {
