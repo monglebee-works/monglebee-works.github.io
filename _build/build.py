@@ -154,6 +154,9 @@ def frame(s, d, missing):
 
 TOY_EN = re.compile(r'(data-ko="([^"]*)" data-en="([^"]*)"[^>]*>)\2')   # 안쪽 글이 한국어 그대로인 칸 → 영어로
 
+TOY_ARIA_EN = {"기록 카드": "Record card", "기록 카드 미리보기": "Record card preview", "모든 단위": "All units", "다른 장난감": "Other toys", "참은 기록 미리보기": "Record preview",
+               "영수증": "Receipt", "안내": "Note", "모아 둔 이름": "Saved names"}   # 화면 낭독용 이름표
+
 
 def toy_alts(rel, all_langs):
     return "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs) \
@@ -303,6 +306,7 @@ def toys(d, en, all_langs, site_pages, names):
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
         e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, name, en))}</title>", e, count=1)
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
+        e = re.sub(r'aria-label="([^"]+)"', lambda m: f'aria-label="{TOY_ARIA_EN.get(m[1], m[1])}"', e)
         e = e.replace(f"{HOST}/play", f"{HOST}/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
         e = frame(e, d_en, missing).replace('<html lang="ko">', '<html lang="en">', 1)
@@ -498,7 +502,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = fill(s, d, missing)
     for k, v in INSIGHT.items():   # 영어 첫 화면은 한국어 글 목록 대신 안내 한 줄(인사이트 쪽은 「한국어 글」 안내와 함께 목록)
         en_note = {"<!--#home-insight-->": "hm.ins.note", "<!--#insight-lab-->": "in.lab.note"}.get(k) if lang != "ko" else None
-        s = s.replace(k, d[en_note] if en_note else v if lang == "ko" else v.replace('<b class="tag">보안 노트</b>', '<b class="tag">Security note</b>'))   # 랩 도구는 한국어뿐이라 영어판엔 안내 한 줄
+        s = s.replace(k, d[en_note] if en_note else v if lang == "ko" else v.replace('<b class="tag">보안 노트</b>', '<b class="tag">Security note</b>').replace('<b class="tag">앱 개발에 바로 쓸 것</b>', '<b class="tag">For app developers</b>'))   # 랩 도구는 한국어뿐이라 영어판엔 안내 한 줄
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#shop-products-->", shopdata.grid(SHOP, lang, d)).replace("<!--#shop-mini-->", shopdata.mini(SHOP, lang, d))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
