@@ -3194,7 +3194,7 @@ Write a Playground review
 Notes from people who tried it.
 
 ## diskone.rv.why
-We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address after all event codes are sent. If you post later, we delete it as soon as you are confirmed. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.
+We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address from our review records after all event codes are sent. If you post later, we delete it from our review records as soon as you are confirmed. The email that carried your code stays in our Sent folder, which we clear once a month. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.
 
 ## diskone.rv.event
 If you joined the DiskOne comment event, please be sure to enter your email address.

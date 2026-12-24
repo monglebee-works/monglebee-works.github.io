@@ -563,6 +563,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .rv-rate label:has(input:checked)::before, .rv-rate label:has(~ label input:checked)::before { content: "★" / ""; }
 .rv-rate label:has(:focus-visible) { outline: 3px solid var(--ink); }
 .rv-rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rv-say { scroll-margin-block: var(--s5); }
 .rv-say:not(:empty) { margin-top: var(--s4); font-weight: 600; }
 .rv-say:focus { outline: none; } /* 누르는 것이 아니라 읽어 주려고 초점만 옮기는 글 */
 
