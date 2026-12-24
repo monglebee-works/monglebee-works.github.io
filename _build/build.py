@@ -56,6 +56,10 @@ PLAY_RESULTS = json.loads((SRC / "play-results.json").read_text(encoding="utf-8"
 PLAY_RESULT_PAGES = sorted(f"play/{t}/r/{r['key']}/index.html" for t, v in PLAY_RESULTS.items() for r in v)
 
 
+# 영어 글이 아직 없는 _src 쪽: 한국어만 만든다. 영어 글을 _lang/en.txt 에 넣으면 여기서 뺀다.
+KO_SRC = {"notice/diskone-next-update.html"}
+
+
 def langs():
     names = sorted(p.stem for p in LANG.glob("*.txt"))
     return ["ko"] + [n for n in names if n != "ko"]
@@ -575,8 +579,9 @@ def sitemap(pages, all_langs):
     for rel in sorted(pages):
         if rel in ("404.html", "kakao-channel/index.html") or drawer(rel):
             continue
-        alts = sm_alts(rel, all_langs)
-        for l in all_langs:
+        ls = ["ko"] if rel in KO_SRC else all_langs
+        alts = sm_alts(rel, ls)
+        for l in ls:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     # 놀이터 장난감(play/<장난감>/)은 _src 밖의 손으로 만든 쪽: 폴더를 읽어 언어마다 한 줄씩 더한다.
     for rel in TOY_PAGES + PLAY_RESULT_PAGES:
@@ -609,10 +614,11 @@ if __name__ == "__main__":
         own = read_lang(LANG / f"{lang}.txt")
         d = {**ko, **en, **own} if lang != "ko" else ko
         missing = set()
-        for rel in pages:
-            build_page(rel, lang, d, all_langs, names, pages, missing)
+        mine = pages if lang == "ko" else [p for p in pages if p not in KO_SRC]
+        for rel in mine:
+            build_page(rel, lang, d, ["ko"] if rel in KO_SRC else all_langs, names, mine, missing)
         gap = sorted(k for k in set(ko) - set(own) if not k.startswith("_"))
-        print(f"[{lang}] {len(pages)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
+        print(f"[{lang}] {len(mine)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages, names)}쪽에 머리글·바닥글 끼움")

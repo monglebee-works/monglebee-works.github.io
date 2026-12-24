@@ -6031,3 +6031,52 @@ AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세�
 
 ## hm.ins.note
 <!-- -->
+
+## notice/diskone-next-update.001
+디스크원 다음 업데이트 미리 보기: 계기 세 개로 보는 새 홈 화면
+
+## notice/diskone-next-update.020
+디스크원 1.1.1의 새 홈 화면에서는 왼쪽에서 외장 NVMe SSD를 고르면 남은 수명, 사용 중인 용량, 온도가 계기 세 개로 나옵니다.
+
+## notice/diskone-next-update.021
+소식=/notice/, 다음 업데이트 미리 보기
+
+## notice/diskone-next-update.002
+<a href="/notice/">소식 목록으로</a>
+
+## notice/diskone-next-update.003
+<time datetime="2026-12-24">2026년 12월 24일</time> 공지
+
+## notice/diskone-next-update.006
+디스크원 계기 세 개. 남은 수명 100%(PRO), 사용 중 7.3%, 온도 46°C. 아래에 「외장 SSD 상태를 한눈에 봐요」
+
+## notice/diskone-next-update.007
+디스크원 키보드 점검 화면. 「키보드가 다 눌리는지 점검해요」(PRO) 글, 검사 시작 단추, 키보드 그림
+
+## notice/diskone-next-update.p1
+디스크원 1.1.1의 새 홈 화면에서는 왼쪽에서 외장 NVMe SSD를 고르면 남은 수명, 사용 중인 용량, 온도가 계기 세 개로 나옵니다. 새 속도계와 새 아이콘도 함께 들어갑니다.
+
+## notice/diskone-next-update.p2
+중고 맥을 사고팔 때 쓸 키보드 점검(PRO)에서는 누른 키가 그림에 칠해지고 안 눌린 키는 끝날 때 알려 줍니다. 화면 불량화소 검사(PRO)는 화면을 한 가지 색으로 가득 채웁니다. 스페이스나 오른쪽 화살표를 누르거나 클릭해 다음 색으로 넘기면서 여섯 가지 색에서 점이나 얼룩을 눈으로 찾아보면 됩니다.
+
+## notice/diskone-next-update.p3
+디스크원 1.1.1은 앱스토어 심사를 기다리고 있으며 곧 나옵니다. 모든 기능은 12월 31일까지 무료입니다. 새 홈 화면은 1월에도 무료라서 건강 상태와 사용 중인 용량, 온도를 계속 볼 수 있습니다. 홈 화면의 남은 수명 계기와 진단서, 자세히 보기 같은 PRO 기능은 12월에 받은 분도 1.1.1로 업데이트하면 1월 1일부터 한 번 결제해야 쓸 수 있습니다(1월 4,900원, 2월 1일부터 9,900원).
+
+## notice/diskone-next-update.p4
+앱스토어에서 받기: <a href="https://apps.apple.com/kr/app/id6840704845" target="_blank" rel="noopener">https://apps.apple.com/kr/app/id6840704845</a>
+
+## notice/diskone-next-update.031
+<a class="btn paper" href="/notice/">소식 목록으로</a>
+
+## notice.ndd
+2026년 12월 24일
+
+## notice.ndt
+디스크원 다음 업데이트 미리 보기: 계기 세 개로 보는 새 홈 화면
+
+## notice.ndp
+디스크원 1.1.1의 새 홈 화면에서는 왼쪽에서 외장 NVMe SSD를 고르면 남은 수명, 사용 중인 용량, 온도가 계기 세 개로 나옵니다.
+
+## diskone.newslink
+디스크원 1.1.1이 앱스토어 심사를 기다리고 있어요. 새 홈 화면 미리 보기
+
