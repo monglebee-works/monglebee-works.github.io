@@ -4,7 +4,7 @@
 키는 화면·로그·파일에 남기지 않는다. 저장하는 JSON 에는 키가 없고, 저장 전에 한 번 더 확인한다.
 출처: 서울특별시 「서울시 실시간 도시데이터」, 공공누리 제1유형(출처표시) — data.go.kr/catalog/15146211
 """
-import datetime, json, pathlib, subprocess, sys, urllib.parse, urllib.request
+import datetime, json, os, pathlib, subprocess, sys, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "play/countdown/data.json"
@@ -81,7 +81,8 @@ def main():
 
     for name, near in VENUES:
         v = get(name)
-        alt = pick_alt(v, [get(n) for n in near])
+        # 옆 장소는 본 장소가 「붐빔」일 때만, 가까운 순으로 첫 「여유」가 나올 때까지만 부른다(서울시 요청 줄이기). NEAR=0 이면 부르지 않는다
+        alt = pick_alt(v, (get(n) for n in near)) if os.environ.get("NEAR") != "0" else None
         out.append({"id": name, "ko": name, "en": EN[name], "now": v,
                     "alt": alt and {k: alt[k] for k in ("ko", "en", "lvl")}})
         print(f"  {name}: {v and v['lvl']} → 옆 {alt and alt['ko']}")
