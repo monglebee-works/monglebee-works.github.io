@@ -1088,7 +1088,7 @@ Need help?
 <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
-AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix. Turn it on, and your writing collects as material for your own font.
+AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix. Turn on writing collection, and your practice builds up as material for your own font.
 
 ## hankan.049
 Apps=/apps/, Hankan
