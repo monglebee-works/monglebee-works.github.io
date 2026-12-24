@@ -224,9 +224,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   $('#bubbles').addEventListener('click', async e => { const b = e.target.closest('.cp'); if (!b) return; $('#copyNote').textContent = (await mgTest.copy(st.out[+b.dataset.i])) ? T.copied : st.out[+b.dataset.i]; });
   $('#f').addEventListener('submit', e => { e.preventDefault(); run(); $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-  function again() { st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; src.value = ''; cnt(); src.focus(); }
-  const rkey = () => (SAMPLES.find(s => s[1] === st.src) || SAMPLES[0])[0];   // 문장은 무한해서 예시 문장 4개 단위로 결과 주소를 둔다
-  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-generation', title: T.title, again, text: () => T.share(st.out[0]), url: () => mgTest.resultUrl(rkey()), inviteText: () => T.inv });
+  function again() { st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; $('#copyNote').textContent = ''; src.value = ''; cnt(); src.focus(); }
+  const url = () => { const s = SAMPLES.find(s => s[1] === st.src); return s ? mgTest.resultUrl(s[0]) : mgTest.home(); };   // 결과 주소는 예시 문장 4개에만 있다. 다른 문장은 첫 쪽 주소
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-generation', title: T.title, again, text: () => T.share(st.out[0]), url, inviteText: () => T.inv });
   cnt(); mgCard.ready.then(() => { if (st) draw(); });
 })();
 </script>

@@ -274,7 +274,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }[en ? 'en' : 'ko'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ok = s => /^[0-2]{10}$/.test(s || '');
-  const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { a: ok(h.get('a')) ? h.get('a') : '', b: ok(h.get('b')) ? h.get('b') : '' }; };
+  const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { a: ok(h.get('a')) ? h.get('a') : '', b: ok(h.get('b')) ? h.get('b') : '', me: h.has('me') }; };
   const linkOf = q => `${mgTest.home()}?${q}`;   // 보내는 링크는 물음표 뒤 값으로(카톡이 # 뒤를 버려도 남게). 받은 쪽은 머리 스크립트가 # 뒤로 옮겨 읽는다.
   // 내가 첫 사람으로 받은 링크인지: 이 기기(localStorage)에만 내 답을 적어 둔다. 상대 기기에는 없어서 상대는 질문부터 본다.
   const MINE = 'mg-couple-trip-mine', mineGet = () => { try { return localStorage.getItem(MINE) || ''; } catch { return ''; } },
@@ -305,7 +305,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     const mine = ans.join('');
     if (!first) {   // 첫 사람: 내 답이 든 링크를 받는다
       $('#linkOut').value = linkOf('a=' + mine); show(false, true, false);
-      history.replaceState(null, '', '#a=' + mine); mineSet(mine);   // 새로고침·다시 열어도 링크가 남게. 주소는 # 꼴로(애널리틱스 주소 기록에 답이 안 들어가게)
+      mineSet(mine); history.replaceState(null, '', '#a=' + mine + (mineGet() === mine ? '' : '&me=1'));   // 새로고침·다시 열어도 링크가 남게. 주소는 # 꼴로(애널리틱스 주소 기록에 답이 안 들어가게). 저장이 막힌 브라우저에서만 me=1 로 첫 사람임을 적는다(보내는 링크에는 없음)
       $('#linkBox').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); return;
     }
     history.replaceState(null, '', '#a=' + first + '&b=' + mine);   // 이 주소가 그대로 둘의 결과 링크
@@ -360,8 +360,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     text: () => T.share(res.n), url: () => linkOf(`a=${res.a}&b=${res.b}`) });
   const h = read();
   if (h.a && h.b) result(judge(h.a, h.b));   // 결과 링크로 들어옴
-  else if (h.a && h.a === mineGet()) { first = ''; $('#linkOut').value = linkOf('a=' + h.a); show(false, true, false); }   // 내가 받은 링크를 다시 엶: 링크 받기 화면
+  else if (h.a && (h.me || h.a === mineGet())) { first = ''; $('#linkOut').value = linkOf('a=' + h.a); show(false, true, false); }   // 내가 받은 링크를 다시 엶: 링크 받기 화면
   else { if (first) { $('#pairNote').hidden = false; $('#intro').hidden = true; } ask(); }   // 첫 사람 링크로 들어온 둘째 사람은 안내 한 줄을 본다
+  addEventListener('hashchange', () => { if (read().a) location.reload(); });   // 열린 탭에서 # 뒤만 다른 결과 주소로 갔을 때
   mgCard.ready.then(() => { if (res) draw(); });
 })();
 </script>
