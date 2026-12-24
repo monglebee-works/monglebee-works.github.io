@@ -297,7 +297,7 @@ button{font-family:var(--font-body)}
   if (!(S.cur >= 0 && S.cur < S.rooms.length)) S.cur = 0;
   const msg = t => { $('#msg').textContent = t || ''; $('#msg0').textContent = t || ''; };
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); if ($('#msg0').textContent === T.saveFail) msg(''); return true; } catch (e) { if (e.name === 'SecurityError') { msg(T.noStore); return true; } msg(T.saveFail); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); if ($('#msg0').textContent === T.saveFail) msg(''); return true; } catch (e) { if (e.name === 'SecurityError') { if ($('#msg0').textContent !== T.noStore) { msg(''); $('#msg0').textContent = T.noStore; } return true; } msg(T.saveFail); return false; }
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rname = (r, i) => (r.name || '').trim() || T.roomN(i + 1);

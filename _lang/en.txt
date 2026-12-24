@@ -5506,7 +5506,7 @@ Read the preview
 <strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.
 
 ## notice/hankan-next-update.f14
-<strong>Correction notes</strong>: The shop owner reads what you wrote in the diary and leaves you a note.
+<strong>Correction notes</strong>: Captain Bee reads what you wrote in the diary and leaves you a note.
 
 ## notice/hankan-next-update.f15
 <strong>Collecting font material</strong>: Writing in the diary squares is collected on your device as material for your font, and you can see how many letters have been gathered. You can turn it on and off.
