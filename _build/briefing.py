@@ -1,7 +1,7 @@
 """몽글브리핑(/briefing/): _src/briefing/posts.json(번호: 공개일) + _src/briefing/<번호>.md 로 목록과 글 쪽을 만든다. 한국어만(영어 원고 없음).
 - 글 틀(.md): 첫 줄 「**몽글브리핑 N호** · …」, `# 제목`, `**한 줄 요약**: …`, `## 소제목`, 문단, 표(| 칸 | 칸 |), 마지막 줄 장난감 주소. 글자는 고치지 않고 그대로 쓴다.
 - 하루 두 판: posts.json 값을 "2026-12-12 오전" / "2026-12-12 오후" 로 쓰면 목록 날짜 옆에 표시(없으면 표시 없음).
-- 새 호: N.md 와 posts.json 한 줄을 더하고 python3 _build/build.py. 호마다 따로 커밋해 두면 그날 그 커밋까지만 올려 공개할 수 있다.
+- 새 호: N.md 와 posts.json 한 줄을 더하고 python3 _build/build.py. 호마다 따로 커밋해 두면 그날 그 커밋까지만 올려 공개할 수 있다. 푸시 전에 rss.xml도 본다(tech.py 맨 위).
 - 모양은 briefing/briefing.css 한 곳. build.py 가 main 에서 build() 를 한 번 부르고, sitemap 에 PAGES 를 더한다."""
 import html, json, pathlib, re
 from siteurl import SITE, put

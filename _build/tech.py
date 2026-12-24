@@ -1,7 +1,8 @@
 """AI·IT 기술 동향(/tech/): _src/tech/<이름>.md 한 편마다 목록과 글 쪽을 만든다. 한국어만. 몽글브리핑(briefing.py)의 틀·머리글을 그대로 빌려 쓴다.
 - 글 틀(.md): 맨 위 --- 사이에 「날짜·제목·요약·갈래·무엇·원문」(한 줄씩 `칸: 값`, 고르는 칸 `그림: 파일이름`은 tech/img/ 에 둔 그림), 아래에 「## 뭐가 새로운가」「## 누구에게 쓸모 있나」 와 (써 본 게 있을 때만) 「## 우리가 써 본 결과」.
 - 연재: _src/tech/<연재이름>/<번호-영문이름>.md (SERIES 에 이름이 있는 폴더). 머리말 「날짜·제목·요약·그림(선택, tech/img/)」 + 자유 소제목 마크다운(## 소제목, 문단, 목록, 코드블록, 표, > 인용, ![설명](그림 "캡션")). 파일 하나 넣고 build.py 하면 /tech/<연재이름>/<번호-영문이름>/ 와 목록이 생긴다.
-- 새 글: _src/tech/<날짜>-<영문이름>.md 한 파일을 넣고 python3 _build/build.py (공개는 deploy.sh). 모양은 tech/tech.css 한 곳."""
+- 새 글: _src/tech/<날짜>-<영문이름>.md 한 파일을 넣고 python3 _build/build.py (공개는 deploy.sh). 모양은 tech/tech.css 한 곳.
+- 푸시 전에 rss.xml도 본다(기술 동향·보안 노트·몽글브리핑 공통): 날짜가 오늘이면 관문 전 글도 들어가니, 새로 든 글이 모두 확인을 마친 글인지 본다."""
 import html, pathlib, re
 from urllib.parse import urlsplit
 from siteurl import SITE
