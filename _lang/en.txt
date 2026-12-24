@@ -611,7 +611,7 @@ If DiskOne says “fake capacity” or “slow connection”
 Mac only (macOS 14 or later) · Not available for iPhone or iPad
 
 ## diskone/help.009
-<strong>First: DiskOne sends nothing anywhere.</strong> This page explains what to do after you see a result. When the DiskOne app opens this page, none of your drive's information comes with it.
+<strong>First: DiskOne never sends your drive's information anywhere.</strong> This page explains what to do after you see a result. When the DiskOne app opens this page, none of your drive's information comes with it.
 
 ## diskone/help.010
 If it says fake capacity
