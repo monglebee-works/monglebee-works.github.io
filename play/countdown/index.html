@@ -277,14 +277,15 @@ html{scroll-behavior:smooth}
       dd.textContent = left > 0 ? T.d(left) : T.today; dd.append(el('small', '', T.dsub));
     }
   };
-  drawDday(); setInterval(drawDday, 60e3);
+  const tick = () => { drawDday(); setTimeout(tick, 60e3 - now() % 60e3 + 50); };   // 분이 바뀌는 때에 맞춰 그려 0시 정각에 바로 새해 인사
+  tick();
 
   const cell = (label, d) => { const c = el('div', 'cell l' + (d ? RANK[d.lvl] || 0 : 0)); c.append(el('small', '', label), el('b', '', d ? lv(d.lvl) : '-')); return c; };
-  fetch('/play/countdown/data.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
-    const list = document.getElementById('list'); list.textContent = '';
+  const draw = data => {   // 다 만든 뒤에 화면을 바꾼다: 중간에 틀려도 보여 준 값이 남게
+    const list = document.getElementById('list'), rows = [];
     const got = Date.parse(data.fetched), first = data.venues.find(v => v.now);
     const seoul = first ? Date.parse(first.now.time.replace(' ', 'T') + ':00+09:00') : got;
-    document.getElementById('stamp').textContent = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
+    const st = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
     // 오래된 자료: 평소 2시간, 12/31 오후 6시부터는 30분이 지나면 「지금」 문구와 추천을 끈다
     const NOW = now(), limit = NOW >= Date.parse(`${KST(NOW).y - (KST(NOW).m === 1 ? 1 : 0)}-12-31T18:00:00+09:00`) ? 30 * 60e3 : 2 * 3600e3, stale = NOW - got > limit;
     // 서울시 혼잡 단계 순(같으면 원래 순서). 사람 수는 넓이가 달라 줄 세우는 데 쓰지 않는다
@@ -295,12 +296,12 @@ html{scroll-behavior:smooth}
       if (ch) return (RANK[ch.lvl] > r0 ? T.up : T.down)(ch.t, lv(ch.lvl));
       return f2 ? T.same(f2.t, f2.max - n.max) : '';
     };
-    vs.forEach(v => {
+    const row = v => {
       const li = el('li', 'v'), hd = el('div', 'vh'), n = v.now;
       hd.append(el('h2', '', en ? v.en : v.ko));
       if (n) hd.append(el('span', '', T.ppl(n.min, n.max)));
       li.append(hd);
-      if (!n) { li.append(el('p', 'alt', T.none)); list.append(li); return; }
+      if (!n) { li.append(el('p', 'alt', T.none)); return li; }
       const cells = el('div', 'cells'), fs = [1, 2].map(i => n.fc.find(f => f.h === i)), flat = fs.every(f => f && f.lvl === n.lvl);
       if (stale) { const c = cell(T.then, n); c.className = 'cell one lg'; cells.append(c); }   // 오래된 값은 단계 색 없이 회색: 훑어볼 때 「여유」로 읽히지 않게
       else if (!(flat && allSame)) {   // 모두 같은 단계면 위 띠가 이미 말했으니 칸 없이 변화만
@@ -313,9 +314,11 @@ html{scroll-behavior:smooth}
         if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko); p.append(a, el('strong', '', b)); } else p.textContent = note(n);
         li.append(p);
       }
-      list.append(li);
-    });
-    const b = document.getElementById('best');
+      return li;
+    };
+    vs.forEach(v => { try { rows.push(row(v)); } catch (e) { rows.push(row({ ...v, now: null })); } });   // 한 장소 값(min·fc)이 비면 그 장소만 빈칸
+    document.getElementById('stamp').textContent = st; list.replaceChildren(...rows);
+    const b = document.getElementById('best'); b.replaceChildren(); b.classList.remove('stale');
     if (stale) { b.classList.add('stale'); b.append(el('strong', '', T.stale(when(seoul))), el('small', '', T.staleSub + ' '), link('https://data.seoul.go.kr/SeoulRtd/', T.staleLink)); }
     else if (live.length) {
       const lowest = live.filter(v => v.now.lvl === live[0].now.lvl), name = v => (en ? v.en : v.ko);
@@ -325,7 +328,17 @@ html{scroll-behavior:smooth}
       b.append(el('small', '', T.basis));
     }
     b.hidden = !b.childNodes.length;
-  }).catch(() => { document.getElementById('list').textContent = T.fail; });
+  };
+  // 몇 분마다 다시 받아 다시 그린다(오래됨도 그때 다시 본다). 실패하면 받아 둔 값으로 다시 그리고, 받아 둔 값이 없을 때만 안내
+  let last = null;
+  const load = () => {
+    const ac = new AbortController(), cut = setTimeout(() => ac.abort(), 15e3);   // 응답이 없으면 15초에 끊는다
+    return fetch('/play/countdown/data.json', { cache: 'no-store', signal: ac.signal }).then(r => r.json()).then(d => { draw(d); last = d; })
+      .catch(() => { if (last) draw(last); else document.getElementById('list').textContent = T.fail; }).finally(() => clearTimeout(cut));
+  };
+  const again = () => load().finally(() => setTimeout(again, 5 * 60e3 + Math.random() * 3 * 60e3));   // 5~8분, 사람마다 어긋나게
+  again();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { drawDday(); load(); } });   // 탭이 깨어나면 바로
 })();
 </script>
 </body>
