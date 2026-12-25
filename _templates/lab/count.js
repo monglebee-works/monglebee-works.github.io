@@ -3,7 +3,7 @@
   const { $, copy, save } = window.lab;
   const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ko', { granularity: 'grapheme' }) : null;
   const chars = s => seg ? [...seg.segment(s)].map(x => x.segment) : [...s];
-  const EMOJI = /\p{Extended_Pictographic}/u;
+  const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;   // 그림 이모지, 국기, 1️⃣ 같은 숫자 이모지
   // twitter-text v3: 아래 범위의 글자는 1, 나머지 2
   const light = c => c <= 0x10FF || (c >= 0x2000 && c <= 0x200D) || (c >= 0x2010 && c <= 0x201F) || (c >= 0x2032 && c <= 0x2037);
   const xWeight = gs => gs.reduce((n, g) => n + (EMOJI.test(g) ? 2 : [...g].reduce((m, ch) => m + (light(ch.codePointAt(0)) ? 1 : 2), 0)), 0);
@@ -17,7 +17,7 @@
       bytes: new TextEncoder().encode(s).length };
     $('#nAll').textContent = fmt(last.all); $('#nNoSpace').textContent = fmt(last.noSpace);
     $('#nLines').textContent = fmt(last.lines); $('#nBytes').textContent = fmt(last.bytes);
-    last.sns = SNS.map(([name, max, k]) => [name, max, max - (k === 'x' ? xWeight(gs) : gs.length)]);
+    last.sns = SNS.map(([name, max, k]) => [name, max, max - (k === 'x' ? xWeight(chars(s.normalize('NFC'))) : gs.length)]);
     $('#sns').innerHTML = last.sns.map(([name, max, left]) =>
       `<tr><td>${name}</td><td>${fmt(max)}</td><td${left < 0 ? ' class="over"' : ''}>${left < 0 ? fmt(-left) + ' 넘음' : fmt(left)}</td></tr>`).join('');
   }

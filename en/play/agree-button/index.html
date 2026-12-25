@@ -46,7 +46,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .stage{position:relative;height:150px;margin:8px 0 8px;border:2px dashed var(--tin);background:transparent;touch-action:manipulation;overflow:hidden}
 .agree{position:absolute;left:0;top:0;width:150px;height:54px;border:2px solid var(--night-2);background:var(--honey);color:var(--ink);font:800 17px var(--font-body);box-shadow:0 4px 0 var(--night-2);cursor:pointer;transition:transform .16s var(--ease);touch-action:manipulation}
 .agree.tired{background:var(--mint);animation:pant .5s infinite alternate}
-.agree:disabled{background:var(--tin);cursor:default;animation:none}
+.agree:disabled{background:var(--tin);color:var(--surface);cursor:default;animation:none}
 @keyframes pant{to{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.agree{transition:none}.agree.tired{animation:none}}
 .count{font-size:14px;color:var(--ink-soft);margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -193,6 +193,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
           <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -239,7 +240,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     }
   };
   const T = COPY[lang];
-  let tries = 0, limit = 0, done = false, pos = { x: 0, y: 0 }, lastHit = 0;
+  let tries = 0, limit = 0, done = false, pos = { x: 0, y: 0 }, lastHit = 0, fled = false;
   const caught = () => tries >= limit, bw = () => btn.offsetWidth, bh = () => btn.offsetHeight;
   const dateText = () => new Intl.DateTimeFormat(T.loc, T.date).format(new Date());
 
@@ -277,17 +278,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   // 손가락·마우스: 단추 위(와 둘레 16px)를 누르면 도망, 마우스는 가까이 가기만 해도 도망. 잡힌 뒤에는 그냥 눌린다.
   stage.addEventListener('pointerdown', e => {
-    if (done || caught()) return;
+    fled = false; if (done || caught()) return;
     const r = btn.getBoundingClientRect(), m = 16;
     if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return;
-    e.preventDefault(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top);
+    e.preventDefault(); const s = stage.getBoundingClientRect(); fled = true; attempt(e.clientX - s.left, e.clientY - s.top);
   });
   stage.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || done || caught() || Date.now() - lastHit < 350) return;
     const r = btn.getBoundingClientRect();
     if (Math.hypot(e.clientX - (r.left + r.right) / 2, e.clientY - (r.top + r.bottom) / 2) < 75) { lastHit = Date.now(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top); }
   });
-  btn.addEventListener('click', e => { if (e.detail && !caught()) return; attempt(); });   // 키보드(Enter·Space)는 detail 0 이라 여기서 센다
+  btn.addEventListener('click', e => { if (e.detail && (fled || !caught())) return; attempt(); });   // fled 는 pointerdown 에서 이미 셌고, 키보드(detail 0)는 여기서 센다
   $('#rest').addEventListener('click', () => { limit = tries; update(); btn.focus(); });
   $('#again').addEventListener('click', () => { reset(); btn.focus(); });
   addEventListener('resize', () => { if (pos.x > stage.clientWidth - bw() || pos.y > stage.clientHeight - bh()) center(); });

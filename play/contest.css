@@ -60,6 +60,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 .about summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .about[open] summary::after{margin-top:4px;transform:rotate(225deg)}
 .about{scroll-margin-top:80px}
+.about.fold:not([open]){display:none}
 .about p{margin:0 0 8px}
 .about p a{color:var(--ink)}
 .about .link{margin-right:16px}

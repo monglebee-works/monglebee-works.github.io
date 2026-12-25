@@ -155,16 +155,16 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="intro" data-ko="오늘 한 일을 세 줄에서 다섯 줄 적어 보세요. 줄마다 「쓸모 값」을 매겨 문방구 영수증으로 뽑아 드려요." data-en="Write three to five things you did today. Each line gets a joke “worth” price and prints on a stationery-shop receipt.">Write three to five things you did today. Each line gets a joke “worth” price and prints on a stationery-shop receipt.</p>
 <div class="fun" role="note"><strong data-ko="장난 영수증이에요 (진짜 영수증 아님)" data-en="A joke receipt (not a real one)">A joke receipt (not a real one)</strong><span data-ko="쓸모 값은 글자 수로 정하고 무작위로 섞은 장난 계산이에요. 적은 글은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요." data-en="The prices come from a silly rule on line length plus a dice roll. What you type stays on this device and is never put in the address or sent anywhere.">The prices come from a silly rule on line length plus a dice roll. What you type stays on this device and is never put in the address or sent anywhere.</span></div>
 <div class="field"><label for="day" data-ko="오늘 한 일 (한 줄에 하나씩, 3~5줄)" data-en="What you did today (one per line, 3 to 5 lines)">What you did today (one per line, 3 to 5 lines)</label><textarea id="day" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint msg"></textarea></div>
-<p class="sr" id="hint" data-ko="한 줄은 열여섯 글자까지 쓸 수 있어요." data-en="Each line can hold up to 32 characters.">Each line can hold up to 32 characters.</p>
+<p id="hint" style="margin:8px 0 0;font-size:14px;color:var(--tin)" data-ko="한 줄에 16자, 모두 85자까지 쓸 수 있어요." data-en="Up to 32 characters a line, 165 in all.">Up to 32 characters a line, 165 in all.</p>
 <p class="msg" id="msg" role="status"></p>
 <div class="row"><button class="btn-again" id="example" type="button" data-ko="예시로 채우기" data-en="Fill an example">Fill an example</button><button class="btn-go" id="go" type="button" data-ko="영수증 뽑기" data-en="Print receipt">Print receipt</button></div>
 </div>
 <div class="out">
-<div class="paper empty" id="result" role="region" tabindex="-1" aria-label="영수증"><span data-ko="여기로 영수증이 나와요" data-en="Your receipt prints here">Your receipt prints here</span></div>
+<div class="paper empty" id="result" role="region" tabindex="-1" aria-label="Receipt"><span data-ko="여기로 영수증이 나와요" data-en="Your receipt prints here">Your receipt prints here</span></div>
 <div class="row"><button class="btn-again" id="again" type="button" disabled data-ko="다시 뽑기" data-en="Print again">Print again</button><button class="btn-share" id="share" type="button" disabled data-ko="카드 저장·공유" data-en="Save or share card">Save or share card</button></div>
 <p class="sr" id="say" role="status"></p>
 </div>
-<section class="hankan" aria-label="안내"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 영수증은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.">“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.</p></section>
+<section class="hankan" aria-label="Note"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 영수증은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.">“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.</p></section>
 </div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
 <canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
@@ -221,6 +221,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
           <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>

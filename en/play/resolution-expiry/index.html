@@ -194,6 +194,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
           <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -258,14 +259,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     out.innerHTML = `<div class="tag"><p class="brand">${esc(T.brand)}</p><p class="name">${esc(label.t)}</p>` +
       `<div class="exp"><span>${T.useBy}</span><b>${esc(u)}</b></div><p class="meta">${esc(T.made)} ${esc(label.made)} · ${esc(label.ny ? T.opened(label.n) : T.left(label.n))}<br>${esc(label.note)}</p>` +
       `<div class="foot"><i class="stamp">${en ? 'JOKE' : '장난'}</i></div></div>`;
-    share.disabled = again.disabled = false; paint();
+    share.disabled = false; sync(); paint();
   }
   const empty = () => { out.innerHTML = `<div class="tag empty">${esc(T.empty)}</div>`; };
 
   // 카드에 넣을 결심은 두 줄 안에 들도록 자른다(너무 길면 …)
   function clip(s) {
     const c = document.createElement('canvas').getContext('2d'); c.font = `800 40px ${getComputedStyle(document.documentElement).getPropertyValue('--font-display')}`;
-    const lim = 2 * 300 * 0.82; let r = [...s];
+    const lim = 2 * 840 * 0.82; let r = [...s];
     if (c.measureText(s).width <= lim) return s;
     while (r.length > 1 && c.measureText(r.join('') + '…').width > lim) r.pop();
     return r.join('').trim() + '…';
@@ -296,7 +297,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     url: 'monglebee.com/en/play', date: dateText()
   });
 
-  const sync = () => { go.disabled = !text(); };
+  const sync = () => { go.disabled = !text(); again.disabled = !text() || !label; };
   wish.addEventListener('input', sync);
   $('#ask').addEventListener('submit', e => { e.preventDefault(); stamp(); });
   again.addEventListener('click', stamp);

@@ -53,7 +53,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .result .kick{color:var(--ink);font:14px var(--font-pixel);margin:0 0 8px}
 .result .line{font:700 clamp(20px,5.6vw,25px)/1.4 var(--font-display);color:var(--ink);margin:0 0 12px;overflow-wrap:anywhere}
 .result .meta{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--paper);margin:0 0 4px}
-.result .chip{display:inline-block;width:18px;height:18px;border:2px solid var(--night-2);flex:none}
+.result .chip{display:inline-block;width:18px;height:18px;border:2px solid var(--ink);flex:none}
 .result .note{margin:8px 0 0;font-size:14px;color:var(--tin)}
 .btn-share{width:100%;margin-top:12px;background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
 .hankan{margin-top:16px;border:2px solid var(--night-3);background:var(--night-2);padding:12px 16px}
@@ -202,6 +202,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
           <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -287,7 +288,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const $ = s => document.querySelector(s), css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   const pad = $('#pad'), ctx = pad.getContext('2d'), wrap = $('#padWrap'), go = $('#go'), share = $('#share'), card = $('#cardCanvas');
   pad.setAttribute('aria-label', T.pad);
-  let strokes = [], cur = null, fortune = null, lastIdx = -1;
+  let strokes = [], cur = null, pid = 0, fortune = null, lastIdx = -1;
+  const blank = $('#result').innerHTML;
 
   // 무작위: 브라우저 난수. 직전과 같은 문장은 피한다. 글씨 모양은 전혀 쓰지 않는다.
   const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -304,7 +306,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
     ctx.strokeStyle = css('night-3'); ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
     [0.42, 0.74].forEach(f => { ctx.beginPath(); ctx.moveTo(14, r.height * f); ctx.lineTo(r.width - 14, r.height * f); ctx.stroke(); });
-    ctx.setLineDash([]); ctx.strokeStyle = css('paper'); ctx.fillStyle = css('paper'); ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.setLineDash([]); ctx.strokeStyle = css('ink'); ctx.fillStyle = css('ink'); ctx.lineCap = ctx.lineJoin = 'round';
     for (const s of strokes) {
       if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0][0] * r.width, s[0][1] * r.height, s[0][2] / 2, 0, 7); ctx.fill(); continue; }
       for (let i = 1; i < s.length; i++) { ctx.lineWidth = s[i][2]; ctx.beginPath(); ctx.moveTo(s[i - 1][0] * r.width, s[i - 1][1] * r.height); ctx.lineTo(s[i][0] * r.width, s[i][1] * r.height); ctx.stroke(); }
@@ -313,23 +315,24 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, e.pointerType === 'pen' && e.pressure ? 2 + e.pressure * 5 : 5]; };
   function seg(s) { // 방금 더한 한 구간만 그린다
     const r = pad.getBoundingClientRect(), n = s.length, p = s[n - 1];
-    ctx.strokeStyle = ctx.fillStyle = css('paper'); ctx.lineCap = 'round'; ctx.setLineDash([]);
+    ctx.strokeStyle = ctx.fillStyle = css('ink'); ctx.lineCap = 'round'; ctx.setLineDash([]);
     if (n === 1) { ctx.beginPath(); ctx.arc(p[0] * r.width, p[1] * r.height, p[2] / 2, 0, 7); ctx.fill(); return; }
     const q = s[n - 2]; ctx.lineWidth = p[2]; ctx.beginPath(); ctx.moveTo(q[0] * r.width, q[1] * r.height); ctx.lineTo(p[0] * r.width, p[1] * r.height); ctx.stroke();
   }
   function ink() { wrap.classList.toggle('inked', strokes.length > 0); go.disabled = strokes.length === 0; }
   pad.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
-    e.preventDefault(); pad.setPointerCapture(e.pointerId);
+    if (e.button > 0 || (cur && e.pointerType !== 'pen')) return;   // 쓰는 중에 닿은 다른 손가락·손바닥은 무시
+    e.preventDefault(); pad.setPointerCapture(e.pointerId); pid = e.pointerId;
+    if (!strokes.length) { const r = pad.getBoundingClientRect(); pad.style.cssText = `max-width:${r.width}px;height:auto;aspect-ratio:${r.width}/${r.height}`; }   // 화면을 돌려도 글씨가 늘어나지 않게
     cur = [pt(e)]; strokes.push(cur); seg(cur); ink();
   });
   pad.addEventListener('pointermove', e => {
-    if (!cur) return;
+    if (!cur || e.pointerId !== pid) return;
     for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { cur.push(pt(c)); seg(cur); }
   });
-  const end = () => { cur = null; };
+  const end = e => { if (e.pointerId === pid) cur = null; };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
-  $('#clear').addEventListener('click', () => { strokes = []; cur = null; redraw(); ink(); });
+  $('#clear').addEventListener('click', () => { strokes = []; cur = fortune = null; pad.style.cssText = ''; redraw(); ink(); $('#result').innerHTML = blank; share.disabled = true; paint(); });
   window.addEventListener('resize', redraw);
 
   function dateText() { return new Intl.DateTimeFormat(T.date, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()); }
@@ -337,7 +340,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function show() {
     draw();
     $('#result').innerHTML = `<p class="kick">${T.slip}</p><p class="line">${esc(fortune.line)}</p>` +
-      `<p class="meta">${T.color}: <i class="chip" style="background:var(--${fortune.color[1]})"></i>${esc(fortune.color[0])}</p><p class="meta">${T.tip}: ${esc(fortune.tip)}</p><p class="note">${T.fun}</p>`;
+      `<p class="meta">${T.color}: <i class="chip" style="background:${css(fortune.color[1])}"></i>${esc(fortune.color[0])}</p><p class="meta">${T.tip}: ${esc(fortune.tip)}</p><p class="note">${T.fun}</p>`;
     share.disabled = false;
     paint();
   }

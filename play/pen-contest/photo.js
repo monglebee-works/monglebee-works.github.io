@@ -35,7 +35,7 @@ function slim(p, eps) {
 }
 
 function inkOf(img) {
-  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = N / Math.max(iw, ih), w = 2 * Math.round(iw * k / 2), h = 2 * Math.round(ih * k / 2), n = w * h;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = N / Math.max(iw, ih), w = Math.max(2, 2 * Math.round(iw * k / 2)), h = Math.max(2, 2 * Math.round(ih * k / 2)), n = w * h;   // 아주 길쭉한 사진도 폭이 0이 되지 않게
   const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.canvas.width = w; c.canvas.height = h;
   c.imageSmoothingQuality = 'high'; c.drawImage(img, 0, 0, w, h);
   const px = c.getImageData(0, 0, w, h).data, g = new Uint8Array(n);
@@ -124,10 +124,20 @@ function split(ink, n) {
   return cuts.map((c, i) => box.slice(c, cuts[i + 1]).map(b => b[2]));
 }
 
+/** 글씨로 볼 만한 선인지. 잡음, 모눈, 공책 줄, 티끌은 점수를 내지 않고 딴짓 부문으로 보낸다. n 은 글자 수
+ *  서버가 받는 것은 획 100개, 점 3000개까지 · 진짜 글씨는 글자마다 획 8개까지였고 잡음은 수십 개 · 티끌은 획이 아주 짧다(판 800 가운데 평균 50 미만) · 줄만 있는 사진은 한쪽으로만 눕는다(진짜 글씨는 많아야 66%) */
+function written(ink, n) {
+  if (!ink.length || ink.length > Math.min(100, 24 * n) || ink.flat().length > 9000) return false;
+  let len = 0, flat = 0, tall = 0;
+  for (const s of ink) for (let i = 3; i < s.length; i += 3) { const dx = Math.abs(s[i] - s[i - 3]), dy = Math.abs(s[i + 1] - s[i - 2]), d = Math.hypot(dx, dy); len += d; if (dy < d / 4) flat += d; if (dx < d / 4) tall += d; }
+  return len / ink.length >= 50 && Math.max(flat, tall) < len * 0.9;
+}
+
 /** 띄운 낱말과 닮았는지. score: 글자마다 낸 점수의 평균, rank: 다른 글자 스물넷(POOL)과 견준 등수 가운데 나쁜 쪽(1이 가장 닮음). 글씨가 아니면 둘 다 null. judge·shape 는 /play/contest.js 의 것 */
 const POOL = [...'가너도루므비새에요위강목빛숲옷읽찾흙꽃밥뚫힘별물'];   // 견줄 글자들: 쉬운 것과 복잡한 것을 섞는다
 async function alike(ink, word, judge, shape, pool = POOL) {
-  const chars = [...word], parts = split(ink, chars.length); let score = 0, rank = 1;
+  const chars = [...word]; if (!written(ink, chars.length)) return { score: null, rank: null };
+  const parts = split(ink, chars.length); let score = 0, rank = 1;
   for (const [i, ch] of chars.entries()) {
     const part = parts[i] || [], mine = part.length ? judge(part, await shape(ch)) : null; if (mine === null) return { score: null, rank: null };
     let r = 1; for (const c of pool) if (c !== ch && judge(part, await shape(c)) > mine) r++;

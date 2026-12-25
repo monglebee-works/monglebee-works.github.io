@@ -90,7 +90,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <div class="board" id="board">
 <canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
-<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지&nbsp;보관하오.</span></button>
+<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오.</span></button>
 </div>
 <p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b>점</span></p>
 <p class="notes" id="notes"><button class="link" id="more" type="button">자세히</button><a class="link" id="young" href="/play/coin/">만 14세 미만은 이쪽이오</a></p>
@@ -104,7 +104,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <a class="train" href="/play/pen-contest/">종이에 쓴 글씨로도 겨루기: 천하제일 펜글씨자랑</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
 </section>
-<details class="about"><summary>내 글씨와 동의</summary>
+<details class="about fold"><summary>내 글씨와 동의</summary>
 <p id="state" role="status"></p>
 <p>만 14세 이상만 참가하오. 모은 글씨로 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 만 14세 이상이면 동의하지 않아도 저장 없이 놀 수 있소.</p>
 <button class="link" id="look" type="button"></button><span id="lookFor">만 14세 이상이 동의 없이 놀 때</span>
@@ -194,6 +194,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 (() => {
   'use strict';
   const WITH = { touch: '손가락으로', pen: '펜으로', mouse: '마우스로' };
+  const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
+    start: ['이 글자를 써 보시오. 예쁘게 써봐용!', '붓을 드시오. 오늘은 이 글자요!', '이 글자로 솜씨를 보여 주시오!', '만만해 보이오? 한번 써봐용!', '손부터 풀고, 이 글자를 써 보시오.'],
+    again: ['같은 글자로 다시 겨루시오.', '한 번 더! 붓이 아직 뜨겁소.', '아까 그 글자요. 이번에는 다를 것이오.'],
+    other: ['이번에는 이 글자를 써 보시오.', '새 글자 대령이오. 써봐용!', '이 글자는 어떻소? 한번 써 보시오.']
+  };
   const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main');
   const c = mgContest({ title: '천하제일 글씨자랑', slug: 'handwriting-contest', ok: 'ok', with: WITH, focus: pad, open: word => open(ch, word), ready: () => { seat(); pad.focus({ preventScroll: true }); } }), { $, any, judge, shape } = c;   // 채점, 서버, 동의, 결과는 /play/contest.js
   let letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0;
@@ -234,18 +239,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
     if (score === null) { ink = []; draw(); ready(); return $('#callSay').textContent = '이건 글씨가 아니오! 다시 써 보시오.'; }
-    const g = { ch, kind, ink: strokes }; c.show(g, score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
+    const g = { ch, kind, ink: strokes }; c.mode(); c.show(g, score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
     const saving = c.on === 'save', r = await c.enter(ch, kind, score, Math.round(pad.clientWidth), strokes);
     if (now === turn) { next = r?.next; c.show(g, score, r?.hi ? r : null, false, saving && !r?.no); }
   });
 
-  $('#again').addEventListener('click', () => open(ch, '같은 글자로 다시 겨루시오.'));
-  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), '이번에는 이 글자를 써 보시오.'); next = null; });
+  $('#again').addEventListener('click', () => open(ch, c.fresh(SAY.again)));
+  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), c.fresh(SAY.other)); next = null; });
 
   new ResizeObserver(draw).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = l; const dare = new URLSearchParams(location.search).get('ch');   // 도전장: ?ch=뚫
-    if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), '이 글자를 써 보시오. 예쁘게 써봐용!');
+    if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), any(SAY.start));
   });
 })();
 </script>

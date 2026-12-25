@@ -112,7 +112,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <canvas id="pad" role="img" aria-label="글씨가 놓일 판"></canvas>
 <p class="guide">글자를 가운데에 크게,<br>가장자리에 닿지 않게</p>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
-<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오. 사진은&nbsp;보내지&nbsp;않소.</span></button>
+<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오.<br>사진은 기기&nbsp;밖으로 보내지&nbsp;않고, 선으로&nbsp;바뀐 글씨만&nbsp;보내오.</span></button>
 </div>
 <p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b><span id="unit">점</span></span></p>
 <p class="notes" id="notes"><button class="link" id="more" type="button">자세히</button><a class="link" id="young" href="/play/coin/">만 14세 미만은 이쪽이오</a></p>
@@ -128,7 +128,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <a class="train" href="/play/handwriting-contest/">손가락으로도 겨루기: 천하제일 글씨자랑</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
 </section>
-<details class="about"><summary>내 글씨와 동의</summary>
+<details class="about fold"><summary>내 글씨와 동의</summary>
 <p id="state" role="status"></p>
 <p>만 14세 이상만 참가하오. 모은 글씨로 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 만 14세 이상이면 동의하지 않아도 저장 없이 놀 수 있소.</p>
 <button class="link" id="look" type="button"></button><span id="lookFor">만 14세 이상이 동의 없이 놀 때</span>
@@ -225,8 +225,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main'), css = getComputedStyle(main), INK = css.getPropertyValue('--ink'), SOFT = css.getPropertyValue('--ink-soft');
   const c = mgContest({ title: '천하제일 펜글씨자랑', slug: 'pen-contest', ok: 'pen', with: { photo: '사진으로' }, focus: document.querySelector('#shoot'), look: '저장하지 않으니 마음껏 찍어 보시오.',
     open: word => open(ch, word), agreed: () => $('#shootIn').click() }), { $, any } = c;   // agreed: 동의를 누른 그 손길로 바로 사진 찍기를 연다
-  let letters, ch, next, turn = 0, cur = null, prev = null; const last = {};   // cur 이번 글씨 { ink, width, score, joke }, prev 같은 글자의 앞 글씨
-  const say = (k, list) => last[k] = any(list.filter(x => x !== last[k]));   // 바로 앞에 한 말은 다시 하지 않는다
+  const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
+    start: ['종이에 펜으로 이 글자를 쓰고 찍으시오.', '펜을 드시오. 이 글자를 종이에 쓰고 찍으시오!', '종이 한 장 꺼내시오. 오늘은 이 글자요.'],
+    again: ['같은 글자로 한 번 더 찍으시오.', '한 번 더! 같은 글자를 쓰고 찍으시오.', '아까 그 글자요. 다시 찍어 보시오.'],
+    other: ['이번에는 이 글자를 쓰고 찍으시오.', '새 글자 대령이오. 쓰고 찍으시오!', '이 글자는 어떻소? 종이에 쓰고 찍으시오.']
+  };
+  let letters, ch, next, turn = 0, cur = null, prev = null;   // cur 이번 글씨 { ink, width, score, joke }, prev 같은 글자의 앞 글씨
   const wa = w => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '과' : '와'), clamp = v => Math.max(0, Math.min(1, v));
 
   function clear() {
@@ -281,7 +285,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   /** 글씨가 아닌 사진: 선은 보여 주고, 등수에 넣지 않고, 올리지 않는다. like 는 닮은 정도(%) */
   function joke(like) {
-    const title = say('title', TITLES), quip = say('joke', JOKES), head = `「${ch}」${wa(ch)} 닮은 정도 ${like}%`;
+    const title = c.fresh(TITLES), quip = c.fresh(JOKES), head = `「${ch}」${wa(ch)} 닮은 정도 ${like}%`;
     cur.joke = true; done();
     $('#rank').textContent = title; $('#head').textContent = head; $('#quip').textContent = `「${quip}」`; $('#ranks').innerHTML = $('#gap').textContent = ''; $('.seal')?.remove();
     $('#was').textContent = '닮은 정도'; $('#score').textContent = like; $('#unit').textContent = '%';
@@ -291,27 +295,28 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   async function take(e) {
     const file = e.target.files[0]; e.target.value = ''; if (!file) return;   // 고르다 그만두면 그대로 둔다
     const now = ++turn, img = new Image(); img.src = URL.createObjectURL(file);
-    try { await img.decode(); } catch { URL.revokeObjectURL(img.src); return $('#callSay').textContent = '이 사진은 열지 못했소. 다른 사진으로 해 보시오.'; }
-    main.dataset.step = 'turn'; $('#tools').hidden = true; $('#callSay').textContent = `${say('turn', TURNING)}.`;
+    try { await img.decode(); if (!img.naturalWidth || !img.naturalHeight) throw 0; } catch { URL.revokeObjectURL(img.src); return $('#callSay').textContent = '이 사진은 열지 못했소. 다른 사진으로 해 보시오.'; }
+    main.dataset.step = 'turn'; $('#tools').hidden = true; $('#callSay').textContent = `${c.fresh(TURNING)}.`;
     await new Promise(ok => setTimeout(ok, 30));   // 말이 먼저 보이게 한 박자 쉰다
-    const r = inkOf(img); await turnInto(img, r, now); URL.revokeObjectURL(img.src); if (now !== turn) return;
-    const { score, rank } = r.ink.length ? await alike(r.ink, ch, c.judge, c.shape) : { score: null }; if (now !== turn) return;
+    let r; try { r = inkOf(img); } catch { r = { ink: [], width: 0, w: 2, h: 2, box: [0, 0, 2, 2] }; }   // 선을 따다 넘어져도 화면이 멈추지 않게, 빈 선으로 딴짓 부문에 보낸다
+    await turnInto(img, r, now); URL.revokeObjectURL(img.src); if (now !== turn) return;
+    const { score, rank } = await alike(r.ink, ch, c.judge, c.shape); if (now !== turn) return;
     cur = { ink: r.ink, width: Math.max(14, Math.min(36, r.width)), score };
     if (score === null || rank > 8) return joke(score === null ? 0 : Math.round(score * (25 - rank) / 24));   // 8등: _docs/펜글씨/보고.md 의 시험으로 정한 값
-    const g = { ch, kind: 'photo', ink: cur.ink, bold: cur.width }; done(); after(c.show(g, score, null, true));
+    const g = { ch, kind: 'photo', ink: cur.ink, bold: cur.width }; c.mode(); done(); after(c.show(g, score, null, true));
     const saving = c.on === 'save', b = await c.enter(ch, 'photo', score, 480, cur.ink);
     if (now === turn) { next = b?.next; after(c.show(g, score, b?.hi ? b : null, false, saving && !b?.no)); }
   }
 
   for (const id of ['shoot', 'album']) { $(`#${id}`).addEventListener('click', () => $(`#${id}In`).click()); $(`#${id}In`).addEventListener('change', take); }
-  $('#again').addEventListener('click', () => { const keep = cur && !cur.joke ? cur : prev; open(ch, '같은 글자로 한 번 더 찍으시오.'); prev = keep; $('#shootIn').click(); });
-  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.4 ? letters.pairs.split(' ') : letters.easy)].filter(x => x !== ch)), '이번에는 이 글자를 쓰고 찍으시오.'); next = null; });
+  $('#again').addEventListener('click', () => { const keep = cur && !cur.joke ? cur : prev; open(ch, c.fresh(SAY.again)); prev = keep; $('#shootIn').click(); });
+  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.4 ? letters.pairs.split(' ') : letters.easy)].filter(x => x !== ch)), c.fresh(SAY.other)); next = null; });
 
   new ResizeObserver(paint).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = { pairs: '나라 우리 하루', ...l }; const dare = new URLSearchParams(location.search).get('ch') || '', all = letters.pairs.split(' ');   // 도전장: ?ch=나라
     if (all.includes(dare) || (dare.length === 1 && (l.easy + l.hard).includes(dare))) open(dare, '벗이 이 글자로 도전장을 보냈소. 종이에 쓰고 찍으시오!');
-    else open(any([...all, ...any([...l.easy]), ...any([...l.easy])]), '종이에 펜으로 이 글자를 쓰고 찍으시오.');
+    else open(any([...all, ...any([...l.easy]), ...any([...l.easy])]), any(SAY.start));
   });
 })();
 </script>
