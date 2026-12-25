@@ -11,18 +11,12 @@
   const imgs = {};
   const toy = (location.pathname.match(/test\/([^/]+)/) || [])[1];
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
-  // 구글 글꼴은 글자 묶음별 조각 파일이라, 그릴 글자가 든 조각을 미리 받아야 캔버스가 다른 글꼴로 대신 그리지 않는다.
-  const FONTS = () => [`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`];
-  const fontsFor = text => document.fonts ? Promise.all(FONTS().map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
-  const pageText = () => new Promise(ok => {   // 쪽 안 스크립트의 칭찬·단어 목록과 카드 글 전부
-    const go = () => ok([...document.scripts].map(s => s.src ? '' : s.textContent).join('') + 'Monglebee Works 몽글비제작소 0123456789년월일 몽글비제작소 테스트');
-    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
-  });
+  const pageText = () => [...document.scripts].map(s => s.src ? '' : s.textContent).join('') + 'Monglebee Works 몽글비제작소 0123456789년월일 쓸모없는 것까지 제대로 만듭니다. 몽글비제작소 테스트';   // 쪽 안 스크립트의 칭찬·단어 목록과 카드 글 전부
+  document.addEventListener('DOMContentLoaded', () => mgImage.fonts({}, pageText(), () => {}));   // 글꼴 조각을 미리 받아 둔다
   const ready = Promise.all([
     load(HERO).then(i => { imgs.hero = i; }),
     toy ? load(`/img/px/test-${toy}.svg`).then(i => { imgs.icon = i; }) : null,
     load('/img/px/stamp-works.svg').then(i => { imgs.stamp = i; }),   // 장난감별 안쪽 그림(o.inner)이 도장으로 쓴다
-    pageText().then(fontsFor),
   ]);
 
   // 글을 너비에 맞춰 줄로 나눈다. 띄어쓰기로 먼저 끊고, 한 낱말이 너무 길면 글자로 끊는다.
@@ -65,7 +59,7 @@
       honey = col('honey'), pink = col('pink'), sky = col('sky'), tin = col('tin'), accent = col(ACCENT[toy] || 'pink');
     const disp = s => `800 ${s}px ${css('font-display')}`, body = s => `${s}px ${css('font-body')}`, pix = s => `${s}px ${css('font-pixel')}`;
     c.save(); c.textBaseline = 'alphabetic';
-    if (typeof o.full === 'function') { o.full(c, { W, H, X, R, css, fit, lines, panel, imgs, fontsFor, disp: s => `800 ${s}px ${css('font-display')}`, body: s => `${s}px ${css('font-body')}`, pix: s => `${s}px ${css('font-pixel')}` }, o); c.restore(); return; }   // 카드 전체를 직접 그리는 테스트(아침 인사 카드)
+    if (typeof o.full === 'function') { o.full(c, { W, H, X, R, css, fit, lines, panel, imgs, disp: s => `800 ${s}px ${css('font-display')}`, body: s => `${s}px ${css('font-body')}`, pix: s => `${s}px ${css('font-pixel')}` }, o); c.restore(); return; }   // 카드 전체를 직접 그리는 테스트(아침 인사 카드)
     c.fillStyle = night2; c.fillRect(0, 0, W, H);
     c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
     stars(c, [honey, paper, sky, night3]);
@@ -125,10 +119,9 @@
     c.restore();
   }
 
-  // 바로 그리고, 이 카드 글자의 조각(사용자가 적은 글 포함)을 받은 뒤 한 번 더 그린다. 저장 전에는 이 약속을 기다린다.
+  // 바로 그리고, 이 카드 글자의 조각(사용자가 적은 글 포함)이 오면 다시 그린다(/mg-image.js). 저장 전에는 이 약속을 기다린다.
   function draw(canvas, o) {
-    paint(canvas, o);
-    return fontsFor(Object.values(o).filter(v => typeof v !== 'function').flat().join('')).then(() => paint(canvas, o));
+    return mgImage.fonts(canvas, pageText() + Object.values(o).filter(v => typeof v !== 'function').flat().join(''), () => paint(canvas, o));
   }
-  window.mgCard = { draw, ready, fontsFor };
+  window.mgCard = { draw, ready };
 })();

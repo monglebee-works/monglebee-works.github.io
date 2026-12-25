@@ -311,9 +311,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const imgs = {};
   const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
-  // 구글 글꼴은 글자 묶음별 조각이라, 그릴 글자가 든 조각을 먼저 받아야 캔버스가 다른 글꼴로 바꿔 그리지 않는다.
-  const fontsFor = text => document.fonts ? Promise.all([`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`].map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
-  const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; }), fontsFor(cardText())]);
+  const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; })]);
   function dash(c, x1, x2, y, col) { c.strokeStyle = col; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke(); c.setLineDash([]); }
   function paperShape(c, x, y, w, h, fill) {   // 위아래가 톱니인 종이
     c.fillStyle = fill; c.beginPath(); c.moveTo(x, y + TOOTH);
@@ -371,7 +369,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee.com/en/play', 80, H - 40);
     c.restore();
   }
-  const paint = () => { if (window.mgShare && rc) mgShare.note(card, { title: T.title, value: rc.stamp }, paint); return ready.then(() => fontsFor(cardText())).then(paintCard); };
+  const paint = () => { if (window.mgShare && rc) mgShare.note(card, { title: T.title, value: rc.stamp }, paint); return ready.then(() => mgImage.fonts(card, cardText(), paintCard)); };
 
   function print() {
     let ls = readLines();

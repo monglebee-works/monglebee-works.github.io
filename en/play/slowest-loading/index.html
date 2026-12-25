@@ -407,7 +407,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   const imgs = {}, loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const assets = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-slowest-loading.svg').then(i => { imgs.icon = i; })]);
-  const fontsFor = text => document.fonts ? Promise.all([`800 64px ${css('font-display')}`, `39px ${css('font-body')}`, `39px ${css('font-pixel')}`].map(f => document.fonts.load(f, [...new Set(text)].join('')).catch(() => {}))) : Promise.resolve();
   const fitOne = (c, t, font, big, min, max) => { let s = big; for (; s > min; s -= 4) { c.font = font(s); if (c.measureText(t).width <= max) break; } c.font = font(s); return s; };
   function drawCard(o) {
     const W = 1080, H = 1350, c = card.getContext('2d'), col = css;
@@ -453,8 +452,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function paint() {
     const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee.com/en/play', date: dateText() };
     if (window.mgShare && res) mgShare.note(card, { title: T.title, value: o.value }, paint);
-    drawCard(o);                                                            // 바로 그리고, 글꼴 조각이 오면 한 번 더 그린다
-    return assets.then(() => fontsFor(Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground')).then(() => drawCard(o));
+    return assets.then(() => mgImage.fonts(card, Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground', () => drawCard(o)));
   }
   function begin() {
     if (mode === 'run') return;

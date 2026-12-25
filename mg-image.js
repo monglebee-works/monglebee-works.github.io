@@ -51,5 +51,16 @@
     if (ios || inApp || (android && share)) { show(blob, name); return 'opened'; }
     download(blob, name); return 'saved';
   }
-  window.mgImage = { send, kakao, inApp };
+  // 카드 그리기: 바로 한 번 그리고, 그릴 글자(text)가 든 글꼴 조각이 올 때마다 다시 그린다(구글 글꼴은 글자 묶음별 조각이라 미리 받아야 캔버스가 다른 글꼴로 대신 그리지 않는다).
+  // 돌려주는 약속은 길어야 3초(5초를 넘기면 공유창이 막힌다). 그 뒤에 온 글꼴로도 다시 그리되, 같은 캔버스에 새 카드를 그렸으면 앞 카드는 그리지 않는다.
+  const now = new WeakMap();
+  function fonts(canvas, text, paint) {
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue('--font-' + n).trim(), chars = [...new Set(text)].join(''), me = {};
+    const draw = () => { if (now.get(canvas) === me) paint(); };
+    now.set(canvas, me); draw();
+    const late = document.readyState === 'complete' ? [] : [...document.querySelectorAll('link[media="print"]')].map(l => new Promise(ok => { for (const x of [l, window]) x.addEventListener('load', ok); }));   // 아직 안 온 글꼴 css
+    const got = [`800 64px ${css('display')}`, `39px ${css('body')}`, `39px ${css('pixel')}`].flatMap(f => [null, ...late].map(l => Promise.resolve(l).then(() => document.fonts.load(f, chars)).then(draw, draw)));
+    return Promise.race([Promise.all(got), new Promise(ok => setTimeout(ok, 3000))]);
+  }
+  window.mgImage = { send, fonts, kakao, inApp };
 })();

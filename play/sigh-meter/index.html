@@ -400,10 +400,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function drawCard() {
     if (!last) return Promise.resolve();
     if (window.mgShare) mgShare.note(canvas, { title: T.title, value: T.line(last.v, gname(last.i)), key: GKEYS[last.i] }, drawCard);
-    paintCard();
     const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789';
-    const fonts = [`800 64px ${css('font-display')}`, `40px ${css('font-body')}`, `40px ${css('font-pixel')}`];
-    return Promise.all(fonts.map(f => document.fonts.load(f, [...new Set(txt)].join('')).catch(() => {}))).then(() => { if (last) paintCard(); });
+    return mgImage.fonts(canvas, txt, () => { if (last) paintCard(); });
   }
   $('#share').addEventListener('click', async () => {
     if (!last) return; await mgCard.ready; await drawCard();
