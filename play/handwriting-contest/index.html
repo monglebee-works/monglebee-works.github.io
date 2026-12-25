@@ -25,101 +25,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 천하제일 글씨자랑">
-<style>
-*{box-sizing:border-box}
-html,body{overflow-x:clip}
-body.toy-page{--bg:#F6F6F3;--surface:#FFFFFF;--ink:#1E1E22;--ink-soft:#55555D;--hair:#DCDBD5;--seal:#B3261E;--rule:#E3B9B0;--press:#EDEDE9;--hanji:#FCF8EC;--accent:#FFC93C;--accent-2:#F3B61C;--brush:"East Sea Dokdo","Gowun Dodum",sans-serif;background:var(--bg);color:var(--ink)}
-body.toy-page .shell{width:min(100%,560px);margin:24px auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:16px}
-.shell [hidden]{display:none!important}
-body.toy-page main.shell .title{font:400 48px/1 var(--brush);color:var(--ink);margin:0}
-body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin:4px 0 0}
-.call{display:flex;align-items:center;gap:16px;margin:0}
-.call b{font:400 104px/1 "Gowun Dodum",sans-serif}
-.call span{font-size:16px;line-height:1.5}
-.stage{position:relative;display:flex;flex-direction:column;gap:12px}
-.board{position:relative;aspect-ratio:1;background:var(--hanji);border:2px solid var(--ink);overflow:hidden}
-.board::before,.board::after{content:"";position:absolute;pointer-events:none}
-.board::before{inset:0 50% 0 0;border-right:2px dashed var(--rule)}
-.board::after{inset:0 0 50% 0;border-bottom:2px dashed var(--rule)}
-#pad{outline:0;position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.cover{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:20px;background:var(--hanji);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 16px/1.6 var(--font-body);text-align:center;cursor:pointer;word-break:keep-all;touch-action:manipulation;transition:transform .32s cubic-bezier(.6,0,.8,.4)}
-.cover strong{display:flex;align-items:center;gap:12px;font-size:23px;line-height:1.3}
-.tick{flex:none;width:36px;height:36px;border:3px solid var(--ink);background:var(--surface);}
-.cover.on .tick::after{content:"";display:block;width:12px;height:22px;margin:0 auto;border:solid var(--seal);border-width:0 5px 5px 0;transform:rotate(42deg)}
-.cover.on{transform:translateY(-101%);transition-delay:.18s}
-.notes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:0;font-size:14px;color:var(--ink-soft)}
-.link{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 14px/1.4 var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.row{display:flex;gap:8px}
-.row button{flex:1;min-height:52px;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
-.row #done{flex:2;border-color:var(--accent);background:var(--accent);font-weight:700}
-.row button:disabled{opacity:.45;cursor:default}
-@media(hover:hover){.row button:hover:not(:disabled){background:var(--press)}.row #done:hover:not(:disabled){background:var(--accent-2)}}
-.shell button:active:not(:disabled,.cover){transform:translateY(1px)}
-.shell :is(button,a,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-body.toy-page .cover:focus-visible{outline-offset:-10px}
-.mark{margin:0;font-size:24px}
-.mark b{font:400 88px/.9 var(--brush);color:var(--ink)}
-.seal{position:absolute;right:0;bottom:0;z-index:2;width:112px;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;font:400 60px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
-@keyframes slam{from{transform:rotate(9deg) scale(3);opacity:0}60%{transform:rotate(-7deg) scale(.92);opacity:1}}
-#result{display:flex;flex-direction:column;gap:12px;outline:0}
-#news{display:grid;gap:12px}
-#result p{margin:0}
-#head{font-size:20px;line-height:1.4;color:var(--seal);font-weight:700}
-#result h2{font:400 76px/1 var(--brush);margin:0;text-wrap:balance}
-#quip{font-size:20px;line-height:1.5}
-#ranks{margin:0;border-top:1px solid var(--ink)}
-#ranks div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
-#ranks dd{margin:0;text-align:right}
-#ranks small{display:block;font-size:14px;color:var(--ink-soft)}
-body.toy-page .mgshare{margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--ink)}
-body.toy-page .mgshare :is(.mgs-hint,.mgs-note,.mg-ch){color:var(--ink-soft);margin:8px 0 0}
-body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:8px;margin:0 0 8px}
-body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:8px;font-weight:400}
-.train{display:flex;align-items:center;min-height:52px;color:var(--ink);font-size:16px}
-#mgOthers .mgs-h{font:700 18px/1.4 var(--font-body);margin:0 0 8px}
-#mgOthers .toy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;transform:none}
-#mgOthers .toy-icon{width:48px;animation:none}
-#mgOthers .toy strong{font:400 16px/1.3 var(--font-body)}
-#mgOthers .toy-say{color:var(--ink-soft);font-size:14px}
-.about{font-size:14px;line-height:1.6;color:var(--ink-soft)}
-.about summary{display:flex;align-items:center;min-height:44px;color:var(--ink);cursor:pointer;list-style:none}
-.about summary::-webkit-details-marker{display:none}
-.about summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.about[open] summary::after{margin-top:4px;transform:rotate(225deg)}
-.about{scroll-margin-top:80px}
-.about.fold:not([open]){display:none}
-.about p{margin:0 0 8px}
-.about p a{color:var(--ink)}
-.about .link{margin-right:16px}
-a.link{display:inline-flex;align-items:center}
-@media(max-width:599px){
- body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}
- .board{margin-inline:-16px;border-inline:0}
- .board:has(.cover:not([hidden])){aspect-ratio:auto}
- .board .cover{position:relative;min-height:min(100vw,100svh - 386px)}
- body.toy-page .shell[data-step=write],[data-step=write] .stage{gap:8px}
- .call b{font-size:64px}
-}
-@media(min-width:600px){.notes{justify-content:flex-start;gap:0 16px}}
-@media(max-width:1023px){
- [data-step=done] .stage{flex-direction:row;align-items:center}
- [data-step=done] .board{flex:0 0 46%;margin:0;border:2px solid var(--ink)}
- [data-step=done] .mark{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
- .mark b{font-size:76px}
- .seal{top:4px;bottom:auto;width:72px;font-size:40px}
-}
-@media(min-width:1024px){
- body.toy-wide.toy-page .shell{width:min(100%,var(--container));padding:32px var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;gap:20px 48px;border:0;border-radius:0;background:none}
- .shell>*{grid-column:1}
- .shell>.stage{align-self:start;grid-column:2;grid-row:1/9;width:min(100%,calc(100svh - 300px));min-width:min(100%,400px);margin-inline:auto}
- body.toy-page main.shell .title{font-size:72px}
- .call b{font-size:200px}
- #result h2{font-size:112px}
- .cover{padding:48px}
- .about{align-self:end}
-}
-@media(prefers-reduced-motion:reduce){.cover{transition:none}.seal{animation:none}}
-</style>
+<link rel="stylesheet" href="/play/contest.css">
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
@@ -195,6 +101,7 @@ a.link{display:inline-flex;align-items:center}
 <dl id="ranks"></dl><p id="gap"></p>
 <div class="row"><button id="again" type="button">다시 수련하기</button><button id="other" type="button">다른 글자</button><button id="share" type="button">친구에게 자랑</button></div>
 <a class="train" href="/hankan/">수련하러 가기: 한칸 문방구</a>
+<a class="train" href="/play/pen-contest/">종이에 쓴 글씨로도 겨루기: 천하제일 펜글씨자랑</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
 </section>
 <details class="about fold"><summary>내 글씨와 동의</summary>
@@ -202,7 +109,7 @@ a.link{display:inline-flex;align-items:center}
 <p>만 14세 이상만 참가하오. 모은 글씨로 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 만 14세 이상이면 동의하지 않아도 저장 없이 놀 수 있소.</p>
 <button class="link" id="look" type="button"></button><span id="lookFor">만 14세 이상이 동의 없이 놀 때</span>
 <p>모으는 것은 글자, 선의 자리와 쓴 순서와 빠르기, 손가락, 펜, 마우스 가운데 무엇으로 썼는지, 점수, 같은 사람 글씨를 묶는 뜻 없는 번호, 몇 번째 글씨인지, 쓰는 판 크기, 받은 날짜, 동의 글의 판 번호라오. 이름과 연락처는 묻지 않소.</p>
-<p>「내 글씨 지우기」를 누르면 대회와 저장소에서 빠지오. 다만 되돌리기용 사본에는 30일까지 남고, 이미 AI가 배운 것은 되돌릴 수 없소. 브라우저 기록을 지우면 번호도 사라져, 그 뒤로는 「내 글씨 지우기」를 쓸 수 없소.</p>
+<p>「내 글씨 지우기」를 누르면 대회와 저장소에서 빠지오. 천하제일 펜글씨자랑에 올린 글씨도 같은 번호라 함께 지워지오. 다만 되돌리기용 사본에는 30일까지 남고, 이미 AI가 배운 것은 되돌릴 수 없소. 브라우저 기록을 지우면 번호도 사라져, 그 뒤로는 「내 글씨 지우기」를 쓸 수 없소.</p>
 <p>글씨는 해외 회사 클라우드플레어(Cloudflare)의 서버에 「내 글씨 지우기」를 누를 때까지 보관하오. 물을 것이 있으면 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a>으로 보내시오. 번호를 잃으면 어느 글씨인지 가려내지 못할 수 있소.</p>
 <p>카톡으로 자랑할 때는 글씨가 든 카드 그림이 카카오로 올라가오.</p>
 <a class="link" href="/play/handwriting-contest/privacy.html">개인정보 처리방침 보기</a><br>
@@ -261,6 +168,7 @@ a.link{display:inline-flex;align-items:center}
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
           <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -275,67 +183,25 @@ a.link{display:inline-flex;align-items:center}
     </nav>
     <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
     <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
   </div>
 </footer>
 <script src="/play/toy-card.js"></script>
+<script src="/play/contest.js"></script>
 <script>
 // 천하제일 글씨자랑: 한 글자를 쓰면 화면 글꼴과 겹쳐 점수를 내고, 동의한 글씨만 서버로 보낸다. 등수는 서버가 준 「점수마다 몇 명」으로 여기서 센다.
 // 서버가 멈춰도 점수만으로 놀 수 있고, 못 보낸 글씨는 이 기기에 두었다가 다음에 보낸다. 글자 목록 = letters.json (서버에도 같은 파일이 있다).
 (() => {
   'use strict';
-  const API = 'https://handwriting-contest.monglebeekorea.workers.dev', TERMS = 1, KEY = 'mg-contest';   // TERMS: 동의 글을 고치면 하나 올린다(서버 wrangler.jsonc 도 같이)
   const WITH = { touch: '손가락으로', pen: '펜으로', mouse: '마우스로' };
-  const QUIPS = [   // [이 점수 미만, 한마디들]
-    [25, ['이건 암호문이 틀림없소', '붓이 울고 있소', '본인은 읽을 수 있소?', '강호의 해독가들이 모두 달아났소', '글자가 술을 마신 듯하오', '종이가 사과를 요구하고 있소', '세종대왕께서 돋보기를 찾으시오', '이 글씨로 비밀 편지를 쓰면 영영 안전하오', '글자가 집을 나갔소']],
-    [45, ['글자가 길을 묻고 있소', '손이 먼저 달려가고 마음이 뒤따랐구려', '획들이 서로 모르는 사이 같소', '글자가 낮잠 자다 깬 모양이오', '글자가 요가를 하고 있소', '반쯤은 글씨, 반쯤은 춤이오', '자음과 모음이 다툰 모양이오', '달리는 말 위에서 쓰셨구려', '적이 보면 겁먹을 글씨요']],
-    [65, ['읽히긴 읽히오. 그것이 어디요', '사흘만 더 수련하면 하산하겠소', '붓이 이제야 몸을 풀었소', '급한 쪽지로는 훌륭하오', '글자가 살짝 졸고 있소', '정감이 넘치오. 넘쳐서 흘렀소', '개성이 문을 박차고 들어왔소', '냉장고에 붙이기 딱 좋은 글씨요', '아슬아슬하게 글씨가 되었소']],
-    [82, ['오, 제법이시오', '붓이 고개를 끄덕였소', '어디 가서 글씨 좀 쓴다 하시오', '스승님이 헛기침을 하셨소. 칭찬이오', '방명록에서 눈에 띌 글씨요', '획에 뼈대가 있소', '장터에 간판을 거시오', '글자가 허리를 곧게 폈소', '참 고와용. 아니, 곱소']],
-    [101, ['이 글씨, 가문의 보물로 남기시오', '붓이 절을 올리오', '구경꾼들이 숨을 멈췄소', '혹시 인쇄소에서 나오셨소?', '종이가 영광이라 하오', '하산하시오. 더 가르칠 것이 없소', '훈민정음이 미소를 지었소', '글자에서 빛이 나오. 눈부시오', '예쁘게도 썼어용. 강호가 술렁이오']]
-  ];
-  const HEAD = {   // 결과의 큰 한 줄. 되풀이해 적은 것이 더 자주 나온다
-    low: [...Array(4).fill('내 악필로 AI 참교육시킴'), 'AI가 내 글씨 보고 사표 씀', '내 글씨 읽다 AI가 조퇴함', 'AI가 내 글씨에 항복함', '내 악필로 AI 밤샘 공부시킴'],
-    top: ['강호에 명필이 나타났소', '붓 한 자루로 이름을 떨쳤소', '온 장터가 이 글씨를 구경하러 왔소', '이 글씨 앞에 먹물이 줄을 섰소', '글씨 하나로 강호가 조용해졌소'],
-    mid: ['강호에 이름을 올렸소', '오늘도 강호에 한 획을 그었소', '수련한 티가 나는 글씨요', '명필 자리가 저만치 보이오', '강호가 이 글씨를 눈여겨보오']
-  };
   const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
     start: ['이 글자를 써 보시오. 예쁘게 써봐용!', '붓을 드시오. 오늘은 이 글자요!', '이 글자로 솜씨를 보여 주시오!', '만만해 보이오? 한번 써봐용!', '손부터 풀고, 이 글자를 써 보시오.'],
     again: ['같은 글자로 다시 겨루시오.', '한 번 더! 붓이 아직 뜨겁소.', '아까 그 글자요. 이번에는 다를 것이오.'],
     other: ['이번에는 이 글자를 써 보시오.', '새 글자 대령이오. 써봐용!', '이 글자는 어떻소? 한번 써 보시오.']
   };
-
-  /** 크기와 자리를 맞춘다: 긴 쪽을 1로, 가운데를 0으로 */
-  function fit(p) {
-    const xs = p.map(q => q[0]), ys = p.map(q => q[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), s = Math.max(b - a, d - c) || 1;
-    return p.map(q => [(q[0] - (a + b) / 2) / s, (q[1] - (c + d) / 2) / s]);
-  }
-  /** 획을 촘촘한 점으로 */
-  const dots = ink => ink.flatMap(s => { const out = [[s[0], s[1]]]; for (let i = 3; i < s.length; i += 3) { const [x, y] = out[out.length - 1], n = Math.ceil(Math.hypot(s[i] - x, s[i + 1] - y) / 12); for (let k = 1; k <= n; k++) out.push([x + (s[i] - x) * k / n, y + (s[i + 1] - y) * k / n]); } return out; });
-  /** 점수 0~100. 글씨가 아니면(점 하나, 마구 칠함) null. glyph 는 글꼴로 그린 글자의 점들 */
-  function judge(ink, glyph) {
-    const p = dots(ink), xs = p.map(q => q[0]), ys = p.map(q => q[1]), size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-    const a = fit(p), b = fit(glyph), len = p.length * 12 / size, want = glyph.length / 78 / 5, near0 = 0.13 / want;   // want 글자의 획 길이. 획이 많은 글자일수록 가까이 써야 맞은 것으로 친다
-    if (size < 120 || len > 6 + want * 3) return null;
-    const near = (from, to, slack) => from.reduce((n, [x, y]) => { let m = 9; for (const [u, v] of to) m = Math.min(m, (x - u) ** 2 + (y - v) ** 2); return n + Math.exp(-((Math.max(0, Math.sqrt(m) - slack) / near0) ** 2)); }, 0) / from.length;
-    return Math.round(100 * (near(a, b, 0.01) * near(b, a, 0.04)) ** 0.9);   // 0.9: 점수가 가운데로 고루 퍼지게
-  }
-  /** 등수판 [[점수, 사람 수], …] 에서 몇 등인지. best 1 은 높을수록, -1 은 낮을수록 앞 */
-  function place(list, score, best, out) {   // out: 내 글씨가 등수판에 없으면 나를 한 명 더한다
-    list = list.map(x => x.map(Number));   // 화면에 HTML로 넣는 값이라 숫자만 남긴다
-    const sum = l => l.reduce((n, x) => n + x[1], 0), ahead = list.filter(x => (x[0] - score) * best > 0).sort((a, b) => (a[0] - b[0]) * best);
-    const rank = 1 + sum(ahead);
-    return { n: sum(list) + !!out, rank, tie: sum(list.filter(x => x[0] === score)) + !!out > 1, gap: ahead[0] && Math.abs(ahead[0][0] - score), up: ahead[0] && rank - ahead[0][1] };
-  }
-
-  const $ = s => document.querySelector(s), main = $('#main'), pad = $('#pad'), ctx = pad.getContext('2d'), any = a => a[Math.floor(Math.random() * a.length)];
-  let me = {}, on = '', letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0, lastQuip, tail = Promise.resolve();
-  /** 다른 탭이 동의를 끄거나 지웠을 수 있어, 쓰거나 고치기 직전에 늘 기기에 적힌 값을 다시 읽는다 */
-  const load = () => { try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {} if (on === 'save' && me.ok !== TERMS) on = 'look'; };
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
-  /** 보내기와 지우기는 탭이 여럿이어도 한 번에 하나씩 한다. 그래서 지우기는 이미 떠난 글씨가 닿은 뒤에 간다 */
-  const queue = f => navigator.locks ? navigator.locks.request(KEY, f) : (tail = tail.then(f, f));
-  const said = new Map(), fresh = list => { const v = any(list.filter(x => x !== said.get(list))); said.set(list, v); return v; };   // 바로 앞에 나온 말은 빼고 고른다
-  load(); if (me.ok === TERMS) on = 'save';
+  const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main');
+  const c = mgContest({ title: '천하제일 글씨자랑', slug: 'handwriting-contest', ok: 'ok', with: WITH, focus: pad, open: word => open(ch, word), ready: () => { seat(); pad.focus({ preventScroll: true }); } }), { $, any, judge, shape } = c;   // 채점, 서버, 동의, 결과는 /play/contest.js
+  let letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0;
 
   function draw() {
     const w = Math.round(pad.clientWidth * (window.devicePixelRatio || 1)); if (pad.width !== w) pad.width = pad.height = w;
@@ -350,7 +216,7 @@ a.link{display:inline-flex;align-items:center}
   }
   const ready = () => { $('#clear').disabled = $('#done').disabled = !ink.length; };
   pad.addEventListener('pointerdown', e => {
-    if (!on || cur || e.button > 0 || main.dataset.step === 'done' || (ink.length && e.pointerType !== kind)) return;   // 펜으로 쓰다 손바닥이 닿은 것은 세지 않는다
+    if (!c.on || cur || e.button > 0 || main.dataset.step === 'done' || (ink.length && e.pointerType !== kind)) return;   // 펜으로 쓰다 손바닥이 닿은 것은 세지 않는다
     if (!ink.length) { kind = WITH[e.pointerType] ? e.pointerType : 'touch'; t0 = e.timeStamp; }
     pad.setPointerCapture(e.pointerId); cur = []; cur.id = e.pointerId; add(e); ink.push(cur); draw(); ready();
   });
@@ -358,111 +224,28 @@ a.link{display:inline-flex;align-items:center}
   for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, e => { if (!cur || e.pointerId !== cur.id) return; if (t === 'pointerup') add(e, true); cur = null; draw(); });
   pad.addEventListener('contextmenu', e => e.preventDefault());
 
-  /** 글자를 화면 글꼴로 그려 까만 점들을 얻는다 */
-  async function shape(c) {
-    await Promise.race([document.fonts.load('80px "Gowun Dodum"', c).catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]);
-    const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); g.canvas.width = g.canvas.height = 120;
-    g.font = '80px "Gowun Dodum", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c, 60, 60);
-    const d = g.getImageData(0, 0, 120, 120).data, out = []; for (let i = 3, k = 0; i < d.length; i += 4, k++) if (d[i] > 127) out.push([k % 120, Math.floor(k / 120)]);
-    return out;
-  }
-  function open(c, word) {
-    ch = c; glyph = shape(c); ink = []; cur = null; turn++; main.dataset.step = 'write';
-    $('#ch').textContent = c; $('#callSay').textContent = word;
+  function open(to, word) {
+    ch = to; glyph = shape(to); ink = []; cur = null; turn++; main.dataset.step = 'write';
+    $('#ch').textContent = to; $('#callSay').textContent = word;
     $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
-    mode(); draw(); ready(); seat();
+    c.mode(); draw(); ready(); seat();
   }
   /** 휴대폰에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
   function seat() {
-    if (!on || innerWidth > 599) return scrollTo({ top: 0 });
+    if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
     scrollBy(0, $('#call').getBoundingClientRect().top - $('.site-head').offsetHeight - 4);
   }
-  function mode() {
-    load(); $('.about').classList.toggle('fold', !on);   // 「자세히」가 보이는 동안에는 접힌 제목 줄을 숨긴다
-    $('#cover').hidden = !!on; $('#cover').classList.remove('on'); $('#tools').hidden = !on; $('#notes').hidden = !!on;
-    $('#look').hidden = on === 'save'; $('#lookFor').hidden = !!on; $('#look').textContent = on ? '정식으로 참가하기' : '저장하지 않고 해 보기';
-    $('#state').textContent = on === 'save' ? '지금은 동의한 상태요. 쓴 글씨가 대회에 올라가오.' : '지금은 글씨와 점수를 보내지 않소.';
-    $('#off').hidden = me.ok !== TERMS; $('#erase').hidden = !me.who;
-  }
-  $('#cover').addEventListener('click', () => {
-    if (on) return; load(); on = 'save'; me.ok = TERMS;
-    me.who ||= [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
-    keep(); $('#cover').classList.add('on'); setTimeout(() => { mode(); seat(); pad.focus({ preventScroll: true }); }, 520);   // 체크가 켜지고 덮개가 올라간 뒤 치운다
-  });
-  $('#look').addEventListener('click', () => { on = on ? '' : 'look'; $('.about').open = false; open(ch, on ? '저장하지 않으니 마음껏 써 보시오.' : '이 글자로 정식으로 겨루시오.'); (on ? pad : $('#cover')).focus({ preventScroll: true }); });
-  $('#more').addEventListener('click', () => { $('.about').open = true; $('.about').scrollIntoView({ block: 'nearest' }); $('.about summary').focus({ preventScroll: true }); });
-  $('.about').addEventListener('toggle', () => { if (!on && !$('.about').open && document.activeElement !== $('#cover')) $('#more').focus({ preventScroll: true }); });   // 접으면 제목 줄이 사라지므로 초점을 돌려준다
-  $('#young').addEventListener('click', e => { e.currentTarget.href = `/play/${any(['coin', 'earth-scroll', 'backward-clock', 'thumb', 'silly-award', 'handwriting-fortune', 'praise', 'useless', 'words'])}/`; });   // 글자를 서버로 보내지 않고 어른용이 아닌 장난감만
-  $('#off').addEventListener('click', () => { load(); me.ok = 0; me.wait = []; keep(); on = ''; open(ch, '동의를 껐소. 이제 글씨를 보내지 않소.'); });
-  $('#erase').addEventListener('click', async () => {
-    const b = $('#erase'); b.disabled = true; $('#state').textContent = '글씨를 지우고 있소.';
-    load(); me.ok = 0; me.wait = []; keep();   // 바로 창을 닫아도 다시 올라가지 않게 동의와 밀린 글씨부터 비운다
-    const r = await queue(async () => {   // 지운 것이 확인된 뒤에만 번호를 버린다. 실패하면 그대로 두어 다시 누를 수 있다
-      load(); const r = me.who ? await call('/erase', { method: 'POST', body: me.who }) : { done: 0 };
-      if (r?.done !== undefined) { me = {}; keep(); }
-      return r;
-    });
-    b.disabled = false;
-    if (r?.done === undefined) { $('#state').textContent = '아직 지우지 못했소. 동의는 껐으니, 잠시 뒤 다시 눌러 보시오.'; return; }
-    on = ''; open(ch, `글씨 ${r.done}개를 지우고 동의도 껐소.`);
-  });
-
-  /** 서버를 부른다. 이어지지 않으면 null */
-  async function call(path, o) {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
-    try { return await (await fetch(API + path, { ...o, signal: c.signal })).json(); } catch { return null; } finally { clearTimeout(t); }
-  }
-  const post = m => queue(async () => {   // 동의를 끄거나 지우면 밀린 글씨도 비우므로, 거기 없으면 보내지 않는다
-    const it = w => w.who === m.who && w.no === m.no;
-    load(); if (me.ok !== TERMS || !me.wait?.some(it)) return null;
-    const r = await call('/ink', { method: 'POST', body: JSON.stringify(m) });
-    if (r?.no === 'gone') { load(); if (me.who === m.who) { me = {}; keep(); on = ''; open(ch, '지운 번호라 올리지 않았소. 다시 동의해 주시오.'); } }
-    if (r && (!r.no || r.no === 'bad')) { load(); me.wait = (me.wait || []).filter(w => !it(w)); keep(); }
-    return r;
-  });
-  async function send(m) {   // 못 보낸 글씨는 스무 개까지 두었다가, 다음에 이어지면 보낸다
-    me.wait = [...(me.wait || []), m].slice(-20); keep();
-    const r = await post(m); if (r && !r.no) (async () => { for (const w of me.wait || []) if (!(await post(w))) break; })();
-    return r;
-  }
-
   $('#clear').addEventListener('click', () => { ink = []; draw(); ready(); });
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
     if (score === null) { ink = []; draw(); ready(); return $('#callSay').textContent = '이건 글씨가 아니오! 다시 써 보시오.'; }
-    mode(); show(score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
-    const saving = on === 'save';
-    const r = saving ? await send({ who: me.who, no: me.no = (me.no || 0) + 1, ch, kind, score, size: Math.round(pad.clientWidth), terms: TERMS, ink: strokes })
-      : await call(`/rank?ch=${encodeURIComponent(ch)}&kind=${kind}`);
-    if (now === turn) { next = r?.next; show(score, r?.hi ? r : null, false, saving && !r?.no); }
+    const g = { ch, kind, ink: strokes }; c.mode(); c.show(g, score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
+    const saving = c.on === 'save', r = await c.enter(ch, kind, score, Math.round(pad.clientWidth), strokes);
+    if (now === turn) { next = r?.next; c.show(g, score, r?.hi ? r : null, false, saving && !r?.no); }
   });
 
-  const ro = c => ([0, 8, 15].includes((c.charCodeAt(0) - 0xac00) % 28) ? '로' : '으로');
-  /** 결과. r 은 등수판(없으면 점수만), saved 는 대회에 올라간 글씨인지 */
-  function show(score, r, wait, saved) {
-    main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true;
-    $('#score').textContent = score; $('#was').textContent = `「${ch}」`;
-    if (wait) { lastQuip = fresh(QUIPS.find(q => score < q[0])[1]); $('#quip').textContent = `「${lastQuip}」`; }
-    const mine = saved && r?.mine ? { hi: +r.mine.hi, lo: +r.mine.lo } : { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
-    const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
-    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${WITH[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
-    const head = wait ? '등수를 헤아리고 있소' : !(r && saved) && on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
-    $('#head').textContent = head;
-    $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
-    const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
-    $('#ranks').innerHTML = many ? `<div><dt>겨룬 사람</dt><dd>${who}</dd></div>${line(bad, '악필', mine.lo)}${line(good, '명필', mine.hi)}` : '';
-    $('#gap').textContent = many && top.gap ? `${top.gap}점만 ${low ? '더 깎이면' : '더 받으면'} ${name} ${top.up}등이오.` : '';
-    $('.seal')?.remove(); if (saved && many && top.rank === 1) $('.stage').insertAdjacentHTML('beforeend', `<span class="seal" aria-hidden="true">${name}<br>장원</span>`);
-    const brag = many ? `${name} ${nth(top)}` : `${score}점`, w = 1000;
-    // 카드는 자랑 단추를 누를 때 이 기기에서 그린다
-    const card = { title: '천하제일 글씨자랑', line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, query: `?ch=${encodeURIComponent(ch)}`, kicker: many && top.n > 100 ? `「${ch}」 ${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
-      value: saved && low ? head : brag, sub: many ? `${who} 중 ${brag}` : lastQuip, subGap: 130, url: 'monglebee.com/play/handwriting-contest/', date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }),
-      ink: { w, h: w, strokes: ink.map(s => Array.from({ length: s.length / 3 }, (_, i) => [s[i * 3] / w, s[i * 3 + 1] / w, 26])) } };
-    window.mgShare?.note($('#cardCanvas'), card, () => mgCard.draw($('#cardCanvas'), card));
-    const k = $('.mg-kakao-btn span'); if (k) k.textContent = '친구에게 자랑';
-  }
-  $('#again').addEventListener('click', () => open(ch, fresh(SAY.again)));
-  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), fresh(SAY.other)); next = null; });
+  $('#again').addEventListener('click', () => open(ch, c.fresh(SAY.again)));
+  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), c.fresh(SAY.other)); next = null; });
 
   new ResizeObserver(draw).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {

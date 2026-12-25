@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F6F6F3">
+<title>천하제일 펜글씨자랑 · 몽글비 놀이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=East+Sea+Dokdo&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=East+Sea+Dokdo&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<meta name="mg-crumbs" content="놀이터=/play/, 천하제일 펜글씨자랑">
+<link rel="stylesheet" href="/play/contest.css">
+<style>
+/* 펜글씨자랑만: 줄 공책 종이, 찍기 안내 틀. 나머지 옷은 /play/contest.css */
+.board{background:var(--hanji) linear-gradient(transparent calc(50% - .5px),var(--rule) 0 calc(50% + .5px),transparent 0) 0 0/100% 12.5%}
+.board::before{inset:0 auto 0 9%;border:0;border-left:2px solid var(--rule)}
+.board::after{display:none}
+#pad{cursor:default;touch-action:auto;pointer-events:none}
+.guide{position:absolute;inset:13% 13% 13% 17%;margin:0;display:grid;place-content:center;border:2px dashed var(--ink-soft);background:var(--hanji);color:var(--ink-soft);font-size:18px;line-height:1.6;text-align:center;word-break:keep-all}
+:is([data-step=turn],[data-step=done]) .guide{display:none}
+.row #again{flex:2;border-color:var(--accent);background:var(--accent);font-weight:700}
+@media(hover:hover){.row #again:hover{background:var(--accent-2)}}
+[data-two] .stage{flex-direction:column;align-items:stretch}
+[data-two] .board{flex:none;aspect-ratio:2/1}
+[data-two] .board::before{display:none}
+[data-two] .mark{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px}
+[data-two] .seal{top:auto;right:8px;bottom:0;width:72px;font-size:40px}
+@media(min-width:1024px){.call{flex-direction:column;align-items:flex-start;gap:8px}.call b{font-size:168px;white-space:nowrap}.call span{font-size:18px}}
+#result{outline:0!important}   /* 결과로 초점을 옮길 뿐 누르는 것이 아니라 테두리를 두르지 않는다 */
+.call span{text-wrap:balance}
+#dare{font-size:18px;line-height:1.5;font-weight:700}
+@media(max-width:599px){[data-step=write] .board:not(:has(.cover:not([hidden]))){aspect-ratio:4/3}}
+</style>
+<link rel="stylesheet" href="/play/toy-phone.css">
+<link rel="stylesheet" href="/play/toy-wide.css">
+<script src="/play/toy-lang.js"></script>
+<script src="/play/toys-data.js"></script>
+<script src="/mg-image.js"></script>
+<script src="/mg-kakao.js"></script>
+<script src="/play/toy-share.js"></script>
+<meta name="description" content="종이에 펜으로 쓴 글씨를 찍으면 사진이 선으로 바뀌며 점수와 등수가 나오는 무료 펜글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 옆 사람과 같은 글자로 겨뤄 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="천하제일 펜글씨자랑 · 몽글비 놀이터">
+<meta property="og:description" content="종이에 펜으로 쓴 글씨를 찍으면 사진이 선으로 바뀌며 점수와 등수가 나오는 무료 펜글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 옆 사람과 같은 글자로 겨뤄 보세요.">
+<meta property="og:url" content="https://monglebee.com/play/pen-contest/">
+<meta property="og:image" content="https://monglebee.com/img/og/play-pen-contest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monglebee.com/img/og/play-pen-contest.png">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/play/pen-contest/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/play/pen-contest/">
+<link rel="canonical" href="https://monglebee.com/play/pen-contest/">
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "천하제일 펜글씨자랑", "description": "종이에 펜으로 쓴 글씨를 찍으면 사진이 선으로 바뀌며 점수와 등수가 나오는 무료 펜글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 옆 사람과 같은 글자로 겨뤄 보세요.", "url": "https://monglebee.com/play/pen-contest/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+</head>
+<body class="toy-page toy-wide">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/play/pen-contest/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">천하제일 펜글씨자랑</li></ol></div></nav>
+<main id="main" class="shell" data-step="write">
+<div>
+<h1 class="title">천하제일 펜글씨자랑</h1>
+<p class="intro" id="intro">종이에 펜으로 쓰고 찍으시오. 내 펜글씨는 몇 등?</p>
+</div>
+<p class="call" id="call"><b id="ch"></b><span id="callSay" role="status"></span></p>
+<div class="stage">
+<div class="board" id="board">
+<canvas id="pad" role="img" aria-label="글씨가 놓일 판"></canvas>
+<p class="guide">글자를 가운데에 크게,<br>가장자리에 닿지 않게</p>
+<button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
+<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오.<br>사진은 기기&nbsp;밖으로 보내지&nbsp;않고, 선으로&nbsp;바뀐 글씨만&nbsp;보내오.</span></button>
+</div>
+<p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b><span id="unit">점</span></span></p>
+<p class="notes" id="notes"><button class="link" id="more" type="button">자세히</button><a class="link" id="young" href="/play/coin/">만 14세 미만은 이쪽이오</a></p>
+<div class="row" id="tools"><button id="album" type="button">앨범에서 고르기</button><button id="shoot" type="button">사진 찍기</button></div>
+<input id="shootIn" type="file" accept="image/*" capture="environment" hidden><input id="albumIn" type="file" accept="image/*" hidden>
+</div>
+<section id="result" tabindex="-1" aria-label="결과" hidden>
+<div id="news" aria-live="polite"><h2 id="rank"></h2><p id="head"></p><p id="quip"></p></div>
+<dl id="ranks"></dl><p id="gap"></p>
+<p id="dare"></p>
+<div class="row"><button id="again" type="button"></button><button id="other" type="button">다른 글자</button><button id="share" type="button">친구에게 자랑</button></div>
+<a class="train" href="/hankan/">글자를 써 모으면 내 손글씨 폰트: 한칸 문방구</a>
+<a class="train" href="/play/handwriting-contest/">손가락으로도 겨루기: 천하제일 글씨자랑</a>
+<section id="mgOthers" aria-label="다른 장난감"></section>
+</section>
+<details class="about fold"><summary>내 글씨와 동의</summary>
+<p id="state" role="status"></p>
+<p>만 14세 이상만 참가하오. 모은 글씨로 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 만 14세 이상이면 동의하지 않아도 저장 없이 놀 수 있소.</p>
+<button class="link" id="look" type="button"></button><span id="lookFor">만 14세 이상이 동의 없이 놀 때</span>
+<p>사진은 이 기기 안에서 선으로 바꾸고 어디로도 보내지 않소. 모으는 것은 글자, 사진에서 딴 선의 자리, 사진으로 냈다는 표시, 점수, 같은 사람 글씨를 묶는 뜻 없는 번호, 몇 번째 글씨인지, 판 크기, 받은 날짜, 동의 글의 판 번호라오. 이름과 연락처는 묻지 않소. 글씨로 보이지 않는 사진(딴짓 부문)은 선도 점수도 올리지 않소.</p>
+<p>「내 글씨 지우기」를 누르면 대회와 저장소에서 빠지오. 천하제일 글씨자랑에 올린 글씨도 같은 번호라 함께 지워지오. 다만 되돌리기용 사본에는 30일까지 남고, 이미 AI가 배운 것은 되돌릴 수 없소. 브라우저 기록을 지우면 번호도 사라져, 그 뒤로는 「내 글씨 지우기」를 쓸 수 없소.</p>
+<p>글씨는 해외 회사 클라우드플레어(Cloudflare)의 서버에 「내 글씨 지우기」를 누를 때까지 보관하오. 물을 것이 있으면 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a>으로 보내시오. 번호를 잃으면 어느 글씨인지 가려내지 못할 수 있소.</p>
+<p>카톡으로 자랑할 때는 사진에서 딴 선이 든 카드 그림이 카카오로 올라가오. 사진은 이때도 올라가지 않소.</p>
+<a class="link" href="/play/pen-contest/privacy.html">개인정보 처리방침 보기</a><br>
+<button class="link" id="off" type="button">동의 끄기</button><button class="link" id="erase" type="button">내 글씨 지우기</button></details>
+<canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" hidden></canvas>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+<script src="/play/toy-card.js"></script>
+<script src="/play/contest.js"></script>
+<script src="/play/pen-contest/photo.js"></script>
+<script>
+// 천하제일 펜글씨자랑: 종이에 쓴 글씨를 찍으면 이 기기에서 선으로 바꿔(photo.js) 글씨자랑과 같은 채점에 넣는다. 사진은 어디로도 보내지 않는다.
+// 띄운 글자와 닮지 않은 사진(컵, 고양이, 빈 종이)은 「딴짓 부문」으로 받아 주고 올리지 않는다. 채점, 서버, 동의, 결과는 /play/contest.js
+(() => {
+  'use strict';
+  const TURNING = ['종이를 살살 걷어 내고 있소', '글씨만 골라 먹을 입히는 중이오', '획을 하나씩 따라 긋고 있소', '심사단이 돋보기를 닦고 있소', '붓끝으로 글씨를 옮겨 적는 중이오', '종이는 두고 글씨만 모셔 오고 있소'];
+  const TITLES = ['딴짓 부문 장원', '딴짓 부문 대상', '딴짓 부문 특별상', '딴짓 부문 인기상', '딴짓 부문 신인상'];
+  const JOKES = ['이것은 글씨가 아니라 풍경이오', '심사단이 한참 들여다보다 웃고 말았소', '붓은 어디 두고 오셨소?', '획은 있는데 글자가 없소', '글자가 숨바꼭질을 하는 모양이오', '새로운 문자를 발명하셨구려',
+    '종이도 펜도 어리둥절하오', '멋진 작품이오. 다만 대회가 다르오', '심사 기준에 없는 것이 들어왔소', '글씨 대회에 이런 것을 내다니, 배짱은 장원감이오', '선은 잘 따졌소. 뜻은 못 찾았소', '이 갈래는 아직 이름이 없소'];
+  const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main'), css = getComputedStyle(main), INK = css.getPropertyValue('--ink'), SOFT = css.getPropertyValue('--ink-soft');
+  const c = mgContest({ title: '천하제일 펜글씨자랑', slug: 'pen-contest', ok: 'pen', with: { photo: '종이에' }, focus: document.querySelector('#shoot'), look: '저장하지 않으니 마음껏 찍어 보시오.',
+    open: word => open(ch, word), agreed: () => $('#shootIn').click() }), { $, any } = c;   // agreed: 동의를 누른 그 손길로 바로 사진 찍기를 연다
+  const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
+    start: ['종이에 펜으로 이 글자를 쓰고 찍으시오.', '펜을 드시오. 이 글자를 종이에 쓰고 찍으시오!', '종이 한 장 꺼내시오. 오늘은 이 글자요.'],
+    again: ['같은 글자로 한 번 더 찍으시오.', '한 번 더! 같은 글자를 쓰고 찍으시오.', '아까 그 글자요. 다시 찍어 보시오.'],
+    other: ['이번에는 이 글자를 쓰고 찍으시오.', '새 글자 대령이오. 쓰고 찍으시오!', '이 글자는 어떻소? 종이에 쓰고 찍으시오.']
+  };
+  let letters, ch, next, turn = 0, cur = null, prev = null;   // cur 이번 글씨 { ink, width, score, joke }, prev 같은 글자의 앞 글씨
+  const wa = w => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '과' : '와'), clamp = v => Math.max(0, Math.min(1, v));
+
+  function clear() {
+    const k = window.devicePixelRatio || 1, w = Math.round(pad.clientWidth * k), h = Math.round(pad.clientHeight * k); if (pad.width !== w || pad.height !== h) { pad.width = w; pad.height = h; }
+    ctx.setTransform(w / 1000, 0, 0, w / 1000, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, 1000, 1000);
+  }
+  /** 판(0~1000)에 획을 긋는다. at 은 점의 자리를 옮기는 함수, part 는 그을 길이(애니메이션) */
+  function strokes(ink, width, color, at = (x, y) => [x, y], part = Infinity) {
+    ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = color;
+    for (const s of ink) {
+      ctx.beginPath(); ctx.moveTo(...at(s[0], s[1]));
+      for (let i = 3; i < s.length && part > 0; i += 3) { const d = Math.hypot(s[i] - s[i - 3], s[i + 1] - s[i - 2]) || 1, k = Math.min(1, part / d); ctx.lineTo(...at(s[i - 3] + (s[i] - s[i - 3]) * k, s[i - 2] + (s[i + 1] - s[i - 2]) * k)); part -= d; }
+      ctx.stroke();
+    }
+  }
+  /** 결과 판: 이번 글씨. 같은 글자의 앞 글씨가 있으면 나란히 놓는다 */
+  function paint() {
+    if (main.dataset.step === 'turn') return;
+    const two = !!(cur && prev && !cur.joke); main.toggleAttribute('data-two', two);   // 두 글씨를 견줄 때는 판이 가로로 길어진다(1000×500)
+    clear(); if (!cur) return pad.setAttribute('aria-label', '글씨가 놓일 판');
+    if (!two) { strokes(cur.ink, cur.width, INK); return pad.setAttribute('aria-label', cur.joke ? '사진에서 딴 선' : `사진에서 딴 「${ch}」 글씨`); }
+    ctx.font = '36px "Gowun Dodum", sans-serif'; ctx.textAlign = 'center';
+    for (const [g, x, color, name] of [[prev, 0, SOFT, '앞 글씨'], [cur, 500, INK, '이번 글씨']]) { strokes(g.ink, g.width * .4, color, (u, v) => [x + 50 + u * .4, v * .4]); ctx.fillStyle = color; ctx.fillText(`${name} ${g.score}점`, x + 250, 452); }   // 점수는 공책 줄 사이 칸에 놓는다(줄은 406과 469)
+    pad.setAttribute('aria-label', `앞 글씨 ${prev.score}점과 이번 글씨 ${cur.score}점`);
+  }
+  /** 사진이 사라지며 글씨가 한 획씩 그어지고, 끝에 판 가운데로 옮겨 앉는다. 움직임 줄이기를 켰으면 바로 끝 모습 */
+  function turnInto(img, r, now) {
+    const k = 1000 / Math.max(r.w, r.h), ox = (1000 - r.w * k) / 2, oy = (1000 - r.h * k) / 2, z = 800 / (Math.max(r.box[2] - r.box[0], r.box[3] - r.box[1]) || 1);
+    const total = r.ink.reduce((n, s) => { for (let i = 3; i < s.length; i += 3) n += Math.hypot(s[i] - s[i - 3], s[i + 1] - s[i - 2]); return n; }, 0);
+    const t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return new Promise(done => (function frame() {
+      if (now !== turn) return done();
+      const p = still ? 1 : clamp((performance.now() - t0) / 2200), e = clamp((p - .75) / .25), mix = (a, b) => a + (b - a) * e * e * (3 - 2 * e);
+      clear(); ctx.globalAlpha = clamp(1.2 - p * 1.6); ctx.drawImage(img, ox, oy, r.w * k, r.h * k); ctx.globalAlpha = 1;
+      strokes(r.ink, mix(Math.max(6, r.width / z * k), Math.max(14, r.width)), INK, (x, y) => [mix(ox + ((x - 500) / z + (r.box[0] + r.box[2]) / 2) * k, x), mix(oy + ((y - 500) / z + (r.box[1] + r.box[3]) / 2) * k, y)], total * clamp((p - .1) / .6));
+      p < 1 ? requestAnimationFrame(frame) : done();
+    })());
+  }
+
+  function open(to, word) {
+    if (to !== ch) prev = null; ch = to; cur = null; turn++; main.dataset.step = 'write';
+    $('#ch').textContent = to; $('#callSay').textContent = word;
+    $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
+    c.mode(); paint(); scrollTo({ top: 0 });
+  }
+  /** 결과 화면을 켠다(딴짓 결과에서도 쓴다) */
+  function done() { main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true; paint(); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
+  /** 진짜 글씨의 결과 뒤: 못 쓴 글씨면 명필을, 잘 쓴 글씨면 악필을 찾아 오게 한다 */
+  function after(low) {
+    $('#unit').textContent = '점'; $('#dare').textContent = `${low ? '주변의 명필' : '이번엔 주변의 악필'}을 찾으시오. 한 글자 받고, 올려도 되는지 먼저 물어보시오.`;
+    $('#again').textContent = low ? '명필 글씨 찍기' : '악필 글씨 찍기';
+  }
+  /** 글씨가 아닌 사진: 선은 보여 주고, 등수에 넣지 않고, 올리지 않는다. like 는 닮은 정도(%) */
+  function joke(like) {
+    const title = c.fresh(TITLES), quip = c.fresh(JOKES), head = `「${ch}」${wa(ch)} 닮은 정도 ${like}%`;
+    cur.joke = true; done();
+    $('#rank').textContent = title; $('#head').textContent = head; $('#quip').textContent = `「${quip}」`; $('#ranks').innerHTML = $('#gap').textContent = ''; $('.seal')?.remove();
+    $('#was').textContent = '닮은 정도'; $('#score').textContent = like; $('#unit').textContent = '%';
+    $('#dare').textContent = '진짜 글씨였소? 가운데에 크게 다시 찍어 주시오.'; $('#again').textContent = '이번엔 진짜로 써 보시오';
+    c.card({ ch, ink: cur.ink, bold: cur.width }, { line: `'${ch}' 대신 딴것을 찍어 ${title}. 덤벼라`, kicker: head, value: title, sub: quip });
+  }
+  async function take(e) {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;   // 고르다 그만두면 그대로 둔다
+    const now = ++turn, img = new Image(); img.src = URL.createObjectURL(file);
+    try { await img.decode(); if (!img.naturalWidth || !img.naturalHeight) throw 0; } catch { URL.revokeObjectURL(img.src); return $('#callSay').textContent = '이 사진은 열지 못했소. 다른 사진으로 해 보시오.'; }
+    main.dataset.step = 'turn'; $('#tools').hidden = true; $('#callSay').textContent = `${c.fresh(TURNING)}.`;
+    await new Promise(ok => setTimeout(ok, 30));   // 말이 먼저 보이게 한 박자 쉰다
+    let r; try { r = inkOf(img); } catch { r = { ink: [], width: 0, w: 2, h: 2, box: [0, 0, 2, 2] }; }   // 선을 따다 넘어져도 화면이 멈추지 않게, 빈 선으로 딴짓 부문에 보낸다
+    await turnInto(img, r, now); URL.revokeObjectURL(img.src); if (now !== turn) return;
+    const { score, rank } = await alike(r.ink, ch, c.judge, c.shape); if (now !== turn) return;
+    cur = { ink: r.ink, width: Math.max(14, Math.min(36, r.width)), score };
+    if (score === null || rank > 8) return joke(score === null ? 0 : Math.round(score * (25 - rank) / 24));   // 8등: _docs/펜글씨/보고.md 의 시험으로 정한 값
+    const g = { ch, kind: 'photo', ink: cur.ink, bold: cur.width }; c.mode(); done(); after(c.show(g, score, null, true));
+    const saving = c.on === 'save', b = await c.enter(ch, 'photo', score, 480, cur.ink);
+    if (now === turn) { next = b?.next; after(c.show(g, score, b?.hi ? b : null, false, saving && !b?.no)); }
+  }
+
+  for (const id of ['shoot', 'album']) { $(`#${id}`).addEventListener('click', () => $(`#${id}In`).click()); $(`#${id}In`).addEventListener('change', take); }
+  $('#again').addEventListener('click', () => { const keep = cur && !cur.joke ? cur : prev; open(ch, c.fresh(SAY.again)); prev = keep; $('#shootIn').click(); });
+  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.4 ? letters.pairs.split(' ') : letters.easy)].filter(x => x !== ch)), c.fresh(SAY.other)); next = null; });
+
+  new ResizeObserver(paint).observe(pad);
+  fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
+    letters = { pairs: '나라 우리 하루', ...l }; const dare = new URLSearchParams(location.search).get('ch') || '', all = letters.pairs.split(' ');   // 도전장: ?ch=나라
+    if (all.includes(dare) || (dare.length === 1 && (l.easy + l.hard).includes(dare))) open(dare, '벗이 이 글자로 도전장을 보냈소. 종이에 쓰고 찍으시오!');
+    else open(any([...all, ...any([...l.easy]), ...any([...l.easy])]), any(SAY.start));
+  });
+})();
+</script>
+</body>
+</html>
