@@ -586,7 +586,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .toy-page .tiny a, .toy-page .wrap > footer a { color: var(--paper); }
 .toy-page .wrap > footer { color: var(--tin); }
 .toy-page .panel { background: var(--night-3); color: var(--paper); border-color: var(--night-2); }
-.toy-page .card, .toy-page .response { background: var(--night-2); color: var(--paper); border: 0; border-radius: var(--radius-lg); } /* 결과판: 테두리 없이 회색 바탕 하나(칸 안의 칸 금지) */
+.toy-page .response { background: var(--night-2); color: var(--paper); border: 0; border-radius: var(--radius-lg); }
 .toy-page .card::after { display: none; }
 .toy-page .wrap button, .toy-page .share, .toy-page .press, .toy-page .toss { font-family: var(--font-display); border: 2px solid var(--night-2); border-radius: var(--radius); }
 .toy-page .wrap .secondary { background: var(--tin); }
@@ -829,8 +829,11 @@ body.toy-page :is(.others, .mgs-others) .toy { background: none; border: 0; bord
 .contact .btn.paper:hover { background: none; color: var(--ink-soft); }
 .contact .btn-row { column-gap: var(--s5); align-items: center; }
 @media (max-width: 599px) { .contact .btn-row { flex-direction: row; } .contact .btn-rows .btn.paper { width: auto; } }
-/* 장난감·테스트 쪽: 바깥 흰 판(칸 안의 칸)을 없애 결과 칸 하나만 남긴다 */
-.toy-page main { background: none; border: 0; border-radius: 0; }
+/* 장난감·테스트 쪽: 바깥 흰 판(칸 안의 칸)을 없애 결과 칸 하나만 남긴다. 작은 꼬리표도 제목 글꼴로(도트 글꼴은 로고에만) */
+.toy-page main { background: none; border: 0; border-radius: 0; --font-pixel: var(--font-head); }
+/* 단추와 안내 칸은 주 단추와 같은 모서리(둥근 동전 단추처럼 쪽이 따로 정한 것과 글씨자랑 두 쪽은 그대로), 결과판은 결과 카드 그림과 한 벌인 흰 칸·먹선 */
+:where(html:not(:has(link[href="/play/contest.css"])) .toy-page main) :is(button, .fun) { border-radius: var(--radius); }
+body.toy-page main :is(.result:has(> .kick), .card, .linkbox) { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); }
 /* 장난감 쪽 공통 글자: 단계 밖 값을 단계로 */
 body.toy-page main .intro { font-size: var(--text-md); }
 /* 쇼츠 줄: 양 끝으로 흩어지지 않게 왼쪽부터 한 줄 */

@@ -56,7 +56,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 #stamp[hidden]{display:none}
 .rest{background:none;border:0;color:var(--ink);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:12px 0 0;text-align:left}
 .paper :focus-visible{outline-color:var(--ink)}
-.result{margin-top:12px;border:2px solid var(--night-3);background:var(--night-3);padding:16px 16px;box-shadow:4px 4px 0 var(--sky)}
+.result{margin-top:12px}
+.result .card{padding:16px}
 .result[hidden]{display:none}
 .result .kick{color:var(--ink);font:14px var(--font-pixel);margin:0 0 8px}
 .result .line{font:700 clamp(21px,6vw,26px)/1.4 var(--font-display);color:var(--ink);margin:0 0 8px}
@@ -138,7 +139,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <div class="stamp" id="stamp" hidden data-ko="동의함" data-en="AGREED">AGREED</div>
 <button class="rest" id="rest" type="button" data-ko="봐주기: 단추를 지금 멈추기" data-en="Be kind: stop the button now">Be kind: stop the button now</button>
 </section>
-<section class="result" id="result" hidden aria-live="polite"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p>
+<section class="result" id="result" hidden aria-live="polite"><div class="card"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p></div>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 하기" data-en="Again">Again</button><button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button></div></section>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
 <canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>

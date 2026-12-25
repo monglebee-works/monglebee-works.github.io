@@ -25,7 +25,7 @@
 .test-page .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .test-page .chip { min-height: 44px; padding: 8px 16px; font: 14px/1.3 var(--font-body); background: var(--night-3); color: var(--paper); border: 2px solid var(--night-2); cursor: pointer; text-align: left; }
 .test-page .chip[aria-pressed="true"] { background: var(--honey); color:var(--ink); border-color: var(--honey); font-weight: 600; }
-.test-page .result { margin-top: 16px; border: 2px solid var(--night-3); background: var(--night-3); padding: 16px 16px; box-shadow: 4px 4px 0 var(--sky); overflow-wrap: anywhere; }
+.test-page .result { margin-top: 16px; padding: 16px 16px; overflow-wrap: anywhere; }
 .test-page .result[hidden], .test-page .sharebox[hidden], .test-page .cardprev[hidden] { display: none; }
 .test-page .result .kick { color:var(--ink); font: 14px var(--font-pixel); margin: 0 0 8px; }
 .test-page .result .big { font: 700 28px/1.3 var(--font-display); color:var(--ink); margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -64,7 +64,7 @@
 .test-page .resultpage .resultpic { display: block; width: 100%; height: auto; border: 2px solid var(--night-3); box-shadow: 4px 4px 0 var(--honey); margin: 16px 0; }
 .test-page .more { margin: 0 0 16px; padding-left: 24px; font-size: 16px; line-height: 1.7; color: var(--paper); }
 .test-page .as-link { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 16px; margin-bottom: 32px; }
-.test-page :is(.btn-main, .btn-share, .btn-sub) { border-radius: var(--radius); }
+.test-page :is(.btn-main, .btn-share, .btn-sub, .bub, .greetbox, .pairnote, .talk, .cmp li, .sample, .cipher, .backout, .qbar, .cardprev, .resultpic) { border-radius: var(--radius); }
 .test-page .resultpage { margin-bottom: 24px; }
 @media (min-width: 1024px) { .test-page .resultpage { width: min(100%, var(--container)); } .test-page .resultpage > * { max-width: 720px; } }  /* 가운데 760 칸 대신 본문 선에 붙인 읽기 칸(6차) */
 .test-page .bub { margin: 0 0 16px; padding: 16px 16px; background: var(--night-2); border: 2px solid var(--night-3); }
@@ -82,7 +82,7 @@
 .test-page .result .hk { margin: 16px 0 0; padding-top: 16px; border-top: 1px dashed var(--tin); font-size: 14px; line-height: 1.5; }
 .test-page .result .hk a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* 커플 첫 여행 맞춰보기: 첫 사람 링크 받기 상자, 둘째 사람 안내 줄, 「먼저 말해 둘 것」, 문항별 같음·다름 */
-.test-page .linkbox { margin-top: 16px; border: 2px solid var(--night-3); background: var(--night-3); padding: 16px; box-shadow: 4px 4px 0 var(--pink); }
+.test-page .linkbox { margin-top: 16px; padding: 16px; }
 .test-page .linkbox[hidden], .test-page .pairnote[hidden] { display: none; }
 .test-page .linkbox .kick { color: var(--ink); font: 14px var(--font-pixel); margin: 0 0 8px; }
 .test-page .linkbox h2 { font: 700 24px/1.35 var(--font-display); color: var(--ink); margin: 0 0 8px; }

@@ -82,7 +82,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 .hint{font-size:14px;line-height:1.55;color:var(--tin);margin:12px 0 0;text-align:center}
 .endmark{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font:14px var(--font-pixel);color:var(--ink)}
-.result{margin-top:16px;border:2px solid var(--night-3);background:var(--night-3);padding:16px 16px;box-shadow:4px 4px 0 var(--sky)}
+.result{margin-top:16px}
+.result .card{padding:16px}
 .result:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .result .kick{color:var(--ink);font:14px var(--font-pixel);margin:0 0 8px}
 .result .line{font:700 clamp(26px,8vw,34px)/1.25 var(--font-display);color:var(--ink);margin:0}
@@ -201,7 +202,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="col-b">
 <p class="sr" id="status" role="status" aria-live="polite"></p>
-<section class="result" id="result" tabindex="-1" aria-labelledby="kick"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">MY DIG RECORD</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p>
+<section class="result" id="result" tabindex="-1" aria-labelledby="kick"><div class="card"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">MY DIG RECORD</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p></div>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 내려가기" data-en="Dig again">Dig again</button><button class="btn-share" id="share" type="button" data-ko="카드 저장·공유" data-en="Save or share card">Save or share card</button></div><p class="saved" id="saved"></p></section>
 <section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="발견 물건 도감" data-en="Things Found">Things Found</b><span id="dexCount"></span></h2><ol id="dex"></ol></section>
 <figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1080" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">Card preview · saving gives you this exact picture</figcaption></figure>
