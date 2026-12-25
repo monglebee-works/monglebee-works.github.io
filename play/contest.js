@@ -1,0 +1,124 @@
+// 천하제일 글씨자랑과 펜글씨자랑이 함께 쓰는 것: 채점, 서버 부르기, 동의와 「내 글씨와 동의」 칸, 등수와 결과, 자랑 카드.
+// 등수는 서버가 준 「점수마다 몇 명」으로 여기서 센다. 서버가 멈춰도 점수만으로 놀 수 있고, 못 보낸 글씨는 이 기기에 두었다가 다음에 보낸다.
+// 쓰는 법: const c = mgContest({ title, slug, ok, with, focus, open, ready, agreed, look })
+//   ok: 동의를 적어 두는 이름(장난감마다 따로) · with: { 종류: '손가락으로' … } · focus: 동의 없이 해 보기를 켰을 때 초점이 갈 곳
+//   open(말): 지금 글자로 다시 연다 · ready(): 동의 덮개가 올라간 뒤 · agreed(): 동의를 누른 바로 그때(사진 고르기 열기) · look: 저장 없이 해 보기를 켰을 때의 말
+window.mgContest = o => {
+  'use strict';
+  const API = 'https://handwriting-contest.monglebeekorea.workers.dev', TERMS = 1, KEY = 'mg-contest';   // TERMS: 동의 글을 고치면 하나 올린다(서버 wrangler.jsonc 도 같이)
+  const QUIPS = [   // [이 점수 미만, 한마디들]
+    [25, ['이건 암호문이 틀림없소', '붓이 울고 있소', '본인은 읽을 수 있소?', '강호의 해독가들이 모두 달아났소', '글자가 술을 마신 듯하오', '종이가 사과를 요구하고 있소', '세종대왕께서 돋보기를 찾으시오', '이 글씨로 비밀 편지를 쓰면 영영 안전하오', '글자가 집을 나갔소']],
+    [45, ['글자가 길을 묻고 있소', '손이 먼저 달려가고 마음이 뒤따랐구려', '획들이 서로 모르는 사이 같소', '글자가 낮잠 자다 깬 모양이오', '글자가 요가를 하고 있소', '반쯤은 글씨, 반쯤은 춤이오', '자음과 모음이 다툰 모양이오', '달리는 말 위에서 쓰셨구려', '적이 보면 겁먹을 글씨요']],
+    [65, ['읽히긴 읽히오. 그것이 어디요', '사흘만 더 수련하면 하산하겠소', '붓이 이제야 몸을 풀었소', '급한 쪽지로는 훌륭하오', '글자가 살짝 졸고 있소', '정감이 넘치오. 넘쳐서 흘렀소', '개성이 문을 박차고 들어왔소', '냉장고에 붙이기 딱 좋은 글씨요', '아슬아슬하게 글씨가 되었소']],
+    [82, ['오, 제법이시오', '붓이 고개를 끄덕였소', '어디 가서 글씨 좀 쓴다 하시오', '스승님이 헛기침을 하셨소. 칭찬이오', '방명록에서 눈에 띌 글씨요', '획에 뼈대가 있소', '장터에 간판을 거시오', '글자가 허리를 곧게 폈소', '참 고와용. 아니, 곱소']],
+    [101, ['이 글씨, 가문의 보물로 남기시오', '붓이 절을 올리오', '구경꾼들이 숨을 멈췄소', '혹시 인쇄소에서 나오셨소?', '종이가 영광이라 하오', '하산하시오. 더 가르칠 것이 없소', '훈민정음이 미소를 지었소', '글자에서 빛이 나오. 눈부시오', '예쁘게도 썼어용. 강호가 술렁이오']]
+  ];
+
+
+  /** 크기와 자리를 맞춘다: 긴 쪽을 1로, 가운데를 0으로 */
+  function fit(p) {
+    const xs = p.map(q => q[0]), ys = p.map(q => q[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), s = Math.max(b - a, d - c) || 1;
+    return p.map(q => [(q[0] - (a + b) / 2) / s, (q[1] - (c + d) / 2) / s]);
+  }
+  /** 획을 촘촘한 점으로 */
+  const dots = ink => ink.flatMap(s => { const out = [[s[0], s[1]]]; for (let i = 3; i < s.length; i += 3) { const [x, y] = out[out.length - 1], n = Math.ceil(Math.hypot(s[i] - x, s[i + 1] - y) / 12); for (let k = 1; k <= n; k++) out.push([x + (s[i] - x) * k / n, y + (s[i + 1] - y) * k / n]); } return out; });
+  /** 점수 0~100. 글씨가 아니면(점 하나, 마구 칠함) null. glyph 는 글꼴로 그린 글자의 점들 */
+  function judge(ink, glyph) {
+    const p = dots(ink), xs = p.map(q => q[0]), ys = p.map(q => q[1]), size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const a = fit(p), b = fit(glyph), len = p.length * 12 / size, want = glyph.length / 78 / 5, near0 = 0.13 / want;   // want 글자의 획 길이. 획이 많은 글자일수록 가까이 써야 맞은 것으로 친다
+    if (size < 120 || len > 6 + want * 3) return null;
+    const near = (from, to, slack) => from.reduce((n, [x, y]) => { let m = 9; for (const [u, v] of to) m = Math.min(m, (x - u) ** 2 + (y - v) ** 2); return n + Math.exp(-((Math.max(0, Math.sqrt(m) - slack) / near0) ** 2)); }, 0) / from.length;
+    return Math.round(100 * (near(a, b, 0.01) * near(b, a, 0.04)) ** 0.9);   // 0.9: 점수가 가운데로 고루 퍼지게
+  }
+  /** 등수판 [[점수, 사람 수], …] 에서 몇 등인지. best 1 은 높을수록, -1 은 낮을수록 앞 */
+  function place(list, score, best, out) {   // out: 내 글씨가 등수판에 없으면 나를 한 명 더한다
+    const sum = l => l.reduce((n, x) => n + x[1], 0), ahead = list.filter(x => (x[0] - score) * best > 0).sort((a, b) => (a[0] - b[0]) * best);
+    const rank = 1 + sum(ahead);
+    return { n: sum(list) + !!out, rank, tie: sum(list.filter(x => x[0] === score)) + !!out > 1, gap: ahead[0] && Math.abs(ahead[0][0] - score), up: ahead[0] && rank - ahead[0][1] };
+  }
+
+
+  const $ = s => document.querySelector(s), main = $('#main'), any = a => a[Math.floor(Math.random() * a.length)];
+  const me = {}; try { Object.assign(me, JSON.parse(localStorage.getItem(KEY))); } catch {}   // 두 장난감이 번호(who)와 못 보낸 글씨를 함께 쓴다
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
+  const c = { on: me[o.ok] === TERMS ? 'save' : '', me, $, any, judge, shape, mode, show, card };
+  let lastQuip;
+
+  /** 글자를 화면 글꼴로 그려 까만 점들을 얻는다 */
+  async function shape(c) {
+    await Promise.race([document.fonts.load('80px "Gowun Dodum"', c).catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]);
+    const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); g.canvas.width = g.canvas.height = 120;
+    g.font = '80px "Gowun Dodum", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c, 60, 60);
+    const d = g.getImageData(0, 0, 120, 120).data, out = []; for (let i = 3, k = 0; i < d.length; i += 4, k++) if (d[i] > 127) out.push([k % 120, Math.floor(k / 120)]);
+    return out;
+  }
+  function mode() {
+    const on = c.on;
+    $('#cover').hidden = !!on; $('#cover').classList.remove('on'); $('#tools').hidden = !on; $('#notes').hidden = !!on;
+    $('#look').hidden = on === 'save'; $('#lookFor').hidden = !!on; $('#look').textContent = on ? '정식으로 참가하기' : '저장하지 않고 해 보기';
+    $('#state').textContent = on === 'save' ? '지금은 동의한 상태요. 쓴 글씨가 대회에 올라가오.' : '지금은 글씨와 점수를 보내지 않소.';
+    $('#off').hidden = me[o.ok] !== TERMS; $('#erase').hidden = !me.who;
+  }
+  $('#cover').addEventListener('click', () => {
+    if (c.on) return; c.on = 'save'; me[o.ok] = TERMS;
+    me.who ||= [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+    keep(); $('#cover').classList.add('on'); o.agreed?.(); setTimeout(() => { mode(); o.ready?.(); }, 520);   // 체크가 켜지고 덮개가 올라간 뒤 치운다
+  });
+  $('#look').addEventListener('click', () => { c.on = c.on ? '' : 'look'; $('.about').open = false; o.open(c.on ? o.look || '저장하지 않으니 마음껏 써 보시오.' : '이 글자로 정식으로 겨루시오.'); (c.on ? o.focus : $('#cover')).focus({ preventScroll: true }); });
+  $('#more').addEventListener('click', () => { $('.about').open = true; $('.about').scrollIntoView({ block: 'nearest' }); $('.about summary').focus({ preventScroll: true }); });
+  $('#young').addEventListener('click', e => { e.currentTarget.href = `/play/${any(['coin', 'earth-scroll', 'backward-clock', 'thumb', 'silly-award', 'handwriting-fortune', 'praise', 'useless', 'words'])}/`; });   // 글자를 서버로 보내지 않고 어른용이 아닌 장난감만
+  $('#off').addEventListener('click', () => { me[o.ok] = 0; me.wait = []; keep(); c.on = ''; o.open('동의를 껐소. 이제 글씨를 보내지 않소.'); });
+  $('#erase').addEventListener('click', async () => {
+    const b = $('#erase'); b.disabled = true; $('#state').textContent = '글씨를 지우고 있소.';
+    const r = await call('/erase', { method: 'POST', body: me.who }); b.disabled = false;
+    if (r?.done === undefined) { $('#state').textContent = '지우지 못했소. 잠시 뒤 다시 눌러 보시오.'; return; }
+    for (const k in me) delete me[k]; keep(); c.on = ''; o.open(`글씨 ${r.done}개를 지우고 동의도 껐소.`);
+  });
+
+  /** 서버를 부른다. 이어지지 않으면 null */
+  async function call(path, o) { try { return await (await fetch(API + path, { ...o, signal: AbortSignal.timeout?.(6000) })).json(); } catch { return null; } }
+  async function post(m) {
+    const r = await call('/ink', { method: 'POST', body: JSON.stringify(m) });
+    if (r && (!r.no || r.no === 'bad')) { me.wait = (me.wait || []).filter(w => w.no !== m.no); keep(); }
+    return r;
+  }
+  async function send(m) {   // 못 보낸 글씨는 스무 개까지 두었다가, 다음에 이어지면 보낸다
+    me.wait = [...(me.wait || []), m].slice(-20); keep();
+    const r = await post(m); if (r && !r.no) (async () => { for (const w of me.wait || []) if (!(await post(w))) break; })();
+    return r;
+  }
+
+  /** 글씨를 올리거나(동의했을 때) 등수판만 읽는다. 답은 등수판, 이어지지 않으면 null */
+  c.enter = (ch, kind, score, size, ink) => c.on === 'save' ? send({ who: me.who, no: me.no = (me.no || 0) + 1, ch, kind, score, size, terms: TERMS, ink })
+    : call(`/rank?ch=${encodeURIComponent(ch)}&kind=${kind}`);
+
+  const ro = c => ([0, 8, 15].includes((c.charCodeAt(c.length - 1) - 0xac00) % 28) ? '로' : '으로');
+  /** 결과. g 는 { ch 글자, kind 무엇으로, ink 획, bold 카드에 그릴 선 굵기 }, r 은 등수판(없으면 점수만), saved 는 대회에 올라간 글씨인지. 악필 쪽인지(low)를 돌려준다 */
+  function show(g, score, r, wait, saved) {
+    const { ch, kind } = g, on = c.on;
+    main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true;
+    $('#score').textContent = score; $('#was').textContent = `「${ch}」`;
+    if (wait) { lastQuip = any(QUIPS.find(q => score < q[0])[1].filter(q => q !== lastQuip)); $('#quip').textContent = `「${lastQuip}」`; }
+    const mine = saved && r?.mine || { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
+    const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
+    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${o.with[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
+    $('#head').textContent = wait ? '등수를 헤아리고 있소' : !r ? (on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : '이번에는 점수만 알려 드리오') : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : low ? '내 악필로 AI 참교육시킴' : top.rank <= Math.max(1, top.n / 10) ? '강호에 명필이 나타났소' : '강호에 이름을 올렸소';
+    $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
+    const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
+    $('#ranks').innerHTML = many ? `<div><dt>겨룬 사람</dt><dd>${who}</dd></div>${line(bad, '악필', mine.lo)}${line(good, '명필', mine.hi)}` : '';
+    $('#gap').textContent = many && top.gap ? `${top.gap}점만 ${low ? '더 깎이면' : '더 받으면'} ${name} ${top.up}등이오.` : '';
+    $('.seal')?.remove(); if (saved && many && top.rank === 1) $('.stage').insertAdjacentHTML('beforeend', `<span class="seal" aria-hidden="true">${name}<br>장원</span>`);
+    const brag = many ? `${name} ${nth(top)}` : `${score}점`;
+    card(g, { line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, kicker: many && top.n > 100 ? `「${ch}」 ${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
+      value: saved && low ? '내 악필로 AI 참교육시킴' : brag, sub: many ? `${who} 중 ${brag}` : lastQuip });
+    return r ? low : score < 50;
+  }
+  /** 자랑 카드. 자랑 단추를 누를 때 이 기기에서 그린다. 같은 글자로 도전하는 주소가 붙는다 */
+  function card({ ch, ink, bold = 26 }, words) {
+    const w = 1000, card = { title: o.title, query: `?ch=${encodeURIComponent(ch)}`, subGap: 130, url: `monglebee.com/play/${o.slug}/`, date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }), ...words,
+      ink: { w, h: w, strokes: ink.map(s => Array.from({ length: s.length / 3 }, (_, i) => [s[i * 3] / w, s[i * 3 + 1] / w, bold])) } };
+    window.mgShare?.note($('#cardCanvas'), card, () => mgCard.draw($('#cardCanvas'), card));
+    const k = $('.mg-kakao-btn span'); if (k) k.textContent = '친구에게 자랑';
+  }
+  return c;
+};

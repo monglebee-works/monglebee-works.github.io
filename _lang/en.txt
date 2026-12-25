@@ -59,7 +59,8 @@ Policies
 <a href="/hankan/terms.html">Hankan Terms of Use</a>
 
 ## common.contest-privacy
-<a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a>
+<a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a>
 
 ## common.016
 Monglebee

@@ -18,7 +18,7 @@
       ask: 'What about you?', inv: n => `Want to try “${n}”? No install, just press.` }
   };
   // 「다시 하기」가 누를 단추(없거나 눌러도 새 결과가 안 나오는 장난감은 null: 맨 위로만 올라간다)
-  const AGAIN = { 'agree-button': '#again', 'backward-clock': '#press', 'coffee-left': '#again', coin: '#toss', 'earth-scroll': '#again', 'handwriting-fortune': '#clear', 'handwriting-card': '#clear', 'handwriting-contest': null, hold: '#go', 'late-snack': '#go',
+  const AGAIN = { 'agree-button': '#again', 'backward-clock': '#press', 'coffee-left': '#again', coin: '#toss', 'earth-scroll': '#again', 'handwriting-fortune': '#clear', 'handwriting-card': '#clear', 'handwriting-contest': null, 'pen-contest': null, hold: '#go', 'late-snack': '#go',
     'life-receipt': '#again', 'look-busy': '#go', once: null, 'room-check': null, praise: '#go', 'resolution-expiry': '#again', 'sigh-meter': '#again', 'silly-award': '#again', 'slowest-loading': '#go', thumb: null, useless: '#press', words: '#go' };
   // 큰 단추 둘(카카오톡 공유·이미지 저장)만 두고 나머지(기기 공유·링크 복사)는 「다른 곳에」 한 칸 안에 접는 장난감(12/13 결심 유통기한부터)
   const SIMPLE = ['resolution-expiry'];
