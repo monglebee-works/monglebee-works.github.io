@@ -6,7 +6,8 @@ const SIZE = 320;                      // 모델이 받는 한 변(픽셀)
 const LONG = 4000, SHORT = 64;         // 긴 변이 이보다 크면 줄여서, 짧은 변이 이보다 작으면 받지 않는다
 const BYTES = 30 * 1024 * 1024;        // 파일 한도
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
-const DIR = '/assets/lab-bg/', MODEL = DIR + 'u2netp.onnx', MODEL_MB = 4.4, RUNTIME_MB = 11;
+const DIR = '/assets/lab-bg/', MODEL_MB = 4.4, RUNTIME_MB = 11;
+const STALL = 20000;                   // 받다가 이 시간(밀리초) 동안 한 조각도 안 오면 그만둔다. 느려도 오고 있으면 기다린다
 // 바탕색 한 곳: 투명, 흰색, 랩 바탕색(#F6F6F3)
 const BACK = { none: { label: '투명', rgb: null }, white: { label: '흰색', rgb: [255, 255, 255] }, lab: { label: '몽글비 바탕색', rgb: [246, 246, 243] } };
 const fmt = n => n.toLocaleString('ko-KR');
@@ -70,20 +71,30 @@ function clearOut(msg) {
   $('#outSay').textContent = msg; document.querySelectorAll('input[name="back"]').forEach(x => { x.disabled = true; });
 }
 
-// 실행기와 모델은 처음 한 번만 받는다. 받는 동안 몇 %인지 알린다.
+// 파일 하나를 받는다. onPart: 조각이 올 때마다 그 크기
+async function get(file, onPart) {
+  const stop = new AbortController(); let t;
+  const alive = () => { clearTimeout(t); t = setTimeout(() => stop.abort(), STALL); };
+  try {
+    alive(); const r = await fetch(DIR + file, { signal: stop.signal }); if (!r.ok) throw r.status;
+    const rd = r.body.getReader(), parts = [];
+    for (;;) { const { done, value } = await rd.read(); if (done) break; alive(); parts.push(value); onPart(value.length); }
+    return new Blob(parts, { type: file.endsWith('js') ? 'text/javascript' : 'application/wasm' });
+  } catch { throw new Error('network'); } finally { clearTimeout(t); }
+}
+
+// 실행기와 모델은 처음 한 번만 받는다. 받는 동안 몇 %인지 알린다. 네 파일을 다 받은 뒤에 실행기를 켠다(켜다가 멈추면 쪽을 새로 열기 전에는 다시 못 켠다).
 function load(say) {
   if (session) return Promise.resolve(session);
   if (loading) return loading;
   loading = (async () => {
-    if (!self.ort) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = DIR + 'ort.wasm.min.js'; s.onload = ok; s.onerror = () => no(new Error('runtime')); document.head.append(s); });
-    ort.env.wasm.wasmPaths = DIR; ort.env.wasm.numThreads = 1;   // 여러 줄 실행은 따로 설정이 필요해 한 줄로
-    const r = await fetch(MODEL); if (!r.ok) throw new Error('model');
-    const total = Number(r.headers.get('content-length')) || MODEL_MB * 1048576, parts = []; let got = 0;
-    const rd = r.body.getReader();
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; say(`배경 지우기 모델을 받는 중이에요 ${Math.min(99, Math.round(got / total * 100))}%`); }
-    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    let got = 0;
+    const part = n => { got += n; say(`배경 지우기 모델을 받는 중이에요 ${Math.min(99, Math.round(got / (MODEL_MB + RUNTIME_MB) / 10485.76))}%`); };
+    const [js, mjs, wasm, model] = await Promise.all(['ort.wasm.min.js', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm', 'u2netp.onnx'].map(f => get(f, part)));
     say('모델을 준비하는 중이에요.');
-    session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
+    if (!self.ort) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = URL.createObjectURL(js); s.onload = ok; s.onerror = () => no(new Error('runtime')); document.head.append(s); });
+    ort.env.wasm.wasmPaths = { mjs: URL.createObjectURL(mjs), wasm: URL.createObjectURL(wasm) }; ort.env.wasm.numThreads = 1;   // 여러 줄 실행은 따로 설정이 필요해 한 줄로
+    session = await ort.InferenceSession.create(new Uint8Array(await model.arrayBuffer()), { executionProviders: ['wasm'] });
     return session;
   })();
   loading.catch(() => { loading = null; });
@@ -154,6 +165,7 @@ async function run(f) {
   } catch (e) {
     img.close && img.close();
     if (mine !== seq) return;
+    $('#file').value = '';   // 같은 사진을 다시 골라도 다시 하게
     clearOut(e && /runtime|model|fetch|network/i.test(e.message || '') ? '배경 지우기 모델을 받지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.' : '이 브라우저에서 배경을 지우지 못했어요. 더 작은 사진으로 하거나 다른 브라우저로 해 보세요.');
   }
 }

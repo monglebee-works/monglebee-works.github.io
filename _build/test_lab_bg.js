@@ -54,5 +54,5 @@ for (const f of ['LICENSE-U-2-Net.txt', 'LICENSE-rembg.txt', 'LICENSE-onnxruntim
 // 사진을 밖으로 보내는 길이 없어야 한다
 const src = fs.readFileSync(path.join(__dirname, '..', '_templates', 'lab', 'bg.js'), 'utf8');
 assert(!/XMLHttpRequest|sendBeacon|method:\s*['"]POST|FormData|navigator\.share/.test(src), '밖으로 보내는 코드');
-assert.strictEqual((src.match(/fetch\(/g) || []).length, 1, 'fetch 는 모델 받기 하나뿐');
+assert.strictEqual((src.match(/fetch\(/g) || []).length, 1, 'fetch 는 모델·실행기 받기 하나뿐');
 console.log('배경 지우기 시험 통과');
