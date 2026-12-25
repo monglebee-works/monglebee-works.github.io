@@ -87,12 +87,13 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 .about summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .about[open] summary::after{margin-top:4px;transform:rotate(225deg)}
 .about p{margin:0 0 8px}
+.about p a{color:var(--ink)}
 .about .link{margin-right:20px}
 @media(max-width:599px){
  body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}
  .board{margin-inline:-16px;border-inline:0}
  .board:has(.cover:not([hidden])){aspect-ratio:auto}
- .board .cover{position:relative;min-height:min(100vw,100svh - 386px)}
+ .board .cover{padding:12px 16px;gap:12px;font-size:15px;line-height:1.5;position:relative;min-height:min(100vw,100svh - 386px)}
  body.toy-page .shell[data-step=write],[data-step=write] .stage{gap:8px}
  .call b{font-size:64px}
 }
@@ -179,7 +180,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 <div class="board" id="board">
 <canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
-<span id="terms">만 14세 이상만 참가하오. 글씨 선과 쓴 순서와 빠르기, 점수 등을 모아 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 서비스에 쓰오. 「내 글씨 지우기」를 누를 때까지 보관하오. 동의하지 않아도 저장 없이 놀 수 있소.</span></button>
+<span id="terms">만 14세 이상만 참가하오. 글씨 선과 쓴 순서와 빠르기, 점수 등을 모아 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 해외 회사 클라우드플레어의 서버에 「내 글씨 지우기」를 누를 때까지 보관하오. 동의하지 않아도 저장 없이 놀 수 있소.</span></button>
 </div>
 <p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b>점</span></p>
 <p class="notes" id="notes"><button class="link" id="look" type="button">저장하지 않고 해 보기</button><span id="age"></span></p>
@@ -196,7 +197,9 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 <p id="state" role="status"></p>
 <p>모으는 것은 글자, 선의 자리와 순서와 시각, 손가락·펜·마우스 가운데 무엇으로 썼는지, 점수, 같은 사람 글씨를 묶는 뜻 없는 번호, 쓰는 판 크기, 받은 날짜, 동의 글의 판 번호라오. 이름과 연락처는 묻지 않소.</p>
 <p>「내 글씨 지우기」를 누르면 대회와 저장소에서 빠지오. 다만 되돌리기용 사본에는 30일까지 남고, 이미 AI가 배운 것은 되돌릴 수 없소. 브라우저 기록을 지우면 번호도 사라져, 그 뒤로는 「내 글씨 지우기」를 쓸 수 없소.</p>
+<p>글씨는 해외 회사 클라우드플레어(Cloudflare)의 서버에 저장하오. 물을 것이 있으면 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a>으로 보내시오. 번호를 잃으면 어느 글씨인지 가려내지 못할 수 있소.</p>
 <p>카톡으로 자랑할 때는 글씨가 든 카드 그림이 카카오로 올라가오.</p>
+<p><a href="/play/handwriting-contest/privacy.html">개인정보 처리방침 보기</a></p>
 <button class="link" id="off" type="button">동의 끄기</button><button class="link" id="erase" type="button">내 글씨 지우기</button></details>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" hidden></canvas>
 </main>
@@ -251,6 +254,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
           <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
