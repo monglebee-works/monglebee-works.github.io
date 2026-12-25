@@ -1,8 +1,9 @@
 """놀이터 장난감 링크 미리보기 그림(1200x630) 원본 쪽을 만든다.  사용: python3 _build/play_og.py
-→ _build/.og-sheet.html (그림 장난감 36장 + 결과 32장이 쌓인 쪽. 결과 칸은 data-out 에 저장 위치). 이 쪽을 브라우저로 열어 칸마다 캡처해
-img/og/play-<장난감>[-en].png 로 저장한다 (캡처 순서는 _docs 메모 참고: 칸 하나씩 element screenshot).
+→ _build/.og-sheet.html (장난감 21종 + 결과 16종, 한국어와 영어 74칸). 이 쪽을 브라우저로 열어 칸(.og)마다 캡처해
+칸의 data-out 자리에 저장한다 (칸 하나씩 element screenshot, 팔레트 PNG 로 줄인다).
+모양은 자랑 카드(play/toy-card.js)와 같다. 카톡이 가운데 정사각형만 보여 줘도 이름이 남게 글은 가운데 570px 안에 둔다.
 """
-import base64, html, pathlib, re, sys
+import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "_build"))
@@ -10,34 +11,40 @@ from extract import read_lang  # noqa: E402
 from siteurl import HOST  # noqa: E402
 
 en = read_lang(ROOT / "_lang" / "en.txt")
+KEEP = {"handwriting-contest", "pen-contest", "handwriting-card"}  # 그림을 따로 만든 쪽. 여기서 덮어쓰지 않는다
+LANGS = (("ko", "", "몽글비 놀이터"), ("en", "en/", "Monglebee Playground"))
 cards = []
+
+
+def names(slug):
+    return re.search(r"<title>(.*?) · ", (ROOT / "play" / slug / "index.html").read_text(encoding="utf-8")).group(1), en[f"toys.{slug}"]
+
+
+def card(out, lang, band, title, foot):
+    title = html.escape(title).replace(". ", ".<br>").replace("-", "-\u2060")  # 문장 끝에서 줄을 바꾸고, 붙임표에서는 안 끊는다
+    title = title.replace("한 번만", "한\u00a0번만").replace("찍기 전", "찍기\u00a0전")
+    cards.append(f'<div class="og" data-out="{out}" lang="{lang}"><p class="band">{html.escape(band)}</p>'
+                 f'<h1><span>{title}</span></h1><p class="foot">{foot}</p></div>')
+
+
 for p in sorted(ROOT.glob("play/*/index.html")):
     slug = p.parent.name
-    if not (ROOT / "img" / "px" / f"play-{slug}.svg").exists():
-        continue  # 도트 아이콘이 없는 쪽은 og 그림을 따로 만든다
-    ko_name = re.search(r"<title>(.*?) · ", p.read_text(encoding="utf-8")).group(1)
-    icon = base64.b64encode((ROOT / "img" / "px" / f"play-{slug}.svg").read_bytes()).decode()
-    for lang, name, works, play in (("ko", ko_name, "몽글비제작소", "놀이터"), ("en", en[f"toys.{slug}"], "Monglebee Works", "Playground")):
-        sfx = "-en" if lang == "en" else ""
-        url = f"{HOST}{'/en' if lang == 'en' else ''}/play/{slug}/"
-        cards.append(f'<div class="og" id="og-{slug}{sfx}" lang="{lang}"><img src="data:image/svg+xml;base64,{icon}" alt="">'
-                     f'<div><p class="w">{works} {play}</p><h1>{html.escape(name)}</h1><p class="u">{url}</p></div></div>')
-# 결과별 그림: 결과 이름이 크게, 장난감 이름·제작소 이름·결과 주소. 저장 위치는 칸의 data-out (play/<장난감>/r/<결과>/og.png, 영어는 en/ 아래).
-import json
+    if slug in KEEP or not (ROOT / "img" / "px" / f"play-{slug}.svg").exists():
+        continue  # 도트 아이콘이 없는 쪽은 장난감이 아니다(안내 쪽 등)
+    for (lang, pre, play), name in zip(LANGS, names(slug)):
+        card(f"img/og/play-{slug}{'-en' if pre else ''}.png", lang, play, name, f"{HOST}/{pre}play/{slug}/")
+# 결과별 그림: 띠에 장난감 이름, 상자에 결과 이름
 for slug, items in json.loads((ROOT / "_src" / "play-results.json").read_text(encoding="utf-8")).items():
-    ko_name = re.search(r"<title>(.*?) · ", (ROOT / "play" / slug / "index.html").read_text(encoding="utf-8")).group(1)
-    icon = base64.b64encode((ROOT / "img" / "px" / f"play-{slug}.svg").read_bytes()).decode()
     for r in items:
-        for lang, i, works, tn in (("ko", 0, "몽글비제작소 놀이터", ko_name), ("en", 1, "Monglebee Works Playground", en[f"toys.{slug}"])):
-            pre = "en/" if lang == "en" else ""
-            cards.append(f'<div class="og res" id="ogr-{slug}-{r["key"]}-{lang}" data-out="{pre}play/{slug}/r/{r["key"]}/og.png" lang="{lang}"><img src="data:image/svg+xml;base64,{icon}" alt="">'
-                         f'<div><p class="w">{works}</p><p class="t">{html.escape(tn)}</p><h1>{html.escape(r["name"][i])}</h1><p class="u">{HOST}/{pre}play/{slug}/r/{r["key"]}/</p></div></div>')
-css = """body{margin:0;background:#22305C}.og{width:1200px;height:630px;box-sizing:border-box;background:#131A35;border:24px solid #22305C;
-display:flex;align-items:center;gap:56px;padding:0 70px;position:relative;overflow:hidden}
-.og img{width:300px;height:300px;image-rendering:pixelated;flex:none;background:#22305C;border:8px solid #354779;box-shadow:12px 12px 0 #E290A6}
-.w{font:400 38px 'Galmuri11',sans-serif;color:#E6BD55;margin:0 0 22px}
-h1{word-break:keep-all;text-wrap:balance;font:800 60px/1.2 'Hahmlet',serif;color:#F8F0DA;margin:0 0 28px}.t{font:400 30px 'Gowun Dodum',sans-serif;color:#E290A6;margin:0 0 14px}.res h1{font-size:54px;margin:0 0 24px}.res .u{white-space:normal;overflow-wrap:anywhere;font-size:26px;line-height:1.3}.u{white-space:nowrap;font:400 30px 'Gowun Dodum',sans-serif;color:#A9D0DE;margin:0}"""
+        for (lang, pre, play), toy, name in zip(LANGS, names(slug), r["name"]):
+            card(f"{pre}play/{slug}/r/{r['key']}/og.png", lang, toy, name, f"<b>{play}</b> {HOST}/{pre}play/")
+css = """body{margin:0}p,h1{margin:0}
+.og{width:1200px;height:630px;box-sizing:border-box;background:#F6F6F3;color:#1E1E22;font-family:'Pretendard Variable',sans-serif;text-align:center;display:flex;flex-direction:column;overflow:hidden}
+.band{background:#FFC93C;border-bottom:6px solid #1E1E22;font-weight:800;font-size:46px;line-height:104px;white-space:nowrap}
+h1{flex:1;margin:40px 80px 0;border:6px solid #1E1E22;background:#FDFDFB;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:88px;line-height:1.2;letter-spacing:-.02em}
+h1 span{max-width:570px;word-break:keep-all;text-wrap:balance}[lang=en] h1{font-size:68px}[lang=en] .band{font-size:42px}[lang=en] .foot{font-size:26px}
+.foot{font-weight:500;font-size:30px;line-height:88px;color:#55555D;white-space:nowrap}.foot b{font-weight:800;color:#1E1E22;margin-right:8px}"""
 (ROOT / "_build" / ".og-sheet.html").write_text(
-    f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Gowun+Dodum&display=swap">'
-    f'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><style>{css}</style>' + "".join(cards), encoding="utf-8")
+    '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
+    f"<style>{css}</style>" + "".join(cards), encoding="utf-8")
 print(len(cards), "장")
