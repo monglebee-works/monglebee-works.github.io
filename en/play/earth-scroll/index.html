@@ -451,9 +451,10 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     // 큰 글자
     const tx = sx + sw + 44, tw = R - 30 - tx, tc = tx + tw / 2; c.textAlign = 'center';
     c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, tc, top + 68);
-    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 104, 48, tw, 1); c.font = disp(vs); c.fillText(vl[0], tc, top + 68 + 22 + vs * .95);
+    c.font = body(40); const ln = g.lines(c, o.line, tw).slice(0, 2);   // 소개가 두 줄이면 깊이 글씨를 줄여 물건 줄과 안 겹치게
+    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, ln.length > 1 ? 76 : 104, 48, tw, 1); c.font = disp(vs); c.fillText(vl[0], tc, top + 68 + 22 + vs * .95);
     c.fillStyle = col('paper'); const [fs, fl] = fit(c, o.sub, disp, 60, 44, tw, 1); c.font = disp(fs); c.fillText(fl[0], tc, top + 68 + 22 + vs * .95 + 22 + fs * .9);
-    c.fillStyle = col('tin'); c.font = body(40); const ln = g.lines(c, o.line, tw).slice(0, 2), ly = top + 68 + 22 + vs * .95 + 22 + fs * .9 + 56; ln.forEach((t, i) => c.fillText(t, tc, ly + i * 48));
+    c.fillStyle = col('tin'); c.font = body(40); const ly = top + 68 + 22 + vs * .95 + 22 + fs * .9 + 56; ln.forEach((t, i) => c.fillText(t, tc, ly + i * 48));
     // 물건 줄(7칸 x 2줄): 찾은 것은 그림, 못 찾은 것은 빈 칸
     const cw = tw / 7, isz = Math.min(56, cw - 6), gy = bottom - 36 - 2 * (isz + 8) + 8;
     ITEMS.forEach((it, i) => { const x = tx + (i % 7) * cw + (cw - isz) / 2, y = gy + Math.floor(i / 7) * (isz + 8);
@@ -464,7 +465,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const dateText = () => new Intl.DateTimeFormat(COPY.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   function drawCard() {
     const S = snapshot();
-    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
+    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, redraw: drawCard, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
     const p = mgCard.draw(canvas, o);
     // 카드 구석 도장: 밤의 문방구 · 장난 (바닥 줄 아래, 글씨 40px)
     const stamp = () => { const c = canvas.getContext('2d'); c.save(); c.fillStyle = css('night'); c.fillRect(60, 1266, 700, 56); c.textAlign = 'left'; c.font = '40px ' + css('font-body'); c.fillStyle = css('pink'); c.fillText(COPY.corner, 80, 1306); c.restore(); };

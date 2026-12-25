@@ -304,11 +304,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(39); c.fillText(b.label, 540, top + 130);
     const k = h / 520, ty = top + 130 + Math.round(120 * k);
     c.fillStyle = col('honey'); const [ts, tl] = fit(c, b.time, pix, 120, 60, w - 80, 1); c.font = pix(ts); c.fillText(tl[0], 540, ty);
-    const n = Math.min(b.n, b.show), sz = 72, gap = 8, rowW = n * sz + Math.max(0, n - 1) * gap, ry = ty + Math.round(40 * k);   // 조각 그림 줄
-    if (imgs.icon) { c.imageSmoothingEnabled = false; for (let i = 0; i < n; i++) c.drawImage(imgs.icon, 540 - rowW / 2 + i * (sz + gap), ry, sz, sz); }
-    if (b.n > b.show) { c.fillStyle = col('tin'); c.font = body(39); c.fillText(b.more, 540, ry + sz + 40); }
-    c.fillStyle = col('paper'); const py = bottom - 118 * Math.min(1, k + .2); const [ps, pl] = fit(c, b.pieces, disp, 64, 40, w - 80, 1); c.font = disp(ps); c.fillText(pl[0], 540, py);
-    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(39); lines(c, b.rule, w - 72).slice(0, 1).forEach(t => c.fillText(t, 540, bottom - 40));
+    c.font = body(39); const low = h < 500, more = b.n > b.show, n = Math.min(b.n, b.show), sz = low ? 48 : more ? 56 : 72, gap = 8, rowW = n * sz + Math.max(0, n - 1) * gap, rx = 540 - (rowW + (more ? 16 + c.measureText(b.more).width : 0)) / 2, ry = ty + (low ? 14 : Math.round(40 * k));   // 조각 그림 줄. low: 영어 제목이 세 줄이라 칸이 낮을 때
+    if (imgs.icon) { c.imageSmoothingEnabled = false; for (let i = 0; i < n; i++) c.drawImage(imgs.icon, rx + i * (sz + gap), ry, sz, sz); }
+    if (more) { c.textAlign = 'left'; c.fillStyle = col('tin'); c.fillText(b.more, rx + rowW + 16, ry + 42); c.textAlign = 'center'; }
+    c.fillStyle = col('paper'); const py = bottom - (low ? 88 : 118); const [ps, pl] = fit(c, b.pieces, disp, low ? 44 : 64, 40, w - 80, 1); c.font = disp(ps); c.fillText(pl[0], 540, py);
+    c.textAlign = 'center'; c.fillStyle = col('tin'); const [rs, rl] = fit(c, b.rule, body, 39, 27, w - 72, 1); c.font = body(rs); c.fillText(rl[0], 540, bottom - 40);
   }
   const cardOpts = () => {
     const v = view(), box = { badge: T.badge, corner: T.corner, label: T.label, time: v.time, n: v.n, show: SHOW, more: T.more(v.n - SHOW), pieces: v.pieces, rule: T.rule };

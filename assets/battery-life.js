@@ -34,18 +34,20 @@
     [[f.cycles, bad && !(c >= 0 && c <= 1e5)], [f.cap, bad && !(p > 0 && p <= 100)], [f.months, badM]].forEach(function (a) { if (a[1]) a[0].setAttribute("aria-invalid", "true"); else a[0].removeAttribute("aria-invalid"); });
     if (r === null) { box.textContent = ""; out.querySelector(".res-empty").hidden = false; return; }
     out.querySelector(".res-empty").hidden = true;
-    var say = r.reached ? t("say-now") : r.ratio > 0.5 ? t("say-long") : r.ratio > 0.2 ? t("say-mid") : t("say-short");
+    var near = !r.reached && r.capLeft <= 4; /* 용량이 기준까지 4%p(100→80% 의 마지막 20%) 이하면 먼저 알린다. 사이클의 「가까워지고 있어요」도 마지막 20%부터 */
+    var say = r.reached ? t("say-now") : near ? t("say-cap") : r.ratio > 0.5 ? t("say-long") : r.ratio > 0.2 ? t("say-mid") : t("say-short");
     var big = r.reached ? t("big-now") : t("big").replace("{n}", rd(r.left));
     var when = "";
     if (r.months !== null) when = r.months >= 12 ? t("yr").replace("{n}", fmt(r.months / 12)) : t("mo").replace("{n}", Math.max(1, Math.round(r.months)));
-    var line = t("formula").replace("{max}", max).replace("{c}", c).replace("{left}", rd(r.left));
+    var line = t(c > max ? "over" : "formula").replace("{max}", max).replace("{c}", c).replace("{left}", rd(Math.abs(max - c)));
     if (when) line += t("pace").replace("{left}", rd(r.left)).replace("{c}", c).replace("{mo}", mo).replace("{when}", when);
-    var q = r.reached ? t("q-now") : r.ratio > 0.2 ? t("q-ok") : t("q-short");
+    var q = r.reached ? t("q-now") : r.ratio > 0.2 && !near ? t("q-ok") : t("q-short");
     box.innerHTML = '<p class="res-say"></p><p class="res-big"></p><p class="res-when"></p><div class="res-bee"><img class="bee" alt="" width="48" height="48"><p class="res-quip"></p></div><p class="res-formula"></p>';
     var k = box.children;
-    k[0].textContent = say; k[1].textContent = big;
-    k[2].textContent = r.reached ? "" : when ? t("when").replace("{when}", when) : t("nowhen");
-    k[4].textContent = line + t("cap").replace("{p}", p).replace("{x}", rd(r.capLeft));
+    var one = function (s) { return s.replace(/([ (]1 (?:cycle|month|year|point))s\b/g, "$1"); }; /* 영어 1 years → 1 year */
+    k[0].textContent = say; k[1].textContent = one(big);
+    k[2].textContent = r.reached ? "" : when ? one(t("when").replace("{when}", when)) : t(mo > 0 ? "nopace" : "nowhen");
+    k[4].textContent = one(line + t(p > FLOOR ? "cap" : p < FLOOR ? "cap-low" : "cap-at").replace("{p}", p).replace("{x}", rd(Math.abs(p - FLOOR))));
     var bee = box.querySelector(".bee"); bee.src = t("bee"); box.querySelector(".res-quip").textContent = q;
     if (first) bee.classList.add("hop");
   }
@@ -54,4 +56,5 @@
   f.max.addEventListener("change", show);
   form.addEventListener("submit", function (e) { e.preventDefault(); show(); out.scrollIntoView({ block: "nearest" }); });
   show();
+  root.addEventListener("pageshow", show); /* 뒤로 가기로 돌아오면 칸에 남은 숫자로 다시 계산 */
 })(typeof window !== "undefined" ? window : this);

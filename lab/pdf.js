@@ -87,7 +87,7 @@ if (typeof window !== 'undefined' && window.lab) (() => {
       for (const it of items) { const j = await jpeg(it.file); pages.push({ ...j, ...placeOn(size, j.iw, j.ih) }); }
       const pdf = new Blob([makePdf(pages)], { type: 'application/pdf' });
       save('사진모음.pdf', pdf);
-      $('#outDone').textContent = `사진모음.pdf(${pages.length}쪽, ${(pdf.size / 1024 / 1024).toFixed(1)}MB)를 내려받았어요.`;
+      $('#outDone').textContent = `사진모음.pdf(${pages.length}쪽, ${pdf.size < 1024 * 1024 ? Math.ceil(pdf.size / 1024) + 'KB' : (pdf.size / 1024 / 1024).toFixed(1) + 'MB'})를 내려받았어요.`;
     } catch { $('#outDone').textContent = '만들지 못한 사진이 있어요. 그 사진을 빼고 다시 해 보세요.'; }
     btn.disabled = false;
   });

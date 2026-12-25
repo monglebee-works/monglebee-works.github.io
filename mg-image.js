@@ -45,7 +45,7 @@
     if (share && !inApp && navigator.share) {
       const file = new File([blob], name, { type: blob.type || 'image/png' });
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'closed'; }
+        try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'closed'; if (e && e.name === 'InvalidStateError') return 'opened'; }   // InvalidStateError: 공유창이 이미 떠 있는데 한 번 더 누름
       }
     }
     if (ios || inApp || (android && share)) { show(blob, name); return 'opened'; }

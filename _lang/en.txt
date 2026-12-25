@@ -398,7 +398,7 @@ Hankan: AI Handwriting Correction & Font
 Your Hangul handwriting, one square at a time, done properly.
 
 ## apps.014
-AI corrects your Hangul handwriting. Our own AI scoring engine points out what to fix, and when you turn it on, your writing collects as material for your own font. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
+AI corrects your Hangul handwriting. Our own AI scoring engine points out what to fix, and when you turn on writing collection, your practice builds up as material for your own font. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
 
 ## apps.015
 About Hankan
@@ -659,7 +659,7 @@ These numbers were measured on this Mac the same way DiskOne does it (write and 
 If DiskOne helped you
 
 ## diskone/help.030
-DiskOne is free to use right now. If you have a question, or you'd simply like to cheer us on, use the buttons below. Supporting doesn't change which features you get.
+DiskOne is free to use right now. If you have a question, or you'd simply like to cheer us on, use the buttons below. Supporting doesn't change which features you get. Support is voluntary and non-refundable.
 
 ## diskone/help.031
 <span class="btn-rows"><span class="btn-row"><a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a><a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">Naver Blog</a><a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></span><span class="btn-row"><a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a><a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a></span></span>
@@ -959,7 +959,7 @@ iPadOS 17.0 or later
 Beta testers wanted
 
 ## hankan.004
-AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
+AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn on writing collection, and your practice builds up, cell by cell, as material for your own font.
 
 ## hankan.005
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
@@ -1091,7 +1091,7 @@ Need help?
 <a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
 
 ## hankan.048
-AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix, and your writing collects as material for your font.
+AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix. Turn on writing collection, and your practice builds up as material for your own font.
 
 ## hankan.049
 Apps=/apps/, Hankan
@@ -1505,7 +1505,7 @@ AI handwriting correction: Hankan is on the App Store
 AI handwriting correction: <span>Hankan</span> is on the App Store
 
 ## notice/hankan-beta.lead
-AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
+AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn on writing collection, and your practice builds up as material for your own font.
 
 ## notice/hankan-beta.005
 I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad made by Monglebee Works. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
@@ -2755,7 +2755,7 @@ Jellybee nods along. Just peek at the drive's health now and then.
 You write quite a lot. This is a rough estimate, so check the real health with DiskOne too.
 
 ## diskone/ssd-life.err
-Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)
+Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB and the endurance at or below 10,000,000 TBW.)
 
 ## test/common.more
 More tests and translators
@@ -2878,7 +2878,7 @@ Handwriting is proof of a real person
 AI can write text, but handwriting carries the writer’s own trace. Curious about an iPad app for practicing Hangul handwriting?
 
 ## test/human-or-ai.hankanGo
-See Hankan Stationery
+See Hankan
 
 ## test/result.suffix
 Monglebee Tests
@@ -3375,7 +3375,7 @@ Time to think about a replacement
 Plenty of life left
 
 ## diskone/battery-life.saymid
-About half used
+Half or more used
 
 ## diskone/battery-life.sayshort
 Replacement time is getting closer
@@ -3406,6 +3406,21 @@ Add how many months you have used it to also see roughly how many years remain
 
 ## diskone/battery-life.dcap
  · maximum capacity {p}% ({x} points above Apple's 80%)
+
+## diskone/battery-life.saycap
+Capacity is close to Apple's 80% mark
+
+## diskone/battery-life.nopace
+Too little use so far to estimate how many years remain
+
+## diskone/battery-life.over
+{c} − {max} = {left} cycles over
+
+## diskone/battery-life.dcapat
+ · maximum capacity {p}% (at Apple's 80%)
+
+## diskone/battery-life.dcaplow
+ · maximum capacity {p}% ({x} points below Apple's 80%)
 
 ## diskone/battery-life.qok
 Jellybee says you can take it easy.
@@ -5494,7 +5509,7 @@ Read the preview
 <strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.
 
 ## notice/hankan-next-update.f14
-<strong>Correction notes</strong>: The shop owner reads what you wrote in the diary and leaves you a note.
+<strong>Correction notes</strong>: Captain Bee reads what you wrote in the diary and leaves you a note.
 
 ## notice/hankan-next-update.f15
 <strong>Collecting font material</strong>: Writing in the diary squares is collected on your device as material for your font, and you can see how many letters have been gathered. You can turn it on and off.
@@ -6012,7 +6027,7 @@ How to reach us
 App how-tos are in <a href="/diskone/help/">DiskOne help</a> and <a href="/hankan/support.html">Hankan support</a>.
 
 ## ct.kaei
-For certification, please contact KAEI. KAEI's contact desk is being prepared.
+For AI convergence education quality certification, please contact the Korea AI Education Institute (KAEI). Its contact desk is being prepared.
 
 ## play.drawer
 Odd things that look useless but are made properly

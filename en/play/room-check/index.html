@@ -274,7 +274,7 @@ button{font-family:var(--font-body)}
       wall: ['Wallpaper and floor', 'Press the wallpaper corners and walk the floor. Look for peeling, mold marks, dents.', 'Anything to note'] },
     short: { fridge: 'Fridge', sink: 'Sink', shop: 'Shop', wall: 'Wall/floor' },
     cmps0: 'Mark any spot and the rooms line up here.', cmps: (r, w) => `${r} ${r === 1 ? 'room' : 'rooms'}. Worth a second look: ${w} ${w === 1 ? 'spot' : 'spots'} in total.`, rhint: n => `Room names can be up to 14 characters (${n}/14)`, aRooms: 'Choose a room', aCmp: 'Rooms side by side',
-    row: n => `${n === 1 ? 'Second look' : 'Second looks'} ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', saveFail: 'Storage is full, so this change was not saved. Remove some photos and try again.', bad: 'Could not read that photo.',
+    row: n => `${n === 1 ? 'Second look' : 'Second looks'} ${n}`, full: 'Photo storage is full. Remove an older photo and try again.', noStore: 'This device can’t save your record. It only lasts this visit.', saveFail: 'Storage is full, so this change was not saved. Remove some photos and try again.', bad: 'Could not read that photo.',
     shared: 'Share sheet opened.', closed: 'Share closed.', saved: 'Card saved (check your downloads).', fail: 'Could not save the card.', photo: 'Photo',
     fun: 'A memo for your own eyes', cardTitle: '30-Second Studio Checklist' }
   : {
@@ -287,7 +287,7 @@ button{font-family:var(--font-body)}
       wall: ['벽지·바닥', '벽지 모서리를 눌러 보고 바닥을 걸어 봐요. 들뜸·곰팡이 자국·꺼진 곳을 봐요.', '적어 둘 것'] },
     short: { fridge: '냉장고', sink: '싱크대', shop: '1층 가게', wall: '벽·바닥' },
     rhint: n => `방 이름은 14자까지 쓸 수 있어요 (${n}/14)`, aRooms: '방 고르기', aCmp: '방 나란히 비교', cmps0: '한 곳이라도 표시하면 방이 여기 나란히 놓여요.', cmps: (r, w) => `방 ${r}개. 걸려요로 표시한 곳은 모두 ${w}군데예요.`,
-    row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', saveFail: '저장 공간이 가득 차서 이 변경은 저장되지 않았어요. 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
+    row: n => `걸려요 ${n}곳`, full: '사진 저장 공간이 가득 찼어요. 예전 사진을 지우고 다시 해 주세요.', noStore: '이 기기에서는 기록을 저장할 수 없어요. 이번 방문 동안만 보여요.', saveFail: '저장 공간이 가득 차서 이 변경은 저장되지 않았어요. 사진을 지우고 다시 해 주세요.', bad: '사진을 읽지 못했어요.',
     shared: '공유창을 열었어요.', closed: '공유를 닫았어요.', saved: '카드를 저장했어요(내려받기 폴더 확인).', fail: '카드를 저장하지 못했어요.', photo: '사진',
     fun: '내 눈으로 확인하는 메모예요', cardTitle: '원룸 30초 점검표' };
   const blank = n => ({ name: '', items: Object.fromEntries(STEPS.map(k => [k, { s: -1, note: '', ph: [] }])) });
@@ -298,7 +298,7 @@ button{font-family:var(--font-body)}
   if (!(S.cur >= 0 && S.cur < S.rooms.length)) S.cur = 0;
   const msg = t => { $('#msg').textContent = t || ''; $('#msg0').textContent = t || ''; };
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); if ($('#msg0').textContent === T.saveFail) msg(''); return true; } catch { msg(T.saveFail); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); if ($('#msg0').textContent === T.saveFail) msg(''); return true; } catch (e) { if (e.name === 'SecurityError') { if ($('#msg0').textContent !== T.noStore) { msg(''); $('#msg0').textContent = T.noStore; } return true; } msg(T.saveFail); return false; }
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rname = (r, i) => (r.name || '').trim() || T.roomN(i + 1);
@@ -310,7 +310,7 @@ button{font-family:var(--font-body)}
     $('#rooms').innerHTML = S.rooms.map((r, i) => `<button class="rtab" type="button" data-r="${i}" aria-pressed="${i === S.cur}">${esc(rname(r, i))}</button>`).join('')
       + (S.rooms.length < MAXR ? `<button class="rtab add" type="button" data-add="1">${T.add}</button>` : '');
     $('#rhint').textContent = T.rhint(cur().name.length);
-    const inp = $('#rname'); if (document.activeElement !== inp) inp.value = cur().name; inp.placeholder = T.roomN(S.cur + 1);
+    const inp = $('#rname'); if (inp.value !== cur().name) inp.value = cur().name; inp.placeholder = T.roomN(S.cur + 1);
     $('#rdel').hidden = S.rooms.length < 2; $('#rdel').textContent = T.del;
   }
   function drawSteps() {

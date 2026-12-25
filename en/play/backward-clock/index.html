@@ -142,7 +142,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <p class="readout" id="readout" aria-hidden="true">--:--:--</p></div>
 <button class="press" id="press" type="button" data-ko="시계 뒤집기" data-en="Flip the clock">Flip the clock</button>
 <div class="result" id="result"></div>
-<section class="card" aria-label="기록 카드"><p class="card-kicker" id="kicker">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee.com/en/play</span><span id="date"></span></div></section>
+<section class="card" aria-label="Record card"><p class="card-kicker" id="kicker">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee.com/en/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="https://youtube.com/shorts/tJOsnnwgbcI" target="_blank" rel="noopener" data-ko="쇼츠로 보기" data-en="Watch the Short (Korean)">Watch the Short (Korean)</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
 <canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
@@ -308,7 +308,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
   function drawCard() {
     const en = state.lang === 'en', d = new Date();
     return mgCard.draw(canvas, {
-      en, inner: (c, g, o) => dialCard(c, g, o, d), title: en ? 'The Backward Clock' : '거꾸로 가는 시계',
+      en, redraw: drawCard, inner: (c, g, o) => dialCard(c, g, o, d), title: en ? 'The Backward Clock' : '거꾸로 가는 시계',
       kicker: copy().kicker,
       value: hm(d), sub: copy().sub,
       url: 'monglebee.com/en/play', date: dateText()
