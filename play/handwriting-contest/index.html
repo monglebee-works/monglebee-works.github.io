@@ -36,12 +36,12 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 .call{display:flex;align-items:center;gap:16px;margin:0}
 .call b{font:400 104px/1 "Gowun Dodum",sans-serif}
 .call span{font-size:16px;line-height:1.5}
-.stage{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;display:flex;flex-direction:column;gap:12px}
 .board{position:relative;aspect-ratio:1;background:var(--hanji);border:2px solid var(--ink);overflow:hidden}
 .board::before,.board::after{content:"";position:absolute;pointer-events:none}
 .board::before{inset:0 50% 0 0;border-right:2px dashed var(--rule)}
 .board::after{inset:0 0 50% 0;border-bottom:2px dashed var(--rule)}
-#pad{position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pad{outline:0;position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cover{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:20px;background:var(--hanji);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 16px/1.6 var(--font-body);text-align:center;cursor:pointer;word-break:keep-all;touch-action:manipulation;transition:transform .32s cubic-bezier(.6,0,.8,.4)}
 .cover strong{display:flex;align-items:center;gap:12px;font-size:23px;line-height:1.3}
 .tick{flex:none;width:36px;height:36px;border:3px solid var(--ink);background:var(--surface);}
@@ -56,13 +56,13 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 @media(hover:hover){.row button:hover:not(:disabled){background:var(--press)}.row #done:hover:not(:disabled){background:var(--accent-2)}}
 .shell button:active:not(:disabled,.cover){transform:translateY(1px)}
 .shell :is(button,a,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#say:empty{display:none}
-#say{margin:0;font-size:16px;color:var(--seal)}
+.shell .cover:focus-visible{outline-offset:-10px}
 .mark{margin:0;font-size:24px}
 .mark b{font:400 88px/.9 var(--brush);color:var(--ink)}
-.seal{position:absolute;right:4%;bottom:4%;z-index:2;width:30%;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;font:400 80px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
+.seal{position:absolute;right:0;bottom:0;z-index:2;width:112px;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;font:400 60px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
 @keyframes slam{from{transform:rotate(9deg) scale(3);opacity:0}60%{transform:rotate(-7deg) scale(.92);opacity:1}}
 #result{display:flex;flex-direction:column;gap:12px;outline:0}
+#news{display:grid;gap:12px}
 #result p{margin:0}
 #head{font-size:20px;line-height:1.4;color:var(--seal);font-weight:700}
 #result h2{font:400 76px/1 var(--brush);margin:0;text-wrap:balance}
@@ -91,16 +91,20 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 @media(max-width:599px){
  body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}
  .board{margin-inline:-16px;border-inline:0}
+ body.toy-page .shell[data-step=write],[data-step=write] .stage{gap:8px}
+ .call b{font-size:64px}
 }
 @media(max-width:1023px){
  [data-step=done] .stage{flex-direction:row;align-items:center}
  [data-step=done] .board{flex:0 0 46%;margin:0;border:2px solid var(--ink)}
- [data-step=done] .seal{width:36%;font-size:min(9.6vw,54px)}
+ [data-step=done] .mark{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+ .mark b{font-size:76px}
+ .seal{top:4px;bottom:auto;width:72px;font-size:40px}
 }
 @media(min-width:1024px){
  body.toy-wide.toy-page .shell{width:min(100%,var(--container));padding:32px var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;gap:20px 48px;border:0;border-radius:0;background:none}
  .shell>*{grid-column:1}
- .shell>.stage{grid-column:2;grid-row:1/9;width:min(100%,calc(100svh - 300px));min-width:min(100%,400px);margin-inline:auto}
+ .shell>.stage{align-self:start;grid-column:2;grid-row:1/9;width:min(100%,calc(100svh - 300px));min-width:min(100%,400px);margin-inline:auto}
  body.toy-page main.shell .title{font-size:72px}
  .call b{font-size:200px}
  #result h2{font-size:112px}
@@ -168,27 +172,26 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 <h1 class="title">천하제일 글씨자랑</h1>
 <p class="intro" id="intro">악필도 환영! 한 글자만 써 보시오. 내 글씨는 몇 등?</p>
 </div>
-<p class="call" id="call"><b id="ch"></b><span id="callSay"></span></p>
+<p class="call" id="call"><b id="ch"></b><span id="callSay" role="status"></span></p>
 <div class="stage">
 <div class="board" id="board">
-<canvas id="pad" role="img" aria-label="글씨를 쓰는 판"></canvas>
+<canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
 <span id="terms">쓴 글씨로 등수를 매기오. 우리가 만드는 글씨 AI를 가르치고 시험하는 데와 서비스에도 쓰오. 같은 사람 글씨를 묶으려고 뜻 없는 번호를 하나 붙이오. 이름과 연락처는 묻지 않소.</span></button>
 </div>
-<p class="mark" id="mark" hidden><b id="score"></b>점</p>
+<p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b>점</span></p>
 <p class="notes" id="notes"><button class="link" id="look" type="button">저장하지 않고 해 보기</button><span>만 14세 미만은 보호자와 함께</span></p>
 <div class="row" id="tools"><button id="clear" type="button" disabled>지우기</button><button id="done" type="button" disabled>다 썼소!</button></div>
 </div>
-<p id="say" role="status"></p>
-<section id="result" tabindex="-1" aria-label="결과" aria-live="polite" hidden>
-<h2 id="rank"></h2><p id="head"></p><p id="quip"></p>
+<section id="result" tabindex="-1" aria-label="결과" hidden>
+<div id="news" aria-live="polite"><h2 id="rank"></h2><p id="head"></p><p id="quip"></p></div>
 <dl id="ranks"></dl><p id="gap"></p>
 <div class="row"><button id="again" type="button">다시 수련하기</button><button id="other" type="button">다른 글자</button><button id="share" type="button">친구에게 자랑</button></div>
 <a class="train" href="/hankan/">수련하러 가기: 한칸 문방구</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
 </section>
 <details class="about"><summary>내 글씨와 동의</summary>
-<p id="state"></p>
+<p id="state" role="status"></p>
 <p>모으는 것은 글자, 선의 자리와 순서와 시각, 손가락·펜·마우스 가운데 무엇으로 썼는지, 점수, 뜻 없는 번호, 쓰는 판 크기, 받은 날짜, 동의 글의 판 번호라오. 카톡으로 자랑할 때는 글씨가 든 카드 그림이 카카오로 올라가오.</p>
 <button class="link" id="off" type="button">동의 끄기</button><button class="link" id="erase" type="button">내 글씨 지우기</button></details>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" hidden></canvas>
@@ -293,17 +296,16 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
     return Math.round(100 * (near(a, b, 0.01) * near(b, a, 0.04)) ** 0.9);   // 0.9: 점수가 가운데로 고루 퍼지게
   }
   /** 등수판 [[점수, 사람 수], …] 에서 몇 등인지. best 1 은 높을수록, -1 은 낮을수록 앞 */
-  function place(list, score, best) {
+  function place(list, score, best, out) {   // out: 내 글씨가 등수판에 없으면 나를 한 명 더한다
     const sum = l => l.reduce((n, x) => n + x[1], 0), ahead = list.filter(x => (x[0] - score) * best > 0).sort((a, b) => (a[0] - b[0]) * best);
     const rank = 1 + sum(ahead);
-    return { n: sum(list), rank, tie: sum(list.filter(x => x[0] === score)) > 1, gap: ahead[0] && Math.abs(ahead[0][0] - score), up: ahead[0] && rank - ahead[0][1] };
+    return { n: sum(list) + !!out, rank, tie: sum(list.filter(x => x[0] === score)) + !!out > 1, gap: ahead[0] && Math.abs(ahead[0][0] - score), up: ahead[0] && rank - ahead[0][1] };
   }
 
   const $ = s => document.querySelector(s), main = $('#main'), pad = $('#pad'), ctx = pad.getContext('2d'), any = a => a[Math.floor(Math.random() * a.length)];
   let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   let on = me.ok === TERMS ? 'save' : '', letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0, lastQuip;
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
-  const say = t => { $('#say').textContent = t; };
 
   function draw() {
     const w = Math.round(pad.clientWidth * (window.devicePixelRatio || 1)); if (pad.width !== w) pad.width = pad.height = w;
@@ -319,7 +321,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   const ready = () => { $('#clear').disabled = $('#done').disabled = !ink.length; };
   pad.addEventListener('pointerdown', e => {
     if (!on || cur || e.button > 0 || main.dataset.step === 'done' || (ink.length && e.pointerType !== kind)) return;   // 펜으로 쓰다 손바닥이 닿은 것은 세지 않는다
-    if (!ink.length) { kind = WITH[e.pointerType] ? e.pointerType : 'touch'; t0 = e.timeStamp; say(''); }
+    if (!ink.length) { kind = WITH[e.pointerType] ? e.pointerType : 'touch'; t0 = e.timeStamp; }
     pad.setPointerCapture(e.pointerId); cur = []; cur.id = e.pointerId; add(e); ink.push(cur); draw(); ready();
   });
   pad.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.id) return; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach(p => add(p)); draw(); });
@@ -336,9 +338,14 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   }
   function open(c, word) {
     ch = c; glyph = shape(c); ink = []; cur = null; turn++; main.dataset.step = 'write';
-    $('#ch').textContent = c; $('#callSay').textContent = word; say('');
+    $('#ch').textContent = c; $('#callSay').textContent = word;
     $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
-    mode(); draw(); ready(); scrollTo({ top: 0 });
+    mode(); draw(); ready(); seat();
+  }
+  /** 휴대폰에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
+  function seat() {
+    if (!on || innerWidth > 599) return scrollTo({ top: 0 });
+    scrollBy(0, $('#call').getBoundingClientRect().top - $('.site-head').offsetHeight - 4);
   }
   function mode() {
     $('#cover').hidden = !!on; $('#cover').classList.remove('on'); $('#tools').hidden = !on; $('#notes').hidden = on === 'save';
@@ -349,13 +356,14 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   $('#cover').addEventListener('click', () => {
     if (on) return; on = 'save'; me.ok = TERMS;
     me.who ||= [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
-    keep(); $('#cover').classList.add('on'); setTimeout(mode, 520);   // 체크가 켜지고 덮개가 올라간 뒤 치운다
+    keep(); $('#cover').classList.add('on'); setTimeout(() => { mode(); seat(); pad.focus({ preventScroll: true }); }, 520);   // 체크가 켜지고 덮개가 올라간 뒤 치운다
   });
-  $('#look').addEventListener('click', () => { on = on ? '' : 'look'; ink = []; draw(); ready(); mode(); });
+  $('#look').addEventListener('click', () => { on = on ? '' : 'look'; ink = []; draw(); ready(); mode(); seat(); });
   $('#off').addEventListener('click', () => { me.ok = 0; me.wait = []; keep(); on = ''; open(ch, '동의를 껐소. 이제 글씨를 보내지 않소.'); });
   $('#erase').addEventListener('click', async () => {
-    const r = await call('/erase', { method: 'POST', body: me.who });
-    if (r?.done === undefined) return say('지우지 못했소. 잠시 뒤 다시 눌러 보시오.');
+    const b = $('#erase'); b.disabled = true; $('#state').textContent = '글씨를 지우고 있소.';
+    const r = await call('/erase', { method: 'POST', body: me.who }); b.disabled = false;
+    if (r?.done === undefined) { $('#state').textContent = '지우지 못했소. 잠시 뒤 다시 눌러 보시오.'; return; }
     me = {}; keep(); on = ''; open(ch, `글씨 ${r.done}개를 지우고 동의도 껐소.`);
   });
 
@@ -375,7 +383,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   $('#clear').addEventListener('click', () => { ink = []; draw(); ready(); });
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
-    if (score === null) { ink = []; draw(); ready(); return say('이건 글씨가 아니오! 다시 써 보시오.'); }
+    if (score === null) { ink = []; draw(); ready(); return $('#callSay').textContent = '이건 글씨가 아니오! 다시 써 보시오.'; }
     show(score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
     const saving = on === 'save';
     const r = saving ? await send({ who: me.who, no: me.no = (me.no || 0) + 1, ch, kind, score, size: Math.round(pad.clientWidth), terms: TERMS, ink: strokes })
@@ -387,21 +395,21 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   /** 결과. r 은 등수판(없으면 점수만), saved 는 대회에 올라간 글씨인지 */
   function show(score, r, wait, saved) {
     main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true;
-    $('#score').textContent = score;
+    $('#score').textContent = score; $('#was').textContent = `「${ch}」`;
     if (wait) { lastQuip = any(QUIPS.find(q => score < q[0])[1].filter(q => q !== lastQuip)); $('#quip').textContent = `「${lastQuip}」`; }
-    const mine = saved && r?.mine || { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1), good = r && place(r.hi, mine.hi, 1);
+    const mine = saved && r?.mine || { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
     const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
-    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && top.n > 0;
-    $('#head').textContent = wait ? '등수를 헤아리고 있소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않은 글씨요. 견주면' : low ? '내 악필로 AI 참교육시킴' : '강호에 명필이 나타났소';
+    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${WITH[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
+    $('#head').textContent = wait ? '등수를 헤아리고 있소' : !r ? (on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : '이번에는 점수만 알려 드리오') : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : low ? '내 악필로 AI 참교육시킴' : top.rank <= Math.max(1, top.n / 10) ? '강호에 명필이 나타났소' : '강호에 이름을 올렸소';
     $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
-    const line = (p, who, m) => `<div><dt>${who}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${who} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
-    $('#ranks').innerHTML = many ? `<div><dt>겨룬 사람</dt><dd>${WITH[kind]} 쓴 ${top.n}명</dd></div>${line(bad, '악필', mine.lo)}${line(good, '명필', mine.hi)}` : '';
+    const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
+    $('#ranks').innerHTML = many ? `<div><dt>겨룬 사람</dt><dd>${who}</dd></div>${line(bad, '악필', mine.lo)}${line(good, '명필', mine.hi)}` : '';
     $('#gap').textContent = many && top.gap ? `${top.gap}점만 ${low ? '더 깎이면' : '더 받으면'} ${name} ${top.up}등이오.` : '';
-    $('.seal')?.remove(); if (saved && many && top.rank === 1) $('#board').insertAdjacentHTML('beforeend', `<span class="seal" aria-hidden="true">${name}<br>장원</span>`);
+    $('.seal')?.remove(); if (saved && many && top.rank === 1) $('.stage').insertAdjacentHTML('beforeend', `<span class="seal" aria-hidden="true">${name}<br>장원</span>`);
     const brag = many ? `${name} ${nth(top)}` : `${score}점`, w = 1000;
     // 카드는 자랑 단추를 누를 때 이 기기에서 그린다
-    const card = { title: '천하제일 글씨자랑', line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, query: `?ch=${encodeURIComponent(ch)}`, kicker: many && top.n > 100 ? `${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
-      value: saved && low ? '내 악필로 AI 참교육시킴' : brag, sub: many ? `${WITH[kind]} 쓴 ${top.n}명 중 ${brag}` : lastQuip, url: 'monglebee.com/play/handwriting-contest/', date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }),
+    const card = { title: '천하제일 글씨자랑', line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, query: `?ch=${encodeURIComponent(ch)}`, kicker: many && top.n > 100 ? `「${ch}」 ${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
+      value: saved && low ? '내 악필로 AI 참교육시킴' : brag, sub: many ? `${who} 중 ${brag}` : lastQuip, subGap: 130, url: 'monglebee.com/play/handwriting-contest/', date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }),
       ink: { w, h: w, strokes: ink.map(s => Array.from({ length: s.length / 3 }, (_, i) => [s[i * 3] / w, s[i * 3 + 1] / w, 26])) } };
     window.mgShare?.note($('#cardCanvas'), card, () => mgCard.draw($('#cardCanvas'), card));
     const k = $('.mg-kakao-btn span'); if (k) k.textContent = '친구에게 자랑';
@@ -410,7 +418,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
   $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), '이번에는 이 글자를 써 보시오.'); next = null; });
 
   new ResizeObserver(draw).observe(pad);
-  fetch('/play/handwriting-contest/letters.json').then(r => r.json()).then(l => {
+  fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = l; const dare = new URLSearchParams(location.search).get('ch');   // 도전장: ?ch=뚫
     if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), '이 글자를 써 보시오. 예쁘게 써봐용!');
   });
