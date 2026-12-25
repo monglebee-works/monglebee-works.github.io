@@ -1,5 +1,5 @@
 /* 「사람이 썼을까, AI가 썼을까」 글 맞히기 전용(/test/human-or-ai/). 공통 틀은 test.css. 글씨는 14px 이상. */
-.test-page .sample { margin: 0 0 16px; padding: 16px 16px; background: var(--night-2); border: 2px solid var(--night-3); border-left: 6px solid var(--sky); color: var(--paper); font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; }
+.test-page .sample { margin: 0 0 16px; padding: 16px 16px; background: var(--night-2); border: 2px solid var(--night-3); color: var(--paper); font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; }
 .test-page .fb { margin: 4px 0 8px; }
 .test-page .fb[hidden], .test-page .hankan[hidden], .test-page #next[hidden] { display: none; }
 .test-page .opt:disabled { cursor: default; }
