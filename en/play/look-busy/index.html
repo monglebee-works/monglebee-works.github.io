@@ -57,7 +57,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .result .quip{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--paper);min-height:23px}
 .result .note{white-space:pre-line;margin:0;font-size:14px;line-height:1.55;color:var(--tin)}
 .result .saved{margin-top:8px;min-height:21px}
-.cardprev{display:block;width:100%;height:auto;margin-top:12px;border:2px solid var(--night-3);background:var(--night-2);box-shadow:4px 4px 0 var(--honey)}
+.cardprev{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--hair);background:var(--bg)}
 .btn-share{width:100%;margin-top:12px;border:0;background:var(--honey);color:var(--ink);font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:12px 12px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 var(--night-2)}
 .btn-share:disabled{cursor:default;background:var(--night-2);color:var(--tin);border:2px solid var(--night-3);box-shadow:none}
 .dex{margin-top:20px}
@@ -178,7 +178,7 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <div class="col-b">
 <p class="sr" id="status" role="status" aria-live="polite"></p>
 <section class="result" id="result" aria-label="오늘 바쁜 척 기록"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="quip" id="quip"></p><p class="note" id="note"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img"></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img"></canvas>
 <button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 <p class="note saved" id="saved" style="font-size:14px;color:var(--tin);margin:8px 0 0;min-height:21px"></p>
 </div>
@@ -402,23 +402,21 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 
   // 이 장난감만의 기록 칸: 크림색 장부 한 쪽(헤더+3줄) + 「농담」 도장 + 아래 띠에 오늘 값. 값은 화면과 같은 todayLine()·같은 숫자. 글자는 모두 39px 이상.
   function busyCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, b = o.busy, w = R - X, h = bottom - top;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('night-3'); c.fillRect(X, top, w, h); c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.fillStyle = col('night-3'); c.fillRect(X + 6, top + 6, w - 12, 66);
-    c.textAlign = 'left'; c.fillStyle = col('paper'); c.font = body(39); c.fillText(o.kicker, X + 30, top + 53);
-    c.save(); c.font = disp(40); const jw = c.measureText(b.joke).width + 36; c.translate(R - 34 - jw / 2, top + 39); c.rotate(-0.05);
-    c.fillStyle = col('night-2'); c.fillRect(-jw / 2 - 4, -30, jw + 8, 60); c.fillStyle = col('honey'); c.fillRect(-jw / 2, -26, jw, 52); c.fillStyle = col('night-2'); c.textAlign = 'center'; c.fillText(b.joke, 0, 14); c.restore();
-    c.textAlign = 'left'; c.fillStyle = col('night-2'); const [ns, nl] = fit(c, b.name, disp, 52, 40, w - 80, 1); c.font = disp(ns); c.fillText(nl[0], X + 40, top + 128);
-    const bandH = 108, tx = X + 30, tw = w - 60, ty = top + 150, rh = Math.min(52, Math.floor((bottom - 6 - bandH - 14 - ty) / (SHOW + 1))), cw = [tw * .42, tw * .29, tw * .29];
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, b = o.busy, w = R - X;
+    box(); c.fillStyle = col('ink'); c.fillRect(X, top, w, 84);
+    c.textAlign = 'left'; c.fillStyle = col('surface'); c.font = body(40); c.fillText(o.kicker, X + 34, top + 57);
+    c.save(); c.font = disp(42); const jw = c.measureText(b.joke).width + 40; c.translate(R - 34 - jw / 2, top + 43); c.rotate(-0.05);
+    c.fillStyle = col('accent'); c.fillRect(-jw / 2, -30, jw, 60); c.fillStyle = col('ink'); c.textAlign = 'center'; c.fillText(b.joke, 0, 15); c.restore();
+    c.textAlign = 'left'; c.fillStyle = col('ink'); const [, nl] = fit(c, b.name, disp, 64, 40, w - 80, 1); c.fillText(nl[0], X + 34, top + 164);
+    const bandH = 180, tx = X + 34, tw = w - 68, ty = top + 200, rh = Math.min(72, Math.floor((bottom - bandH - 24 - ty) / (SHOW + 1))), cw = [tw * .42, tw * .29, tw * .29];
     const cell = (t, x, y, wd, right) => { c.font = body(39); let s = String(t); while (s.length > 1 && c.measureText(s).width > wd) s = s.slice(0, -2) + '…'; c.textAlign = right ? 'right' : 'left'; c.fillText(s, right ? x + wd : x, y); };
     [b.head, ...b.rows.slice(0, SHOW)].forEach((r, k) => {
-      const y = ty + k * rh; c.fillStyle = k === 0 ? col('sky') : k % 2 ? col('paper-2') : col('paper'); c.fillRect(tx, y, tw, rh);
-      c.fillStyle = col('tin'); c.fillRect(tx, y + rh - 2, tw, 2); c.fillStyle = col('night-2');
-      let x = tx; r.forEach((t, j) => { cell(t, x + 14, y + rh - 14, cw[j] - 28, j > 0); x += cw[j]; });
+      const y = ty + k * rh; if (!k) { c.fillStyle = col('surface-2'); c.fillRect(tx, y, tw, rh); }
+      c.fillStyle = col('hair'); c.fillRect(tx, y + rh - 3, tw, 3); c.fillStyle = col('ink');
+      let x = tx; r.forEach((t, j) => { cell(t, x + 14, y + rh / 2 + 13, cw[j] - 28, j > 0); x += cw[j]; });
     });
-    c.fillStyle = col('night-2'); c.fillRect(X + 6, bottom - 6 - bandH, w - 12, bandH);
-    c.fillStyle = col('honey'); c.textAlign = 'center'; const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 80, 1); c.font = disp(vs); c.fillText(vl[0], 540, bottom - 6 - bandH / 2 + vs * .34);
-    c.textAlign = 'center';
+    c.fillStyle = col('ink'); c.fillRect(X, bottom - bandH, w, 6); c.fillStyle = col('accent'); c.fillRect(X + 6, bottom - bandH + 6, w - 12, bandH - 12);
+    c.fillStyle = col('ink'); c.textAlign = 'center'; g.mid(o.value, 100, 44, w - 80, bottom - bandH / 2, 150);
   }
   function drawCard() {
     const v = view(), line = todayLine(), name = nm(v.li);

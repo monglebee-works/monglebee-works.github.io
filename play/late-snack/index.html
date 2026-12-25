@@ -171,7 +171,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="fun" role="note"><strong data-ko="「농담」이에요 (상상 치킨 조각)" data-en="A joke (imaginary chicken pieces)">「농담」이에요 (상상 치킨 조각)</strong><span data-ko="그냥 웃자고 세는 숫자예요. 정해 둔 시간마다 상상 조각 하나로 칠 뿐, 몸이나 건강과는 아무 상관이 없어요." data-en="Just numbers for a laugh. One imaginary piece for each fixed stretch of time, nothing to do with your body or health.">그냥 웃자고 세는 숫자예요. 정해 둔 시간마다 상상 조각 하나로 칠 뿐, 몸이나 건강과는 아무 상관이 없어요.</span></div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">몽글비제작소 놀이터</span> · <a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="https://youtube.com/shorts/Xxqu8LDXsOk" target="_blank" rel="noopener" data-ko="쇼츠로 보기" data-en="Watch the Short (Korean)">쇼츠로 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -297,20 +297,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   // 공유 카드: toy-card.js 틀 위에 치킨 상자 칸(o.inner). 화면 상자와 같은 값(view)을 그대로 옮긴다.
   function boxCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, lines, disp, body, pix, imgs, accent } = g, w = R - X, h = bottom - top, b = o.box;
-    c.fillStyle = col(accent); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('tin'); c.fillRect(X, top, w, h); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, h - 16);
-    const L = X + 36, Rr = R - 36;
+    const { X, R, top, bottom, col, box, fit, disp, body, imgs } = g, w = R - X, b = o.box, L = X + 36, Rr = R - 36;
+    box();
     c.textAlign = 'left'; c.font = body(39); const bw = c.measureText(b.badge).width + 36;   // 「농담」 표시와 구석 글
-    c.fillStyle = col('pink'); c.fillRect(L, top + 30, bw, 54); c.fillStyle = col('night-2'); c.fillText(b.badge, L + 18, top + 69);
-    c.textAlign = 'right'; c.fillStyle = col('tin'); c.fillText(b.corner, Rr, top + 69);
-    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(39); c.fillText(b.label, 540, top + 130);
-    const k = h / 520, ty = top + 130 + Math.round(120 * k);
-    c.fillStyle = col('honey'); const [ts, tl] = fit(c, b.time, pix, 120, 60, w - 80, 1); c.font = pix(ts); c.fillText(tl[0], 540, ty);
-    c.font = body(39); const low = h < 500, more = b.n > b.show, n = Math.min(b.n, b.show), sz = low ? 48 : more ? 56 : 72, gap = 8, rowW = n * sz + Math.max(0, n - 1) * gap, rx = 540 - (rowW + (more ? 16 + c.measureText(b.more).width : 0)) / 2, ry = ty + (low ? 14 : Math.round(40 * k));   // 조각 그림 줄. low: 영어 제목이 세 줄이라 칸이 낮을 때
+    c.fillStyle = col('accent'); c.fillRect(L, top + 34, bw, 58); c.fillStyle = col('ink'); c.fillText(b.badge, L + 18, top + 77);
+    c.textAlign = 'right'; c.fillStyle = col('ink-soft'); c.fillText(b.corner, Rr, top + 77);
+    c.textAlign = 'center'; c.font = body(42); c.fillText(b.label, 540, top + 176);
+    c.fillStyle = col('ink'); fit(c, b.time, disp, 180, 60, w - 80, 1); c.fillText(b.time, 540, top + 350);
+    c.font = body(39); const more = b.n > b.show, n = Math.min(b.n, b.show), sz = more ? 60 : 72, gap = 8, rowW = n * sz + Math.max(0, n - 1) * gap, rx = 540 - (rowW + (more ? 16 + c.measureText(b.more).width : 0)) / 2, ry = top + 410;   // 조각 그림 줄
     if (imgs.icon) { c.imageSmoothingEnabled = false; for (let i = 0; i < n; i++) c.drawImage(imgs.icon, rx + i * (sz + gap), ry, sz, sz); }
-    if (more) { c.textAlign = 'left'; c.fillStyle = col('tin'); c.fillText(b.more, rx + rowW + 16, ry + 42); c.textAlign = 'center'; }
-    c.fillStyle = col('paper'); const py = bottom - (low ? 88 : 118); const [ps, pl] = fit(c, b.pieces, disp, low ? 44 : 64, 40, w - 80, 1); c.font = disp(ps); c.fillText(pl[0], 540, py);
-    c.textAlign = 'center'; c.fillStyle = col('tin'); const [rs, rl] = fit(c, b.rule, body, 39, 27, w - 72, 1); c.font = body(rs); c.fillText(rl[0], 540, bottom - 40);
+    if (more) { c.textAlign = 'left'; c.fillStyle = col('ink-soft'); c.fillText(b.more, rx + rowW + 16, ry + 44); c.textAlign = 'center'; }
+    c.fillStyle = col('ink'); fit(c, b.pieces, disp, 76, 40, w - 80, 1); c.fillText(b.pieces, 540, bottom - 116);
+    c.fillStyle = col('ink-soft'); fit(c, b.rule, body, 39, 27, w - 72, 1); c.fillText(b.rule, 540, bottom - 42);
   }
   const cardOpts = () => {
     const v = view(), box = { badge: T.badge, corner: T.corner, label: T.label, time: v.time, n: v.n, show: SHOW, more: T.more(v.n - SHOW), pieces: v.pieces, rule: T.rule };

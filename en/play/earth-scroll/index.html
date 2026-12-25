@@ -106,7 +106,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .dex li.seen{background:var(--night-3);color:var(--paper)}
 .dex li.seen .art{filter:none}
 .cardwrap{margin:20px 0 0;text-align:center}
-.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border:2px solid var(--night-3);box-shadow:5px 5px 0 var(--honey);background:var(--night)}
+.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border:1px solid var(--hair);background:var(--bg)}
 .cardwrap figcaption{margin-top:12px;font-size:14px;color:var(--tin)}
 .tiny{margin-top:20px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}
@@ -204,7 +204,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="result" id="result" tabindex="-1" aria-labelledby="kick"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">MY DIG RECORD</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 내려가기" data-en="Dig again">Dig again</button><button class="btn-share" id="share" type="button" data-ko="카드 저장·공유" data-en="Save or share card">Save or share card</button></div><p class="saved" id="saved"></p></section>
 <section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="발견 물건 도감" data-en="Things Found">Things Found</b><span id="dexCount"></span></h2><ol id="dex"></ol></section>
-<figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1350" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">Card preview · saving gives you this exact picture</figcaption></figure>
+<figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1080" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">Card preview · saving gives you this exact picture</figcaption></figure>
 </div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" id="sprite"></svg>
@@ -442,37 +442,31 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const svgUrl = id => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96"><style>${STYLE.replace(/var\(--([a-z0-9-]+)\)/g, (_, n) => css(n))}</style>${ART[id]}</svg>`);
   ITEMS.forEach(it => { const i = new Image(); i.onload = () => { img[it.id] = i; clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 60); }; i.src = svgUrl(it.id); });
   function earthCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, H = bottom - top, S = o.snap;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, R - X, H); c.fillStyle = col('night-3'); c.fillRect(X, top, R - X, H); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, R - X - 12, H - 12);
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, S = o.snap;
+    box();
     // 지층 단면
-    const sx = X + 36, sw = 190, sy = top + 36, sh = H - 72, bh = sh / LAYERS.length;
-    PAL.forEach((p, i) => { c.fillStyle = p.bg; c.fillRect(sx, sy + i * bh, sw, bh + 1); c.fillStyle = col('night-2'); c.fillRect(sx, sy + i * bh, sw, 3); });
-    c.strokeStyle = col('night-2'); c.lineWidth = 6; c.strokeRect(sx, sy, sw, sh);
+    const sx = X + 40, sw = 190, sy = top + 36, sh = bottom - top - 72, bh = sh / LAYERS.length;
+    PAL.forEach((p, i) => { c.fillStyle = p.bg; c.fillRect(sx, sy + i * bh, sw, bh + 1); });
+    c.strokeStyle = col('ink'); c.lineWidth = 6; c.strokeRect(sx, sy, sw, sh);
     const my = sy + sh * Math.min(1, S.best / MAX);
-    c.fillStyle = col('pink'); c.fillRect(sx - 4, my - 4, sw + 8, 8);
-    c.beginPath(); c.moveTo(sx - 8, my); c.lineTo(sx - 30, my - 14); c.lineTo(sx - 30, my + 14); c.closePath(); c.fill();
+    c.fillStyle = col('ink'); c.fillRect(sx - 4, my - 9, sw + 8, 18); c.fillStyle = col('accent'); c.fillRect(sx - 4, my - 5, sw + 8, 10);
     // 큰 글자
-    const tx = sx + sw + 44, tw = R - 30 - tx, tc = tx + tw / 2; c.textAlign = 'center';
-    c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, tc, top + 68);
-    c.font = body(40); const ln = g.lines(c, o.line, tw).slice(0, 2);   // 소개가 두 줄이면 깊이 글씨를 줄여 물건 줄과 안 겹치게
-    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, ln.length > 1 ? 76 : 104, 48, tw, 1); c.font = disp(vs); c.fillText(vl[0], tc, top + 68 + 22 + vs * .95);
-    c.fillStyle = col('paper'); const [fs, fl] = fit(c, o.sub, disp, 60, 44, tw, 1); c.font = disp(fs); c.fillText(fl[0], tc, top + 68 + 22 + vs * .95 + 22 + fs * .9);
-    c.fillStyle = col('tin'); c.font = body(40); const ly = top + 68 + 22 + vs * .95 + 22 + fs * .9 + 56; ln.forEach((t, i) => c.fillText(t, tc, ly + i * 48));
+    const tx = sx + sw + 36, tw = R - 34 - tx, tc = tx + tw / 2; c.textAlign = 'center';
+    c.fillStyle = col('ink-soft'); c.font = body(40); c.fillText(o.kicker, tc, top + 80);
+    c.fillStyle = col('ink'); const [vs, vl] = fit(c, o.value, disp, 128, 48, tw, 1); c.fillText(vl[0], tc, top + 100 + vs * .95);
+    const fy = top + 100 + vs * .95 + 28, [fs, fl] = fit(c, o.sub, disp, 68, 44, tw, 1); c.fillText(fl[0], tc, fy + fs * .9);
+    c.fillStyle = col('ink-soft'); c.font = body(40); g.lines(c, o.line, tw).slice(0, 2).forEach((t, i) => c.fillText(t, tc, fy + fs * .9 + 68 + i * 50));
     // 물건 줄(7칸 x 2줄): 찾은 것은 그림, 못 찾은 것은 빈 칸
-    const cw = tw / 7, isz = Math.min(56, cw - 6), gy = bottom - 36 - 2 * (isz + 8) + 8;
+    const cw = tw / 7, isz = Math.min(72, cw - 6), gy = bottom - 40 - 2 * (isz + 8) + 8;
     ITEMS.forEach((it, i) => { const x = tx + (i % 7) * cw + (cw - isz) / 2, y = gy + Math.floor(i / 7) * (isz + 8);
-      if (seen.has(it.id) && img[it.id]) { c.imageSmoothingEnabled = false; c.drawImage(img[it.id], x, y, isz, isz); } else { c.save(); c.setLineDash([8, 6]); c.lineWidth = 4; c.strokeStyle = col('night-3'); c.strokeRect(x + 4, y + 4, isz - 8, isz - 8); c.restore(); } });
-    c.textAlign = 'left';
+      if (seen.has(it.id) && img[it.id]) { c.imageSmoothingEnabled = false; c.drawImage(img[it.id], x, y, isz, isz); } else { c.save(); c.setLineDash([8, 6]); c.lineWidth = 4; c.strokeStyle = col('hair'); c.strokeRect(x + 4, y + 4, isz - 8, isz - 8); c.restore(); } });
     return true;
   }
   const dateText = () => new Intl.DateTimeFormat(COPY.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   function drawCard() {
     const S = snapshot();
-    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, redraw: drawCard, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
-    const p = mgCard.draw(canvas, o);
-    // 카드 구석 도장: 밤의 문방구 · 장난 (바닥 줄 아래, 글씨 40px)
-    const stamp = () => { const c = canvas.getContext('2d'); c.save(); c.fillStyle = css('night'); c.fillRect(60, 1266, 700, 56); c.textAlign = 'left'; c.font = '40px ' + css('font-body'); c.fillStyle = css('pink'); c.fillText(COPY.corner, 80, 1306); c.restore(); };
-    stamp(); return p.then(stamp);
+    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, redraw: drawCard, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText(), corner: COPY.corner };
+    return mgCard.draw(canvas, o);
   }
   $('#share').addEventListener('click', async () => {
     if (!(best > 0)) return; await mgCard.ready; await drawCard();

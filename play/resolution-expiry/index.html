@@ -141,7 +141,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <div class="result" id="result" aria-live="polite"></div>
 <button class="btn-share" id="share" type="button" disabled data-ko="라벨 카드 저장·공유" data-en="Save or share my card">라벨 카드 저장·공유</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="https://youtube.com/shorts/B-u8OI1bt0E" target="_blank" rel="noopener" data-ko="쇼츠로 보기" data-en="Watch the Short (Korean)">쇼츠로 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -275,22 +275,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   // 기록 카드 안쪽: 우유팩 라벨(위에 라벨 종류 띠, 점선 아래 유통기한 칸). 글은 화면과 같은 값(o)을 쓴다. 결심을 적기 전에는 기본 카드로 그린다.
   function milkLabel(c, g, o) {
     if (!o.pair) return false;
-    const { X, R, top, bottom, col, fit, lines, disp, body, pix } = g, w = R - X, h = bottom - top, n2 = col('night-2'), n3 = col('night-3');
-    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = n2; c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.fillStyle = n2; c.fillRect(X + 6, top + 6, w - 12, 70);
-    c.textAlign = 'center'; c.fillStyle = col('honey'); c.font = pix(40); c.fillText(o.kicker, 540, top + 58);
-    c.textAlign = 'left'; c.fillStyle = n3; c.font = body(39); c.fillText(o.pair[0], X + 40, top + 122);
-    c.fillStyle = n2; const [s, l] = fit(c, o.pair[1], disp, 56, 40, w - 80, 2); l.forEach((t, i) => c.fillText(t, X + 40, top + 196 + i * s * 1.2));
-    const dy = top + 196 + (l.length - 1) * s * 1.2 + 36;   // 점선 자리: 결심 글이 몇 줄이든 그 아래에 붙인다
-    c.strokeStyle = n3; c.lineWidth = 4; c.setLineDash([14, 10]); c.beginPath(); c.moveTo(X + 40, dy); c.lineTo(R - 40, dy); c.stroke(); c.setLineDash([]);
-    c.fillStyle = n3; c.font = body(39); c.fillText(o.pair[2], X + 40, dy + 70);
-    const bx = X + 40 + c.measureText(o.pair[2]).width + 24, bw = R - 40 - bx;
-    c.fillStyle = col('honey'); c.fillRect(bx, dy + 18, bw, 72);
-    c.fillStyle = n2; c.textAlign = 'center'; fit(c, o.pair[3], disp, 56, 40, bw - 24, 1); c.fillText(o.pair[3], bx + bw / 2, dy + 70);
-    c.textAlign = 'left'; c.fillStyle = n3; c.font = body(39); lines(c, o.value, w - 80).slice(0, 1).forEach(t => c.fillText(t, X + 40, dy + 134));
-    c.fillText(o.sub, X + 40, dy + 180);
+    const { X, R, top, bottom, col, box, fit, lines, disp, body } = g, w = R - X, L = X + 40, ink = col('ink'), soft = col('ink-soft');
+    box(); c.fillStyle = ink; c.fillRect(X, top, w, 84);
+    c.textAlign = 'center'; c.fillStyle = col('surface'); c.font = body(42); c.fillText(o.kicker, 540, top + 58);
+    c.textAlign = 'left'; c.fillStyle = soft; c.font = body(40); c.fillText(o.pair[0], L, top + 146);
+    c.fillStyle = ink; const [s, l] = fit(c, o.pair[1], disp, 88, 44, w - 80, 2); l.forEach((t, i) => c.fillText(t, L, top + 162 + s + i * s * 1.2));
+    c.strokeStyle = ink; c.lineWidth = 4; c.setLineDash([14, 10]); c.beginPath(); c.moveTo(L, top + 390); c.lineTo(R - 40, top + 390); c.stroke(); c.setLineDash([]);
+    c.fillStyle = soft; c.font = body(40); c.fillText(o.pair[2], L, top + 482);
+    const bx = L + c.measureText(o.pair[2]).width + 28, bw = R - 40 - bx;
+    c.fillStyle = col('accent'); c.fillRect(bx, top + 418, bw, 104);
+    c.fillStyle = ink; c.textAlign = 'center'; const [ps] = fit(c, o.pair[3], disp, 76, 40, bw - 24, 1); c.fillText(o.pair[3], bx + bw / 2, top + 470 + ps * .36);
+    c.textAlign = 'left'; fit(c, o.value, body, 42, 30, w - 80, 1); lines(c, o.value, w - 80).slice(0, 1).forEach(t => c.fillText(t, L, top + 590));
+    c.fillStyle = soft; c.font = body(39); c.fillText(o.sub, L, bottom - 38);
   }
   const paint = () => mgCard.draw(card, {
     en, inner: milkLabel, title: T.title, kicker: T.kicker, value: label ? label.note : T.first, sub: T.cardJoke,

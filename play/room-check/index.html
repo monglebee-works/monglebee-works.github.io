@@ -183,7 +183,7 @@ button{font-family:var(--font-body)}
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">몽글비제작소 놀이터</span> · <a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
 <input class="sr" id="fcam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
 <input class="sr" id="fgal" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -382,27 +382,26 @@ ${it.ph.map((p, j) => `<span class="thumb"><img src="${p}" alt="${h} ${T.photo} 
   // 비교 카드: 방 이름과 표시만 그린다(사진 없음).
   const dateText = () => { const d = new Date(); return en ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
   function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X, rs = o.rooms;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('tin'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, bottom - top - 16);
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, w = R - X, rs = o.rooms;
+    box();
     const nameW = 300, cw = (w - 40 - nameW) / 4, x0 = X + 20;
-    c.textAlign = 'center'; c.fillStyle = col('honey'); c.font = body(34);
-    STEPS.forEach((k, i) => c.fillText(T.short[k], x0 + nameW + cw * i + cw / 2, top + 66));
-    const rh = Math.min(120, (bottom - top - 130) / rs.length);
+    c.textAlign = 'center'; c.fillStyle = col('ink');
+    STEPS.forEach((k, i) => { fit(c, T.short[k], body, 36, 24, cw - 16, 1); c.fillText(T.short[k], x0 + nameW + cw * i + cw / 2, top + 72); });
+    const rh = Math.min(190, (bottom - top - 180) / rs.length);
     rs.forEach((r, i) => {
-      const y = top + 90 + i * rh, mid = y + (rh - 10) / 2;
-      c.fillStyle = col('night-3'); c.fillRect(x0, y, w - 40, rh - 10);
-      c.textAlign = 'left'; c.fillStyle = col('paper'); const [s, l] = fit(c, rname(r, S.rooms.indexOf(r)), disp, 38, 24, nameW - 28, 2); c.font = disp(s);
-      l.slice(0, 2).forEach((t, j, a) => c.fillText(t, x0 + 14, mid + s * 0.35 - (a.length - 1) * s * 0.6 + j * s * 1.2));
+      const y = top + 100 + i * rh, mid = y + (rh - 10) / 2;
+      c.fillStyle = col('surface-2'); c.fillRect(x0, y, w - 40, rh - 10);
+      c.textAlign = 'left'; c.fillStyle = col('ink'); const [s, l] = fit(c, rname(r, S.rooms.indexOf(r)), disp, 42, 24, nameW - 28, 2);
+      l.slice(0, 2).forEach((t, j, a) => c.fillText(t, x0 + 18, mid + s * 0.35 - (a.length - 1) * s * 0.6 + j * s * 1.2));
       STEPS.forEach((k, j) => {
         const it = r.items[k], cx = x0 + nameW + cw * j + cw / 2;
         c.textAlign = 'center';
-        if (it.s === 1) { c.font = body(30); const tw = Math.min(cw - 8, c.measureText(T.st[1]).width + 24); c.fillStyle = col('honey'); c.fillRect(cx - tw / 2, mid - 24, tw, 48); c.fillStyle = col('night-2'); c.fillText(T.st[1], cx, mid + 10, tw - 12); }
-        else if (it.s === 0) { c.fillStyle = col('paper'); c.font = body(40); c.fillText('○', cx, mid + 14); }
-        else { c.fillStyle = col('tin'); c.font = body(40); c.fillText('–', cx, mid + 14); }
+        if (it.s === 1) { c.font = body(34); const t = c.measureText(T.st[1]).width < cw - 24 ? T.st[1] : '!', tw = c.measureText(t).width + 40; c.fillStyle = col('accent'); c.fillRect(cx - tw / 2, mid - 28, tw, 56); c.fillStyle = col('ink'); c.fillText(t, cx, mid + 12); }
+        else { c.fillStyle = col(it.s === 0 ? 'ink' : 'ink-soft'); c.font = body(44); c.fillText(it.s === 0 ? '○' : '–', cx, mid + 15); }
       });
     });
-    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(32);
-    c.fillText(en ? '○ fine   ! second look   – not checked' : '○ 괜찮아요   ! 걸려요   – 못 봤어요', 540, bottom - 28);
+    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(34);
+    c.fillText(en ? '○ fine   ! second look   – not checked' : '○ 괜찮아요   ! 걸려요   – 못 봤어요', 540, bottom - 36);
     return true;
   }
   const cardOpts = () => ({ inner, rooms: S.rooms, en, title: T.cardTitle, kicker: T.kick, value: T.cardTitle, sub: T.fun, url: 'monglebee.com/play/room-check/', date: dateText() });

@@ -190,7 +190,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="fun" role="note"><strong data-ko="「농담」이에요 (상상 잔수)" data-en="A joke (imaginary cups)">A joke (imaginary cups)</strong><span data-ko="그냥 웃자고 하는 어림셈이에요. 커피 잔수와 한숨 횟수는 정해 둔 비율로 지어낸 숫자예요. 퇴근 시각은 저장하지 않고 알림도 없어요. 퇴근 시각을 고르거나 「다시 재기」를 누를 때만 계산해요." data-en="Just a joke sum for a laugh. The cups and sighs are made-up numbers from fixed ratios. Your clock-out time is never saved and there are no alerts. It only calculates when you pick a time or press “Measure again”.">Just a joke sum for a laugh. The cups and sighs are made-up numbers from fixed ratios. Your clock-out time is never saved and there are no alerts. It only calculates when you pick a time or press “Measure again”.</span></div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">Monglebee Works Playground</span> · <a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 
 <footer class="site-foot">
@@ -353,25 +353,22 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   // 공유 카드: toy-card.js 틀 위에 이 장난감만의 계산서 칸(o.inner). 화면 카드와 같은 글(view 한 값)을 그대로 옮긴다.
   function coffeeCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, lines, disp, body, accent } = g, w = R - X, cf = o.cf;
-    c.fillStyle = col(accent); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('tin'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 8, top + 8, w - 16, bottom - top - 16);
-    const L = X + 36, Rr = R - 36;
+    const { X, R, top, bottom, col, box, mid, lines, disp, body } = g, w = R - X, cf = o.cf, L = X + 36, Rr = R - 36;
+    box();
     c.textAlign = 'left'; c.font = body(39); const bw = c.measureText(cf.badge).width + 36;   // 「농담」 표시와 구석 글
-    c.fillStyle = col('pink'); c.fillRect(L, top + 30, bw, 54); c.fillStyle = col('night-2'); c.fillText(cf.badge, L + 18, top + 69);
-    c.textAlign = 'right'; c.fillStyle = col('tin'); c.fillText(cf.corner, Rr, top + 69);
-    const metaY = bottom - 30, cellH = bottom - top >= 510 ? 80 : 72, gap = 12, cellsTop = metaY - 54 - (2 * cellH + gap), labelY = top + 138;   // 이름이 두 줄이라 칸이 낮아지면 칸 높이만 줄인다
-    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(39); c.fillText(cf.label, 540, labelY);
-    c.fillStyle = col('honey'); const room = cellsTop - 10 - (labelY + 14), [vs, vl] = fit(c, o.value, disp, 76, 44, w - 80, 0, room);
-    const vh = Math.round(vs * 1.25), vy = labelY + 14 + (room - vh * vl.length) / 2 + vs * 0.95;
-    vl.forEach((t, i) => c.fillText(t, 540, vy + i * vh));
+    c.fillStyle = col('accent'); c.fillRect(L, top + 34, bw, 58); c.fillStyle = col('ink'); c.fillText(cf.badge, L + 18, top + 77);
+    c.textAlign = 'right'; c.fillStyle = col('ink-soft'); c.fillText(cf.corner, Rr, top + 77);
+    const metaY = bottom - 36, cellH = 96, gap = 12, cellsTop = metaY - 60 - (2 * cellH + gap), labelY = top + 160;
+    c.textAlign = 'center'; c.fillText(cf.label, 540, labelY);
+    c.fillStyle = col('ink'); mid(o.value, 104, 48, w - 80, (labelY + 14 + cellsTop) / 2, cellsTop - labelY - 34);
     const cw = (Rr - L - gap) / 2;
     cf.cells.forEach((cell, i) => {
       const x = L + (i % 2) * (cw + gap), y = cellsTop + Math.floor(i / 2) * (cellH + gap);
-      c.fillStyle = cell.on ? col('honey') : col('night-3'); c.fillRect(x, y, cw, cellH);
-      c.textAlign = 'left'; c.font = body(39); c.fillStyle = cell.on ? col('night-2') : col('tin'); c.fillText(cell.name, x + 18, y + cellH / 2 + 14);
-      c.textAlign = 'right'; c.font = disp(44); c.fillStyle = cell.on ? col('night-2') : col('paper'); c.fillText(cell.val, x + cw - 18, y + cellH / 2 + 16);
+      c.fillStyle = col(cell.on ? 'accent' : 'surface-2'); c.fillRect(x, y, cw, cellH);
+      c.textAlign = 'left'; c.font = body(39); c.fillStyle = col('ink'); c.fillText(cell.name, x + 20, y + cellH / 2 + 14);
+      c.textAlign = 'right'; c.font = disp(50); c.fillText(cell.val, x + cw - 20, y + cellH / 2 + 18);
     });
-    c.textAlign = 'center'; c.fillStyle = col('tin'); c.font = body(39); lines(c, cf.meta, w - 72).slice(0, 1).forEach(t => c.fillText(t, 540, metaY));
+    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(39); lines(c, cf.meta, w - 72).slice(0, 1).forEach(t => c.fillText(t, 540, metaY));
   }
   const cardOpts = () => {
     const v = view(), cf = { badge: T.badge, corner: T.corner, label: T.label, meta: v.meta, cells: v.items.map((it, i) => ({ name: it.name, val: it.val, on: v.on.includes(i) })) };

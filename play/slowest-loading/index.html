@@ -174,7 +174,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="hankan" aria-label="안내"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 로딩도 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this loading bar is a joke.">「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 로딩도 장난으로 만든 거예요.</p></section>
 </div></div>
 <footer class="tiny"><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -246,6 +246,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
   </div>
 </footer>
+<script src="/play/toy-card.js"></script>
 <script src="/play/toy.js" defer></script>
 <script>
 // 세상에서 가장 느린 로딩: 99%에서 멈춘 막대를 보며 버틴 시간을 잰다. 핑계 40가지(고정 목록)는 4~5초마다 바뀌고, 처음 본 핑계는 도감에 쌓인다.
@@ -403,56 +404,24 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     excuseEl.textContent = EX[cur]; stampEl.hidden = !fresh;
     nextEx = setTimeout(excuse, 4000 + rnd(1001));               // 4~5초마다
   }
-  // 공유 카드: 이 장난감만의 「진행 막대 화면」 모양(1080x1350). 색·글꼴은 사이트 변수, 글자는 모두 39px 이상, 값은 화면 결과(res)와 같다.
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
-  const imgs = {}, loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const assets = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-slowest-loading.svg').then(i => { imgs.icon = i; })]);
-  const fitOne = (c, t, font, big, min, max) => { let s = big; for (; s > min; s -= 4) { c.font = font(s); if (c.measureText(t).width <= max) break; } c.font = font(s); return s; };
-  function drawCard(o) {
-    const W = 1080, H = 1350, c = card.getContext('2d'), col = css;
-    const night = col('night'), night2 = col('night-2'), night3 = col('night-3'), paper = col('paper'), honey = col('honey'), pink = col('pink'), sky = col('sky'), tin = col('tin');
-    const disp = s => `800 ${s}px ${css('font-display')}`, body = s => `${s}px ${css('font-body')}`, pix = s => `${s}px ${css('font-pixel')}`;
-    c.save(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
-    let r = 7; const rnd01 = () => (r = (r * 9301 + 49297) % 233280) / 233280;          // 별: 늘 같은 자리(가장자리 띠)
-    const zones = [[30, 30, 1020, 26], [30, 1300, 1020, 26], [30, 60, 36, 1230], [1014, 60, 36, 1230]];
-    for (let i = 0; i < 40; i++) { const [x, y, w, h] = zones[i % 4], z = i % 5 ? 6 : 12; c.fillStyle = [honey, paper, sky, night3][i % 4]; c.fillRect(x + Math.floor(rnd01() * Math.max(1, w - z)), y + Math.floor(rnd01() * Math.max(1, h - z)), z, z); }
-    if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 64, 64, 64); }
-    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', 168, 112);
+  function windowCard(c, g, o) {
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, w = R - X, ink = col('ink');
     // 진행 창: 제목줄(작업 이름 + 「장난」 표) · 99% · 막대 · 버틴 시간
-    const wx = 80, wy = 190, ww = 920, wh = 810;
-    c.fillStyle = sky; c.fillRect(wx + 14, wy + 14, ww, wh);
-    c.fillStyle = night3; c.fillRect(wx, wy, ww, wh); c.fillStyle = night2; c.fillRect(wx + 6, wy + 6, ww - 12, wh - 12);
-    c.fillStyle = night3; c.fillRect(wx + 6, wy + 6, ww - 12, 88);
-    c.fillStyle = paper; fitOne(c, o.job, body, 39, 39, ww - 300); c.fillText(o.job, wx + 34, wy + 64);
-    c.fillStyle = honey; c.fillRect(wx + ww - 6 - 160, wy + 22, 130, 56); c.fillStyle = night2; c.font = pix(39); c.textAlign = 'center'; c.fillText(o.tag, wx + ww - 6 - 160 + 65, wy + 62);
-    c.textAlign = 'center'; c.fillStyle = honey; c.font = pix(120); c.fillText('99%', 540, wy + 248);
-    const bx = wx + 50, by = wy + 290, bw = ww - 100, bh = 90;                           // 막대: 99% 칸까지 하늘색 조각, 끝에 꿀색 깜빡이
-    c.fillStyle = paper; c.fillRect(bx, by, bw, bh); c.fillStyle = night; c.fillRect(bx + 8, by + 8, bw - 16, bh - 16);
-    const iw = bw - 16, fillW = Math.floor(iw * 0.99);
-    c.fillStyle = sky; for (let x = 0; x + 36 <= fillW; x += 44) c.fillRect(bx + 8 + x, by + 8, 36, bh - 16);
-    c.fillStyle = honey; c.fillRect(bx + bw - 8 - 22, by + 8, 22, bh - 16);
-    c.textAlign = 'center'; c.fillStyle = tin; c.font = body(46); c.fillText(o.kick, 540, wy + 470);
-    c.fillStyle = honey; fitOne(c, o.value, disp, 150, 64, ww - 100); c.fillText(o.value, 540, wy + (o.tail ? 612 : 640));
-    if (o.tail) { c.fillStyle = paper; c.font = disp(60); c.fillText(o.tail, 540, wy + 698); }
-    c.fillStyle = sky; c.font = body(42); c.fillText(o.coll, 540, wy + (o.tail ? 782 : 750));
-    // 바닥: 날짜·놀이터 이름·주소·가상 상호와 「장난」 표시, 오른쪽에 젤리비
-    c.textAlign = 'left'; c.fillStyle = tin; c.font = body(39); c.fillText(o.date, 80, 1072);
-    c.fillStyle = paper; c.font = disp(48); c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', 80, 1138);
-    c.fillStyle = sky; c.font = body(39); c.fillText(o.url, 80, 1200);
-    c.fillStyle = honey; c.font = body(39); c.fillText(o.corner, 80, 1264);
-    if (imgs.hero) {
-      const x = 820, y = 1050, w = 180, h = 187;
-      c.fillStyle = pink; c.fillRect(x - 6 + 12, y - 6 + 12, w + 12, h + 12); c.fillStyle = night3; c.fillRect(x - 6, y - 6, w + 12, h + 12);
-      c.imageSmoothingEnabled = false; c.drawImage(imgs.hero, 235, 300, 290, 300, x, y, w, h);
-    }
-    c.restore();
+    box(); c.fillStyle = ink; c.fillRect(X, top, w, 92);
+    c.font = body(39); const tw = c.measureText(o.tag).width + 44;
+    c.fillStyle = col('accent'); c.fillRect(R - 24 - tw, top + 18, tw, 56); c.fillStyle = ink; c.fillText(o.tag, R - 2 - tw, top + 60);
+    c.fillStyle = col('surface'); fit(c, o.job, body, 39, 28, w - tw - 90, 1); c.fillText(o.job, X + 34, top + 60);
+    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(130); c.fillText('99%', 540, top + 220);
+    const bx = X + 50, by = top + 256, bw = w - 100;   // 막대: 99% 까지만 찬다
+    c.fillRect(bx, by, bw, 88); c.fillStyle = col('surface'); c.fillRect(bx + 6, by + 6, bw - 12, 76); c.fillStyle = col('accent'); c.fillRect(bx + 6, by + 6, (bw - 12) * .99, 76);
+    c.fillStyle = col('ink-soft'); c.font = body(46); c.fillText(o.kick, 540, top + 412);
+    c.fillStyle = ink; fit(c, o.value, disp, 116, 64, w - 100, 1); c.fillText(o.value, 540, top + (o.tail ? 520 : 556));
+    if (o.tail) { c.font = disp(56); c.fillText(o.tail, 540, top + 594); }
+    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.coll, 540, bottom - 34);
   }
   const cardData = () => res ? { kick: T.holdHead, value: dur(res.secs), tail: T.tail, coll: T.collLine(res.coll) } : { kick: T.cardKick, value: T.first, tail: '', coll: T.collLine(seen.size) };
   function paint() {
-    const o = { ...cardData(), job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee.com/play', date: dateText() };
-    if (window.mgShare && res) mgShare.note(card, { title: T.title, value: o.value }, paint);
-    return assets.then(() => mgImage.fonts(card, Object.values(o).join('') + '몽글비제작소 놀이터 Monglebee Works Playground', () => drawCard(o)));
+    return mgCard.draw(card, { ...cardData(), inner: windowCard, en, title: T.title, job: T.job, tag: T.tag, corner: T.corner, url: 'monglebee.com/play', date: dateText() });
   }
   function begin() {
     if (mode === 'run') return;

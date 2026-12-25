@@ -169,7 +169,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="hankan" aria-label="Note"><p data-ko="「밤의 문방구」는 몽글비 놀이터 속 가상의 가게예요. 실제 상호나 기관이 아니고, 이 영수증은 장난으로 만든 거예요." data-en="“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.">“Night Stationery” is an imaginary shop in the Monglebee Playground. It is not a real business or institution, and this receipt is a joke.</p></section>
 </div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -241,6 +241,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
   </div>
 </footer>
+<script src="/play/toy-card.js"></script>
 <script src="/play/toy.js" defer></script>
 <script>
 // 인생 영수증: 줄마다 쓸모 값·기분 점수를 매기고 합계·계산원 한마디를 무작위로 뽑는다. 쓴 글은 메모리에만 있고 저장·전송·주소 싣기를 하지 않는다.
@@ -305,13 +306,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     share.disabled = again.disabled = false;
     paint();
   }
-  // 공유 카드: 이 장난감만의 모양. 밤 바탕 위에 영수증 종이(위아래 톱니)를 세우고, 화면 영수증과 같은 줄·합계·한마디를 그대로 옮긴다.
-  const W = 1080, H = 1350, PX = 140, PW = 800, IN = 50, TOOTH = 20;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
-  const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const imgs = {};
-  const cardText = () => T.title + T.shop + T.shopSub + T.sum + T.cardFun + T.note + T.clerk + T.remarks.join('') + T.stamps.join('') + T.tag + T.first + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789,.:+₩원 ' + (rc ? rc.lines.map(l => l.t).join('') + dateText() : '');
-  const ready = Promise.all([loadImg('/img/hero-night-stationery.png').then(i => { imgs.hero = i; }), loadImg('/img/px/play-life-receipt.svg').then(i => { imgs.icon = i; })]);
+  // 공유 카드: 이 장난감만의 모양. 꿀색 바탕 위에 영수증 종이(위아래 톱니)를 세우고, 화면 영수증과 같은 줄·합계·한마디를 그대로 옮긴다.
+  const PX = 140, PW = 800, IN = 50, TOOTH = 20;
   function dash(c, x1, x2, y, col) { c.strokeStyle = col; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke(); c.setLineDash([]); }
   function paperShape(c, x, y, w, h, fill) {   // 위아래가 톱니인 종이
     c.fillStyle = fill; c.beginPath(); c.moveTo(x, y + TOOTH);
@@ -321,55 +317,49 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     c.closePath(); c.fill();
   }
   function fitText(c, t, max) { if (c.measureText(t).width <= max) return t; const s = [...t]; while (s.length > 1 && c.measureText(s.join('') + '…').width > max) s.pop(); return s.join('') + '…'; }
-  function paintCard() {
-    const c = card.getContext('2d'), night = css('night'), night2 = css('night-2'), night3 = css('night-3'), paper = css('paper'), ink = css('ink'), soft = css('ink-soft'), honey = css('honey'), pink = css('pink'), sky = css('sky'), tin = css('tin');
-    const disp = s => `800 ${s}px ${css('font-display')}`, body = s => `${s}px ${css('font-body')}`, pix = s => `${s}px ${css('font-pixel')}`;
-    c.save(); c.textBaseline = 'alphabetic';
-    c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
-    c.fillStyle = honey; c.font = pix(42); c.textAlign = 'left';
-    if (imgs.icon) { c.imageSmoothingEnabled = false; c.drawImage(imgs.icon, 80, 62, 64, 64); }
-    c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', 168, 110);
+  function receipt(c, g) {
+    const { S, font, col, foot } = g, ink = col('ink'), soft = col('ink-soft'), body = s => font(s, 500);
+    c.fillStyle = col('accent'); c.fillRect(0, 0, S, S);
     const L = rc ? rc.lines : [], n = L.length;
-    // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장
-    const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), py = 140, ph = rc ? HEAD + n * PER + TAIL : 700;
-    paperShape(c, PX + 14, py + 14, PW, ph, pink); paperShape(c, PX, py, PW, ph, paper);
-    if (imgs.hero) { c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(900, 30, 110, 106); c.drawImage(imgs.hero, 235, 300, 290, 300, 906, 36, 98, 94); }
+    // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장. 길면 종이를 통째로 줄여 정사각형에 넣는다
+    const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), ph = rc ? HEAD + n * PER + TAIL : 700, k = Math.min(1.15, 950 / ph), py = 0;
+    c.save(); c.translate(540, 30 + (950 - ph * k) / 2); c.scale(k, k); c.translate(-PX - PW / 2, 0);
+    paperShape(c, PX, py, PW, ph, col('surface'));
     const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
     c.font = body(39); const tw = c.measureText(T.tag).width + 36;   // 장난 표시
-    c.fillStyle = ink; c.fillRect(x1, py + 54, tw, 56); c.fillStyle = honey; c.fillText(T.tag, x1 + 18, py + 94);
-    c.textAlign = 'center'; c.fillStyle = ink; c.font = disp(60); c.fillText(T.shop, cx, py + 156);
+    c.fillStyle = ink; c.fillRect(x1, py + 44, tw, 56); c.fillStyle = col('surface'); c.fillText(T.tag, x1 + 18, py + 86);
+    c.textAlign = 'center'; c.fillStyle = ink; c.font = font(60); c.fillText(T.shop, cx, py + 156);
     c.fillStyle = soft; c.font = body(39); c.fillText(T.shopSub, cx, py + 208);
     dash(c, x1, x2, py + 232, soft);
     if (!rc) {
-      c.fillStyle = ink; c.font = disp(52); c.fillText(T.first, cx, py + 420); c.fillStyle = soft; c.font = body(39); c.fillText(T.cardFun, cx, py + 500);
+      c.fillStyle = ink; c.font = font(52); c.fillText(T.first, cx, py + 420); c.fillStyle = soft; c.font = body(39); c.fillText(T.cardFun, cx, py + 500);
     } else {
-      c.textAlign = 'left'; c.fillStyle = soft; c.font = pix(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 278);
-      c.textAlign = 'right'; c.font = body(39); c.fillText(dateText(), x2, py + 278);
+      c.textAlign = 'left'; c.fillStyle = soft; c.font = body(39); c.fillText(`${T.no} ${rc.no}`, x1, py + 278);
+      c.textAlign = 'right'; c.fillText(dateText(), x2, py + 278);
       dash(c, x1, x2, py + 300, soft);
       L.forEach((l, i) => {   // 줄마다: 위 칸에 한 일, 아래 칸에 쓸모·기분
         const yy = py + 346 + i * PER;
         c.textAlign = 'left'; c.fillStyle = ink; c.font = body(39); c.fillText(fitText(c, l.t, x2 - x1), x1, yy);
-        c.textAlign = 'right'; c.fillStyle = ink; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 52);
+        c.textAlign = 'right'; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 52);
         if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 29) / 2, soft); c.globalAlpha = 1; }
       });
       let y = py + HEAD + n * PER;
       c.strokeStyle = ink; c.lineWidth = 4; [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + d); c.lineTo(x2, y + d); c.stroke(); });
-      const tot = `${T.worth(rc.sv)} · ${T.mood(rc.sk)}`; let ts = 44; c.font = disp(ts);
+      const tot = `${T.worth(rc.sv)} · ${T.mood(rc.sk)}`; let ts = 44; c.font = font(ts);
       c.textAlign = 'left'; c.fillStyle = ink; const lw = c.measureText(T.sum).width + 24;   // 합계 글자와 값이 겹치지 않게 값 글씨를 39px 까지 줄인다
-      while (c.measureText(tot).width > x2 - x1 - lw && ts > 39) { ts -= 1; c.font = disp(ts); }
-      c.font = disp(44); c.fillText(T.sum, x1, y + 62); c.font = disp(ts); c.textAlign = 'right'; c.fillText(tot, x2, y + 62);
+      while (c.measureText(tot).width > x2 - x1 - lw && ts > 39) { ts -= 1; c.font = font(ts); }
+      c.font = font(44); c.fillText(T.sum, x1, y + 62); c.font = font(ts); c.textAlign = 'right'; c.fillText(tot, x2, y + 62);
       [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + 86 + d); c.lineTo(x2, y + 86 + d); c.stroke(); });
-      c.textAlign = 'center'; c.fillStyle = ink;
-      let s = 52; c.font = disp(s); while (c.measureText(T.clerk + rc.remark).width > x2 - x1 && s > 39) { s -= 1; c.font = disp(s); }
-      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 140);
-      c.save(); c.translate(cx, y + 190); c.rotate(-0.05); c.font = body(39);
-      const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.strokeStyle = pink; c.lineWidth = 5; c.strokeRect(-sw / 2, -30, sw, 60);
-      c.fillStyle = ink; c.fillText(fitText(c, rc.stamp, sw - 30), 0, 13); c.restore();
+      c.textAlign = 'center';
+      let s = 52; c.font = font(s); while (c.measureText(T.clerk + rc.remark).width > x2 - x1 && s > 39) { s -= 1; c.font = font(s); }
+      c.fillText(fitText(c, T.clerk + rc.remark, x2 - x1), cx, y + 150);
+      c.save(); c.translate(cx, y + 204); c.rotate(-0.04); c.font = body(39);
+      const sw = Math.min(c.measureText(rc.stamp).width + 40, x2 - x1); c.fillStyle = col('accent'); c.fillRect(-sw / 2, -30, sw, 60);
+      c.fillStyle = ink; c.fillText(fitText(c, rc.stamp, sw - 30), 0, 14); c.restore();
     }
-    c.textAlign = 'left'; c.fillStyle = sky; c.font = body(39); c.fillText('monglebee.com/en/play', 80, H - 40);
-    c.restore();
+    c.restore(); c.textAlign = 'center'; c.fillStyle = ink; c.font = body(34); c.fillText(foot + '  monglebee.com/en/play', 540, 1044);
   }
-  const paint = () => { if (window.mgShare && rc) mgShare.note(card, { title: T.title, value: rc.stamp }, paint); return ready.then(() => mgImage.fonts(card, cardText(), paintCard)); };
+  const paint = () => mgCard.draw(card, { full: receipt, en, title: T.title, value: rc ? rc.stamp : T.first, txt: rc ? rc.lines.map(l => l.t).join('') : '' });
 
   function print() {
     let ls = readLines();

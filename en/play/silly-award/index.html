@@ -131,7 +131,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <div class="cert" id="result" aria-live="polite"><p class="tag" data-ko="장난" data-en="JOKE">JOKE</p><p class="why" data-ko="「상장 받기」를 누르면 여기에 상장이 나와요." data-en="Press “Get my certificate” and it appears here.">Press “Get my certificate” and it appears here.</p></div>
 <button class="btn-share" id="share" type="button" disabled data-ko="상장 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -293,19 +293,15 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   // 기록 카드 안쪽: 이중 테두리 상장 용지(꿀색 겉 테두리 + 남색 안쪽 줄), 상 이름이 가장 크고 도장이 오른쪽 가장자리에 걸친다. 글은 화면과 같은 값(o)을 쓴다.
   function certificate(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body, imgs } = g, w = R - X, h = bottom - top;
-    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('honey'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper'); c.fillRect(X + 10, top + 10, w - 20, h - 20);
-    c.strokeStyle = col('ink'); c.lineWidth = 4; c.strokeRect(X + 30, top + 30, w - 60, h - 60);
-    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(42); c.fillText(o.kicker, 540, top + 112);
-    c.fillStyle = col('ink'); const room = h - 300, [s, l] = fit(c, o.value, disp, 104, 52, w - 160, 0, room);
-    const vh = Math.round(s * 1.25); l.forEach((t, i) => c.fillText(t, 540, top + 150 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
-    c.textAlign = 'left'; c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, X + 60, bottom - 56);
-    if (imgs.stamp) { c.imageSmoothingEnabled = false; c.save(); c.translate(R - 30, bottom - 80); c.rotate(-0.14); c.drawImage(imgs.stamp, -85, -85, 170, 170); c.restore(); }
+    const { X, R, top, bottom, col, box, mid, body } = g;
+    box('accent'); c.fillStyle = col('surface'); c.fillRect(X + 26, top + 26, R - X - 52, bottom - top - 52);
+    c.strokeStyle = col('ink'); c.lineWidth = 4; c.strokeRect(X + 44, top + 44, R - X - 88, bottom - top - 88);
+    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(44); c.fillText(o.kicker, 540, top + 136);
+    c.fillText(o.sub, 540, bottom - 92);
+    c.fillStyle = col('ink'); mid(o.value, 140, 56, 760, (top + bottom) / 2 + 6, 380);
   }
   const paint = () => mgCard.draw(card, {
-    en, inner: certificate, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun, subGap: 120,
+    en, inner: certificate, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun,
     url: 'monglebee.com/en/play', date: dateText()
   });
   go.addEventListener('click', show);

@@ -150,7 +150,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <a class="go" href="/en/hankan/" data-ko="한칸 문방구 보러 가기" data-en="See Hankan">See Hankan</a>
 </section>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -348,36 +348,31 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   // 기록 카드 안쪽: 운세 쪽지 한 장. 화면 결과와 같은 운세 한 줄·행운의 색·한 줄 처방을 담고, 쓴 글씨가 있으면 쪽지 왼쪽 칸에 그린다(기기 안에서만).
   function slip(c, g, o) {
-    const { X, R, top, bottom, col, fit, lines, disp, body } = g, w = R - X, h = bottom - top, ix = X + 50, iw = w - 100;
-    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('night-2'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.fillStyle = col('pink'); c.fillRect(X + 6, top + 6, w - 12, 76);
-    c.textAlign = 'center'; c.fillStyle = col('night-2'); c.font = body(39); c.fillText(T.slip, 540, top + 58);
-    c.fillStyle = col('ink-soft'); c.textAlign = 'left'; c.font = body(39);
+    const { X, R, top, bottom, col, box, mid, lines, body } = g, w = R - X, ix = X + 44, iw = w - 88;
+    box(); c.fillStyle = col('ink'); c.fillRect(X, top, w, 84);
+    c.textAlign = 'center'; c.fillStyle = col('surface'); c.font = body(42); c.fillText(T.slip, 540, top + 58);
+    c.textAlign = 'left'; c.font = body(39);
     const rows = fortune ? [`${T.color}: ${fortune.color[0]}`, `${T.tip}: ${fortune.tip}`] : [], bl = [];
     rows.forEach((t, i) => lines(c, t, iw - (i ? 0 : 56)).forEach(l => bl.push([i, l])));
-    const note = lines(c, o.sub, iw)[0], bh = (bl.length + 1) * 48 + 20;
-    const ink = o.ink && o.ink.strokes.length ? o.ink : null, top2 = top + 76 + 14, room = h - 76 - 14 - bh - 30, tx0 = ink ? ix + 250 : ix, tw = ink ? iw - 250 : iw;
+    const note = lines(c, o.sub, iw)[0], bh = (bl.length + 1) * 54 + 24;
+    const ink = o.ink && o.ink.strokes.length ? o.ink : null, top2 = top + 84 + 26, room = bottom - bh - 34 - top2, pw = 330, tx0 = ink ? ix + pw + 24 : ix, tw = ink ? iw - pw - 24 : iw;
     if (ink) {
-      c.fillStyle = col('night'); c.fillRect(ix, top2, 230, room); c.strokeStyle = col('night-3'); c.lineWidth = 4; c.strokeRect(ix, top2, 230, room);
-      const a = ink.w / ink.h, dw = Math.min(190, (room - 30) * a), dh = dw / a, ox = ix + (230 - dw) / 2, oy = top2 + (room - dh) / 2, k = dw / ink.w;
-      c.strokeStyle = c.fillStyle = col('paper'); c.lineCap = c.lineJoin = 'round';
+      c.fillStyle = col('bg'); c.fillRect(ix, top2, pw, room); c.strokeStyle = c.fillStyle = col('ink'); c.lineWidth = 4; c.strokeRect(ix + 2, top2 + 2, pw - 4, room - 4);
+      const a = ink.w / ink.h, dw = Math.min(pw - 30, (room - 30) * a), dh = dw / a, ox = ix + (pw - dw) / 2, oy = top2 + (room - dh) / 2, k = dw / ink.w;
+      c.lineCap = c.lineJoin = 'round';
       for (const st of ink.strokes) {
         if (st.length === 1) { c.beginPath(); c.arc(ox + st[0][0] * dw, oy + st[0][1] * dh, Math.max(4, st[0][2] * k) / 2, 0, 7); c.fill(); continue; }
         for (let i = 1; i < st.length; i++) { c.lineWidth = Math.max(4, st[i][2] * k); c.beginPath(); c.moveTo(ox + st[i - 1][0] * dw, oy + st[i - 1][1] * dh); c.lineTo(ox + st[i][0] * dw, oy + st[i][1] * dh); c.stroke(); }
       }
     }
-    c.textAlign = 'center'; c.fillStyle = col('ink');
-    const [s, l] = fit(c, o.value, disp, 64, 44, tw, 0, room), vh = Math.round(s * 1.25);
-    l.forEach((t, i) => c.fillText(t, tx0 + tw / 2, top2 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
-    c.strokeStyle = col('tin'); c.lineWidth = 3; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(ix, top + h - bh - 8); c.lineTo(ix + iw, top + h - bh - 8); c.stroke(); c.setLineDash([]);
-    c.textAlign = 'left'; let y = top + h - bh + 40;
-    bl.forEach(([i, t], n) => { c.fillStyle = col('ink-soft'); c.font = body(39); if (i === 0 && !bl[n - 1]) { c.fillStyle = col(fortune.color[1]); c.fillRect(ix, y - 30, 38, 38); c.strokeStyle = col('ink'); c.lineWidth = 3; c.strokeRect(ix, y - 30, 38, 38); c.fillStyle = col('ink-soft'); c.fillText(t, ix + 56, y); } else c.fillText(t, ix, y); y += 48; });
+    c.textAlign = 'center'; c.fillStyle = col('ink'); mid(o.value, 92, 44, tw, top2 + room / 2, room, tx0 + tw / 2);
+    c.strokeStyle = col('hair'); c.lineWidth = 4; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(ix, bottom - bh - 14); c.lineTo(ix + iw, bottom - bh - 14); c.stroke(); c.setLineDash([]);
+    c.textAlign = 'left'; c.font = body(39); let y = bottom - bh + 36;
+    bl.forEach(([i, t], n) => { c.fillStyle = col('ink-soft'); if (i === 0 && !bl[n - 1]) { c.fillStyle = col(fortune.color[1]); c.fillRect(ix, y - 32, 38, 38); c.strokeStyle = col('ink'); c.lineWidth = 3; c.strokeRect(ix, y - 32, 38, 38); c.fillStyle = col('ink-soft'); c.fillText(t, ix + 56, y); } else c.fillText(t, ix, y); y += 54; });
     c.fillStyle = col('ink-soft'); c.fillText(note, ix, y);
   }
   const paint = () => mgCard.draw(card, {
-    en, inner: slip, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun, subGap: 120,
+    en, inner: slip, title: T.title, kicker: T.kicker, value: fortune ? fortune.line : T.first, sub: T.cardFun,
     ink: strokes.length ? { strokes, w: pad.clientWidth, h: pad.clientHeight } : null,   // 저장·공유할 때 쓴 획만 카드 안에 그린다(기기 안에서만)
     url: 'monglebee.com/en/play', date: dateText()
   });

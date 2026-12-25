@@ -163,7 +163,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="한숨 등급 도감" data-en="Sigh Grade Book">한숨 등급 도감</b><span id="dexCount"></span></h2><ol id="dex"></ol><p class="note" id="dexNote"></p></section>
 </div></div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 
 <footer class="site-foot">
@@ -334,74 +334,34 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     $('#lang').textContent = en ? '한글' : 'EN'; $('#lang').setAttribute('aria-label', en ? '한국어로 보기' : '영어로 보기');
     stage.setAttribute('aria-label', T.stage); $('.meter').setAttribute('aria-label', T.well);
   }
-  // 이 장난감만의 기록지 카드: 방눈종이에 한숨 파형(길이에 따라 커짐), 여덟 칸 등급 눈금, 도장. 글자는 모두 39px 이상. 값은 화면과 같은 문장.
-  const HERO = '/img/hero-night-stationery.png', BEE = [235, 300, 290, 300];
-  let hero = null; { const i = new Image(); i.onload = () => { hero = i; }; i.src = HERO; }
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
-  function wrap(c, t, max) {
-    const out = []; let row = '';
-    for (const w of String(t).split(' ')) { const next = row ? row + ' ' + w : w; if (c.measureText(next).width > max && row) { out.push(row); row = w; } else row = next; }
-    if (row) out.push(row); return out;
-  }
-  function fitText(c, t, font, big, min, max, maxLines) {
-    for (let s = big; s >= min; s -= 4) { c.font = font(s); const l = wrap(c, t, max); if (l.length <= maxLines) return [s, l]; }
-    c.font = font(min); return [min, wrap(c, t, max)];
-  }
-  function paintCard() {
-    const c = canvas.getContext('2d'), W = 1080, H = 1350, X = 80, R = 1000;
-    const night = css('night'), night2 = css('night-2'), night3 = css('night-3'), paper = css('paper'), honey = css('honey'), pink = css('pink'), sky = css('sky'), tin = css('tin');
-    const disp = s => `800 ${s}px ${css('font-display')}`, body = s => `${s}px ${css('font-body')}`, pix = s => `${s}px ${css('font-pixel')}`;
-    const v = last.v, name = gname(last.i), line = T.line(v, name);
-    c.save(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    c.fillStyle = night2; c.fillRect(0, 0, W, H); c.fillStyle = night; c.fillRect(24, 24, W - 48, H - 48);
-    c.fillStyle = honey; c.font = pix(42); c.fillText(en ? 'Monglebee Works Playground' : '몽글비제작소 놀이터', X, 112);
-    c.textAlign = 'right'; c.fillStyle = pink; c.font = body(40); c.fillText(T.ckick, R, 112); c.textAlign = 'left';
-    c.fillStyle = paper; const [ts, tl] = fitText(c, T.title, disp, 84, 56, 920, 1); c.font = disp(ts); c.fillText(tl[0], X, 214);
-    // 기록지: 방눈 + 한숨 파형
-    const px = X, py = 262, pw = R - X, ph = 310;
-    c.fillStyle = night3; c.fillRect(px, py, pw, ph); c.fillStyle = night2; c.fillRect(px + 6, py + 6, pw - 12, ph - 12);
-    c.strokeStyle = night3; c.lineWidth = 2; c.beginPath();
-    for (let x = px + 46; x < px + pw - 6; x += 46) { c.moveTo(x, py + 6); c.lineTo(x, py + ph - 6); }
-    for (let y = py + 46; y < py + ph - 6; y += 46) { c.moveTo(px + 6, y); c.lineTo(px + pw - 6, y); }
+  function sighCard(c, g, o) {   // 이 장난감만의 기록지: 방눈종이에 한숨 파형(길이에 따라 커짐), 도장, 여덟 칸 등급 눈금. 값은 화면과 같은 문장
+    const { X, R, top, bottom, col, fit, mid, disp, body } = g, { v, i: at } = o.sigh, w = R - X, ph = 290, ink = col('ink');
+    c.fillStyle = ink; c.fillRect(X, top, w, ph); c.fillStyle = col('surface'); c.fillRect(X + 6, top + 6, w - 12, ph - 12);
+    c.strokeStyle = col('hair'); c.lineWidth = 2; c.beginPath();
+    for (let x = X + 46; x < R - 6; x += 46) { c.moveTo(x, top + 6); c.lineTo(x, top + ph - 6); }
+    for (let y = top + 46; y < top + ph - 6; y += 46) { c.moveTo(X + 6, y); c.lineTo(R - 6, y); }
     c.stroke();
-    const amp = 20 + 60 * (1 - Math.exp(-v / 6)), cy = py + ph / 2, cyc = 5 + Math.min(10, v) * 0.5;
-    c.strokeStyle = sky; c.lineWidth = 8; c.lineJoin = 'round'; c.beginPath();
-    for (let x = 0; x <= pw - 40; x += 6) { const k = x / (pw - 40), y = cy - Math.sin(k * Math.PI) * amp * Math.sin(k * cyc * Math.PI * 2 / 2); x ? c.lineTo(px + 20 + x, y) : c.moveTo(px + 20, y); }
+    const amp = 20 + 70 * (1 - Math.exp(-v / 6)), cyc = 5 + Math.min(10, v) * 0.5;
+    c.strokeStyle = ink; c.lineWidth = 10; c.lineJoin = 'round'; c.beginPath();
+    for (let x = 0; x <= w - 40; x += 6) { const k = x / (w - 40); c.lineTo(X + 20 + x, top + 130 - Math.sin(k * Math.PI) * amp * Math.sin(k * cyc * Math.PI)); }
     c.stroke();
-    // 도장 (화면의 도장과 같은 글, 파형 아래쪽 띠에 한 줄)
-    c.save(); c.font = disp(44);
-    const [ss, sl] = fitText(c, name, disp, 44, 40, 560, 2), sh = Math.round(ss * 1.25), sw = Math.min(600, Math.max(...sl.map(t => c.measureText(t).width)) + 44), sH = sh * sl.length + 18;
-    c.translate(R - 30 - sw / 2, py + ph - 14 - sH / 2); c.rotate(-0.04);
-    c.fillStyle = pink; c.fillRect(-sw / 2 - 5, -sH / 2 - 5, sw + 10, sH + 10); c.fillStyle = night2; c.fillRect(-sw / 2, -sH / 2, sw, sH);
-    c.fillStyle = pink; c.textAlign = 'center'; c.font = disp(ss); sl.forEach((t, i) => c.fillText(t, 0, -sH / 2 + 9 + ss + i * sh - 6)); c.restore();
-    // 여덟 칸 등급 눈금: 이 등급까지 채우고 지금 칸은 분홍 테두리
-    const gx = X, gy = 676, gw = (R - X) / N;
-    c.textAlign = 'left'; c.fillStyle = tin; c.font = body(40); c.fillText(T.gl(last.i), X, gy - 18);
-    for (let i = 0; i < N; i++) {
-      c.fillStyle = i === last.i ? pink : night3; c.fillRect(gx + i * gw, gy, gw - 6, 90); c.fillStyle = i <= last.i ? honey : night2; c.fillRect(gx + i * gw + 6, gy + 6, gw - 18, 78);
-      c.fillStyle = i <= last.i ? night2 : tin; c.font = pix(40); c.textAlign = 'center'; c.fillText(String(i + 1), gx + i * gw + gw / 2 - 3, gy + 60);
+    const [ss, sl] = fit(c, o.name, disp, 52, 40, 620, 2), sw = Math.max(...sl.map(t => c.measureText(t).width)) + 52, sh = ss * 1.2 * sl.length + 24;
+    c.save(); c.translate(R - 34 - sw / 2, top + ph - 10 - sh / 2); c.rotate(-0.04);
+    c.fillStyle = col('accent'); c.fillRect(-sw / 2, -sh / 2, sw, sh); c.fillStyle = ink; c.textAlign = 'center'; sl.forEach((t, i) => c.fillText(t, 0, (i - (sl.length - 1) / 2) * ss * 1.2 + ss * .36)); c.restore();
+    // 여덟 칸 등급 눈금: 이 등급까지 꿀색으로 채운다
+    const gy = top + 380, gw = w / N;
+    c.textAlign = 'left'; c.fillStyle = col('ink-soft'); c.font = body(40); c.fillText(T.gl(at), X, gy - 20);
+    c.textAlign = 'center'; for (let i = 0; i < N; i++) {
+      c.fillStyle = i === at ? ink : col('hair'); c.fillRect(X + i * gw, gy, gw - 6, 84); c.fillStyle = col(i <= at ? 'accent' : 'surface-2'); c.fillRect(X + i * gw + 6, gy + 6, gw - 18, 72);
+      c.fillStyle = col(i <= at ? 'ink' : 'ink-soft'); c.font = disp(40); c.fillText(String(i + 1), X + i * gw + gw / 2 - 3, gy + 57);
     }
-    // 값 한 줄(화면과 같은 문장)
-    c.fillStyle = honey; c.textAlign = 'center';
-    let [vs, vl] = fitText(c, line, disp, 100, 60, 920, 1); if (vl.length > 1) [vs, vl] = fitText(c, line, disp, 96, 48, 900, 2);
-    const vh = Math.round(vs * 1.25), vy = 790 + (230 - vh * vl.length) / 2 + vs * 0.9;
-    c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, vy + i * vh));
-    c.fillStyle = tin; c.font = body(40); c.textAlign = 'left'; wrap(c, T.csub(seen.size), 920).slice(0, 1).forEach(t => c.fillText(t, X, 1052));
-    // 바닥
-    if (hero) {   // 젤리비 + 꿀단지 소장 (대표 그림에서 오려 씀)
-      c.imageSmoothingEnabled = false; c.fillStyle = night3; c.fillRect(R - 302, 1136, 182, 188); c.drawImage(hero, BEE[0], BEE[1], BEE[2], BEE[3], R - 296, 1142, 170, 176);
-      c.fillStyle = honey; c.fillRect(R - 116, 1084, 122, 240); c.drawImage(hero, 950, 80, 270, 590, R - 110, 1090, 110, 228);
-    }
-    c.textAlign = 'left'; c.fillStyle = tin; c.font = body(40); c.fillText(dateText(), X, 1120);
-    c.fillStyle = paper; c.font = disp(48); c.fillText(en ? 'Monglebee Playground' : '몽글비 놀이터', X, 1196);
-    c.fillStyle = sky; c.font = body(40); c.fillText('monglebee.com/play', X, 1264);   // 영어판 주소는 build.py 가 바꾼다
-    c.restore();
+    c.fillStyle = ink; mid(o.value, 100, 52, w, gy + 84 + 86, 160);
+    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.book, 540, bottom - 6);
   }
   function drawCard() {
     if (!last) return Promise.resolve();
-    if (window.mgShare) mgShare.note(canvas, { title: T.title, value: T.line(last.v, gname(last.i)), key: GKEYS[last.i] }, drawCard);
-    const txt = Object.values(T).flat().filter(x => typeof x === 'string').join('') + GRADES.map(g => g[en ? 2 : 1]).join('') + T.line(last.v, gname(last.i)) + T.csub(seen.size) + dateText() + 'Monglebee Playground 몽글비 놀이터 Monglebee Works Playground 몽글비제작소 놀이터 0123456789';
-    return mgImage.fonts(canvas, txt, () => { if (last) paintCard(); });
+    const name = gname(last.i), book = T.csub(seen.size);
+    return mgCard.draw(canvas, { inner: sighCard, redraw: drawCard, sigh: last, name, book, en, title: T.title, value: T.line(last.v, name), key: GKEYS[last.i], url: 'monglebee.com/play', date: dateText() });   // 영어판 주소는 build.py 가 바꾼다
   }
   $('#share').addEventListener('click', async () => {
     if (!last) return; await mgCard.ready; await drawCard();

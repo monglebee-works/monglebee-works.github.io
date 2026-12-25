@@ -141,7 +141,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="result" id="result" hidden aria-live="polite"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 하기" data-en="Again">다시 하기</button><button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">기록 카드 저장·공유</button></div></section>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -305,19 +305,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   // 기록 카드 안쪽: 약관 종이 한 장 + 「동의함」 도장이 종이 아래 가장자리에 걸친다. 글은 화면과 같은 값(o)을 쓴다.
   function termsPaper(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X, h = bottom - top;
-    c.fillStyle = col('mint'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('night-3'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper-2'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.textAlign = 'center'; c.fillStyle = col('ink'); c.font = body(42); c.fillText(o.kicker, 540, top + 82);
-    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, 540, top + 138);
-    c.fillStyle = col('tin'); c.fillRect(X + 40, top + 166, w - 80, 4);
-    c.fillStyle = col('ink'); const room = h - 330, [s, l] = fit(c, o.value, disp, 84, 48, w - 100, 0, room);
-    const vh = Math.round(s * 1.25); l.forEach((t, i) => c.fillText(t, 540, top + 200 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
-    c.save(); c.translate(R - 150, bottom - 66); c.rotate(-0.21); c.font = disp(64);
-    const sw = c.measureText(o.stamp).width + 56;
-    c.fillStyle = col('paper-2'); c.fillRect(-sw / 2, -56, sw, 112); c.strokeStyle = col('pink'); c.lineWidth = 8; c.strokeRect(-sw / 2, -56, sw, 112);
-    c.fillStyle = col('night-2'); c.fillText(o.stamp, 0, 22); c.restore();
+    const { R, top, bottom, col, box, mid, disp, body } = g;
+    box(); c.textAlign = 'center'; c.fillStyle = col('ink'); c.font = body(44); c.fillText(o.kicker, 540, top + 92);
+    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, 540, top + 152);
+    c.fillStyle = col('hair'); c.fillRect(120, top + 186, 840, 4);
+    c.fillStyle = col('ink'); mid(o.value, 124, 56, 820, top + 366, 330);
+    c.save(); c.translate(R - 180, bottom - 88); c.rotate(-0.14); c.font = disp(68);
+    const sw = c.measureText(o.stamp).width + 64;
+    c.fillStyle = col('accent'); c.fillRect(-sw / 2, -60, sw, 120); c.fillStyle = col('ink'); c.fillText(o.stamp, 0, 25); c.restore();
   }
   function drawCard() {
     return mgCard.draw(canvas, { en, title: T.title, kicker: T.ckick, value: T.line(tries), sub: T.csub, stamp: T.agreed, inner: termsPaper, url: 'monglebee.com/play', date: dateText() });

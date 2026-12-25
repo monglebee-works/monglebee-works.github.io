@@ -146,7 +146,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 <section class="card" aria-label="Record card"><p class="card-kicker" id="kicker">내가 본 거꾸로 시계</p><p class="card-record" id="record"></p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee.com/en/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="https://youtube.com/shorts/tJOsnnwgbcI" target="_blank" rel="noopener" data-ko="쇼츠로 보기" data-en="Watch the Short (Korean)">Watch the Short (Korean)</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -283,29 +283,23 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
 
   // 기록 카드 안쪽: 화면 숫자판과 같은 시계를 그대로 그린다(숫자 방향·바늘 방향·시각이 화면과 같다). 왼쪽 시계, 오른쪽 글.
   function dialCard(c, g, o, d) {
-    const { X, R, top, bottom, col, fit, lines, disp, body } = g, w = R - X, h = bottom - top, k = dir();
-    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('night-3'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    const r = 185, cx = X + 40 + r, cy = top + h / 2, u = r / 96, pol = (deg, rr) => [rr * Math.sin(deg * Math.PI / 180), -rr * Math.cos(deg * Math.PI / 180)];
-    c.save(); c.translate(cx, cy); c.scale(u, u); c.lineCap = 'round';
-    c.beginPath(); c.arc(0, 0, 96, 0, 7); c.fillStyle = col('night'); c.fill(); c.strokeStyle = col('honey'); c.lineWidth = 3; c.stroke();
-    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = pol(i * 6, big ? 80 : 86), [x2, y2] = pol(i * 6, 92); c.strokeStyle = col(big ? 'honey' : 'tin'); c.lineWidth = big ? 2.4 : 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
-    c.fillStyle = col('paper'); c.font = disp(20); c.textAlign = 'center'; c.textBaseline = 'middle';
-    for (let n = 1; n <= 12; n++) { const [x, y] = pol(k * n * 30, 63); c.fillText(String(n), x, y); }
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, k = dir();
+    box();
+    const r = 212, u = r / 96, pol = (deg, rr) => [rr * Math.sin(deg * Math.PI / 180), -rr * Math.cos(deg * Math.PI / 180)];
+    c.save(); c.translate(540, top + 36 + r); c.scale(u, u); c.lineCap = 'round';
+    c.beginPath(); c.arc(0, 0, 94, 0, 7); c.fillStyle = col('accent'); c.fill(); c.strokeStyle = c.fillStyle = col('ink'); c.lineWidth = 3; c.stroke();
+    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = pol(i * 6, big ? 80 : 86), [x2, y2] = pol(i * 6, 90); c.lineWidth = big ? 2.4 : 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    c.font = disp(18); c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let n = 1; n <= 12; n++) { const [x, y] = pol(k * n * 30, 66); c.fillText(String(n), x, y); }
     const h0 = d.getHours() % 12, m0 = d.getMinutes(), s0 = d.getSeconds();
-    [[k * (h0 * 30 + m0 * 0.5), 6, 48, 'paper', 5], [k * (m0 * 6 + s0 * 0.1), 8, 70, 'sky', 3.4], [k * s0 * 6, 12, 80, 'pink', 1.6]].forEach(([deg, back, len, name, lw]) => {
+    [[k * (h0 * 30 + m0 * 0.5), 6, 42, 'ink', 6], [k * (m0 * 6 + s0 * 0.1), 8, 70, 'ink', 3.4], [k * s0 * 6, 12, 80, 'surface', 1.8]].forEach(([deg, back, len, name, lw]) => {
       c.save(); c.rotate(deg * Math.PI / 180); c.strokeStyle = col(name); c.lineWidth = lw; c.beginPath(); c.moveTo(0, back); c.lineTo(0, -len); c.stroke(); c.restore();
     });
-    c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fillStyle = col('honey'); c.fill(); c.restore();
-    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    const tx = cx + r + 50, tw = R - 36 - tx, kk = fit(c, o.kicker, body, 40, 39, tw, 2), kl = kk[1];
-    const [vs, vl] = fit(c, o.value, disp, 88, 52, tw, 1), sl = (c.font = body(39), o.sub.split(/(?<=,)\s*/).flatMap(t => lines(c, t, tw)));   // 쉼표에서 먼저 끊어 한 낱말만 덜렁 남지 않게
-    const kh = kl.length * 50, vh = vs * 1.25, sh = sl.length * 50, blockH = kh + 24 + vh + 24 + sh;
-    let y = cy - blockH / 2;
-    c.fillStyle = col('pink'); c.font = body(39); kl.forEach((t, i) => c.fillText(t, tx, y + 40 + i * 50)); y += kh + 24;
-    c.fillStyle = col('honey'); c.font = disp(vs); c.fillText(vl[0], tx, y + vs * 0.95); y += vh + 24;
-    c.fillStyle = col('tin'); c.font = body(39); sl.forEach((t, i) => c.fillText(t, tx, y + 36 + i * 50));
+    c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fillStyle = col('ink'); c.fill(); c.restore();
+    c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+    c.fillStyle = col('ink-soft'); fit(c, o.kicker, body, 40, 28, 840, 1); c.fillText(o.kicker, 540, top + 512);
+    fit(c, o.sub, body, 40, 28, 840, 1); c.fillText(o.sub, 540, bottom - 28);
+    c.fillStyle = col('ink'); fit(c, o.value, disp, 96, 52, 840, 1); c.fillText(o.value, 540, top + 610);
   }
   function drawCard() {
     const en = state.lang === 'en', d = new Date();
