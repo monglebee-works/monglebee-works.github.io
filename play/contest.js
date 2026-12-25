@@ -13,6 +13,7 @@ window.mgContest = o => {
     [82, ['오, 제법이시오', '붓이 고개를 끄덕였소', '어디 가서 글씨 좀 쓴다 하시오', '스승님이 헛기침을 하셨소. 칭찬이오', '방명록에서 눈에 띌 글씨요', '획에 뼈대가 있소', '장터에 간판을 거시오', '글자가 허리를 곧게 폈소', '참 고와용. 아니, 곱소']],
     [101, ['이 글씨, 가문의 보물로 남기시오', '붓이 절을 올리오', '구경꾼들이 숨을 멈췄소', '혹시 인쇄소에서 나오셨소?', '종이가 영광이라 하오', '하산하시오. 더 가르칠 것이 없소', '훈민정음이 미소를 지었소', '글자에서 빛이 나오. 눈부시오', '예쁘게도 썼어용. 강호가 술렁이오']]
   ];
+  const FUN = [...'똥뿡뽕꽝뻥꽥헉헐꿩뷁쀍웩켁쩝쉿뀨뾱쿵짱띵'];   // 나오면 웃긴 글자. 모두 letters.json 에 있는 글자라야 서버가 받는다
   const HEAD = {   // 결과의 큰 한 줄. 되풀이해 적은 것이 더 자주 나온다
     low: [...Array(4).fill('내 악필로 AI 참교육시킴'), 'AI가 내 글씨 보고 사표 씀', '내 글씨 읽다 AI가 조퇴함', 'AI가 내 글씨에 항복함', '내 악필로 AI 밤샘 공부시킴'],
     top: ['강호에 명필이 나타났소', '붓 한 자루로 이름을 떨쳤소', '온 장터가 이 글씨를 구경하러 왔소', '이 글씨 앞에 먹물이 줄을 섰소', '글씨 하나로 강호가 조용해졌소'],
@@ -46,7 +47,10 @@ window.mgContest = o => {
   const $ = s => document.querySelector(s), main = $('#main'), any = a => a[Math.floor(Math.random() * a.length)];
   const me = {}, wipe = () => { for (const k in me) delete me[k]; };   // 두 장난감이 번호(who)와 못 보낸 글씨를 함께 쓴다. 동의만 장난감마다 따로(o.ok)
   const said = new Map(), fresh = list => { const v = any(list.filter(x => x !== said.get(list))); said.set(list, v); return v; };   // 바로 앞에 나온 말은 빼고 고른다
-  const c = { on: '', me, $, any, fresh, judge, shape, mode, show, card };
+  let drawn = 0, owed = false;
+  /** 다음에 쓸 글자. 세 번에 한 번쯤 웃긴 글자고, 처음 두 번 안에 꼭 한 번 나온다. 아니면 서버가 고른 next, 없으면 rest 에서. 바로 앞 글자 now 는 피한다 */
+  const pick = (now, next, rest) => { const funny = owed || Math.random() < 1 / 3; owed = !drawn++ && !funny; return any((funny ? FUN : next && next !== now ? [next] : rest).filter(x => x !== now)); };
+  const c = { on: '', me, pick, $, any, fresh, judge, shape, mode, show, card };
   /** 다른 탭이 동의를 끄거나 지웠을 수 있어, 쓰거나 고치기 직전에 늘 기기에 적힌 값을 다시 읽는다 */
   const load = () => { try { const m = JSON.parse(localStorage.getItem(KEY)) || {}; wipe(); Object.assign(me, m); } catch {} if (c.on === 'save' && me[o.ok] !== TERMS) c.on = 'look'; };
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
@@ -117,7 +121,7 @@ window.mgContest = o => {
   c.enter = (ch, kind, score, size, ink) => c.on === 'save' ? send({ who: me.who, no: me.no = (me.no || 0) + 1, ch, kind, score, size, terms: TERMS, ink })
     : call(`/rank?ch=${encodeURIComponent(ch)}&kind=${kind}`);
 
-  const ro = c => ([0, 8, 15].includes((c.charCodeAt(c.length - 1) - 0xac00) % 28) ? '로' : '으로');
+  const ro = c.ro = c => ([0, 8, 15].includes((c.charCodeAt(c.length - 1) - 0xac00) % 28) ? '로' : '으로');
   /** 결과. g 는 { ch 글자, kind 무엇으로, ink 획, bold 카드에 그릴 선 굵기 }, r 은 등수판(없으면 점수만), saved 는 대회에 올라간 글씨인지. 악필 쪽인지(low)를 돌려준다 */
   function show(g, score, r, wait, saved) {
     const { ch, kind } = g, on = c.on;
