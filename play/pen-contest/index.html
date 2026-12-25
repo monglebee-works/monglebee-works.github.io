@@ -223,7 +223,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const JOKES = ['이것은 글씨가 아니라 풍경이오', '심사단이 한참 들여다보다 웃고 말았소', '붓은 어디 두고 오셨소?', '획은 있는데 글자가 없소', '글자가 숨바꼭질을 하는 모양이오', '새로운 문자를 발명하셨구려',
     '종이도 펜도 어리둥절하오', '멋진 작품이오. 다만 대회가 다르오', '심사 기준에 없는 것이 들어왔소', '글씨 대회에 이런 것을 내다니, 배짱은 장원감이오', '선은 잘 따졌소. 뜻은 못 찾았소', '이 갈래는 아직 이름이 없소'];
   const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main'), css = getComputedStyle(main), INK = css.getPropertyValue('--ink'), SOFT = css.getPropertyValue('--ink-soft');
-  const c = mgContest({ title: '천하제일 펜글씨자랑', slug: 'pen-contest', ok: 'pen', with: { photo: '사진으로' }, focus: document.querySelector('#shoot'), look: '저장하지 않으니 마음껏 찍어 보시오.',
+  const c = mgContest({ title: '천하제일 펜글씨자랑', slug: 'pen-contest', ok: 'pen', with: { photo: '종이에' }, focus: document.querySelector('#shoot'), look: '저장하지 않으니 마음껏 찍어 보시오.',
     open: word => open(ch, word), agreed: () => $('#shootIn').click() }), { $, any } = c;   // agreed: 동의를 누른 그 손길로 바로 사진 찍기를 연다
   const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
     start: ['종이에 펜으로 이 글자를 쓰고 찍으시오.', '펜을 드시오. 이 글자를 종이에 쓰고 찍으시오!', '종이 한 장 꺼내시오. 오늘은 이 글자요.'],
