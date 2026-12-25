@@ -236,13 +236,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   /** 휴대폰에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
   function seat() {
-    own = false; if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
+    until = performance.now() + 3000; if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
     const top = $('#call').getBoundingClientRect().top;   // 안드로이드는 머리띠가 따라오지 않으니(contest.css) 글자 위를 남는 만큼, 많아야 64 비운다
     scrollBy(0, top - (droid ? Math.max(0, Math.min(64, innerHeight - $('#tools').getBoundingClientRect().bottom + top)) : $('.site-head').offsetHeight + 4));
   }
-  // 자리를 잡은 뒤 화면 높이가 바뀌거나 저절로 밀리면(카톡 안 브라우저) 다시 맞춘다. 손을 댄 뒤에는 그대로 둔다
-  const droid = document.documentElement.classList.toggle('droid', /Android/.test(navigator.userAgent)), reseat = () => { if (!own && c.on && main.dataset.step === 'write') seat(); }; let own;
-  for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { own = true; }, { capture: true, passive: true });
+  // 자리를 잡고 3초 안에 화면 높이가 바뀌거나 저절로 밀리면(카톡 안 브라우저) 다시 맞춘다. 손을 댄 뒤와 3초 뒤에는 그대로 둔다(화면 읽어 주기는 손댄 신호 없이 넘긴다)
+  const droid = document.documentElement.classList.toggle('droid', /Android/.test(navigator.userAgent)), reseat = () => { const t = until; if (performance.now() < t && c.on && main.dataset.step === 'write') { seat(); until = t; } }; let until = 0;
+  for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { until = 0; }, { capture: true, passive: true });
   addEventListener('scroll', reseat, { passive: true }); window.visualViewport?.addEventListener('resize', reseat);
   // 쓰는 동안 글자부터 단추 줄까지에서 시작한 한 손가락 끌기는 화면을 밀지 않는다. 단추는 눌러야 하니 contest.css 의 touch-action 에 맡긴다
   let hold = false;
