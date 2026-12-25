@@ -87,6 +87,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 .about summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .about[open] summary::after{margin-top:4px;transform:rotate(225deg)}
 .about{scroll-margin-top:80px}
+.about.fold:not([open]){display:none}
 .about p{margin:0 0 8px}
 .about p a{color:var(--ink)}
 .about .link{margin-right:16px}
@@ -183,7 +184,7 @@ a.link{display:inline-flex;align-items:center}
 <div class="board" id="board">
 <canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
-<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지&nbsp;보관하오.</span></button>
+<span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오.</span></button>
 </div>
 <p class="mark" id="mark" hidden><span id="was"></span> <span><b id="score"></b>점</span></p>
 <p class="notes" id="notes"><button class="link" id="more" type="button">자세히</button><a class="link" id="young" href="/play/coin/">만 14세 미만은 이쪽이오</a></p>
@@ -196,7 +197,7 @@ a.link{display:inline-flex;align-items:center}
 <a class="train" href="/hankan/">수련하러 가기: 한칸 문방구</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
 </section>
-<details class="about"><summary>내 글씨와 동의</summary>
+<details class="about fold"><summary>내 글씨와 동의</summary>
 <p id="state" role="status"></p>
 <p>만 14세 이상만 참가하오. 모은 글씨로 등수를 매기고, 우리 글씨 AI를 가르치고 시험하는 데와 한칸 문방구 같은 우리 서비스에 쓰오. 만 14세 이상이면 동의하지 않아도 저장 없이 놀 수 있소.</p>
 <button class="link" id="look" type="button"></button><span id="lookFor">만 14세 이상이 동의 없이 놀 때</span>
@@ -292,6 +293,16 @@ a.link{display:inline-flex;align-items:center}
     [82, ['오, 제법이시오', '붓이 고개를 끄덕였소', '어디 가서 글씨 좀 쓴다 하시오', '스승님이 헛기침을 하셨소. 칭찬이오', '방명록에서 눈에 띌 글씨요', '획에 뼈대가 있소', '장터에 간판을 거시오', '글자가 허리를 곧게 폈소', '참 고와용. 아니, 곱소']],
     [101, ['이 글씨, 가문의 보물로 남기시오', '붓이 절을 올리오', '구경꾼들이 숨을 멈췄소', '혹시 인쇄소에서 나오셨소?', '종이가 영광이라 하오', '하산하시오. 더 가르칠 것이 없소', '훈민정음이 미소를 지었소', '글자에서 빛이 나오. 눈부시오', '예쁘게도 썼어용. 강호가 술렁이오']]
   ];
+  const HEAD = {   // 결과의 큰 한 줄. 되풀이해 적은 것이 더 자주 나온다
+    low: [...Array(4).fill('내 악필로 AI 참교육시킴'), 'AI가 내 글씨 보고 사표 씀', '내 글씨 읽다 AI가 조퇴함', 'AI가 내 글씨에 항복함', '내 악필로 AI 밤샘 공부시킴'],
+    top: ['강호에 명필이 나타났소', '붓 한 자루로 이름을 떨쳤소', '온 장터가 이 글씨를 구경하러 왔소', '이 글씨 앞에 먹물이 줄을 섰소', '글씨 하나로 강호가 조용해졌소'],
+    mid: ['강호에 이름을 올렸소', '오늘도 강호에 한 획을 그었소', '수련한 티가 나는 글씨요', '명필 자리가 저만치 보이오', '강호가 이 글씨를 눈여겨보오']
+  };
+  const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
+    start: ['이 글자를 써 보시오. 예쁘게 써봐용!', '붓을 드시오. 오늘은 이 글자요!', '이 글자로 솜씨를 보여 주시오!', '만만해 보이오? 한번 써봐용!', '손부터 풀고, 이 글자를 써 보시오.'],
+    again: ['같은 글자로 다시 겨루시오.', '한 번 더! 붓이 아직 뜨겁소.', '아까 그 글자요. 이번에는 다를 것이오.'],
+    other: ['이번에는 이 글자를 써 보시오.', '새 글자 대령이오. 써봐용!', '이 글자는 어떻소? 한번 써 보시오.']
+  };
 
   /** 크기와 자리를 맞춘다: 긴 쪽을 1로, 가운데를 0으로 */
   function fit(p) {
@@ -310,15 +321,21 @@ a.link{display:inline-flex;align-items:center}
   }
   /** 등수판 [[점수, 사람 수], …] 에서 몇 등인지. best 1 은 높을수록, -1 은 낮을수록 앞 */
   function place(list, score, best, out) {   // out: 내 글씨가 등수판에 없으면 나를 한 명 더한다
+    list = list.map(x => x.map(Number));   // 화면에 HTML로 넣는 값이라 숫자만 남긴다
     const sum = l => l.reduce((n, x) => n + x[1], 0), ahead = list.filter(x => (x[0] - score) * best > 0).sort((a, b) => (a[0] - b[0]) * best);
     const rank = 1 + sum(ahead);
     return { n: sum(list) + !!out, rank, tie: sum(list.filter(x => x[0] === score)) + !!out > 1, gap: ahead[0] && Math.abs(ahead[0][0] - score), up: ahead[0] && rank - ahead[0][1] };
   }
 
   const $ = s => document.querySelector(s), main = $('#main'), pad = $('#pad'), ctx = pad.getContext('2d'), any = a => a[Math.floor(Math.random() * a.length)];
-  let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-  let on = me.ok === TERMS ? 'save' : '', letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0, lastQuip;
+  let me = {}, on = '', letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0, lastQuip, tail = Promise.resolve();
+  /** 다른 탭이 동의를 끄거나 지웠을 수 있어, 쓰거나 고치기 직전에 늘 기기에 적힌 값을 다시 읽는다 */
+  const load = () => { try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {} if (on === 'save' && me.ok !== TERMS) on = 'look'; };
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
+  /** 보내기와 지우기는 탭이 여럿이어도 한 번에 하나씩 한다. 그래서 지우기는 이미 떠난 글씨가 닿은 뒤에 간다 */
+  const queue = f => navigator.locks ? navigator.locks.request(KEY, f) : (tail = tail.then(f, f));
+  const said = new Map(), fresh = list => { const v = any(list.filter(x => x !== said.get(list))); said.set(list, v); return v; };   // 바로 앞에 나온 말은 빼고 고른다
+  load(); if (me.ok === TERMS) on = 'save';
 
   function draw() {
     const w = Math.round(pad.clientWidth * (window.devicePixelRatio || 1)); if (pad.width !== w) pad.width = pad.height = w;
@@ -361,34 +378,43 @@ a.link{display:inline-flex;align-items:center}
     scrollBy(0, $('#call').getBoundingClientRect().top - $('.site-head').offsetHeight - 4);
   }
   function mode() {
+    load(); $('.about').classList.toggle('fold', !on);   // 「자세히」가 보이는 동안에는 접힌 제목 줄을 숨긴다
     $('#cover').hidden = !!on; $('#cover').classList.remove('on'); $('#tools').hidden = !on; $('#notes').hidden = !!on;
     $('#look').hidden = on === 'save'; $('#lookFor').hidden = !!on; $('#look').textContent = on ? '정식으로 참가하기' : '저장하지 않고 해 보기';
     $('#state').textContent = on === 'save' ? '지금은 동의한 상태요. 쓴 글씨가 대회에 올라가오.' : '지금은 글씨와 점수를 보내지 않소.';
     $('#off').hidden = me.ok !== TERMS; $('#erase').hidden = !me.who;
   }
   $('#cover').addEventListener('click', () => {
-    if (on) return; on = 'save'; me.ok = TERMS;
+    if (on) return; load(); on = 'save'; me.ok = TERMS;
     me.who ||= [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
     keep(); $('#cover').classList.add('on'); setTimeout(() => { mode(); seat(); pad.focus({ preventScroll: true }); }, 520);   // 체크가 켜지고 덮개가 올라간 뒤 치운다
   });
   $('#look').addEventListener('click', () => { on = on ? '' : 'look'; $('.about').open = false; open(ch, on ? '저장하지 않으니 마음껏 써 보시오.' : '이 글자로 정식으로 겨루시오.'); (on ? pad : $('#cover')).focus({ preventScroll: true }); });
   $('#more').addEventListener('click', () => { $('.about').open = true; $('.about').scrollIntoView({ block: 'nearest' }); $('.about summary').focus({ preventScroll: true }); });
+  $('.about').addEventListener('toggle', () => { if (!on && !$('.about').open && document.activeElement !== $('#cover')) $('#more').focus({ preventScroll: true }); });   // 접으면 제목 줄이 사라지므로 초점을 돌려준다
   $('#young').addEventListener('click', e => { e.currentTarget.href = `/play/${any(['coin', 'earth-scroll', 'backward-clock', 'thumb', 'silly-award', 'handwriting-fortune', 'praise', 'useless', 'words'])}/`; });   // 글자를 서버로 보내지 않고 어른용이 아닌 장난감만
-  $('#off').addEventListener('click', () => { me.ok = 0; me.wait = []; keep(); on = ''; open(ch, '동의를 껐소. 이제 글씨를 보내지 않소.'); });
+  $('#off').addEventListener('click', () => { load(); me.ok = 0; me.wait = []; keep(); on = ''; open(ch, '동의를 껐소. 이제 글씨를 보내지 않소.'); });
   $('#erase').addEventListener('click', async () => {
     const b = $('#erase'); b.disabled = true; $('#state').textContent = '글씨를 지우고 있소.';
-    const r = await call('/erase', { method: 'POST', body: me.who }); b.disabled = false;
+    const r = await queue(async () => {   // 지운 것이 확인된 뒤에만 번호를 버린다. 실패하면 그대로 두어 다시 누를 수 있다
+      load(); const r = me.who ? await call('/erase', { method: 'POST', body: me.who }) : { done: 0 };
+      if (r?.done !== undefined) { me = {}; keep(); }
+      return r;
+    });
+    b.disabled = false;
     if (r?.done === undefined) { $('#state').textContent = '지우지 못했소. 잠시 뒤 다시 눌러 보시오.'; return; }
-    me = {}; keep(); on = ''; open(ch, `글씨 ${r.done}개를 지우고 동의도 껐소.`);
+    on = ''; open(ch, `글씨 ${r.done}개를 지우고 동의도 껐소.`);
   });
 
   /** 서버를 부른다. 이어지지 않으면 null */
   async function call(path, o) { try { return await (await fetch(API + path, { ...o, signal: AbortSignal.timeout?.(6000) })).json(); } catch { return null; } }
-  async function post(m) {
+  const post = m => queue(async () => {   // 동의를 끄거나 지우면 밀린 글씨도 비우므로, 거기 없으면 보내지 않는다
+    const it = w => w.who === m.who && w.no === m.no;
+    load(); if (me.ok !== TERMS || !me.wait?.some(it)) return null;
     const r = await call('/ink', { method: 'POST', body: JSON.stringify(m) });
-    if (r && (!r.no || r.no === 'bad')) { me.wait = (me.wait || []).filter(w => w.no !== m.no); keep(); }
+    if (r && (!r.no || r.no === 'bad')) { load(); me.wait = (me.wait || []).filter(w => !it(w)); keep(); }
     return r;
-  }
+  });
   async function send(m) {   // 못 보낸 글씨는 스무 개까지 두었다가, 다음에 이어지면 보낸다
     me.wait = [...(me.wait || []), m].slice(-20); keep();
     const r = await post(m); if (r && !r.no) (async () => { for (const w of me.wait || []) if (!(await post(w))) break; })();
@@ -399,7 +425,7 @@ a.link{display:inline-flex;align-items:center}
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
     if (score === null) { ink = []; draw(); ready(); return $('#callSay').textContent = '이건 글씨가 아니오! 다시 써 보시오.'; }
-    show(score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
+    mode(); show(score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
     const saving = on === 'save';
     const r = saving ? await send({ who: me.who, no: me.no = (me.no || 0) + 1, ch, kind, score, size: Math.round(pad.clientWidth), terms: TERMS, ink: strokes })
       : await call(`/rank?ch=${encodeURIComponent(ch)}&kind=${kind}`);
@@ -411,11 +437,12 @@ a.link{display:inline-flex;align-items:center}
   function show(score, r, wait, saved) {
     main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true;
     $('#score').textContent = score; $('#was').textContent = `「${ch}」`;
-    if (wait) { lastQuip = any(QUIPS.find(q => score < q[0])[1].filter(q => q !== lastQuip)); $('#quip').textContent = `「${lastQuip}」`; }
-    const mine = saved && r?.mine || { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
+    if (wait) { lastQuip = fresh(QUIPS.find(q => score < q[0])[1]); $('#quip').textContent = `「${lastQuip}」`; }
+    const mine = saved && r?.mine ? { hi: +r.mine.hi, lo: +r.mine.lo } : { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
     const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
     const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${WITH[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
-    $('#head').textContent = wait ? '등수를 헤아리고 있소' : !r ? (on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : '이번에는 점수만 알려 드리오') : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : low ? '내 악필로 AI 참교육시킴' : top.rank <= Math.max(1, top.n / 10) ? '강호에 명필이 나타났소' : '강호에 이름을 올렸소';
+    const head = wait ? '등수를 헤아리고 있소' : !r ? (on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : '이번에는 점수만 알려 드리오') : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
+    $('#head').textContent = head;
     $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
     const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
     $('#ranks').innerHTML = many ? `<div><dt>겨룬 사람</dt><dd>${who}</dd></div>${line(bad, '악필', mine.lo)}${line(good, '명필', mine.hi)}` : '';
@@ -424,18 +451,18 @@ a.link{display:inline-flex;align-items:center}
     const brag = many ? `${name} ${nth(top)}` : `${score}점`, w = 1000;
     // 카드는 자랑 단추를 누를 때 이 기기에서 그린다
     const card = { title: '천하제일 글씨자랑', line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, query: `?ch=${encodeURIComponent(ch)}`, kicker: many && top.n > 100 ? `「${ch}」 ${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
-      value: saved && low ? '내 악필로 AI 참교육시킴' : brag, sub: many ? `${who} 중 ${brag}` : lastQuip, subGap: 130, url: 'monglebee.com/play/handwriting-contest/', date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }),
+      value: saved && low ? head : brag, sub: many ? `${who} 중 ${brag}` : lastQuip, subGap: 130, url: 'monglebee.com/play/handwriting-contest/', date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }),
       ink: { w, h: w, strokes: ink.map(s => Array.from({ length: s.length / 3 }, (_, i) => [s[i * 3] / w, s[i * 3 + 1] / w, 26])) } };
     window.mgShare?.note($('#cardCanvas'), card, () => mgCard.draw($('#cardCanvas'), card));
     const k = $('.mg-kakao-btn span'); if (k) k.textContent = '친구에게 자랑';
   }
-  $('#again').addEventListener('click', () => open(ch, '같은 글자로 다시 겨루시오.'));
-  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), '이번에는 이 글자를 써 보시오.'); next = null; });
+  $('#again').addEventListener('click', () => open(ch, fresh(SAY.again)));
+  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), fresh(SAY.other)); next = null; });
 
   new ResizeObserver(draw).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = l; const dare = new URLSearchParams(location.search).get('ch');   // 도전장: ?ch=뚫
-    if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), '이 글자를 써 보시오. 예쁘게 써봐용!');
+    if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), any(SAY.start));
   });
 })();
 </script>
