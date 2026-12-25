@@ -234,9 +234,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
     c.mode(); draw(); ready(); seat();
   }
-  /** 휴대폰에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
+  /** 휴대폰과 편 접는 폰(가로 1023까지)에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
   function seat() {
-    until = performance.now() + 3000; if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
+    until = performance.now() + 3000; if (!c.on || innerWidth > 1023) return scrollTo({ top: 0 });
     const top = $('#call').getBoundingClientRect().top;   // 안드로이드는 머리띠가 따라오지 않으니(contest.css) 글자 위를 남는 만큼, 많아야 64 비운다
     scrollBy(0, top - (droid ? Math.max(0, Math.min(64, innerHeight - $('#tools').getBoundingClientRect().bottom + top)) : $('.site-head').offsetHeight + 4));
   }
@@ -244,6 +244,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const droid = document.documentElement.classList.toggle('droid', /Android/.test(navigator.userAgent)), reseat = () => { const t = until; if (performance.now() < t && c.on && main.dataset.step === 'write') { seat(); until = t; } }; let until = 0;
   for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { until = 0; }, { capture: true, passive: true });
   addEventListener('scroll', reseat, { passive: true }); window.visualViewport?.addEventListener('resize', reseat);
+  let wide = innerWidth;   // 폰을 펴거나 접거나 돌려 폭이 바뀌면, 아직 쓰지 않았을 때만 자리를 다시 잡는다
+  addEventListener('resize', () => { if (wide !== (wide = innerWidth) && c.on && !ink.length && main.dataset.step === 'write') seat(); });
   // 쓰는 동안 글자부터 단추 줄까지에서 시작한 한 손가락 끌기는 화면을 밀지 않는다. 단추는 눌러야 하니 contest.css 의 touch-action 에 맡긴다
   let hold = false;
   main.addEventListener('touchstart', e => { const y = e.touches[0].clientY; hold = c.on && main.dataset.step === 'write' && !e.target.closest('button') && y >= $('#call').getBoundingClientRect().top && y <= $('#tools').getBoundingClientRect().bottom; }, { passive: true });

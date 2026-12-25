@@ -79,10 +79,12 @@ a.link{display:inline-flex;align-items:center}
  .board .cover{position:relative;min-height:min(100vw,100svh - 418px)}
  body.toy-page .shell[data-step=write],[data-step=write] .stage{gap:8px}
  .call b{font-size:64px}
- .droid:has([data-step=write] #cover[hidden]) .site-head{position:static}
 }
 @media(min-width:600px){.notes{justify-content:flex-start;gap:0 16px}}
+/* 편 접는 폰과 태블릿: 글씨자랑에서 쓰는 동안 판을 화면 높이에 맞춰 글자, 판, 단추 줄이 한 화면에 든다. 300 = 머리띠 110 + 글자 줄 104 + 단추 줄 52 + 틈 */
+@media(min-width:600px) and (max-width:1023px){[data-step=write]:has(#clear):has(#cover[hidden]) .board{width:min(100%,max(240px,100svh - 300px));margin-inline:auto}}
 @media(max-width:1023px){
+ .droid:has([data-step=write] #cover[hidden]) .site-head{position:static}
  [data-step=done] .stage{flex-direction:row;align-items:center}
  [data-step=done] .board{flex:0 0 46%;margin:0;border:2px solid var(--ink)}
  [data-step=done] .mark{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
