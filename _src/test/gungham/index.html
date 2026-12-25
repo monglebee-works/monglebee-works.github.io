@@ -45,7 +45,7 @@
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
 <button class="btn-sub" id="copyBtn" type="button"></button>
@@ -62,7 +62,7 @@
 </main>
 <!--#footer--><!--/footer-->
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -93,24 +93,10 @@
   let st = null;
   const canvas = $('#cardCanvas');
   const title = r => en ? `${ITEMS[r.ia][1]} & ${ITEMS[r.ib][1]}` : `${ITEMS[r.ia][0]}${josa(ITEMS[r.ia][0])} ${ITEMS[r.ib][0]}`;
-  function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, v = o.g, w = R - X;
-    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
-    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 60);
-    const bw = 400, by = top + 84, bh = 150;
-    [[X + 40, v.a, v.iA], [R - 40 - bw, v.b, v.iB]].forEach(([bx, nm, it]) => {
-      c.fillStyle = col('night-3'); c.fillRect(bx, by, bw, bh); c.textAlign = 'center';
-      c.fillStyle = col('tin'); const [ns, nl] = fit(c, nm, body, 39, 27, bw - 30, 1); c.font = body(ns); c.fillText(nl[0], bx + bw / 2, by + 52);
-      c.fillStyle = col('paper'); const [is, il] = fit(c, it, disp, 52, 32, bw - 30, 1); c.font = disp(is); c.fillText(il[0], bx + bw / 2, by + 106);
-    });
-    c.fillStyle = col('pink'); c.font = g.pix(48); c.fillText('&', 540, by + bh / 2 + 16);
-    c.fillStyle = col('honey'); c.font = disp(110); c.fillText(v.pct + '%', 540, by + bh + 105);
-    c.fillStyle = col('paper'); const [ls, ll] = fit(c, v.line, body, 39, 34, w - 80, 3); c.font = body(ls); ll.slice(0, 3).forEach((t, i) => c.fillText(t, 540, by + bh + 156 + i * Math.round(ls * 1.18)));
-  }
   function cardOpts() {
-    return { inner, en, title: T.title, kicker: title(st.r), value: st.r.pct + '%', url: mgTest.shortUrl(), date: mgTest.date(), g: { a: st.n1, b: st.n2, iA: st.r.iA, iB: st.r.iB, pct: st.r.pct, line: st.r.line } };
+    return { en, title: T.title, kicker: title(st.r), value: st.r.pct + '%', text: st.r.line, pair: [st.n1, st.r.iA, st.n2, st.r.iB, '&'], url: mgTest.shortUrl(), date: mgTest.date() };
   }
-  const draw = () => { const o = cardOpts(); window.__card = { title: o.kicker, pct: o.g.pct, line: o.g.line, a: o.g.a, b: o.g.b, iA: o.g.iA, iB: o.g.iB }; return mgCard.draw(canvas, o); };
+  const draw = () => { const o = cardOpts(); window.__card = { title: o.kicker, pct: st.r.pct, line: o.text, a: st.n1, b: st.n2, iA: st.r.iA, iB: st.r.iB }; return mgCard.draw(canvas, o); };
   function show(n1, n2) {
     const r = calc(n1, n2); st = { n1, n2, r };
     $('#kick').textContent = T.kick; $('#big').textContent = T.match(r.pct); $('#mid').textContent = r.line;

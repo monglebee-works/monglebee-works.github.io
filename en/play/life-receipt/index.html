@@ -157,7 +157,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="intro" data-ko="오늘 한 일을 세 줄에서 다섯 줄 적어 보세요. 줄마다 「쓸모 값」을 매겨 문방구 영수증으로 뽑아 드려요." data-en="Write three to five things you did today. Each line gets a joke “worth” price and prints on a stationery-shop receipt.">Write three to five things you did today. Each line gets a joke “worth” price and prints on a stationery-shop receipt.</p>
 <div class="fun" role="note"><strong data-ko="장난 영수증이에요 (진짜 영수증 아님)" data-en="A joke receipt (not a real one)">A joke receipt (not a real one)</strong><span data-ko="쓸모 값은 글자 수로 정하고 무작위로 섞은 장난 계산이에요. 적은 글은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요." data-en="The prices come from a silly rule on line length plus a dice roll. What you type stays on this device and is never put in the address or sent anywhere.">The prices come from a silly rule on line length plus a dice roll. What you type stays on this device and is never put in the address or sent anywhere.</span></div>
 <div class="field"><label for="day" data-ko="오늘 한 일 (한 줄에 하나씩, 3~5줄)" data-en="What you did today (one per line, 3 to 5 lines)">What you did today (one per line, 3 to 5 lines)</label><textarea id="day" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint msg"></textarea></div>
-<p id="hint" style="margin:8px 0 0;font-size:14px;color:var(--tin)" data-ko="한 줄에 16자, 모두 85자까지 쓸 수 있어요." data-en="Up to 32 characters a line, 165 in all.">Up to 32 characters a line, 165 in all.</p>
+<p id="hint" style="margin:8px 0 0;font-size:14px;color:var(--tin)" data-ko="한 줄에 32자, 모두 165자까지 쓸 수 있어요." data-en="Up to 32 characters a line, 165 in all.">Up to 32 characters a line, 165 in all.</p>
 <p class="msg" id="msg" role="status"></p>
 <div class="row"><button class="btn-again" id="example" type="button" data-ko="예시로 채우기" data-en="Fill an example">Fill an example</button><button class="btn-go" id="go" type="button" data-ko="영수증 뽑기" data-en="Print receipt">Print receipt</button></div>
 </div>
@@ -264,10 +264,10 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     stamps: ['No exchange or refund', 'Worth was never in stock', 'Mood used up on site', 'Bring this next visit', 'Worth checked (roughly)']
   } : {
     title: '인생 영수증', kicker: '장난 영수증 한 장', tag: '장난', shop: '밤의 문방구', shopSub: '가상의 가게 · 장난 영수증',
-    lineMax: 16, no: 'No.', sum: '합계', clerk: '계산원: ', first: '영수증을 먼저 뽑아 주세요', cardFun: '장난 영수증 · 밤의 문방구(가상)',
+    lineMax: 32, no: 'No.', sum: '합계', clerk: '계산원: ', first: '영수증을 먼저 뽑아 주세요', cardFun: '장난 영수증 · 밤의 문방구(가상)',
     note: '장난으로 만든 영수증이에요. 진짜 영수증이 아니에요.', shareTitle: '인생 영수증', date: 'ko-KR', ph: '예: 알람 세 번 끄기',
     worth: v => `쓸모 ${v}원`, mood: k => `기분 +${k}`, cardWorth: '쓸모', cardMood: '기분', cardV: v => `${v}원`,
-    cut: '긴 줄은 16자까지만 썼어요.', saved: '카드를 저장했어요.', fail: '카드를 만들지 못했어요. 다시 눌러 주세요.', few: n => `최소 ${MIN}줄을 적어 주세요 (지금 ${n}줄).`, many: `${MAX}줄까지만 쓰고 나머지는 뺐어요.`, ready: '영수증이 나왔어요.',
+    cut: '긴 줄은 32자까지만 썼어요.', saved: '카드를 저장했어요.', fail: '카드를 만들지 못했어요. 다시 눌러 주세요.', few: n => `최소 ${MIN}줄을 적어 주세요 (지금 ${n}줄).`, many: `${MAX}줄까지만 쓰고 나머지는 뺐어요.`, ready: '영수증이 나왔어요.',
     said: (v, k, r) => `영수증이 나왔습니다. 합계 쓸모 ${v}원, 기분 플러스 ${k}. 계산원: ${r}`,
     example: ['알람 세 번 끄기', '편의점 삼각김밥 사 먹기', '퇴근길에 노래 흥얼거리기', '집에 와서 이불 속으로 직행'],
     remarks: ['봉투 필요하세요?', '포인트 적립해 드릴까요?', '영수증은 버리셔도 돼요', '쓸모는 따로 포장할까요?', '오늘도 수고 많으셨어요',
@@ -318,11 +318,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   function fitText(c, t, max) { if (c.measureText(t).width <= max) return t; const s = [...t]; while (s.length > 1 && c.measureText(s.join('') + '…').width > max) s.pop(); return s.join('') + '…'; }
   function receipt(c, g) {
-    const { S, font, col, foot } = g, ink = col('ink'), soft = col('ink-soft'), body = s => font(s, 500);
+    const { S, fit, font, col, foot } = g, ink = col('ink'), soft = col('ink-soft'), body = s => font(s, 500);
     c.fillStyle = col('accent'); c.fillRect(0, 0, S, S);
     const L = rc ? rc.lines : [], n = L.length;
-    // 종이 높이: 머리 + 줄(줄마다 두 칸) + 합계 + 한마디·도장. 길면 종이를 통째로 줄여 정사각형에 넣는다
-    const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), ph = rc ? HEAD + n * PER + TAIL : 700, k = Math.min(1.15, 950 / ph), py = 0;
+    // 종이 높이: 머리 + 줄(줄마다 두 칸, 긴 글은 두 줄로 나눠 한 칸 더) + 합계 + 한마디·도장. 길면 종이를 통째로 줄여 정사각형에 넣는다
+    const HEAD = 322, TAIL = 256, PER = Math.min(120, Math.floor(520 / Math.max(n, 1))), rows = L.map(l => fit(c, l.t, body, 39, 35, PW - 2 * IN, 1)), LH = 46, extra = i => rows.slice(0, i).reduce((a, r) => a + (r[1].length - 1) * LH, 0), listH = n * PER + extra(n), ph = rc ? HEAD + listH + TAIL : 700, k = Math.min(1.15, 950 / ph), py = 0;
     c.save(); c.translate(540, 30 + (950 - ph * k) / 2); c.scale(k, k); c.translate(-PX - PW / 2, 0);
     paperShape(c, PX, py, PW, ph, col('surface'));
     const x1 = PX + IN, x2 = PX + PW - IN, cx = PX + PW / 2;
@@ -338,12 +338,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       c.textAlign = 'right'; c.fillText(dateText(), x2, py + 278);
       dash(c, x1, x2, py + 300, soft);
       L.forEach((l, i) => {   // 줄마다: 위 칸에 한 일, 아래 칸에 쓸모·기분
-        const yy = py + 346 + i * PER;
-        c.textAlign = 'left'; c.fillStyle = ink; c.font = body(39); c.fillText(fitText(c, l.t, x2 - x1), x1, yy);
-        c.textAlign = 'right'; c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 52);
+        const [s, t] = rows[i], y1 = py + 346 + i * PER + extra(i), yy = y1 + (t.length - 1) * LH;
+        c.textAlign = 'left'; c.fillStyle = ink; c.font = body(s); t.forEach((r, k) => c.fillText(r, x1, y1 + k * LH));
+        c.textAlign = 'right'; c.font = body(39); c.fillText(`${T.worth(l.v)} · ${T.mood(l.k)}`, x2, yy + 52);
         if (i < n - 1) { c.globalAlpha = .45; dash(c, x1, x2, yy + (PER + 29) / 2, soft); c.globalAlpha = 1; }
       });
-      let y = py + HEAD + n * PER;
+      let y = py + HEAD + listH;
       c.strokeStyle = ink; c.lineWidth = 4; [0, 10].forEach(d => { c.beginPath(); c.moveTo(x1, y + d); c.lineTo(x2, y + d); c.stroke(); });
       const tot = `${T.worth(rc.sv)} · ${T.mood(rc.sk)}`; let ts = 44; c.font = font(ts);
       c.textAlign = 'left'; c.fillStyle = ink; const lw = c.measureText(T.sum).width + 24;   // 합계 글자와 값이 겹치지 않게 값 글씨를 39px 까지 줄인다

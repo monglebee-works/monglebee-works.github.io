@@ -29,7 +29,7 @@ async function one(path, held, late) {
     await act(p); await p.waitForSelector(save, { state: 'visible' });
     const t = Date.now(), first = await shoot(), ms = Date.now() - t;
     ok(`${name}: 저장`, ms < 5000, `${ms}ms`);
-    go(); await p.waitForFunction(own => own.every(n => [...document.fonts].some(f => f.family.includes(n) && f.status === 'loaded')) && document.fonts.status === 'loaded', path.includes('/play/') ? ['Pretendard'] : ['Hahmlet', 'Gowun Dodum', 'Galmuri11']);
+    go(); await p.waitForFunction(own => own.every(n => [...document.fonts].some(f => f.family.includes(n) && f.status === 'loaded')) && document.fonts.status === 'loaded', ['Pretendard']);
     await p.waitForTimeout(500); const own = await now(), again = await shoot();
     if (late) ok(`${name}: 첫 저장이 원래 글꼴`, first === again, `${first} ${again}`);
     else ok(`${name}: 늦게 온 글꼴로 저절로 바뀜`, own === again && first !== again, `저장 ${first}, 온 뒤 ${own}, 다시 저장 ${again}`);

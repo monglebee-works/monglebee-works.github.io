@@ -48,7 +48,7 @@
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="note" id="orig"></p><p class="mid out" id="out" lang="ko"></p><button class="btn-sub" id="copyOut" type="button"></button><p class="sharenote" id="copyNote"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
 <button class="btn-sub" id="copyBtn" type="button"></button>
@@ -65,7 +65,7 @@
 </main>
 <!--#footer--><!--/footer-->
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -85,20 +85,12 @@
   $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; src.value = b.textContent; cnt(); run(); });
   const cnt = () => { $('#cnt').textContent = `${src.value.length} / 100`; };
   src.addEventListener('input', cnt);
-  // 사원증 모양 카드 안쪽: 위에 원래 말 두 줄, 아래에 판교어(칸에 맞게 글씨를 줄이고, 넘치면 …로 줄임)
-  function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, lines, disp, body } = g, p = o.p, w = R - X, h = bottom - top, ix = X + 36, iw = w - 72;
-    c.fillStyle = col('sky'); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('night-3'); c.fillRect(X, top, w, h); c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.fillStyle = col('night-2'); c.fillRect(540 - 70, top + 6, 140, 24);
-    c.textAlign = 'left'; c.fillStyle = col('night-3'); c.font = body(36); c.fillText(p.l1, ix, top + 76);
-    c.fillStyle = col('night-2'); const [s1, l1] = fit(c, p.src, body, 40, 32, iw, 2); c.font = body(s1); l1.slice(0, 2).forEach((t, i) => c.fillText(i === 1 && l1.length > 2 ? t + '…' : t, ix, top + 76 + 50 + i * s1 * 1.25));
-    const ly = top + 76 + 50 + Math.min(l1.length, 2) * s1 * 1.25 + 4;
-    c.fillStyle = col('tin'); c.fillRect(ix, ly, iw, 4);
-    c.fillStyle = col('night-3'); c.font = body(36); c.fillText(p.l2, ix, ly + 56);
-    const y0 = ly + 56 + 28, room = bottom - 20 - y0; c.fillStyle = col('night-2');
-    let [s2, l2] = fit(c, p.out, disp, 48, 30, iw, 0, room); const cap = Math.max(1, Math.floor(room / (s2 * 1.25)));
-    if (l2.length > cap) { l2 = l2.slice(0, cap); l2[cap - 1] = l2[cap - 1].replace(/.$/u, '') + '…'; }
-    c.font = disp(s2); l2.forEach((t, i) => c.fillText(t, ix, y0 + s2 + i * s2 * 1.25));
+  // 카드 안쪽: 위에 원래 말, 아래에 판교어(칸에 맞게 글씨를 줄이고, 넘치면 …)
+  function inner(c, { X, R, top, bottom, col, box, left, body }, { p }) {
+    const x = X + 40, w = R - X - 80;
+    box(); c.fillStyle = col('ink-soft'); left(p.l1, 38, 38, w, x, top + 30, 48, body);
+    c.fillStyle = col('ink'); const y = left(p.src, 44, 32, w, x, top + 84, 140, body) + 22; c.fillRect(x, y, w, 4);
+    left(p.out, 80, 36, w, x, y + 78, bottom - y - 108); c.fillStyle = col('ink-soft'); left(p.l2, 38, 38, w, x, y + 22, 48, body);
   }
   const cardOpts = () => ({ inner, en, title: T.title, kicker: T.ckick, value: '', url: mgTest.shortUrl(), date: mgTest.date(), p: { l1: T.l1, l2: T.l2, src: st.src, out: st.out } });
   const draw = () => { const o = cardOpts(); window.__card = { src: st.src, out: st.out }; return mgCard.draw(canvas, o); };
@@ -112,9 +104,8 @@
   $('#copyOut').textContent = T.copy;
   $('#copyOut').addEventListener('click', async () => { $('#copyNote').textContent = (await mgTest.copy(st.out)) ? T.copied : st.out; });
   function again() { st = null; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; src.value = ''; cnt(); src.focus(); }
-  // 결과 주소는 예시 문장 4개 가운데 가장 가까운 것(없으면 첫째): 문장은 무한해서 결과 유형 단위로 주소를 둔다.
-  const rkey = () => (SAMPLES.find(s => s[1] === st.src) || SAMPLES[0])[0];
-  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-pangyo', title: T.title, again, text: () => T.share(st.out), url: () => mgTest.resultUrl(rkey()), inviteText: () => T.inv });
+  const url = () => { const s = SAMPLES.find(s => s[1] === st.src); return s ? mgTest.resultUrl(s[0]) : mgTest.home(); };   // 결과 주소는 예시 문장 4개에만 있다. 다른 문장은 첫 쪽 주소
+  mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-pangyo', title: T.title, again, text: () => T.share(st.out), url, inviteText: () => T.inv });
   cnt(); mgCard.ready.then(() => { if (st) draw(); });
 })();
 </script>

@@ -126,7 +126,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     </a>
   </div>
 </div></div>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <p class="sendback" id="sendBack"></p>
 <button class="btn-share" id="shareBtn" type="button"></button>
@@ -213,7 +213,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </footer>
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -341,18 +341,11 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   $('#linkOut').addEventListener('focus', e => e.target.select());
   $('#redo').addEventListener('click', () => { $('#linkNote').textContent = ''; again(); });
   // 카드 기록 칸: 맞은 개수를 크게, 그 아래 갈래 이름과 「먼저 말해 둘 것」 한 줄
-  function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
-    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
-    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
-    const k = bottom - top < 510 ? 20 : 0;   // 영어처럼 제목이 두 줄이면 칸이 낮다: 아래 글을 조금씩 당긴다
-    c.fillStyle = col('honey'); c.font = disp(120 - k); c.fillText(T.score(res.n), 540, top + 180 - k);
-    c.fillStyle = col('paper'); const [ns, nl] = fit(c, res.band.name[L], disp, 52 - k / 2, 36, w - 80, 1); c.font = disp(ns); c.fillText(nl[0], 540, top + 250 - k * 1.5);
-    c.fillStyle = col('night-3'); c.fillRect(X + 120, top + 280 - k * 1.5, w - 240, 4);   // 갈래 이름과 「먼저 말해 둘 것」 사이 구분선
-    const y = top + 330 - k * 1.8; c.fillStyle = col('tin'); c.font = body(32); c.fillText(T.talkH, 540, y);
-    c.fillStyle = col('paper'); const [ts, tl] = fit(c, res.talk, body, 36 - k / 4, 26, w - 80, 2); c.font = body(ts); tl.slice(0, 2).forEach((t, i) => c.fillText(t, 540, y + 56 + i * ts * 1.4));
-    c.fillStyle = col('tin'); c.font = body(30); c.fillText(o.sub, 540, bottom - 26);
-    return true;
+  function inner(c, { X, R, top, bottom, col, box, mid, body }, o) {
+    box(); c.textAlign = 'center'; c.fillStyle = col('ink-soft'); mid(o.kicker, 42, 28, 840, top + 75, 56, 540, body);
+    mid(T.talkH, 38, 28, 840, top + 422, 50, 540, body); mid(o.sub, 38, 28, 840, bottom - 55, 50, 540, body);
+    c.fillStyle = col('ink'); mid(o.value, 140, 48, 840, top + 192, 180); mid(res.band.name[L], 56, 36, 840, top + 310, 72); mid(res.talk, 42, 32, 840, top + 520, 120, 540, body);
+    c.fillRect(X + 120, top + 370, R - X - 240, 4);
   }
   const draw = () => { window.__card = { name: T.score(res.n), disclaimer: T.fun }; return mgCard.draw(canvas, { inner, en, title: T.card || T.title, kicker: T.kick, value: T.score(res.n), sub: T.fun, url: mgTest.shortUrl(), date: mgTest.date() }); };
   function again() {   // 처음부터 새로(둘째 사람이 「다시 하기」를 누르면 자기가 첫 사람이 된다)
