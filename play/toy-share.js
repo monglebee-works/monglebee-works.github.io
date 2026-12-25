@@ -118,7 +118,7 @@
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{toy:slug});
       const blob = await blobOf(); if (!blob) return;
-      if (!(await mgKakao.share({ blob, name: `monglebee-${slug}.png`, title: resultLine(), description: toyName(), url: resultUrl(), tryUrl: startUrl() }))) out(true);
+      if (!(await mgKakao.share({ blob, name: `monglebee-${slug}.png`, title: resultLine(), description: toyName(), url: resultUrl(), tryUrl: startUrl(), size: [info.canvas.width, info.canvas.height] }))) out(true);
     });
     const dev = () => { window.mgTrack&&mgTrack('result_share',{method:'device',toy:slug}); out(true); };
     q('dev').addEventListener('click', dev);

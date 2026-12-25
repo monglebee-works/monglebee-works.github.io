@@ -140,7 +140,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p>카톡으로 자랑할 때는 사진에서 딴 선이 든 카드 그림이 카카오로 올라가오. 사진은 이때도 올라가지 않소.</p>
 <a class="link" href="/play/pen-contest/privacy.html">개인정보 처리방침 보기</a><br>
 <button class="link" id="off" type="button">동의 끄기</button><button class="link" id="erase" type="button">내 글씨 지우기</button></details>
-<canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" hidden></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" aria-hidden="true" hidden></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
@@ -292,7 +292,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     $('#rank').textContent = title; $('#head').textContent = head; $('#quip').textContent = `「${quip}」`; $('#ranks').innerHTML = $('#gap').textContent = ''; $('.seal')?.remove();
     $('#was').textContent = '닮은 정도'; $('#score').textContent = like; $('#unit').textContent = '%';
     $('#dare').textContent = '진짜 글씨였소? 가운데에 크게 다시 찍어 주시오.'; $('#again').textContent = '이번엔 진짜로 써 보시오';
-    c.card({ ch, ink: cur.ink, bold: cur.width }, { line: `'${ch}' 대신 딴것을 찍어 ${title}. 덤벼라`, kicker: head, value: title, sub: quip });
+    c.card({ ch, ink: cur.ink, bold: cur.width }, { line: `'${ch}' 대신 딴것을 찍어 ${title}. 덤벼라`, kicker: head, value: title, joke: quip });
   }
   async function take(e) {
     const file = e.target.files[0]; e.target.value = ''; if (!file) return;   // 고르다 그만두면 그대로 둔다

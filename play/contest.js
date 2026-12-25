@@ -126,7 +126,7 @@ window.mgContest = o => {
     if (wait) { lastQuip = fresh(QUIPS.find(q => score < q[0])[1]); $('#quip').textContent = `「${lastQuip}」`; }
     const mine = saved && r?.mine ? { hi: +r.mine.hi, lo: +r.mine.lo } : { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
     const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
-    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${o.with[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
+    const nth = p => `${p.tie ? '공동 ' : ''}${p.rank.toLocaleString('ko-KR')}등`, many = r && r.hi.length > 0, who = r && `${o.with[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n.toLocaleString('ko-KR')}명`;
     const head = wait ? '등수를 헤아리고 있소' : !(r && saved) && on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
     $('#head').textContent = head;
     $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
@@ -135,16 +135,40 @@ window.mgContest = o => {
     $('#gap').textContent = many && top.gap ? `${top.gap}점만 ${low ? '더 깎이면' : '더 받으면'} ${name} ${top.up}등이오.` : '';
     $('.seal')?.remove(); if (saved && many && top.rank === 1) $('.stage').insertAdjacentHTML('beforeend', `<span class="seal" aria-hidden="true">${name}<br>장원</span>`);
     const brag = many ? `${name} ${nth(top)}` : `${score}점`;
-    card(g, { line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, kicker: many && top.n > 100 ? `「${ch}」 ${name} 상위 ${Math.ceil(top.rank / top.n * 100)}%` : `「${ch}」 ${score}점`,
-      value: saved && low ? head : brag, sub: many ? `${who} 중 ${brag}` : lastQuip });
+    card(g, { line: `나 '${ch}'${ro(ch)} ${brag}. 덤벼라`, kicker: `「${ch}」${many ? ` ${score}점` : ''}`, value: brag, joke: saved && many ? head : lastQuip, sub: many ? `${who} 중 ${brag}` : '', seal: saved && many && top.rank === 1 && name });
     return r ? low : score < 50;
   }
-  /** 자랑 카드. 자랑 단추를 누를 때 이 기기에서 그린다. 같은 글자로 도전하는 주소가 붙는다 */
+  /** 자랑 카드. 이 기기에서만 그린다. 같은 글자로 도전하는 주소가 붙는다. words 는 { line 카톡 제목, kicker, value 등수, joke 웃긴 한 줄, sub, seal } */
   function card({ ch, ink, bold = 26 }, words) {
-    const w = 1000, card = { title: o.title, query: `?ch=${encodeURIComponent(ch)}`, subGap: 130, url: `monglebee.com/play/${o.slug}/`, date: new Date().toLocaleDateString('ko-KR', { dateStyle: 'long' }), ...words,
-      ink: { w, h: w, strokes: ink.map(s => Array.from({ length: s.length / 3 }, (_, i) => [s[i * 3] / w, s[i * 3 + 1] / w, bold])) } };
-    window.mgShare?.note($('#cardCanvas'), card, () => mgCard.draw($('#cardCanvas'), card));
+    mgCard.draw($('#cardCanvas'), { title: o.title, query: `?ch=${encodeURIComponent(ch)}`, url: `monglebee.com/play/${o.slug}/`, ...words, full: sheet, ink, bold });
     const k = $('.mg-kakao-btn span'); if (k) k.textContent = '친구에게 자랑';
+  }
+  /** 카드 그림: 왼쪽 위에 화면의 글씨판, 오른쪽에 등수, 그 아래 꿀색 띠에 웃긴 한 줄. 색은 contest.css 의 변수 */
+  function sheet(c, { S, fit, font }, { title, kicker, value, joke, sub, seal, url, ink, bold }) {
+    const col = n => getComputedStyle(main).getPropertyValue('--' + n).trim(), B = 660, X = B + 36, W = S - X - 40;
+    const box = (n, ...r) => { c.fillStyle = col(n); c.fillRect(...r); }, text = (t, x, y, n = 'ink') => { c.fillStyle = col(n); c.fillText(t, x, y); };
+    const one = (t, big, w, weight) => fit(c, t, s => font(s, weight), big, 24, w, 1)[0];   // 한 줄에 드는 가장 큰 크기로 맞춘다
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineCap = c.lineJoin = 'round';
+    box('bg', 0, 0, S, S); box('hanji', 0, 0, B, B); box('accent', 0, B, S, 240); box('ink', B - 6, 0, 6, B); box('ink', 0, B - 6, S, 6);
+    const mid = (B - 6) / 2; c.strokeStyle = col('rule'); c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(mid, 0); c.lineTo(mid, B - 6); c.moveTo(0, mid); c.lineTo(B - 6, mid); c.stroke(); c.setLineDash([]);
+
+    if (seal) {   // 판 모서리에 걸쳐 찍고, 글씨가 그 위로 지나가게 한다
+      c.save(); c.translate(B - 86, B - 62); c.rotate(-.12); box('seal', -76, -76, 152, 152);
+      c.textAlign = 'center'; c.font = font(62); text(seal, 0, -10, 'hanji'); text('장원', 0, 56, 'hanji'); c.restore();
+    }
+    if (ink.length) {   // 글씨만 오려 판에 꽉 차게
+      const xs = ink.flatMap(s => s.filter((_, i) => i % 3 === 0)), ys = ink.flatMap(s => s.filter((_, i) => i % 3 === 1)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const k = Math.min(570 / Math.max(x1 - x0, 200), 520 / Math.max(y1 - y0, 200)), put = (x, y) => c.lineTo(mid + (x - (x0 + x1) / 2) * k, mid + (y - (y0 + y1) / 2) * k);
+      c.strokeStyle = col('ink'); c.lineWidth = Math.min(40, bold * k);
+      for (const s of ink) { c.beginPath(); put(s[0] - .1, s[1]); for (let i = 0; i < s.length; i += 3) put(s[i], s[i + 1]); c.stroke(); }
+    }
+
+    title.split(' ').forEach((t, i) => { one(t, 48, W); text(t, X, 84 + i * 58); });
+    one(kicker, 38, W, 500); text(kicker, X, 204, 'ink-soft');
+    const rank = value.split(' '); let y = B - 44; for (const t of rank.reverse()) { const s = one(t, t === '공동' ? 80 : rank[2] ? 144 : 172, W); text(t, X, y); y -= s * .9 + 24; }
+    const [s, rows] = fit(c, joke, font, 104, 48, S - 96, 0, 208); rows.forEach((t, i) => text(t, 48, B + 120 + (i - (rows.length - 1) / 2) * s * 1.2 + s * .36));
+    if (sub) { one(sub, 44, S - 96, 700); text(sub, 48, 976); }
+    const foot = `몽글비 놀이터  ${url}`; one(foot, 32, S - 96, 500); text(foot, 48, sub ? 1032 : 1002, 'ink-soft');
   }
   return c;
 };
