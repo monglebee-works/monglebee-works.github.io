@@ -90,6 +90,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="call" id="call"><b id="ch"></b><span><span id="callSay" role="status"></span><span class="pick"><button id="swap" type="button">다른 글자</button><button class="link" id="friend" type="button" hidden></button></span></span></p>
 <div class="stage">
 <div class="board" id="board">
+<b class="peek" aria-hidden="true"></b>
 <canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
 <button class="cover" id="cover" type="button" aria-labelledby="coverT" aria-describedby="terms"><strong><span class="tick" aria-hidden="true"></span><span id="coverT">터치하면 동의하고 시작</span></strong>
 <span id="terms"><b>만 14세 이상만 참가하오.</b><br>글씨와 점수를 모아 등수와 글씨 AI에 쓰고, 지울&nbsp;때까지 해외&nbsp;서버에&nbsp;보관하오.</span></button>
@@ -229,15 +230,20 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   function open(to, word) {
     ch = to; glyph = shape(to); ink = []; cur = null; turn++; main.dataset.step = 'write';
-    $('#ch').textContent = to; $('#callSay').textContent = word; $('#friend').hidden = !friend || to === friend;
+    $('#ch').textContent = $('.peek').textContent = to; $('#callSay').textContent = word; $('#friend').hidden = !friend || to === friend;
     $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
     c.mode(); draw(); ready(); seat();
   }
   /** 휴대폰에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
   function seat() {
-    if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
-    scrollBy(0, $('#call').getBoundingClientRect().top - $('.site-head').offsetHeight - 4);
+    own = false; if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
+    const top = $('#call').getBoundingClientRect().top;   // 안드로이드는 머리띠가 따라오지 않으니(contest.css) 글자 위를 남는 만큼, 많아야 64 비운다
+    scrollBy(0, top - (droid ? Math.max(0, Math.min(64, innerHeight - $('#tools').getBoundingClientRect().bottom + top)) : $('.site-head').offsetHeight + 4));
   }
+  // 자리를 잡은 뒤 화면 높이가 바뀌거나 저절로 밀리면(카톡 안 브라우저) 다시 맞춘다. 손을 댄 뒤에는 그대로 둔다
+  const droid = document.documentElement.classList.toggle('droid', /Android/.test(navigator.userAgent)), reseat = () => { if (!own && c.on && main.dataset.step === 'write') seat(); }; let own;
+  for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { own = true; }, { capture: true, passive: true });
+  addEventListener('scroll', reseat, { passive: true }); window.visualViewport?.addEventListener('resize', reseat);
   // 쓰는 동안 글자부터 단추 줄까지에서 시작한 한 손가락 끌기는 화면을 밀지 않는다. 단추는 눌러야 하니 contest.css 의 touch-action 에 맡긴다
   let hold = false;
   main.addEventListener('touchstart', e => { const y = e.touches[0].clientY; hold = c.on && main.dataset.step === 'write' && !e.target.closest('button') && y >= $('#call').getBoundingClientRect().top && y <= $('#tools').getBoundingClientRect().bottom; }, { passive: true });
