@@ -448,7 +448,7 @@ TEST_RESULT_PAGE = """<!DOCTYPE html>
 
 def test_results(all_langs, names, ko, en, pages):
     """결과별 쪽: /test/<이름>/r/<결과>/ (한국어), /en/test/<이름>/r/<결과>/ (영어). 제목·미리보기(og)는 정적 글로 넣는다(크롤러는 자바스크립트를 안 돌림).
-    og 그림은 _build/test_og.mjs 가 같은 폴더에 og.png 로 만든다."""
+    og 그림은 _build/play_og.py 가 같은 폴더에 og.png 로 만든다."""
     count = 0
     for lang in all_langs:
         own = read_lang(LANG / f"{lang}.txt")

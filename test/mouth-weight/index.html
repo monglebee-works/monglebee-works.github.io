@@ -92,7 +92,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><img class="px dogpic" id="dogPic" width="16" height="16" alt=""><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p><p class="hk"><a href="/play/sigh-meter/">말 못 할 속은 한숨 측정기로 재 보기 · 놀이터</a></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
 <button class="btn-sub" id="copyBtn" type="button"></button>
@@ -178,7 +178,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </footer>
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -290,22 +290,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     if (go) return; go = setTimeout(() => { go = 0; if (qi < Q.length - 1) { qi++; ask(); } else finish(); }, reduce ? 0 : 220);
   });
   $('#back').addEventListener('click', () => { clearTimeout(go); go = 0; if (qi > 0) { qi--; ask(); } });
-  // 카드 기록 칸: 유형별 픽셀 그림(코드로 그린 선물 상자·편지 등)를 가운데 크게 놓고 이름·재미용 줄을 아래에 둔다.
-  const typeImgs = {}; const typeReady = Promise.all(RES.map(r => new Promise(ok => { const i = new Image(); i.onload = () => { typeImgs[r.key] = i; ok(); }; i.onerror = ok; i.src = `/img/px/test-mouth-weight-${r.key}.svg`; })));
-  function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, w - 12, bottom - top - 12);
-    c.textAlign = 'center'; c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, 540, top + 68);
-    const im = typeImgs[res.key], sz = bottom - top > 470 ? 136 : 72;   // 영어는 제목이 세 줄이라 상자가 낮다: 그림을 줄여 좋은 점 두 줄이 들어갈 자리를 만든다
-    c.fillStyle = '#354779'; c.fillRect(540 - sz / 2 - 8, top + 84, sz + 16, sz + 16);   // 그림 외곽선(남색)이 안 묻히게 받침을 깐다
-    if (im) { c.imageSmoothingEnabled = false; c.drawImage(im, 540 - sz / 2, top + 92, sz, sz); }
-    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 100, 1); c.font = disp(vs); vl.forEach((t, i) => c.fillText(t, 540, top + 92 + sz + 14 + vs + i * vs * 1.2));
-    const nb = top + 92 + sz + 14 + vs;   // 이름 글줄 아래: 그 유형의 좋은 점 한 줄(두 줄까지)을 먼저 보여 준다
-    c.fillStyle = col('paper'); const [gs, gl] = fit(c, res.signs[L], body, 32, 26, w - 56, 2); c.font = body(gs); gl.forEach((t, i) => c.fillText(t, 540, nb + 70 + i * gs * 1.3));
-    c.fillStyle = col('tin'); c.font = body(36); c.fillText(o.sub, 540, bottom - 36);
-    return true;
-  }
-  const cardOpts = () => ({ inner, en, title: T.title, kicker: T.kick, value: res.name[L], sub: T.cardfun, url: mgTest.shortUrl(), date: mgTest.date() });
+  const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], text: res.signs[L], sub: T.cardfun, url: mgTest.shortUrl(), date: mgTest.date() });
   const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], disclaimer: T.fun }; return mgCard.draw(canvas, o); };
   function finish() {
     res = RES[pick(ans)];
@@ -317,7 +302,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function again() { ans = []; qi = 0; res = null; $('#quiz').hidden = false; $('#result').hidden = true; canvas.hidden = true; $('#shareBox').hidden = true; ask(); }
   mgTest.setup({ canvas, draw: () => draw(), file: 'monglebee-mouth-weight', title: T.title, again,
     text: () => T.share(res.name[L]), url: () => mgTest.resultUrl(res.key), inviteText: () => T.inv });
-  ask(); Promise.all([mgCard.ready, typeReady]).then(() => { if (res) draw(); });
+  ask(); mgCard.ready.then(() => { if (res) draw(); });
 })();
 </script>
 </body>

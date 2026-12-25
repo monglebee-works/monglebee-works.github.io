@@ -56,7 +56,7 @@
     kb.addEventListener('click', async () => {
       window.mgTrack&&mgTrack('kakao_share',{test:slug});
       const blob = await blobOf(); if (!blob) return;
-      if (!(await mgKakao.share({ blob, name: `${o.file}.png`, title: o.text(), description: o.title, url: o.url(), tryUrl: start() }))) out(true);
+      if (!(await mgKakao.share({ blob, name: `${o.file}.png`, title: o.text(), description: o.title, url: o.url(), tryUrl: start(), size: [o.canvas.width, o.canvas.height] }))) out(true);
     });
     cb.addEventListener('click', async () => { window.mgTrack&&mgTrack('result_share',{method:'copy',test:slug}); const url = o.url(); note.textContent = (await copy(url)) ? TXT.copied : TXT.copyFail + url; });
     vb.addEventListener('click', () => { window.mgTrack&&mgTrack('result_share',{method:'save',test:slug}); out(false); });

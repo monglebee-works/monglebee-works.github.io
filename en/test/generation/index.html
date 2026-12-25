@@ -96,7 +96,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="note" id="orig"></p><div id="bubbles"></div><p class="sharenote" id="copyNote"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
 <button class="btn-sub" id="copyBtn" type="button"></button>
@@ -182,7 +182,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </footer>
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -197,24 +197,19 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     en: { title: 'Generation Translator', kick: 'THREE-VOICE RESULT', l1: 'Original', names: ['MZ slang', 'School-lunch slang', 'Older-generation chat'], empty: 'Please type a sentence.', copy: 'Copy', copied: 'Copied.', ckick: 'Night Stationery · speech bubbles',
       share: o => `My sentence in MZ slang: “${o}”. Want to try yours?`, inv: 'Try the Generation Translator. One sentence, three voices!', aria: o => `Result card: ${o}` }
   }[en ? 'en' : 'ko'];
-  const COL = ['pink', 'sky', 'mint'];
   let st = null; const canvas = $('#cardCanvas'), src = $('#src');
   $('#chips').innerHTML = SAMPLES.map(s => `<button class="chip" type="button" lang="ko">${s[1]}</button>`).join('');
   $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; src.value = b.textContent; cnt(); run(); });
   const cnt = () => { $('#cnt').textContent = `${src.value.length} / 100`; };
   src.addEventListener('input', cnt);
-  // 카드 안쪽: 맨 위 원래 말 한 줄, 아래 세 칸 말풍선(말투 이름 + 번역, 넘치면 …)
-  function inner(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, p = o.p, w = R - X, ix = X + 30, iw = w - 60;
-    c.fillStyle = col('night-2'); c.fillRect(X, top, w, bottom - top); c.fillStyle = col('night-3'); c.fillRect(X, top, w, 4); c.fillRect(X, bottom - 4, w, 4);
-    c.textAlign = 'left'; c.fillStyle = col('tin'); c.font = body(34); let t0 = `${p.l1}: ${p.src}`; while (t0.length > 4 && c.measureText(t0).width > iw) t0 = Array.from(t0).slice(0, -2).join('') + '…'; c.fillText(t0, ix, top + 52);
-    const bh = Math.floor((bottom - top - 80) / 3) - 8;
-    p.out.forEach((txt, i) => {
-      const y = top + 74 + i * (bh + 8); c.fillStyle = col(COL[i]); c.fillRect(ix + 8, y + 8, iw, bh); c.fillStyle = col('paper'); c.fillRect(ix, y, iw, bh);
-      c.fillStyle = col('night-3'); c.font = body(30); c.fillText(p.names[i], ix + 18, y + 38);
-      c.fillStyle = col('night-2'); const room = bh - 56; let [s, l] = fit(c, txt, disp, 38, 28, iw - 36, 0, room); const cap = Math.max(1, Math.floor(room / (s * 1.25)));
-      if (l.length > cap) { l = l.slice(0, cap); l[cap - 1] = l[cap - 1].replace(/.$/u, '') + '…'; }
-      c.font = disp(s); l.forEach((tt, k) => c.fillText(tt, ix + 18, y + 38 + 8 + s + k * s * 1.25));
+  // 카드 안쪽: 맨 위 원래 말, 아래 세 칸 말풍선(말투 이름 + 번역, 넘치면 …)
+  function inner(c, { X, R, top, bottom, col, box, left, body }, { p }) {
+    const x = X + 30, w = R - X - 60, h = 176;
+    box(); c.fillStyle = col('ink-soft'); left(`${p.l1}: ${p.src}`, 38, 28, w - 24, x + 12, top + 24, 72, body);
+    p.out.forEach((t, i) => {
+      const y = bottom - 30 - (3 - i) * h - (2 - i) * 14;
+      c.fillStyle = col('surface-2'); c.fillRect(x, y, w, h); c.fillStyle = col('ink-soft'); left(p.names[i], 32, 28, w - 40, x + 20, y + 8, 42, body);
+      c.fillStyle = col('ink'); left(t, 52, 32, w - 40, x + 20, y + 48, 120);
     });
   }
   const cardOpts = () => ({ inner, en, title: T.title, kicker: T.ckick, value: '', url: mgTest.shortUrl(), date: mgTest.date(), p: { l1: T.l1, src: st.src, out: st.out, names: T.names } });

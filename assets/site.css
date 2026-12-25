@@ -600,7 +600,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .toy-page main :is(.toy-say, .toy-tag) { color: var(--tin); }
 .toy-page main .toy-icon { background: var(--night); }
 /* 장난감·테스트 쪽: 안쪽까지 중립 바탕+꿀색 하나. 밤 색 이름을 여기서 중립 색으로 잇는다.
-   결과 카드 그림(play/toy-card.js)은 :root 의 밤 색을 읽으므로 그림 안에서만 밤 색이 남는다. */
+   결과 카드 그림(play/toy-card.js)은 :root 의 색을 그대로 읽는다. */
 .toy-page { --night: var(--surface); --night-2: var(--surface-2); --night-3: var(--hair);
   --paper: var(--ink); --paper-2: var(--surface); --cream: var(--ink); --tin: var(--ink-soft); --muted: var(--ink-soft); --silver: var(--surface-2);
   --honey: var(--accent); --gold: var(--accent); --gold2: var(--accent); --sky: var(--hair); --mint: var(--hair); --pink: var(--ink-soft); }

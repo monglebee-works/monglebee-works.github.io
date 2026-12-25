@@ -292,7 +292,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,var
     c.font = disp(18); c.textAlign = 'center'; c.textBaseline = 'middle';
     for (let n = 1; n <= 12; n++) { const [x, y] = pol(k * n * 30, 66); c.fillText(String(n), x, y); }
     const h0 = d.getHours() % 12, m0 = d.getMinutes(), s0 = d.getSeconds();
-    [[k * (h0 * 30 + m0 * 0.5), 6, 42, 'ink', 6], [k * (m0 * 6 + s0 * 0.1), 8, 70, 'ink', 3.4], [k * s0 * 6, 12, 80, 'surface', 1.8]].forEach(([deg, back, len, name, lw]) => {
+    [[k * (h0 * 30 + m0 * 0.5), 6, 42, 'ink', 6], [k * (m0 * 6 + s0 * 0.1), 8, 70, 'ink', 3.4], [k * s0 * 6, 12, 80, 'ink', 1.8]].forEach(([deg, back, len, name, lw]) => {
       c.save(); c.rotate(deg * Math.PI / 180); c.strokeStyle = col(name); c.lineWidth = lw; c.beginPath(); c.moveTo(0, back); c.lineTo(0, -len); c.stroke(); c.restore();
     });
     c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fillStyle = col('ink'); c.fill(); c.restore();

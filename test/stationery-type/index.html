@@ -93,7 +93,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="col-b">
 <section class="result" id="result" aria-live="polite" hidden><p class="kick" id="kick"></p><p class="big" id="big"></p><p class="mid" id="mid"></p><p class="note" id="note"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img" hidden></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img" hidden></canvas>
 <div class="sharebox" id="shareBox" hidden>
 <button class="btn-share" id="shareBtn" type="button"></button>
 <button class="btn-sub" id="copyBtn" type="button"></button>
@@ -179,7 +179,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </footer>
 <script src="/test/tests-data.js"></script>
-<script src="/test/test-card.js"></script>
+<script src="/play/toy-card.js"></script>
 <script src="/mg-image.js"></script>
 <script src="/mg-kakao.js"></script>
 <script src="/test/test-core.js"></script>
@@ -216,7 +216,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   });
   $('#back').addEventListener('click', () => { clearTimeout(go); go = 0; if (qi > 0) { qi--; ask(); } });
   const cardOpts = () => ({ en, title: T.title, kicker: T.kick, value: res.name[L], sub: res.tag[L], url: mgTest.shortUrl(), date: mgTest.date(),
-    pair: [T.good, res.good[0][L], T.clash, res.clash[0][L], '/'] });
+    pair: [T.good, res.good[0][L], T.clash, res.clash[0][L]] });
   const draw = () => { const o = cardOpts(); window.__card = { name: res.name[L], good: res.good[0][L], clash: res.clash[0][L], tag: res.tag[L] }; return mgCard.draw(canvas, o); };
   function finish() {
     res = RES[pick(ans)];
