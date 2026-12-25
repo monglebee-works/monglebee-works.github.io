@@ -3,6 +3,7 @@
 // 차례: ① 기존 「카드 저장·공유」 단추 = 기기 공유창(그림+결과 글+주소, 안 되면 링크 복사) ② 링크 복사 ③ 카드 이미지 저장 ④ 친구에게 보내기 ⑤ 다시 하기 ⑥ 다른 장난감 3개(?rec=<이 장난감>)
 // 장난감 쪽이 할 일: 카드를 그릴 때 mgCard.draw(canvas, o) 를 쓰면 자동. 따로 그리는 쪽은 mgShare.note(canvas, {title, value, key}, 다시그리기함수) 를 카드 그릴 때마다 부른다.
 // o.key: 결과 유형이 정해진 장난감(한숨 측정기·지구 끝까지 스크롤·바쁜 척 화면)만. 있으면 결과별 주소(/play/<이름>/r/<key>/)와 결과별 미리보기 그림이 나간다.
+// o.line: 카톡 카드 제목을 장난감이 직접 정할 때, o.query: 링크 뒤에 붙일 「?…」(글씨자랑의 같은 글자로 도전하기).
 // 문구를 고치려면 아래 TXT 한 곳, 「다시 하기」가 누를 단추는 AGAIN 한 곳.
 (() => {
   const slug = (location.pathname.match(/play\/([^/]+)/) || [])[1];
@@ -17,7 +18,7 @@
       ask: 'What about you?', inv: n => `Want to try “${n}”? No install, just press.` }
   };
   // 「다시 하기」가 누를 단추(없거나 눌러도 새 결과가 안 나오는 장난감은 null: 맨 위로만 올라간다)
-  const AGAIN = { 'agree-button': '#again', 'backward-clock': '#press', 'coffee-left': '#again', coin: '#toss', 'earth-scroll': '#again', 'handwriting-fortune': '#clear', 'handwriting-card': '#clear', hold: '#go', 'late-snack': '#go',
+  const AGAIN = { 'agree-button': '#again', 'backward-clock': '#press', 'coffee-left': '#again', coin: '#toss', 'earth-scroll': '#again', 'handwriting-fortune': '#clear', 'handwriting-card': '#clear', 'handwriting-contest': null, hold: '#go', 'late-snack': '#go',
     'life-receipt': '#again', 'look-busy': '#go', once: null, 'room-check': null, praise: '#go', 'resolution-expiry': '#again', 'sigh-meter': '#again', 'silly-award': '#again', 'slowest-loading': '#go', thumb: null, useless: '#press', words: '#go' };
   // 큰 단추 둘(카카오톡 공유·이미지 저장)만 두고 나머지(기기 공유·링크 복사)는 「다른 곳에」 한 칸 안에 접는 장난감(12/13 결심 유통기한부터)
   const SIMPLE = ['resolution-expiry'];
@@ -35,11 +36,12 @@
   const toBlob = c => new Promise(ok => c.toBlob(ok, 'image/png'));
   const toyName = () => { const t = (window.MG_TOYS || []).find(x => x.slug === slug); return t ? t.name[lang()] : document.title.split(' · ')[0]; };
   const resultKey = () => { const k = info && info.o && info.o.key, ok = (window.MG_TOY_RESULTS || {})[slug]; return k && ok && ok.includes(k) ? k : null; };
-  const resultUrl = () => { const k = resultKey(); return `${ORIGIN}${pre()}/play/${slug}/${k ? `r/${k}/` : ''}`; };
-  const startUrl = () => `${ORIGIN}${pre()}/play/${slug}/?rec=invite`;
+  const resultUrl = () => { const k = resultKey(); return `${ORIGIN}${pre()}/play/${slug}/${k ? `r/${k}/` : ''}${(info && info.o.query) || ''}`; };
+  const startUrl = () => `${ORIGIN}${pre()}/play/${slug}/${info && info.o.query ? info.o.query + '&' : '?'}rec=invite`;
   // 카톡 카드 제목 = 결과 한 줄 (예: 「한숨 측정기: 한숨 1.8초, 점심 메뉴 고민급!」)
   function resultLine() {
-    const o = (info && info.o) || {}, res = [o.value, o.sub].filter(v => typeof v === 'string' && v).join(' · ').slice(0, 90);
+    const o = (info && info.o) || {}; if (o.line) return o.line;
+    const res = [o.value, o.sub].filter(v => typeof v === 'string' && v).join(' · ').slice(0, 90);
     return `${o.title || toyName()}${res ? ': ' + res : ''}`;
   }
   const blobOf = async () => {

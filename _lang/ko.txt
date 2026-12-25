@@ -2008,6 +2008,9 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 ## seo.handwriting-card.desc
 손가락이나 펜으로 크리스마스·새해 카드에 손글씨를 쓰고 그림으로 저장하는 무료 연말 카드 만들기. 글씨는 이 기기 안에서만 그려져요.
 
+## seo.handwriting-contest.desc
+손가락으로 한 글자만 쓰면 점수와 등수가 나오는 무료 글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 친구에게 같은 글자로 도전장을 보내 보세요.
+
 ## seo.handwriting-fortune.desc
 글씨를 쓰면 재미로 보는 무작위 운세 한 장이 나와요. 글씨를 분석하지 않는 장난 손글씨 운세, 무료로 바로 해 봐요.
 
@@ -4747,6 +4750,9 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 
 ## play.countdown
 <span class="toy-icon"><img class="px" src="/img/px/play-countdown.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>12/31 서울 카운트다운 길잡이</strong><span class="toy-say">카운트다운 장소 6곳의 지금·1시간 뒤·2시간 뒤 혼잡도와 덜 붐비는 옆 장소, 막차 연장 안내를 한 화면에.</span></span>
+
+## play.032
+<span class="toy-icon"><img class="px" src="/img/px/play-handwriting-contest.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>천하제일 글씨자랑</strong><span class="toy-say">악필도 환영! 한 글자만 쓰면 악필 중 몇 등, 명필 중 몇 등인지 알려 주는 글씨 대회.</span></span>
 
 ## play.031
 <span class="toy-icon"><img class="px" src="/img/px/play-room-check.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>원룸 도장 찍기 전 30초 점검표</strong><span class="toy-say">냉장고 안쪽, 싱크대 하부장, 1층 가게, 벽지·바닥을 누르고 사진을 붙여 방 여러 개를 나란히 비교해요. 사진은 이 기기 안에만 저장돼요.</span></span>

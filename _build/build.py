@@ -42,7 +42,8 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 APPS = appdata.load()
 INSIGHT = tech.insight_parts()   # 첫 화면·/insight/ 의 최근 글(한국어 글이라 영어판에도 그대로)
 SHOP = shopdata.load()
-TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
+KO_ONLY = ["sigh/index.html", "play/handwriting-contest/index.html"]   # 한국어로만 내는 손으로 만든 쪽
+TOY_PAGES = sorted(r for p in ROOT.glob("play/*/index.html") if (r := p.relative_to(ROOT).as_posix()) not in KO_ONLY)
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
 TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
 RESULTS = json.loads((SRC / "test" / "results.json").read_text(encoding="utf-8")) if (SRC / "test" / "results.json").exists() else {}
@@ -299,6 +300,8 @@ def toys(d, en, all_langs, site_pages, names):
         s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, ko_name, d))}</title>", s, count=1)
         ko = frame(s, d, missing).replace("{{LANGS}}", lang_menu(rel, "ko", all_langs, names, d)).replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko", d) + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
+        if rel in KO_ONLY:   # 영어판 없음. 언어 표시는 ko_only() 가 고친다
+            continue
         name = en[f"toys.{f.parent.name}"]
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
         e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, name, en))}</title>", e, count=1)
@@ -526,7 +529,6 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
 
 
 # 한국어만 내는 손으로 만든 쪽(실험용): 머리글·바닥글·구글 태그만 끼운다. 영어판·놀이터 목록에는 넣지 않는다(사이트맵에는 seo_check 가 요구해서 넣는다).
-KO_ONLY = ["sigh/index.html"]
 VILLAGE = ["village/index.html"]   # 손으로 만든 따로 선 쪽(마을 구경): 사이트맵에 한국어로만 한 줄
 
 
