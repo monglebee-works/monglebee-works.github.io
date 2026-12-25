@@ -26,6 +26,7 @@ LOCAL_ONLY = {"": False, "setting": True, "count": True, "resize": True, "pdf": 
               "bg": "배경 지우기는 이 기기 안에서 하고, 고른 사진은 우리 쪽으로 오지 않아요.",
               "upscale": "그림 키우기는 이 기기 안에서 하고, 고른 사진은 우리 쪽으로 오지 않아요."}   # 붙여 넣는 순간 다른 사이트로 간다는 안내와 부딪히지 않게
 LOCAL_LINE = "쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요."
+STATS = "방문 통계를 위해 클라우드플레어 웹 애널리틱스를 씁니다. 이 통계는 쿠키를 쓰지 않습니다."   # 구글 태그가 없는 쪽의 통계 문장
 
 
 def foot_line(slug):
@@ -168,9 +169,9 @@ def build(frame, lang_menu, ko):
                         desc=esc(p["desc"]), crumbs=esc(crumbs), body=body.strip(), scripts=scripts.strip(),
                         ogimg=esc(p.get("ogimg", "/img/og-security.png")), ld=ld(p))
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        # 바닥글: 친구 광고 줄은 지금 빼 둔다(광고 자리는 나중에 정함). 통계 문장 자리에는 기기 안에서만 도는 쪽(LOCAL_ONLY)에만 「기기 밖으로 안 나감」을 쓴다.
+        # 바닥글: 친구 광고 줄은 지금 빼 둔다(광고 자리는 나중에 정함). 통계 문장 자리에는 STATS 를 쓰고, 기기 안에서만 도는 쪽(LOCAL_ONLY)은 그 앞에 「기기 밖으로 안 나감」을 붙인다.
         # 공개 주소는 클라우드플레어가 방문 통계 꼬리표를 붙이므로 「통계 없음」·「광고 없음」은 쓰지 않는다.
-        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], foot_line(p["slug"]))
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], " ".join(filter(None, [foot_line(p["slug"]), STATS])))
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
@@ -226,7 +227,7 @@ def build_sub(frame, lang_menu, ko):
         if rel.startswith("solutions/"):
             s = s.replace('content="lab"', 'content="solutions"', 1)
         s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
+        s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], STATS)
         s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
@@ -234,7 +235,7 @@ def build_sub(frame, lang_menu, ko):
         out = ROOT / old_rel; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>옮겼습니다 · 몽글비제작소</title>\n'
                        f'<link rel="canonical" href="{SITE}{to}">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url={to}">\n</head>\n'
-                       f'<body><p>이 쪽은 <a href="{to}">{SITE}{to}</a> 로 옮겼습니다.</p></body>\n</html>\n', encoding="utf-8")
+                       f'<body><p>이 쪽은 <a href="{to}">{SITE}{to}</a> 로 옮겼습니다.</p><p>{STATS}</p></body>\n</html>\n', encoding="utf-8")
     # 제안서: 다른 하위 쪽과 같은 틀(머리글·바닥글·바탕·글꼴), 모양은 consult.css 의 .lc-prop
     ptitle = "컨설팅과 강의 제안서 · " + n
     pdesc = "몽글비제작소가 기록을 바탕으로 소규모 회사 AI 도입 컨설팅과 AI 강의를 제안합니다."
@@ -244,7 +245,7 @@ def build_sub(frame, lang_menu, ko):
         site=SITE, path=path, site_name=esc(ko["404.007"]), title=esc(ptitle), desc=esc(pdesc), ogtitle="컨설팅과 강의 제안서",
         crumbs=esc(f"{n}=/lab/, 컨설팅=/lab/consulting/, 제안서"), ogimg="/img/og-security.png", body=body)
     s = frame(s, ko, set()).replace("{{LANGS}}", lang_menu("lab/consulting/proposal/index.html", "ko", ["ko"], names, ko))
-    s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], "")
+    s = re.sub(r'<p class="foot-bottom foot-friend">.*?</p>\n?', "", s, flags=re.S).replace(ko["common.041"], STATS)
     s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n</head>', 1)
     out = ROOT / "lab/consulting/proposal/index.html"; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
     PAGES.append("lab/consulting/proposal/index.html")

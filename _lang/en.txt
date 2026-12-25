@@ -131,7 +131,7 @@ Monglebee Works X
 © 2026 Monglebee Works.
 
 ## common.041
-We use Google Analytics for visit statistics.
+We use Google Analytics and Cloudflare Web Analytics for visit statistics.
 
 ## foot.biz
 <span>Business registration no. 164-56-01066</span><span>Contact <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
@@ -704,7 +704,7 @@ All features free until Dec 31
 Download for Mac (1.0.5)
 
 ## diskone.006
-DiskOne Help (Korean)
+DiskOne Help
 
 ## diskone.007
 Not available for iPhone or iPad.
@@ -5677,7 +5677,7 @@ AI Staff Mistake Notes: Starter Pack
 28-page PDF in Korean, 9,900 KRW, sold on Postype
 
 ## sol.p.btn
-<a class="btn line" href="/shop/item.html">Free sample</a>
+<a class="btn line" href="/shop/#now">Free sample</a>
 
 ## hm.academy
 For academies there is also the <a href="/apps/academy.html">Bobby-ssam academy manager</a>: substitutes, leave and timetables on one screen.

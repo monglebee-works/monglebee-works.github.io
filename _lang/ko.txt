@@ -131,7 +131,7 @@ ko_KR
 © 2026 몽글비제작소 Monglebee Works.
 
 ## common.041
-방문 통계를 위해 구글 애널리틱스를 씁니다.
+방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.
 
 ## foot.biz
 <span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
@@ -5669,7 +5669,7 @@ AI 도구가 실제 일에서 저지른 실수 20가지와, 같은 실수를 또
 PDF 28쪽, 9,900원, 포스타입에서 판매
 
 ## sol.p.btn
-<a class="btn line" href="/shop/item.html">무료 견본 보기</a>
+<a class="btn line" href="/shop/#now">무료 견본 보기</a>
 
 ## hm.academy
 학원이라면 <a href="/apps/academy.html">바비쌤 학원관리 프로그램</a>도 있습니다. 강사 대강·연차·시간표를 한 화면에서 관리합니다.

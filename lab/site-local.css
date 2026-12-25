@@ -125,6 +125,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .steps-top::before { content: none; }
 .band-head { display: grid; gap: var(--s2); max-width: 46rem; margin-bottom: var(--s6); }
 .band-head p { font-size: var(--text-lg); color: var(--ink-soft); }
+.band-head h2 { scroll-margin-top: 64px; }  /* #now 로 바로 올 때 휴대폰 머리글 두 줄에 가리지 않게 */
 .more { margin-top: var(--s6); }
 
 /* ── 첫 화면 ───────────────────────── */
@@ -367,7 +368,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .doc-summary, .toc { border: var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s4) var(--s5); margin: var(--s5) 0; }
 .doc-summary dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s2) var(--s4); margin: var(--s2) 0; }
 .doc-summary dt { font-weight: 700; }
-.doc-summary dd { margin: 0; }
+.doc-summary dd { margin: 0; overflow-wrap: anywhere; }
 .toc-title { font-family: var(--font-display); margin-bottom: var(--s2) !important; }
 .toc ol { margin: 0; padding-left: 1.4em; columns: 2 16rem; column-gap: var(--s6); }
 .toc li { break-inside: avoid; }

@@ -39,7 +39,7 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-series figure { margin: 0 0 24px; } .tc-series figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--tc-hair); border-radius: 10px; }
 .tc-series figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--tc-soft); }
 .tc-series blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--tc-accent); color: var(--tc-soft); } .tc-series blockquote p { margin: 0; }
-.tc-series ol, .tc-series ul { padding-left: 24px; } .tc-series li { margin-bottom: 8px; }
+.tc-post ol, .tc-post ul { padding-left: 24px; } .tc-series li { margin-bottom: 8px; }
 .tc-series pre code { padding: 0; background: none; }
 /* 목록 위 갈래 줄(통합기획안 3-3 (5)) */
 .tc-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
