@@ -280,7 +280,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   function done() { main.dataset.step = 'done'; $('#result').hidden = $('#mark').hidden = false; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = $('#notes').hidden = true; paint(); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   /** 진짜 글씨의 결과 뒤: 못 쓴 글씨면 명필을, 잘 쓴 글씨면 악필을 찾아 오게 한다 */
   function after(low) {
-    $('#unit').textContent = '점'; $('#dare').textContent = low ? '주변의 명필을 찾으시오. 옆 사람에게 한 글자 써 달라 하시오.' : '이번엔 주변의 악필을 찾으시오.';
+    $('#unit').textContent = '점'; $('#dare').textContent = `${low ? '주변의 명필' : '이번엔 주변의 악필'}을 찾으시오. 한 글자 받고, 올려도 되는지 먼저 물어보시오.`;
     $('#again').textContent = low ? '명필 글씨 찍기' : '악필 글씨 찍기';
   }
   /** 글씨가 아닌 사진: 선은 보여 주고, 등수에 넣지 않고, 올리지 않는다. like 는 닮은 정도(%) */
