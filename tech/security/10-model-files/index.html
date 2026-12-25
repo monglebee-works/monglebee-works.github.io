@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내려받은 AI 모델도 실행 파일이다: pickle과 safetensors · 몽글비 보안 노트</title>
+<meta name="description" content="AI 모델 파일 가운데에는 여는 순간 코드가 실행될 수 있는 형식이 있다. 허깅페이스에서 실제로 발견된 사례와 검사 도구가 놓친 이유를 원문으로 보고 모델을 받을 때 확인할 순서를 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내려받은 AI 모델도 실행 파일이다: pickle과 safetensors">
+<meta property="og:description" content="AI 모델 파일 가운데에는 여는 순간 코드가 실행될 수 있는 형식이 있다. 허깅페이스에서 실제로 발견된 사례와 검사 도구가 놓친 이유를 원문으로 보고 모델을 받을 때 확인할 순서를 정리했다.">
+<meta property="og:url" content="https://monglebee.com/tech/security/10-model-files/">
+<meta property="og:image" content="https://monglebee.com/img/og-security.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트=/tech/security/, 내려받은 AI 모델도 실행 파일이다: pickle과 safetensors">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/10-model-files/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/10-model-files/">
+<link rel="canonical" href="https://monglebee.com/tech/security/10-model-files/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/10-model-files/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/security/">몽글비 보안 노트</a></li><li aria-current="page">내려받은 AI 모델도 실행 파일이다: pickle과 safetensors</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>내려받은 AI 모델도 실행 파일이다: pickle과 safetensors</h1><time datetime="2026-12-26">2026년 12월 26일</time></header>
+<blockquote><p>몽글비 보안 노트 #10 · AI 모델 파일의 형식</p></blockquote>
+<p>공개된 AI 모델을 내려받아 자기 컴퓨터나 서버에서 돌리는 일이 흔해졌습니다. 모델 파일은 숫자가 잔뜩 든 커다란 자료처럼 보입니다. 사진이나 표를 받을 때처럼 별 생각 없이 열게 됩니다.</p>
+<p>9화에서 파이썬의 <code>pickle</code>은 꺼내는 순간 자료에 적힌 함수를 부를 수 있다고 했습니다. 허깅페이스의 문서에 따르면 pickle은 AI 분야에서 널리 쓰이고 파이토치(PyTorch) 모델 가중치의 기본 저장 형식이기도 합니다. <strong>남이 올린 모델을 여는 일이 남이 쓴 프로그램을 실행하는 일이 될 수 있습니다.</strong> 파이토치의 보안 안내도 모델은 프로그램이며 믿을 수 없는 모델을 돌리는 것은 믿을 수 없는 코드를 돌리는 것과 같다고 적었습니다.</p>
+<p>이번 노트에는 저희가 직접 잰 결과가 없습니다. 허깅페이스와 파이토치의 문서, 보안 회사 두 곳의 조사를 풀어 썼습니다.</p>
+<h2>1. 취약점의 뿌리: 숫자만 있으면 되는데 명령까지 담긴다</h2>
+<p>모델 파일에 꼭 필요한 것은 두 가지입니다. 학습으로 얻은 숫자 묶음(텐서)과, 그 묶음의 이름과 크기입니다. 둘 다 값일 뿐이고 실행할 것은 없습니다.</p>
+<p>파이토치의 <code>torch.save()</code>는 이것을 pickle로 저장합니다. 요즘 형식은 zip 묶음이고 안에 든 <code>data.pkl</code>이 pickle 자료입니다. 숫자를 담으려고 고른 그릇이 함수를 부르는 명령까지 담을 수 있는 그릇이었습니다. 파일 이름이 <code>.pt</code>, <code>.pth</code>, <code>.bin</code>이어도 속은 같을 수 있습니다.</p>
+<h2>2. 실제로 발견된 모델들</h2>
+<p><strong>2024년 2월</strong>, 보안 회사 제이프로그(JFrog)가 허깅페이스에서 해로운 코드가 든 모델을 약 100개 찾았다고 밝혔습니다. 자세히 분석한 하나는 파이토치 모델이었고 여는 순간 외부 서버로 연결해 그 컴퓨터를 조종할 수 있는 통로를 열었습니다. 비슷한 모델 가운데에는 내려받지 말라고 설명에 적어 둔 것도 있어서 제이프로그는 만든 사람이 연구자일 수 있다고 보았습니다. 그래도 실제 주소로 연결되는 코드를 공개한 것은 보안 연구의 기본 원칙을 어긴 일이라고 했습니다.</p>
+<p><strong>2025년 2월</strong>, 리버싱랩스(ReversingLabs)는 허깅페이스의 검사에 걸리지 않은 악성 모델 두 개를 공개했습니다. 회사는 실제 공격보다는 새 수법을 시험해 본 것에 가까워 보인다고 적었습니다. 1월 20일에 알렸고 허깅페이스는 24시간이 되기 전에 지웠습니다.</p>
+<h2>3. 검사 도구가 놓친 이유</h2>
+<p>두 번째 사례에서 배울 것이 더 많습니다. 허깅페이스는 올라온 pickle 파일을 피클스캔(Picklescan)이라는 도구로 검사합니다. 리버싱랩스가 짚은 틈은 세 가지입니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">틈</th><th scope="col">무슨 일이 있었나</th></tr></thead><tbody><tr><td>묶는 방식</td><td>파이토치가 기본으로 쓰는 zip 대신 7z로 묶여 있었고 그래서 검사가 지나친 것으로 보임</td></tr><tr><td>망가진 파일</td><td>검사 도구는 파일이 온전한지부터 보다가 오류를 내고 위험한 함수를 알리지 못함</td></tr><tr><td>막을 이름 목록</td><td>목록에 없는 함수로도 코드를 실행할 수 있음을 다른 회사(체크막스) 연구진이 찾아냄</td></tr></tbody></table></div>
+<p>7z로 묶인 그 두 모델은 파이토치의 기본 <code>torch.load()</code>로는 바로 열리지 않는다고 리버싱랩스는 적었습니다. 검사를 피한 묶음이 평소 쓰는 방법으로도 열리지 않았던 셈입니다.</p>
+<p>두 번째 틈이 특히 눈에 띕니다. pickle을 되돌리는 쪽은 파일 전체를 먼저 살피지 않습니다. 명령을 앞에서부터 읽는 대로 실행하다가 망가진 곳을 만나야 멈춥니다. 나쁜 명령을 맨 앞에 두고 뒤를 망가뜨리면, 여는 사람은 오류 메시지를 보지만 앞의 명령은 이미 끝난 뒤입니다.</p>
+<p><strong>검사하는 쪽과 실행하는 쪽이 같은 파일을 다르게 읽었습니다.</strong> 허깅페이스는 알림을 받은 뒤 망가진 파일에서도 위험을 찾도록 도구를 고쳤습니다. 그러면서도 문서에는 이 검사가 완벽하지 않으며 안전한지 확인할 책임은 사용자에게 있다고 적어 두었습니다. 검사를 통과했다는 표시만 믿고 열어서는 안 됩니다.</p>
+<h2>4. 그릇을 바꾸면: safetensors</h2>
+<p>허깅페이스가 만든 <strong>safetensors</strong>는 담을 수 있는 것을 처음부터 줄인 형식입니다. 파일의 짜임이 단순합니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">자리</th><th scope="col">들어 있는 것</th></tr></thead><tbody><tr><td>처음 8바이트</td><td>머리말의 길이</td></tr><tr><td>머리말</td><td>텐서의 이름, 숫자 종류, 크기, 위치를 적은 JSON</td></tr><tr><td>나머지</td><td>숫자 자료</td></tr></tbody></table></div>
+<p>무엇을 불러와 실행하라는 명령이 이 형식에는 없습니다. 설명을 적는 칸이 있지만 글자로만 읽습니다. 머리말은 100MB를 넘을 수 없고 숫자 자료에는 빈틈이 있으면 안 됩니다. 다른 형식의 파일을 겹쳐 숨기지 못하게 하려는 규칙입니다.</p>
+<p>2023년 5월에는 보안 회사 트레일 오브 비츠(Trail of Bits)의 점검 결과가 공개되었습니다. 임의의 코드 실행으로 이어지는 심각한 결함은 나오지 않았고 빠져 있던 검사 몇 가지는 고쳤습니다. 허깅페이스는 결함이 없음을 증명할 수는 없다는 말도 함께 적었습니다.</p>
+<p>파이토치도 기본값을 바꿨습니다. 2.6판부터 <code>torch.load()</code>는 따로 적지 않으면 <code>weights_only=True</code>로 움직입니다. 가중치에 필요한 종류만 되살리고 나머지는 거절하는 방식입니다. 다만 2.5.1판까지는 이 설정을 켜고도 코드가 실행될 수 있는 결함(CVE-2025-32434, 10점 만점에 9.3점)이 있었고 2.6.0에서 고쳐졌습니다. 설정만 켜고 옛 판을 쓰고 있다면 막혔다고 볼 수 없습니다.</p>
+<h2>5. 방어 (우선순위 순)</h2>
+<ol><li><strong>safetensors로 된 파일을 고른다.</strong> 같은 모델이 두 형식으로 함께 올라와 있기도 합니다. 불러올 때도 형식을 못 박아 두면 pickle 파일로 넘어가지 않습니다. <pre><code>model = AutoModel.from_pretrained(
+    &quot;만든곳/모델이름&quot;,
+    revision=&quot;확인한 커밋 번호&quot;,
+    use_safetensors=True,
+    trust_remote_code=False,
+)</code></pre></li><li><strong>모델에 딸린 코드를 따로 본다.</strong> 가중치가 safetensors여도 저장소에 파이썬 코드가 함께 있을 수 있습니다. <code>trust_remote_code=True</code>는 그 코드를 내 컴퓨터에서 실행하겠다는 뜻입니다. 설명서를 따라 붙여 넣기 전에 코드를 읽습니다.</li><li><strong>판을 고정한다.</strong> <code>revision</code>에 커밋 번호를 적으면 저장소가 나중에 바뀌어도 내가 확인한 그 판을 받습니다. 허깅페이스 문서도 딸린 코드를 쓸 때 이 방법을 권합니다.</li><li><strong>pickle 파일을 꼭 열어야 하면 파이토치부터 올린다.</strong> 2.6.0 이상에서 <code>weights_only=True</code>를 직접 적습니다. <pre><code>weights = torch.load(&quot;model.pt&quot;, map_location=&quot;cpu&quot;, weights_only=True)</code></pre> 오류가 났을 때 <code>weights_only=False</code>로 바꾸라는 글을 흔히 봅니다. 파이토치의 오류 안내도 그렇게 하면 임의의 코드가 실행될 수 있으니 출처를 믿을 때만 하라고 합니다.</li><li><strong>처음 여는 곳을 떼어 놓는다.</strong> 파이토치는 믿을 수 없는 모델을 컨테이너나 가상 머신 같은 격리된 곳에서 돌리라고 권합니다. 그 안에는 비밀 값을 두지 않고 외부로 나가는 연결도 막습니다. 2장의 사례는 외부로 연결하지 못하면 통로를 열 수 없습니다.</li><li><strong>한 번 확인한 파일을 우리 저장소에 둔다.</strong> 서버가 켜질 때마다 인터넷에서 새로 받지 않게 합니다. 받은 파일의 해시값을 적어 두고 쓸 때마다 비교합니다.</li></ol>
+<p>안전한 형식이 막는 것은 <strong>여는 순간의 코드 실행</strong>입니다. 모델이 엉뚱한 답을 하도록 학습되었는지는 형식으로 알 수 없습니다. 파이토치 문서도 <code>weights_only</code>가 서비스를 멈추게 하는 공격까지 막지는 못하고 메모리 손상의 가능성도 남는다고 밝힙니다.</p>
+<h2>6. 내 서비스에서 확인할 다섯 가지</h2>
+<ul><li>지금 쓰는 모델 파일의 확장자는 무엇입니까? <code>.safetensors</code>가 아닌 파일이 몇 개입니까?</li><li>코드에 <code>weights_only=False</code>나 <code>trust_remote_code=True</code>가 있습니까? 누가 왜 넣었습니까?</li><li>설치된 파이토치가 2.6.0 이상입니까?</li><li>모델을 여는 컴퓨터에 클라우드 열쇠나 고객 자료가 함께 있습니까?</li><li>사용자가 모델 파일을 올릴 수 있는 기능이 있습니까? 있다면 받는 형식을 정해 두었습니까?</li></ul>
+<h2>맺음</h2>
+<p>모델 파일은 숫자 묶음이라는 생각이 틈을 만듭니다. 어떤 그릇에 담겼는지에 따라 값일 수도 있고 프로그램일 수도 있습니다. 모델의 성능을 비교하기 전에 확장자부터 보고 처음 여는 자리는 떼어 놓습니다.</p>
+<p>다음 노트에서는 로그인 토큰을 봅니다. 토큰이 스스로 적어 온 검사 방법을 서버가 그대로 믿을 때 생기는 일, JWT의 <code>alg</code> 이야기입니다.</p>
+<p>※ 이 글은 공개된 문서와 조사를 풀어 쓴 것이고 저희가 직접 재 보지는 않았습니다. 소개한 악성 모델을 내려받거나 열어 보지도 않았습니다. 코드는 짜임을 보여 주는 예이므로 쓰기 전에 본인 환경에 맞춰 시험해야 합니다.</p>
+<h2>참고한 원문</h2>
+<ul><li>허깅페이스, pickle 검사 안내: <a href="https://huggingface.co/docs/hub/security-pickle" rel="noopener">https://huggingface.co/docs/hub/security-pickle</a></li><li>허깅페이스, safetensors 저장소와 형식 설명: <a href="https://github.com/huggingface/safetensors" rel="noopener">https://github.com/huggingface/safetensors</a></li><li>허깅페이스, safetensors 보안 점검 결과(2023): <a href="https://huggingface.co/blog/safetensors-security-audit" rel="noopener">https://huggingface.co/blog/safetensors-security-audit</a></li><li>허깅페이스, 모델 불러오기 안내: <a href="https://huggingface.co/docs/transformers/main/en/models" rel="noopener">https://huggingface.co/docs/transformers/main/en/models</a></li><li>허깅페이스, <code>use_safetensors</code> 설정 설명: <a href="https://huggingface.co/docs/transformers/main/en/main_classes/model" rel="noopener">https://huggingface.co/docs/transformers/main/en/main_classes/model</a></li><li>파이토치, 보안 안내: <a href="https://github.com/pytorch/pytorch/blob/main/SECURITY.md" rel="noopener">https://github.com/pytorch/pytorch/blob/main/SECURITY.md</a></li><li>파이토치 문서, 저장과 불러오기: <a href="https://docs.pytorch.org/docs/2.16/notes/serialization.html" rel="noopener">https://docs.pytorch.org/docs/2.16/notes/serialization.html</a></li><li>파이토치 보안 공지, CVE-2025-32434: <a href="https://github.com/pytorch/pytorch/security/advisories/GHSA-53q9-r3pm-6pq6" rel="noopener">https://github.com/pytorch/pytorch/security/advisories/GHSA-53q9-r3pm-6pq6</a></li><li>NVD, CVE-2025-32434: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32434" rel="noopener">https://nvd.nist.gov/vuln/detail/CVE-2025-32434</a></li><li>제이프로그, 허깅페이스 악성 모델 조사(2024): <a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" rel="noopener">https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/</a></li><li>리버싱랩스, nullifAI 조사(2025): <a href="https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face" rel="noopener">https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face</a></li></ul>
+</article>
+<nav class="tc-nav"><a href="/tech/security/09-deserialization/">앞 노트: 저장한 객체가 명령을 품고 있다: 역직렬화</a> · <a href="/tech/security/">몽글비 보안 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+  </div>
+</footer>
+</body>
+</html>
