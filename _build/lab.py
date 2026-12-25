@@ -3,7 +3,7 @@
 - 랩 첫 화면 「AI 에이전트 원클릭 세팅기」 칸 모양 시안: LOOK = "a"(목록 줄, 기본) 또는 "b"(꿀색 큰 칸). 고르는 곳은 여기 한 줄, 모양은 lab.css 의 [data-look="b"].
 - 원본: _templates/lab/pages.json(쪽 목록·제목·설명) + _templates/lab/<이름>.html(본문) + lab.css·*.js(그대로 복사).
 - 모든 처리는 쓰는 사람 기기 안에서 한다. 그래서 우리 쪽에서는 구글 태그·바깥 글꼴을 넣지 않는다(공개 주소에는 클라우드플레어 방문 통계 꼬리표가 따로 붙는다):
-  사이트 모양(assets/site.css)은 @import(바깥 글꼴) 줄만 뺀 lab/site-local.css 로 복사해 쓴다. 카카오 공유는 누를 때만 SDK 를 받는다.
+  사이트 모양(assets/site.css)은 lab/site-local.css 로 복사해 쓴다. 카카오 공유는 누를 때만 SDK 를 받는다.
 - 한국어만."""
 import html, json, os, pathlib, re, shutil
 from siteurl import SITE
@@ -148,7 +148,7 @@ def build(frame, lang_menu, ko):
         return 0
     OUT.mkdir(exist_ok=True)
     css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-    (OUT / "site-local.css").write_text(re.sub(r"^@import [^\n]*\n", "", css, flags=re.M).replace('"Hah' + 'mlet", ', ""), encoding="utf-8")
+    (OUT / "site-local.css").write_text(css.replace('"Hah' + 'mlet", ', ""), encoding="utf-8")
     for f in TPL.iterdir():
         if f.suffix in (".css", ".js"):
             shutil.copyfile(f, OUT / f.name)

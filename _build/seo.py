@@ -11,7 +11,11 @@ from siteurl import MOVE, SITE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LD = re.compile(r'<script type="application/ld\+json" id="mg-ld">.*?</script>\n?', re.S)
-FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/npm/galmuri)[^"]*)">')
+FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/(?:npm/galmuri|gh/orioncactus/pretendard))[^"]*)">')
+# site.css 가 쓰는 글꼴 둘: 쪽에 없으면 site.css 앞에 단다
+SITE_CSS = '<link rel="stylesheet" href="/assets/site.css">'
+SITE_FONTS = {"pretendard": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+              "family=Hahmlet": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"}
 # 한 사이트 = 한 이름(구글 사이트 이름 안내: 단체와 WebSite 의 name·alternateName 을 같게). 네이버 연관채널은 sameAs 를 읽는다.
 NAME, ALSO = "몽글비", ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"]
 SAME_AS = re.findall(r'href="(https://[^"]+)"', re.search(r'<nav class="foot-socials".*?</nav>', (ROOT / "_parts" / "footer.html").read_text(encoding="utf-8"), re.S).group(0))   # 바닥글의 우리 채널 그대로
@@ -102,6 +106,8 @@ def fix(rel, s, apps, live_tests):
     s = lazy_after_first_section(s)
     if rel == "lab/index.html":   # 랩 첫 쪽 바닥글은 하위 쪽과 같게: 도장·아이콘을 늦게 읽지 않는다(안 그러면 390 화면에서 빈 칸으로 보임)
         i = s.find('<footer class="site-foot">'); s = s[:i] + s[i:].replace(' loading="lazy"', "")
+    for key, url in SITE_FONTS.items():
+        if key not in s: s = s.replace(SITE_CSS, f'<link rel="stylesheet" href="{url}">\n{SITE_CSS}', 1)
     # 글꼴 css 는 그림을 그린 뒤 붙인다(글자는 기본 글꼴로 먼저 보이고 글꼴이 오면 바뀜). 자바스크립트가 꺼져 있으면 noscript 로.
     return FONTS.sub(lambda m: f'<link rel="stylesheet" href="{m[1]}" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="{m[1]}"></noscript>', s)
 
