@@ -54,9 +54,11 @@
 2. **바꾸는 요청에는 토큰을 요구한다.** 서버가 세션마다 짐작할 수 없는 값을 만들어 우리 화면의 양식에 넣고, 요청에 그 값이 없으면 거절합니다. 다른 사이트는 우리 화면을 읽지 못하므로 이 값을 알 수 없습니다.
    ```python
    import hmac
-   if not hmac.compare_digest(form.get("csrf_token", ""), session["csrf_token"]):
+   expected = session.get("csrf_token")
+   if not expected or not hmac.compare_digest(form.get("csrf_token", ""), expected):
        return error(403)
    ```
+   세션에 토큰이 없거나 비어 있을 때도 거절합니다. 빈 글자끼리 비교하면 같다고 나와 토큰 없는 요청이 통과합니다.
 3. **요청이 시작된 곳을 확인한다.** 브라우저는 `Sec-Fetch-Site`에 요청이 어디서 시작됐는지 적어 보냅니다. 2023년 3월부터 주요 브라우저가 모두 지원합니다. 이 머리말이 없는 예전 브라우저를 위해 `Origin` 확인을 함께 둡니다. 상태를 바꾸는 요청에만 적용합니다.
    ```python
    def from_our_page(headers):

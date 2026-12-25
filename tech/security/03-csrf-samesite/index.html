@@ -92,8 +92,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p><strong><code>Strict</code></strong>에도 빈 곳이 있습니다. SameSite는 도메인 단위로 같은 사이트인지 가립니다. <code>shop.example.com</code>과 <code>blog.example.com</code>은 출처가 다르지만 같은 사이트입니다. 쓰지 않는 하위 주소를 남에게 빼앗겼거나, 방문자가 만든 화면을 하위 주소에 올려 주는 서비스라면 그곳에서 시작한 요청에는 쿠키가 실립니다.</p>
 <h2>4. 방어 (우선순위 순)</h2>
 <ol><li><strong>프레임워크에 들어 있는 CSRF 방어를 켠다.</strong> 직접 만들기 전에 쓰고 있는 도구의 설정부터 봅니다. API만 있다는 이유로 꺼 둔 곳이 있으면, 그 API가 쿠키로 로그인을 확인하는지 살펴봅니다.</li><li><strong>바꾸는 요청에는 토큰을 요구한다.</strong> 서버가 세션마다 짐작할 수 없는 값을 만들어 우리 화면의 양식에 넣고, 요청에 그 값이 없으면 거절합니다. 다른 사이트는 우리 화면을 읽지 못하므로 이 값을 알 수 없습니다. <pre><code>import hmac
-if not hmac.compare_digest(form.get(&quot;csrf_token&quot;, &quot;&quot;), session[&quot;csrf_token&quot;]):
-    return error(403)</code></pre></li><li><strong>요청이 시작된 곳을 확인한다.</strong> 브라우저는 <code>Sec-Fetch-Site</code>에 요청이 어디서 시작됐는지 적어 보냅니다. 2023년 3월부터 주요 브라우저가 모두 지원합니다. 이 머리말이 없는 예전 브라우저를 위해 <code>Origin</code> 확인을 함께 둡니다. 상태를 바꾸는 요청에만 적용합니다. <pre><code>def from_our_page(headers):
+expected = session.get(&quot;csrf_token&quot;)
+if not expected or not hmac.compare_digest(form.get(&quot;csrf_token&quot;, &quot;&quot;), expected):
+    return error(403)</code></pre> 세션에 토큰이 없거나 비어 있을 때도 거절합니다. 빈 글자끼리 비교하면 같다고 나와 토큰 없는 요청이 통과합니다.</li><li><strong>요청이 시작된 곳을 확인한다.</strong> 브라우저는 <code>Sec-Fetch-Site</code>에 요청이 어디서 시작됐는지 적어 보냅니다. 2023년 3월부터 주요 브라우저가 모두 지원합니다. 이 머리말이 없는 예전 브라우저를 위해 <code>Origin</code> 확인을 함께 둡니다. 상태를 바꾸는 요청에만 적용합니다. <pre><code>def from_our_page(headers):
     site = headers.get(&quot;Sec-Fetch-Site&quot;)
     if site is not None:
         return site == &quot;same-origin&quot;
