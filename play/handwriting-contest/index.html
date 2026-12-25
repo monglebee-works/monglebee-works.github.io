@@ -87,7 +87,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <h1 class="title">천하제일 글씨자랑</h1>
 <p class="intro" id="intro">악필도 환영! 한 글자만 써 보시오. 내 글씨는 몇 등?</p>
 </div>
-<p class="call" id="call"><b id="ch"></b><span id="callSay" role="status"></span></p>
+<p class="call" id="call"><b id="ch"></b><span><span id="callSay" role="status"></span><span class="pick"><button id="swap" type="button">다른 글자</button><button class="link" id="friend" type="button" hidden></button></span></span></p>
 <div class="stage">
 <div class="board" id="board">
 <canvas id="pad" tabindex="-1" role="img" aria-label="글씨를 쓰는 판"></canvas>
@@ -198,12 +198,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const WITH = { touch: '손가락으로', pen: '펜으로', mouse: '마우스로' };
   const SAY = {   // 글자를 띄우며 하는 말: 처음, 같은 글자로 다시, 다른 글자
     start: ['이 글자를 써 보시오. 예쁘게 써봐용!', '붓을 드시오. 오늘은 이 글자요!', '이 글자로 솜씨를 보여 주시오!', '만만해 보이오? 한번 써봐용!', '손부터 풀고, 이 글자를 써 보시오.'],
+    dare: ['벗이 도전장을 보냈소. 붓을 드시오!'],
     again: ['같은 글자로 다시 겨루시오.', '한 번 더! 붓이 아직 뜨겁소.', '아까 그 글자요. 이번에는 다를 것이오.'],
     other: ['이번에는 이 글자를 써 보시오.', '새 글자 대령이오. 써봐용!', '이 글자는 어떻소? 한번 써 보시오.']
   };
   const pad = document.querySelector('#pad'), ctx = pad.getContext('2d'), main = document.querySelector('#main');
   const c = mgContest({ title: '천하제일 글씨자랑', slug: 'handwriting-contest', ok: 'ok', with: WITH, focus: pad, open: word => open(ch, word), ready: () => { seat(); pad.focus({ preventScroll: true }); } }), { $, any, judge, shape } = c;   // 채점, 서버, 동의, 결과는 /play/contest.js
-  let letters, ch, next, ink = [], cur = null, kind, t0, glyph, turn = 0;
+  let letters, ch, next, friend, ink = [], cur = null, kind, t0, glyph, turn = 0;
 
   function draw() {
     const w = Math.round(pad.clientWidth * (window.devicePixelRatio || 1)); if (pad.width !== w) pad.width = pad.height = w;
@@ -228,7 +229,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   function open(to, word) {
     ch = to; glyph = shape(to); ink = []; cur = null; turn++; main.dataset.step = 'write';
-    $('#ch').textContent = to; $('#callSay').textContent = word;
+    $('#ch').textContent = to; $('#callSay').textContent = word; $('#friend').hidden = !friend || to === friend;
     $('#result').hidden = $('#mark').hidden = true; $('#call').hidden = $('#intro').hidden = $('#tools').hidden = false; $('.seal')?.remove();
     c.mode(); draw(); ready(); seat();
   }
@@ -237,6 +238,10 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     if (!c.on || innerWidth > 599) return scrollTo({ top: 0 });
     scrollBy(0, $('#call').getBoundingClientRect().top - $('.site-head').offsetHeight - 4);
   }
+  // 쓰는 동안 글자부터 단추 줄까지에서 시작한 한 손가락 끌기는 화면을 밀지 않는다. 단추는 눌러야 하니 contest.css 의 touch-action 에 맡긴다
+  let hold = false;
+  main.addEventListener('touchstart', e => { const y = e.touches[0].clientY; hold = c.on && main.dataset.step === 'write' && !e.target.closest('button') && y >= $('#call').getBoundingClientRect().top && y <= $('#tools').getBoundingClientRect().bottom; }, { passive: true });
+  main.addEventListener('touchmove', e => { if (hold && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   $('#clear').addEventListener('click', () => { ink = []; draw(); ready(); });
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
@@ -247,12 +252,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   });
 
   $('#again').addEventListener('click', () => open(ch, c.fresh(SAY.again)));
-  $('#other').addEventListener('click', () => { open(next || any([...(Math.random() < 0.5 ? letters.hard : letters.easy)].filter(c => c !== ch)), c.fresh(SAY.other)); next = null; });
+  for (const id of ['#other', '#swap']) $(id).addEventListener('click', () => { open(c.pick(ch, next, [...(Math.random() < 0.5 ? letters.hard : letters.easy)]), c.fresh(SAY.other)); next = null; });
+  $('#friend').addEventListener('click', () => open(friend, '벗이 보낸 글자요. 받아 주시오!'));
 
   new ResizeObserver(draw).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = l; const dare = new URLSearchParams(location.search).get('ch');   // 도전장: ?ch=뚫
-    if (dare && dare.length === 1 && (l.easy + l.hard).includes(dare)) open(dare, '벗이 이 글자로 도전장을 보냈소. 받아 주시오!'); else open(any([...l.easy]), any(SAY.start));
+    if (dare?.length === 1 && (l.easy + l.hard).includes(dare)) { friend = dare; $('#friend').textContent = `벗의 글자 「${dare}」${c.ro(dare)} 겨루기`; }
+    open(c.pick('', '', [...l.easy]), any(friend ? SAY.dare : SAY.start));
   });
 })();
 </script>
