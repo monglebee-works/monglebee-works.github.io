@@ -56,7 +56,7 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 @media(hover:hover){.row button:hover:not(:disabled){background:var(--press)}.row #done:hover:not(:disabled){background:var(--accent-2)}}
 .shell button:active:not(:disabled,.cover){transform:translateY(1px)}
 .shell :is(button,a,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.shell .cover:focus-visible{outline-offset:-10px}
+body.toy-page .cover:focus-visible{outline-offset:-10px}
 .mark{margin:0;font-size:24px}
 .mark b{font:400 88px/.9 var(--brush);color:var(--ink)}
 .seal{position:absolute;right:0;bottom:0;z-index:2;width:112px;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;font:400 60px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
@@ -89,6 +89,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 .about p{margin:0 0 8px}
 .about p a{color:var(--ink)}
 .about .link{margin-right:20px}
+.about a.link{display:inline-flex;align-items:center}
 @media(max-width:599px){
  body.toy-page .shell{margin:0 auto;border-width:1px 0;border-radius:0}
  .board{margin-inline:-16px;border-inline:0}
@@ -199,7 +200,7 @@ body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(
 <p>「내 글씨 지우기」를 누르면 대회와 저장소에서 빠지오. 다만 되돌리기용 사본에는 30일까지 남고, 이미 AI가 배운 것은 되돌릴 수 없소. 브라우저 기록을 지우면 번호도 사라져, 그 뒤로는 「내 글씨 지우기」를 쓸 수 없소.</p>
 <p>글씨는 해외 회사 클라우드플레어(Cloudflare)의 서버에 저장하오. 물을 것이 있으면 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a>으로 보내시오. 번호를 잃으면 어느 글씨인지 가려내지 못할 수 있소.</p>
 <p>카톡으로 자랑할 때는 글씨가 든 카드 그림이 카카오로 올라가오.</p>
-<p><a href="/play/handwriting-contest/privacy.html">개인정보 처리방침 보기</a></p>
+<a class="link" href="/play/handwriting-contest/privacy.html">개인정보 처리방침 보기</a><br>
 <button class="link" id="off" type="button">동의 끄기</button><button class="link" id="erase" type="button">내 글씨 지우기</button></details>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" hidden></canvas>
 </main>
