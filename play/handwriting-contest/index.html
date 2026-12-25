@@ -396,22 +396,27 @@ a.link{display:inline-flex;align-items:center}
   $('#off').addEventListener('click', () => { load(); me.ok = 0; me.wait = []; keep(); on = ''; open(ch, '동의를 껐소. 이제 글씨를 보내지 않소.'); });
   $('#erase').addEventListener('click', async () => {
     const b = $('#erase'); b.disabled = true; $('#state').textContent = '글씨를 지우고 있소.';
+    load(); me.ok = 0; me.wait = []; keep();   // 바로 창을 닫아도 다시 올라가지 않게 동의와 밀린 글씨부터 비운다
     const r = await queue(async () => {   // 지운 것이 확인된 뒤에만 번호를 버린다. 실패하면 그대로 두어 다시 누를 수 있다
       load(); const r = me.who ? await call('/erase', { method: 'POST', body: me.who }) : { done: 0 };
       if (r?.done !== undefined) { me = {}; keep(); }
       return r;
     });
     b.disabled = false;
-    if (r?.done === undefined) { $('#state').textContent = '지우지 못했소. 잠시 뒤 다시 눌러 보시오.'; return; }
+    if (r?.done === undefined) { $('#state').textContent = '아직 지우지 못했소. 동의는 껐으니, 잠시 뒤 다시 눌러 보시오.'; return; }
     on = ''; open(ch, `글씨 ${r.done}개를 지우고 동의도 껐소.`);
   });
 
   /** 서버를 부른다. 이어지지 않으면 null */
-  async function call(path, o) { try { return await (await fetch(API + path, { ...o, signal: AbortSignal.timeout?.(6000) })).json(); } catch { return null; } }
+  async function call(path, o) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
+    try { return await (await fetch(API + path, { ...o, signal: c.signal })).json(); } catch { return null; } finally { clearTimeout(t); }
+  }
   const post = m => queue(async () => {   // 동의를 끄거나 지우면 밀린 글씨도 비우므로, 거기 없으면 보내지 않는다
     const it = w => w.who === m.who && w.no === m.no;
     load(); if (me.ok !== TERMS || !me.wait?.some(it)) return null;
     const r = await call('/ink', { method: 'POST', body: JSON.stringify(m) });
+    if (r?.no === 'gone') { load(); if (me.who === m.who) { me = {}; keep(); on = ''; open(ch, '지운 번호라 올리지 않았소. 다시 동의해 주시오.'); } }
     if (r && (!r.no || r.no === 'bad')) { load(); me.wait = (me.wait || []).filter(w => !it(w)); keep(); }
     return r;
   });
@@ -441,7 +446,7 @@ a.link{display:inline-flex;align-items:center}
     const mine = saved && r?.mine ? { hi: +r.mine.hi, lo: +r.mine.lo } : { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
     const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
     const nth = p => `${p.tie ? '공동 ' : ''}${p.rank}등`, many = r && r.hi.length > 0, who = r && `${WITH[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n}명`;
-    const head = wait ? '등수를 헤아리고 있소' : !r ? (on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : '이번에는 점수만 알려 드리오') : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
+    const head = wait ? '등수를 헤아리고 있소' : !(r && saved) && on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
     $('#head').textContent = head;
     $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
     const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;
