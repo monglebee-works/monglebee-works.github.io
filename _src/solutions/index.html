@@ -27,15 +27,60 @@
 <section class="page-head" aria-labelledby="t">
   <div class="container">
     <div>
-      <h1 id="t">{{hm.sol.t}}</h1>
-      <p class="lead">{{sl.lead}}</p>
+      <h1 id="t">{{so.h1}}</h1>
+      <p class="lead">{{so.lead}}</p>
     </div>
   </div>
 </section>
-<section class="band sol-list" aria-label="{{sl.crumb}}">
+<section class="band" id="products" aria-labelledby="products-t">
   <div class="container">
+    <div class="band-head"><h2 id="products-t">{{so.products.t}}</h2><p>{{so.products.p}}</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>{{so.do.t}}</h3><p>{{so.do.p}}</p><div class="actions">{{so.do.go}}</div></div>
+        <div><h3>{{so.hk.t}}</h3><p>{{so.hk.p}}</p><div class="actions">{{so.hk.go}}</div></div>
+      </div>
+      <figure><img src="/img/partners-speed.jpg" width="1270" height="508" alt="{{pt.speed.alt}}"><figcaption>{{so.do.cap}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="tech" aria-labelledby="tech-t">
+  <div class="container">
+    <div class="band-head"><h2 id="tech-t">{{so.tech.t}}</h2><p>{{so.tech.p}}</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>{{so.rd.t}}</h3><p>{{so.rd.p}}</p>
+        <dl class="own-facts">
+{{so.rd.facts}}
+        </dl></div>
+      </div>
+      <figure><img src="/img/tech-read.jpg" width="585" height="390" loading="lazy" alt="{{so.rd.alt}}"><figcaption>{{so.rd.cap}}</figcaption></figure>
+    </div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>{{so.rl.t}}</h3><p>{{so.rl.p}}</p></div>
+      </div>
+      <figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="800"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="{{so.rl.alt}}"></picture><figcaption>{{so.rl.cap}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="research" aria-labelledby="research-t">
+  <div class="container">
+    <div class="band-head"><h2 id="research-t">{{so.research.t}}</h2><p>{{so.research.p}}</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>{{so.wm.t}}</h3><p>{{so.wm.p}}</p><div class="actions">{{so.wm.go}}</div></div>
+        <div><h3>{{so.sec.t}}</h3><p>{{so.sec.p}}</p><div class="actions">{{so.sec.go}}</div></div>
+      </div>
+      <figure><img src="/img/tech-lab.png" width="720" height="220" loading="lazy" alt="{{so.sec.alt}}"><figcaption>{{so.sec.cap}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band sol-list" id="work" aria-labelledby="work-t">
+  <div class="container">
+    <div class="band-head"><h2 id="work-t">{{hm.sol.t}}</h2><p>{{sl.lead}}</p></div>
     <article class="sol" id="consulting" aria-labelledby="c-t">
-      <div class="sol-head"><h2 id="c-t">{{sol.c.name}}</h2></div>
+      <div class="sol-head"><h3 id="c-t">{{sol.c.name}}</h3></div>
       <div class="sol-body">
         <p class="one">{{sol.c.one}}</p>
         <dl class="facts-dl">
@@ -47,7 +92,7 @@
       </div>
     </article>
     <article class="sol" id="course" aria-labelledby="k-t">
-      <div class="sol-head"><h2 id="k-t">{{sol.k.name}}</h2></div>
+      <div class="sol-head"><h3 id="k-t">{{sol.k.name}}</h3></div>
       <div class="sol-body">
         <p class="one">{{sol.k.one}}</p>
         <dl class="facts-dl">
@@ -59,7 +104,7 @@
       </div>
     </article>
     <article class="sol" id="playbook" aria-labelledby="p-t">
-      <div class="sol-head"><h2 id="p-t">{{sol.p.name}}</h2></div>
+      <div class="sol-head"><h3 id="p-t">{{sol.p.name}}</h3></div>
       <div class="sol-body">
         <p class="one">{{sol.p.one}}</p>
         <p class="sub">{{sol.p.facts}}</p>
@@ -67,14 +112,14 @@
       </div>
     </article>
     <article class="sol sol-small" id="setup" aria-labelledby="s-t">
-      <div class="sol-head"><span class="num">{{sl.more}}</span><h2 id="s-t">{{sl.s.name}}</h2></div>
+      <div class="sol-head"><span class="num">{{sl.more}}</span><h3 id="s-t">{{sl.s.name}}</h3></div>
       <div class="sol-body">
         <p class="one">{{sl.s.one}}</p>
         <div class="actions">{{sl.s.btn}}{{sl.s.more}}</div>
       </div>
     </article>
     <article class="sol sol-small" id="academy" aria-labelledby="a-t">
-      <div class="sol-head"><span class="num">{{sl.more}}</span><h2 id="a-t">{{sl.a.name}}</h2></div>
+      <div class="sol-head"><span class="num">{{sl.more}}</span><h3 id="a-t">{{sl.a.name}}</h3></div>
       <div class="sol-body">
         <p>{{sl.a.one}}</p>
         <div class="actions">{{sl.a.btn}}</div>

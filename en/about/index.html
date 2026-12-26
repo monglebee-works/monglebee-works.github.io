@@ -83,10 +83,20 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <h2 id="do-t" class="sec-t">What we do</h2>
     <ol class="rows">
-      <li><h3><a href="/tech/security/">Security research</a></h3><p>We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes. Each note says what we reproduced and what we have not tried yet.</p></li>
+      <li><h3><a href="/tech/security/">Security research</a></h3><p>We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes, along with results from tests on our own practice servers.</p></li>
       <li><h3><a href="/en/apps/">Products</a></h3><p>Apps for iPad, Mac and iPhone. Our main products are Hankan, a handwriting coach, and DiskOne, a Mac SSD checker.</p></li>
       <li><h3><a href="/en/solutions/">Solutions</a></h3><p>Consulting, courses, guides and setup that help small shops, teams and academies bring AI into their work.</p></li>
       <li><h3><a href="/en/insight/">AI Insight</a></h3><p>AI tech news we check at the source, plus free no-install tools in the AI Lab.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band" aria-labelledby="fix-t">
+  <div class="container">
+    <h2 id="fix-t" class="sec-t">What we tested and fixed</h2>
+    <ol class="rows">
+      <li><h3>A DiskOne diagnosis message</h3><p>An external SSD’s unsafe shutdown count rose from 318 to 319 even after we ejected it in the app before unplugging. Our message had blamed skipping the eject, so we corrected it in all 10 languages.</p></li>
+      <li><h3><a href="/tech/security/05-idor/" hreflang="ko">The address that opened someone else’s order</a></h3><p>We put 40 made-up orders on a practice server, changed the number in the address, and compared three ways of checking the owner. The results are in our Security Notes (Korean).</p></li>
+      <li><h3><a href="/tech/security/02-xss-session/" hreflang="ko">Safe cookie, changed nickname</a></h3><p>We posted the same comment in seven practice guestbooks and confirmed what cookie protection alone does not stop. (Korean)</p></li>
     </ol>
   </div>
 </section>
@@ -94,7 +104,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container mission">
     <div>
       <h2 id="why-t" class="sec-t">Why we build</h2>
-      <blockquote>We turn clear needs into products, even when few people share them, and hold small features to the same standard.</blockquote>
+      <blockquote>We turn clear needs into products and hold small features to the same standard.</blockquote>
     </div>
     <img class="art px" src="/img/captain-3.png" width="192" height="230" alt="Captain Bee: a honey jar in the apron, one finger raised" loading="lazy">
   </div>
@@ -104,7 +114,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <h2 id="pr-t" class="sec-t">Operating principles</h2>
     <ol class="promises">
       <li><strong>Checked before release</strong><p>Every feature is checked on a real screen before release.</p></li>
-      <li><strong>Clear needs, even small ones</strong><p>When a need is clear, we build for it even if few people share it.</p></li>
+      <li><strong>Products that start in the field</strong><p>We try out real problems ourselves, then turn them into products.</p></li>
       <li><strong>Prices stated up front</strong><p>Basic features are free. Prices for paid features are stated before you pay.</p></li>
     </ol>
   </div>
@@ -114,7 +124,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <h2 id="way-t" class="sec-t">How we work</h2>
     <ul class="checks">
       <li>We check every result on a real screen before release.</li>
-      <li>Anything we could not verify is stated as unverified.</li>
+      <li>We test our products and our writing ourselves, and fix what is wrong.</li>
       <li>Prices and paid features are stated before you pay.</li>
     </ul>
   </div>

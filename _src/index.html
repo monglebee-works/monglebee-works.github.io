@@ -27,8 +27,8 @@
 <body class="corp">
 <!--#header--><!--/header-->
 <main id="main">
-<div class="from-shorts" data-from-shorts hidden><!--#shorts-nav--></div>
-<script>if(/[?&]from=shorts/.test(location.search))document.querySelector("[data-from-shorts]").hidden=false</script>
+<script>if(/[?&]from=shorts\b/.test(location.search)||/^(https:\/\/([\w-]+\.)*youtube\.com|android-app:\/\/com\.google\.android\.youtube)(\/|$)/.test(document.referrer))document.documentElement.classList.add("yt")</script>
+<div class="from-shorts sn-top"><!--#shorts-nav--></div>
 <!--#friend-banner-->
 <section class="hero corp-hero" aria-labelledby="hero-title">
   <div class="container">
@@ -44,12 +44,22 @@
   </div>
 </section>
 <!--#partners-strip-->
+<section class="band own" aria-labelledby="own-t">
+  <div class="container">
+    <h2 id="own-t"><span class="own-n">1.44<small>MB</small></span> <span>{{hm.own.t}}</span></h2>
+    <dl class="own-facts">
+{{hm.own.facts}}
+    </dl>
+    <div class="actions more">{{hm.own.go}}</div>
+  </div>
+</section>
 <section class="band" aria-labelledby="top-t">
   <div class="container">
     <div class="band-head"><h2 id="top-t">{{hm.top.t}}</h2><p>{{hm.top.p}}</p></div>
     <!--#top-apps-->
   </div>
 </section>
+<div class="from-shorts sn-low"><!--#shorts-nav-low--></div>
 <section class="band" aria-labelledby="sol-t">
   <div class="container">
     <div class="band-head"><h2 id="sol-t">{{hm.sol.t}}</h2><p>{{hm.sol.p}}</p></div>
@@ -68,6 +78,12 @@
   </div>
 </section>
 <!--#kaei-band-->
+<section class="band" aria-labelledby="pt-t">
+  <div class="container pt-line">
+    <div class="band-head"><h2 id="pt-t">{{hm.pt.t}}</h2><p>{{hm.pt.p}}</p></div>
+    <div class="actions">{{hm.pt.go}}</div>
+  </div>
+</section>
 <section class="band" aria-labelledby="pr-t">
   <div class="container">
     <h2 id="pr-t" class="sec-t">{{hm.pr.t}}</h2>

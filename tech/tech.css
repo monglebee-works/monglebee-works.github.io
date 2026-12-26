@@ -21,6 +21,8 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-hero { display: block; width: 100%; height: auto; margin: 0 0 24px; border-radius: 10px; }
 .tc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--tc-accent); color: var(--tc-ink); border-radius: 10px; font-family: var(--tc-title); font-size: 14px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
 .tc-go:hover { background: #F3B61C; }
+.tc-wrap .tc-next { margin: 40px 0 0; padding: 16px 20px; background: #EDEDE9; border-radius: 8px; }
+.tc-next + .tc-nav { margin-top: 24px; border-top: 0; padding-top: 0; }
 .tc-nav { margin: 48px 0 32px; padding-top: 16px; border-top: 1px solid var(--tc-hair); }
 .tc-nav a { color: var(--tc-soft); }
 @media (min-width: 600px) { :root { --tc-gutter: 28px; } .tc-wrap { padding-top: 64px; padding-bottom: 96px; } .tc-wrap h1 { font-size: 40px; } }

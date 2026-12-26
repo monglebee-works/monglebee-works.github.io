@@ -130,6 +130,18 @@ def post_body(p):
             f'<time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n' + "\n".join(parts) + '\n</article>\n<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>')
 
 
+# 보안 노트 글 끝의 한 줄: (안내, 갈 곳, 링크 글). 표에 없는 글은 NEXT_WEB
+NEXT_WEB = ("서비스에 AI를 붙일 계획이라면 맡길 일의 범위부터 함께 정합니다.", "/solutions/consulting/", "AI 도입 컨설팅")
+NEXT = {"04-indirect-prompt-injection": ("AI 도구가 읽고 실행할 범위를 팀의 업무에 맞게 설정합니다.", "/solutions/setup/", "AI 세팅 맡기기"),
+        "07-echoleak": ("AI에 보내기 전에 이름과 전화번호를 번호표로 바꾸는 도구를 시험판으로 만들었습니다.", "/solutions/#tech", "AI 개인정보 중계기"),
+        "10-model-files": ("기기 안에서만 동작하는 1.44MB 한글 읽기 모델을 직접 만들었습니다.", "/solutions/#tech", "자체 기술")}
+
+
+def next_line(slug):
+    say, href, name = NEXT.get(slug, NEXT_WEB)
+    return f'<p class="tc-next">{say} <a href="{href}">{name}</a></p>'
+
+
 def build(frame, gtm, lang_menu, ko):
     ps = posts(); PAGES.clear()
     head = briefing.HEAD.replace('{site}/img/og-security.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
@@ -145,7 +157,7 @@ def build(frame, gtm, lang_menu, ko):
         for i, p in enumerate(sp):
             prev = f'<a href="/tech/{name}/{sp[i-1]["slug"]}/">앞 노트: {esc(sp[i-1]["제목"])}</a> · ' if i else ""
             pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
-                          f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n<nav class="tc-nav">{prev}<a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
+                          f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n{next_line(p["slug"])}\n<nav class="tc-nav">{prev}<a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
     names = {"ko": ko.get("_lang.name", "한국어")}
     band = re.sub(r"\{\{([\w.]+)\}\}", lambda x: ko[x[1]], (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8"))
     for rel, m, body in pages:

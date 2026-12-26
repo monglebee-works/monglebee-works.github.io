@@ -17,13 +17,13 @@ if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()
 else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solutions: three ways to bring AI into your work</title>
-<meta name="description" content="AI adoption consulting for small companies, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.">
+<title>Solutions: products, our own technology, research</title>
+<meta name="description" content="DiskOne for Mac drive checks, Hankan for Korean handwriting, our own 1.44 MB AI that reads Hangul, web and AI security research, plus AI adoption consulting and courses.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monglebee Works">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Solutions: three ways to bring AI into your work · Monglebee Works">
-<meta property="og:description" content="AI adoption consulting for small companies, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.">
+<meta property="og:title" content="Solutions: products, our own technology, research · Monglebee Works">
+<meta property="og:description" content="DiskOne for Mac drive checks, Hankan for Korean handwriting, our own 1.44 MB AI that reads Hangul, web and AI security research, plus AI adoption consulting and courses.">
 <meta property="og:url" content="https://monglebee.com/en/solutions/">
 <meta property="og:image" content="https://monglebee.com/img/og-security.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,15 +74,62 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section class="page-head" aria-labelledby="t">
   <div class="container">
     <div>
-      <h1 id="t">Three ways to bring AI into your work</h1>
-      <p class="lead">We help small shops, small teams and academies hand their daily repeat work to AI tools and catch AI mistakes before they happen. Sessions are currently held in Korean.</p>
+      <h1 id="t">Products and technology we built ourselves.</h1>
+      <p class="lead">Products on sale, technology we developed, and research in progress. AI adoption consulting and courses are on this page too.</p>
     </div>
   </div>
 </section>
-<section class="band sol-list" aria-label="Solutions">
+<section class="band" id="products" aria-labelledby="products-t">
   <div class="container">
+    <div class="band-head"><h2 id="products-t">Products</h2><p>Two apps you can get on the App Store.</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>DiskOne</h3><p>Checks the lifespan, temperature and speed of drives connected to your Mac.</p><div class="actions"><a class="btn line" href="/en/diskone/">See DiskOne</a></div></div>
+        <div><h3>Hankan</h3><p>Practice Korean handwriting on iPad, one square at a time.</p><div class="actions"><a class="btn line" href="/en/hankan/">See Hankan</a></div></div>
+      </div>
+      <figure><img loading="lazy" src="/img/en/partners-speed.jpg" width="1270" height="508" alt="DiskOne speed test screen: a gauge at 2,811 MB/s write and 3,208 MB/s read"><figcaption>DiskOne after writing and reading 5 GB</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="tech" aria-labelledby="tech-t">
+  <div class="container">
+    <div class="band-head"><h2 id="tech-t">Our own technology</h2><p>A model we built ourselves, and a tool that hides personal details when you use AI.</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>Tiny on-device vision AI model</h3><p>It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.</p>
+        <dl class="own-facts">
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+        </dl></div>
+      </div>
+      <figure><img src="/img/en/tech-read.jpg" width="585" height="390" loading="lazy" alt="A screen noticing that 별 was written in the square meant for 권"><figcaption>A screen in development, tested with sample handwriting. This model and the iPad’s own text recognition decide together.</figcaption></figure>
+    </div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>AI privacy relay <span class="tag">Test version</span></h3><p>Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.</p></div>
+      </div>
+      <figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="800"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="The test version of the relay: a name and phone number typed on the left appear as tokens in the outgoing text on the right"></picture><figcaption>The test version, in Korean. The name and number are made up, and it is not connected to a live AI yet.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="research" aria-labelledby="research-t">
+  <div class="container">
+    <div class="band-head"><h2 id="research-t">Research</h2><p>We study AI-written text and web and AI security.</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>AI-written Korean and watermarks</h3><p>We study the traits of Korean written by AI, and ways to leave a mark while text is being generated. We take joint research inquiries from educational, research and public-interest institutions only.</p><div class="actions"><a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a></div></div>
+        <div><h3>Web and AI security</h3><p>We publish how attacks work and how to stop them in the Monglebee Security Notes.</p><div class="actions"><a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a></div></div>
+      </div>
+      <figure><img src="/img/tech-lab.png" width="720" height="220" loading="lazy" alt="A practice guestbook where code planted in a comment ran and changed the nickname"><figcaption>On our practice server, code inside a comment ran and changed the user’s nickname</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band sol-list" id="work" aria-labelledby="work-t">
+  <div class="container">
+    <div class="band-head"><h2 id="work-t">Three ways to bring AI into your work</h2><p>We help small shops, small teams and academies hand their daily repeat work to AI tools and catch AI mistakes before they happen. Sessions are currently held in Korean.</p></div>
     <article class="sol" id="consulting" aria-labelledby="c-t">
-      <div class="sol-head"><h2 id="c-t">AI adoption consulting for small companies</h2></div>
+      <div class="sol-head"><h3 id="c-t">AI adoption consulting for small companies</h3></div>
       <div class="sol-body">
         <p class="one">We set up AI tools around how your shop actually works, so the repeat work you do by hand every day can go to them.</p>
         <dl class="facts-dl">
@@ -94,7 +141,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     </article>
     <article class="sol" id="course" aria-labelledby="k-t">
-      <div class="sol-head"><h2 id="k-t">Build-your-AI-staff course</h2></div>
+      <div class="sol-head"><h3 id="k-t">Build-your-AI-staff course</h3></div>
       <div class="sol-body">
         <p class="one">No coding needed. You build one AI helper for your own work, by hand.</p>
         <dl class="facts-dl">
@@ -106,7 +153,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     </article>
     <article class="sol" id="playbook" aria-labelledby="p-t">
-      <div class="sol-head"><h2 id="p-t">AI Staff Mistake Notes: Starter Pack</h2></div>
+      <div class="sol-head"><h3 id="p-t">AI Staff Mistake Notes: Starter Pack</h3></div>
       <div class="sol-body">
         <p class="one">20 real mistakes AI tools made at work, plus the one line to paste when they repeat one.</p>
         <p class="sub">28-page PDF in Korean, 9,900 KRW, sold on Postype</p>
@@ -114,14 +161,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
     </article>
     <article class="sol sol-small" id="setup" aria-labelledby="s-t">
-      <div class="sol-head"><span class="num">Also</span><h2 id="s-t">AI tool setup</h2></div>
+      <div class="sol-head"><span class="num">Also</span><h3 id="s-t">AI tool setup</h3></div>
       <div class="sol-body">
         <p class="one">We configure AI tools such as Claude Code and Codex for your team's work.</p>
         <div class="actions"><a class="btn" href="/en/contact/?topic=setup">Ask about setup</a><a class="btn line" href="/en/solutions/setup/">Details</a></div>
       </div>
     </article>
     <article class="sol sol-small" id="academy" aria-labelledby="a-t">
-      <div class="sol-head"><span class="num">Also</span><h2 id="a-t">For academies: Bobby-ssam academy manager</h2></div>
+      <div class="sol-head"><span class="num">Also</span><h3 id="a-t">For academies: Bobby-ssam academy manager</h3></div>
       <div class="sol-body">
         <p>Substitute teachers, leave and timetables on one screen.</p>
         <div class="actions"><a class="btn line" href="/en/apps/academy.html">Details</a></div>

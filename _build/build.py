@@ -532,7 +532,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d))
+    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d)).replace("<!--#shorts-nav-low-->", playground.shorts_nav(d, "sn-low"))
     s = s.replace("<!--#partners-->", partners.directory(d, lang, today)).replace("<!--#partners-strip-->", partners.strip(d, today))
     s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)

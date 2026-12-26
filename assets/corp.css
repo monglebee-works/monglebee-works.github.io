@@ -47,9 +47,9 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 /* 솔루션 쪽: 상품마다 한 덩어리 */
 .sol-list .container { display: grid; }
 .sol { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s7); padding-block: var(--s7); border-top: 1px solid var(--ink); }
-.sol:first-child { border-top: 0; padding-top: 0; }
+.sol-list .band-head + .sol { border-top: 0; padding-top: 0; }
 .sol-head { display: grid; gap: var(--s2); align-content: start; }
-.sol-head h2 { font-size: var(--text-h2); }
+.sol-head h3 { font-size: var(--text-h2); }
 .sol-body { display: grid; gap: var(--s4); align-content: start; }
 .sol-body .one { font-size: var(--text-lg); line-height: 1.6; }
 .sol-small { border-top: var(--line); }
@@ -101,7 +101,15 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .drawer-line { border-top: var(--line); padding-block: var(--s6); background: var(--surface-2); }
 .drawer-line .container { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
 .drawer-line p { flex: 1 1 16rem; font-family: var(--font-pixel); }
-.from-shorts .shorts-nav { padding-block: var(--s4); border-bottom: var(--line); }
+.from-shorts .shorts-nav { padding-block: var(--s6); }
+.from-shorts .pg-fidget { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s6); }
+.from-shorts h2 { font-size: var(--text-lg); }
+.from-shorts ul { display: flex; flex-wrap: wrap; gap: 0 var(--s5); list-style: none; }
+.from-shorts li a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; }
+.sn-low .shorts-nav { border-top: var(--line); }
+.sn-top .shorts-nav { border-bottom: var(--line); }
+.sn-top, .yt .sn-low { display: none; }
+.yt .sn-top { display: block; }  /* 그리기 전에 <html class="yt">로 정해 밀리지 않는다 */
 
 @media (max-width: 1023px) {
   .corp-hero .container { grid-template-columns: minmax(0, 1fr); }
@@ -186,4 +194,35 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
   .pl li { flex-grow: 0; }
   .pl ul + ul, .pl-stop { display: none; }
   .pl.flow .pl-view { mask-image: none; }
+}
+
+/* 자체 기술: 첫 화면의 큰 숫자, 솔루션 쪽 세 칸 */
+.own h2 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s7); align-items: end; }
+.own-n { font-size: clamp(5rem, 15vw, 11rem); line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.05em; white-space: nowrap; }
+.own-n small { font-size: 0.3em; letter-spacing: 0; margin-left: 0.15em; }
+.own h2 > span + span { font-size: clamp(1.5rem, 3vw, 2.25rem); max-width: 14em; }
+.own-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin: var(--s7) 0 0; padding-top: var(--s5); border-top: 1px solid var(--ink); }
+.own-facts > div { display: flex; flex-direction: column; }
+.own-facts dt { order: 1; color: var(--ink-soft); }
+.own-facts dd { margin: 0; font: 700 var(--text-h2)/1.3 var(--font-head); font-variant-numeric: tabular-nums; }
+.own-facts .sub-n { order: 2; font: var(--text-sm)/1.5 var(--font-body); color: var(--ink-soft); }
+.pt-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
+.pt-line .band-head { margin: 0; }
+.sg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: start; padding-top: var(--s6); border-top: 1px solid var(--ink); }
+.sg + .sg { margin-top: var(--s7); }
+.sg-text { display: grid; gap: var(--s6); }
+.sg h3 { margin-bottom: var(--s2); }
+.sg .actions { margin-top: var(--s4); }
+.sg .own-facts { grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s5); border-top: var(--line); }
+.sg .own-facts > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--s4); align-items: baseline; }
+.sg .own-facts dd { font-size: var(--text-h3); }
+.sg .own-facts .sub-n { grid-column: 2; font-size: var(--text-sm); }
+.sg img { width: 100%; border: var(--line); border-radius: var(--radius); }
+.sg figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
+@media (max-width: 1023px) { .sg { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
+@media (max-width: 760px) {
+  .own h2 { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .own-facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--s6); }
+  .pt-line .actions { width: 100%; }
+  .sol-rows li { grid-template-columns: minmax(0, 1fr); }
 }

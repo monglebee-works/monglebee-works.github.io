@@ -1332,7 +1332,7 @@ The real test screen (English version).
 Why we make things
 
 ## home.011
-We turn clear needs into products, even when few people share them, and hold small features to the same standard.
+We turn clear needs into products and hold small features to the same standard.
 
 ## home.012
 It always starts with Captain Bee muttering, “This is annoying.” When his handwriting looks off, or when checking a drive's speed means opening two apps. Then Jellybee tilts its head and takes off: “Shall we build it?”
@@ -1344,7 +1344,7 @@ Checked before release
 Even the useless-looking things, down to the last screw.
 
 ## home.015
-Clear needs, even small ones
+Products that start in the field
 
 ## home.016
 That alone is reason enough.
@@ -1857,7 +1857,7 @@ Chapter 5: the workshop at 3 a.m.
 Every feature is checked on a real screen before release.
 
 ## story.029
-When a need is clear, we build for it even if few people share it.
+We try out real problems ourselves, then turn them into products.
 
 ## story.030
 Basic features are free. Prices for paid features are stated before you pay.
@@ -5702,10 +5702,10 @@ Checked before release
 Every feature is checked on a real screen before release.
 
 ## hm.pr2.t
-Clear needs, even small ones
+Products that start in the field
 
 ## hm.pr2.p
-When a need is clear, we build for it even if few people share it.
+We try out real problems ourselves, then turn them into products.
 
 ## hm.pr3.t
 Prices stated up front
@@ -5744,7 +5744,7 @@ What we do
 Security research
 
 ## ab.do0.p
-We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes. Each note says what we reproduced and what we have not tried yet.
+We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes, along with results from tests on our own practice servers.
 
 ## ab.do1
 <a href="/apps/">Products</a>
@@ -5768,7 +5768,7 @@ AI tech news we check at the source, plus free no-install tools in the AI Lab.
 Why we build
 
 ## ab.why.q
-We turn clear needs into products, even when few people share them, and hold small features to the same standard.
+We turn clear needs into products and hold small features to the same standard.
 
 ## ab.pr.t
 Operating principles
@@ -5780,10 +5780,10 @@ Checked before release
 Every feature is checked on a real screen before release.
 
 ## ab.pr2.t
-Clear needs, even small ones
+Products that start in the field
 
 ## ab.pr2.p
-When a need is clear, we build for it even if few people share it.
+We try out real problems ourselves, then turn them into products.
 
 ## ab.pr3.t
 Prices stated up front
@@ -5798,7 +5798,7 @@ How we work
 We check every result on a real screen before release.
 
 ## ab.way2
-Anything we could not verify is stated as unverified.
+We test our products and our writing ourselves, and fix what is wrong.
 
 ## ab.way3
 Prices and paid features are stated before you pay.
@@ -5822,10 +5822,10 @@ KakaoTalk
 <a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk channel “몽글비제작소”</a>
 
 ## sl.title
-Solutions: three ways to bring AI into your work · Monglebee Works
+Solutions: products, our own technology, research · Monglebee Works
 
 ## sl.desc
-AI adoption consulting for small companies, a build-your-AI-staff course, the AI Staff Mistake Notes pack, and AI tool setup. Sessions are held in Korean.
+DiskOne for Mac drive checks, Hankan for Korean handwriting, our own 1.44 MB AI that reads Hangul, web and AI security research, plus AI adoption consulting and courses.
 
 ## sl.crumb
 Solutions
@@ -6211,3 +6211,142 @@ Distribution
 
 ## pl.stop
 Pause logos
+
+## hm.own.t
+We built our own AI that reads all 11,172 Hangul syllables.
+
+## hm.own.facts
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+
+## hm.own.go
+<a class="btn line" href="/solutions/#tech">See our technology</a>
+
+## hm.pt.t
+Technology partners
+
+## hm.pt.p
+We work with companies that want to build with our drive diagnostics and Hangul reading technology.
+
+## hm.pt.go
+<a class="btn line" href="/partners/">About partnerships</a>
+
+## so.h1
+Products and technology we built ourselves.
+
+## so.lead
+Products on sale, technology we developed, and research in progress. AI adoption consulting and courses are on this page too.
+
+## so.products.t
+Products
+
+## so.products.p
+Two apps you can get on the App Store.
+
+## so.do.t
+DiskOne
+
+## so.do.p
+Checks the lifespan, temperature and speed of drives connected to your Mac.
+
+## so.do.go
+<a class="btn line" href="/diskone/">See DiskOne</a>
+
+## so.do.cap
+DiskOne after writing and reading 5 GB
+
+## so.hk.t
+Hankan
+
+## so.hk.p
+Practice Korean handwriting on iPad, one square at a time.
+
+## so.hk.go
+<a class="btn line" href="/hankan/">See Hankan</a>
+
+## so.tech.t
+Our own technology
+
+## so.tech.p
+A model we built ourselves, and a tool that hides personal details when you use AI.
+
+## so.rd.t
+Tiny on-device vision AI model
+
+## so.rd.p
+It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.
+
+## so.rd.facts
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+
+## so.rd.alt
+A screen noticing that 별 was written in the square meant for 권
+
+## so.rd.cap
+A screen in development, tested with sample handwriting. This model and the iPad’s own text recognition decide together.
+
+## so.rl.t
+AI privacy relay <span class="tag">Test version</span>
+
+## so.rl.p
+Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.
+
+## so.rl.alt
+The test version of the relay: a name and phone number typed on the left appear as tokens in the outgoing text on the right
+
+## so.rl.cap
+The test version, in Korean. The name and number are made up, and it is not connected to a live AI yet.
+
+## so.research.t
+Research
+
+## so.research.p
+We study AI-written text and web and AI security.
+
+## so.wm.t
+AI-written Korean and watermarks
+
+## so.wm.p
+We study the traits of Korean written by AI, and ways to leave a mark while text is being generated. We take joint research inquiries from educational, research and public-interest institutions only.
+
+## so.wm.go
+<a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a>
+
+## so.sec.t
+Web and AI security
+
+## so.sec.p
+We publish how attacks work and how to stop them in the Monglebee Security Notes.
+
+## so.sec.go
+<a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a>
+
+## so.sec.alt
+A practice guestbook where code planted in a comment ran and changed the nickname
+
+## so.sec.cap
+On our practice server, code inside a comment ran and changed the user’s nickname
+
+## ab.fix.t
+What we tested and fixed
+
+## ab.fix1
+A DiskOne diagnosis message
+
+## ab.fix1.p
+An external SSD’s unsafe shutdown count rose from 318 to 319 even after we ejected it in the app before unplugging. Our message had blamed skipping the eject, so we corrected it in all 10 languages.
+
+## ab.fix2
+<a href="/tech/security/05-idor/" hreflang="ko">The address that opened someone else’s order</a>
+
+## ab.fix2.p
+We put 40 made-up orders on a practice server, changed the number in the address, and compared three ways of checking the owner. The results are in our Security Notes (Korean).
+
+## ab.fix3
+<a href="/tech/security/02-xss-session/" hreflang="ko">Safe cookie, changed nickname</a>
+
+## ab.fix3.p
+We posted the same comment in seven practice guestbooks and confirmed what cookie protection alone does not stop. (Korean)

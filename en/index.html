@@ -74,8 +74,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
 </header>
 <main id="main">
-<div class="from-shorts" data-from-shorts hidden><section class="playground on-night shorts-nav" aria-labelledby="sn-t"><div class="container"><div class="pg-fidget"><h2 id="sn-t">Seen us on Shorts?</h2><ul class="three"><li><a href="/en/diskone/?from=shorts" style="--c: var(--sky)"><span class="fd-icon"><img class="px" src="/img/px/shorts-ssd.svg" width="16" height="16" alt=""></span><span class="fd-name"><span style="white-space:nowrap">DiskOne ·</span> Check a used SSD</span></a></li><li><a href="/en/test/ai-letter/?from=shorts" style="--c: var(--honey)"><span class="fd-icon"><img class="px" src="/img/px/test-ai-letter.svg" width="16" height="16" alt=""></span><span class="fd-name">A Secret Letter Only AI Can Read</span></a></li><li><a href="/en/play/?from=shorts" style="--c: var(--mint)"><span class="fd-icon"><img class="px" src="/img/px/play-useless.svg" width="16" height="16" alt=""></span><span class="fd-name">All playground toys</span></a></li></ul></div></div></section></div>
-<script>if(/[?&]from=shorts/.test(location.search))document.querySelector("[data-from-shorts]").hidden=false</script>
+<script>if(/[?&]from=shorts\b/.test(location.search)||/^(https:\/\/([\w-]+\.)*youtube\.com|android-app:\/\/com\.google\.android\.youtube)(\/|$)/.test(document.referrer))document.documentElement.classList.add("yt")</script>
+<div class="from-shorts sn-top"><section class="playground on-night shorts-nav" aria-labelledby="sn-t"><div class="container"><div class="pg-fidget"><h2 id="sn-t">Seen us on Shorts?</h2><ul class="three"><li><a href="/en/diskone/?from=shorts" style="--c: var(--sky)"><span class="fd-icon"><img class="px" src="/img/px/shorts-ssd.svg" width="16" height="16" alt=""></span><span class="fd-name"><span style="white-space:nowrap">DiskOne ·</span> Check a used SSD</span></a></li><li><a href="/en/test/ai-letter/?from=shorts" style="--c: var(--honey)"><span class="fd-icon"><img class="px" src="/img/px/test-ai-letter.svg" width="16" height="16" alt=""></span><span class="fd-name">A Secret Letter Only AI Can Read</span></a></li><li><a href="/en/play/?from=shorts" style="--c: var(--mint)"><span class="fd-icon"><img class="px" src="/img/px/play-useless.svg" width="16" height="16" alt=""></span><span class="fd-name">All playground toys</span></a></li></ul></div></div></section></div>
 
 <section class="hero corp-hero" aria-labelledby="hero-title">
   <div class="container">
@@ -91,6 +91,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </section>
 
+<section class="band own" aria-labelledby="own-t">
+  <div class="container">
+    <h2 id="own-t"><span class="own-n">1.44<small>MB</small></span> <span>We built our own AI that reads all 11,172 Hangul syllables.</span></h2>
+    <dl class="own-facts">
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+    </dl>
+    <div class="actions more"><a class="btn line" href="/en/solutions/#tech">See our technology</a></div>
+  </div>
+</section>
 <section class="band" aria-labelledby="top-t">
   <div class="container">
     <div class="band-head"><h2 id="top-t">Main products</h2><p>Two apps for iPad and Mac.</p></div>
@@ -119,6 +130,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   </div>
 </section>
+<div class="from-shorts sn-low"><section class="playground on-night shorts-nav" aria-labelledby="sn-low"><div class="container"><div class="pg-fidget"><h2 id="sn-low">Seen us on Shorts?</h2><ul class="three"><li><a href="/en/diskone/?from=shorts" style="--c: var(--sky)"><span class="fd-icon"><img loading="lazy" class="px" src="/img/px/shorts-ssd.svg" width="16" height="16" alt=""></span><span class="fd-name"><span style="white-space:nowrap">DiskOne ·</span> Check a used SSD</span></a></li><li><a href="/en/test/ai-letter/?from=shorts" style="--c: var(--honey)"><span class="fd-icon"><img loading="lazy" class="px" src="/img/px/test-ai-letter.svg" width="16" height="16" alt=""></span><span class="fd-name">A Secret Letter Only AI Can Read</span></a></li><li><a href="/en/play/?from=shorts" style="--c: var(--mint)"><span class="fd-icon"><img loading="lazy" class="px" src="/img/px/play-useless.svg" width="16" height="16" alt=""></span><span class="fd-name">All playground toys</span></a></li></ul></div></div></section></div>
 <section class="band" aria-labelledby="sol-t">
   <div class="container">
     <div class="band-head"><h2 id="sol-t">Three ways to bring AI into your work</h2><p>We help small shops, small teams and academies hand their daily repeat work to AI tools.</p></div>
@@ -143,12 +155,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </aside>
 
+<section class="band" aria-labelledby="pt-t">
+  <div class="container pt-line">
+    <div class="band-head"><h2 id="pt-t">Technology partners</h2><p>We work with companies that want to build with our drive diagnostics and Hangul reading technology.</p></div>
+    <div class="actions"><a class="btn line" href="/en/partners/">About partnerships</a></div>
+  </div>
+</section>
 <section class="band" aria-labelledby="pr-t">
   <div class="container">
     <h2 id="pr-t" class="sec-t">Operating principles</h2>
     <ol class="promises">
       <li><strong>Checked before release</strong><p>Every feature is checked on a real screen before release.</p></li>
-      <li><strong>Clear needs, even small ones</strong><p>When a need is clear, we build for it even if few people share it.</p></li>
+      <li><strong>Products that start in the field</strong><p>We try out real problems ourselves, then turn them into products.</p></li>
       <li><strong>Prices stated up front</strong><p>Basic features are free. Prices for paid features are stated before you pay.</p></li>
     </ol>
     <div class="actions more"><a class="btn line" href="/en/about/">About us</a></div>
