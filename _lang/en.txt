@@ -6085,10 +6085,10 @@ Partner inquiries
 See DiskOne
 
 ## pt.speed.alt
-DiskOne speed test screen: write 2,086 MB/s, read 2,785 MB/s, with a speed graph across a 100GB test
+DiskOne speed test screen: a gauge at 2,624 MB/s write and 3,262 MB/s read
 
 ## pt.speed.cap
-Actual 100GB test of a Thunderbolt 3 external SSD: 2,086 MB/s write, 2,785 MB/s read
+Actual 5GB test of a USB4 external SSD: 2,624 MB/s write, 3,262 MB/s read
 
 ## pt.try.t
 Try the DiskOne Partner Edition first
@@ -6096,23 +6096,26 @@ Try the DiskOne Partner Edition first
 ## pt.try.p
 Connect your product to a Mac and see its speed, temperature and SSD health for yourself. DiskOne saves the SSD’s health as a one-⁠page report.
 
-## pt.hours.alt
-DiskOne power-on time: 3,955 hours, about 165 days
+## pt.rt.alt
+Disk Health Report, DiskOne Partner, Monglebee Works
 
-## pt.hours.p
-Power-on time recorded by the SSD
+## pt.rv.alt
+Verdict: 100% life left. It’s fine, but there are things worth knowing. Many sudden power losses recorded. Wear level reported by the drive: 0%
 
-## pt.temp.alt
-DiskOne temperature: 72°F, warning at 178°F
+## pt.rc.h
+410
 
-## pt.temp.p
-Current temperature and warning level
+## pt.rc.alt
+Check results: out of 586 power-ons, 115 ended without the disk receiving a normal shutdown signal. With some enclosures, this count can go up even if you eject before unplugging. Healthy (life 100%), and the drive reports no warnings
 
-## pt.link.alt
-DiskOne connection: Thunderbolt 3 40Gbps, connection limit about 3,000 MB/s
+## pt.rh1.alt
+Health numbers: 774 power-on hours, 53°C (warning at 86°C), 586 power cycles, 115 unsafe shutdowns, 8.25 TB written out of the 1,200 TBW warranted limit (0.7%)
 
-## pt.link.p
-Connection type and its speed limit
+## pt.rh2.alt
+Health numbers: 8.3TB written, 7.2TB read, 0 data errors, 100% spare capacity (threshold 5%)
+
+## pt.report.cap
+Excerpts from an actual Partner Edition report
 
 ## pt.who.t
 Who we’re looking for
@@ -6121,7 +6124,7 @@ Who we’re looking for
 Enclosure makers
 
 ## pt.maker.p
-We put an SSD in your enclosure, measure its speed and temperature on a Mac, then prepare a compatibility chart and setup guide for your customers.
+We put an SSD in your enclosure, measure speed and SSD temperature on a Mac, then prepare a compatibility chart and setup guide for your customers.
 
 ## pt.ssd.t
 SSD makers
@@ -6181,9 +6184,9 @@ Choose a topic and email us your company name and the products you make or sell.
 Partnerships, advertising and sponsorship
 
 ## pt.topics
-<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Testing, data and the Partner Edition</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Testing, data and Partner Edition requests</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAdvertising%5D"><strong>Advertising</strong><span>Promote your products through Monglebee</span></a></li>
-<li><a href="mailto:hello@monglebee.com?subject=%5BSponsorship%5D"><strong>Sponsorship</strong><span>Product or financial sponsorship</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BSponsorship%5D"><strong>Sponsorship</strong><span>Product sponsorship and support</span></a></li>
 
 ## pt.co
 Company
