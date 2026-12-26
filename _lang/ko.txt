@@ -6051,6 +6051,9 @@ AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세�
 ## play.lab
 <a class="btn line" href="/lab/experiment/">AI 20만 원 실험실</a>
 
+## top.do.cap
+다음 판의 속도 측정 화면
+
 ## top.do.alt
 디스크원 속도 측정 화면: 외장 SSD 쓰기 2,662MB/s, 읽기 3,243MB/s와 속도 그래프
 
@@ -6307,7 +6310,7 @@ SSD 상태를 진단서 한 장에
 <a class="btn line" href="/diskone/">디스크원 보기</a>
 
 ## so.do.cap
-외장 SSD에 20GB를 쓰고 읽은 속도를 보여 주는 디스크원 화면
+외장 SSD에 20GB를 쓰고 읽은 속도를 보여 주는 디스크원 다음 판 화면
 
 ## so.hk.t
 한칸 문방구

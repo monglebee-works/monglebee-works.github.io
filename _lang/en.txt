@@ -6051,6 +6051,9 @@ For academies: Bobby-ssam academy manager
 ## ap.drawer
 Web toys are collected in Jellybee's Drawer.
 
+## top.do.cap
+Speed test in the next version
+
 ## top.do.alt
 DiskOne speed test screen: an external SSD at 2,662 MB/s write and 3,243 MB/s read, with a speed graph
 
@@ -6258,7 +6261,7 @@ Checks the lifespan, temperature and speed of drives connected to your Mac.
 <a class="btn line" href="/diskone/">See DiskOne</a>
 
 ## so.do.cap
-DiskOne showing a 20GB write and read test
+A 20GB write and read test in the next version of DiskOne
 
 ## so.hk.t
 Hankan

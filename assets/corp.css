@@ -31,7 +31,7 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 
 /* 대표 앱 둘 */
 .top-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7); }
-.top-app { display: grid; gap: var(--s5); align-content: start; }
+.top-app { display: grid; gap: var(--s5); grid-row: span 2; grid-template-rows: subgrid; }
 .top-app .shelf-pic img { aspect-ratio: 4 / 3; }
 
 /* 솔루션 줄(첫 화면) */
@@ -220,7 +220,7 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .sg .own-facts dd { font-size: var(--text-h3); }
 .sg .own-facts .sub-n { grid-column: 2; font-size: var(--text-sm); }
 .sg img { width: 100%; border: var(--line); border-radius: var(--radius); }
-.sg figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
+.sg figcaption, .top-app figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
 @media (max-width: 1023px) { .sg { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } .sg figure:has([width="585"]) { max-width: 585px; } }
 @media (max-width: 760px) {
   .sg .own-facts > div { display: flex; }
