@@ -5827,7 +5827,7 @@ AI 기술 동향을 확인해 전하고 설치 없이 쓰는 무료 도구를 AI
 솔루션: 상용 제품, 자체 기술, 연구 · 몽글비제작소
 
 ## sl.desc
-맥 저장장치 진단 디스크원, 한글 손글씨 앱 한칸 문방구, 직접 만든 1.44MB 한글 읽기 AI, 웹·AI 보안 연구, 그리고 AI 도입 컨설팅과 강의를 소개합니다.
+맥 저장장치 진단 디스크원, 한글 손글씨 앱 한칸 문방구, 직접 만든 1.44MB 한글 읽기 AI 피코비, 웹·AI 보안 연구, 그리고 AI 도입 컨설팅과 강의를 소개합니다.
 
 ## sl.crumb
 솔루션
@@ -6011,7 +6011,7 @@ AI 랩: 설치 없이 바로 쓰는 무료 도구
 용건
 
 ## ct.topics
-<li><a href="mailto:hello@monglebee.com?subject=%5B%EC%B4%88%EC%86%8C%ED%98%95%20AI%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B8%EC%9D%98%5D&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EC%95%84%EB%B3%B4%EA%B2%8C%20%ED%95%A0%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A2.%20%EC%96%B4%EB%96%A4%20%EA%B8%B0%EA%B8%B0%EC%97%90%20%EB%84%A3%EC%9D%84%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A3.%20%EC%96%B8%EC%A0%9C%EA%B9%8C%EC%A7%80%20%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80%EC%9A%94%3F%0D%0A" data-topic="tinyai"><strong>초소형 AI 개발</strong><span>무엇을 알아보게 할지, 어떤 기기에 넣을지, 언제까지 필요한지 적어 주세요</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5B%EC%B4%88%EC%86%8C%ED%98%95%20AI%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B8%EC%9D%98%5D&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EC%95%84%EB%B3%B4%EA%B2%8C%20%ED%95%A0%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A2.%20%EC%96%B4%EB%96%A4%20%EA%B8%B0%EA%B8%B0%EC%97%90%20%EB%84%A3%EC%9D%84%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A3.%20%EC%96%B8%EC%A0%9C%EA%B9%8C%EC%A7%80%20%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80%EC%9A%94%3F%0D%0A" data-topic="tinyai"><strong>초소형 AI 개발</strong><span>피코비 기술로 개발합니다. 무엇을 알아보게 할지, 어떤 기기에 넣을지, 언제까지 필요한지 적어 주세요</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" data-topic="consulting"><strong>컨설팅</strong><span>소규모 회사 AI 도입 컨설팅, 업무 자동화</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D" data-topic="course"><strong>강의</strong><span>AI 직원 만들기 강의 다섯 과정</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20%EC%84%B8%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" data-topic="setup"><strong>AI 세팅</strong><span>클로드 코드·코덱스 세팅 맡기기</span></a></li>
@@ -6273,7 +6273,7 @@ SSD 상태를 진단서 한 장에
 로고 멈추기
 
 ## hm.own.t
-한글 11,172자를 읽는 AI를 직접 만들었습니다.
+한글 11,172자를 읽는 AI 피코비를 직접 만들었습니다.
 
 ## hm.own.facts
 <div><dt>학습한 글씨</dt><dd>80만 장</dd></div>
@@ -6287,7 +6287,7 @@ SSD 상태를 진단서 한 장에
 귀사에 맞는 초소형 AI를 개발합니다
 
 ## dev.p
-한글 11,172자를 읽는 AI를 1.44MB로 만든 기술로, 필요한 것만 알아보는 작은 AI를 개발합니다. 인터넷 연결 없이 기기 안에서 작동하고, 사진과 자료가 밖으로 나가지 않습니다.
+한글 11,172자를 읽는 1.44MB AI 피코비를 만든 기술로, 필요한 것만 알아보는 작은 AI를 개발합니다. 인터넷 연결 없이 기기 안에서 작동하고, 사진과 자료가 밖으로 나가지 않습니다.
 
 ## dev.list
 <dt>제조</dt><dd>제품의 흠집과 불량 찾기</dd>
@@ -6348,7 +6348,7 @@ SSD 상태를 진단서 한 장에
 직접 만든 모델과, AI를 쓸 때 개인정보를 가리는 도구입니다.
 
 ## so.rd.t
-초소형 온디바이스 비전 AI 모델
+초소형 온디바이스 비전 AI 피코비
 
 ## so.rd.p
 1.44MB로 한글 11,172자를 읽습니다. 첫소리, 가운뎃소리, 받침을 따로 읽어 배운 적 없는 글자도 알아봅니다.
@@ -6443,7 +6443,7 @@ AI 도입과 강의
 기술실적 · 몽글비제작소
 
 ## tn.desc
-몽글비제작소가 개발하고 시험하고 연구하는 기술: 맥 저장장치 진단, 온디바이스 한글 비전 AI, 문서 AI, 개인정보 중계기, AI 글 판별, 웹과 AI 보안, 앱스토어 앱.
+몽글비제작소가 개발하고 시험하고 연구하는 기술: 맥 저장장치 진단, 온디바이스 한글 비전 AI 피코비, 문서 AI, 개인정보 중계기, AI 글 판별, 웹과 AI 보안, 앱스토어 앱.
 
 ## tn.crumb
 기술실적
@@ -6494,7 +6494,7 @@ AI 도입과 강의
 온디바이스 한글 비전 AI
 
 ## tn.rd.p
-한글 글씨를 기기 안에서 읽는 초소형 비전 AI를 자체 개발했습니다. 글자를 통째로 외우지 않고 첫소리, 가운뎃소리, 받침으로 나누어 읽습니다.
+한글 글씨를 기기 안에서 읽는 초소형 비전 <span style="white-space:nowrap">AI 피코비(PicoBee)를</span> 자체 개발했습니다. 글자를 통째로 외우지 않고 첫소리, 가운뎃소리, 받침으로 나누어 읽습니다.
 
 ## tn.rd.press
 <a class="btn line" href="/press/tiny-ai/">보도자료 읽기</a>
