@@ -6175,10 +6175,15 @@ A partner listing on our website
 Your logo and official link
 
 ## pt.ask.p
-Email us your company name and the products you make or sell. You can request the Partner Edition at the same address.
+Choose a topic and email us your company name and the products you make or sell.
 
-## pt.subject
-Technology%20partnership
+## pt.ct.t
+Partnerships, advertising and sponsorship
+
+## pt.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Testing, data and the Partner Edition</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BAdvertising%5D"><strong>Advertising</strong><span>Promote your products through Monglebee</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BSponsorship%5D"><strong>Sponsorship</strong><span>Product or financial sponsorship</span></a></li>
 
 ## pt.co
 Company

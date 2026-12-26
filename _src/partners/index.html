@@ -76,9 +76,12 @@
 <section class="band" id="contact" aria-labelledby="ct-t">
   <div class="container two">
     <div>
-      <h2 id="ct-t" class="sec-t">{{pt.ask}}</h2>
+      <h2 id="ct-t" class="sec-t">{{pt.ct.t}}</h2>
       <p class="body-l">{{pt.ask.p}}</p>
-      <p class="pt-mail"><a href="mailto:hello@monglebee.com?subject={{pt.subject}}">hello@monglebee.com</a></p>
+      <ul class="topics pt-topics">
+{{pt.topics}}
+      </ul>
+      <p class="pt-mail"><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></p>
     </div>
     <dl class="facts-dl">
       <dt>{{pt.co}}</dt><dd>{{pt.co.v}}</dd>

@@ -6224,10 +6224,15 @@ SSD 제조사
 귀사 로고와 공식 링크
 
 ## pt.ask.p
-회사 이름과 취급 제품을 메일로 알려 주십시오. 협력사판도 이 메일로 신청하실 수 있습니다.
+용건을 선택하고 회사 이름과 취급 제품을 메일로 알려 주십시오.
 
-## pt.subject
-%5B%EA%B8%B0%EC%88%A0%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D
+## pt.ct.t
+제휴, 광고, 협찬 문의
+
+## pt.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5B%EA%B8%B0%EC%88%A0%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D"><strong>기술제휴</strong><span>제품 시험, 기술자료, 협력사판 신청</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5B%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D"><strong>광고</strong><span>몽글비를 통한 제품 광고</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5B%ED%98%91%EC%B0%AC%20%EB%AC%B8%EC%9D%98%5D"><strong>협찬</strong><span>제품 협찬과 후원</span></a></li>
 
 ## pt.co
 회사
