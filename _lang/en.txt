@@ -5240,10 +5240,10 @@ Here is a preview of the next update to Hankan, the app where AI corrects your h
 This is still in preparation, so the final design may differ.
 
 ## notice/hankan-next-update.006
-Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
+Diary screen: a December calendar with handwriting on the left, weather and mood pickers and practice squares on the right.
 
 ## notice/hankan-next-update.007
-This is a design sketch of a screen in development. Screens shown in Korean. The real screen may look different.
+The diary screen in the next update.
 
 ## notice/hankan-next-update.h1
 Diary
