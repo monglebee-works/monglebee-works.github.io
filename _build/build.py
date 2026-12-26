@@ -23,6 +23,7 @@ import tech  # noqa: E402
 import lab  # noqa: E402
 import friend_banner  # noqa: E402
 import shop as shopdata  # noqa: E402
+import partners  # noqa: E402
 
 # 이일 팀장 광고(한국어판만). 석 달 뒤 뺄 때: FRIEND_ON 을 False 로 바꾸고 빌드하면 첫 화면 띠·바닥글 한 줄·아래 자리가 한 번에 빠진다.
 FRIEND_ON = True
@@ -532,6 +533,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
     s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d))
+    s = s.replace("<!--#partners-->", partners.directory(d, lang, today)).replace("<!--#partners-strip-->", partners.strip(d, today))
     s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)

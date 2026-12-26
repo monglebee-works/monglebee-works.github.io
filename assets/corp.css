@@ -160,3 +160,30 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .law p + p { margin-top: var(--s4); }
 .law p:not(:only-child) { padding-left: 1.4em; text-indent: -1.4em; }  /* ①②가 앞으로 나오는 내어쓰기 */
 @media (max-width: 760px) { .law section { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-block: var(--s5); } }
+
+/* 첫 화면 협력사 로고 띠(_build/partners.py strip). 한 줄의 폭을 늘 「보이는 폭 + 로고 한 칸」 이상으로 두어 이어 붙인 둘째 줄의 같은 로고가 함께 보이지 않는다 */
+.pl { --slot: 12rem; padding-block: var(--s5); border-top: var(--line); }
+.pl-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 44px; margin-bottom: var(--s2); }
+.pl-head h2 { font-size: var(--text-md); }
+.pl-view { display: flex; overflow: hidden; }
+.pl ul { display: flex; flex: none; list-style: none; }
+.pl li { flex: 1 0 var(--slot); }
+.pl:not(.flow) ul { flex: 1; flex-wrap: wrap; }
+.pl:not(.flow) li { flex-grow: 0; }
+.pl li a { display: inline-flex; align-items: center; min-height: 64px; }
+.pl img { width: auto; max-width: 144px; height: 40px; object-fit: contain; }
+.pl.flow .pl-view { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.pl.flow ul { min-width: calc(100% + var(--slot)); animation: pl-run var(--sec) linear infinite; }
+.pl-view:hover ul, .pl:has(:checked) ul { animation-play-state: paused; }
+.pl-view:has(:focus-visible) { mask-image: none; }
+.pl-view:has(:focus-visible) ul { animation: none; }  /* 글쇠로 고른 로고가 화면 안에 들어오게 처음 자리에서 멈춘다 */
+.pl-stop { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
+.pl-stop input { width: 20px; height: 20px; accent-color: var(--ink); }
+@keyframes pl-run { to { transform: translateX(-100%); } }
+@media (max-width: 760px) { .pl { --slot: 10rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .pl.flow ul { min-width: 0; flex: 1; flex-wrap: wrap; animation: none; }
+  .pl li { flex-grow: 0; }
+  .pl ul + ul, .pl-stop { display: none; }
+  .pl.flow .pl-view { mask-image: none; }
+}

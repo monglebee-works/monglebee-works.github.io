@@ -6064,19 +6064,19 @@ Also
 <p class="aside-line">We write our AI tech news and Security Notes in Korean. <a href="/insight/">See AI Insight</a> for the latest titles.</p>
 
 ## pt.title
-DiskOne Technology Partners · Monglebee Works
+Monglebee Technology Partners · Monglebee Works
 
 ## pt.desc
-We invite companies that make or sell drive enclosures and SSDs for the Mac to become DiskOne technology partners.
+Technology partnerships between Monglebee and storage makers, chip makers and distributors: mutual introductions and shared Mac technical notes.
 
 ## pt.crumb
 Technology partners
 
 ## pt.h1
-Become a DiskOne technology partner
+Monglebee Technology Partners
 
 ## pt.lead
-DiskOne is a Mac drive diagnostics app by Monglebee Works. We would like to work with companies that make or sell enclosures and SSDs.
+Monglebee is a security and AI software company in South Korea. We built our own 1.44 MB on-⁠device vision AI model, and DiskOne, our storage diagnostics app for the Mac, has been downloaded in 24 countries.
 
 ## pt.ask
 Partner inquiries
@@ -6090,101 +6090,44 @@ DiskOne speed test screen: a gauge at 2,811 MB/s write and 3,208 MB/s read
 ## pt.speed.cap
 Actual 5GB test of a USB4 external SSD: 2,811 MB/s write, 3,208 MB/s read
 
-## pt.try.t
-Try the DiskOne Partner Edition first
-
-## pt.try.p
-Connect your product to a Mac and see its speed, temperature and SSD health for yourself. DiskOne saves the SSD’s health as a one-⁠page report.
-
 ## pt.rt.alt
 Disk Health Report, DiskOne Partner, Monglebee Works
 
 ## pt.rv.alt
-Verdict: 100% life left. It’s fine, but there are things worth knowing. Many sudden power losses recorded. Wear level reported by the drive: 0%
-
-## pt.rc.h
-410
-
-## pt.rc.alt
-Check results: out of 586 power-ons, 115 ended without the disk receiving a normal shutdown signal. With some enclosures, this count can go up even if you eject before unplugging. Healthy (life 100%), and the drive reports no warnings
+Verdict: 99% life left, all good. This drive is healthy. Passed all checks. Wear level reported by the drive: 1%
 
 ## pt.rh1.alt
-Health numbers: 774 power-on hours, 52°C (warning at 86°C), 586 power cycles, 115 unsafe shutdowns, 8.26 TB written out of the 1,200 TBW warranted limit (0.7%)
+Health numbers: 385 power-on hours, 40°C, 207 power cycles, 12 unsafe shutdowns
 
 ## pt.rh2.alt
-Health numbers: 8.3TB written, 7.2TB read, 0 data errors, 100% spare capacity (threshold 5%)
+Health numbers: 33.8TB written, 81.7TB read, 0 data errors, 100% spare capacity (threshold 99%)
 
 ## pt.report.cap
-Excerpts from an actual Partner Edition report
+Excerpts from an actual report on a Mac’s built-⁠in SSD
 
 ## pt.who.t
-Who we’re looking for
+Partnerships by field
 
 ## pt.maker.t
-Enclosure makers
+Storage makers
 
 ## pt.maker.p
-We put an SSD in your enclosure, measure speed and SSD temperature on a Mac, then prepare a compatibility chart and setup guide for your customers.
-
-## pt.ssd.t
-SSD makers
-
-## pt.ssd.p
-We check how your SSD’s lifespan and health readings appear on a Mac, then explain them in terms your customers can follow.
+Before buying storage, Mac users want to know whether it will run at full speed on their Mac. Monglebee writes the technical notes on how the products perform, and both companies use them.
 
 ## pt.dist.t
 Distributors
 
 ## pt.dist.p
-We bring the brands you carry together in one Mac compatibility chart, with a guide your sales team can use.
-
-## pt.swap.t
-What each side brings
-
-## pt.give
-From Monglebee
-
-## pt.take
-From you
-
-## pt.give1
-DiskOne Partner Edition
-
-## pt.take1
-Your feedback after trying it
-
-## pt.give2
-Speed, temperature and SSD health data measured on a Mac
-
-## pt.take2
-Product specifications and a test unit
-
-## pt.give3
-Mac compatibility chart and setup guide
-
-## pt.take3
-Common questions from your Mac customers
-
-## pt.give4
-Early notice of any issue we find in testing
-
-## pt.take4
-A technical contact
-
-## pt.give5
-A partner listing on our website
-
-## pt.take5
-Your logo and official link
+The partner page features the brands a distributor carries, with official sales channels. Both companies use the Mac technical notes on those products.
 
 ## pt.ask.p
-Choose a topic and email us your company name and the products you make or sell.
+We take proposals by email. Choose a topic to open a new message with the subject filled in.
 
 ## pt.ct.t
 Partnerships, advertising and sponsorship
 
 ## pt.topics
-<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Testing, data and Partner Edition requests</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Mutual introductions, Mac technical notes, new DiskOne versions</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAdvertising%5D"><strong>Advertising</strong><span>Promote your products through Monglebee</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BSponsorship%5D"><strong>Sponsorship</strong><span>Product sponsorship and support</span></a></li>
 
@@ -6192,16 +6135,79 @@ Partnerships, advertising and sponsorship
 Company
 
 ## pt.co.v
-<a href="/about/">Monglebee Works</a>, a security and AI company in South Korea
+<a href="/about/">Monglebee</a>, a security and AI software company in South Korea
 
 ## pt.app
 Product
 
 ## pt.app.v
-<a href="/diskone/">DiskOne</a>, a drive diagnostics app for the Mac
+<a href="/diskone/">DiskOne</a>, a storage diagnostics app for the Mac
 
 ## pt.os
 Requirements
 
 ## pt.os.v
 macOS 14 or later, Apple silicon and Intel Macs
+
+## pt.win.t
+A partnership that works both ways
+
+## pt.win.p
+Partners have excellent products, and Monglebee has the technology to show how they perform on a Mac. Monglebee produces the technical notes and web pages. There is no partnership fee.
+
+## pt.you
+What partners gain
+
+## pt.you.list
+<li>Technical notes that show their products at work on a Mac</li>
+<li>An introduction as a technology partner on Monglebee’s website</li>
+<li>Products and official sales channels featured on the partner page</li>
+<li>DiskOne Partner Edition and new versions before public release</li>
+
+## pt.we
+What Monglebee gains
+
+## pt.we.list
+<li>A diagnostics app built alongside manufacturers</li>
+<li>An introduction as a technology partner on the partner’s website</li>
+<li>A diagnostics app used together with distributors</li>
+<li>A diagnostics app that reads accurately down to the chip</li>
+
+## pt.chip.t
+Chip makers
+
+## pt.chip.p
+When Mac users choose external storage, they ask about the chip inside first. Both companies and their customers use the Mac technical notes, and we confirm Mac support together when new chips are released.
+
+## pt.rep.t
+SSD health on a single page
+
+## pt.rep.p
+DiskOne reads an SSD’s remaining life, temperature, power-⁠on hours and errors, then explains them in plain language.
+
+## pd.t
+Our partners
+
+## pd.nation
+Country
+
+## pd.all
+All countries
+
+## pd.shop
+Official store ↗
+
+## pd.storage
+Storage
+
+## pd.chip
+Chips
+
+## pd.camera
+Cameras
+
+## pd.retail
+Distribution
+
+## pl.stop
+Pause logos
