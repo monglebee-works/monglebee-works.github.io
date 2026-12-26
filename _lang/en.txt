@@ -6085,10 +6085,10 @@ Partner inquiries
 See DiskOne
 
 ## pt.speed.alt
-DiskOne speed test screen: a gauge at 2,624 MB/s write and 3,262 MB/s read
+DiskOne speed test screen: a gauge at 2,811 MB/s write and 3,208 MB/s read
 
 ## pt.speed.cap
-Actual 5GB test of a USB4 external SSD: 2,624 MB/s write, 3,262 MB/s read
+Actual 5GB test of a USB4 external SSD: 2,811 MB/s write, 3,208 MB/s read
 
 ## pt.try.t
 Try the DiskOne Partner Edition first
@@ -6109,7 +6109,7 @@ Verdict: 100% life left. It’s fine, but there are things worth knowing. Many s
 Check results: out of 586 power-ons, 115 ended without the disk receiving a normal shutdown signal. With some enclosures, this count can go up even if you eject before unplugging. Healthy (life 100%), and the drive reports no warnings
 
 ## pt.rh1.alt
-Health numbers: 774 power-on hours, 53°C (warning at 86°C), 586 power cycles, 115 unsafe shutdowns, 8.25 TB written out of the 1,200 TBW warranted limit (0.7%)
+Health numbers: 774 power-on hours, 52°C (warning at 86°C), 586 power cycles, 115 unsafe shutdowns, 8.26 TB written out of the 1,200 TBW warranted limit (0.7%)
 
 ## pt.rh2.alt
 Health numbers: 8.3TB written, 7.2TB read, 0 data errors, 100% spare capacity (threshold 5%)
