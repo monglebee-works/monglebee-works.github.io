@@ -6078,6 +6078,9 @@ Monglebee Technology Partners
 ## pt.lead
 Monglebee is a security and AI software company in South Korea. We built our own 1.44 MB on-⁠device vision AI model, and DiskOne, our storage diagnostics app for the Mac, has been downloaded in 24 countries.
 
+## pt.base
+We have tested a range of chipsets on the Mac ourselves, and we hold data on where storage information gets blocked and where it comes through. Building on that data, we are preparing a standard that makes storage health visible on the Mac.
+
 ## pt.ask
 Partner inquiries
 
@@ -6112,7 +6115,7 @@ Partnerships by field
 Storage makers
 
 ## pt.maker.p
-Before buying storage, Mac users want to know whether it will run at full speed on their Mac. Monglebee writes the technical notes on how the products perform, and both companies use them.
+We provide Mac test data from the chip selection stage. Before buying storage, Mac users want to know whether it will run at full speed on their Mac. Monglebee writes the technical notes on how the products perform, and both companies use them. The partnership also covers developing and supplying dedicated tools for Mac compatibility testing and factory inspection.
 
 ## pt.dist.t
 Distributors
@@ -6159,6 +6162,7 @@ Partners have excellent products, and Monglebee has the technology to show how t
 What partners gain
 
 ## pt.you.list
+<li>Mac storage technical notes built up while developing DiskOne</li>
 <li>Technical notes that show their products at work on a Mac</li>
 <li>An introduction as a technology partner on Monglebee’s website</li>
 <li>Products and official sales channels featured on the partner page</li>
@@ -6177,7 +6181,7 @@ What Monglebee gains
 Chip makers
 
 ## pt.chip.p
-When Mac users choose external storage, they ask about the chip inside first. Both companies and their customers use the Mac technical notes, and we confirm Mac support together when new chips are released.
+We prepare the standard together at the chip and firmware level. Both companies and their customers use the Mac technical notes, and we confirm Mac support together when new chips are released. The partnership also covers developing and supplying dedicated tools for Mac compatibility testing and factory inspection.
 
 ## pt.rep.t
 SSD health on a single page

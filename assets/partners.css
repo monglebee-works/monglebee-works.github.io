@@ -12,6 +12,7 @@
 .pt-win ul, .pd-group ul { list-style: none; }
 .pt-win h3 { padding-bottom: var(--s4); border-bottom: 1px solid var(--ink); }
 .pt-win li { padding-block: var(--s4); border-bottom: var(--line); font-size: var(--text-lg); line-height: 1.5; text-wrap: balance; }
+.pt-base p { font-size: var(--text-lg); line-height: 1.6; max-width: 48rem; }
 /* 협력사 자리: _build/partners.py */
 .pd-group { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s5); padding-block: var(--s6); border-top: var(--line); }
 .pd-group:first-of-type { border-top: 1px solid var(--ink); }
