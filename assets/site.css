@@ -408,7 +408,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .foot-bottom + .foot-bottom { margin-top: var(--s2); padding-top: 0; border-top: 0; }
 /* 사업자 정보 줄(12/21): 칸마다 떨어뜨려 적고, 확인 전 칸은 점선 밑줄 */
 .foot-biz { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
-.foot-biz a { color: inherit; }
+.foot-biz a { color: inherit; white-space: nowrap; }
 .biz-tbd { border-bottom: 1px dashed currentColor; }
 
 /* ── 홈 놀이터 (_build/playground.py) ───────────────────────── */

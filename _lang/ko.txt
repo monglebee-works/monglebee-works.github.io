@@ -135,7 +135,7 @@ ko_KR
 방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.
 
 ## foot.biz
-<span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
+<span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
 
 ## common.029
 본문으로 건너뛰기
@@ -5363,7 +5363,7 @@ https://apps.apple.com/kr/app/id6845081324
 <a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a>
 
 ## home.og_title
-몽글비제작소 · 보안·AI 전문기업
+몽글비제작소 · 온디바이스 AI·보안 전문기업
 
 ## home.og_desc
 앱 개발과 AI 도구. 사진 변환, PDF, 글자 수 세기를 AI 랩에서 바로 쓰세요.
@@ -5561,7 +5561,7 @@ AI 검색어 확인 프롬프트
 <a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a>
 
 ## foot.line
-해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.
+해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 온디바이스 AI·보안 전문기업입니다.
 
 ## foot.company
 회사
@@ -5606,7 +5606,7 @@ AI 검색어 확인 프롬프트
 <a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
 
 ## hm.title
-몽글비제작소 | 보안·AI 전문기업
+몽글비제작소 | 온디바이스 AI·보안 전문기업
 
 ## hm.desc
 몽글비제작소는 온디바이스 AI와 보안 전문기업입니다. 기기 안에서 바로 작동하는 초소형 AI를 직접 개발하고, 소규모 회사와 교육기관 등이 AI를 안전하게 쓰도록 돕고, 아이패드·맥 앱을 만듭니다.
@@ -5728,13 +5728,13 @@ PDF 28쪽, 9,900원, 포스타입에서 판매
 회사 소개 · 몽글비제작소
 
 ## ab.desc
-몽글비제작소는 보안과 AI를 함께 다루는 전문기업입니다. 하는 일, 운영 원칙, 일하는 방식, 회사 정보를 소개합니다.
+몽글비제작소는 온디바이스 AI·보안 전문기업입니다. 하는 일, 운영 원칙, 일하는 방식, 회사 정보를 소개합니다.
 
 ## ab.crumb
 회사 소개
 
 ## ab.h1
-몽글비제작소는 보안과 AI를 함께 다루는 전문기업입니다.
+몽글비제작소는 온디바이스 AI·보안 전문기업입니다.
 
 ## ab.lead
 AI가 일에 깊이 들어올수록 지킬 것도 늘어납니다. 저희는 공격이 통하는 원리를 연구해 막는 법과 함께 공개하고, 그 기준으로 제품을 만들고 AI 도입을 돕습니다.
@@ -6020,6 +6020,9 @@ AI 랩: 설치 없이 바로 쓰는 무료 도구
 
 ## ct.ways
 연락 방법
+
+## ct.tel
+<a class="btn line" href="tel:050713623735">대표번호 0507-1362-3735</a>
 
 ## ct.mail
 <a class="btn" href="mailto:hello@monglebee.com">메일 보내기 · hello@monglebee.com</a>
@@ -6357,8 +6360,7 @@ SSD 상태를 진단서 한 장에
 
 ## so.rd.facts
 <div><dt>학습한 글씨</dt><dd>80만 장</dd></div>
-<div><dt>처음 보는 글자를 맞힌 비율</dt><dd>98.48%</dd><dd class="sub-n">합쳐 만든 글씨로 잰 값</dd></div>
-<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">앱 적용 준비 중</dd></div>
+<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd></div>
 
 ## so.rd.alt
 「권」을 쓸 칸에 「별」을 쓰자 다른 글자라고 알려 주는 화면
@@ -6465,9 +6467,6 @@ AI 도입과 강의
 ## tn.st.do
 디스크원 앱 출시
 
-## tn.st.rd
-앱 적용 준비 중
-
 ## tn.st.rag
 연구
 
@@ -6510,7 +6509,6 @@ AI 도입과 강의
 ## tn.rd.facts
 <div><dt>모델의 매개변수</dt><dd>71만 개</dd></div>
 <div><dt>읽는 한글</dt><dd>11,172자</dd></div>
-<div><dt>처음 보는 글자를 맞힌 비율</dt><dd>98.48%</dd><dd class="sub-n">합쳐 만든 글씨로 잰 값</dd></div>
 
 ## tn.rag.t
 문서 AI

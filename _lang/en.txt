@@ -135,7 +135,7 @@ Monglebee Works X
 We use Google Analytics and Cloudflare Web Analytics for visit statistics.
 
 ## foot.biz
-<span>Business registration no. 164-56-01066</span><span>Contact <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
+<span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
 
 ## common.029
 Skip to content
@@ -5366,7 +5366,7 @@ Playground=/play/, Village chat and guestbook privacy notice
 <a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a>
 
 ## home.og_title
-Monglebee Works · Security and AI
+Monglebee Works · On-device AI and security
 
 ## home.og_desc
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
@@ -5564,7 +5564,7 @@ Monglebee AI Lab
 <a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
 
 ## foot.line
-A security and AI company. We study how attacks work and how to stop them, and build safe AI and apps.
+An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.
 
 ## foot.company
 Company
@@ -5609,7 +5609,7 @@ Korea AI Education Institute (KAEI) certification
 <a class="btn" href="https://kaei.monglebee.com/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
 
 ## hm.title
-Monglebee Works | Security and AI
+Monglebee Works | On-device AI and security
 
 ## hm.desc
 Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
@@ -5729,13 +5729,13 @@ Web toys and tests are collected in Jellybee's Drawer.
 About · Monglebee Works
 
 ## ab.desc
-Monglebee Works is a company that works on security and AI together. What we do, our promises, how we work, and company details.
+Monglebee Works is an on-device AI and security company. What we do, our promises, how we work, and company details.
 
 ## ab.crumb
 About
 
 ## ab.h1
-Monglebee Works is a company that works on security and AI together.
+Monglebee Works is an on-device AI and security company.
 
 ## ab.lead
 The deeper AI goes into daily work, the more there is to protect. We study why attacks work, publish how to stop them, and hold our own products and AI setups to the same standard.
@@ -6021,6 +6021,9 @@ Topic
 
 ## ct.ways
 How to reach us
+
+## ct.tel
+<a class="btn line" href="tel:050713623735">Phone (Korea) 0507-1362-3735</a>
 
 ## ct.mail
 <a class="btn" href="mailto:hello@monglebee.com">Email · hello@monglebee.com</a>
@@ -6308,8 +6311,7 @@ This tiny AI reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial,
 
 ## so.rd.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
-<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">app integration in progress</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
 
 ## so.rd.alt
 A screen noticing that a different syllable was written in the square
@@ -6416,9 +6418,6 @@ Technologies
 ## tn.st.do
 DiskOne app released
 
-## tn.st.rd
-App integration in progress
-
 ## tn.st.rag
 Research
 
@@ -6461,7 +6460,6 @@ One syllable, <span lang="ko">한</span> (han), read as three parts
 ## tn.rd.facts
 <div><dt>model parameters</dt><dd>710,000</dd></div>
 <div><dt>Hangul syllables covered</dt><dd>11,172</dd></div>
-<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
 
 ## tn.rag.t
 Document AI

@@ -96,7 +96,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     </div>
     <div>
       <h2 class="sec-t">연락 방법</h2>
-      <div class="actions stack"><a class="btn" href="mailto:hello@monglebee.com">메일 보내기 · hello@monglebee.com</a><a class="btn line" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 채널로 문의 ↗</a></div>
+      <div class="actions stack"><a class="btn line" href="tel:050713623735">대표번호 0507-1362-3735</a><a class="btn" href="mailto:hello@monglebee.com">메일 보내기 · hello@monglebee.com</a><a class="btn line" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">카카오톡 채널로 문의 ↗</a></div>
       <p class="note-p">앱 사용법은 <a href="/diskone/help/">디스크원 도움말</a>, <a href="/hankan/support.html">한칸 문방구 고객 지원</a>에 정리되어 있습니다.</p>
       <p class="aside-note">AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세요. 인증원 문의 창구는 준비 중입니다.</p>
     </div>
@@ -104,7 +104,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </section>
 <script>
 // ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다. 초소형 AI 는 「메일 보내기」에도 물을 것 세 가지가 적히게 한다
-(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});if(t==="tinyai")document.querySelector(".actions.stack .btn").href=a.href;}})();
+(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});if(t==="tinyai")document.querySelector(".actions.stack a[href^=mailto]").href=a.href;}})();
 </script>
 </main>
 <footer class="site-foot">
@@ -112,7 +112,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 보안·AI 전문기업입니다.</p>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 온디바이스 AI·보안 전문기업입니다.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
@@ -174,7 +174,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>연락처 <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
     <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
     <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
     <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
