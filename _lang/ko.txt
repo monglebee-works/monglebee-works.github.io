@@ -6052,7 +6052,7 @@ AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세�
 <a class="btn line" href="/lab/experiment/">AI 20만 원 실험실</a>
 
 ## top.do.alt
-디스크원 속도 측정 화면: 외장 SSD 쓰기 2,704MB/s, 읽기 3,159MB/s와 속도 그래프
+디스크원 속도 측정 화면: 외장 SSD 쓰기 2,662MB/s, 읽기 3,243MB/s와 속도 그래프
 
 ## nav.contact.short
 문의
@@ -6137,10 +6137,10 @@ AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세�
 디스크원 보기
 
 ## pt.speed.alt
-디스크원 속도 측정 화면: 쓰기 2,673MB/s, 읽기 3,208MB/s를 가리키는 속도계
+디스크원 속도 측정 화면: 쓰기 2,662MB/s, 읽기 3,243MB/s를 가리키는 속도계
 
 ## pt.speed.cap
-USB4 외장 SSD를 5GB로 측정한 실제 화면: 쓰기 2,673MB/s, 읽기 3,208MB/s
+USB4 외장 SSD를 20GB로 측정한 값: 쓰기 2,662MB/s, 읽기 3,243MB/s
 
 ## pt.rt.alt
 디스크 건강 진단서, DiskOne Partner, Monglebee Works
@@ -6307,7 +6307,7 @@ SSD 상태를 진단서 한 장에
 <a class="btn line" href="/diskone/">디스크원 보기</a>
 
 ## so.do.cap
-디스크원으로 5GB를 쓰고 읽어 잰 화면
+외장 SSD에 20GB를 쓰고 읽은 속도를 보여 주는 디스크원 화면
 
 ## so.hk.t
 한칸 문방구

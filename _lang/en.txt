@@ -6052,7 +6052,7 @@ For academies: Bobby-ssam academy manager
 Web toys are collected in Jellybee's Drawer.
 
 ## top.do.alt
-DiskOne speed test screen: an external SSD at 2,512 MB/s write and 3,143 MB/s read, with a speed graph
+DiskOne speed test screen: an external SSD at 2,662 MB/s write and 3,243 MB/s read, with a speed graph
 
 ## nav.contact.short
 Contact
@@ -6088,10 +6088,10 @@ Partner inquiries
 See DiskOne
 
 ## pt.speed.alt
-DiskOne speed test screen: a gauge at 2,811 MB/s write and 3,208 MB/s read
+DiskOne speed test screen: a gauge at 2,662 MB/s write and 3,243 MB/s read
 
 ## pt.speed.cap
-Actual 5GB test of a USB4 external SSD: 2,811 MB/s write, 3,208 MB/s read
+20GB test of a USB4 external SSD: 2,662 MB/s write, 3,243 MB/s read
 
 ## pt.rt.alt
 Disk Health Report, DiskOne Partner, Monglebee Works
@@ -6258,7 +6258,7 @@ Checks the lifespan, temperature and speed of drives connected to your Mac.
 <a class="btn line" href="/diskone/">See DiskOne</a>
 
 ## so.do.cap
-DiskOne after writing and reading 5 GB
+DiskOne showing a 20GB write and read test
 
 ## so.hk.t
 Hankan

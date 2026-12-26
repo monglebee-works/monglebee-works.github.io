@@ -120,7 +120,7 @@ def grid(apps, lang, d, today):
 
 
 
-TECH = ("diskone", "hankan", "spacethief", "sticker-maker", "day-planner")   # 기술실적 쪽(/technology/)의 앱 줄. 아이콘은 img/icon-<slug>.png
+TECH = ("diskone", "hankan", "spacethief", "sticker-maker", "day-planner", "commuterecap")   # 기술실적 쪽(/technology/)의 앱 줄. 아이콘은 img/icon-<slug>.png
 
 
 def tech_rows(apps, lang, d):
