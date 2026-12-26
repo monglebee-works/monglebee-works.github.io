@@ -1,5 +1,5 @@
 """보도자료(/press/): _src/press/<날짜>-<영문이름>.md 원고 한 편마다 목록과 글 쪽을 만든다. 한국어만. 원고 글자는 고치지 않는다.
-- 원고: 「# 제목」, 「**부제**」, 문단, 「---」 아래 회사 소개. 새 글은 원고 파일을 넣고 python3 _build/build.py.
+- 원고: 「# 제목」, 「**부제**」나 「## 부제」, 문단, 「---」 아래 회사 소개. 새 글은 원고 파일을 넣고 python3 _build/build.py.
 - 사진이 있으면 원고 맨 위 --- 사이에 「사진: 파일이름 | 설명 | 대체 글」을 한 줄씩. press/img/ 에 내려받을 .png 와 쪽에 보일 .jpg(1200×630)를 둔다. 첫 사진이 공유 그림."""
 import html, pathlib, re
 from siteurl import SITE
@@ -13,14 +13,14 @@ H1, LEAD, MAIL = "보도자료", "몽글비제작소가 언론에 배포한 보�
 
 def parse(f):
     head, src = re.fullmatch(r"(?:---\n(.*?)\n---\n)?(# .*)", f.read_text(encoding="utf-8"), re.S).groups()
-    title, sub = re.match(r"# (.+)\n\n\*\*(.+)\*\*\n", src).groups()
+    title, sub = re.match(r"# (.+)\n\n(?:## |\*\*)(.+?)(?:\*\*)?\n", src).groups()
     photos = [[x.strip() for x in l.removeprefix("사진:").split("|")] for l in (head or "").splitlines()]
     return {"day": f.stem[:10], "slug": f.stem[11:], "title": title, "sub": sub, "photos": photos, "src": src.strip()}
 
 
 def plain(src):
-    """복사할 글: 원고에서 꾸밈 표시(#, **, ---)만 뺀다."""
-    return re.sub(r"\*\*(.+?)\*\*", r"\1", re.sub(r"^# |^---\n\n", "", src, flags=re.M))
+    """복사할 글: 원고에서 꾸밈 표시(#, ##, **, ---)만 뺀다."""
+    return re.sub(r"\*\*(.+?)\*\*", r"\1", re.sub(r"^##? |^---\n\n", "", src, flags=re.M))
 
 
 def body(src):
