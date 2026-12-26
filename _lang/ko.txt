@@ -945,7 +945,7 @@ macOS 14 이상
 한글을 배우고, 아름답게 쓰고, 나만의 폰트를 얻고, 사업까지. 한칸은 이 모든 것을 하나로 이어 주는 비즈니스 앱입니다.
 
 ## hankan.soon
-곧 만나는 새 한칸
+새 한칸이 나왔습니다
 
 ## hankan.get
 <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>

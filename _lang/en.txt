@@ -960,7 +960,7 @@ Hankan
 Learn Hangul, write it beautifully, get a font of your own, and take it into business. Hankan is the business app that connects it all.
 
 ## hankan.soon
-The new Hankan is coming soon
+The new Hankan is here
 
 ## hankan.get
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
