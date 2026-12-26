@@ -6222,7 +6222,7 @@ We built our own AI that reads all 11,172 Hangul syllables.
 ## hm.own.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
 <div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">not yet in our apps</dd></div>
 
 ## hm.own.go
 <a class="btn line" href="/solutions/#tech">See our technology</a>
@@ -6231,7 +6231,7 @@ We built our own AI that reads all 11,172 Hangul syllables.
 Technology partners
 
 ## hm.pt.p
-We work with companies that want to build with our drive diagnostics and Hangul reading technology.
+We build products together with our drive diagnostics and Hangul reading technology.
 
 ## hm.pt.go
 <a class="btn line" href="/partners/">About partnerships</a>
@@ -6284,10 +6284,10 @@ It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and
 ## so.rd.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
 <div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">not yet in our apps</dd></div>
 
 ## so.rd.alt
-A screen noticing that 별 was written in the square meant for 권
+A screen noticing that a different syllable was written in the square
 
 ## so.rd.cap
 A screen in development, tested with sample handwriting. This model and the iPad’s own text recognition decide together.
@@ -6299,7 +6299,7 @@ AI privacy relay <span class="tag">Test version</span>
 Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.
 
 ## so.rl.alt
-The test version of the relay: a name and phone number typed on the left appear as tokens in the outgoing text on the right
+The test version of the relay: a typed name and phone number appear as tokens in the outgoing text
 
 ## so.rl.cap
 The test version, in Korean. The name and number are made up, and it is not connected to a live AI yet.
@@ -6332,7 +6332,7 @@ We publish how attacks work and how to stop them in the Monglebee Security Notes
 A practice guestbook where code planted in a comment ran and changed the nickname
 
 ## so.sec.cap
-On our practice server, code inside a comment ran and changed the user’s nickname
+On our practice server, code inside a comment ran and changed the text in the nickname field
 
 ## ab.fix.t
 What we tested and fixed
@@ -6353,4 +6353,10 @@ We put 40 made-up orders on a practice server, changed the number in the address
 <a href="/tech/security/02-xss-session/" hreflang="ko">Safe cookie, changed nickname</a>
 
 ## ab.fix3.p
-We posted the same comment in seven practice guestbooks and confirmed what cookie protection alone does not stop. (Korean)
+We compared seven practice guestbooks with different settings and confirmed that a nickname can still be changed when the cookie cannot be read. (Korean)
+
+## so.work
+AI adoption and courses
+
+## so.hk.cap
+First practice in Hankan: tracing strokes
