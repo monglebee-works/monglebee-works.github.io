@@ -5612,13 +5612,13 @@ Korea AI Education Institute (KAEI) certification
 Monglebee Works | Security and AI
 
 ## hm.desc
-Monglebee Works is a security and AI company. We publish how attacks work and how to stop them, help teams and academies use AI safely, and make iPad and Mac apps.
+Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
 
 ## hm.h1
 We study how systems break, and build AI that is safe to use.
 
 ## hm.lead
-Monglebee Works is a security and AI company. We publish how attacks work and how to stop them, help teams and academies use AI safely, and make iPad and Mac apps.
+Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
 
 ## hm.cta.sol
 See solutions
@@ -5828,7 +5828,7 @@ KakaoTalk
 Solutions: products, our own technology, research · Monglebee Works
 
 ## sl.desc
-DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
+DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB on-device AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
 
 ## sl.crumb
 Solutions
@@ -6224,18 +6224,20 @@ Distribution
 Pause logos
 
 ## hm.own.t
-We built PicoBee 1.0, our own AI that reads all 11,172 Hangul syllables.
+We built PicoBee 1.0, our own on-device AI.
+
+## hm.own.p
+A tiny vision AI that reads all 11,172 Hangul syllables right on the device.
 
 ## hm.own.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
-<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">app integration in progress</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
 
 ## hm.own.go
 <a class="btn line" href="/technology/">See our technology</a>
 
 ## dev.t
-We develop tiny AI to fit your business
+We develop on-device AI to fit your business
 
 ## dev.p
 Using the technology behind PicoBee, our 1.44 MB AI that reads 11,172 Hangul syllables, we develop small AI that recognizes only what you need. It runs on the device with no internet connection, and your photos and data never leave it.
@@ -6299,10 +6301,10 @@ Our own technology
 A model we built ourselves, and a tool that hides personal details when you use AI.
 
 ## so.rd.t
-PicoBee 1.0, a tiny on-device vision AI
+PicoBee 1.0, an on-⁠device vision AI
 
 ## so.rd.p
-It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.
+This tiny AI reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.
 
 ## so.rd.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
@@ -6442,10 +6444,10 @@ DiskOne checks the health and speed of external storage on a Mac and saves the r
 <a class="btn line" href="/diskone/">See DiskOne</a>
 
 ## tn.rd.t
-PicoBee 1.0, a tiny vision AI
+PicoBee 1.0, an on-⁠device vision AI
 
 ## tn.rd.p
-We built PicoBee to read handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
+We built PicoBee, a tiny AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
 
 ## tn.rd.press
 <a class="btn line" href="/press/tiny-ai/" hreflang="ko">Read the press release (Korean)</a>

@@ -202,6 +202,8 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .own-n small { font-size: 0.3em; letter-spacing: 0; margin-left: 0.15em; }
 .own h2 > span + span { font-size: clamp(1.5rem, 3vw, 2.25rem); max-width: 14em; }
 .own-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin: var(--s7) 0 0; padding-top: var(--s5); border-top: 1px solid var(--ink); }
+.own-facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.own-p { margin-top: var(--s5); font-size: var(--text-lg); }
 .own-facts > div { display: flex; flex-direction: column; }
 .own-facts dt { order: 1; color: var(--ink-soft); }
 .own-facts dd { margin: 0; font: 700 var(--text-h2)/1.3 var(--font-head); font-variant-numeric: tabular-nums; }
@@ -226,7 +228,7 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 @media (max-width: 760px) {
   .sg .own-facts > div { display: flex; }
   .own h2 { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-  .own-facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--s6); }
+  .own-facts, .own-facts.two { grid-template-columns: minmax(0, 1fr); margin-top: var(--s6); }
   .pt-line .actions { width: 100%; }
   .sol-rows li { grid-template-columns: minmax(0, 1fr); }
 }
