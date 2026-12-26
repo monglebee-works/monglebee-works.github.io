@@ -6009,6 +6009,7 @@ Choose a topic and write to us by email or KakaoTalk. We will reply after review
 Topic
 
 ## ct.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5BTiny%20AI%20development%5D&amp;body=1.%20What%20should%20it%20recognize%3F%0D%0A%0D%0A%0D%0A2.%20What%20device%20will%20it%20run%20on%3F%0D%0A%0D%0A%0D%0A3.%20When%20do%20you%20need%20it%3F%0D%0A" data-topic="tinyai"><strong>Tiny AI development</strong><span>Tell us what it should recognize, what device it will run on, and when you need it</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI setup</strong><span>Claude Code and Codex setup</span></a></li>
@@ -6229,6 +6230,22 @@ We built our own AI that reads all 11,172 Hangul syllables.
 
 ## hm.own.go
 <a class="btn line" href="/technology/">See our technology</a>
+
+## dev.t
+We develop tiny AI to fit your business
+
+## dev.p
+Using the technology that fit an AI that reads 11,172 Hangul syllables into 1.44 MB, we develop small AI that recognizes only what you need. It runs on the device with no internet connection, and your photos and data never leave it.
+
+## dev.list
+<dt>Manufacturing</dt><dd>Finding scratches and defects in products</dd>
+<dt>Education</dt><dd>Reading handwritten answers</dd>
+<dt>Logistics and stores</dt><dd>Reading labels and numbers</dd>
+<dt>Device makers</dt><dd>AI for products with a camera</dd>
+<dt>Cost</dt><dd>Quoted according to the scope of development</dd>
+
+## dev.go
+<a class="btn" href="/contact/?topic=tinyai">Ask about development</a>
 
 ## hm.pt.t
 Technology partners

@@ -86,6 +86,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <div>
       <h2 id="pick-t" class="sec-t">Topic</h2>
       <ul class="topics">
+<li><a href="mailto:hello@monglebee.com?subject=%5BTiny%20AI%20development%5D&amp;body=1.%20What%20should%20it%20recognize%3F%0D%0A%0D%0A%0D%0A2.%20What%20device%20will%20it%20run%20on%3F%0D%0A%0D%0A%0D%0A3.%20When%20do%20you%20need%20it%3F%0D%0A" data-topic="tinyai"><strong>Tiny AI development</strong><span>Tell us what it should recognize, what device it will run on, and when you need it</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI setup</strong><span>Claude Code and Codex setup</span></a></li>
@@ -102,8 +103,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </section>
 <script>
-// ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다
-(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});}})();
+// ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다. 초소형 AI 는 「메일 보내기」에도 물을 것 세 가지가 적히게 한다
+(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});if(t==="tinyai")document.querySelector(".actions.stack .btn").href=a.href;}})();
 </script>
 </main>
 <footer class="site-foot">

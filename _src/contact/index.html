@@ -49,8 +49,8 @@
   </div>
 </section>
 <script>
-// ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다
-(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});}})();
+// ?topic=consulting 처럼 들어오면 그 용건 칸을 표시한다. 초소형 AI 는 「메일 보내기」에도 물을 것 세 가지가 적히게 한다
+(function(){var t=new URLSearchParams(location.search).get("topic");var a=t&&document.querySelector('.topics a[data-topic="'+t.replace(/[^a-z]/g,"")+'"]');if(a){a.setAttribute("aria-current","true");a.focus({preventScroll:true});if(t==="tinyai")document.querySelector(".actions.stack .btn").href=a.href;}})();
 </script>
 </main>
 <!--#footer--><!--/footer-->

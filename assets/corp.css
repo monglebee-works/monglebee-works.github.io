@@ -210,6 +210,7 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .pt-line .band-head { margin: 0; }
 .sg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: start; padding-top: var(--s6); border-top: 1px solid var(--ink); }
 .sg + .sg { margin-top: var(--s7); }
+.own .pt-line, .own-facts + .sg { margin-top: var(--s7); }
 .sg-text { display: grid; gap: var(--s6); }
 .jump { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin-top: var(--s4); list-style: none; }
 .jump a { display: inline-flex; align-items: center; min-height: 44px; }

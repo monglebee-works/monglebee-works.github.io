@@ -6008,6 +6008,7 @@ AI 랩: 설치 없이 바로 쓰는 무료 도구
 용건
 
 ## ct.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5B%EC%B4%88%EC%86%8C%ED%98%95%20AI%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B8%EC%9D%98%5D&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EC%95%84%EB%B3%B4%EA%B2%8C%20%ED%95%A0%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A2.%20%EC%96%B4%EB%96%A4%20%EA%B8%B0%EA%B8%B0%EC%97%90%20%EB%84%A3%EC%9D%84%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A3.%20%EC%96%B8%EC%A0%9C%EA%B9%8C%EC%A7%80%20%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80%EC%9A%94%3F%0D%0A" data-topic="tinyai"><strong>초소형 AI 개발</strong><span>무엇을 알아보게 할지, 어떤 기기에 넣을지, 언제까지 필요한지 적어 주세요</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" data-topic="consulting"><strong>컨설팅</strong><span>소규모 회사 AI 도입 컨설팅, 업무 자동화</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D" data-topic="course"><strong>강의</strong><span>AI 직원 만들기 강의 다섯 과정</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20%EC%84%B8%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" data-topic="setup"><strong>AI 세팅</strong><span>클로드 코드·코덱스 세팅 맡기기</span></a></li>
@@ -6278,6 +6279,22 @@ SSD 상태를 진단서 한 장에
 
 ## hm.own.go
 <a class="btn line" href="/technology/">기술실적 보기</a>
+
+## dev.t
+귀사에 맞는 초소형 AI를 개발합니다
+
+## dev.p
+한글 11,172자를 읽는 AI를 1.44MB로 만든 기술로, 필요한 것만 알아보는 작은 AI를 개발합니다. 인터넷 연결 없이 기기 안에서 작동하고, 사진과 자료가 밖으로 나가지 않습니다.
+
+## dev.list
+<dt>제조</dt><dd>제품의 흠집과 불량 찾기</dd>
+<dt>교육</dt><dd>손글씨 답안 읽기</dd>
+<dt>물류·매장</dt><dd>라벨과 숫자 읽기</dd>
+<dt>기기 제조사</dt><dd>카메라가 달린 제품에 넣는 AI</dd>
+<dt>비용</dt><dd>개발 범위에 따라 견적을 드립니다</dd>
+
+## dev.go
+<a class="btn" href="/contact/?topic=tinyai">개발 문의하기</a>
 
 ## hm.pt.t
 기술협력 파트너
