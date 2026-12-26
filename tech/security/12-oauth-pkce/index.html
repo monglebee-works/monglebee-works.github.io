@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「구글로 로그인」 뒤에서 오가는 것: OAuth와 PKCE · 몽글비 보안 노트</title>
+<meta name="description" content="다른 서비스의 계정으로 로그인할 때는 짧은 코드가 브라우저를 거쳐 돌아온다. 돌아갈 주소를 느슨하게 비교하면 그 코드가 샌다. 훔친 코드를 쓸모없게 만드는 PKCE의 원리와 2025년 보안 권고가 바꾼 것을 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="「구글로 로그인」 뒤에서 오가는 것: OAuth와 PKCE">
+<meta property="og:description" content="다른 서비스의 계정으로 로그인할 때는 짧은 코드가 브라우저를 거쳐 돌아온다. 돌아갈 주소를 느슨하게 비교하면 그 코드가 샌다. 훔친 코드를 쓸모없게 만드는 PKCE의 원리와 2025년 보안 권고가 바꾼 것을 정리했다.">
+<meta property="og:url" content="https://monglebee.com/tech/security/12-oauth-pkce/">
+<meta property="og:image" content="https://monglebee.com/img/og-security.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트=/tech/security/, 「구글로 로그인」 뒤에서 오가는 것: OAuth와 PKCE">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/12-oauth-pkce/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/12-oauth-pkce/">
+<link rel="canonical" href="https://monglebee.com/tech/security/12-oauth-pkce/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/12-oauth-pkce/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/security/">몽글비 보안 노트</a></li><li aria-current="page">「구글로 로그인」 뒤에서 오가는 것: OAuth와 PKCE</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>「구글로 로그인」 뒤에서 오가는 것: OAuth와 PKCE</h1><time datetime="2026-12-27">2026년 12월 27일</time></header>
+<blockquote><p>몽글비 보안 노트 #12 · OAuth와 PKCE</p></blockquote>
+<p>「구글로 로그인」을 누르면 구글 화면이 떴다가 원래 사이트로 돌아옵니다. 사이트는 구글 비밀번호를 받지 않았는데도 내가 누구인지 압니다. 이때 두 서비스가 주고받는 순서를 정한 표준이 <strong>OAuth 2.0</strong>이고 그 위에 「누구인지」를 알려 주는 약속을 더한 것이 <strong>OpenID Connect</strong>입니다.</p>
+<p>비밀번호를 넘기지 않는다는 점에서 좋은 방법입니다. 다만 사이트 사이를 오가는 길이 생겼고 그 길을 노리는 공격도 생겼습니다. 표준이 나온 2012년 뒤로 알려진 공격과 막는 법을 모아 2025년 1월에 새 보안 권고 <strong>RFC 9700</strong>이 나왔습니다.</p>
+<p>OAuth 표준과 보안 권고, 구글의 개발 문서를 원문으로 읽고 정리했습니다.</p>
+<h2>1. 버튼을 누르면 일어나는 일</h2>
+<p>우리 쇼핑몰에 「구글로 로그인」을 붙였다고 하겠습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">순서</th><th scope="col">어디서 어디로</th><th scope="col">오가는 것</th></tr></thead><tbody><tr><td>1</td><td>쇼핑몰 → 브라우저 → 구글</td><td>쇼핑몰의 번호와 돌아갈 주소</td></tr><tr><td>2</td><td>사용자 ↔ 구글</td><td>로그인과 동의</td></tr><tr><td>3</td><td>구글 → 브라우저 → 쇼핑몰</td><td><strong>로그인 코드</strong></td></tr><tr><td>4</td><td>쇼핑몰 서버 → 구글</td><td>코드와 쇼핑몰의 비밀 값</td></tr><tr><td>5</td><td>구글 → 쇼핑몰 서버</td><td>토큰</td></tr></tbody></table></div>
+<p>토큰을 바로 주지 않고 코드를 한 번 거치는 데에는 이유가 있습니다. 3번은 브라우저의 주소창을 지나갑니다. 주소는 방문 기록에 남고 다른 곳으로 새기도 쉽습니다. 그래서 짧게 쓰고 버리는 코드만 그 길로 보내고 진짜 토큰은 서버끼리 주고받습니다.</p>
+<h2>2. 취약점의 뿌리: 코드는 남이 볼 수 있는 길을 지나간다</h2>
+<p>3번에서 구글은 1번에 적혀 있던 <strong>돌아갈 주소</strong>(<code>redirect_uri</code>)로 코드를 보냅니다. 1번의 주소는 브라우저에 있으니 누구나 고칠 수 있습니다. 공격자가 돌아갈 주소를 자기 사이트로 바꾼 링크를 만들어 누르게 하면 코드는 공격자에게 갑니다.</p>
+<p>그래서 로그인 서버는 돌아갈 주소를 미리 등록받고 들어온 주소와 비교합니다. 문제는 비교하는 방법입니다. RFC 9700에 실린 예를 봅니다.</p>
+<pre><code>등록한 모양    https://*.somesite.example/*
+들어온 주소    https://attacker.example/.somesite.example</code></pre>
+<p>별표는 「somesite.example 아래의 어떤 이름이든」이라는 뜻으로 적었습니다. 비교하는 프로그램이 별표를 「아무 글자나」로 읽으면 아래 주소도 통과합니다. 실제로 연결되는 곳은 <code>attacker.example</code>입니다.</p>
+<p>별표를 제대로 읽어도 안심할 수 없습니다. 예전에 쓰다 버린 하위 이름을 남이 차지하면 그 주소도 등록한 모양에 맞습니다. RFC 9700은 모양을 비교하는 일 자체가 복잡해서 문제를 낳는다고 보고 <strong>글자까지 똑같은 주소만 받으라</strong>고 정했습니다. 예외는 컴퓨터나 휴대폰에 설치한 앱이 자기 기기 안의 주소(localhost)로 돌아올 때의 포트 번호 하나입니다. 구글의 개발 문서도 등록한 주소와 정확히 같지 않으면 오류가 난다고 적었습니다.</p>
+<h2>3. 훔친 코드로 하는 일</h2>
+<p>코드만으로는 토큰을 받을 수 없을 것처럼 보입니다. 4번에서 쇼핑몰의 비밀 값도 내야 하기 때문입니다. 그래도 두 가지 길이 있습니다.</p>
+<p><strong>비밀 값이 없는 앱을 흉내 냅니다.</strong> 휴대폰 앱이나 브라우저에서만 도는 앱은 비밀 값을 숨길 곳이 없습니다. 표준은 이런 앱을 공개 클라이언트라고 부릅니다. 이때는 코드를 가진 사람이 곧 주인입니다.</p>
+<p><strong>진짜 쇼핑몰에게 대신 바꾸게 합니다.</strong> 공격자가 자기 브라우저에서 쇼핑몰 로그인을 시작하고 돌아오는 응답에 든 자기 코드를 훔친 코드로 바꿔치기합니다. 쇼핑몰은 자기 비밀 값을 붙여 구글에 냅니다. 쇼핑몰에 내준 코드가 맞고 비밀 값도 맞으니 토큰이 나옵니다. 공격자의 브라우저가 피해자로 로그인됩니다. 이것을 <strong>코드 주입</strong>이라고 합니다.</p>
+<p>두 번째 길에서는 비밀 값 확인이 제대로 되었는데도 막히지 않았습니다. 구글은 「이 코드를 받은 쇼핑몰이 맞나」를 확인했고 「로그인을 시작한 그 브라우저가 맞나」는 확인하지 못했습니다.</p>
+<h2>4. 훔쳐도 쓸 수 없게: PKCE</h2>
+<p><strong>PKCE</strong>(픽시라고 읽습니다)는 그 빈자리를 채웁니다. 로그인을 시작할 때마다 새 비밀을 하나 만들고 그 비밀을 아는 쪽만 코드를 토큰으로 바꿀 수 있게 합니다.</p>
+<ol><li>쇼핑몰이 무작위 글자 <code>code_verifier</code>를 만들어 이 브라우저의 세션에 넣어 둡니다.</li><li>그 글자를 SHA-256으로 계산한 값 <code>code_challenge</code>만 구글에 보냅니다.</li><li>구글은 코드를 내주면서 그 값을 함께 기억합니다.</li><li>쇼핑몰이 코드를 토큰으로 바꿀 때 원래 글자를 냅니다. 구글이 다시 계산해 기억한 값과 같은지 봅니다.</li></ol>
+<p>브라우저의 길로는 계산한 값만 지나갑니다. SHA-256은 거꾸로 돌릴 수 없어서 그 값을 보아도 원래 글자를 알 수 없습니다. 코드를 훔친 사람은 4번에서 막힙니다. 코드 주입도 막힙니다. 쇼핑몰은 공격자의 세션에 든 글자를 내는데 훔친 코드에는 피해자의 값이 묶여 있어 서로 맞지 않습니다.</p>
+<p>이름을 풀면 「코드를 바꿀 때 내는 증거」입니다. 2015년에 휴대폰 앱을 위해 나왔지만 RFC 9700은 웹 서비스에도 쓰라고 권합니다.</p>
+<h2>5. 2025년 권고가 바꾼 것</h2>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">항목</th><th scope="col">RFC 9700의 말</th></tr></thead><tbody><tr><td>돌아갈 주소</td><td>글자까지 똑같은지 비교한다 (반드시)</td></tr><tr><td>PKCE, 비밀 값이 없는 앱</td><td>쓴다 (반드시)</td></tr><tr><td>PKCE, 비밀 값이 있는 웹 서비스</td><td>쓰기를 권함</td></tr><tr><td>PKCE, 로그인 서버</td><td>지원한다 (반드시)</td></tr><tr><td>토큰을 주소창으로 바로 받는 방식(implicit)</td><td>쓰지 않기를 권함. 코드를 거치는 방식을 씀</td></tr><tr><td>사용자의 비밀번호를 앱이 직접 받는 방식</td><td>쓰지 않는다 (반드시)</td></tr></tbody></table></div>
+<p>옛 글을 보고 붙인 로그인이라면 표의 마지막 두 줄에 해당하는지부터 봅니다.</p>
+<h2>6. 방어 (우선순위 순)</h2>
+<p>쇼핑몰처럼 로그인 버튼을 <strong>붙이는 쪽</strong>의 순서입니다.</p>
+<ol><li><strong>돌아갈 주소를 하나씩 정확히 등록한다.</strong> 별표를 쓰지 않습니다. 개발용 주소는 운영용과 나누고 안 쓰는 주소는 지웁니다.</li><li><strong>PKCE를 쓰고 <code>state</code>도 확인한다.</strong> <code>state</code>는 돌아온 응답이 이 브라우저가 시작한 로그인의 것인지 보는 무작위 값입니다. 3화의 CSRF 토큰과 같은 일을 합니다. 대개 라이브러리가 해 주므로 켜져 있는지 확인합니다. 속을 풀면 이렇습니다. <pre><code>def start_login(session: dict) -&gt; dict:
+    verifier = secrets.token_urlsafe(32)
+    state = secrets.token_urlsafe(32)
+    session[&quot;oauth&quot;] = {&quot;verifier&quot;: verifier, &quot;state&quot;: state}
+    digest = hashlib.sha256(verifier.encode()).digest()
+    return {
+        &quot;state&quot;: state,
+        &quot;code_challenge&quot;: base64.urlsafe_b64encode(digest).rstrip(b&quot;=&quot;).decode(),
+        &quot;code_challenge_method&quot;: &quot;S256&quot;,
+    }
+
+def finish_login(session: dict, returned_state: str) -&gt; str:
+    saved = session.pop(&quot;oauth&quot;, None)      # 한 번 쓰고 버림
+    if saved is None:
+        raise ValueError(&quot;시작한 적 없는 로그인&quot;)
+    if not hmac.compare_digest(saved[&quot;state&quot;].encode(), returned_state.encode()):
+        raise ValueError(&quot;다른 로그인의 응답&quot;)
+    return saved[&quot;verifier&quot;]                # 토큰을 받을 때 함께 냄</code></pre> 계산하지 않고 원래 글자를 그대로 보내는 <code>plain</code>이라는 방법도 있습니다. 요청을 엿본 사람이 비밀까지 알게 되므로 <code>S256</code>을 씁니다.</li><li><strong>비밀 값을 앱과 웹 화면에 넣지 않는다.</strong> 내려받은 앱과 자바스크립트는 누구나 열어 볼 수 있습니다. 비밀 값은 서버에만 두고 서버가 없는 앱은 비밀 값 없이 PKCE로 만듭니다.</li><li><strong>로그인 뒤 돌려보내는 기능을 좁힌다.</strong> <code>/login?next=주소</code>처럼 받은 주소로 아무 데나 보내는 기능은 등록한 우리 주소를 거쳐 코드나 토큰을 밖으로 흘리는 길이 됩니다. RFC 9700은 이런 기능을 두지 말라고 합니다. 우리 사이트 안의 정해 둔 경로로만 보냅니다.</li><li><strong>받은 ID 토큰을 확인한다.</strong> 구글이 보내는 ID 토큰은 11화에서 본 JWT입니다. 만든 곳(<code>iss</code>), 받을 곳(<code>aud</code>가 우리 번호인지), 유효 기간(<code>exp</code>)을 봅니다. 브라우저나 앱을 거쳐 온 것이라면 서명도 확인합니다.</li><li><strong>사용자를 <code>sub</code>로 구별한다.</strong> 구글 문서는 이메일 주소가 바뀔 수 있고 <code>sub</code>는 바뀌지도 다시 쓰이지도 않는다고 설명합니다. 회원 정보에 <code>sub</code>를 저장하고 그것으로 찾습니다.</li><li><strong>로그인 서비스를 여럿 붙였다면 어디서 온 응답인지 가른다.</strong> 한 곳의 코드를 다른 곳으로 보내게 속이는 공격이 있습니다. 응답에 든 <code>iss</code>를 확인하거나 서비스마다 돌아갈 주소를 다르게 둡니다.</li></ol>
+<p>로그인 서버를 <strong>직접 만드는 쪽</strong>은 할 일이 더 있습니다. 코드는 한 번만 받고 오래 두지 않습니다. 표준은 길어도 10분을 권합니다. PKCE 값 없이 시작한 로그인에 원래 글자가 따라오면 거절합니다. 공격자가 PKCE를 몰래 빼 버린 흔적일 수 있기 때문입니다.</p>
+<p>PKCE가 막지 못하는 것도 있습니다. 사용자가 진짜 구글 화면에서 수상한 앱에 직접 동의하면 코드는 정상으로 그 앱에 갑니다. 동의 화면에 적힌 앱 이름과 권한을 읽는 일은 사람의 몫으로 남습니다.</p>
+<h2>7. 내 서비스에서 확인할 다섯 가지</h2>
+<ul><li>등록해 둔 돌아갈 주소가 몇 개입니까? 별표나 개발용 주소가 남아 있습니까?</li><li>로그인을 시작하는 주소에 <code>code_challenge</code>와 <code>state</code>가 보입니까?</li><li><code>state</code>를 다른 글자로 바꿔 돌아오면 로그인이 멈춥니까?</li><li>앱이나 자바스크립트 파일에서 <code>client_secret</code>을 찾으면 나옵니까?</li><li>회원을 이메일 주소로 찾습니까, <code>sub</code>로 찾습니까?</li></ul>
+<p>두 번째 질문은 우리 사이트의 로그인 버튼을 누르고 주소창을 보면 알 수 있습니다. <code>state</code>가 보인다고 끝난 것은 아닙니다. 보내기만 하고 돌아왔을 때 비교하지 않는 코드가 있어서 세 번째 질문까지 확인합니다.</p>
+<h2>맺음</h2>
+<p>로그인 코드는 남이 볼 수 있는 길을 지나갑니다. 돌아갈 주소를 정확히 정하면 엉뚱한 곳으로 가는 일이 줄고 PKCE를 쓰면 새어 나간 코드가 쓸모없어집니다. 하나가 뚫려도 다른 하나가 남도록 두 가지를 함께 둡니다.</p>
+<p>다음 노트에서는 다시 AI로 돌아갑니다. AI가 쓰는 도구의 설명서에 지시를 숨겨 두면 어떤 일이 생기는지, MCP 도구 오염 이야기입니다.</p>
+<p>※ 이 글은 공개된 표준과 문서를 풀어 쓴 것입니다. 6장의 코드는 RFC 7636에 실린 예와 같은 값을 내는지 돌려서 확인했습니다. 구글은 이해를 돕는 예로 들었고 구글 로그인에 결함이 있다는 뜻은 없습니다. 코드는 짜임을 보여 주는 예이므로 쓰기 전에 본인 서비스에 맞춰 시험해야 합니다. 남의 로그인 주소를 바꿔 보내 보는 일은 허락 없는 침입이 될 수 있습니다.</p>
+<h2>참고한 원문</h2>
+<ul><li>RFC 9700, OAuth 2.0 보안 권고(2025): <a href="https://www.rfc-editor.org/rfc/rfc9700.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc9700.html</a></li><li>RFC 7636, PKCE(2015): <a href="https://www.rfc-editor.org/rfc/rfc7636.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc7636.html</a></li><li>RFC 6749, OAuth 2.0 표준(2012): <a href="https://www.rfc-editor.org/rfc/rfc6749.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc6749.html</a></li><li>RFC 9207, 응답을 보낸 곳 알리기: <a href="https://www.rfc-editor.org/rfc/rfc9207.html" rel="noopener">https://www.rfc-editor.org/rfc/rfc9207.html</a></li><li>OpenID Connect Core 1.0: <a href="https://openid.net/specs/openid-connect-core-1_0.html" rel="noopener">https://openid.net/specs/openid-connect-core-1_0.html</a></li><li>구글, OpenID Connect 안내: <a href="https://developers.google.com/identity/openid-connect/openid-connect" rel="noopener">https://developers.google.com/identity/openid-connect/openid-connect</a></li><li>구글, 웹 서버용 OAuth 2.0 안내: <a href="https://developers.google.com/identity/protocols/oauth2/web-server" rel="noopener">https://developers.google.com/identity/protocols/oauth2/web-server</a></li></ul>
+</article>
+<p class="tc-next">서비스에 AI를 붙일 계획이라면 맡길 일의 범위부터 함께 정합니다. <a href="/solutions/consulting/">AI 도입 컨설팅</a></p>
+<nav class="tc-nav"><a href="/tech/security/11-jwt-alg/">앞 노트: 서명 없는 신분증: JWT의 alg를 믿으면 생기는 일</a> · <a href="/tech/security/">몽글비 보안 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹의 원리와 막는 법을 연구하고 안전한 AI와 앱을 만드는 온디바이스 AI·보안 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
