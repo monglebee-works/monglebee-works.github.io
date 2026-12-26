@@ -2,6 +2,7 @@
 - 로고→그 언어 홈, 머리글·바닥글, 언어 고르기 메뉴, hreflang
 - 사이트 안 링크가 실제 파일로 가는지, 꼭 있어야 할 바깥 링크
 - play/<장난감>/ 은 손으로 만든 한국어 쪽(언어 메뉴 없음): 머리글·바닥글은 보고, 로고·언어 칸은 「홈 링크(/)·놀이터 링크(/play/)」로 채운다
+- 한국어 첫 화면에 이일 팀장 광고 띠와 바닥글 한 줄이 있는지
 - 놀이터 기록 카드 글꼴이 카드 글자를 모두 담는지 (fontcheck.py)
 - 채워지지 않은 {{열쇠}}, 영어판에 남은 한글(lang/data-l 상자 안과 언어 이름은 괜찮음)"""
 import pathlib, re, sys
@@ -70,6 +71,9 @@ days = [email.utils.parsedate_to_datetime(i.findtext("pubDate")) for i in its]
 rss_bad = [u for u in (i.findtext("link") for i in its) if not u.startswith("https://monglebee.com/") or not (ROOT / u[22:] / "index.html").is_file()]
 rss_bad += [] if 0 < len(its) <= 30 and days == sorted(days, reverse=True) else ["편수·날짜 순서"]
 print(f"rss.xml {len(its)}편, 문제: {', '.join(rss_bad) or '없음'}")
+home_ko = (ROOT / "index.html").read_text(encoding="utf-8")  # 이일 팀장 광고 띠: 개편 때 조용히 빠진 적이 있어(2026-12-21) 한국어 첫 화면의 띠와 바닥글 한 줄을 본다
+friend_bad = [n for n, m in (("첫 화면 띠(_src/index.html 의 <!--#friend-banner-->)", 'class="fb-a"'), ("바닥글 줄(_parts/footer.html 의 <!--#friend-foot-->)", 'class="foot-bottom foot-friend"')) if m not in home_ko and re.search(r"^FRIEND_ON = True", (ROOT / "_build" / "build.py").read_text(encoding="utf-8"), re.M)]   # 일부러 끈 때(FRIEND_ON = False)는 보지 않는다
+print(f"이일 팀장 띠, 빠진 곳: {', '.join(friend_bad) or '없음'}")
 import fontcheck  # noqa: E402  놀이터 기록 카드 글꼴에 모든 글자가 있는지
 font_bad = fontcheck.main()
-sys.exit(1 if bad or missing or font_bad or rss_bad else 0)
+sys.exit(1 if bad or missing or font_bad or rss_bad or friend_bad else 0)

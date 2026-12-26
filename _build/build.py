@@ -24,6 +24,26 @@ import lab  # noqa: E402
 import friend_banner  # noqa: E402
 import shop as shopdata  # noqa: E402
 
+# 이일 팀장 광고(한국어판만). 석 달 뒤 뺄 때: FRIEND_ON 을 False 로 바꾸고 빌드하면 첫 화면 띠·바닥글 한 줄·아래 자리가 한 번에 빠진다.
+FRIEND_ON = True
+FRIEND_FOOT = '<footer class="site-foot">'   # 띠는 본문이 끝나고 바닥글이 시작되기 바로 앞(결과·공유 단추를 밀지 않는 자리)
+FRIEND_SPOTS = [   # (쪽, 꼴: banner 띠 / line 한 줄, 이 글자 바로 앞에 끼움). 한 쪽에 하나, 위에서부터 먼저 맞는 줄을 쓴다
+    ("play/index.html", "banner", FRIEND_FOOT),            # 놀이터 목록
+    ("play/*/index.html", "banner", FRIEND_FOOT),          # 놀이터 장난감
+    ("play/*/r/*/index.html", "banner", FRIEND_FOOT),      # 놀이터 결과 쪽
+    ("test/index.html", "banner", FRIEND_FOOT),            # 테스트 목록
+    ("test/*/index.html", "banner", FRIEND_FOOT),          # 테스트
+    ("test/*/r/*/index.html", "banner", FRIEND_FOOT),      # 테스트 결과 쪽
+    ("tech/index.html", "line", '<aside class="kaei-band"'),   # 기술 동향 목록 끝(인증원 띠와 붙지 않게 그 앞)
+    ("tech/*/index.html", "line", '<nav class="tc-nav"'),  # 기술 동향 글 끝
+    ("briefing/index.html", "line", "</main>"),            # 몽글브리핑 목록 끝
+    ("briefing/*/index.html", "line", '<nav class="brf-nav"'),   # 몽글브리핑 글 끝
+]
+FRIEND_SKIP = {"test/couple-trip/index.html",   # 결과 옆에 띠가 이미 있다(adBox)
+               "play/handwriting-contest/index.html", "play/pen-contest/index.html",   # 사진을 받는 글씨자랑(개인정보 방침이 딸린 쪽)
+               "tech/security/index.html"}   # 보안 노트
+friend_banner.ON = FRIEND_ON
+
 GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
 
 
@@ -295,7 +315,7 @@ def toys(d, en, all_langs, site_pages, names):
     pages = [p.relative_to(ROOT).as_posix() for p in files]
     for f, rel in zip(files, pages):
         missing = set()
-        s = f.read_text(encoding="utf-8")
+        s = friend_banner.OLD.sub("", f.read_text(encoding="utf-8"))   # 지난 빌드가 끼운 이일 팀장 띠는 떼고 시작(영어판에 묻어가지 않게)
         s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<script src="/mg-image.js"></script>\n?|<script src="/mg-kakao.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
         s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/mg-image.js"></script>\n<script src="/mg-kakao.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
@@ -637,6 +657,8 @@ if __name__ == "__main__":
     toys_data_js(ko, en)
     print(f"마을 소식함 소식 {village_news_js()}줄 만듦")
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
+    fb = friend_banner.place(FRIEND_SPOTS, FRIEND_SKIP, ko, fill)
+    print(f"이일 팀장 광고 자리: 띠 {fb['banner']}쪽, 한 줄 {fb['line']}쪽 (첫 화면 띠·바닥글 한 줄·couple-trip 은 따로)")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
     print(f"올리는 자리 설정(_headers·_redirects·robots.txt): .html 주소 {hosting()}개")
     import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
