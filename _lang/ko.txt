@@ -396,10 +396,10 @@ DiskOne 디스크원: 맥 종합 관리 솔루션
 한칸 문방구: AI 악필 교정·손글씨 폰트
 
 ## apps.013
-내 한글 손글씨, 한 칸씩 제대로.
+내 손글씨를 고치고, 나만의 폰트로
 
 ## apps.014
-AI가 손글씨를 교정합니다. 자체 AI 채점 엔진이 고칠 곳을 짚어 주고, 글씨 모으기를 켜 두면 손글씨 폰트 재료가 모입니다. 게임에서는 윤희 할머니의 문방구를 맡아 방해꾼 바비를 바른 글씨로 물리칩니다.
+고칠 획을 짚어 주는 글씨 교정부터 필사, 다이어리, 스티커까지 담았습니다. 연습하며 잘 쓴 글자가 모여 나만의 폰트가 되고 상업적으로도 쓸 수 있습니다.
 
 ## apps.015
 한칸 문방구 보기
@@ -441,7 +441,7 @@ AI가 손글씨를 교정합니다. 자체 AI 채점 엔진이 고칠 곳을 짚
 디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도
 
 ## apps.028
-한칸 문방구 첫 연습: 칸, 견본, 신호등
+한칸 첫 화면: 처음 쓴 줄 「오늘도 한 칸」 54점, 고쳐 쓴 줄 82점, 폰트로 모이는 글씨
 
 ## apps.029
 바비쌤 학원관리 프로그램 체험 화면: 선생님별 주간 시간표, 학생 현지 시간과 대강 표시
@@ -483,7 +483,7 @@ AI가 손글씨를 교정합니다. 자체 AI 채점 엔진이 고칠 곳을 짚
 <strong>홈</strong> 남색 밤 바탕에 크림 글씨. 꿀 노랑은 누를 단추에만, 분홍은 그림 액자의 딱딱한 그림자에만 써요. 도트 그림이 첫 화면의 주인공이에요.
 
 ## brand.012
-<strong>앱 소개</strong> 대표 그림은 실제 앱 화면. 젤리비는 액자 모서리에 작게 앉아 「몽글비가 만들었다」는 표시만 해요. 앱마다 표시색이 달라요(디스크원 하늘, 한칸 문방구 분홍, 학원관리 프로그램 민트).
+<strong>앱 소개</strong> 대표 그림은 실제 앱 화면. 젤리비는 액자 모서리에 작게 앉아 「몽글비가 만들었다」는 표시만 해요. 앱마다 표시색이 달라요(디스크원 하늘, 한칸 문방구 파랑, 학원관리 프로그램 민트).
 
 ## brand.013
 <strong>상점</strong> 실물 사진이 없을 땐 도트 그림으로 만든 견본 그림에 「견본 그림」「판매 준비 중」을 꼭 붙여요. 도트 글꼴은 이런 짧은 표시에만 써요.
@@ -935,323 +935,161 @@ macOS 14 이상
 ## friends.045
 홀로그램 인간 바비: 하늘색 반투명 몸에 줄무늬가 지지직
 
-## hankan.001
+## hankan.title
 한칸 문방구: AI 악필 교정·손글씨 폰트
 
-## hankan.002
-iPadOS 17.0 이상
+## hankan.name
+한칸 문방구
 
-## hankan.003
-베타 테스터 모집 중
+## hankan.say
+한글을 배우고, 아름답게 쓰고, 나만의 폰트를 얻고, 사업까지. 한칸은 이 모든 것을 하나로 이어 주는 비즈니스 앱입니다.
 
-## hankan.004
-애플펜슬로 하는 AI 악필 교정. 직접 만든 채점 엔진이 획순부터 필압까지 짚어 줘요. 글씨 모으기를 켜 두면 교정하며 쓴 글씨가 내 폰트 재료로 벌집에 모여요.
+## hankan.soon
+곧 만나는 새 한칸
 
-## hankan.005
+## hankan.get
 <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
 
-## hankan.006
-아이패드에서 쓰는 무료 앱이에요.
+## hankan.dev
+무료로 받는 아이패드 앱, iPadOS 17.0 이상
 
-## hankan.007
-글씨 연습 장면 (개발 중 그림)
+## hankan.desc
+한글을 배우고, 아름답게 쓰고, 나만의 폰트를 얻는 앱 한칸 문방구. 고칠 획을 짚어 주는 글씨 교정, 필사, 다이어리, 스티커를 한곳에 담았습니다.
 
-## hankan.008
-글씨 한 칸씩, 제대로
-
-## hankan.009
-연습은 문방구 골목 이야기 안에서 해요. 이야기 한 장면이 연습 하나예요.
-
-## hankan.010
-직접 만든 채점 엔진과 AI
-
-## hankan.011
-바른 모양을 항목마다 점수로 보고, 기기 안에서 도는 자체 AI 모델의 참고 점수도 함께 보여 줘요.
-
-## hankan.012
-다 쓰면 고칠 곳, 쓰는 중엔 펜 습관
-
-## hankan.013
-글자를 다 쓰면 기우는 곳을 짚어 줘요. 기본기 연습에서는 신호등이 펜 기울기와 힘을 알려 줘요. 펜이 누우면 “펜을 조금 더 세워 보세요”.
-
-## hankan.014
-기본 획부터 차근차근
-
-## hankan.015
-직선과 원에서 자모, 글자 짜임, 여러 글자, 예쁜 글씨까지.
-
-## hankan.016
-내 글씨로 불을 켜는 골목
-
-## hankan.017
-윤희 할머니의 문방구를 맡아 손님 부탁을 들어줘요. 방해꾼 바비는 바른 글씨로 물리쳐요. 초록 획 하나마다 바비가 지지직 흐려져요.
-
-## hankan.018
-필통과 다이어리
-
-## hankan.019
-연습하면 꿀이 모여요. 펜을 한 자루씩 채우고, 스티커로 오늘 한 쪽을 꾸며요.
-
-## hankan.020
-채점은 내 기기 안에서만
-
-## hankan.021
-회원가입이 없고, 우리는 개인정보를 모으지 않아요. 한글 11,172자 모두 견본이 있어요.
-
-## hankan.022
-첫날 이야기 16컷
-
-## hankan.023
-옆으로 넘겨 보세요. 개발 중인 그림이라 실제 화면은 달라질 수 있어요.
-
-## hankan.024
-1. 앱을 켜면 젤리비가 인사해요
-
-## hankan.025
-2. 꿀단지 소장: “이거 불편하네.”
-
-## hankan.026
-3. 젤리비들 변신: “그거 우리가 만들어 볼까요?”
-
-## hankan.027
-4. 윤희 할머니가 가게 열쇠를 건네요
-
-## hankan.028
-5. 바비 첫 등장: 장부 줄이 엉망
-
-## hankan.029
-6. 첫 연습: 칸, 견본, 신호등
-
-## hankan.030
-7. 펜이 누우면 빨간불, 바비가 따라 벌러덩
-
-## hankan.031
-8. 펜을 떼면 바비가 비웃어요
-
-## hankan.032
-9. 바르게 세 번이면 바비가 지지직
-
-## hankan.033
-10. 장면 끝 바비 대결
-
-## hankan.034
-11. 해결! 결과 카드와 꿀
-
-## hankan.035
-12. 한칸 골목 지도
-
-## hankan.036
-13. 문방구 앞 오락기: 연날리기
-
-## hankan.037
-14. 캡슐 뽑기, 확률표는 늘 보여요
-
-## hankan.038
-15. 내 다이어리 첫 쪽
-
-## hankan.039
-16. 밤: 바비의 예고장
-
-## hankan.040
-이전
-
-## hankan.041
-다음
-
-## hankan.042
-솔직하게 알려 드려요
-
-## hankan.043
-USB-C 애플 펜슬은 누르는 힘 코칭이 없고, 손가락으로 쓰면 펜 습관 점수는 빠져요.
-
-## hankan.044
-도움이 필요하면
-
-## hankan.045
-<a href="/hankan/privacy.html">개인정보 처리방침</a>
-
-## hankan.046
-<a href="/hankan/terms.html">이용약관</a>
-
-## hankan.047
-<a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a>
-
-## hankan.048
-AI 악필 교정부터 애플펜슬 글씨 예쁘게 쓰기까지, 직접 만든 AI 채점 엔진이 고칠 곳을 짚어 주는 아이패드 손글씨 연습 앱 한칸 문방구. 글씨 모으기를 켜 두면, 연습한 글씨가 내 폰트 재료로 모여요.
-
-## hankan.049
+## hankan.crumbs
 앱=/apps/, 한칸 문방구
 
-## hankan.heroimg
-/img/hankan-story-06.jpg
+## hankan.og
+{{SITE}}/hankan/og-hankan-ko.png
 
-## hankan.img01
-/img/hankan-story-01.jpg
+## hankan.start.alt
+한칸 첫 화면: 처음 쓴 줄 「오늘도 한 칸」 54점, 고쳐 쓴 줄 82점, 폰트로 모이는 글씨
 
-## hankan.img02
-/img/hankan-story-02.jpg
+## hankan.pass
+이용권
 
-## hankan.img03
-/img/hankan-story-03.jpg
+## hankan.font.letters
+앱에서 쓴 손글씨: 나무 바다 하늘 구름 달 빛 별 길
 
-## hankan.img04
-/img/hankan-story-04.jpg
+## hankan.font.t
+맡기면 70만 원이 넘는 폰트, 내 노력으로 얻습니다
 
-## hankan.img05
-/img/hankan-story-05.jpg
+## hankan.font.p
+연습하며 잘 쓴 글자가 한 자씩 모여 폰트 파일이 됩니다. 아이패드와 맥에 깔아 편지에도 쓰고 상업적으로도 쓸 수 있습니다.
 
-## hankan.img06
-/img/hankan-story-06.jpg
+## hankan.font.alt
+폰트 파일이 다 된 화면: 내 글씨로 쓴 「오늘도 한 칸씩 쓴다」, 아이패드에 깔기와 맥으로 보내기
 
-## hankan.img07
-/img/hankan-story-07.jpg
+## hankan.fix.t
+고칠 획을 짚어 주는 글씨 교정
 
-## hankan.img08
-/img/hankan-story-08.jpg
+## hankan.fix.p
+획 순서, 모양, 크기, 각도, 펜 쓰기를 점수로 봅니다. 고칠 획은 주황색으로 나오고 그 글자만 다시 쓸 수 있습니다.
 
-## hankan.img09
-/img/hankan-story-09.jpg
+## hankan.fix.alt
+글씨 교정 결과: 「공책 두 권 천오백 원」 가운데 「천」의 첫 획이 주황색으로 표시되고, 옆에 견본과 다섯 가지 점수가 있음
 
-## hankan.img10
-/img/hankan-story-10.jpg
+## hankan.copy.t
+시 한 편을 한 줄씩 필사
 
-## hankan.img11
-/img/hankan-story-11.jpg
+## hankan.copy.p
+윤동주의 「서시」를 한 줄씩 옮겨 쓰면 글자마다 점수가 나옵니다. 글씨체를 고르거나 내 글을 넣어도 됩니다.
 
-## hankan.img12
-/img/hankan-story-12.jpg
+## hankan.copy.alt
+필사 화면: 「죽는 날까지 하늘을 우러러」 글자마다 점수가 있고, 다음에 고칠 글자 「러」가 주황색
 
-## hankan.img13
-/img/hankan-story-13.jpg
+## hankan.diary.t
+하루를 손글씨로 남기는 다이어리
 
-## hankan.img14
-/img/hankan-story-14.jpg
+## hankan.diary.p
+달력에서 날짜를 고르고 그날 쪽에 씁니다. 날씨와 기분, 일정과 메모도 함께 남습니다.
 
-## hankan.img15
-/img/hankan-story-15.jpg
+## hankan.diary.alt
+다이어리 화면: 왼쪽은 손글씨가 찍힌 12월 달력, 오른쪽은 「오늘도 반듯하게」를 쓴 12월 15일 쪽
 
-## hankan.img16
-/img/hankan-story-16.jpg
+## hankan.st.t
+다이어리에 붙이는 한칸 친구들
 
-## hankan.050
-한칸 문방구 첫 연습 장면: 칸, 견본, 신호등
+## hankan.st.p
+스티커 24장을 다이어리와 사진 위에 몇 번이든 붙입니다.
 
-## hankan.051
-방해꾼 바비
+## hankan.st.pay
+따로 구매
 
-## hankan.052
-한칸 문방구 첫날 이야기 그림 16컷
+## hankan.st.alt
+한칸 친구들 스티커: 우산 쓴 친구, 이불 덮은 친구, 라면 먹는 친구, 하트를 안은 친구 들
 
-## hankan.053
-앱을 켜면 젤리비가 인사해요
-
-## hankan.054
-꿀단지 소장: “이거 불편하네.”
-
-## hankan.055
-젤리비들 변신: “그거 우리가 만들어 볼까요?”
-
-## hankan.056
-윤희 할머니가 가게 열쇠를 건네요
-
-## hankan.057
-바비 첫 등장: 장부 줄이 엉망
-
-## hankan.058
-첫 연습: 칸, 견본, 신호등
-
-## hankan.059
-펜이 누우면 빨간불, 바비가 따라 벌러덩
-
-## hankan.060
-펜을 떼면 바비가 비웃어요
-
-## hankan.061
-바르게 세 번이면 바비가 지지직
-
-## hankan.062
-장면 끝 바비 대결
-
-## hankan.063
-해결! 결과 카드와 꿀
-
-## hankan.064
-한칸 골목 지도
-
-## hankan.065
-문방구 앞 오락기: 연날리기
-
-## hankan.066
-캡슐 뽑기, 확률표는 늘 보여요
-
-## hankan.067
-내 다이어리 첫 쪽
-
-## hankan.068
-밤: 바비의 예고장
-
-## hankan.069
-이전 그림
-
-## hankan.070
-다음 그림
-
-## hankan.071
+## hankan.pdf.t
 손글씨 연습지 PDF 무료 내려받기
 
-## hankan.072
-가입 없이 바로 받아 A4로 인쇄하세요. 선은 연하게 만들어 인쇄해도 글씨가 잘 보여요. 아이패드에서는 한칸 문방구 앱으로 쓰면 더 좋아요.
+## hankan.pdf.p
+가입 없이 받아 A4에 실제 크기(100%)로 인쇄하세요. 다섯 가지 모두 2쪽입니다.
 
-## hankan.073
+## hankan.pdf.get
+PDF 내려받기
+
+## hankan.pdf1.t
 큰 칸 (성인 글씨 교정용)
 
-## hankan.074
-한 칸 20mm 정사각 칸에 십자 안내선. 글자 모양과 균형을 크게 보며 고칠 때. 2쪽.
+## hankan.pdf1.p
+20mm 칸과 십자 안내선. 글자 모양과 균형을 크게 볼 때
 
-## hankan.075
-내려받기 (PDF, 약 63KB)
-
-## hankan.076
+## hankan.pdf2.t
 중간 칸
 
-## hankan.077
-한 칸 13mm 정사각 칸에 십자 안내선. 문장을 이어 쓰는 연습에. 2쪽.
+## hankan.pdf2.p
+13mm 칸과 십자 안내선. 문장을 이어 쓸 때
 
-## hankan.078
-내려받기 (PDF, 약 63KB)
-
-## hankan.079
+## hankan.pdf3.t
 모눈
 
-## hankan.080
-5mm 모눈, 5칸마다 조금 진한 선. 표·그림·글씨 어디에나. 2쪽.
+## hankan.pdf3.p
+5mm 모눈. 표와 그림, 글씨에
 
-## hankan.081
-내려받기 (PDF, 약 63KB)
-
-## hankan.082
+## hankan.pdf4.t
 원고지 (400자)
 
-## hankan.083
-20×20칸 원고지, 위에 제목·이름 줄. 2쪽.
+## hankan.pdf4.p
+20×20칸, 위에 제목과 이름 줄
 
-## hankan.084
-내려받기 (PDF, 약 71KB)
-
-## hankan.085
+## hankan.pdf5.t
 필사용 줄
 
-## hankan.086
-9mm 간격 줄과 가운데 점선, 위에 날짜·이름 줄. 2쪽.
+## hankan.pdf5.p
+9mm 줄과 가운데 점선, 위에 날짜와 이름 줄
 
-## hankan.087
-내려받기 (PDF, 약 72KB)
+## hankan.help.t
+도움이 필요하면
 
-## hankan.088
-인쇄할 때는 「실제 크기」(100%)로 맞추세요. 크기가 줄면 칸 크기가 달라져요. 아래 띠는 모든 쪽에 들어 있어요.
+## hankan.help.privacy
+<a href="/hankan/privacy.html">개인정보 처리방침</a>
 
-## hankan.089
-{{SITE}}/hankan/og-practice-ko.png
+## hankan.help.terms
+<a href="/hankan/terms.html">이용약관</a>
+
+## hankan.help.news
+<a href="/notice/hankan-thanks.html">새 한칸 소식</a>
+
+## hankan.help.kakao
+<a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a>
+
+## hankan.img.start
+/img/hankan-new-start-ko.webp
+
+## hankan.img.font
+/img/hankan-new-font-ko.webp
+
+## hankan.img.fix
+/img/hankan-new-fix-ko.webp
+
+## hankan.img.copy
+/img/hankan-new-copy-ko.webp
+
+## hankan.img.copys
+/img/hankan-new-copy-s-ko.webp
+
+## hankan.img.diary
+/img/hankan-new-diary-ko.webp
 
 ## hankan/privacy.001
 한칸 문방구 개인정보 처리방침 (Hankan Privacy Policy) | 몽글비제작소
@@ -1368,7 +1206,7 @@ AI만 읽는 비밀편지
 벌통을 지키는 호랑이… 인 줄 알았어요.
 
 ## home.028
-한칸 문방구의 방해꾼. 바르게 쓰면 지지직 사라져요.
+줄을 꼬불꼬불하게 만드는 말썽꾼.
 
 ## home.029
 줄은 꼬불꼬불해야 멋지지~
@@ -1650,16 +1488,16 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 호랑이 탈을 쓴 태호를 아크릴 키링 같은 작은 굿즈로 만들 생각이에요. 지금은 견본 그림만 있어요.
 
 ## shop.014
-<span class="tag">개발 중 그림</span><span class="tag sky">앱 안 상품</span>
+<span class="tag sky">앱 안 상품</span>
 
 ## shop.015
 한칸 문방구 앱 안
 
 ## shop.016
-한칸 문방구 펜과 스티커
+한칸 문방구 스티커와 펜
 
 ## shop.017
-효과 펜과 캐릭터 스티커는 한칸 문방구 앱 안에서 만나요. 여기서는 소개만 해요.
+한칸 친구들 스티커와 효과 펜은 한칸 문방구 앱 안에서 만나요.
 
 ## shop.018
 몽글비 상점. AI 직원 오답노트 시작 묶음을 팔아요. 젤리비 스티커·굿즈는 준비 중이에요.
@@ -1674,7 +1512,7 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 바지사장 태호 아크릴 키링 견본 그림
 
 ## shop.022
-한칸 문방구 다이어리 첫 쪽: 스티커로 꾸민 글씨 연습 기록
+한칸 친구들 스티커 열두 장
 
 ## shop.023
 지금 살 수 있어요
@@ -5369,7 +5207,7 @@ https://apps.apple.com/kr/app/id6845081324
 앱 개발과 AI 도구. 사진 변환, PDF, 글자 수 세기를 AI 랩에서 바로 쓰세요.
 
 ## home.og_image
-/img/og-home-security.png
+/img/og-home-2.png
 
 ## home.og_alt
 꿀벌 로봇과 몽글비 AI 랩 화면, 디스크원·한칸 문방구·하루 한 장 앱 아이콘
@@ -5493,15 +5331,6 @@ AI가 내 글씨를 교정하는 한칸 문방구의 다음 업데이트를 미�
 
 ## notice.n0p
 날짜별 다이어리, 사진 첨부, 다이어리 잠금, 한글 AI 평가엔진 채점 기준 고도화를 준비하고 있습니다.
-
-## hankan.090
-다음 업데이트 미리 보기
-
-## hankan.091
-날짜별 다이어리, 사진 첨부, 다이어리 잠금, 한글 AI 평가엔진 채점 기준 고도화를 준비하고 있습니다.
-
-## hankan.092
-미리 보기 읽기
 
 ## notice/hankan-next-update.s6
 <strong>폰트 재료 선별</strong>: 기준을 넘은 글씨만 폰트 재료로 모아 11,172자 폰트를 만듭니다.
@@ -5630,7 +5459,7 @@ AI 검색어 확인 프롬프트
 아이패드와 맥에서 쓰는 앱 두 가지입니다.
 
 ## top.hk.sub
-자체 AI 채점 엔진 · 아이패드 애플펜슬
+글씨 교정부터 나만의 폰트까지
 
 ## top.hk.tag
 아이패드
@@ -6341,7 +6170,7 @@ SSD 상태를 진단서 한 장에
 한칸 문방구
 
 ## so.hk.p
-아이패드에서 한글 손글씨를 한 칸씩 연습합니다.
+한글을 배우고, 아름답게 쓰고, 나만의 폰트를 얻습니다. 얻은 폰트는 상업적으로도 쓸 수 있습니다.
 
 ## so.hk.go
 <a class="btn line" href="/hankan/">한칸 문방구 보기</a>
@@ -6435,7 +6264,7 @@ AI가 쓴 한글의 특징을 살피고, 글을 만들 때 표시를 남기는 �
 AI 도입과 강의
 
 ## so.hk.cap
-한칸 문방구에서 획을 따라 쓰는 첫 연습 화면
+처음 쓴 줄과 고쳐 쓴 줄의 점수를 견주는 한칸 문방구 첫 화면
 
 ## nav.technology
 <a href="/technology/" data-sec="technology">기술</a>

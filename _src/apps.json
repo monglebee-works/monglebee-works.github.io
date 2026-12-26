@@ -48,30 +48,30 @@
     "ipad"
    ],
    "page": "/hankan/",
-   "pic": {"ko": "/img/hankan-story-06.jpg", "en": "/img/hankan-story-06-en.jpg"},
+   "pic": {"ko": "/img/hankan-new-start-ko.webp", "en": "/img/hankan-new-start-en.webp"},
    "pic_size": [
-    999,
-    750
+    1376,
+    1032
    ],
    "name": {
     "ko": "한칸 문방구: AI 악필 교정·손글씨 폰트",
     "en": "Hankan: AI Handwriting Correction & Font"
    },
    "more": {
-    "ko": "AI가 내 글씨를 교정해 주는 아이패드 앱이에요. 글씨 모으기를 켜 두면, 연습한 글씨가 내 폰트 재료로 모여요.",
-    "en": "An iPad app where AI corrects your Hangul handwriting. Turn on writing collection, and your practice builds up as material for your own font."
+    "ko": "고칠 획을 짚어 주는 글씨 교정부터 필사, 다이어리, 스티커까지 담았습니다. 잘 쓴 글자가 모여 나만의 폰트가 됩니다.",
+    "en": "Hankan shows which stroke to fix, and brings poem copying, a diary and stickers together. Your best letters gather into a font of your own."
    },
    "only": {
     "ko": "아이패드용",
     "en": "For iPad"
    },
    "one": {
-    "ko": "내 한글 손글씨, 한 칸씩 제대로.",
-    "en": "Your Hangul handwriting, one square at a time, done properly."
+    "ko": "내 손글씨를 고치고, 나만의 폰트로",
+    "en": "Fix your handwriting and make it your own font"
    },
    "alt": {
-    "ko": "한칸 문방구 첫 연습: 칸, 견본, 신호등",
-    "en": "Hankan first practice: squares, model, signal light"
+    "ko": "한칸 첫 화면: 처음 쓴 줄 54점, 고쳐 쓴 줄 82점",
+    "en": "Hankan start screen: a first try scores 54, the rewrite scores 82"
    },
    "get": {
     "url": {

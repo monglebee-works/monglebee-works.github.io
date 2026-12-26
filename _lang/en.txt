@@ -396,10 +396,10 @@ Download now
 Hankan: AI Handwriting Correction & Font
 
 ## apps.013
-Your Hangul handwriting, one square at a time, done properly.
+Fix your handwriting and make it your own font
 
 ## apps.014
-AI corrects your Hangul handwriting. Our own AI scoring engine points out what to fix, and when you turn on writing collection, your practice builds up as material for your own font. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
+Hankan shows which stroke to fix, and brings poem copying, a diary and stickers together. Your best letters gather into a font of your own, which you can use commercially too.
 
 ## apps.015
 About Hankan
@@ -441,7 +441,7 @@ App list
 DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature
 
 ## apps.028
-Hankan first practice: squares, model, signal light
+Hankan start screen: a first try at a Korean line scores 54, the rewritten line scores 82, and good letters join your font
 
 ## apps.029
 Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students' local times and substitutes
@@ -483,7 +483,7 @@ The same colors and artwork play different roles on each screen.
 <strong>Home</strong> Cream type on a navy night background. Honey yellow only for buttons, pink only for the hard shadow on picture frames. Pixel art is the star of the first screen.
 
 ## brand.012
-<strong>App pages</strong> The main image is a real app screen. Jellybee sits small in the frame corner, just to say “made by Monglebee”. Each app has its own accent (DiskOne sky, Hankan pink, academy system mint).
+<strong>App pages</strong> The main image is a real app screen. Jellybee sits small in the frame corner, just to say “made by Monglebee”. Each app has its own accent (DiskOne sky, Hankan blue, academy system mint).
 
 ## brand.013
 <strong>Shop</strong> Without product photos, use pixel-art mockups and always label them “Mockup” and “Not on sale yet”. The pixel font is only for short labels like these.
@@ -950,323 +950,161 @@ Artwork coming soon
 ## friends.045
 Bobby the hologram human: a translucent sky-blue body flickering with scan lines
 
-## hankan.001
+## hankan.title
 Hankan: AI Handwriting Correction & Font
 
-## hankan.002
-iPadOS 17.0 or later
+## hankan.name
+Hankan
 
-## hankan.003
-Beta testers wanted
+## hankan.say
+Learn Hangul, write it beautifully, get a font of your own, and take it into business. Hankan is the business app that connects it all.
 
-## hankan.004
-AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn on writing collection, and your practice builds up, cell by cell, as material for your own font.
+## hankan.soon
+The new Hankan is coming soon
 
-## hankan.005
+## hankan.get
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
-## hankan.006
-A free iPad app.
+## hankan.dev
+Free to download for iPad, iPadOS 17.0 or later
 
-## hankan.007
-Handwriting practice scene (development sketch)
+## hankan.desc
+Learn Hangul, write it beautifully and get a font of your own with Hankan. Handwriting correction stroke by stroke, poem copying, a diary and stickers in one app.
 
-## hankan.008
-Hangul, one square at a time, done properly
-
-## hankan.009
-You practice inside the story of a stationery-shop street. One story scene is one lesson.
-
-## hankan.010
-Our own scoring engine and AI
-
-## hankan.011
-It scores correct form item by item, and shows a reference score from our own AI model running on the device.
-
-## hankan.012
-What to fix when you finish, pen habits while you write
-
-## hankan.013
-When you finish a letter, it points out where it leans. In basics practice, a signal light shows your pen tilt and pressure. Tilt too far and it says “Hold the pen a little more upright.”
-
-## hankan.014
-Basics first, step by step
-
-## hankan.015
-From lines and circles to letters, syllable shapes, whole lines and beautiful writing.
-
-## hankan.016
-Light up the street with your handwriting
-
-## hankan.017
-Look after Grandma Yunhee's stationery shop and help customers. Beat troublemaker Bobby by writing it right. Every green stroke makes Bobby glitch away.
-
-## hankan.018
-Pencil case and diary
-
-## hankan.019
-Practice earns honey. Fill your pencil case one pen at a time, and decorate today's page with stickers.
-
-## hankan.020
-Scoring stays on your device
-
-## hankan.021
-No sign-up, and we collect no personal data. Models for all 11,172 Hangul syllables.
-
-## hankan.022
-Day one in 16 panels
-
-## hankan.023
-Swipe for more. These are development sketches; the final screens may differ.
-
-## hankan.024
-1. Jellybee says hi when you open the app
-
-## hankan.025
-2. Captain Bee: “This is a hassle.”
-
-## hankan.026
-3. The Jellybees transform: “Shall we build it?”
-
-## hankan.027
-4. Grandma Yunhee hands you the shop key
-
-## hankan.028
-5. Bobby shows up and scribbles over the ledger lines
-
-## hankan.029
-6. First practice: squares, model, signal light
-
-## hankan.030
-7. Pen too flat: red light, and Bobby flops over
-
-## hankan.031
-8. Lift the pen and Bobby snickers
-
-## hankan.032
-9. Three good strokes and Bobby glitches out
-
-## hankan.033
-10. Showdown with Bobby
-
-## hankan.034
-11. Fixed! Result card and honey
-
-## hankan.035
-12. The Hankan street map
-
-## hankan.036
-13. Arcade out front: kite flying
-
-## hankan.037
-14. Capsule machine, odds always shown
-
-## hankan.038
-15. The first page of my diary
-
-## hankan.039
-16. Night: a note from Bobby
-
-## hankan.040
-Prev
-
-## hankan.041
-Next
-
-## hankan.042
-Being honest with you
-
-## hankan.043
-Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.
-
-## hankan.044
-Need help?
-
-## hankan.045
-<a href="/hankan/privacy.html">Privacy Policy</a>
-
-## hankan.046
-<a href="/hankan/terms.html">Terms of Use</a>
-
-## hankan.047
-<a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
-
-## hankan.048
-AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix. Turn on writing collection, and your practice builds up as material for your own font.
-
-## hankan.049
+## hankan.crumbs
 Apps=/apps/, Hankan
 
-## hankan.heroimg
-/img/hankan-story-06-en.jpg
+## hankan.og
+{{SITE}}/en/hankan/og-hankan-en.png
 
-## hankan.img01
-/img/hankan-story-01-en.jpg
+## hankan.start.alt
+Hankan start screen: a first try at a Korean line scores 54, the rewritten line scores 82, and good letters join your font
 
-## hankan.img02
-/img/hankan-story-02-en.jpg
+## hankan.pass
+With a pass
 
-## hankan.img03
-/img/hankan-story-03-en.jpg
+## hankan.font.letters
+Twelve Hangul letters handwritten in the app
 
-## hankan.img04
-/img/hankan-story-04-en.jpg
+## hankan.font.t
+A custom font costs over ₩700,000. Earn yours by writing
 
-## hankan.img05
-/img/hankan-story-05-en.jpg
+## hankan.font.p
+Your best letters gather one by one and become a font file. Install it on iPad and Mac, use it in your letters, and use it commercially too.
 
-## hankan.img06
-/img/hankan-story-06-en.jpg
+## hankan.font.alt
+Font file ready screen: a Korean sentence in the writer's own hand, with Install on iPad and Send to Mac
 
-## hankan.img07
-/img/hankan-story-07-en.jpg
+## hankan.fix.t
+See which stroke to fix
 
-## hankan.img08
-/img/hankan-story-08-en.jpg
+## hankan.fix.p
+Stroke order, shape, size, angle and pen use each get a score. The stroke to fix turns orange, and you can rewrite just that letter.
 
-## hankan.img09
-/img/hankan-story-09-en.jpg
+## hankan.fix.alt
+Correction result: one letter in a Korean line is marked, its first stroke in orange beside the model, with five scores below
 
-## hankan.img10
-/img/hankan-story-10-en.jpg
+## hankan.copy.t
+Copy a Korean poem line by line
 
-## hankan.img11
-/img/hankan-story-11-en.jpg
+## hankan.copy.p
+Copy a poem by Yun Dong-ju one line at a time and every letter gets a score. Choose a writing style or add your own text.
 
-## hankan.img12
-/img/hankan-story-12-en.jpg
+## hankan.copy.alt
+Copying screen: a line of Yun Dong-ju's poem with a score under each letter and the next letter to fix in orange
 
-## hankan.img13
-/img/hankan-story-13-en.jpg
+## hankan.diary.t
+Keep a diary in your own hand
 
-## hankan.img14
-/img/hankan-story-14-en.jpg
+## hankan.diary.p
+Pick a date on the calendar and write on that day's page. Weather, mood, plans and memos stay with it.
 
-## hankan.img15
-/img/hankan-story-15-en.jpg
+## hankan.diary.alt
+Diary screen: a December calendar with handwriting on the left, and a handwritten page for December 16 on the right
 
-## hankan.img16
-/img/hankan-story-16-en.jpg
+## hankan.st.t
+Hankan Friends for your diary
 
-## hankan.050
-Hankan first practice scene: squares, model, signal light
+## hankan.st.p
+Put 24 stickers on diary pages and photos as often as you like.
 
-## hankan.051
-Bobby the troublemaker
+## hankan.st.pay
+Sold separately
 
-## hankan.052
-Hankan day-one story in 16 panels
+## hankan.st.alt
+Hankan Friends stickers: friends with an umbrella, under a blanket, eating noodles and hugging a heart
 
-## hankan.053
-Jellybee says hi when you open the app
-
-## hankan.054
-Captain Bee: “This is a hassle.”
-
-## hankan.055
-The Jellybees transform: “Shall we build it?”
-
-## hankan.056
-Grandma Yunhee hands you the shop key
-
-## hankan.057
-Bobby shows up and scribbles over the ledger lines
-
-## hankan.058
-First practice: squares, model, signal light
-
-## hankan.059
-Pen too flat: red light, and Bobby flops over
-
-## hankan.060
-Lift the pen and Bobby snickers
-
-## hankan.061
-Three good strokes and Bobby glitches out
-
-## hankan.062
-Showdown with Bobby
-
-## hankan.063
-Fixed! Result card and honey
-
-## hankan.064
-The Hankan street map
-
-## hankan.065
-Arcade out front: kite flying
-
-## hankan.066
-Capsule machine, odds always shown
-
-## hankan.067
-The first page of my diary
-
-## hankan.068
-Night: a note from Bobby
-
-## hankan.069
-Previous panel
-
-## hankan.070
-Next panel
-
-## hankan.071
+## hankan.pdf.t
 Free handwriting practice sheets (PDF)
 
-## hankan.072
-Download right away, no sign-up, and print on A4. The lines are light so your writing stays easy to see. On an iPad, Hankan Stationery's app is the better way to write.
+## hankan.pdf.p
+Download without signing up and print on A4 at actual size (100%). Each has 2 pages.
 
-## hankan.073
+## hankan.pdf.get
+Download PDF
+
+## hankan.pdf1.t
 Large squares (adult handwriting fix)
 
-## hankan.074
-20 mm squares with a cross guide, for checking letter shape and balance at a large size. 2 pages.
+## hankan.pdf1.p
+20 mm squares with a cross guide, for shape and balance
 
-## hankan.075
-Download (PDF, about 63 KB)
-
-## hankan.076
+## hankan.pdf2.t
 Medium squares
 
-## hankan.077
-13 mm squares with a cross guide, for writing whole sentences. 2 pages.
+## hankan.pdf2.p
+13 mm squares with a cross guide, for whole sentences
 
-## hankan.078
-Download (PDF, about 63 KB)
-
-## hankan.079
+## hankan.pdf3.t
 Graph paper
 
-## hankan.080
-5 mm grid with a slightly darker line every 5 squares. For tables, sketches or writing. 2 pages.
+## hankan.pdf3.p
+5 mm grid for tables, sketches or writing
 
-## hankan.081
-Download (PDF, about 63 KB)
-
-## hankan.082
+## hankan.pdf4.t
 Manuscript paper (400 characters)
 
-## hankan.083
-20×20 Korean manuscript grid with title and name lines. 2 pages.
+## hankan.pdf4.p
+20×20 Korean manuscript grid with title and name lines
 
-## hankan.084
-Download (PDF, about 71 KB)
-
-## hankan.085
+## hankan.pdf5.t
 Ruled lines for copying text
 
-## hankan.086
-Lines 9 mm apart with a dotted middle guide, plus date and name lines. 2 pages.
+## hankan.pdf5.p
+9 mm lines with a dotted middle guide, plus date and name lines
 
-## hankan.087
-Download (PDF, about 72 KB)
+## hankan.help.t
+Need help?
 
-## hankan.088
-When printing, choose actual size (100%), or the square sizes will change. A footer strip appears on every page.
+## hankan.help.privacy
+<a href="/hankan/privacy.html">Privacy Policy</a>
 
-## hankan.089
-{{SITE}}/en/hankan/og-practice-en.png
+## hankan.help.terms
+<a href="/hankan/terms.html">Terms of Use</a>
+
+## hankan.help.news
+<a href="/notice/hankan-thanks.html">News about the new Hankan</a>
+
+## hankan.help.kakao
+<a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
+
+## hankan.img.start
+/img/hankan-new-start-en.webp
+
+## hankan.img.font
+/img/hankan-new-font-en.webp
+
+## hankan.img.fix
+/img/hankan-new-fix-en.webp
+
+## hankan.img.copy
+/img/hankan-new-copy-en.webp
+
+## hankan.img.copys
+/img/hankan-new-copy-s-en.webp
+
+## hankan.img.diary
+/img/hankan-new-diary-en.webp
 
 ## hankan/privacy.001
 Hankan Privacy Policy | Monglebee Works
@@ -1383,7 +1221,7 @@ Always seen from behind.
 A tiger guarding the hive. Or so we thought.
 
 ## home.028
-The troublemaker in Hankan. Write it right and he glitches away.
+The troublemaker who makes lines wobble.
 
 ## home.029
 Lines look cooler all wiggly~
@@ -1665,16 +1503,16 @@ Baji-Sajang Taeho goods
 We'd like to turn Taeho in his tiger suit into small goods like an acrylic keyring. Only a mockup for now.
 
 ## shop.014
-<span class="tag">Development sketch</span><span class="tag sky">In-app item</span>
+<span class="tag sky">In-app item</span>
 
 ## shop.015
 Inside the Hankan app
 
 ## shop.016
-Hankan pens and stickers
+Hankan stickers and pens
 
 ## shop.017
-Effect pens and character stickers live inside the Hankan app. We only introduce them here.
+Hankan Friends stickers and effect pens are available inside the Hankan app.
 
 ## shop.018
 The Monglebee shop. The AI Staff Mistake Notes starter pack is on sale; Jellybee stickers and goods are coming soon.
@@ -1689,7 +1527,7 @@ Jellybee sticker set mockup
 Baji-Sajang Taeho acrylic keyring mockup
 
 ## shop.022
-First page of a Hankan diary: a handwriting practice log decorated with stickers
+Twelve Hankan Friends stickers
 
 ## shop.023
 Available now
@@ -5372,7 +5210,7 @@ Monglebee Works · On-device AI and security
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.og_image
-/img/og-home-security-en.png
+/img/og-home-2-en.png
 
 ## home.og_alt
 The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons
@@ -5496,15 +5334,6 @@ Hankan: A Preview of the Next Update to Our AI Handwriting Correction App
 
 ## notice.n0p
 We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
-
-## hankan.090
-Next update preview
-
-## hankan.091
-We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
-
-## hankan.092
-Read the preview
 
 ## notice/hankan-next-update.s6
 <strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.
@@ -5633,7 +5462,7 @@ Main products
 Two apps for iPad and Mac.
 
 ## top.hk.sub
-Our own AI scoring engine · iPad and Apple Pencil
+From handwriting correction to a font of your own
 
 ## top.hk.tag
 iPad
@@ -6292,7 +6121,7 @@ A 20GB write and read test in the next App Store version of DiskOne
 Hankan
 
 ## so.hk.p
-Practice Korean handwriting on iPad, one square at a time.
+Learn Hangul, write it beautifully and get a font of your own. You can use that font commercially too.
 
 ## so.hk.go
 <a class="btn line" href="/hankan/">See Hankan</a>
@@ -6386,7 +6215,7 @@ We compared seven practice guestbooks with different settings and confirmed that
 AI adoption and courses
 
 ## so.hk.cap
-First practice in Hankan: tracing strokes
+Hankan start screen comparing the scores of a first try and a rewrite
 
 ## nav.technology
 <a href="/technology/" data-sec="technology">Technology</a>
