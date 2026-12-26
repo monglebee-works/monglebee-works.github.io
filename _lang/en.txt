@@ -5828,7 +5828,7 @@ KakaoTalk
 Solutions: products, our own technology, research · Monglebee Works
 
 ## sl.desc
-DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee (our own 1.44 MB AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
+DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
 
 ## sl.crumb
 Solutions
@@ -6224,7 +6224,7 @@ Distribution
 Pause logos
 
 ## hm.own.t
-We built PicoBee, our own AI that reads all 11,172 Hangul syllables.
+We built PicoBee 1.0, our own AI that reads all 11,172 Hangul syllables.
 
 ## hm.own.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
@@ -6299,7 +6299,7 @@ Our own technology
 A model we built ourselves, and a tool that hides personal details when you use AI.
 
 ## so.rd.t
-PicoBee, a tiny on-device vision AI
+PicoBee 1.0, a tiny on-device vision AI
 
 ## so.rd.p
 It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.
@@ -6394,7 +6394,7 @@ First practice in Hankan: tracing strokes
 Technology · Monglebee Works
 
 ## tn.desc
-What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.
+What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.
 
 ## tn.crumb
 Technology
@@ -6442,10 +6442,10 @@ DiskOne checks the health and speed of external storage on a Mac and saves the r
 <a class="btn line" href="/diskone/">See DiskOne</a>
 
 ## tn.rd.t
-On-device Hangul vision AI
+PicoBee 1.0, a tiny vision AI
 
 ## tn.rd.p
-We built PicoBee, a tiny vision AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
+We built PicoBee to read handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
 
 ## tn.rd.press
 <a class="btn line" href="/press/tiny-ai/" hreflang="ko">Read the press release (Korean)</a>
