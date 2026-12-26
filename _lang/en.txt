@@ -651,7 +651,7 @@ Products we measured ourselves and trust
 Samsung Portable SSD X5: connected over Thunderbolt 3 (40Gbps), 100GB test, read 2,785MB/s · write 2,086MB/s (2026-11-28, M3 Max MacBook)
 
 ## diskone/help.021
-Seagate FireCuda 520 2TB (in a USB4 enclosure): connected over USB4 (40Gbps), 100GB test, read 2,931MB/s · write 2,373MB/s (2026-12-09, M3 Max MacBook)
+Seagate FireCuda 520 2TB (in an external enclosure): connected over Thunderbolt 3 (40Gbps), 100GB test, read 2,952MB/s · write 2,403MB/s (2026-12-09, M3 Max MacBook)
 
 ## diskone/help.022
 These numbers were measured on this Mac the same way DiskOne does it (write and read 100GB). We don't list products we haven't measured.
