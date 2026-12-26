@@ -603,7 +603,7 @@ def sitemap(pages, all_langs):
     today = datetime.date.today().isoformat()
     rows = []
     for rel in sorted(pages):
-        if rel in ("404.html", "kakao-channel/index.html") or drawer(rel):
+        if rel in ("404.html", "kakao-channel/index.html", "partners/index.html") or drawer(rel):
             continue
         ls = ["ko"] if rel in KO_SRC else all_langs
         alts = sm_alts(rel, ls)

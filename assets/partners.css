@@ -1,0 +1,17 @@
+/* Hallmark · custom (add-on to site.css, corp.css, brand kept) · idea: 로고 대신 실제로 잰 화면이 첫 증거 · signature: 다른 회사 이름이 없는 디스크원 실측 화면 조각 · palette·type: site.css :root 그대로 */
+/* 기술제휴 파트너 쪽(/partners/)에만 있는 모양. 나머지는 corp.css 것을 그대로 쓴다. */
+.pt-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7); margin-bottom: var(--s7); }
+.pt-head .sec-t { margin: 0; }
+.pt-reads { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.pt-reads img { width: 100%; border-radius: var(--radius-lg); }
+.pt-reads p { margin-top: var(--s4); color: var(--ink-soft); }
+.pt-who p { font-size: var(--text-lg); line-height: 1.6; color: var(--ink); }
+.pt-swap { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.pt-swap th { font-size: var(--text-lg); font-weight: 600; padding-bottom: var(--s4); border-bottom: 1px solid var(--ink); }
+.pt-swap td { padding-block: var(--s4); border-bottom: var(--line); vertical-align: top; text-wrap: balance; }
+.pt-swap :is(th, td):first-child { padding-right: var(--s5); }
+.pt-mail { margin-top: var(--s5); font-size: var(--text-h2); font-weight: 600; line-height: 1.3; }
+.pt-mail a { display: inline-block; padding-block: var(--s2); text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+@media (max-width: 1023px) { .pt-head { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
+@media (max-width: 760px) { .pt-reads { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .pt-reads p { margin-top: var(--s2); } .pt-swap th { font-size: var(--text-md); text-wrap: balance; } .pt-swap :is(th, td):first-child { padding-right: var(--s4); } }
+@media (max-width: 359px) { .pt-mail { font-size: var(--text-h3); } }

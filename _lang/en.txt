@@ -6062,3 +6062,138 @@ Also
 
 ## hm.ins.note
 <p class="aside-line">We write our AI tech news and Security Notes in Korean. <a href="/insight/">See AI Insight</a> for the latest titles.</p>
+
+## pt.title
+DiskOne Technology Partners · Monglebee Works
+
+## pt.desc
+We invite companies that make or sell drive enclosures and SSDs for the Mac to become DiskOne technology partners.
+
+## pt.crumb
+Technology partners
+
+## pt.h1
+Become a DiskOne technology partner
+
+## pt.lead
+DiskOne is a Mac drive diagnostics app by Monglebee Works. We would like to work with companies that make or sell enclosures and SSDs.
+
+## pt.ask
+Partner inquiries
+
+## pt.see
+See DiskOne
+
+## pt.speed.alt
+DiskOne speed test screen: write 2,086 MB/s, read 2,785 MB/s, with a speed graph across a 100GB test
+
+## pt.speed.cap
+Actual 100GB test of a Thunderbolt 3 external SSD: 2,086 MB/s write, 2,785 MB/s read
+
+## pt.try.t
+Try the DiskOne Partner Edition first
+
+## pt.try.p
+Connect your product to a Mac and see its speed, temperature and SSD health for yourself. DiskOne saves the SSD’s health as a one-⁠page report.
+
+## pt.hours.alt
+DiskOne power-on time: 3,955 hours, about 165 days
+
+## pt.hours.p
+Power-on time recorded by the SSD
+
+## pt.temp.alt
+DiskOne temperature: 72°F, warning at 178°F
+
+## pt.temp.p
+Current temperature and warning level
+
+## pt.link.alt
+DiskOne connection: Thunderbolt 3 40Gbps, connection limit about 3,000 MB/s
+
+## pt.link.p
+Connection type and its speed limit
+
+## pt.who.t
+Who we’re looking for
+
+## pt.maker.t
+Enclosure makers
+
+## pt.maker.p
+We put an SSD in your enclosure, measure its speed and temperature on a Mac, then prepare a compatibility chart and setup guide for your customers.
+
+## pt.ssd.t
+SSD makers
+
+## pt.ssd.p
+We check how your SSD’s lifespan and health readings appear on a Mac, then explain them in terms your customers can follow.
+
+## pt.dist.t
+Distributors
+
+## pt.dist.p
+We bring the brands you carry together in one Mac compatibility chart, with a guide your sales team can use.
+
+## pt.swap.t
+What each side brings
+
+## pt.give
+From Monglebee
+
+## pt.take
+From you
+
+## pt.give1
+DiskOne Partner Edition
+
+## pt.take1
+Your feedback after trying it
+
+## pt.give2
+Speed, temperature and SSD health data measured on a Mac
+
+## pt.take2
+Product specifications and a test unit
+
+## pt.give3
+Mac compatibility chart and setup guide
+
+## pt.take3
+Common questions from your Mac customers
+
+## pt.give4
+Early notice of any issue we find in testing
+
+## pt.take4
+A technical contact
+
+## pt.give5
+A partner listing on our website
+
+## pt.take5
+Your logo and official link
+
+## pt.ask.p
+Email us your company name and the products you make or sell. You can request the Partner Edition at the same address.
+
+## pt.subject
+Technology%20partnership
+
+## pt.co
+Company
+
+## pt.co.v
+<a href="/about/">Monglebee Works</a>, a security and AI company in South Korea
+
+## pt.app
+Product
+
+## pt.app.v
+<a href="/diskone/">DiskOne</a>, a drive diagnostics app for the Mac
+
+## pt.os
+Requirements
+
+## pt.os.v
+macOS 14 or later, Apple silicon and Intel Macs
