@@ -5747,7 +5747,7 @@ What we do
 Security research
 
 ## ab.do0.p
-We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes, along with results from tests on our own practice servers.
+We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes. Several include results from tests on our own practice servers.
 
 ## ab.do1
 <a href="/apps/">Products</a>
@@ -6056,7 +6056,7 @@ For academies: Bobby-ssam academy manager
 Web toys are collected in Jellybee's Drawer.
 
 ## top.do.cap
-Speed test in the next version
+Speed test in the next App Store version
 
 ## top.do.alt
 DiskOne speed test screen: an external SSD at 2,662 MB/s write and 3,243 MB/s read, with a speed graph
@@ -6098,7 +6098,7 @@ See DiskOne
 DiskOne speed test screen: a gauge at 2,662 MB/s write and 3,243 MB/s read
 
 ## pt.speed.cap
-20GB test of a USB4 external SSD: 2,662 MB/s write, 3,243 MB/s read
+20GB test of a USB4 external SSD: 2,662 MB/s write, 3,243 MB/s read. <span style="white-space:nowrap">Screen from the next App Store version</span>
 
 ## pt.rt.alt
 Disk Health Report, DiskOne Partner, Monglebee Works
@@ -6281,7 +6281,7 @@ Checks the lifespan, temperature and speed of drives connected to your Mac.
 <a class="btn line" href="/diskone/">See DiskOne</a>
 
 ## so.do.cap
-A 20GB write and read test in the next version of DiskOne
+A 20GB write and read test in the next App Store version of DiskOne
 
 ## so.hk.t
 Hankan
@@ -6331,7 +6331,7 @@ We study AI-written text and web and AI security.
 AI-written Korean and watermarks
 
 ## so.wm.p
-We study the traits of Korean written by AI, and ways to leave a mark while text is being generated. We take joint research inquiries from educational, research and public-interest institutions only.
+We study the traits of Korean written by AI, and ways to leave a mark while text is being generated. We provide the detection technology to academic societies and institutions for education, research and public-interest use.
 
 ## so.wm.go
 <a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a>
@@ -6412,7 +6412,7 @@ Technologies
 <a class="btn" href="/partners/">Technology partners</a>
 
 ## tn.st.do
-Released
+DiskOne app released
 
 ## tn.st.rd
 App integration in progress
@@ -6436,7 +6436,7 @@ Released
 Storage diagnostics and chip testing
 
 ## tn.do.p
-DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store and from our website. We have tested external storage connected over USB4, Thunderbolt and USB on the Mac ourselves, and we are preparing a standard that makes storage health visible on the Mac.
+DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store and from our website. We have tested the bridge chips in external enclosures and the storage devices ourselves on the Mac over USB4, Thunderbolt and USB, and we are preparing a standard that makes storage health visible on the Mac.
 
 ## tn.do.go
 <a class="btn line" href="/diskone/">See DiskOne</a>
