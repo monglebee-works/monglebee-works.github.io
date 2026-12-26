@@ -64,7 +64,7 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 APPS = appdata.load()
 INSIGHT = tech.insight_parts()   # 첫 화면·/insight/ 의 최근 글(한국어 글이라 영어판에도 그대로)
 SHOP = shopdata.load()
-KO_ONLY = ["sigh/index.html", "play/handwriting-contest/index.html", "play/handwriting-contest/privacy.html", "play/pen-contest/index.html", "play/pen-contest/privacy.html", "connect/index.html"]   # 한국어로만 내는 손으로 만든 쪽
+KO_ONLY = ["sigh/index.html", "play/handwriting-contest/index.html", "play/handwriting-contest/privacy.html", "play/pen-contest/index.html", "play/pen-contest/privacy.html", "connect/index.html", "readtest/index.html"]   # 한국어로만 내는 손으로 만든 쪽
 TOY_PAGES = sorted(r for p in ROOT.glob("play/*/index.html") if (r := p.relative_to(ROOT).as_posix()) not in KO_ONLY)
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
 TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
@@ -624,7 +624,7 @@ def sitemap(pages, all_langs):
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     for rel in briefing.PAGES + tech.PAGES + lab.PAGES + KO_ONLY + VILLAGE + press.PAGES:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
-        if rel == "connect/index.html": continue   # 시험판 받는 쪽: noindex
+        if rel in ("connect/index.html", "readtest/index.html"): continue   # 시험판 받는 쪽: noindex
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
