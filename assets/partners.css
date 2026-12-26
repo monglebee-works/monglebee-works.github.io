@@ -44,3 +44,4 @@
 @media (max-width: 1023px) { .pd-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .pt-win, .pd-group, .pd-group ul { grid-template-columns: minmax(0, 1fr); } .pd-group ul { gap: var(--s6); } }
 @media (max-width: 359px) { .pt-mail { font-size: var(--text-h3); } }
+.pt-base .actions { margin-top: var(--s5); }

@@ -6274,7 +6274,7 @@ SSD 상태를 진단서 한 장에
 <div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">아직 앱에 넣기 전</dd></div>
 
 ## hm.own.go
-<a class="btn line" href="/solutions/#tech">자체 기술 보기</a>
+<a class="btn line" href="/technology/">기술실적 보기</a>
 
 ## hm.pt.t
 기술제휴 파트너
@@ -6409,3 +6409,156 @@ AI 도입과 강의
 
 ## so.hk.cap
 한칸 문방구에서 획을 따라 쓰는 첫 연습 화면
+
+## nav.technology
+<a href="/technology/" data-sec="technology">기술</a>
+
+## nav.technology.short
+<a href="/technology/" data-sec="technology">기술</a>
+
+## tn.title
+기술실적 · 몽글비제작소
+
+## tn.desc
+몽글비제작소가 개발하고 시험하고 연구하는 기술: 맥 저장장치 진단, 온디바이스 한글 비전 AI, 문서 AI, 개인정보 중계기, AI 글 판별, 웹과 AI 보안, 앱스토어 앱.
+
+## tn.crumb
+기술실적
+
+## tn.h1
+저장장치 진단부터<br>한글 비전 AI까지
+
+## tn.lead
+몽글비제작소가 직접 개발하고 시험하고 연구하는 기술입니다.
+
+## tn.index
+기술 목록
+
+## tn.cta
+<a class="btn" href="/partners/">기술협력 파트너</a>
+
+## tn.st.do
+출시
+
+## tn.st.rd
+앱 적용 준비 중
+
+## tn.st.rag
+연구
+
+## tn.st.rl
+시험판
+
+## tn.st.wm
+연구
+
+## tn.st.sec
+공개
+
+## tn.st.app
+출시
+
+## tn.do.t
+저장장치 진단과 칩 시험
+
+## tn.do.p
+맥에서 외장 저장장치의 건강과 속도를 한 번에 확인하고 진단서로 저장하는 앱 DiskOne을 개발해 앱스토어와 홈페이지로 배포하고 있습니다. USB4, 썬더볼트, USB로 연결한 외장 저장장치를 맥에서 직접 시험했습니다. 맥에서 저장장치 상태가 보이게 하는 기준을 마련하고 있습니다.
+
+## tn.do.go
+<a class="btn line" href="/diskone/">디스크원 보기</a>
+
+## tn.rd.t
+온디바이스 한글 비전 AI
+
+## tn.rd.p
+한글 글씨를 기기 안에서 읽는 초소형 비전 AI를 자체 개발했습니다. 글자를 통째로 외우지 않고 첫소리, 가운뎃소리, 받침으로 나누어 읽습니다.
+
+## tn.rd.parts
+<li><b>ㅎ</b><span>첫소리</span></li><li><b>ㅏ</b><span>가운뎃소리</span></li><li><b>ㄴ</b><span>받침</span></li>
+
+## tn.rd.cap
+한 글자를 세 소리로 나누어 읽습니다.
+
+## tn.rd.facts
+<div><dt>모델의 매개변수</dt><dd>71만 개</dd></div>
+<div><dt>읽는 한글</dt><dd>11,172자</dd></div>
+<div><dt>처음 보는 글자를 맞힌 비율</dt><dd>98.48%</dd><dd class="sub-n">합쳐 만든 글씨로 잰 값</dd></div>
+
+## tn.rag.t
+문서 AI
+
+## tn.rag.n
+0.3~0.7<small>초</small><span>의미 검색 응답 시간. 이전에는 7~10초</span>
+
+## tn.rag.p
+RAG 기반 문서 AI 연구입니다. 여러 해 쌓인 문의 기록과 최신 규정 문서를 벡터화해 의미와 낱말로 함께 찾고, 그 근거로 답변 초안까지 생성합니다. 벡터 비교를 메모리에서 한 번에 처리해 의미 검색 응답 시간을 줄였습니다.
+
+## tn.rag.flow
+<li><strong>질문</strong><span>쉬운 말로 묻습니다</span></li>
+<li><strong>함께 찾기</strong><span>의미와 낱말로 찾습니다</span></li>
+<li><strong>근거</strong><span>문의 기록과 규정 문서</span></li>
+<li><strong>답변 초안</strong><span>근거로 글을 씁니다</span></li>
+
+## tn.rl.t
+개인정보 중계기
+
+## tn.rl.p
+개인정보를 AI에 보내기 전에 기기 안에서 번호표로 바꾸고, 답이 오면 되살리는 윈도우용 중계기를 시험판으로 개발했습니다.
+
+## tn.rl.cap
+시험판 화면. 이름과 번호는 지어낸 것입니다.
+
+## tn.wm.t
+AI 글 판별과 워터마크
+
+## tn.wm.p
+AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연구하고 있습니다. 판별 기술은 교육, 연구, 공익 목적의 학회와 학술기관에 제공합니다.
+
+## tn.wm.go
+<a class="btn line" href="mailto:hello@monglebee.com?subject=%5B%EA%B3%B5%EB%8F%99%20%EC%97%B0%EA%B5%AC%20%EB%AC%B8%EC%9D%98%5D">공동 연구 문의</a>
+
+## tn.wm.flow
+<div><h3>판별</h3><ol class="tn-flow"><li><strong>한글 글</strong></li><li><strong>특징 찾기</strong></li><li><strong>AI가 쓴 글인지 판별</strong></li></ol></div>
+<div><h3>워터마크</h3><ol class="tn-flow"><li><strong>글을 만들 때</strong></li><li><strong>표시 남기기</strong></li><li><strong>표시 확인</strong></li></ol></div>
+
+## tn.sec.t
+웹과 AI 보안
+
+## tn.sec.p
+웹과 AI 서비스의 대표 공격 10가지를 쉬운 글로 풀어 공개했습니다. 그중 여러 개는 연습 서버에서 공격과 방어를 직접 재어 보였습니다.
+
+## tn.sec.go
+<a class="btn line" href="/tech/security/">보안 노트 모두 보기</a>
+
+## tn.sec.list
+<li><a href="/tech/security/01-sql-injection/">SQL 주입</a></li>
+<li><a href="/tech/security/02-xss-session/">XSS와 세션 쿠키</a></li>
+<li><a href="/tech/security/03-csrf-samesite/">CSRF와 SameSite 쿠키</a></li>
+<li><a href="/tech/security/04-indirect-prompt-injection/">간접 프롬프트 주입</a></li>
+<li><a href="/tech/security/05-idor/">IDOR</a></li>
+<li><a href="/tech/security/06-ssrf/">SSRF와 클라우드 열쇠</a></li>
+<li><a href="/tech/security/07-echoleak/">EchoLeak</a></li>
+<li><a href="/tech/security/08-zip-slip/">업로드와 Zip Slip</a></li>
+<li><a href="/tech/security/09-deserialization/">역직렬화</a></li>
+<li><a href="/tech/security/10-model-files/">AI 모델 파일</a></li>
+
+## tn.app.t
+앱스토어에 출시한 앱
+
+## tn.app.store
+앱스토어에서 보기
+
+## tn.app.go
+<a class="btn line" href="/apps/">제품 전체 보기</a>
+
+## tn.end.t
+기술협력 파트너
+
+## tn.end.p
+저장장치 제조사, 칩 제조사, 유통사와 기술제휴를 맺습니다.
+
+## tn.end.go
+<a class="btn" href="/partners/">기술제휴 안내</a>
+
+## pt.tech
+<a class="btn line" href="/technology/">기술실적 보기</a>

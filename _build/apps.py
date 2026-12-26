@@ -120,6 +120,18 @@ def grid(apps, lang, d, today):
 
 
 
+TECH = ("diskone", "hankan", "spacethief", "sticker-maker", "day-planner")   # 기술실적 쪽(/technology/)의 앱 줄. 아이콘은 img/icon-<slug>.png
+
+
+def tech_rows(apps, lang, d):
+    by = {a["slug"]: a for a in apps}
+    def row(a):
+        name = E(pick(a["name"], lang).split(":")[0])
+        return (f'<li><img src="/img/icon-{a["slug"]}.png" width="72" height="72" loading="lazy" alt=""><div><h3>{name}</h3><p>{E(pick(a["one"], lang))}</p></div>'
+                f'<a href="{E(pick(a["get"]["url"], lang))}" target="_blank" rel="noopener">{d["tn.app.store"]}<span class="visually-hidden"> {name}</span></a></li>')
+    return "\n".join(row(by[s]) for s in TECH)
+
+
 def detail(a, lang, d, today):
     """자동 소개 페이지 전체 (build.py 가 머리글·바닥글·언어 메뉴를 끼운다)."""
     name, one = E(pick(a["name"], lang)), E(pick(a["one"], lang))

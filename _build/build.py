@@ -527,6 +527,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     for k, v in INSIGHT.items():   # 영어 첫 화면은 한국어 글 목록 대신 안내 한 줄(인사이트 쪽은 「한국어 글」 안내와 함께 목록)
         en_note = {"<!--#home-insight-->": "hm.ins.note", "<!--#insight-lab-->": "in.lab.note"}.get(k) if lang != "ko" else None
         s = s.replace(k, d[en_note] if en_note else v if lang == "ko" else v.replace('<b class="tag">보안 노트</b>', '<b class="tag">Security note</b>').replace('<b class="tag">앱 개발에 바로 쓸 것</b>', '<b class="tag">For app developers</b>'))   # 랩 도구는 한국어뿐이라 영어판엔 안내 한 줄
+    s = s.replace("<!--#tech-apps-->", appdata.tech_rows(APPS, lang, d))
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#shop-products-->", shopdata.grid(SHOP, lang, d)).replace("<!--#shop-mini-->", shopdata.mini(SHOP, lang, d))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))

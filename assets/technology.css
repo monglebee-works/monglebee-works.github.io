@@ -1,0 +1,64 @@
+/* Hallmark · custom (add-on to site.css, corp.css, brand kept) · idea: 목록에서 이름과 상태를 먼저 보고, 칸마다 실제 화면이나 구조 그림 하나 · signature: 「한」을 세 소리로 나눈 그림 · palette·type: site.css :root 그대로 */
+/* 기술실적 쪽(/technology/)에만 있는 모양. */
+.tn-head .container { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: center; }
+.tn-index, .tn-flow, .tn-notes, .tn-apps, .tn-han ol { list-style: none; }
+.tn-index { border-top: 1px solid var(--ink); }
+.tn-index a { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 56px; padding-block: var(--s2); border-bottom: var(--line); text-decoration: none; line-height: 1.4; font-size: var(--text-lg); font-weight: 600; }
+.tn-index a:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.tn .tag { flex: none; } .tn-index .tag { flex: none; font-weight: 400; }
+.corp .tn { padding-block: var(--s9); }
+.tn-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s6); }
+.tn-h h2 { font-size: clamp(1.75rem, 3.4vw, var(--text-hero)); }
+.tn-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s6) var(--s8); align-items: start; }
+.tn-p p { font-size: var(--text-lg); line-height: 1.7; max-width: 34rem; }
+.tn-p .actions { margin-top: var(--s5); }
+.tn-n { font: 700 clamp(4rem, 9vw, 6.5rem)/1 var(--font-head); letter-spacing: -0.04em; white-space: nowrap; text-indent: -0.05em; font-variant-numeric: tabular-nums; }
+.tn-n small { display: inline-block; text-indent: 0; font-size: 0.35em; letter-spacing: 0; margin-left: 0.15em; }
+.tn-n span { display: block; margin-top: var(--s4); text-indent: 0; font: var(--text-md)/1.5 var(--font-body); letter-spacing: 0; white-space: normal; color: var(--ink-soft); }
+.tn-n + .tn-p { margin-top: var(--s5); }
+.tn figure img { width: 100%; border: var(--line); border-radius: var(--radius); }
+.tn figcaption { margin-top: var(--s4); font-size: var(--text-sm); color: var(--ink-soft); }
+.tn .tn-tall { max-width: 464px; }
+.tn-fig { padding: var(--s6); background: var(--surface); border: var(--line); border-radius: var(--radius-lg); }
+.tn-g + .tn-fig { margin-top: var(--s7); }
+.tn-han { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s6); }
+.tn-han b { font-weight: 700; line-height: 1; }
+.tn-han > b { font-size: clamp(7rem, 15vw, 11rem); }
+.tn-han ol { display: grid; }
+.tn-han li { display: flex; align-items: center; gap: var(--s5); padding-block: var(--s4); border-top: var(--line); }
+.tn-han li:first-child { border-top: 0; }
+.tn-han li b { width: 1.2em; font-size: 2.5rem; }
+/* 차례 그림: 넓으면 옆으로, 좁으면 아래로 */
+.tn-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s6); }
+.tn-flow li { position: relative; display: grid; align-content: start; gap: var(--s1); padding-top: var(--s5); border-top: 3px solid var(--ink); }
+.tn-flow li:last-child { border-color: var(--accent); }
+.tn-flow li:not(:last-child)::after { content: ""; position: absolute; top: -7px; right: calc(-1 * var(--s5)); width: 11px; height: 11px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.tn-flow strong { font-size: var(--text-lg); line-height: 1.4; }
+.tn-flow span { color: var(--ink-soft); }
+.tn-two { display: grid; gap: var(--s7); }
+.tn-two h3 { margin-bottom: var(--s4); }
+.tn-two .tn-flow strong { font-size: var(--text-md); font-weight: 400; }
+.tn-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); border-top: 1px solid var(--ink); }
+.tn-notes li, .tn-notes a { display: flex; align-items: center; min-height: 56px; }
+.tn-notes li { border-bottom: var(--line); }
+.tn-notes a { flex: 1; }
+.tn-apps { border-top: 1px solid var(--ink); }
+.tn-apps li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s5); align-items: center; padding-block: var(--s5); border-bottom: var(--line); }
+.tn-apps img { border-radius: 22.5%; }
+.tn-apps p { color: var(--ink-soft); }
+.tn-apps a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1023px) { .tn-head .container, .tn-g { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .tn-p p { max-width: 40rem; } }
+@media (max-width: 760px) {
+  .corp .tn { padding-block: var(--s8); }
+  .tn-fig { padding: var(--s5); }
+  .tn-index a { font-size: var(--text-md); }
+  .tn-han { gap: var(--s5); } .tn-han li { gap: var(--s4); }
+  .tn-flow { grid-auto-flow: row; gap: 0; }
+  .tn-flow li { padding: 0 0 var(--s5) var(--s5); border-top: 0; border-left: 3px solid var(--ink); }
+  .tn-flow li:last-child { padding-bottom: 0; }
+  .tn-flow li:not(:last-child)::after { top: auto; bottom: 0; left: -7px; right: auto; transform: rotate(135deg); }
+  .tn-apps li { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s4); }
+  .tn-apps img { width: 56px; height: 56px; }
+  .tn-apps a { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 480px) { .tn-notes { grid-template-columns: minmax(0, 1fr); } .tn-notes li, .tn-notes a { min-height: 48px; } }

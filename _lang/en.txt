@@ -6225,7 +6225,7 @@ We built our own AI that reads all 11,172 Hangul syllables.
 <div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">not yet in our apps</dd></div>
 
 ## hm.own.go
-<a class="btn line" href="/solutions/#tech">See our technology</a>
+<a class="btn line" href="/technology/">See our technology</a>
 
 ## hm.pt.t
 Technology partners
@@ -6360,3 +6360,156 @@ AI adoption and courses
 
 ## so.hk.cap
 First practice in Hankan: tracing strokes
+
+## nav.technology
+<a href="/technology/" data-sec="technology">Technology</a>
+
+## nav.technology.short
+<a href="/technology/" data-sec="technology">Tech</a>
+
+## tn.title
+Technology · Monglebee Works
+
+## tn.desc
+What Monglebee Works builds, tests and researches: Mac storage diagnostics, on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.
+
+## tn.crumb
+Technology
+
+## tn.h1
+From storage diagnostics to on-⁠device vision AI
+
+## tn.lead
+The technology Monglebee Works develops, tests and researches in-house.
+
+## tn.index
+Technologies
+
+## tn.cta
+<a class="btn" href="/partners/">Technology partners</a>
+
+## tn.st.do
+Released
+
+## tn.st.rd
+App integration in progress
+
+## tn.st.rag
+Research
+
+## tn.st.rl
+Test version
+
+## tn.st.wm
+Research
+
+## tn.st.sec
+Published
+
+## tn.st.app
+Released
+
+## tn.do.t
+Storage diagnostics and chip testing
+
+## tn.do.p
+DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store and from our website. We have tested external storage connected over USB4, Thunderbolt and USB on the Mac ourselves, and we are preparing a standard that makes storage health visible on the Mac.
+
+## tn.do.go
+<a class="btn line" href="/diskone/">See DiskOne</a>
+
+## tn.rd.t
+On-device Hangul vision AI
+
+## tn.rd.p
+We built a tiny vision AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
+
+## tn.rd.parts
+<li><b lang="ko">ㅎ</b><span>Initial</span></li><li><b lang="ko">ㅏ</b><span>Vowel</span></li><li><b lang="ko">ㄴ</b><span>Final</span></li>
+
+## tn.rd.cap
+One syllable, <span lang="ko">한</span> (han), read as three parts
+
+## tn.rd.facts
+<div><dt>model parameters</dt><dd>710,000</dd></div>
+<div><dt>Hangul syllables covered</dt><dd>11,172</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+
+## tn.rag.t
+Document AI
+
+## tn.rag.n
+0.3–0.7<small>s</small><span>semantic search response time, down from 7⁠–⁠10 seconds</span>
+
+## tn.rag.p
+This is our research into retrieval-augmented generation (RAG). It indexes years of past inquiries and current policy documents as vectors, searches them by meaning and by keyword together, and drafts an answer from the sources it finds. Comparing the vectors in memory in a single pass made the search faster.
+
+## tn.rag.flow
+<li><strong>Question</strong><span>asked in plain language</span></li>
+<li><strong>Combined search</strong><span>by meaning and by keyword</span></li>
+<li><strong>Sources</strong><span>past inquiries and policy documents</span></li>
+<li><strong>Draft answer</strong><span>written from those sources</span></li>
+
+## tn.rl.t
+Privacy relay for AI
+
+## tn.rl.p
+Our Windows relay replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.
+
+## tn.rl.cap
+The test version, in Korean. The name and number are made up.
+
+## tn.wm.t
+AI-text detection and watermarking
+
+## tn.wm.p
+We research how to detect the traits of Korean text written by AI, and how to watermark it. We provide the detection technology to academic societies and institutions for education, research and public-interest use.
+
+## tn.wm.go
+<a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a>
+
+## tn.wm.flow
+<div><h3>Detection</h3><ol class="tn-flow"><li><strong>Korean text</strong></li><li><strong>Find its traits</strong></li><li><strong>Identify AI writing</strong></li></ol></div>
+<div><h3>Watermarking</h3><ol class="tn-flow"><li><strong>While text is generated</strong></li><li><strong>Leave a mark</strong></li><li><strong>Check for the mark</strong></li></ol></div>
+
+## tn.sec.t
+Web and AI security
+
+## tn.sec.p
+We have explained ten well-known attacks on web and AI services in plain language. For several of them, we ran both the attack and the defense on our own practice server and published the measurements.
+
+## tn.sec.go
+<a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a>
+
+## tn.sec.list
+<li>SQL injection</li>
+<li>XSS and session cookies</li>
+<li>CSRF and SameSite cookies</li>
+<li>Indirect prompt injection</li>
+<li>IDOR</li>
+<li>SSRF and cloud keys</li>
+<li>EchoLeak</li>
+<li>Uploads and Zip Slip</li>
+<li>Deserialization</li>
+<li>AI model files</li>
+
+## tn.app.t
+Apps on the App Store
+
+## tn.app.store
+View on the App Store
+
+## tn.app.go
+<a class="btn line" href="/apps/">See all products</a>
+
+## tn.end.t
+Technology partners
+
+## tn.end.p
+We form technology partnerships with storage makers, chip makers and distributors.
+
+## tn.end.go
+<a class="btn" href="/partners/">About partnerships</a>
+
+## pt.tech
+<a class="btn line" href="/technology/">See our technology</a>

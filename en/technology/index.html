@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology · Monglebee Works</title>
+<meta name="description" content="What Monglebee Works builds, tests and researches: Mac storage diagnostics, on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Technology · Monglebee Works">
+<meta property="og:description" content="What Monglebee Works builds, tests and researches: Mac storage diagnostics, on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.">
+<meta property="og:url" content="https://monglebee.com/en/technology/">
+<meta property="og:image" content="https://monglebee.com/img/og-security.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="technology">
+<meta name="mg-crumbs" content="Technology">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/corp.css">
+<link rel="stylesheet" href="/assets/technology.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/technology/">
+<link rel="alternate" hreflang="en" href="https://monglebee.com/en/technology/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/technology/">
+<link rel="canonical" href="https://monglebee.com/en/technology/">
+</head>
+<body class="corp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology" aria-current="page">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://kaei.monglebee.com/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/technology/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/technology/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology" aria-current="page">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://kaei.monglebee.com/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology" aria-current="page">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li aria-current="page">Technology</li></ol></div></nav>
+<main id="main">
+<section class="page-head tn-head" aria-labelledby="t">
+  <div class="container">
+    <div>
+      <h1 id="t">From storage diagnostics to on-⁠device vision AI</h1>
+      <p class="lead">The technology Monglebee Works develops, tests and researches in-house.</p>
+      <div class="actions"><a class="btn" href="/en/partners/">Technology partners</a></div>
+    </div>
+    <ol class="tn-index" aria-label="Technologies">
+      <li><a href="#storage"><span>Storage diagnostics and chip testing</span><span class="tag">Released</span></a></li>
+      <li><a href="#vision"><span>On-device Hangul vision AI</span><span class="tag">App integration in progress</span></a></li>
+      <li><a href="#documents"><span>Document AI</span><span class="tag">Research</span></a></li>
+      <li><a href="#privacy"><span>Privacy relay for AI</span><span class="tag">Test version</span></a></li>
+      <li><a href="#ai-text"><span>AI-text detection and watermarking</span><span class="tag">Research</span></a></li>
+      <li><a href="#security"><span>Web and AI security</span><span class="tag">Published</span></a></li>
+      <li><a href="#apps"><span>Apps on the App Store</span><span class="tag">Released</span></a></li>
+    </ol>
+  </div>
+</section>
+<section class="band tn" id="storage" aria-labelledby="storage-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="storage-t">Storage diagnostics and chip testing</h2><span class="tag">Released</span></div>
+    <div class="tn-g">
+      <div class="tn-p"><p>DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store and from our website. We have tested external storage connected over USB4, Thunderbolt and USB on the Mac ourselves, and we are preparing a standard that makes storage health visible on the Mac.</p><div class="actions"><a class="btn line" href="/en/diskone/">See DiskOne</a></div></div>
+      <figure><img loading="lazy" src="/img/en/partners-speed.jpg" width="1270" height="508" alt="DiskOne speed test screen: a gauge at 2,811 MB/s write and 3,208 MB/s read"><figcaption>Actual 5GB test of a USB4 external SSD: 2,811 MB/s write, 3,208 MB/s read</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band tn" id="vision" aria-labelledby="vision-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="vision-t">On-device Hangul vision AI</h2><span class="tag">App integration in progress</span></div>
+    <div class="tn-g">
+      <div>
+        <p class="tn-n">1.44<small>MB</small></p>
+        <div class="tn-p"><p>We built a tiny vision AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.</p></div>
+      </div>
+      <figure class="tn-fig"><div class="tn-han">
+        <b>한</b>
+        <ol><li><b lang="ko">ㅎ</b><span>Initial</span></li><li><b lang="ko">ㅏ</b><span>Vowel</span></li><li><b lang="ko">ㄴ</b><span>Final</span></li></ol>
+      </div><figcaption>One syllable, <span lang="ko">한</span> (han), read as three parts</figcaption></figure>
+    </div>
+    <dl class="own-facts">
+<div><dt>model parameters</dt><dd>710,000</dd></div>
+<div><dt>Hangul syllables covered</dt><dd>11,172</dd></div>
+<div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="band tn" id="documents" aria-labelledby="documents-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="documents-t">Document AI</h2><span class="tag">Research</span></div>
+    <div class="tn-g">
+      <p class="tn-n">0.3–0.7<small>s</small><span>semantic search response time, down from 7⁠–⁠10 seconds</span></p>
+      <div class="tn-p"><p>This is our research into retrieval-augmented generation (RAG). It indexes years of past inquiries and current policy documents as vectors, searches them by meaning and by keyword together, and drafts an answer from the sources it finds. Comparing the vectors in memory in a single pass made the search faster.</p></div>
+    </div>
+    <figure class="tn-fig"><ol class="tn-flow"><li><strong>Question</strong><span>asked in plain language</span></li>
+<li><strong>Combined search</strong><span>by meaning and by keyword</span></li>
+<li><strong>Sources</strong><span>past inquiries and policy documents</span></li>
+<li><strong>Draft answer</strong><span>written from those sources</span></li></ol></figure>
+  </div>
+</section>
+<section class="band tn" id="privacy" aria-labelledby="privacy-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="privacy-t">Privacy relay for AI</h2><span class="tag">Test version</span></div>
+    <div class="tn-g">
+      <div class="tn-p"><p>Our Windows relay replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.</p></div>
+      <figure class="tn-tall"><img src="/img/tech-relay-s.jpg" width="928" height="1110" loading="lazy" alt="The test version of the relay: a typed name and phone number appear as tokens in the outgoing text"><figcaption>The test version, in Korean. The name and number are made up.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band tn" id="ai-text" aria-labelledby="ai-text-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="ai-text-t">AI-text detection and watermarking</h2><span class="tag">Research</span></div>
+    <div class="tn-g">
+      <div class="tn-p"><p>We research how to detect the traits of Korean text written by AI, and how to watermark it. We provide the detection technology to academic societies and institutions for education, research and public-interest use.</p><div class="actions"><a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a></div></div>
+      <figure class="tn-fig tn-two"><div><h3>Detection</h3><ol class="tn-flow"><li><strong>Korean text</strong></li><li><strong>Find its traits</strong></li><li><strong>Identify AI writing</strong></li></ol></div>
+<div><h3>Watermarking</h3><ol class="tn-flow"><li><strong>While text is generated</strong></li><li><strong>Leave a mark</strong></li><li><strong>Check for the mark</strong></li></ol></div></figure>
+    </div>
+  </div>
+</section>
+<section class="band tn" id="security" aria-labelledby="security-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="security-t">Web and AI security</h2><span class="tag">Published</span></div>
+    <div class="tn-g">
+      <div class="tn-p"><p>We have explained ten well-known attacks on web and AI services in plain language. For several of them, we ran both the attack and the defense on our own practice server and published the measurements.</p><div class="actions"><a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a></div></div>
+      <ul class="tn-notes"><li>SQL injection</li>
+<li>XSS and session cookies</li>
+<li>CSRF and SameSite cookies</li>
+<li>Indirect prompt injection</li>
+<li>IDOR</li>
+<li>SSRF and cloud keys</li>
+<li>EchoLeak</li>
+<li>Uploads and Zip Slip</li>
+<li>Deserialization</li>
+<li>AI model files</li></ul>
+    </div>
+  </div>
+</section>
+<section class="band tn" id="apps" aria-labelledby="apps-t">
+  <div class="container">
+    <div class="tn-h"><h2 id="apps-t">Apps on the App Store</h2><span class="tag">Released</span></div>
+    <ul class="tn-apps">
+<li><img src="/img/icon-diskone.png" width="72" height="72" loading="lazy" alt=""><div><h3>DiskOne</h3><p>Is your external SSD still healthy, and really fast? One app tells you.</p></div><a href="https://apps.apple.com/us/app/id6840704845" target="_blank" rel="noopener">View on the App Store<span class="visually-hidden"> DiskOne</span></a></li>
+<li><img src="/img/icon-hankan.png" width="72" height="72" loading="lazy" alt=""><div><h3>Hankan</h3><p>Your Hangul handwriting, one square at a time, done properly.</p></div><a href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">View on the App Store<span class="visually-hidden"> Hankan</span></a></li>
+<li><img src="/img/icon-spacethief.png" width="72" height="72" loading="lazy" alt=""><div><h3>Space Thief</h3><p>See what&#x27;s eating your Mac&#x27;s space, right from the menu bar.</p></div><a href="https://apps.apple.com/app/id6845074372" target="_blank" rel="noopener">View on the App Store<span class="visually-hidden"> Space Thief</span></a></li>
+<li><img src="/img/icon-sticker-maker.png" width="72" height="72" loading="lazy" alt=""><div><h3>Sticker Maker</h3><p>Turn handwriting and doodles into transparent stickers, with neon, glitter and rainbow pens.</p></div><a href="https://apps.apple.com/app/id6845076077" target="_blank" rel="noopener">View on the App Store<span class="visually-hidden"> Sticker Maker</span></a></li>
+<li><img src="/img/icon-day-planner.png" width="72" height="72" loading="lazy" alt=""><div><h3>Day on One Page</h3><p>A handwritten one-page day planner, right on your Home Screen.</p></div><a href="https://apps.apple.com/app/id6845081324" target="_blank" rel="noopener">View on the App Store<span class="visually-hidden"> Day on One Page</span></a></li>
+    </ul>
+    <div class="actions more"><a class="btn line" href="/en/apps/">See all products</a></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="end-t">
+  <div class="container pt-line">
+    <div class="band-head"><h2 id="end-t">Technology partners</h2><p>We form technology partnerships with storage makers, chip makers and distributors.</p></div>
+    <div class="actions"><a class="btn" href="/en/partners/">About partnerships</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>A security and AI company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+          <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
+          <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="Social channels">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="Monglebee Works Instagram"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Threads"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Contact <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
+    
+  </div>
+</footer>
+</body>
+</html>
