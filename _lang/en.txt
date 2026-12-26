@@ -1857,7 +1857,7 @@ Chapter 5: the workshop at 3 a.m.
 Every feature is checked on a real screen before release.
 
 ## story.029
-We try out real problems ourselves, then turn them into products.
+We turn problems we have faced ourselves into products.
 
 ## story.030
 Basic features are free. Prices for paid features are stated before you pay.
@@ -5705,7 +5705,7 @@ Every feature is checked on a real screen before release.
 Products that start in the field
 
 ## hm.pr2.p
-We try out real problems ourselves, then turn them into products.
+We turn problems we have faced ourselves into products.
 
 ## hm.pr3.t
 Prices stated up front
@@ -5783,7 +5783,7 @@ Every feature is checked on a real screen before release.
 Products that start in the field
 
 ## ab.pr2.p
-We try out real problems ourselves, then turn them into products.
+We turn problems we have faced ourselves into products.
 
 ## ab.pr3.t
 Prices stated up front
@@ -6052,7 +6052,7 @@ For academies: Bobby-ssam academy manager
 Web toys are collected in Jellybee's Drawer.
 
 ## top.do.alt
-DiskOne diagnosis screen: an external SSD at 58% life left, estimated years by usage, hours, temperature and connection
+DiskOne speed test screen: an external SSD at 2,512 MB/s write and 3,143 MB/s read, with a speed graph
 
 ## nav.contact.short
 Contact
@@ -6222,7 +6222,7 @@ We built our own AI that reads all 11,172 Hangul syllables.
 ## hm.own.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
 <div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">not yet in our apps</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">app integration in progress</dd></div>
 
 ## hm.own.go
 <a class="btn line" href="/technology/">See our technology</a>
@@ -6284,7 +6284,7 @@ It reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and
 ## so.rd.facts
 <div><dt>images used in training</dt><dd>800,000</dd></div>
 <div><dt>correct on characters it had never seen</dt><dd>98.48%</dd><dd class="sub-n">measured on synthesized handwriting</dd></div>
-<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">not yet in our apps</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd><dd class="sub-n">app integration in progress</dd></div>
 
 ## so.rd.alt
 A screen noticing that a different syllable was written in the square
@@ -6297,12 +6297,6 @@ AI privacy relay <span class="tag">Test version</span>
 
 ## so.rl.p
 Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.
-
-## so.rl.alt
-The test version of the relay: a typed name and phone number appear as tokens in the outgoing text
-
-## so.rl.cap
-The test version, in Korean. The name and number are made up, and it is not connected to a live AI yet.
 
 ## so.research.t
 Research
@@ -6456,9 +6450,6 @@ Privacy relay for AI
 ## tn.rl.p
 Our Windows relay replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.
 
-## tn.rl.cap
-The test version, in Korean. The name and number are made up.
-
 ## tn.wm.t
 AI-text detection and watermarking
 
@@ -6513,3 +6504,9 @@ We form technology partnerships with storage makers, chip makers and distributor
 
 ## pt.tech
 <a class="btn line" href="/technology/">See our technology</a>
+
+## tn.rl.fig
+<figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>
+
+## so.rl.fig
+<figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>

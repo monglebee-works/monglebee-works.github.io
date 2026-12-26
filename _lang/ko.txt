@@ -1842,7 +1842,7 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 모든 기능은 실제 화면에서 동작을 확인한 뒤 출시합니다.
 
 ## story.029
-현장의 문제를 직접 써 보고 제품으로 만듭니다.
+현장에서 직접 겪은 문제를 제품으로 만듭니다.
 
 ## story.030
 기본 기능은 무료로 제공하며 유료 기능의 가격은 결제 전에 안내합니다.
@@ -5703,7 +5703,7 @@ PDF 28쪽, 9,900원, 포스타입에서 판매
 현장에서 시작하는 제품
 
 ## hm.pr2.p
-현장의 문제를 직접 써 보고 제품으로 만듭니다.
+현장에서 직접 겪은 문제를 제품으로 만듭니다.
 
 ## hm.pr3.t
 가격 사전 안내
@@ -5782,7 +5782,7 @@ AI 기술 동향을 확인해 전하고 설치 없이 쓰는 무료 도구를 AI
 현장에서 시작하는 제품
 
 ## ab.pr2.p
-현장의 문제를 직접 써 보고 제품으로 만듭니다.
+현장에서 직접 겪은 문제를 제품으로 만듭니다.
 
 ## ab.pr3.t
 가격 사전 안내
@@ -6052,7 +6052,7 @@ AI융합교육 품질인증 문의는 한국AI교육인증원으로 해 주세�
 <a class="btn line" href="/lab/experiment/">AI 20만 원 실험실</a>
 
 ## top.do.alt
-디스크원 진단 화면: 외장 SSD의 남은 수명 58%, 쓰는 방식별 예상 기간, 사용 시간·온도·연결 방식
+디스크원 속도 측정 화면: 외장 SSD 쓰기 2,704MB/s, 읽기 3,159MB/s와 속도 그래프
 
 ## nav.contact.short
 문의
@@ -6271,13 +6271,13 @@ SSD 상태를 진단서 한 장에
 ## hm.own.facts
 <div><dt>학습한 글씨</dt><dd>80만 장</dd></div>
 <div><dt>처음 보는 글자를 맞힌 비율</dt><dd>98.48%</dd><dd class="sub-n">합쳐 만든 글씨로 잰 값</dd></div>
-<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">아직 앱에 넣기 전</dd></div>
+<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">앱 적용 준비 중</dd></div>
 
 ## hm.own.go
 <a class="btn line" href="/technology/">기술실적 보기</a>
 
 ## hm.pt.t
-기술제휴 파트너
+기술협력 파트너
 
 ## hm.pt.p
 저장장치 진단과 한글 읽기 기술로 제품을 함께 만듭니다.
@@ -6333,7 +6333,7 @@ SSD 상태를 진단서 한 장에
 ## so.rd.facts
 <div><dt>학습한 글씨</dt><dd>80만 장</dd></div>
 <div><dt>처음 보는 글자를 맞힌 비율</dt><dd>98.48%</dd><dd class="sub-n">합쳐 만든 글씨로 잰 값</dd></div>
-<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">아직 앱에 넣기 전</dd></div>
+<div><dt>동작하는 곳</dt><dd>기기 안에서만</dd><dd class="sub-n">앱 적용 준비 중</dd></div>
 
 ## so.rd.alt
 「권」을 쓸 칸에 「별」을 쓰자 다른 글자라고 알려 주는 화면
@@ -6346,12 +6346,6 @@ AI 개인정보 중계기 <span class="tag">시험판</span>
 
 ## so.rl.p
 AI에 글을 보내기 전에 이름과 전화번호를 번호표로 바꾸고, 돌아온 답에서 다시 이름으로 되돌립니다. 보낼 내용은 사람이 읽고 확인합니다.
-
-## so.rl.alt
-쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 중계기 시험판 화면
-
-## so.rl.cap
-시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.
 
 ## so.research.t
 연구
@@ -6505,9 +6499,6 @@ RAG 기반 문서 AI 연구입니다. 여러 해 쌓인 문의 기록과 최신 
 ## tn.rl.p
 개인정보를 AI에 보내기 전에 기기 안에서 번호표로 바꾸고, 답이 오면 되살리는 윈도우용 중계기를 시험판으로 개발했습니다.
 
-## tn.rl.cap
-시험판 화면. 이름과 번호는 지어낸 것입니다.
-
 ## tn.wm.t
 AI 글 판별과 워터마크
 
@@ -6562,3 +6553,9 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 
 ## pt.tech
 <a class="btn line" href="/technology/">기술실적 보기</a>
+
+## tn.rl.fig
+<figure class="tn-tall"><img src="/img/tech-relay-s.jpg" width="928" height="1110" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 중계기 시험판 화면"><figcaption>시험판 화면. 이름과 번호는 지어낸 것입니다.</figcaption></figure>
+
+## so.rl.fig
+<figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="1110"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 중계기 시험판 화면"></picture><figcaption>시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.</figcaption></figure>
