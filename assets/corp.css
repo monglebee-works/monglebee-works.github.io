@@ -230,3 +230,14 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
   .pt-line .actions { width: 100%; }
   .sol-rows li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 보도자료 글 쪽(_build/press.py) */
+.pr-sub { font-size: var(--text-lg); font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.pr .actions { margin-top: var(--s5); }
+.pr-body { margin-top: var(--s5); line-height: 1.75; }
+.pr-body p { margin-bottom: var(--s5); }
+.pr-body hr { margin: var(--s6) 0; border: 0; border-top: var(--line); }
+.pr-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s6) var(--s5); margin-top: var(--s4); }
+.pr-photos figure { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s4); }
+.pr-photos img { border: var(--line); border-radius: var(--radius); }
+.pr-photos figcaption { font-size: var(--text-sm); color: var(--ink-soft); }

@@ -5575,6 +5575,9 @@ Company
 ## foot.kaei
 
 
+## foot.press
+<a href="/press/" hreflang="ko">Press releases (Korean)</a>
+
 ## foot.contact
 <a href="/contact/">Contact</a>
 
@@ -6348,6 +6351,12 @@ A practice guestbook where code planted in a comment ran and changed the nicknam
 ## so.sec.cap
 On our practice server, code inside a comment ran and changed the text in the nickname field
 
+## ab.info.press
+Press
+
+## ab.info.press.v
+<a href="/press/" hreflang="ko">Press releases (Korean)</a>
+
 ## ab.fix.t
 What we tested and fixed
 
@@ -6437,6 +6446,9 @@ On-device Hangul vision AI
 
 ## tn.rd.p
 We built a tiny vision AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
+
+## tn.rd.press
+<a class="btn line" href="/press/tiny-ai/" hreflang="ko">Read the press release (Korean)</a>
 
 ## tn.rd.parts
 <li><b lang="ko">ㅎ</b><span>Initial</span></li><li><b lang="ko">ㅏ</b><span>Vowel</span></li><li><b lang="ko">ㄴ</b><span>Final</span></li>
