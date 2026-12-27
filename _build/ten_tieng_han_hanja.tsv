@@ -34,7 +34,7 @@
 이름	Anh	2	瑛	옥빛	ánh sáng của ngọc	영	영	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/anh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=745B
 이름	Minh	1	明	밝다	sáng	명	명	이름 사전(이름): https://en.wiktionary.org/wiki/Minh	https://hvdic.thivien.net/hv/minh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=660E
 이름	Minh	2	銘	새기다	khắc ghi	명	명	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/minh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9298
-이름	Linh	1	靈	신령	linh thiêng, linh hồn	령	영	이름 사전(이름): https://en.wiktionary.org/wiki/Linh	https://hvdic.thivien.net/hv/linh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9748
+이름	Linh	1	靈	신령	linh thiêng	령	영	이름 사전(이름): https://en.wiktionary.org/wiki/Linh	https://hvdic.thivien.net/hv/linh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9748
 이름	Linh	2	玲	옥 소리	tiếng ngọc trong trẻo	령	영	이름 사전(이름): https://en.wiktionary.org/wiki/Linh	https://hvdic.thivien.net/hv/linh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=73B2
 이름	Trang	1	妝	단장하다	trang điểm	장	장	이름 사전(이름): https://en.wiktionary.org/wiki/Trang	https://hvdic.thivien.net/hv/trang	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=599D
 이름	Trang	2	莊	엄숙하다	trang nghiêm	장	장	이름 사전(성): https://en.wiktionary.org/wiki/Trang	https://hvdic.thivien.net/hv/trang	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=838A
@@ -77,8 +77,6 @@
 이름	Kiên	1	堅	굳다	bền vững	견	견	이름 사전(이름): https://en.wiktionary.org/wiki/Kiên	https://hvdic.thivien.net/hv/kiên	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5805
 이름	Khánh	1	慶	경사	chúc mừng, việc vui	경	경	이름 사전(성·이름): https://en.wiktionary.org/wiki/Khánh	https://hvdic.thivien.net/hv/khánh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6176
 이름	Lâm	1	林	수풀	rừng	림	임	이름 사전(성·이름): https://en.wiktionary.org/wiki/Lâm	https://hvdic.thivien.net/hv/lâm	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6797
-이름	Lâm	2	霖	장마	mưa dầm	림	임	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/lâm	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9716
-이름	Lâm	3	琳	옥	ngọc đẹp	림	임	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/lâm	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7433
 이름	Lộc	1	祿	복, 녹봉	phúc lộc	록	녹	인물 표기: 阮福永禄(Nguyễn Phúc Vĩnh Lộc) https://zh.wikipedia.org/wiki/阮福永禄 , 阮成禄(Thành Lộc) https://zh.wikipedia.org/wiki/阮成禄 (禄은 祿의 간단한 꼴)	https://hvdic.thivien.net/hv/lộc	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=797F
 이름	Lộc	2	鹿	사슴	con hươu	록	녹	이름 사전(성·이름): https://en.wiktionary.org/wiki/Lộc	https://hvdic.thivien.net/hv/lộc	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9E7F
 이름	Đạt	1	達	이르다, 통달하다	đạt tới, thông suốt	달	달	이름 사전(이름): https://en.wiktionary.org/wiki/Đạt	https://hvdic.thivien.net/hv/đạt	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9054
@@ -140,7 +138,7 @@
 이름	Hồng	3	鴻	큰 기러기	ngỗng trời	홍	홍	이름 사전(이름): https://en.wiktionary.org/wiki/Hồng	https://hvdic.thivien.net/hv/hồng	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9D3B
 이름	Loan	1	鸞	난새	chim loan	란	난	이름 사전(이름): https://en.wiktionary.org/wiki/Loan	https://hvdic.thivien.net/hv/loan	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9E1E
 이름	Ly	1	璃	유리	ngọc lưu ly	리	이	인물 표기: 陳氏錦璃(Trần Thị Cẩm Ly) https://zh.wikipedia.org/wiki/錦璃	https://hvdic.thivien.net/hv/ly	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7483
-이름	Kim	1	金	금	vàng	금	김(뒤에 다른 말이 이어질 때)	이름 사전(성·이름): https://en.wiktionary.org/wiki/Kim	https://hvdic.thivien.net/hv/kim	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=91D1
+이름	Kim	1	金	금	vàng	금	김(말이 셋 이상이고 맨 앞일 때), 말이 둘이면 금	이름 사전(성·이름): https://en.wiktionary.org/wiki/Kim	https://hvdic.thivien.net/hv/kim	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=91D1
 이름	Quốc	1	國	나라	đất nước	국	국	이름 사전(이름): https://en.wiktionary.org/wiki/Quốc	https://hvdic.thivien.net/hv/quốc	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=570B
 이름	Gia	1	嘉	아름다움, 경사	tốt đẹp	가	가	이름 사전(이름): https://en.wiktionary.org/wiki/Gia	https://hvdic.thivien.net/hv/gia	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5609
 이름	Thư	1	舒	펼침, 느긋함	thư thái	서	서	이름 사전(이름): https://en.wiktionary.org/wiki/Thư	https://hvdic.thivien.net/hv/thư	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=8212

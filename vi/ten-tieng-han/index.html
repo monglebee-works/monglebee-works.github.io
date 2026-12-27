@@ -213,7 +213,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
           <tbody>
             <tr><td>Anh</td><td lang="ko">아인</td><td lang="ko">영 英</td><td>tinh hoa, tài giỏi</td></tr>
             <tr><td>Minh</td><td lang="ko">민</td><td lang="ko">명 明</td><td>sáng</td></tr>
-            <tr><td>Linh</td><td lang="ko">린</td><td lang="ko">령/영 靈</td><td>linh thiêng, linh hồn</td></tr>
+            <tr><td>Linh</td><td lang="ko">린</td><td lang="ko">령/영 靈</td><td>linh thiêng</td></tr>
             <tr><td>Trang</td><td lang="ko">짱</td><td lang="ko">장 妝</td><td>trang điểm</td></tr>
             <tr><td>Hương</td><td lang="ko">흐엉</td><td lang="ko">향 香</td><td>hương thơm</td></tr>
             <tr><td>Thảo</td><td lang="ko">타오</td><td lang="ko">초 草</td><td>cỏ</td></tr>
@@ -409,7 +409,7 @@ const Han = (() => {
     Đào: '桃 도 cây đào/*陶 도 đồ gốm', Đinh: '丁 정 can thứ tư, trai tráng',
     Đoàn: '*段 단 đoạn, họ Đoàn/團 단 tròn, tụ họp', Mai: '梅 매 cây mai, hoa mai',
     Trương: '張 장 mở ra, giương lên', Anh: '英 영 tinh hoa, tài giỏi/瑛 영 ánh sáng của ngọc',
-    Minh: '明 명 sáng/銘 명 khắc ghi', Linh: '靈 령 linh thiêng, linh hồn/玲 령 tiếng ngọc trong trẻo',
+    Minh: '明 명 sáng/銘 명 khắc ghi', Linh: '靈 령 linh thiêng/玲 령 tiếng ngọc trong trẻo',
     Trang: '妝 장 trang điểm/莊 장 trang nghiêm', Hương: '香 향 hương thơm/鄕 향 quê hương',
     Thảo: '草 초 cỏ', Phương: '芳 방 thơm/方 방 phương hướng, vuông',
     Huy: '輝 휘 ánh sáng rực rỡ/徽 휘 tốt đẹp, huy hiệu/暉 휘 ánh mặt trời', Dũng: '勇 용 dũng cảm',
@@ -424,7 +424,7 @@ const Han = (() => {
     Oanh: '鶯 앵 chim oanh', Vy: '薇 미 cây vi',
     Nhi: '兒 아 trẻ nhỏ', My: '眉 미 lông mày', Khang: '康 강 khỏe mạnh, yên vui',
     Khoa: '科 과 khoa học, khoa thi', Kiên: '堅 견 bền vững',
-    Khánh: '慶 경 chúc mừng, việc vui', Lâm: '林 림 rừng/霖 림 mưa dầm/琳 림 ngọc đẹp',
+    Khánh: '慶 경 chúc mừng, việc vui', Lâm: '林 림 rừng',
     Lộc: '祿 록 phúc lộc/鹿 록 con hươu', Đạt: '達 달 đạt tới, thông suốt',
     Tiến: '進 진 tiến lên', Toàn: '全 전 trọn vẹn',
     Tùng: '松 송 cây tùng', Trung: '忠 충 trung thành/中 중 ở giữa',
@@ -456,16 +456,15 @@ const Han = (() => {
     Kiều: '嬌 교 yêu kiều/翹 교 nổi bật/喬 교 cao', Lệ: '麗 려 đẹp', Nguyệt: '月 월 mặt trăng',
     Thị: '氏 씨 họ (chữ đệm tên nữ)', Văn: '文 문 văn chương'
   };
-  const HEAD = { 려: '여', 리: '이', 령: '영', 룡: '용', 륭: '융', 란: '난', 림: '임', 록: '녹' };   // 두음 법칙: 성과 이름의 첫 글자
+  const HEAD = { 려: '여', 리: '이', 령: '영', 룡: '용', 륭: '융', 란: '난', 림: '임', 록: '녹' };   // 두음 법칙: 맨 앞 글자와 두 글자 이름의 첫 글자. 성 뒤의 외자 이름은 본음(한글 맞춤법 제11항 붙임 2: 신립, 하륜)
   // 낱말 목록 → 고를 수 있는 한자. picks[i] = i 번째 낱말에서 고른 한자. 모르는 이름이 하나라도 있으면 missing 에 적고 한글은 내지 않는다.
   function sino(words, picks = []) {
     const keys = words.map(w => { const k = w.src.toLowerCase().replace('uỷ', 'ủy').replace('uý', 'úy'); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i])).map(w => w.src);
     if (missing.length || !words.length) return { missing, items: [], han: '', hanja: '' };
     const items = keys.map((k, i) => {
       let all = HANJA[k].split('/').map(x => { const [h, ko, ...vi] = x.split(' '); return { h: h.replace('*', ''), ko, vi: vi.join(' '), family: h[0] === '*' }; });
-      const alone = k === 'Ly' && i === 1 && words.length === 2;   // 성 뒤의 외자 이름은 본음으로 적을 수 있음(한글 맞춤법 제11항 붙임 2: 신립, 하륜). 지금은 Ly 만: 원리
-      if (!alone && i < (words.length > 1 && SURNAMES.has(keys[0]) ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
-      if (k === 'Kim' && i === 0 && words.length > 1) all[0].ko = '김';   // 성 金은 김, 이름 金은 금
+      if (i < (words.length > 2 && SURNAMES.has(keys[0]) ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
+      if (k === 'Kim' && i === 0 && words.length > 2) all[0].ko = '김';   // 말이 셋 이상이면 성으로 보아 김, 둘(Kim Anh)이면 이름으로 보아 금
       if (i === 0 && words.length > 1) { const first = all.find(x => x.family) || all[0]; all = SURNAMES.has(k) ? [first] : [first, ...all.filter(x => x !== first)]; }
       const on = all.find(x => x.h === picks[i]) || all[0]; return { src: words[i].src, all, on, han: on.ko };
     });
