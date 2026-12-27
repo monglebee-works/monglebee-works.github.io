@@ -9,14 +9,15 @@
   const kakao = /KAKAOTALK/i.test(ua);
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const android = /Android/.test(ua);
-  const inApp = kakao || /; wv\)|FBAN|FBAV|Instagram|NAVER\(inapp|DaumApps/i.test(ua);   // 안 브라우저(웹뷰)는 내려받기·공유창이 믿을 수 없다
+  const inApp = kakao || /; wv\)|FBAN|FBAV|Instagram|NAVER\(inapp|DaumApps|Zalo/i.test(ua);   // 안 브라우저(웹뷰)는 내려받기·공유창이 믿을 수 없다
   const T = {
     ko: { tip: '그림을 길게 눌러 「이미지 저장」(사진에 저장)을 고르세요. 저장한 뒤 카톡에서 사진으로 올리면 돼요.', ext: '다른 브라우저로 열기', close: '닫기' },
-    en: { tip: 'Press and hold the picture, then choose “Save image” (to Photos). After that, post it as a photo.', ext: 'Open in another browser', close: 'Close' }
+    en: { tip: 'Press and hold the picture, then choose “Save image” (to Photos). After that, post it as a photo.', ext: 'Open in another browser', close: 'Close' },
+    vi: { tip: 'Nhấn giữ ảnh rồi chọn “Lưu vào Ảnh” hoặc “Tải hình ảnh xuống”.', ext: 'Mở bằng trình duyệt khác', close: 'Đóng' }
   };
 
   function show(blob, name) {
-    const L = document.documentElement.lang === 'en' ? 'en' : 'ko', t = T[L];
+    const t = T[document.documentElement.lang] || T.ko;
     const old = document.getElementById('mgImgView'); if (old) old.remove();
     const box = document.createElement('div');
     box.id = 'mgImgView'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');

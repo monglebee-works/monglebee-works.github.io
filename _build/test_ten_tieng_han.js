@@ -1,0 +1,29 @@
+/* 「내 이름을 한글로」(/vi/ten-tieng-han/) 시험: node _build/test_ten_tieng_han.js */
+const assert = require("assert"), fs = require("fs"), path = require("path"), crypto = require("crypto");
+const page = fs.readFileSync(path.join(__dirname, "../vi/ten-tieng-han/index.html"), "utf8");
+const Han = new Function(/<script id="core">([\s\S]*?)<\/script>/.exec(page)[1] + ";return Han")();
+const han = n => Han.read(n).words.map(w => w.han).join(" ");
+
+// 이름표 81개(성 21, 이름 60). 근거는 국립국어원 용례와 표기법 표 16
+const NAMES = `Nguyễn 응우옌, Trần 쩐, Lê 레, Phạm 팜, Hoàng 호앙, Huỳnh 후인, Phan 판, Vũ 부, Võ 보, Đặng 당, Bùi 부이, Đỗ 도, Hồ 호, Ngô 응오, Dương 즈엉, Lý 리, Đào 다오, Đinh 딘, Đoàn 도안, Mai 마이, Anh 아인, Minh 민, Linh 린, Trang 짱, Hương 흐엉, Thảo 타오, Phương 프엉, Huy 후이, Dũng 중, Tuấn 뚜언, Nam 남, Hùng 훙, Hải 하이, Quang 꽝, Đức 득, Long 롱, Sơn 선, Bình 빈, Tâm 떰, Hà 하, Lan 란, Nga 응아, Ngọc 응옥, Yến 옌, Nhung 늉, Oanh 오아인, Vy 비, Nhi 니, My 미, Khang 캉, Khoa 코아, Kiên 끼엔, Khánh 카인, Lâm 럼, Lộc 록, Đạt 닷, Tiến 띠엔, Toàn 또안, Tùng 뚱, Trung 쭝, Trí 찌, Trọng 쫑, Tài 따이, Thắng 탕, Thành 타인, Thịnh 틴, Vinh 빈, Việt 비엣, Hiếu 히에우, Bảo 바오, Châu 쩌우, Chi 찌, Giang 장, Hạnh 하인, Hoa 호아, Hiền 히엔, Phúc 푹, Xuân 쑤언, Cường 끄엉, Quân 꾸언, Trương 쯔엉`;
+// 표 16과 제3장 제18절에 실린 보기
+const RULE = "Bảo 바오, bo 보, cao 까오, khác 칵, kiệt 끼엣, lắk 락, quan 꽌, cha 짜, bách 박, dục 죽, gia 자, giây 저이, đan 단, gai 가이, gò 고, ghe 개, ghi 기, hai 하이, Khai 카이, khi 키, lâu 러우, măm 맘, tôm 똠, non 논, bún 분, ngô 응오, ang 앙, đông 동, nghi 응이, nghê 응에, nhất 녓, nhơn 년, pụt 뿟, chạp 짭, phở 퍼, rang 랑, rồi 로이, sang 상, so 소, tám 땀, tết 뗏, hát 핫, thu 투, tre 째, vai 바이, xanh 싸인, xeo 쌔오, an 안, ăn 안, mắc 막, ân 언, cân 껀, em 앰, chèo 째오, êm 엠, chê 쩨, Huế 후에, in 인, dai 자이, quy 꾸이, ong 옹, ôm 옴, ơn 언, mời 머이, um 움, cung 꿍, ưn 은, tư 뜨, kia 끼어, ria 리어, chiêng 찌엥, diêm 지엠, lúa 루어, mua 무어, buôn 부온, quốc 꾸옥, cưa 끄어, mưa 므어, sưa 스어, rượu 르어우, Nha 냐, Quyên 꾸옌, Nhuận 뉴언, gì 지";
+let n = 0;
+for (const pair of (NAMES + ", " + RULE).normalize("NFC").split(", ")) { const [v, k] = pair.split(" "); assert.strictEqual(han("Lê " + v), "레 " + k, v); n++; }   // 앞에 「Lê」: 부호 있는 이름으로 읽게(부호 없는 이름의 미루어 읽기는 아래에서 따로 본다)
+assert.strictEqual(NAMES.split(", ").length, 81);
+
+assert.strictEqual(han("Đỗ Quỳnh Như"), "도 꾸인 느");
+assert.strictEqual(han("Nguyễn Minh Anh".normalize("NFD")), "응우옌 민 아인", "쪼개진 글자");
+assert.strictEqual(han("  NGUYỄN   minh\tAnh "), "응우옌 민 아인", "대소문자와 빈칸");
+assert.strictEqual(han("Nguyen"), "응우옌"); assert.strictEqual(han("tran thi mai"), "쩐 티 마이"); assert.strictEqual(han("Truong Phuong Tuan"), "쯔엉 프엉 뚜언");
+assert.ok(Han.read("Nguyen").guess && !Han.read("Nguyễn Lam").guess);
+for (const bad of ["John", "Kevin", "Wang", "123", "민수", "Ng", "<b>", "Buon", "Nguyễnn"]) { const r = Han.read(bad); assert.ok(!r.ok && r.words[0].han === null, "읽으면 안 됨: " + bad); }
+assert.ok(!Han.read("").ok);
+
+// 획: 자모 40개의 획 수, 그리고 앱(한칸 1.1)의 견본과 맞대어 확인한 뒤 굳힌 값
+const COUNT = "ㄱ1ㄲ2ㄴ1ㄷ2ㄸ4ㄹ3ㅁ3ㅂ4ㅃ8ㅅ2ㅆ4ㅇ1ㅈ2ㅉ4ㅊ3ㅋ2ㅌ3ㅍ4ㅎ3ㅏ2ㅐ3ㅑ3ㅒ4ㅓ2ㅔ3ㅕ3ㅖ4ㅗ2ㅘ4ㅙ5ㅚ3ㅛ3ㅜ2ㅝ4ㅞ5ㅟ3ㅠ3ㅡ1ㅢ2ㅣ1";
+for (const [, j, c] of COUNT.matchAll(/(\D)(\d)/g)) assert.strictEqual(Han.glyph(j).length, +c, j);
+const h = crypto.createHash("sha1");
+for (const c of Han.CHO) for (const v of Han.JUNG) for (const z of [0, 1, 4, 16, 17, 19, 21]) { const ch = String.fromCharCode(0xAC00 + (Han.CHO.indexOf(c) * 21 + Han.JUNG.indexOf(v)) * 28 + z); h.update(Han.glyph(ch).map(s => [s.pts[0], s.pts.at(-1)].flat().map(x => x.toFixed(1)).join()).join("/")); }
+assert.strictEqual(h.digest("hex"), "068e44ef273478c3562e54642f72e6a066ae8dcc", "획 모양이 앱 견본과 달라짐");
+console.log("이름 81개, 규칙 보기 " + (n - 81) + "개, 획 시험 통과");
