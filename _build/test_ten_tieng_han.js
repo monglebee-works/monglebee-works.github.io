@@ -20,6 +20,17 @@ assert.ok(Han.read("Nguyen").guess && !Han.read("Nguyễn Lam").guess);
 for (const bad of ["John", "Kevin", "Wang", "123", "민수", "Ng", "<b>", "Buon", "Nguyễnn"]) { const r = Han.read(bad); assert.ok(!r.ok && r.words[0].han === null, "읽으면 안 됨: " + bad); }
 assert.ok(!Han.read("").ok);
 
+// 한자음 이름: 근거 표(_build/ten_tieng_han_hanja.tsv)와 쪽의 자료가 같은지, 두음 법칙과 성 자리의 한자
+const sino = (n, p) => { const r = Han.sino(Han.read(n).words, p); return r.han + r.hanja; };
+const rows = fs.readFileSync(path.join(__dirname, "ten_tieng_han_hanja.tsv"), "utf8").trim().split("\n").slice(1).map(l => l.split("\t"));
+const flat = Object.entries(Han.HANJA).flatMap(([n, v]) => v.split("/").map(x => { const [h, k, ...vi] = x.split(" "); return [n, h.replace("*", ""), k, vi.join(" ")].join(); }));
+assert.deepStrictEqual(flat, rows.map(r => [r[1], r[3], r[6], r[5]].join()));
+for (const pair of NAMES.normalize("NFC").split(", ")) assert.ok(Han.HANJA[pair.split(" ")[0]], "한자음 없음: " + pair);
+for (const [n, k] of [["Nguyễn Minh Anh", "원명영阮明英"], ["Trần Thị Mai", "진씨매陳氏梅"], ["Lê Linh", "여영黎靈"], ["Lý Thị Lan", "이씨란李氏蘭"], ["Linh", "영靈"], ["Đào Đào", "도도陶桃"], ["Châu Minh Châu", "주명주周明珠"], ["Đỗ Quỳnh Như", ""], ["NGUYỄN VĂN LONG", "원문룡阮文龍"]]) assert.strictEqual(sino(n), k, n);
+assert.strictEqual(sino("Nguyễn Trung", [undefined, "中"]), "원중阮中"); assert.strictEqual(sino("Nguyễn Trung"), "원충阮忠");
+
+assert.strictEqual(sino("constructor"), "");   // 자바스크립트에 원래 있는 낱말을 쳐도 멈추지 않는다
+
 // 획: 자모 40개의 획 수, 그리고 앱(한칸 1.1)의 견본과 맞대어 확인한 뒤 굳힌 값
 const COUNT = "ㄱ1ㄲ2ㄴ1ㄷ2ㄸ4ㄹ3ㅁ3ㅂ4ㅃ8ㅅ2ㅆ4ㅇ1ㅈ2ㅉ4ㅊ3ㅋ2ㅌ3ㅍ4ㅎ3ㅏ2ㅐ3ㅑ3ㅒ4ㅓ2ㅔ3ㅕ3ㅖ4ㅗ2ㅘ4ㅙ5ㅚ3ㅛ3ㅜ2ㅝ4ㅞ5ㅟ3ㅠ3ㅡ1ㅢ2ㅣ1";
 for (const [, j, c] of COUNT.matchAll(/(\D)(\d)/g)) assert.strictEqual(Han.glyph(j).length, +c, j);

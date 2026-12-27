@@ -17,7 +17,7 @@ if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()
 else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dịch tên sang tiếng Hàn và tập viết từng nét | Hankan</title>
-<meta name="description" content="Gõ tên tiếng Việt để biết tên tiếng Hàn của bạn viết thế nào, xem thứ tự từng nét, tập viết ngay trên màn hình và in phiếu luyện viết khổ A4.">
+<meta name="description" content="Gõ tên tiếng Việt để xem tên tiếng Hàn theo âm đọc và theo âm Hán Hàn, xem thứ tự từng nét, tập viết và in phiếu luyện viết khổ A4.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://monglebee.com/vi/ten-tieng-han/">
 <meta property="og:title" content="Tên tiếng Hàn của bạn viết thế nào?">
@@ -54,13 +54,26 @@ button:disabled { opacity: .4; cursor: default; }
 :focus-visible { outline: 4px solid var(--fix); outline-offset: 3px; }
 .act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .small { font-size: 1rem; }
+#way { margin-top: 20px; padding: 0; border: 0; max-width: 720px; }
+#way legend { padding: 0; font-weight: 700; }
+#way label { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--faint); font-weight: 500; cursor: pointer; }
+#way label:has(:disabled) { cursor: default; }
+#way input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--fix); }
+#way label > span { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap: 0 12px; flex: 1; }
+#hanja { max-width: 720px; }
+#hanja label { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 10px; }
+@media (max-width: 359px) { #hanja label { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+select { width: 100%; min-height: 48px; padding: 8px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); font: 600 1rem/1.3 var(--font); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--faint); text-align: left; vertical-align: baseline; }
+th { font-weight: 700; } td[lang] { font-weight: 750; white-space: nowrap; } td:first-child { white-space: nowrap; }
 .warn { color: #B53A10; font-weight: 700; }
 .warn:empty, #guess:empty, #read:empty { display: none; }
 svg { display: block; width: 100%; height: auto; }
 
 /* 한글 이름: 이 쪽에서 가장 큰 것. 글자를 누르면 아래에서 그 글자를 쓴다 */
 #name { --t: clamp(84px, 11.6vw, 140px); display: flex; flex-wrap: wrap; gap: 8px calc(var(--t) * .28); min-height: calc(var(--t) + 12px); margin: 20px 0 0 calc(var(--t) * -.1); }
-#name span { display: flex; }
+#name span { display: flex; flex-wrap: wrap; }
 #name button { width: var(--t); height: calc(var(--t) + 12px); padding: 0 0 12px; border: 0; border-bottom: 6px solid transparent; border-radius: 0; background: none; }
 #name button[aria-pressed=true] { border-bottom-color: var(--fix); }
 #name i { display: block; width: var(--t); height: var(--t); border: 3px dashed var(--faint); border-radius: 6px; }
@@ -73,9 +86,6 @@ svg { display: block; width: 100%; height: auto; }
 #card { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--faint); }
 #bad { margin: 8px 0 0; padding-left: 1.2em; }
 
-.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 0 28px; }
-.list div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--faint); }
-.list dd { margin: 0; font-weight: 750; }
 footer { margin-top: 48px; padding-top: 16px; border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; gap: 4px 24px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 #sheets { display: none; }
@@ -90,7 +100,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   #sheets svg + svg { break-before: page; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dịch tên sang tiếng Hàn và tập viết từng nét", "description": "Gõ tên tiếng Việt để biết tên tiếng Hàn của bạn viết thế nào, xem thứ tự từng nét, tập viết ngay trên màn hình và in phiếu luyện viết khổ A4.", "url": "https://monglebee.com/vi/ten-tieng-han/", "image": "https://monglebee.com/vi/ten-tieng-han/og.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "vi", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "Monglebee", "url": "https://monglebee.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dịch tên sang tiếng Hàn và tập viết từng nét", "description": "Gõ tên tiếng Việt để xem tên tiếng Hàn theo âm đọc và theo âm Hán Hàn, xem thứ tự từng nét, tập viết và in phiếu luyện viết khổ A4.", "url": "https://monglebee.com/vi/ten-tieng-han/", "image": "https://monglebee.com/vi/ten-tieng-han/og.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "vi", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "Monglebee", "url": "https://monglebee.com/"}}</script>
 <link rel="canonical" href="https://monglebee.com/vi/ten-tieng-han/">
 </head>
 <body>
@@ -101,7 +111,12 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <label for="who">Tên tiếng Việt của bạn</label>
     <input id="who" type="text" value="Nguyễn Minh Anh" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="keep">
     <div id="name" role="group" aria-label="Tên tiếng Hàn, bấm vào từng chữ để xem cách viết"></div>
-    <p id="read" aria-live="polite">Nguyễn <b lang="ko">응우옌</b>, Minh <b lang="ko">민</b>, Anh <b lang="ko">아인</b></p>
+    <fieldset id="way">
+      <legend>Chọn cách viết để luyện</legend>
+      <label><input type="radio" name="way" value="sound" checked><span><b>Theo âm đọc</b> <output id="read" for="who">Nguyễn <b lang="ko">응우옌</b>, Minh <b lang="ko">민</b>, Anh <b lang="ko">아인</b></output></span></label>
+      <label><input type="radio" name="way" value="sino"><span><b>Âm Hán Hàn</b> <output id="sino" for="who"><b lang="ko">원명영</b> <span lang="ko">(阮明英)</span></output></span></label>
+    </fieldset>
+    <div id="hanja" hidden></div>
     <p id="warn" class="warn" role="status"></p>
     <p id="guess" class="small"></p>
     <p id="keep" class="small">Tên bạn gõ chỉ nằm trên máy này, không được gửi đi hay lưu lại.</p>
@@ -160,94 +175,107 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
   <section>
     <h2>Họ và tên thường gặp viết bằng tiếng Hàn</h2>
-    <p>Trang này viết tên theo âm đọc, dựa trên <a href="https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003&amp;regltn_no=484">quy tắc phiên âm tiếng Việt của Viện Quốc ngữ Quốc gia Hàn Quốc</a>. Đây không phải là tên Hán Hàn.</p>
-    <h3>21 họ</h3>
-    <dl class="list">
-      <div><dt>Nguyễn</dt><dd lang="ko">응우옌</dd></div>
-      <div><dt>Trần</dt><dd lang="ko">쩐</dd></div>
-      <div><dt>Lê</dt><dd lang="ko">레</dd></div>
-      <div><dt>Phạm</dt><dd lang="ko">팜</dd></div>
-      <div><dt>Hoàng</dt><dd lang="ko">호앙</dd></div>
-      <div><dt>Huỳnh</dt><dd lang="ko">후인</dd></div>
-      <div><dt>Phan</dt><dd lang="ko">판</dd></div>
-      <div><dt>Vũ</dt><dd lang="ko">부</dd></div>
-      <div><dt>Võ</dt><dd lang="ko">보</dd></div>
-      <div><dt>Đặng</dt><dd lang="ko">당</dd></div>
-      <div><dt>Bùi</dt><dd lang="ko">부이</dd></div>
-      <div><dt>Đỗ</dt><dd lang="ko">도</dd></div>
-      <div><dt>Hồ</dt><dd lang="ko">호</dd></div>
-      <div><dt>Ngô</dt><dd lang="ko">응오</dd></div>
-      <div><dt>Dương</dt><dd lang="ko">즈엉</dd></div>
-      <div><dt>Lý</dt><dd lang="ko">리</dd></div>
-      <div><dt>Đào</dt><dd lang="ko">다오</dd></div>
-      <div><dt>Đinh</dt><dd lang="ko">딘</dd></div>
-      <div><dt>Đoàn</dt><dd lang="ko">도안</dd></div>
-      <div><dt>Mai</dt><dd lang="ko">마이</dd></div>
-      <div><dt>Trương</dt><dd lang="ko">쯔엉</dd></div>
-    </dl>
-    <h3>60 tên</h3>
-    <dl class="list">
-      <div><dt>Anh</dt><dd lang="ko">아인</dd></div>
-      <div><dt>Minh</dt><dd lang="ko">민</dd></div>
-      <div><dt>Linh</dt><dd lang="ko">린</dd></div>
-      <div><dt>Trang</dt><dd lang="ko">짱</dd></div>
-      <div><dt>Hương</dt><dd lang="ko">흐엉</dd></div>
-      <div><dt>Thảo</dt><dd lang="ko">타오</dd></div>
-      <div><dt>Phương</dt><dd lang="ko">프엉</dd></div>
-      <div><dt>Huy</dt><dd lang="ko">후이</dd></div>
-      <div><dt>Dũng</dt><dd lang="ko">중</dd></div>
-      <div><dt>Tuấn</dt><dd lang="ko">뚜언</dd></div>
-      <div><dt>Nam</dt><dd lang="ko">남</dd></div>
-      <div><dt>Hùng</dt><dd lang="ko">훙</dd></div>
-      <div><dt>Hải</dt><dd lang="ko">하이</dd></div>
-      <div><dt>Quang</dt><dd lang="ko">꽝</dd></div>
-      <div><dt>Đức</dt><dd lang="ko">득</dd></div>
-      <div><dt>Long</dt><dd lang="ko">롱</dd></div>
-      <div><dt>Sơn</dt><dd lang="ko">선</dd></div>
-      <div><dt>Bình</dt><dd lang="ko">빈</dd></div>
-      <div><dt>Tâm</dt><dd lang="ko">떰</dd></div>
-      <div><dt>Hà</dt><dd lang="ko">하</dd></div>
-      <div><dt>Lan</dt><dd lang="ko">란</dd></div>
-      <div><dt>Nga</dt><dd lang="ko">응아</dd></div>
-      <div><dt>Ngọc</dt><dd lang="ko">응옥</dd></div>
-      <div><dt>Yến</dt><dd lang="ko">옌</dd></div>
-      <div><dt>Nhung</dt><dd lang="ko">늉</dd></div>
-      <div><dt>Oanh</dt><dd lang="ko">오아인</dd></div>
-      <div><dt>Vy</dt><dd lang="ko">비</dd></div>
-      <div><dt>Nhi</dt><dd lang="ko">니</dd></div>
-      <div><dt>My</dt><dd lang="ko">미</dd></div>
-      <div><dt>Khang</dt><dd lang="ko">캉</dd></div>
-      <div><dt>Khoa</dt><dd lang="ko">코아</dd></div>
-      <div><dt>Kiên</dt><dd lang="ko">끼엔</dd></div>
-      <div><dt>Khánh</dt><dd lang="ko">카인</dd></div>
-      <div><dt>Lâm</dt><dd lang="ko">럼</dd></div>
-      <div><dt>Lộc</dt><dd lang="ko">록</dd></div>
-      <div><dt>Đạt</dt><dd lang="ko">닷</dd></div>
-      <div><dt>Tiến</dt><dd lang="ko">띠엔</dd></div>
-      <div><dt>Toàn</dt><dd lang="ko">또안</dd></div>
-      <div><dt>Tùng</dt><dd lang="ko">뚱</dd></div>
-      <div><dt>Trung</dt><dd lang="ko">쭝</dd></div>
-      <div><dt>Trí</dt><dd lang="ko">찌</dd></div>
-      <div><dt>Trọng</dt><dd lang="ko">쫑</dd></div>
-      <div><dt>Tài</dt><dd lang="ko">따이</dd></div>
-      <div><dt>Thắng</dt><dd lang="ko">탕</dd></div>
-      <div><dt>Thành</dt><dd lang="ko">타인</dd></div>
-      <div><dt>Thịnh</dt><dd lang="ko">틴</dd></div>
-      <div><dt>Vinh</dt><dd lang="ko">빈</dd></div>
-      <div><dt>Việt</dt><dd lang="ko">비엣</dd></div>
-      <div><dt>Hiếu</dt><dd lang="ko">히에우</dd></div>
-      <div><dt>Bảo</dt><dd lang="ko">바오</dd></div>
-      <div><dt>Châu</dt><dd lang="ko">쩌우</dd></div>
-      <div><dt>Chi</dt><dd lang="ko">찌</dd></div>
-      <div><dt>Giang</dt><dd lang="ko">장</dd></div>
-      <div><dt>Hạnh</dt><dd lang="ko">하인</dd></div>
-      <div><dt>Hoa</dt><dd lang="ko">호아</dd></div>
-      <div><dt>Hiền</dt><dd lang="ko">히엔</dd></div>
-      <div><dt>Phúc</dt><dd lang="ko">푹</dd></div>
-      <div><dt>Xuân</dt><dd lang="ko">쑤언</dd></div>
-      <div><dt>Cường</dt><dd lang="ko">끄엉</dd></div>
-      <div><dt>Quân</dt><dd lang="ko">꾸언</dd></div>
-    </dl>
+    <p>Trang này viết tên theo âm đọc, dựa trên <a href="https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003&amp;regltn_no=484">quy tắc phiên âm tiếng Việt của Viện Quốc ngữ Quốc gia Hàn Quốc</a>.</p>
+    <p>Âm Hán Hàn đọc theo chữ Hán của tên. Một tên có thể viết bằng nhiều chữ Hán, bảng này ghi chữ thường gặp. Nếu gia đình bạn biết chữ gốc, hãy chọn đúng chữ đó ở phần trên. Âm ghi hai cách như <span lang="ko">령/영</span>: đứng đầu tên thì viết <span lang="ko">영</span>, đứng sau chữ khác thì viết <span lang="ko">령</span>.</p>
+    <div class="two">
+      <div>
+        <h3>21 họ</h3>
+        <table>
+          <thead><tr><th scope="col">Tên</th><th scope="col">Âm đọc</th><th scope="col">Hán Hàn</th><th scope="col">Nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td>Nguyễn</td><td lang="ko">응우옌</td><td lang="ko">원 阮</td><td>họ Nguyễn</td></tr>
+            <tr><td>Trần</td><td lang="ko">쩐</td><td lang="ko">진 陳</td><td>bày ra, trình bày</td></tr>
+            <tr><td>Lê</td><td lang="ko">레</td><td lang="ko">여 黎</td><td>đông đảo</td></tr>
+            <tr><td>Phạm</td><td lang="ko">팜</td><td lang="ko">범 范</td><td>họ Phạm</td></tr>
+            <tr><td>Hoàng</td><td lang="ko">호앙</td><td lang="ko">황 黃</td><td>màu vàng</td></tr>
+            <tr><td>Huỳnh</td><td lang="ko">후인</td><td lang="ko">황 黃</td><td>màu vàng</td></tr>
+            <tr><td>Phan</td><td lang="ko">판</td><td lang="ko">반 潘</td><td>họ Phan</td></tr>
+            <tr><td>Vũ</td><td lang="ko">부</td><td lang="ko">무 武</td><td>võ, mạnh mẽ</td></tr>
+            <tr><td>Võ</td><td lang="ko">보</td><td lang="ko">무 武</td><td>võ, mạnh mẽ</td></tr>
+            <tr><td>Đặng</td><td lang="ko">당</td><td lang="ko">등 鄧</td><td>họ Đặng</td></tr>
+            <tr><td>Bùi</td><td lang="ko">부이</td><td lang="ko">배 裴</td><td>họ Bùi</td></tr>
+            <tr><td>Đỗ</td><td lang="ko">도</td><td lang="ko">두 杜</td><td>cây đỗ</td></tr>
+            <tr><td>Hồ</td><td lang="ko">호</td><td lang="ko">호 胡</td><td>họ Hồ</td></tr>
+            <tr><td>Ngô</td><td lang="ko">응오</td><td lang="ko">오 吳</td><td>nước Ngô</td></tr>
+            <tr><td>Dương</td><td lang="ko">즈엉</td><td lang="ko">양 楊</td><td>cây dương</td></tr>
+            <tr><td>Lý</td><td lang="ko">리</td><td lang="ko">이 李</td><td>cây mận</td></tr>
+            <tr><td>Đào</td><td lang="ko">다오</td><td lang="ko">도 陶</td><td>đồ gốm</td></tr>
+            <tr><td>Đinh</td><td lang="ko">딘</td><td lang="ko">정 丁</td><td>can thứ tư, trai tráng</td></tr>
+            <tr><td>Đoàn</td><td lang="ko">도안</td><td lang="ko">단 段</td><td>đoạn, họ Đoàn</td></tr>
+            <tr><td>Mai</td><td lang="ko">마이</td><td lang="ko">매 梅</td><td>cây mai, hoa mai</td></tr>
+            <tr><td>Trương</td><td lang="ko">쯔엉</td><td lang="ko">장 張</td><td>mở ra, giương lên</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>60 tên</h3>
+        <table>
+          <thead><tr><th scope="col">Tên</th><th scope="col">Âm đọc</th><th scope="col">Hán Hàn</th><th scope="col">Nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td>Anh</td><td lang="ko">아인</td><td lang="ko">영 英</td><td>tinh hoa, tài giỏi</td></tr>
+            <tr><td>Minh</td><td lang="ko">민</td><td lang="ko">명 明</td><td>sáng</td></tr>
+            <tr><td>Linh</td><td lang="ko">린</td><td lang="ko">령/영 靈</td><td>linh thiêng, linh hồn</td></tr>
+            <tr><td>Trang</td><td lang="ko">짱</td><td lang="ko">장 妝</td><td>trang điểm</td></tr>
+            <tr><td>Hương</td><td lang="ko">흐엉</td><td lang="ko">향 香</td><td>hương thơm</td></tr>
+            <tr><td>Thảo</td><td lang="ko">타오</td><td lang="ko">초 草</td><td>cỏ</td></tr>
+            <tr><td>Phương</td><td lang="ko">프엉</td><td lang="ko">방 芳</td><td>thơm</td></tr>
+            <tr><td>Huy</td><td lang="ko">후이</td><td lang="ko">휘 輝</td><td>ánh sáng rực rỡ</td></tr>
+            <tr><td>Dũng</td><td lang="ko">중</td><td lang="ko">용 勇</td><td>dũng cảm</td></tr>
+            <tr><td>Tuấn</td><td lang="ko">뚜언</td><td lang="ko">준 俊</td><td>tài giỏi hơn người</td></tr>
+            <tr><td>Nam</td><td lang="ko">남</td><td lang="ko">남 南</td><td>phương nam</td></tr>
+            <tr><td>Hùng</td><td lang="ko">훙</td><td lang="ko">웅 雄</td><td>mạnh mẽ</td></tr>
+            <tr><td>Hải</td><td lang="ko">하이</td><td lang="ko">해 海</td><td>biển</td></tr>
+            <tr><td>Quang</td><td lang="ko">꽝</td><td lang="ko">광 光</td><td>ánh sáng</td></tr>
+            <tr><td>Đức</td><td lang="ko">득</td><td lang="ko">덕 德</td><td>đạo đức</td></tr>
+            <tr><td>Long</td><td lang="ko">롱</td><td lang="ko">룡/용 龍</td><td>con rồng</td></tr>
+            <tr><td>Sơn</td><td lang="ko">선</td><td lang="ko">산 山</td><td>núi</td></tr>
+            <tr><td>Bình</td><td lang="ko">빈</td><td lang="ko">평 平</td><td>bằng phẳng, yên ổn</td></tr>
+            <tr><td>Tâm</td><td lang="ko">떰</td><td lang="ko">심 心</td><td>trái tim, tấm lòng</td></tr>
+            <tr><td>Hà</td><td lang="ko">하</td><td lang="ko">하 河</td><td>sông</td></tr>
+            <tr><td>Lan</td><td lang="ko">란</td><td lang="ko">란/난 蘭</td><td>hoa lan</td></tr>
+            <tr><td>Nga</td><td lang="ko">응아</td><td lang="ko">아 娥</td><td>đẹp</td></tr>
+            <tr><td>Ngọc</td><td lang="ko">응옥</td><td lang="ko">옥 玉</td><td>ngọc</td></tr>
+            <tr><td>Yến</td><td lang="ko">옌</td><td lang="ko">연 燕</td><td>chim én</td></tr>
+            <tr><td>Nhung</td><td lang="ko">늉</td><td lang="ko">융 絨</td><td>vải nhung</td></tr>
+            <tr><td>Oanh</td><td lang="ko">오아인</td><td lang="ko">앵 鶯</td><td>chim oanh</td></tr>
+            <tr><td>Vy</td><td lang="ko">비</td><td lang="ko">미 薇</td><td>cây vi</td></tr>
+            <tr><td>Nhi</td><td lang="ko">니</td><td lang="ko">아 兒</td><td>trẻ nhỏ</td></tr>
+            <tr><td>My</td><td lang="ko">미</td><td lang="ko">미 眉</td><td>lông mày</td></tr>
+            <tr><td>Khang</td><td lang="ko">캉</td><td lang="ko">강 康</td><td>khỏe mạnh, yên vui</td></tr>
+            <tr><td>Khoa</td><td lang="ko">코아</td><td lang="ko">과 科</td><td>khoa học, khoa thi</td></tr>
+            <tr><td>Kiên</td><td lang="ko">끼엔</td><td lang="ko">견 堅</td><td>bền vững</td></tr>
+            <tr><td>Khánh</td><td lang="ko">카인</td><td lang="ko">경 慶</td><td>chúc mừng, việc vui</td></tr>
+            <tr><td>Lâm</td><td lang="ko">럼</td><td lang="ko">림/임 林</td><td>rừng</td></tr>
+            <tr><td>Lộc</td><td lang="ko">록</td><td lang="ko">록/녹 祿</td><td>phúc lộc</td></tr>
+            <tr><td>Đạt</td><td lang="ko">닷</td><td lang="ko">달 達</td><td>đạt tới, thông suốt</td></tr>
+            <tr><td>Tiến</td><td lang="ko">띠엔</td><td lang="ko">진 進</td><td>tiến lên</td></tr>
+            <tr><td>Toàn</td><td lang="ko">또안</td><td lang="ko">전 全</td><td>trọn vẹn</td></tr>
+            <tr><td>Tùng</td><td lang="ko">뚱</td><td lang="ko">송 松</td><td>cây tùng</td></tr>
+            <tr><td>Trung</td><td lang="ko">쭝</td><td lang="ko">충 忠</td><td>trung thành</td></tr>
+            <tr><td>Trí</td><td lang="ko">찌</td><td lang="ko">지 智</td><td>trí tuệ</td></tr>
+            <tr><td>Trọng</td><td lang="ko">쫑</td><td lang="ko">중 仲</td><td>thứ hai, ở giữa</td></tr>
+            <tr><td>Tài</td><td lang="ko">따이</td><td lang="ko">재 才</td><td>tài năng</td></tr>
+            <tr><td>Thắng</td><td lang="ko">탕</td><td lang="ko">승 勝</td><td>chiến thắng</td></tr>
+            <tr><td>Thành</td><td lang="ko">타인</td><td lang="ko">성 成</td><td>hoàn thành</td></tr>
+            <tr><td>Thịnh</td><td lang="ko">틴</td><td lang="ko">성 盛</td><td>thịnh vượng</td></tr>
+            <tr><td>Vinh</td><td lang="ko">빈</td><td lang="ko">영 榮</td><td>vinh quang</td></tr>
+            <tr><td>Việt</td><td lang="ko">비엣</td><td lang="ko">월 越</td><td>vượt qua, nước Việt</td></tr>
+            <tr><td>Hiếu</td><td lang="ko">히에우</td><td lang="ko">효 孝</td><td>hiếu thảo</td></tr>
+            <tr><td>Bảo</td><td lang="ko">바오</td><td lang="ko">보 寶</td><td>quý báu</td></tr>
+            <tr><td>Châu</td><td lang="ko">쩌우</td><td lang="ko">주 珠</td><td>hạt ngọc</td></tr>
+            <tr><td>Chi</td><td lang="ko">찌</td><td lang="ko">지 芝</td><td>cỏ linh chi</td></tr>
+            <tr><td>Giang</td><td lang="ko">장</td><td lang="ko">강 江</td><td>sông lớn</td></tr>
+            <tr><td>Hạnh</td><td lang="ko">하인</td><td lang="ko">행 幸</td><td>may mắn</td></tr>
+            <tr><td>Hoa</td><td lang="ko">호아</td><td lang="ko">화 花</td><td>bông hoa</td></tr>
+            <tr><td>Hiền</td><td lang="ko">히엔</td><td lang="ko">현 賢</td><td>hiền tài, đức độ</td></tr>
+            <tr><td>Phúc</td><td lang="ko">푹</td><td lang="ko">복 福</td><td>phúc lành</td></tr>
+            <tr><td>Xuân</td><td lang="ko">쑤언</td><td lang="ko">춘 春</td><td>mùa xuân</td></tr>
+            <tr><td>Cường</td><td lang="ko">끄엉</td><td lang="ko">강 強</td><td>mạnh</td></tr>
+            <tr><td>Quân</td><td lang="ko">꾸언</td><td lang="ko">군 君</td><td>vua, người quân tử</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <footer><a href="/hankan/vi/">Ứng dụng Hankan</a><a href="/">Monglebee</a></footer>
@@ -274,7 +302,7 @@ const Han = (() => {
   function bare(w) { return w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
 
   function fillPlain(w) {
-    if (PLAIN[w]) return untone(PLAIN[w].toLowerCase());
+    if (Object.hasOwn(PLAIN, w)) return untone(PLAIN[w].toLowerCase());
     const m = /^(qu|gi(?=[aeiouy])|[^aeiouy]*)([aeiouy]+)([^aeiouy]*)$/.exec(w); if (!m) return w;
     let v = PLAIN_VOWEL[m[2]] || m[2];
     if (m[1] !== 'qu') { if (v === 'ua' && m[3]) v = 'uâ'; if (v === 'uo' && /^(ng|c)$/.test(m[3])) v = 'ươ'; }
@@ -309,9 +337,68 @@ const Han = (() => {
   function read(name) {
     const words = name.normalize('NFC').trim().split(/[\s\u200b\u00a0-]+/).filter(Boolean), plain = words.length > 0 && words.every(w => /^[a-z]+$/i.test(w));
     const out = words.map(src => ({ src, han: word(src, plain) }));   // as: 부호를 채워 읽은 꼴
-    if (plain) out.forEach((w, i) => { const as = PLAIN[words[i].toLowerCase()] || fillPlain(words[i].toLowerCase()); if (as.toLowerCase() !== words[i].toLowerCase()) w.as = as[0].toUpperCase() + as.slice(1); });
+    if (plain) out.forEach((w, i) => { const as = Object.hasOwn(PLAIN, words[i].toLowerCase()) ? PLAIN[words[i].toLowerCase()] : fillPlain(words[i].toLowerCase()); if (as.toLowerCase() !== words[i].toLowerCase()) w.as = as[0].toUpperCase() + as.slice(1); });
     return { words: out, ok: out.length > 0 && out.every(w => w.han), guess: plain };
   }
+
+  // 한자음 이름: 「한자 한국음 뜻」. 앞에 있는 것이 흔한 것, 「*」는 성으로 쓸 때의 한자. 근거: _build/ten_tieng_han_hanja.tsv
+  const HANJA = {
+    Nguyễn: '阮 원 họ Nguyễn', Trần: '陳 진 bày ra, trình bày',
+    Lê: '黎 려 đông đảo', Phạm: '范 범 họ Phạm',
+    Hoàng: '黃 황 màu vàng/皇 황 vua/煌 황 rực rỡ', Huỳnh: '黃 황 màu vàng',
+    Phan: '潘 반 họ Phan', Vũ: '武 무 võ, mạnh mẽ/宇 우 mái nhà, vũ trụ/雨 우 mưa',
+    Võ: '武 무 võ, mạnh mẽ', Đặng: '鄧 등 họ Đặng',
+    Bùi: '裴 배 họ Bùi', Đỗ: '杜 두 cây đỗ',
+    Hồ: '*胡 호 họ Hồ/湖 호 cái hồ', Ngô: '吳 오 nước Ngô',
+    Dương: '楊 양 cây dương/陽 양 mặt trời, ánh nắng/洋 양 biển lớn', Lý: '*李 리 cây mận/理 리 lẽ phải',
+    Đào: '*陶 도 đồ gốm/桃 도 cây đào', Đinh: '丁 정 can thứ tư, trai tráng',
+    Đoàn: '*段 단 đoạn, họ Đoàn/團 단 tròn, tụ họp', Mai: '梅 매 cây mai, hoa mai',
+    Trương: '張 장 mở ra, giương lên', Anh: '英 영 tinh hoa, tài giỏi/瑛 영 ánh sáng của ngọc',
+    Minh: '明 명 sáng/銘 명 khắc ghi', Linh: '靈 령 linh thiêng, linh hồn/玲 령 tiếng ngọc trong trẻo',
+    Trang: '妝 장 trang điểm/莊 장 trang nghiêm', Hương: '香 향 hương thơm/鄕 향 quê hương',
+    Thảo: '草 초 cỏ', Phương: '芳 방 thơm/方 방 phương hướng, vuông',
+    Huy: '輝 휘 ánh sáng rực rỡ/徽 휘 tốt đẹp, huy hiệu/暉 휘 ánh mặt trời', Dũng: '勇 용 dũng cảm',
+    Tuấn: '俊 준 tài giỏi hơn người/駿 준 ngựa tốt', Nam: '南 남 phương nam/男 남 con trai',
+    Hùng: '雄 웅 mạnh mẽ', Hải: '海 해 biển',
+    Quang: '光 광 ánh sáng', Đức: '德 덕 đạo đức',
+    Long: '龍 룡 con rồng/隆 륭 thịnh vượng', Sơn: '山 산 núi',
+    Bình: '平 평 bằng phẳng, yên ổn', Tâm: '心 심 trái tim, tấm lòng',
+    Hà: '河 하 sông/荷 하 hoa sen/霞 하 ráng trời', Lan: '蘭 란 hoa lan',
+    Nga: '娥 아 đẹp', Ngọc: '玉 옥 ngọc',
+    Yến: '燕 연 chim én', Nhung: '絨 융 vải nhung',
+    Oanh: '鶯 앵 chim oanh', Vy: '薇 미 cây vi',
+    Nhi: '兒 아 trẻ nhỏ', My: '眉 미 lông mày/嵋 미 núi Nga My',
+    Khang: '康 강 khỏe mạnh, yên vui', Khoa: '科 과 khoa học, khoa thi',
+    Kiên: '堅 견 bền vững', Khánh: '慶 경 chúc mừng, việc vui',
+    Lâm: '林 림 rừng/霖 림 mưa dầm/琳 림 ngọc đẹp', Lộc: '祿 록 phúc lộc/鹿 록 con hươu',
+    Đạt: '達 달 đạt tới, thông suốt', Tiến: '進 진 tiến lên',
+    Toàn: '全 전 trọn vẹn', Tùng: '松 송 cây tùng',
+    Trung: '忠 충 trung thành/中 중 ở giữa', Trí: '智 지 trí tuệ',
+    Trọng: '仲 중 thứ hai, ở giữa/重 중 coi trọng', Tài: '才 재 tài năng/財 재 của cải',
+    Thắng: '勝 승 chiến thắng', Thành: '成 성 hoàn thành/誠 성 chân thành/城 성 thành trì',
+    Thịnh: '盛 성 thịnh vượng', Vinh: '榮 영 vinh quang',
+    Việt: '越 월 vượt qua, nước Việt', Hiếu: '孝 효 hiếu thảo',
+    Bảo: '寶 보 quý báu/保 보 gìn giữ', Châu: '珠 주 hạt ngọc/*周 주 họ Châu/州 주 châu, vùng đất',
+    Chi: '芝 지 cỏ linh chi/枝 지 cành cây', Giang: '江 강 sông lớn',
+    Hạnh: '幸 행 may mắn/杏 행 cây hạnh', Hoa: '花 화 bông hoa/華 화 tinh hoa, rực rỡ',
+    Hiền: '賢 현 hiền tài, đức độ', Phúc: '福 복 phúc lành',
+    Xuân: '春 춘 mùa xuân', Cường: '強 강 mạnh',
+    Quân: '君 군 vua, người quân tử/軍 군 quân đội', Thị: '氏 씨 họ (chữ đệm tên nữ)',
+    Văn: '文 문 văn chương'
+  };
+  const HEAD = { 려: '여', 리: '이', 령: '영', 룡: '용', 륭: '융', 란: '난', 림: '임', 록: '녹' };   // 두음 법칙: 성과 이름의 첫 글자
+  // 낱말 목록 → 고를 수 있는 한자. picks[i] = i 번째 낱말에서 고른 한자. 모르는 이름이 하나라도 있으면 missing 에 적고 한글은 내지 않는다.
+  function sino(words, picks = []) {
+    const keys = words.map(w => { const k = w.src.toLowerCase(); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i])).map(w => w.src);
+    if (missing.length || !words.length) return { missing, items: [], han: '', hanja: '' };
+    const items = keys.map((k, i) => {
+      let all = HANJA[k].split('/').map(x => { const [h, ko, ...vi] = x.split(' '); return { h: h.replace('*', ''), ko, vi: vi.join(' '), family: h[0] === '*' }; });
+      const family = i === 0 && words.length > 1; all = [...all.filter(x => x.family === family), ...all.filter(x => x.family !== family)];
+      const on = all.find(x => x.h === picks[i]) || all[0]; return { src: words[i].src, all, on, han: i < (words.length > 1 && SURNAMES.has(keys[0]) ? 2 : 1) ? HEAD[on.ko] || on.ko : on.ko };
+    });
+    return { missing, items, han: items.map(x => x.han).join(''), hanja: items.map(x => x.on.h).join('') };
+  }
+  const SURNAMES = new Set('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Đoàn Mai Trương'.split(' '));
 
   // 획: 한칸 앱의 견본 규칙(TemplateRules.json, TemplateGenerator.swift)을 옮긴 것. 획의 차례와 방향 = 적힌 차례. 「~」 굽은 점, 「o」 동그라미(위에서 시계 반대쪽).
   const SHAPE = {
@@ -424,7 +511,7 @@ const Han = (() => {
       return { d, pts, at: best };
     });
   }
-  return { read, glyph, CHO, JUNG };
+  return { read, sino, glyph, HANJA, CHO, JUNG };
 })();
 </script>
 <script src="/mg-image.js"></script>
@@ -445,12 +532,18 @@ const Han = (() => {
     return r;
   }
 
-  let now, pick = '', say, count, lastCounted = 'Nguyễn Minh Anh';
+  let way = 'sound', picks = [], now, pick = '', say, count, lastCounted = 'Nguyễn Minh Anh';
   function update() {
     now = look($('who').value); const long = now.why === wrong.long;
+    const words = now.words, plain = now.guess && words.some(w => w.as), hj = now.ok ? Han.sino(words, picks) : null, can = !!(hj && hj.han && !plain), sino = can && way === 'sino';
+    if (sino) { now.han = hj.han; now.words = [{ src: now.src, han: hj.han }]; }
+    $('way').hidden = !now.ok; $('way').querySelector('[value=sino]').disabled = !can; $('way').querySelector(`[value=${sino ? 'sino' : 'sound'}]`).checked = true;
+    $('sino').innerHTML = can ? `<b lang="ko">${hj.han}</b> <span lang="ko">(${hj.hanja})</span>` : plain ? 'Hãy gõ đủ dấu để xem.' : hj ? `Chưa có cho ${hj.missing.map(esc).join(', ')}.` : '';
+    $('hanja').hidden = !sino;
+    if (sino) $('hanja').innerHTML = hj.items.map((x, i) => `<label><span>${esc(x.src)}</span><select data-i="${i}">${x.all.map(o => `<option value="${o.h}"${o === x.on ? ' selected' : ''}>${o.h} ${o.ko}: ${o.vi}</option>`).join('')}</select></label>`).join('');
     $('name').innerHTML = long ? '' : now.words.map(w => `<span>${w.han ? [...w.han].map(c => `<button type="button" data-c="${c}" aria-label="Chữ ${c}" aria-pressed="false"><svg viewBox="8 8 84 84" aria-hidden="true">${strokes(path(c), INK)}</svg></button>`).join('') : '<i></i>'}</span>`).join('');
-    $('read').innerHTML = long ? '' : now.words.filter(w => w.han).map(w => `${esc(w.src)} <b lang="ko">${w.han}</b>`).join(', ');
-    const as = now.words.filter(w => w.as && w.han);
+    $('read').innerHTML = long ? '' : words.filter(w => w.han).map(w => `${esc(w.src)} <b lang="ko">${w.han}</b>`).join(', ');
+    const as = words.filter(w => w.as && w.han);
     $('guess').textContent = now.ok && now.guess ? (as.length ? 'Tên gõ không dấu nên trang đọc là: ' + as.map(w => w.as).join(', ') + '. ' : '') + 'Gõ đủ dấu để có kết quả đúng nhất.' : '';
     clearTimeout(say); if (!now.why) $('warn').textContent = ''; else say = setTimeout(() => { $('warn').textContent = now.why; }, 700);   // 치는 도중에는 재촉하지 않는다
     $('sheets').innerHTML = ''; for (const id of ['print', 'save', 'share']) $(id).disabled = !now.ok;
@@ -548,7 +641,9 @@ const Han = (() => {
     if (r !== 'closed') track(share ? 'vi_card_share' : 'vi_card_save'); $('saved').textContent = r === 'saved' ? 'Đã lưu ảnh vào thư mục tải xuống.' : '';
   }
 
-  $('who').addEventListener('input', update); $('class').addEventListener('input', roll);
+  $('who').addEventListener('input', () => { picks = []; update(); });
+  $('way').addEventListener('change', e => { way = e.target.value; update(); });
+  $('hanja').addEventListener('change', e => { const i = e.target.dataset.i; picks[i] = e.target.value; update(); $('hanja').querySelector(`[data-i="${i}"]`).focus(); }); $('class').addEventListener('input', roll);
   $('name').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; choose(b.dataset.c); document.querySelectorAll('#name button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (innerWidth < 800) $('write').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); });
   $('again').addEventListener('click', play); $('clear').addEventListener('click', () => { ink = []; paint(); });
   $('print').addEventListener('click', () => print([now], 'one')); $('printAll').addEventListener('click', () => { if (group.length) print(group, 'class'); });
