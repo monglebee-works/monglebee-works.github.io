@@ -6198,7 +6198,7 @@ SSD 상태를 진단서 한 장에
 개발 중인 화면. 견본 글씨로 시험했고, 이 모델과 아이패드의 글자 읽기가 함께 판정합니다.
 
 ## so.rl.t
-AI 개인정보 중계기 <span class="tag">시험판</span>
+개인정보 왕복 보호 기술 시크릿원 <span class="tag">시험판</span>
 
 ## so.rl.p
 AI에 글을 보내기 전에 이름과 전화번호를 번호표로 바꾸고, 돌아온 답에서 다시 이름으로 되돌립니다. 보낼 내용은 사람이 읽고 확인합니다.
@@ -6276,7 +6276,7 @@ AI 도입과 강의
 기술실적 · 몽글비제작소
 
 ## tn.desc
-몽글비제작소가 개발하고 시험하고 연구하는 기술: 맥 저장장치 진단, 온디바이스 비전 AI 피코비 1.0, 문서 AI, 개인정보 중계기, AI 글 판별, 웹과 AI 보안, 앱스토어 앱.
+몽글비제작소가 개발하고 시험하고 연구하는 기술: 맥 저장장치 진단, 온디바이스 비전 AI 피코비 1.0, 문서 AI, 개인정보 왕복 보호 기술 시크릿원, AI 글 판별, 웹과 AI 보안, 앱스토어 앱.
 
 ## tn.crumb
 기술실적
@@ -6355,10 +6355,10 @@ RAG 기반 문서 AI 연구입니다. 여러 해 쌓인 문의 기록과 최신 
 <li><strong>답변 초안</strong><span>근거로 글을 씁니다</span></li>
 
 ## tn.rl.t
-개인정보 중계기
+개인정보 왕복 보호 기술 시크릿원
 
 ## tn.rl.p
-개인정보를 AI에 보내기 전에 기기 안에서 번호표로 바꾸고, 답이 오면 되살리는 윈도우용 중계기를 시험판으로 개발했습니다.
+개인정보를 AI에 보내기 전에 기기 안에서 번호표로 바꾸고, 답이 오면 되살리는 시크릿원(SecretOne)⁠을 윈도우용 시험판으로 개발했습니다.
 
 ## tn.wm.t
 AI 글 판별과 워터마크
@@ -6416,7 +6416,7 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 <a class="btn line" href="/technology/">기술실적 보기</a>
 
 ## tn.rl.fig
-<figure class="tn-tall"><img src="/img/tech-relay-s.jpg" width="928" height="1110" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 중계기 시험판 화면"><figcaption>시험판 화면. 이름과 번호는 지어낸 것입니다.</figcaption></figure>
+<figure class="tn-tall"><img src="/img/tech-relay-s.jpg" width="928" height="1110" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"><figcaption>시험판 화면. 이름과 번호는 지어낸 것입니다.</figcaption></figure>
 
 ## so.rl.fig
-<figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="1110"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 중계기 시험판 화면"></picture><figcaption>시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.</figcaption></figure>
+<figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="1110"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"></picture><figcaption>시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.</figcaption></figure>

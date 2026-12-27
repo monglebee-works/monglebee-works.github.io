@@ -6149,7 +6149,7 @@ A screen noticing that a different syllable was written in the square
 A screen in development, tested with sample handwriting. This model and the iPad’s own text recognition decide together.
 
 ## so.rl.t
-AI privacy relay <span class="tag">Test version</span>
+SecretOne, two-way privacy protection for AI <span class="tag">Test version</span>
 
 ## so.rl.p
 Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.
@@ -6227,7 +6227,7 @@ Hankan start screen comparing the scores of a first try and a rewrite
 Technology · Monglebee Works
 
 ## tn.desc
-What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, a privacy relay, AI-text detection, and web and AI security.
+What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, SecretOne two-way privacy protection for AI, AI-text detection, and web and AI security.
 
 ## tn.crumb
 Technology
@@ -6306,10 +6306,10 @@ This is our research into retrieval-augmented generation (RAG). It indexes years
 <li><strong>Draft answer</strong><span>written from those sources</span></li>
 
 ## tn.rl.t
-Privacy relay for AI
+SecretOne, two-way privacy protection for AI
 
 ## tn.rl.p
-Our Windows relay replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.
+SecretOne for Windows replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.
 
 ## tn.wm.t
 AI-text detection and watermarking

@@ -133,7 +133,7 @@ def post_body(p):
 # 보안 노트 글 끝의 한 줄: (안내, 갈 곳, 링크 글). 표에 없는 글은 NEXT_WEB
 NEXT_WEB = ("서비스에 AI를 붙일 계획이라면 맡길 일의 범위부터 함께 정합니다.", "/solutions/consulting/", "AI 도입 컨설팅")
 NEXT = {"04-indirect-prompt-injection": ("AI 도구가 읽고 실행할 범위를 팀의 업무에 맞게 설정합니다.", "/solutions/setup/", "AI 세팅 맡기기"),
-        "07-echoleak": ("AI에 보내기 전에 이름과 전화번호를 번호표로 바꾸는 도구를 시험판으로 만들었습니다.", "/solutions/#tech", "AI 개인정보 중계기"),
+        "07-echoleak": ("AI에 보내기 전에 이름과 전화번호를 번호표로 바꾸는 도구를 시험판으로 만들었습니다.", "/solutions/#tech", "시크릿원(SecretOne)"),
         "10-model-files": ("기기 안에서만 동작하는 1.44MB 한글 읽기 모델을 직접 만들었습니다.", "/solutions/#tech", "자체 기술")}
 
 
