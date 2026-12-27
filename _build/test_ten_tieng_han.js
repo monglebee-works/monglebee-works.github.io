@@ -19,6 +19,12 @@ assert.strictEqual(han("Nguyen"), "응우옌"); assert.strictEqual(han("tran thi
 assert.ok(Han.read("Nguyen").guess && !Han.read("Nguyễn Lam").guess);
 for (const bad of ["John", "Kevin", "Wang", "123", "민수", "Ng", "<b>", "Buon", "Nguyễnn"]) { const r = Han.read(bad); assert.ok(!r.ok && r.words[0].han === null, "읽으면 안 됨: " + bad); }
 assert.ok(!Han.read("").ok);
+// 부호 없이 친 말의 추측: [친 이름, 한글, 추측해 보여 주는 말]
+for (const [n, k, as] of [["Nguyen Thi Huong", "응우옌 티 흐엉", "Nguyễn Thị Hương"], ["Nguyễn Thị Huong", "응우옌 티 흐엉", "Hương"], ["Hanh", "하인", "Hạnh"], ["Ngoc", "응옥", "Ngọc"], ["Nguyen", "응우옌", "Nguyễn"], ["Tran Thị Hương", "쩐 티 흐엉", "Trần"], ["Trần Văn Duc", "쩐 반 득", "Đức"], ["Ly Thi Lan", "리 티 란", "Lý Thị"], ["Ly Ly", "리 리", ""], ["Minh Anh", "민 아인", ""], ["Nguyễn Lam", "응우옌 람", ""], ["Nguyễn Minh Anh", "응우옌 민 아인", ""]]) {
+  const r = Han.read(n); assert.ok(r.ok, n); assert.strictEqual(han(n), k, n); assert.strictEqual(r.words.map(w => w.as).filter(Boolean).join(" "), as.normalize("NFC"), n);
+}
+for (const s of NAMES.normalize("NFC").split(", ").slice(0, 21).map(p => p.split(" "))) { const w = Han.read(s[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D") + " Thi Lan").words[0]; assert.strictEqual((w.as || w.src) + w.han, s.join("")); }   // 성 21개
+for (const bad of ["Nguyễn Thị Kevin", "Lê Wang", "Trần Buon"]) assert.ok(!Han.read(bad).ok, bad);
 
 // 한자음 이름: 근거 표(_build/ten_tieng_han_hanja.tsv)와 쪽의 자료가 같은지, 두음 법칙과 성 자리의 한자
 const sino = (n, p) => { const r = Han.sino(Han.read(n).words, p); return r.han + r.hanja; };

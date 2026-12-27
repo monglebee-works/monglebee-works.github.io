@@ -81,6 +81,11 @@ svg { display: block; width: 100%; height: auto; }
 #name button[aria-pressed=true] { border-bottom-color: var(--fix); }
 #name i { display: block; width: var(--t); height: var(--t); border: 3px dashed var(--faint); border-radius: 6px; }
 
+/* 쓰기 칸 바로 위의 글자 고르기 */
+#pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#pick button { width: 52px; min-height: 56px; padding: 0 0 2px; border: 0; border-bottom: 6px solid transparent; border-radius: 0; background: none; }
+#pick button[aria-pressed=true] { border-bottom-color: var(--fix); }
+
 .two { display: grid; gap: 40px clamp(32px, 5vw, 72px); grid-template-columns: minmax(0, 1fr); }
 .sq { position: relative; width: 100%; max-width: 480px; margin-top: 16px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 6px; background: #fff; overflow: hidden; }
 #pad { max-width: min(480px, 88%); touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
@@ -135,6 +140,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <div>
       <h2>Viết theo</h2>
       <p>Dùng ngón tay hoặc bút viết đè lên chữ mờ.</p>
+      <div id="pick" role="group" aria-label="Chọn chữ để viết"></div>
       <div class="sq" id="pad"><canvas aria-label="Ô tập viết"></canvas></div>
       <div class="act"><button type="button" class="line" id="clear">Xóa</button></div>
     </div>
@@ -174,6 +180,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <h2>Tải Hankan</h2>
     <p>Ứng dụng luyện viết tiếng Hàn, chấm điểm từng chữ bằng AI do chúng tôi phát triển và biến chữ viết tay của bạn thành phông chữ riêng. Giao diện tiếng Việt, dùng trên iPad và iPhone.</p>
     <div class="act"><a class="app" href="https://apps.apple.com/vn/app/id6840706682?l=vi">Xem trên App Store</a></div>
+    <p id="android" hidden><a href="https://www.facebook.com/profile.php?id=61597433613763">Dùng Android? Mình đang tìm 20 bạn dùng thử, xem trên trang Facebook nhé.</a></p>
   </section>
 
   <section>
@@ -391,12 +398,23 @@ const Han = (() => {
     return units.map(([c, j, k = ' ']) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.indexOf(j)) * 28 + JONG.indexOf(k))).join('');
   }
 
-  // 이름 전체 → { words: [{ src, han }], guess }. guess: 부호 없이 쳐서 미루어 읽은 이름.
+  // 이름 전체 → { words: [{ src, han, as }], guess }. as: 부호 없이 친 말을 미루어 읽은 꼴
   function read(name) {
     const words = name.normalize('NFC').trim().split(/[\s\u200b\u00a0-]+/).filter(Boolean), plain = words.length > 0 && words.every(w => /^[a-z]+$/i.test(w));
-    const out = words.map(src => ({ src, han: word(src, plain) }));   // as: 부호를 채워 읽은 꼴
-    if (plain) out.forEach((w, i) => { const as = Object.hasOwn(PLAIN, words[i].toLowerCase()) ? PLAIN[words[i].toLowerCase()] : fillPlain(words[i].toLowerCase()); if (as.toLowerCase() !== words[i].toLowerCase()) w.as = as[0].toUpperCase() + as.slice(1); });
-    return { words: out, ok: out.length > 0 && out.every(w => w.han), guess: plain };
+    const out = words.map((src, i) => {
+      const w = src.toLowerCase(); let han = word(src, plain); if (!/^[a-z]+$/.test(w)) return { src, han };
+      const same = Object.keys(HANJA).filter(x => bare(x) === w);   // 부호만 다른, 표에 있는 이름
+      // 맨 앞은 성부터. Ly 는 그대로도 이름이라 말이 셋 이상일 때만 성(Lý)으로 본다
+      let as = i === 0 && (words.length > 2 || !same.some(x => x.toLowerCase() === w)) && same.find(x => SURNAMES.has(x));
+      if (as) han = word(as);
+      else {
+        const fill = plain || !han || /(ch|[cpt])$/.test(w);   // c·ch·p·t 로 끝나는 말은 부호가 꼭 있어야 하므로, 없으면 덜 친 것
+        if (fill) han = word(src, true);
+        as = same.length === 1 && word(same[0]) === han ? same[0] : fill ? fillPlain(w) : w;
+      }
+      return han && as.toLowerCase() !== w ? { src, han, as: as[0].toUpperCase() + as.slice(1) } : { src, han };
+    });
+    return { words: out, ok: out.length > 0 && out.every(w => w.han), guess: plain || out.some(w => w.as) };
   }
 
   // 한자음 이름: 「한자 한국음 뜻」. 이름 사전에 근거가 있는 것이 앞, 「*」는 성으로 쓰는 한자(성 자리에서는 이것 하나만, 없으면 첫째). 근거: _build/ten_tieng_han_hanja.tsv
@@ -621,9 +639,10 @@ const Han = (() => {
     $('hanja').hidden = !sino;
     if (sino) $('hanja').innerHTML = (hj.items.some(x => x.all.length > 1) ? '<p>Nếu gia đình đã chọn chữ Hán cho tên bạn, hãy chọn chữ đó.</p>' : '') + hj.items.map((x, i) => `<label><span>${esc(x.src)}</span><select data-i="${i}">${x.all.map(o => `<option value="${o.h}"${o === x.on ? ' selected' : ''}>${o.h} ${o.ko}: ${o.vi}</option>`).join('')}</select></label>`).join('');
     $('name').innerHTML = long ? '' : now.words.map(w => `<span>${w.han ? [...w.han].map(c => `<button type="button" data-c="${c}" aria-label="Chữ ${c}" aria-pressed="false"><svg viewBox="8 8 84 84" aria-hidden="true">${strokes(path(c), INK)}</svg></button>`).join('') : '<i></i>'}</span>`).join('');
+    $('pick').innerHTML = [...$('name').querySelectorAll('button')].map(b => b.outerHTML).join('');
     $('read').innerHTML = long ? '' : words.filter(w => w.han).map(w => `${esc(w.src)} <b lang="ko">${w.han}</b>`).join(', ');
     const as = words.filter(w => w.as && w.han);
-    $('guess').textContent = now.ok && now.guess ? (as.length ? 'Tên gõ không dấu nên trang đọc là: ' + as.map(w => w.as).join(', ') + '. ' : '') + 'Gõ đủ dấu để có kết quả đúng nhất.' : '';
+    $('guess').textContent = now.ok && now.guess ? (as.length ? 'Phần gõ không dấu được đọc là: ' + as.map(w => w.as).join(', ') + '. ' : '') + 'Gõ đủ dấu để có kết quả đúng nhất.' : '';
     $('warn').textContent = now.why || '';
     $('sheets').innerHTML = ''; for (const id of ['print', 'save', 'share']) $(id).disabled = !now.ok;
     $('look').innerHTML = now.ok ? sheet(now) : ''; $('look').hidden = $('card').hidden = !now.ok; $('saved').textContent = '';
@@ -633,10 +652,10 @@ const Han = (() => {
     clearTimeout(count); if (now.ok && now.src !== lastCounted) count = setTimeout(() => { lastCounted = now.src; track('vi_name_read'); }, 1500);
   }
 
-  // 획 보여 주기
+  // 획 보여 주기. 이름과 쓰기 칸 위의 글자 단추는 차례가 같다
+  function mark(i) { for (const id of ['name', 'pick']) $(id).querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
   function choose(ch, same) {
-    const all = [...document.querySelectorAll('#name button')], first = all.find(b => b.dataset.c === ch);
-    all.forEach(b => b.setAttribute('aria-pressed', b === first)); if (same) return;
+    mark([...$('name').querySelectorAll('button')].findIndex(b => b.dataset.c === ch)); if (same) return;
     pick = ch; play(); ink = []; paint();
   }
   function play() {
@@ -724,11 +743,16 @@ const Han = (() => {
   $('who').addEventListener('input', () => { picks = []; update(); }); $('who').addEventListener('change', () => { if (say) update(true); });
   $('way').addEventListener('change', e => { way = e.target.value; update(true); });
   $('hanja').addEventListener('change', e => { const i = e.target.dataset.i; picks[i] = e.target.value; update(true); $('hanja').querySelector(`[data-i="${i}"]`)?.focus(); }); $('class').addEventListener('input', roll);
-  $('name').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; choose(b.dataset.c); document.querySelectorAll('#name button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (innerWidth < 800) $('write').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); });
+  for (const id of ['name', 'pick']) $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; choose(b.dataset.c); mark([...$(id).querySelectorAll('button')].indexOf(b));
+    if (id === 'name' && innerWidth < 800) $('write').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+  });
   $('again').addEventListener('click', play); $('clear').addEventListener('click', () => { ink = []; paint(); });
   $('print').addEventListener('click', settled(() => print([now], 'one'))); $('printAll').addEventListener('click', () => { if (group.length) print(group, 'class'); });
   $('save').addEventListener('click', settled(() => send(false))); $('share').addEventListener('click', settled(() => send(true))); $('share').hidden = !navigator.share;
   window.tenTiengHan = { card };   // 공유 그림(og.png)을 같은 그림으로 뽑을 때 쓴다
+  const left = Date.parse('2027-01-01T00:00:00+07:00') - Date.now();   // 안드로이드 신청은 베트남 시각 12월 31일 23시 59분까지
+  if (left > 0) { $('android').hidden = false; setTimeout(() => { $('android').hidden = true; }, Math.min(left, 2 ** 31 - 1)); }
   update(true); roll();
 })();
 </script>
