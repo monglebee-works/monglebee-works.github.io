@@ -12,16 +12,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "_src" / "tech"
 esc = html.escape
 PAGES = []
-TAGS = {"AI": "AI", "IT": "IT", "앱 개발": "앱 개발에 바로 쓸 것"}   # 머리말 갈래 값 → 화면 글자
+TAGS = {"AI": "AI", "IT": "IT", "앱 개발": "앱 개발"}   # 머리말 갈래 값 → 화면 글자
 NEED = ["날짜", "제목", "요약", "갈래", "무엇", "원문"]
 SEC = ["뭐가 새로운가", "누구에게 쓸모 있나", "우리가 써 본 결과"]   # 마지막 칸만 비어 있으면 숨김
-SERIES = {"security": {"ko": ("몽글비 보안 노트", "해킹이 통하는 원리와 막는 방법을 적습니다. 공개된 표준과 연구를 원문으로 읽고, 연습 서버에서 재현한 것은 결과를 함께 싣습니다.")},
-          "mac-storage": {"ko": ("맥 저장장치 노트", "맥에 외장 저장장치를 연결할 때 무엇이 보이고 어디에서 막히는지, 공식 문서와 직접 잰 값으로 풀어 봅니다."),
+SERIES = {"security": {"ko": ("몽글비 보안 노트", "해킹의 원리와 방어 방법을 정리합니다. 표준 문서와 연구 자료의 원문을 확인하고, 연습 서버에서 재현한 공격은 결과를 함께 공개합니다.")},
+          "mac-storage": {"ko": ("맥 저장장치 노트", "맥에 연결한 외장 저장장치의 정보가 어디까지 표시되는지, 표시되지 않는 원인은 무엇인지 공식 문서와 직접 측정한 값으로 설명합니다."),
                           "en": ("Mac Storage Notes", "What shows up when you connect external storage to a Mac, and where it gets blocked, explained with official documents and our own measurements.")}}
 # 목록 위 갈래 줄(통합기획안 3-3 (5)): 글이 적어 주제별 거르기 대신 AI 인사이트 세 줄기로 가는 줄
 FILTER = ('<nav class="tc-filter" aria-label="AI 인사이트 갈래"><a href="/tech/" aria-current="page">기술 동향 전체</a>'
           '{series}<a href="/briefing/">몽글브리핑</a><a href="/lab/">AI 랩 무료 도구</a></nav>\n')
-H1, LEAD = "AI·IT 기술 동향", "새로 나온 AI·IT 소식 가운데 쓸모 있는 것만 골라, 무엇이 새로운지 쉬운 말로 적어요."
+H1, LEAD = "AI·IT 기술 동향", "새로 나온 AI·IT 소식 가운데 유용한 내용을 골라 달라진 점을 알기 쉽게 정리합니다."
 WORDS = {"ko": dict(up=H1, href="/tech/", back="기술 동향 목록", all="{} 목록", prev="앞 노트", next="다음 노트"),
          "en": dict(up="AI Insight", href="/insight/", back="AI Insight", all="All {}", prev="Previous note", next="Next note")}
 
@@ -149,7 +149,7 @@ def post_body(p):
 
 # 보안 노트 글 끝의 한 줄: (안내, 갈 곳, 링크 글). 표에 없는 글은 NEXT_WEB
 NEXT_WEB = ("서비스에 AI를 붙일 계획이라면 맡길 일의 범위부터 함께 정합니다.", "/solutions/consulting/", "AI 도입 컨설팅")
-NEXT = {"04-indirect-prompt-injection": ("AI 도구가 읽고 실행할 범위를 팀의 업무에 맞게 설정합니다.", "/solutions/setup/", "AI 세팅 맡기기"),
+NEXT = {"04-indirect-prompt-injection": ("AI 도구가 읽고 실행할 범위를 팀의 업무에 맞게 설정합니다.", "/solutions/setup/", "AI 도구 설정 대행"),
         "07-echoleak": ("AI에 보내기 전에 이름과 전화번호를 번호표로 바꾸는 도구를 시험판으로 만들었습니다.", "/solutions/#tech", "시크릿원(SecretOne)"),
         "10-model-files": ("기기 안에서만 동작하는 1.44MB 한글 읽기 모델을 직접 만들었습니다.", "/solutions/#tech", "자체 기술")}
 
@@ -161,18 +161,18 @@ def next_line(slug):
 
 def build(frame, gtm, lang_menu, ko, en, localize):
     ps = posts(); PAGES.clear()
-    head = briefing.HEAD.replace('{site}/img/og-security.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
-    pages = [("tech/index.html", dict(ogimg="/img/og-security.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
+    head = briefing.HEAD.replace('{site}/img/og-security-2.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
+    pages = [("tech/index.html", dict(ogimg="/img/og-security-2.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
               f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + FILTER.format(series="".join(f'<a href="/tech/{k}/">{v["ko"][0]}</a>' for k, v in SERIES.items() if sposts(k))) + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
     for p in ps:
-        pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
+        pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security-2.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
     for name, by in SERIES.items():
         got = {l: sposts(name, l) for l in by}
         for lang, sp in got.items():
             if not sp: continue
             (sh1, slead), w, base = by[lang], WORDS[lang], ("" if lang == "ko" else f"/{lang}") + f"/tech/{name}/"
             back = f'<a href="{w["href"]}">{w["back"]}</a>'
-            pages.append((f"{base[1:]}index.html", dict(ogimg="/img/og-security.png", title=f"{sh1} · {w['up']}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{w['up']}={w['href']}, {sh1}"),
+            pages.append((f"{base[1:]}index.html", dict(ogimg="/img/og-security-2.png", title=f"{sh1} · {w['up']}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{w['up']}={w['href']}, {sh1}"),
                           f'<header class="tc-head"><h1>{sh1}</h1><p>{slead}</p></header>\n<ol class="tc-list">' + "".join(
                               f'<li><a class="tc-row" href="{base}{p["slug"]}/"><time datetime="{p["날짜"]}">{ymd(p["날짜"], lang)}</time><strong>{esc(p["제목"])}</strong><span>{esc(p["요약"])}</span></a></li>' for p in sp) + f'</ol>\n<nav class="tc-nav">{back}</nav>',
                           lang, [l for l in got if got[l]]))
@@ -180,7 +180,7 @@ def build(frame, gtm, lang_menu, ko, en, localize):
                 near = [("prev", sp[i-1])] if i else []
                 if name != "security" and i + 1 < len(sp): near.append(("next", sp[i+1]))   # 보안 노트는 앞 노트만
                 near = "".join(f'<a href="{base}{q["slug"]}/">{w[k]}: {esc(q["제목"])}</a> · ' for k, q in near)
-                pages.append((f'{base[1:]}{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{w['up']}={w['href']}, {sh1}={base}, {p['제목']}"),
+                pages.append((f'{base[1:]}{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security-2.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{w['up']}={w['href']}, {sh1}={base}, {p['제목']}"),
                               f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"], lang)}</time></header>\n{p["html"]}\n</article>\n{next_line(p["slug"]) + chr(10) if name == "security" else ""}<nav class="tc-nav">{near}<a href="{base}">{w["all"].format(sh1)}</a> · {back}</nav>',
                               lang, [l for l in got if any(q["slug"] == p["slug"] for q in got[l])]))
     dicts = {"ko": ko, "en": {**ko, **en}}

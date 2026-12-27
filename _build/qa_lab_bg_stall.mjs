@@ -2,7 +2,7 @@
 // 받는 파일 넷을 하나씩 멈춰 두고 ① 25초 안에 다시 하라는 안내가 나오는지 ② 멈춤이 풀린 뒤 같은 사진을 다시 고르면 되는지 본다. 멈춤이 없는 보통 때도 본다. 실패하면 끝 코드 1.
 import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright-core');
-const url = (process.argv[2] || 'http://127.0.0.1:8777') + '/lab/bg/', photo = fileURLToPath(new URL('../img/og-security.png', import.meta.url));
+const url = (process.argv[2] || 'http://127.0.0.1:8777') + '/lab/bg/', photo = fileURLToPath(new URL('../img/og-security-2.png', import.meta.url));
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let bad = 0; const ok = (what, pass, info) => { console.log(pass ? '통과' : '실패', what, info); if (!pass) bad++; };
 await Promise.all([null, 'ort.wasm.min.js', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm', 'u2netp.onnx'].map(async file => {

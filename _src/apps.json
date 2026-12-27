@@ -21,7 +21,7 @@
     "en": "DiskOne"
    },
    "one": {
-    "ko": "외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.",
+    "ko": "외장 SSD의 상태와 속도를 앱 하나로 확인합니다.",
     "en": "Is your external SSD still healthy, and really fast? One app tells you."
    },
    "alt": {
@@ -58,7 +58,7 @@
     "en": "Hankan: AI Handwriting Correction & Font"
    },
    "more": {
-    "ko": "고칠 획을 짚어 주는 글씨 교정부터 필사, 다이어리, 스티커까지 담았습니다. 잘 쓴 글자가 모여 나만의 폰트가 됩니다.",
+    "ko": "고칠 획을 표시하는 글씨 교정과 필사, 다이어리, 스티커 기능을 제공합니다. 잘 쓴 글자를 모아 나만의 폰트로 만듭니다.",
     "en": "Hankan shows which stroke to fix, and brings poem copying, a diary and stickers together. Your best letters gather into a font of your own."
    },
    "only": {
@@ -66,7 +66,7 @@
     "en": "For iPad and iPhone"
    },
    "one": {
-    "ko": "내 손글씨를 고치고, 나만의 폰트로",
+    "ko": "손글씨 교정부터 나만의 폰트까지",
     "en": "Fix your handwriting and make it your own font"
    },
    "alt": {
@@ -135,7 +135,7 @@
     "en": "Sticker Maker"
    },
    "one": {
-    "ko": "손글씨와 낙서를 투명 스티커로. 네온·반짝이·무지개 펜.",
+    "ko": "손글씨와 낙서를 투명 스티커로 만듭니다. 네온·반짝이·무지개 펜을 제공합니다.",
     "en": "Turn handwriting and doodles into transparent stickers, with neon, glitter and rainbow pens."
    },
    "get": {
@@ -171,7 +171,7 @@
     "en": "Commute Recap"
    },
    "one": {
-    "ko": "한 해 출퇴근길에 걸은 거리를 카드 한 장으로 보여 줍니다",
+    "ko": "한 해 동안 출퇴근길에 걸은 거리를 카드 한 장으로 보여 줍니다.",
     "en": "A year of commute walking, on one card"
    },
    "get": {
@@ -209,7 +209,7 @@
     "en": "Day on One Page"
    },
    "one": {
-    "ko": "펜으로 쓰는 하루 한 장 계획표, 홈 화면 위젯까지.",
+    "ko": "펜으로 쓰는 하루 한 장 계획표입니다. 홈 화면 위젯도 제공합니다.",
     "en": "A handwritten one-page day planner, right on your Home Screen."
    },
    "get": {
@@ -250,7 +250,7 @@
     "en": "Space Thief"
    },
    "one": {
-    "ko": "무엇이 내 맥 용량을 먹는지 메뉴 막대에서 한눈에.",
+    "ko": "맥 저장 공간을 많이 차지하는 항목을 메뉴 막대에서 확인합니다.",
     "en": "See what's eating your Mac's space, right from the menu bar."
    },
    "alt": {
@@ -287,7 +287,7 @@
     "en": "Malangbee"
    },
    "one": {
-    "ko": "누르고 늘이고 터뜨리는 손장난 열 가지, 소리와 진동까지.",
+    "ko": "누르고 늘이고 터뜨리는 손장난 열 가지입니다. 소리와 진동도 함께 나옵니다.",
     "en": "Ten tiny toys to press, stretch and pop, with sound and haptics."
    },
    "alt": {

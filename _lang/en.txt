@@ -75,7 +75,7 @@ Monglebee
 <a href="/friends/">Crew</a>
 
 ## common.020
-<a href="/brand/">Brand book</a>
+<a href="/brand/">Brand guide</a>
 
 ## common.021
 <a href="/notice/">News</a>
@@ -450,10 +450,10 @@ Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing 
 Coming soon stamp
 
 ## brand.001
-Brand book | Monglebee Works
+Brand guide | Monglebee Works
 
 ## brand.002
-Brand book
+Brand guide
 
 ## brand.003
 Monglebee Works' logos, colors, fonts, stamps and motion rules on one page. Please check here before using Monglebee artwork.
@@ -717,7 +717,7 @@ Get on the App Store
 Exactly what the drive records
 
 ## diskone.010
-It started the day opening one app for speed and another for details got annoying. Captain Bee calls it useless. Drive nerds quietly disagree.
+We built it so you don't have to open one app for speed tests and another for drive details. It is useful if you check your drives often.
 
 ## diskone.011
 Remaining life and hours
@@ -852,7 +852,7 @@ Captain Bee
 Great work. Just one more!
 
 ## friends.012
-Director of an odd little lab. Always seen from behind: instead of a face, he shows you a back hard at work.
+Director of an odd little workshop. Always seen from behind: instead of a face, he shows you a back hard at work.
 
 ## friends.013
 How to spot him
@@ -933,7 +933,7 @@ Ren & Mei the cat
 A kid in Nagano, Japan, who lives with a cat named Mei. …Rumor has it Mei is Baji-Sajang Taeho's first love.
 
 ## friends.039
-<a class="btn" href="/brand/">See the drawing rules in the brand book</a>
+<a class="btn" href="/brand/">See the character rules in the brand guide</a>
 
 ## friends.040
 The Monglebee Works crew: Jellybee the honeybee AI, Captain Bee, Baji-Sajang Taeho, Grandma Yunhee and Bobby the hologram human.
@@ -1455,7 +1455,7 @@ News=/notice/, Hankan is out
 News | Monglebee Works
 
 ## notice.002
-Notes from the workbench: new apps and beta news.
+Announcements, product launches and updates from Monglebee Works.
 
 ## notice.003
 Notice
@@ -1518,7 +1518,7 @@ Coming soon
 Classes
 
 ## notice.011
-A place to share how we build apps and how to use the academy tools. When it opens, we'll announce it here and on our KakaoTalk channel.
+We are preparing courses on building apps and using the academy tools. Start dates will be announced here and on our KakaoTalk channel.
 
 ## notice.012
 Monglebee Works notices, news, blog and classes.
@@ -1530,7 +1530,7 @@ Monglebee Shop | Monglebee Works
 Monglebee Shop
 
 ## shop.003
-A little stationery shop for stickers and goods featuring the Jellybees and their friends. Our first product is the AI Staff Mistake Notes starter pack.
+We are preparing stickers and goods featuring the Jellybees and their friends. Our first product is the AI Staff Mistake Notes starter pack.
 
 ## shop.005
 Coming soon
@@ -1671,7 +1671,7 @@ Shop=/shop/, Jellybee sticker set
 Our story | Monglebee Works
 
 ## story.002
-How Monglebee Works, a company working on security and AI, came to be, in six chapters.
+How Monglebee Works, an on-device AI and security company, came to be, in six chapters.
 
 ## story.003
 Mission
@@ -1743,7 +1743,7 @@ Chapter 6
 For just one person
 
 ## story.026
-What Monglebee Works makes may look useless to the world, but someone out there truly needs it. That's how Hankan and DiskOne came to be. Tonight, too, the workshop window is lit. Just one more.
+Monglebee Works makes apps that someone truly needs, even if it is just one person. That's how Hankan and DiskOne came to be. Tonight, too, the workshop window is lit. Just one more.
 
 ## story.027
 Chapter 5: the workshop at 3 a.m.
@@ -1758,7 +1758,7 @@ We turn problems we have faced ourselves into products.
 Basic features are free. Prices for paid features are stated before you pay.
 
 ## story.037
-How Monglebee Works, a company working on security and AI, began: six chapters and our operating principles.
+How Monglebee Works, an on-device AI and security company, began: six chapters and our operating principles.
 
 ## story.038
 Story
@@ -5267,7 +5267,7 @@ Monglebee Works · On-device AI and security
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.og_image
-/img/og-home-2-en.png
+/img/og-home-3-en.png
 
 ## home.og_alt
 The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons
@@ -5537,10 +5537,10 @@ Mac
 Details
 
 ## hm.sol.t
-Three ways to bring AI into your work
+AI adoption consulting and courses
 
 ## hm.sol.p
-We help small shops, small teams and academies hand their daily repeat work to AI tools.
+We help small companies, schools and other education providers automate repetitive work with AI.
 
 ## sol.c.name
 AI adoption consulting for small companies
@@ -5648,7 +5648,7 @@ Apps for iPad, Mac and iPhone. Our main products are Hankan, a handwriting coach
 <a href="/solutions/">Solutions</a>
 
 ## ab.do2.p
-Consulting, courses, guides and setup that help small shops, teams and academies bring AI into their work.
+AI adoption consulting, courses, practical guides and AI tool setup for small companies, schools and other education providers.
 
 ## ab.do3
 <a href="/insight/">AI Insight</a>
@@ -5657,7 +5657,7 @@ Consulting, courses, guides and setup that help small shops, teams and academies
 AI tech news we check at the source, plus free no-install tools in the AI Lab.
 
 ## ab.why.t
-Why we build
+How we choose what to build
 
 ## ab.why.q
 We turn clear needs into products and hold small features to the same standard.
@@ -5723,7 +5723,7 @@ DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our ow
 Solutions
 
 ## sl.lead
-We help small shops, small teams and academies hand their daily repeat work to AI tools and catch AI mistakes before they happen. Sessions are currently held in Korean.
+We help small companies, schools and other education providers automate repetitive work with AI and prevent AI mistakes. Sessions are currently held in Korean.
 
 ## sl.who
 For
@@ -5735,7 +5735,7 @@ How
 Price
 
 ## sl.c.who
-Owners and small teams who answer inquiries, sort schedules and make documents by hand every day
+Small companies and teams who answer inquiries, sort schedules and make documents by hand every day
 
 ## sl.c.how
 Consultation → diagnosis → setup → review. You can start with a short session on a single issue.
@@ -5835,7 +5835,7 @@ Try it yourself
 Simple setups can be made for free with the <a href="/lab/setting/" hreflang="ko">one-click AI agent setup tool in the AI Lab (Korean)</a>. If you need help, contact us.
 
 ## in.title
-AI Insight: Security and AI articles checked at the source, plus free tools · Monglebee Works
+AI Insight: AI and security updates, plus free tools · Monglebee Works
 
 ## in.desc
 AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.
@@ -5886,7 +5886,7 @@ AI Lab: free tools, no install
 Contact · Monglebee Works
 
 ## ct.desc
-We take questions about consulting, courses, AI setup and our apps by email or KakaoTalk.
+We take questions about consulting, courses, AI tool setup and our apps by email or KakaoTalk.
 
 ## ct.crumb
 Contact
@@ -5904,7 +5904,7 @@ Topic
 <li><a href="mailto:hello@monglebee.com?subject=%5BTiny%20AI%20development%5D&amp;body=1.%20What%20should%20it%20recognize%3F%0D%0A%0D%0A%0D%0A2.%20What%20device%20will%20it%20run%20on%3F%0D%0A%0D%0A%0D%0A3.%20When%20do%20you%20need%20it%3F%0D%0A" data-topic="tinyai"><strong>Tiny AI development</strong><span>Built with the technology behind PicoBee. Tell us what it should recognize, what device it will run on, and when you need it</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
-<li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI setup</strong><span>Claude Code and Codex setup</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI tool setup</strong><span>Claude Code and Codex setup</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BApp%5D" data-topic="app"><strong>Apps</strong><span>How-to, bug reports, refunds and payments</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BOther%5D" data-topic="etc"><strong>Other</strong><span>Partnerships, press, anything else</span></a></li>
 
@@ -5975,7 +5975,7 @@ Technology partners
 Monglebee Technology Partners
 
 ## pt.lead
-Monglebee is a security and AI software company in South Korea. We built PicoBee 1.0, our own 1.44 MB on-⁠device vision AI, and DiskOne, our storage diagnostics app for the Mac, has been downloaded in 24 countries.
+Monglebee is an on-device AI and security company in South Korea. We built PicoBee 1.0, our own 1.44 MB on-⁠device vision AI, and DiskOne, our storage diagnostics app for the Mac, has been downloaded in 24 countries.
 
 ## pt.base
 We have tested external storage connected over USB4, Thunderbolt and USB on the Mac ourselves. We hold data on where storage information gets blocked and where it comes through. Building on that data, we are preparing a standard that makes storage health visible on the Mac.
@@ -6037,7 +6037,7 @@ Partnerships, advertising and sponsorship
 Company
 
 ## pt.co.v
-<a href="/about/">Monglebee</a>, a security and AI software company in South Korea
+<a href="/about/">Monglebee</a>, an on-device AI and security company in South Korea
 
 ## pt.app
 Product
@@ -6052,10 +6052,10 @@ Requirements
 macOS 14 or later, Apple silicon and Intel Macs
 
 ## pt.win.t
-A partnership that works both ways
+What the partnership covers
 
 ## pt.win.p
-Partners have excellent products, and Monglebee has the technology to show how they perform on a Mac. Monglebee produces the technical notes and web pages. There is no partnership fee.
+Monglebee uses its diagnostics technology to show how partner products perform on a Mac. Monglebee produces the technical notes and partner pages. There is no partnership fee.
 
 ## pt.you
 What partners gain
@@ -6272,7 +6272,7 @@ We put 40 made-up orders on a practice server, changed the number in the address
 We compared seven practice guestbooks with different settings and confirmed that a nickname can still be changed when the cookie cannot be read. (Korean)
 
 ## so.work
-AI adoption and courses
+AI adoption consulting and courses
 
 ## so.hk.cap
 Hankan start screen comparing the scores of a first try and a rewrite
@@ -6673,7 +6673,7 @@ Check your Mac SSD’s S.M.A.R.T. status in System Information or Terminal, read
 Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Check your Mac’s SSD health
 
 ## diskone/help/ssd-health.og
-{{SITE}}/img/og-security.png
+{{SITE}}/img/og-security-2.png
 
 ## diskone/help/ssd-health.h1
 How to check SSD health on a Mac
@@ -6754,7 +6754,7 @@ Time a big file copy to measure your external hard drive or SSD, check the link 
 Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Measure external drive speed
 
 ## diskone/help/disk-speed.og
-{{SITE}}/img/og-security.png
+{{SITE}}/img/og-security-2.png
 
 ## diskone/help/disk-speed.h1
 How to measure external drive speed, and what to check when it is slow
