@@ -56,7 +56,8 @@ navigator.clipboard.writeText(this.dataset.copy).then(function(){s.textContent="
 
 def build(frame, gtm, lang_menu, ko):
     PAGES.clear()
-    ps = sorted(map(parse, (ROOT / "_src" / "press").glob("*.md")), key=lambda p: p["day"], reverse=True)
+    # shortcut: 같은 날 글은 파일 이름 차례(picobee가 secretone 위), 이름 차례와 나온 차례가 어긋나면 순서 칸을 둔다
+    ps = sorted(map(parse, sorted((ROOT / "_src" / "press").glob("*.md"))), key=lambda p: p["day"], reverse=True)
     img = lambda p: f'/press/img/{p["photos"][0][0]}.jpg' if p["photos"] else "/img/og-security.png"
     head = (briefing.HEAD.replace("{site}/img/og-security.png", "{site}{ogimg}").replace('content="briefing"', 'content="press"')
             .replace("/briefing/briefing.css", "/assets/corp.css").replace("brf-page", "corp").replace(' class="brf-wrap"', ""))
