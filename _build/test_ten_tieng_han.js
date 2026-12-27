@@ -25,11 +25,16 @@ const sino = (n, p) => { const r = Han.sino(Han.read(n).words, p); return r.han 
 const rows = fs.readFileSync(path.join(__dirname, "ten_tieng_han_hanja.tsv"), "utf8").trim().split("\n").slice(1).map(l => l.split("\t"));
 const flat = Object.entries(Han.HANJA).flatMap(([n, v]) => v.split("/").map(x => { const [h, k, ...vi] = x.split(" "); return [n, h.replace("*", ""), k, vi.join(" ")].join(); }));
 assert.deepStrictEqual(flat, rows.map(r => [r[1], r[3], r[6], r[5]].join()));
-for (const pair of NAMES.normalize("NFC").split(", ")) assert.ok(Han.HANJA[pair.split(" ")[0]], "한자음 없음: " + pair);
-for (const [n, k] of [["Nguyễn Minh Anh", "원명영阮明英"], ["Trần Thị Mai", "진씨매陳氏梅"], ["Lê Linh", "여영黎靈"], ["Lý Thị Lan", "이씨란李氏蘭"], ["Linh", "영靈"], ["Đào Đào", "도도陶桃"], ["Châu Minh Châu", "주명주周明珠"], ["Đỗ Quỳnh Như", ""], ["NGUYỄN VĂN LONG", "원문룡阮文龍"]]) assert.strictEqual(sino(n), k, n);
+for (const pair of NAMES.normalize("NFC").split(", ")) assert.ok(sino(pair.split(" ")[0]), "한자음 없음: " + pair);
+for (const [n, k] of [["Nguyễn Minh Anh", "원명영阮明英"], ["Trần Thị Mai", "진씨매陳氏梅"], ["Lê Linh", "여영黎靈"], ["Lý Thị Lan", "이씨란李氏蘭"], ["Linh", "영靈"], ["Đào Đào", "도도陶桃"], ["Lý Lý", "이이李理"], ["Hồ Lộc", "호녹胡鹿"], ["Lý My", "이미李미"], ["My", "미"], ["Hoàng Thu Hà", ""], ["Châu Minh Châu", "주명주周明珠"], ["Đỗ Quỳnh Như", ""], ["NGUYỄN VĂN LONG", "원문룡阮文龍"]]) assert.strictEqual(sino(n), k, n);
 assert.strictEqual(sino("Nguyễn Trung", [undefined, "中"]), "원중阮中"); assert.strictEqual(sino("Nguyễn Trung"), "원충阮忠");
 
-assert.strictEqual(sino("constructor"), "");   // 자바스크립트에 원래 있는 낱말을 쳐도 멈추지 않는다
+for (const w of ["constructor", "__proto__", "toString", "", "   ", "123"]) assert.strictEqual(sino(w), "", w);   // 자바스크립트에 원래 있는 낱말을 쳐도 멈추지 않는다
+// 성 자리에서는 이름 사전에 성으로 실린 한자 하나만, 이름 자리에서는 근거가 있는 한자가 근거 없는 한자보다 앞
+const pickable = n => Han.sino(Han.read(n).words).items.map(x => x.all.map(o => o.h).join(""));
+for (const [n, h] of [["Hoàng", "黃"], ["Vũ", "武"], ["Dương", "楊"], ["Hồ", "胡"], ["Lý", "李"], ["Đào", "陶"], ["Đoàn", "段"]]) assert.strictEqual(pickable(n + " Anh")[0], h, n);
+const known = r => /^(이름 사전|인물 표기)/.test(r[8]) ? 2 : /^낱말 사전/.test(r[8]) ? 1 : 0;
+rows.forEach((r, i) => { if (i && rows[i - 1][1] === r[1]) assert.ok(known(rows[i - 1]) >= known(r), "근거 없는 한자가 앞: " + r[1]); });
 
 // 획: 자모 40개의 획 수, 그리고 앱(한칸 1.1)의 견본과 맞대어 확인한 뒤 굳힌 값
 const COUNT = "ㄱ1ㄲ2ㄴ1ㄷ2ㄸ4ㄹ3ㅁ3ㅂ4ㅃ8ㅅ2ㅆ4ㅇ1ㅈ2ㅉ4ㅊ3ㅋ2ㅌ3ㅍ4ㅎ3ㅏ2ㅐ3ㅑ3ㅒ4ㅓ2ㅔ3ㅕ3ㅖ4ㅗ2ㅘ4ㅙ5ㅚ3ㅛ3ㅜ2ㅝ4ㅞ5ㅟ3ㅠ3ㅡ1ㅢ2ㅣ1";
