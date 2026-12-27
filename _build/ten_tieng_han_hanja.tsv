@@ -62,7 +62,8 @@
 이름	Tâm	1	心	마음	trái tim, tấm lòng	심	심	이름 사전(이름): https://en.wiktionary.org/wiki/Tâm	https://hvdic.thivien.net/hv/tâm	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5FC3
 이름	Hà	1	河	강	sông	하	하	이름 사전(이름): https://en.wiktionary.org/wiki/Hà	https://hvdic.thivien.net/hv/hà	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6CB3
 이름	Hà	2	荷	연꽃	hoa sen	하	하	이름 사전(이름): https://en.wiktionary.org/wiki/Hà	https://hvdic.thivien.net/hv/hà	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=8377
-이름	Hà	3	霞	노을	ráng trời	하	하	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/hà	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=971E
+이름	Hà	3 성으로 쓸 때	何	어찌, 성씨	họ Hà	하	하	이름 사전(성): https://en.wiktionary.org/wiki/Hà, 인물 표기: 何輝集(Hà Huy Tập) https://zh.wikipedia.org/wiki/何輝集	https://hvdic.thivien.net/hv/hà	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=4F55
+이름	Hà	4	霞	노을	ráng trời	하	하	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/hà	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=971E
 이름	Lan	1	蘭	난초	hoa lan	란	난	이름 사전(이름): https://en.wiktionary.org/wiki/Lan	https://hvdic.thivien.net/hv/lan	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=862D
 이름	Nga	1	娥	예쁘다	đẹp	아	아	이름 사전(이름): https://en.wiktionary.org/wiki/Nga	https://hvdic.thivien.net/hv/nga	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5A25
 이름	Ngọc	1	玉	옥	ngọc	옥	옥	이름 사전(이름): https://en.wiktionary.org/wiki/Ngọc	https://hvdic.thivien.net/hv/ngọc	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7389
@@ -173,5 +174,6 @@
 이름	Kiều	3	喬	높음	cao	교	교	이름 사전(성·이름): https://en.wiktionary.org/wiki/Kiều	https://hvdic.thivien.net/hv/kiều	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=55AC
 이름	Lệ	1	麗	고움	đẹp	려	여	이름 사전(이름): https://en.wiktionary.org/wiki/Lệ	https://hvdic.thivien.net/hv/lệ	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9E97
 이름	Nguyệt	1	月	달	mặt trăng	월	월	이름 사전(이름): https://en.wiktionary.org/wiki/Nguyệt	https://hvdic.thivien.net/hv/nguyệt	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6708
+이름	Thùy	1	垂	드리우다	rủ xuống	수	수	이름 사전(이름): https://en.wiktionary.org/wiki/Thuỳ	https://hvdic.thivien.net/hv/thùy	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5782
 가운데 이름(더함)	Thị	1	氏	성씨	họ (chữ đệm tên nữ)	씨	씨	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/thị	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6C0F
 가운데 이름(더함)	Văn	1	文	글월	văn chương	문	문	한자음과 뜻만 확인(이름으로 쓰인 근거는 못 찾음)	https://hvdic.thivien.net/hv/văn	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=6587

@@ -31,6 +31,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <style>
 :root { --paper: #F6F8FB; --ink: #1B3FC4; --fix: #F0592A; --faint: #C5CFF0; --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
 html, body { overflow-x: clip; }
 body { background: var(--paper); color: var(--ink); font: 500 1.125rem/1.5 var(--font); }
 main { max-width: 1160px; margin-inline: auto; padding: clamp(16px, 4vw, 48px); }
@@ -60,6 +61,7 @@ button:disabled { opacity: .4; cursor: default; }
 #way label:has(:disabled) { cursor: default; }
 #way input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--fix); }
 #way label > span { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap: 0 12px; flex: 1; }
+#way small { grid-column: 1 / -1; font-size: 1rem; }
 #hanja { max-width: 720px; }
 #hanja label { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 10px; }
 @media (max-width: 359px) { #hanja label { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
@@ -115,7 +117,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <fieldset id="way">
       <legend>Chọn cách viết để luyện</legend>
       <label><input type="radio" name="way" value="sound" checked><span><b>Theo âm đọc</b> <output id="read" for="who">Nguyễn <b lang="ko">응우옌</b>, Minh <b lang="ko">민</b>, Anh <b lang="ko">아인</b></output></span></label>
-      <label><input type="radio" name="way" value="sino"><span><b>Âm Hán Hàn</b> <output id="sino" for="who"><b lang="ko">원명영</b> <span lang="ko">(阮明英)</span></output></span></label>
+      <label><input type="radio" name="way" value="sino"><span><b>Âm Hán Hàn</b> <output id="sino" for="who"><b lang="ko">원명영</b> <span lang="ko">(阮明英)</span></output><small>Đọc chữ Hán của tên theo âm tiếng Hàn.</small></span></label>
     </fieldset>
     <div id="hanja" hidden></div>
     <p id="warn" class="warn" role="status"></p>
@@ -207,7 +209,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
             <tr><td>Trương</td><td lang="ko">쯔엉</td><td lang="ko">장 張</td><td>mở ra, giương lên</td></tr>
           </tbody>
         </table>
-        <h3 class="next">108 tên</h3>
+        <h3 class="next">109 tên</h3>
         <table>
           <thead><tr><th scope="col">Tên</th><th scope="col">Âm đọc</th><th scope="col">Hán Hàn</th><th scope="col">Nghĩa</th></tr></thead>
           <tbody>
@@ -258,7 +260,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
         </table>
       </div>
       <div>
-        <h3>108 tên (tiếp theo)</h3>
+        <h3>109 tên (tiếp theo)</h3>
         <table>
           <thead><tr><th scope="col">Tên</th><th scope="col">Âm đọc</th><th scope="col">Hán Hàn</th><th scope="col">Nghĩa</th></tr></thead>
           <tbody>
@@ -327,6 +329,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
             <tr><td>Kiều</td><td lang="ko">끼에우</td><td lang="ko">교 嬌</td><td>yêu kiều</td></tr>
             <tr><td>Lệ</td><td lang="ko">레</td><td lang="ko">려/여 麗</td><td>đẹp</td></tr>
             <tr><td>Nguyệt</td><td lang="ko">응우옛</td><td lang="ko">월 月</td><td>mặt trăng</td></tr>
+            <tr><td>Thùy</td><td lang="ko">투이</td><td lang="ko">수 垂</td><td>rủ xuống</td></tr>
           </tbody>
         </table>
       </div>
@@ -418,7 +421,7 @@ const Han = (() => {
     Quang: '光 광 ánh sáng', Đức: '德 덕 đạo đức',
     Long: '龍 룡 con rồng/隆 륭 thịnh vượng', Sơn: '山 산 núi',
     Bình: '平 평 bằng phẳng, yên ổn', Tâm: '心 심 trái tim, tấm lòng',
-    Hà: '河 하 sông/荷 하 hoa sen/霞 하 ráng trời', Lan: '蘭 란 hoa lan',
+    Hà: '河 하 sông/荷 하 hoa sen/*何 하 họ Hà/霞 하 ráng trời', Lan: '蘭 란 hoa lan',
     Nga: '娥 아 đẹp', Ngọc: '玉 옥 ngọc',
     Yến: '燕 연 chim én', Nhung: '絨 융 vải nhung',
     Oanh: '鶯 앵 chim oanh', Vy: '薇 미 cây vi',
@@ -453,24 +456,25 @@ const Han = (() => {
     Thiên: '天 천 trời', Trinh: '貞 정 trong trắng, ngay thẳng/楨 정 gỗ cứng, trụ cột', Trúc: '竹 죽 cây trúc',
     Tường: '祥 상 điềm lành', Hưng: '興 흥 hưng thịnh', Hậu: '厚 후 nhân hậu',
     Huyền: '玄 현 huyền diệu', Diễm: '艷 염 đẹp lộng lẫy', Diệu: '妙 묘 kỳ diệu/耀 요 tỏa sáng',
-    Kiều: '嬌 교 yêu kiều/翹 교 nổi bật/喬 교 cao', Lệ: '麗 려 đẹp', Nguyệt: '月 월 mặt trăng',
+    Kiều: '嬌 교 yêu kiều/翹 교 nổi bật/喬 교 cao', Lệ: '麗 려 đẹp', Nguyệt: '月 월 mặt trăng', Thùy: '垂 수 rủ xuống',
     Thị: '氏 씨 họ (chữ đệm tên nữ)', Văn: '文 문 văn chương'
   };
   const HEAD = { 려: '여', 리: '이', 령: '영', 룡: '용', 륭: '융', 란: '난', 림: '임', 록: '녹' };   // 두음 법칙: 맨 앞 글자와 두 글자 이름의 첫 글자. 성 뒤의 외자 이름은 본음(한글 맞춤법 제11항 붙임 2: 신립, 하륜)
   // 낱말 목록 → 고를 수 있는 한자. picks[i] = i 번째 낱말에서 고른 한자. 모르는 이름이 하나라도 있으면 missing 에 적고 한글은 내지 않는다.
   function sino(words, picks = []) {
-    const keys = words.map(w => { const k = w.src.toLowerCase().replace('uỷ', 'ủy').replace('uý', 'úy'); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i])).map(w => w.src);
+    const keys = words.map(w => { const k = w.src.toLowerCase().replace(/uỷ$/, 'ủy').replace(/uý$/, 'úy').replace(/uỳ$/, 'ùy'); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i])).map(w => w.src);
     if (missing.length || !words.length) return { missing, items: [], han: '', hanja: '' };
+    const n = words.length, family = n > 1 && SURNAMES.has(keys[0]) || n > 2 && MAYBE.has(keys[0]);
     const items = keys.map((k, i) => {
       let all = HANJA[k].split('/').map(x => { const [h, ko, ...vi] = x.split(' '); return { h: h.replace('*', ''), ko, vi: vi.join(' '), family: h[0] === '*' }; });
-      if (i < (words.length > 2 && SURNAMES.has(keys[0]) ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
-      if (k === 'Kim' && i === 0 && words.length > 2) all[0].ko = '김';   // 말이 셋 이상이면 성으로 보아 김, 둘(Kim Anh)이면 이름으로 보아 금
-      if (i === 0 && words.length > 1) { const first = all.find(x => x.family) || all[0]; all = SURNAMES.has(k) ? [first] : [first, ...all.filter(x => x !== first)]; }
+      if (i < (n > 2 && family ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
+      if (k === 'Kim' && i === 0 && family) all[0].ko = '김';   // 성 金은 김, 이름 金은 금
+      if (i === 0 && family) all = [all.find(x => x.family) || all[0]];
       const on = all.find(x => x.h === picks[i]) || all[0]; return { src: words[i].src, all, on, han: on.ko };
     });
     return { missing, items, han: items.map(x => x.han).join(''), hanja: items.map(x => x.on.h).join('') };
   }
-  const SURNAMES = new Set('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Đoàn Mai Trương'.split(' '));
+  const SURNAMES = new Set('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Đoàn Mai Trương'.split(' ')), MAYBE = new Set(['Kim', 'Hà', 'Lâm', 'Châu']);   // MAYBE: 이름으로도 흔해서, 말이 셋 이상이고 맨 앞일 때만 성으로 본다
 
   // 획: 한칸 앱의 견본 규칙(TemplateRules.json, TemplateGenerator.swift)을 옮긴 것. 획의 차례와 방향 = 적힌 차례. 「~」 굽은 점, 「o」 동그라미(위에서 시계 반대쪽).
   const SHAPE = {
@@ -590,7 +594,7 @@ const Han = (() => {
 <script>
 (() => {
   const $ = id => document.getElementById(id), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const MAX = 20, CLASS = 40, INK = '#1B3FC4', FAINT = '#C5CFF0', FIX = '#F0592A', ADDRESS = 'monglebee.com/vi/ten-tieng-han';
+  const MAX = 20, CLASS = 40, INK = '#1B3FC4', FAINT = '#C5CFF0', FIX = '#F0592A', NUM = '#B53A10', ADDRESS = 'monglebee.com/vi/ten-tieng-han';
   const still = matchMedia('(prefers-reduced-motion: reduce)'), track = (n, p) => { if (window.mgTrack) mgTrack(n, p); };   // 횟수만 센다. 이름은 절대 넣지 않는다
   const path = ch => Han.glyph(ch).map(s => s.d).join('');
   const strokes = (d, color, w = 5.6) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -605,23 +609,26 @@ const Han = (() => {
   }
 
   let way = 'sound', picks = [], now, pick = '', say, count, lastCounted = 'Nguyễn Minh Anh';
-  function update() {
-    now = look($('who').value); const long = now.why === wrong.long;
+  // 치는 도중 읽을 수 없는 글자가 되면 앞 결과를 그대로 두고, 2초 멈추거나 칸을 벗어나면(settle) 경고로 바꾼다
+  function update(settle) {
+    const next = look($('who').value); clearTimeout(say); say = 0;
+    if (next.why && !settle) { $('warn').textContent = ''; say = setTimeout(update, 2000, true); return; }
+    now = next; const long = now.why === wrong.long;
     const words = now.words, plain = now.guess && words.some(w => w.as), hj = now.ok ? Han.sino(words, picks) : null, can = !!(hj && hj.han && !plain), sino = can && way === 'sino';
     if (sino) { now.han = hj.han; now.words = [{ src: now.src, han: hj.han }]; }
     $('way').hidden = !now.ok; $('way').querySelector('[value=sino]').disabled = !can; $('way').querySelector(`[value=${sino ? 'sino' : 'sound'}]`).checked = true;
-    $('sino').innerHTML = can ? `<b lang="ko">${hj.han}</b> <span lang="ko">(${hj.hanja})</span>` : plain ? 'Hãy gõ đủ dấu để xem.' : hj ? `Chưa có cho ${hj.missing.map(esc).join(', ')}.` : '';
+    $('sino').innerHTML = can ? `<b lang="ko">${hj.han}</b> <span lang="ko">(${hj.hanja})</span>` : plain ? 'Hãy gõ đủ dấu để xem.' : hj ? `Chưa có chữ Hán cho ${hj.missing.map(esc).join(', ')}. Bạn cứ dùng tên viết theo âm đọc ở trên.` : '';
     $('hanja').hidden = !sino;
     if (sino) $('hanja').innerHTML = (hj.items.some(x => x.all.length > 1) ? '<p>Nếu gia đình đã chọn chữ Hán cho tên bạn, hãy chọn chữ đó.</p>' : '') + hj.items.map((x, i) => `<label><span>${esc(x.src)}</span><select data-i="${i}">${x.all.map(o => `<option value="${o.h}"${o === x.on ? ' selected' : ''}>${o.h} ${o.ko}: ${o.vi}</option>`).join('')}</select></label>`).join('');
     $('name').innerHTML = long ? '' : now.words.map(w => `<span>${w.han ? [...w.han].map(c => `<button type="button" data-c="${c}" aria-label="Chữ ${c}" aria-pressed="false"><svg viewBox="8 8 84 84" aria-hidden="true">${strokes(path(c), INK)}</svg></button>`).join('') : '<i></i>'}</span>`).join('');
     $('read').innerHTML = long ? '' : words.filter(w => w.han).map(w => `${esc(w.src)} <b lang="ko">${w.han}</b>`).join(', ');
     const as = words.filter(w => w.as && w.han);
     $('guess').textContent = now.ok && now.guess ? (as.length ? 'Tên gõ không dấu nên trang đọc là: ' + as.map(w => w.as).join(', ') + '. ' : '') + 'Gõ đủ dấu để có kết quả đúng nhất.' : '';
-    clearTimeout(say); if (!now.why) $('warn').textContent = ''; else say = setTimeout(() => { $('warn').textContent = now.why; }, 700);   // 치는 도중에는 재촉하지 않는다
+    $('warn').textContent = now.why || '';
     $('sheets').innerHTML = ''; for (const id of ['print', 'save', 'share']) $(id).disabled = !now.ok;
     $('look').innerHTML = now.ok ? sheet(now) : ''; $('look').hidden = $('card').hidden = !now.ok; $('saved').textContent = '';
     if (now.ok) card($('card'), 1080, 1080);
-    const chars = long ? '' : now.han.replace(/ /g, ''); $('write').hidden = !chars;
+    const chars = now.ok ? now.han.replace(/ /g, '') : ''; $('write').hidden = !chars;
     if (chars) { const same = pick && chars.includes(pick); choose(same ? pick : chars[0], same); }
     clearTimeout(count); if (now.ok && now.src !== lastCounted) count = setTimeout(() => { lastCounted = now.src; track('vi_name_read'); }, 1500);
   }
@@ -646,7 +653,7 @@ const Han = (() => {
       t += time + 260;
     });
   }
-  const badge = (at, n) => `<g class="n"><circle cx="${at[0].toFixed(1)}" cy="${at[1].toFixed(1)}" r="4" fill="${FIX}" stroke="#fff" stroke-width=".8"/><text x="${at[0].toFixed(1)}" y="${(at[1] + 2).toFixed(1)}" text-anchor="middle" font-size="5.6" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${n}</text></g>`;
+  const badge = (at, n) => `<g class="n"><circle cx="${at[0].toFixed(1)}" cy="${at[1].toFixed(1)}" r="4" fill="${NUM}" stroke="#fff" stroke-width=".8"/><text x="${at[0].toFixed(1)}" y="${(at[1] + 2).toFixed(1)}" text-anchor="middle" font-size="5.6" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${n}</text></g>`;
 
   // 따라 쓰기: 점은 칸 크기에 대한 비율로만 이 화면에 둔다
   const pad = $('pad'), cv = pad.firstElementChild, cx = cv.getContext('2d'); let ink = [], pen = null;
@@ -670,7 +677,7 @@ const Han = (() => {
     const X = i => (x0 + i * c).toFixed(2), Y = i => (y0 + i * c).toFixed(2), W = cols * c, trace = Math.round(cols / 3); let grid = '', half = '', body = '';
     for (let i = 0; i <= cols; i++) { grid += `M${X(i)} ${y0}V${y0 + 240}`; if (i < cols) half += `M${X(i + .5)} ${y0}V${y0 + 240}`; }
     for (let i = 0; i <= rows; i++) { grid += `M${x0} ${Y(i)}H${x0 + W}`; if (i < rows) half += `M${x0} ${Y(i + .5)}H${x0 + W}`; }
-    for (let y = 0; y < lines; y++) { const ch = chars[y % chars.length]; for (let x = 0; x <= trace; x++) body += `<g transform="translate(${X(x)} ${Y(y)}) scale(${(c / 100).toFixed(4)})">${strokes(path(ch), x ? '#C3CCEB' : INK)}${x || y >= chars.length ? '' : Han.glyph(ch).map((s, i) => `<text x="${s.at[0].toFixed(1)}" y="${(s.at[1] + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${FIX}" stroke="#fff" stroke-width="2.4" paint-order="stroke">${i + 1}</text>`).join('')}</g>`; }
+    for (let y = 0; y < lines; y++) { const ch = chars[y % chars.length]; for (let x = 0; x <= trace; x++) body += `<g transform="translate(${X(x)} ${Y(y)}) scale(${(c / 100).toFixed(4)})">${strokes(path(ch), x ? '#C3CCEB' : INK)}${x || y >= chars.length ? '' : Han.glyph(ch).map((s, i) => `<text x="${s.at[0].toFixed(1)}" y="${(s.at[1] + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${NUM}" stroke="#fff" stroke-width="2.4" paint-order="stroke">${i + 1}</text>`).join('')}</g>`; }
     const t = `${esc(r.src)} · ${r.han}`, size = Math.min(5.6, 176 / (r.src.length * .56 + r.han.length * .95)), cap = (x, s) => `<text x="${X(x)}" y="${y0 - 1.6}" font-size="3">${s}</text>`;
     return `<svg viewBox="0 0 186 266" role="img" aria-label="Phiếu luyện viết chữ Hàn: ${t}" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" fill="${INK}"><text x="${x0}" y="4" font-size="3.4">Phiếu luyện viết chữ Hàn</text><text x="${x0}" y="11" font-size="${size.toFixed(2)}" font-weight="700">${t}</text>${cap(0, 'Chữ mẫu')}${cap(1, 'Tô theo')}${cap(trace + 1, 'Tự viết')}<path d="${half}" fill="none" stroke="#C4C4C4" stroke-width=".12" stroke-dasharray=".7 .7"/><path d="${grid}" fill="none" stroke="#9A9A9A" stroke-width=".2"/>${body}<text x="${x0}" y="263.5" font-size="3">Hankan · ${ADDRESS}</text></svg>`;
   }
@@ -713,15 +720,16 @@ const Han = (() => {
     if (r !== 'closed') track(share ? 'vi_card_share' : 'vi_card_save'); $('saved').textContent = r === 'saved' ? 'Đã lưu ảnh vào thư mục tải xuống.' : '';
   }
 
-  $('who').addEventListener('input', () => { picks = []; update(); });
-  $('way').addEventListener('change', e => { way = e.target.value; update(); });
-  $('hanja').addEventListener('change', e => { const i = e.target.dataset.i; picks[i] = e.target.value; update(); $('hanja').querySelector(`[data-i="${i}"]`).focus(); }); $('class').addEventListener('input', roll);
+  const settled = f => () => { if (say) update(true); if (now.ok) f(); };   // 앞 결과가 남아 있는 동안 눌러도 칸에 적힌 이름으로
+  $('who').addEventListener('input', () => { picks = []; update(); }); $('who').addEventListener('change', () => { if (say) update(true); });
+  $('way').addEventListener('change', e => { way = e.target.value; update(true); });
+  $('hanja').addEventListener('change', e => { const i = e.target.dataset.i; picks[i] = e.target.value; update(true); $('hanja').querySelector(`[data-i="${i}"]`)?.focus(); }); $('class').addEventListener('input', roll);
   $('name').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; choose(b.dataset.c); document.querySelectorAll('#name button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (innerWidth < 800) $('write').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); });
   $('again').addEventListener('click', play); $('clear').addEventListener('click', () => { ink = []; paint(); });
-  $('print').addEventListener('click', () => print([now], 'one')); $('printAll').addEventListener('click', () => { if (group.length) print(group, 'class'); });
-  $('save').addEventListener('click', () => send(false)); $('share').addEventListener('click', () => send(true)); $('share').hidden = !navigator.share;
+  $('print').addEventListener('click', settled(() => print([now], 'one'))); $('printAll').addEventListener('click', () => { if (group.length) print(group, 'class'); });
+  $('save').addEventListener('click', settled(() => send(false))); $('share').addEventListener('click', settled(() => send(true))); $('share').hidden = !navigator.share;
   window.tenTiengHan = { card };   // 공유 그림(og.png)을 같은 그림으로 뽑을 때 쓴다
-  update(); roll();
+  update(true); roll();
 })();
 </script>
 </body>
