@@ -1062,7 +1062,7 @@ macOS 14 이상
 아이패드와 애플펜슬을 사고 어디에 쓸지 고민하시는 분
 
 ## hankan.who1.p
-오늘의 한 문장부터 써 보세요. 애플펜슬로 쓰면 필압까지 알려 줍니다.
+오늘의 한 문장부터 써 보세요. 애플펜슬로 쓰면 필압까지 알려 줍니다. <a href="/hankan/guide/ipad-apple-pencil/">아이패드와 애플펜슬로 할 수 있는 일</a>
 
 ## hankan.who2.t
 악필 교정을 시작하시는 분
@@ -1074,7 +1074,7 @@ macOS 14 이상
 내 글씨 폰트 만들기를 해 보고 싶은 분
 
 ## hankan.who3.p
-연습하며 잘 쓴 글자가 모입니다. 이용권이 있으면 폰트 파일로 받아 아이패드나 맥에 설치합니다.
+연습하며 잘 쓴 글자가 모입니다. 이용권이 있으면 폰트 파일로 받아 아이패드나 맥에 설치합니다. <a href="/hankan/guide/handwriting-font/">내 글씨로 폰트 만들기</a>
 
 ## hankan.pdf.t
 손글씨 연습지 PDF 무료 내려받기
@@ -6567,3 +6567,303 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 
 ## hankan/guide/bad-handwriting.s7.list
 <li><a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">국립국어원 답변: 한글 자모의 획순</a> (2014년 6월)</li><li><a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">뉴사우스웨일스대 한국어 교재 2과: 한글 쓰기</a> (영어, G. Shin, 2008)</li><li><a href="https://koreascience.kr/article/JAKO201922850163301.pdf" target="_blank" rel="noopener">한글 글씨쓰기를 재는 방법을 다룬 국내 논문</a> (2019). 쓰기 장애가 있는 아동은 글씨의 크기와 기울기, 모양이 고르지 않다고 소개합니다.</li>
+
+## hankan/guide/handwriting-font.title
+내 글씨로 폰트 만들기: 세 가지 방법과 설치 | 한칸 문방구
+
+## hankan/guide/handwriting-font.desc
+내 글씨로 폰트를 만드는 세 가지 방법과 필요한 것, 한글 폰트에 글자가 많이 드는 이유, 만든 폰트를 아이패드와 맥에 설치하는 순서를 적었습니다.
+
+## hankan/guide/handwriting-font.crumbs
+앱=/apps/, 한칸 문방구=/hankan/, 내 글씨로 폰트 만들기
+
+## hankan/guide/handwriting-font.og
+{{SITE}}/hankan/og-hankan-ko.png
+
+## hankan/guide/handwriting-font.h1
+내 글씨로 폰트 만들기
+
+## hankan/guide/handwriting-font.lead
+방법은 셋입니다. 종이에 써서 맡기거나 폰트 편집 프로그램으로 직접 만들거나 앱에 쓰면서 글자를 모읍니다. 맡기면 70만 원 이상 들고 직접 만들면 글자마다 손이 갑니다.
+
+## hankan/guide/handwriting-font.s1.t
+먼저 확인할 것: 필요한 글자 수
+
+## hankan/guide/handwriting-font.s1.p1
+영문은 대문자와 소문자를 합쳐 52자입니다. 한글은 첫 자음 19개와 모음 21개에 받침 27개, 받침이 없는 경우까지 짝지으면 <a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">11,172자</a>가 됩니다. 한글 폰트에 품이 많이 드는 이유입니다.
+
+## hankan/guide/handwriting-font.s1.p2
+자주 쓰는 글자만 추린 <a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">2,350자 목록</a>도 있습니다. 어디에 쓸지 정하면 필요한 글자 수가 보입니다.
+
+## hankan/guide/handwriting-font.s1.ul
+<li>이름표나 카드처럼 문구가 정해져 있으면 그 문구에 든 글자만 있으면 됩니다. 문구를 적어 놓고 겹치는 글자를 빼고 세어 보세요.</li><li>편지나 문서에 두루 쓰려면 2,350자를 기준으로 잡습니다.</li><li>폰트에 없는 글자는 다른 글씨체로 나올 수 있습니다. 자주 쓰는 이름과 낱말부터 확인하세요.</li>
+
+## hankan/guide/handwriting-font.s2.t
+종이에 써서 맡기기
+
+## hankan/guide/handwriting-font.s2.p1
+정해진 용지에 글자를 쓰면 만드는 곳에서 폰트 파일로 바꿔 줍니다. 비용은 70만 원 이상 듭니다. 맡기기 전에 이것을 물어보세요.
+
+## hankan/guide/handwriting-font.s2.ul
+<li>몇 자를 써야 하는지, 용지와 펜이 정해져 있는지</li><li>폰트에 글자가 모두 몇 자 들어가는지</li><li>폰트의 권리가 누구에게 있는지, 상업 용도로 써도 되는지</li><li>받는 파일이 .ttf나 .otf인지, 마음에 들지 않는 글자를 고쳐 주는지</li>
+
+## hankan/guide/handwriting-font.s3.t
+폰트 편집 프로그램으로 직접 만들기
+
+## hankan/guide/handwriting-font.s3.p1
+폰트 편집 프로그램 가운데 FontForge는 무료로 공개되어 있습니다. 설명서는 영어입니다.
+
+## hankan/guide/handwriting-font.s3.ol
+<li>진한 펜으로 <a href="/hankan/#practice">칸이 있는 종이</a>에 한 칸에 한 글자씩 씁니다.</li><li>종이를 스캔하고 글자마다 그림으로 자릅니다.</li><li>프로그램에서 그 글자의 칸을 열고 그림을 불러옵니다.</li><li>그림을 따라 <a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">글자의 외곽선</a>을 그립니다. 그림 프로그램에서 만든 <a href="https://fontforge.org/docs/tutorial/importexample.html" target="_blank" rel="noopener">외곽선(SVG, EPS)을 불러와도</a> 됩니다.</li><li>글자를 다 넣으면 폰트 파일로 만듭니다.</li>
+
+## hankan/guide/handwriting-font.s3.p2
+글자마다 되풀이하는 일이라 처음에는 짧은 문구 하나에 든 글자만 만들어 보는 편이 좋습니다.
+
+## hankan/guide/handwriting-font.s4.t
+앱에 쓰면서 모으기
+
+## hankan/guide/handwriting-font.s4.p1
+<a href="/hankan/">한칸 문방구</a>는 아이패드와 아이폰에서 글씨를 연습하는 앱입니다. 연습하며 잘 쓴 글자가 한 자씩 모이고, 모은 글자로 폰트 파일을 만듭니다. 폰트 파일 받기는 이용권으로 열립니다.
+
+## hankan/guide/handwriting-font.s4.p2
+아직 만들 수 없는 글자는 폰트에 들어가지 않습니다. 글씨를 더 모아 다시 받으면 글자가 늘어납니다. 내 글씨로 만든 폰트는 내 것이며 개인 용도와 상업 용도로 모두 쓸 수 있습니다(<a href="/hankan/terms.html">이용약관</a>).
+
+## hankan/guide/handwriting-font.s5.t
+만든 폰트를 설치하는 법
+
+## hankan/guide/handwriting-font.s5.ul
+<li>맥: Finder에서 폰트 파일을 두 번 클릭하고 「설치」를 클릭합니다. <a href="https://support.apple.com/ko-kr/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">.ttf와 .otf 파일</a>을 설치할 수 있습니다.</li><li>아이패드: 애플은 <a href="https://support.apple.com/ko-kr/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">서체가 든 앱을 받아 그 앱에서 설치하는 방법</a>을 안내합니다.</li><li>한칸에서 아이패드로: 「iPad에 깔기」를 누르고 Safari가 물으면 「허용」을 누릅니다. 설정 앱에서 「프로필이 다운로드됨」을 누르고 「설치」를 누릅니다.</li><li>한칸에서 맥으로: 「Mac으로 보내기」로 파일을 보내고 맥에서 그 파일을 두 번 클릭합니다.</li>
+
+## hankan/guide/handwriting-font.src.t
+참고한 자료
+
+## hankan/guide/handwriting-font.src.ul
+<li><a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">유니코드: 한글 글자 수</a> (영어)</li><li><a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">위키백과: KS X 1001, 자주 쓰는 한글 2,350자</a></li><li><a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">FontForge 설명서: 그림을 불러와 글자 만들기</a> (영어)</li><li><a href="https://support.apple.com/ko-kr/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">Apple 지원: 맥에서 서체 설치하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">Apple 지원: 아이패드에서 서체 설치 및 관리하기</a></li><li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+
+## hankan/guide/ipad-apple-pencil.title
+아이패드와 애플펜슬로 할 수 있는 일 | 한칸 문방구
+
+## hankan/guide/ipad-apple-pencil.desc
+애플펜슬로 할 수 있는 필기, 그림, 문서 표시, 손글씨 연습을 아이패드에 든 기능부터 적었습니다. 내 애플펜슬이 되는 기능도 확인하세요.
+
+## hankan/guide/ipad-apple-pencil.crumbs
+앱=/apps/, 한칸 문방구=/hankan/, 아이패드와 애플펜슬
+
+## hankan/guide/ipad-apple-pencil.og
+{{SITE}}/hankan/og-hankan-ko.png
+
+## hankan/guide/ipad-apple-pencil.h1
+아이패드와 애플펜슬로 할 수 있는 일
+
+## hankan/guide/ipad-apple-pencil.lead
+필기, 그림, 문서 표시, 손글씨 연습을 할 수 있습니다. 앞의 셋은 애플의 메모와 Freeform, 마크업으로 바로 시작할 수 있으니 앱을 사기 전에 이것부터 써 보세요.
+
+## hankan/guide/ipad-apple-pencil.s1.t
+먼저 내 애플펜슬 확인하기
+
+## hankan/guide/ipad-apple-pencil.s1.p1
+애플펜슬은 종류마다 되는 기능이 다릅니다. <a href="https://support.apple.com/ko-kr/108937" target="_blank" rel="noopener">아이패드와 맞는 애플펜슬 목록</a>에서 내 것을 먼저 찾으세요.
+
+## hankan/guide/ipad-apple-pencil.s1.ul
+<li>꾹 눌러 선을 진하게: 1세대, 2세대, 프로</li><li>몸통을 두 번 탭해 도구 바꾸기: 2세대, 프로</li><li>몸통을 꼭 쥐어 도구 꺼내기: 프로</li>
+
+## hankan/guide/ipad-apple-pencil.s2.t
+필기
+
+## hankan/guide/ipad-apple-pencil.s2.ul
+<li>잠금 화면을 애플펜슬로 탭하면 바로 쓸 수 있고 쓴 것은 메모 앱에 저장됩니다(<a href="https://support.apple.com/ko-kr/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">지원되는 모델</a>).</li><li>화면 오른쪽 아래 모서리에서 애플펜슬을 쓸어넘기고 메모를 탭하면 빠른 메모가 열립니다.</li><li>글자를 넣는 칸에 손으로 쓰면 입력한 글자로 바뀝니다. <a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">한국어도 지원합니다</a>. 설정 › Apple Pencil에서 「손글씨 입력」을 켜세요.</li>
+
+## hankan/guide/ipad-apple-pencil.s3.t
+그림
+
+## hankan/guide/ipad-apple-pencil.s3.ul
+<li>애플펜슬을 기울이면 도구에 따라 그림자가 지거나 선 두께가 달라집니다.</li><li>Freeform은 끝없이 넓은 판입니다. 그림과 사진, 링크를 한곳에 모으고 다른 사람과 함께 그릴 수 있습니다.</li>
+
+## hankan/guide/ipad-apple-pencil.s4.t
+문서와 사진에 표시하기
+
+## hankan/guide/ipad-apple-pencil.s4.ul
+<li>메모, 사진처럼 마크업을 지원하는 앱에서 문서와 그림에 글, 도형, 서명을 넣습니다.</li><li>화면 왼쪽 아래 모서리에서 애플펜슬을 쓸어넘기면 스크린샷이 찍힙니다. 그 위에 바로 표시해 보낼 수 있습니다.</li>
+
+## hankan/guide/ipad-apple-pencil.s5.t
+손글씨 연습
+
+## hankan/guide/ipad-apple-pencil.s5.p1
+메모나 Freeform에 짧은 문장을 하나 쓰고 다음 날 같은 문장을 그 아래에 쓰세요. 나란히 놓으면 달라진 곳이 보입니다.
+
+## hankan/guide/ipad-apple-pencil.s5.p2
+무엇부터 고칠지 모르겠다면 <a href="/hankan/guide/bad-handwriting/">악필 교정, 어디부터 고칠까</a>에 모양과 크기, 기울기를 보는 순서를 적어 두었습니다.
+
+## hankan/guide/ipad-apple-pencil.s6.t
+한글 손글씨를 고쳐 주는 앱
+
+## hankan/guide/ipad-apple-pencil.s6.p1
+<a href="/hankan/">한칸 문방구</a>는 한글 손글씨를 한 칸씩 연습하는 앱입니다. 아이패드와 아이폰에서 펜이나 손가락으로 씁니다.
+
+## hankan/guide/ipad-apple-pencil.s6.ul
+<li>오늘의 한 문장: 날마다 한 문장을 따라 씁니다. 늘 무료입니다.</li><li>글씨 교정: 획 순서와 모양을 점수로 보고 고칠 획을 짚어 줍니다. 애플펜슬로 쓰면 필압도 알려 줍니다. 5분 글씨 진단과 레벨 1~3은 늘 무료입니다.</li><li>다이어리: 달력에서 날짜를 골라 손으로 쓰고 사진과 스티커를 붙입니다.</li>
+
+## hankan/guide/ipad-apple-pencil.src.t
+참고한 자료
+
+## hankan/guide/ipad-apple-pencil.src.ul
+<li><a href="https://support.apple.com/ko-kr/108937" target="_blank" rel="noopener">Apple 지원: Apple Pencil 호환성</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipadc55b6c7a/ipados" target="_blank" rel="noopener">Apple 지원: Apple Pencil로 그림 그리기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad89415cd5/ipados" target="_blank" rel="noopener">Apple 지원: Apple Pencil로 더 많은 작업 수행하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">Apple 지원: 메모 빠르게 작성하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad8869ac3a/ipados" target="_blank" rel="noopener">Apple 지원: 마크업 사용하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad9c59637d/ipados" target="_blank" rel="noopener">Apple 지원: Freeform 시작하기</a></li><li><a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Apple: 기능별 지원 언어</a> (영어)</li>
+
+## diskone/help/ssd-health.title
+맥 SSD 수명 확인하는 법 | 몽글비제작소
+
+## diskone/help/ssd-health.desc
+시스템 정보와 터미널에서 맥 SSD의 S.M.A.R.T. 상태를 보는 법, 결과를 읽는 법, 외장 SSD가 안 보이는 이유와 남은 수명을 보는 법
+
+## diskone/help/ssd-health.crumbs
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 맥 SSD 수명 확인하는 법
+
+## diskone/help/ssd-health.og
+{{SITE}}/img/og-security.png
+
+## diskone/help/ssd-health.h1
+맥 SSD 수명 확인하는 법
+
+## diskone/help/ssd-health.lead
+맥에 들어 있는 「시스템 정보」에서 SSD에 고장 신호가 있는지 볼 수 있습니다. 다만 남은 수명이 몇 퍼센트인지는 나오지 않습니다. 그 숫자를 보려면 SSD의 기록을 읽는 프로그램이 따로 필요합니다.
+
+## diskone/help/ssd-health.s1.t
+1. 시스템 정보에서 보기
+
+## diskone/help/ssd-health.s1.ol
+<li><kbd>option</kbd> 키를 누른 채 Apple 메뉴를 열고 「시스템 정보」를 고릅니다.</li><li>왼쪽 「하드웨어」에서 「NVMExpress」를 누릅니다.</li><li>SSD를 고르고 「S.M.A.R.T. 상태」를 봅니다.</li>
+
+## diskone/help/ssd-health.s1.p1
+디스크 유틸리티에서도 됩니다. 디스크를 고르고 도구 막대의 <a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">「정보」 버튼</a>을 누르세요.
+
+## diskone/help/ssd-health.s2.t
+2. 결과 읽기
+
+## diskone/help/ssd-health.s2.ul
+<li>검사됨(Verified): SSD가 고장 신호를 알리지 않았다는 뜻입니다. 수명이 많이 남았다는 뜻은 아닙니다.</li><li>실패(Failing), 또는 치명적인 하드웨어 오류가 있다는 메시지: 새 파일을 쓰지 말고 백업부터 하세요. 순서는 <a href="/diskone/help/before-recovery/">디스크가 위험하다고 나왔을 때</a>에 있습니다.</li><li>지원하지 않음(Not Supported): 맥이 이 디스크의 상태를 읽지 못한 것입니다. 좋은지 나쁜지 알 수 없습니다.</li>
+
+## diskone/help/ssd-health.s3.t
+3. 터미널에서 보기
+
+## diskone/help/ssd-health.s3.p1
+「터미널」을 열고 아래 한 줄을 붙여 넣은 뒤 return 키를 누릅니다. 상태를 읽기만 하는 명령입니다.
+
+## diskone/help/ssd-health.s3.code
+diskutil info disk0 | grep SMART
+
+## diskone/help/ssd-health.s3.p2
+「SMART Status: Verified」처럼 한 줄이 나옵니다. disk0은 보통 맥에 든 SSD입니다. 다른 디스크의 번호는 <code>diskutil list</code>로 확인하세요.
+
+## diskone/help/ssd-health.s3.p3
+터미널에 익숙하다면 <a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools</a>라는 공개 프로그램을 따로 설치해 SSD의 자세한 기록을 읽을 수도 있습니다.
+
+## diskone/help/ssd-health.s4.t
+외장 SSD가 안 보일 때
+
+## diskone/help/ssd-health.s4.p1
+외장 SSD는 케이스 안의 연결 칩이 상태 정보를 맥에 넘겨 주어야 보입니다. 넘겨 주지 않는 칩이 든 케이스라면 멀쩡한 SSD도 상태가 나오지 않습니다. 디스크가 파인더에도 없다면 <a href="/diskone/help/disk-not-showing/">외장 디스크가 갑자기 안 보일 때</a>를 보세요.
+
+## diskone/help/ssd-health.s5.t
+앞으로 몇 년 쓸지 어림하기
+
+## diskone/help/ssd-health.s5.p1
+「활성 상태 보기」의 <a href="https://support.apple.com/ko-kr/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">「디스크」</a>에는 디스크에 쓴 데이터 양이 나옵니다. 맥을 끄지 않고 아침과 저녁의 숫자를 빼면 그날 쓴 양입니다. 이 값을 <a href="/diskone/ssd-life/">SSD 수명 계산기</a>에 넣으면 몇 년쯤인지 어림할 수 있습니다.
+
+## diskone/help/ssd-health.s6.t
+디스크원으로 보기
+
+## diskone/help/ssd-health.s6.p1
+<a href="/diskone/">디스크원</a>은 SSD가 스스로 기록한 남은 수명, 사용 시간, 쓴 양, 온도를 한 화면에 보여 주는 맥용 앱입니다. 남은 수명 숫자는 NVMe SSD에서만 나옵니다. 지금까지처럼 쓰면 얼마나 갈지도 어림해 줍니다.
+
+## diskone/help/ssd-health.s6.p2
+일부 외장 케이스는 건강 정보를 넘겨 주지 않습니다. 그럴 때는 읽을 수 없다고 표시합니다. 일부 기능은 PRO 기능입니다.
+
+## diskone/help/ssd-health.src.t
+참고한 자료
+
+## diskone/help/ssd-health.src.ul
+<li><a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">Apple 지원: Mac 디스크의 장애 가능성 확인하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/mac-help/syspr35536/mac" target="_blank" rel="noopener">Apple 지원: Mac에 관한 시스템 정보 보기</a></li><li><a href="https://support.apple.com/ko-kr/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">Apple 지원: 디스크 활성 상태 보기</a></li><li><a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools: USB 연결 칩마다 지원이 다르다는 안내</a> (영어)</li><li>화면 이름과 명령은 macOS 27.3에서 확인했습니다.</li>
+
+## diskone/help.nav-ssd-health
+맥 SSD 수명 확인하는 법
+
+## diskone/ssd-life.healthlink
+<a href="/diskone/help/ssd-health/">지금 SSD 상태는? 맥 SSD 수명 확인하는 법</a>
+
+## diskone/help/disk-speed.title
+외장하드·외장 SSD 속도 재는 법, 느릴 때 볼 것 | 몽글비제작소
+
+## diskone/help/disk-speed.desc
+맥에서 외장하드와 외장 SSD 속도를 재는 법, 연결 속도를 확인하는 곳, 느릴 때 케이블과 포트, SSD 저장 칸 종류를 보는 순서
+
+## diskone/help/disk-speed.crumbs
+앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 외장 디스크 속도 재는 법
+
+## diskone/help/disk-speed.og
+{{SITE}}/img/og-security.png
+
+## diskone/help/disk-speed.h1
+외장하드와 외장 SSD 속도 재는 법, 느릴 때 볼 것
+
+## diskone/help/disk-speed.lead
+큰 파일 하나를 복사하고 파일 크기를 걸린 시간으로 나누세요. 5GB를 10초에 옮겼다면 1초에 500MB입니다. 생각보다 느리면 케이블, 포트, SSD의 저장 칸 종류를 차례로 봅니다.
+
+## diskone/help/disk-speed.s1.t
+1. 복사로 재기
+
+## diskone/help/disk-speed.s1.ol
+<li>맥에 있는 영상처럼 5GB가 넘는 파일을 하나 고릅니다.</li><li>외장 디스크로 복사하면서 걸린 시간을 잽니다.</li><li>파일 크기를 시간으로 나눕니다. 1GB는 1,000MB로 셉니다. 이것이 쓰기 속도입니다.</li><li>외장 디스크를 꺼냈다가 다시 꽂고 그 파일을 맥으로 복사합니다. 이것이 읽기 속도입니다.</li>
+
+## diskone/help/disk-speed.s1.p1
+작은 파일 여러 개를 옮기면 훨씬 느리게 나오니 파일 하나로 재세요. 복사 속도는 두 디스크 가운데 느린 쪽을 넘지 못합니다.
+
+## diskone/help/disk-speed.s1.p2
+위험하다고 나온 디스크에는 재지 마세요. <a href="/diskone/help/before-recovery/">복구 전에 할 일</a>이 먼저입니다.
+
+## diskone/help/disk-speed.s2.t
+2. 연결 속도 확인하기
+
+## diskone/help/disk-speed.s2.p1
+<kbd>option</kbd> 키를 누른 채 Apple 메뉴에서 「시스템 정보」를 엽니다. 「USB」에서 외장 디스크를 골라 「링크 속도」를 보거나, 「Thunderbolt/USB4」에서 「속도」를 봅니다. 여기 나오는 Gb를 8로 나누면 1초에 옮길 수 있는 GB의 한도입니다.
+
+## diskone/help/disk-speed.s2.ul
+<li>480Mb: 1초에 60MB까지</li><li>5Gb: 1초에 625MB까지</li><li>10Gb: 1초에 1,250MB까지</li><li>40Gb: 1초에 5,000MB까지</li>
+
+## diskone/help/disk-speed.s2.p2
+실제 속도는 한도보다 낮습니다. 잰 값이 한도에 가깝다면 디스크보다 연결이 속도를 막고 있는 것입니다.
+
+## diskone/help/disk-speed.s3.t
+3. 케이블과 포트
+
+## diskone/help/disk-speed.s3.ul
+<li>케이블: 충전용 케이블은 모양이 같아도 느릴 수 있습니다. 애플의 USB-C 충전 케이블은 <a href="https://support.apple.com/ko-kr/118204" target="_blank" rel="noopener">480Mb로 제한됩니다</a>. 디스크에 딸려 온 케이블로 바꿔 보세요.</li><li>포트: 같은 모양이라도 포트마다 속도가 다릅니다. <a href="https://support.apple.com/ko-kr/109523" target="_blank" rel="noopener">Mac의 포트 식별하기</a>에서 내 맥의 포트를 확인하세요.</li><li>허브: 빼고 맥에 바로 꽂아 다시 재 보세요.</li>
+
+## diskone/help/disk-speed.s3.p1
+케이블을 새로 살 때 볼 표시는 <a href="/diskone/help/#slow">느린 연결로 나왔을 때</a>에 적어 두었습니다. 디스크가 아예 안 보이면 <a href="/diskone/help/disk-not-showing/">외장 디스크가 갑자기 안 보일 때</a>를 보세요.
+
+## diskone/help/disk-speed.s4.t
+4. SSD의 저장 칸 종류
+
+## diskone/help/disk-speed.s4.p1
+처음에는 빠르다가 큰 파일을 옮기는 도중에 뚝 느려진다면 고장이 아닐 수 있습니다. SSD는 일부를 빠른 임시 공간으로 쓰고 그곳이 차면 원래 속도로 돌아갑니다.
+
+## diskone/help/disk-speed.s4.ul
+<li>TLC: 저장 칸 하나에 3비트를 담습니다. 용량과 값, 속도가 고른 편입니다.</li><li>QLC: 저장 칸 하나에 4비트를 담습니다. 같은 값에 용량이 크지만 읽기보다 쓰기가 느린 편입니다.</li><li>빈 공간: 많이 비어 있을수록 빠른 구간이 길어집니다. 디스크가 거의 찼다면 비우고 다시 재 보세요.</li><li>외장하드: SSD가 아닌 하드디스크는 원래 SSD보다 느립니다.</li>
+
+## diskone/help/disk-speed.s5.t
+디스크원으로 재기
+
+## diskone/help/disk-speed.s5.p1
+<a href="/diskone/">디스크원</a>은 5GB, 20GB, 100GB 가운데 골라 쓰기와 읽기 속도를 재는 맥용 앱입니다. 잰 값을 공식 속도, 연결 방식의 한도와 나란히 보여 주고 오래 쓸 때 속도가 떨어지는 지점을 그래프로 그립니다.
+
+## diskone/help/disk-speed.s5.p2
+맥의 포트마다 무엇이 몇 Gb로 연결됐는지도 볼 수 있습니다. 디스크를 빠르게 하는 앱은 아닙니다. 일부 기능은 PRO 기능입니다.
+
+## diskone/help/disk-speed.src.t
+참고한 자료
+
+## diskone/help/disk-speed.src.ul
+<li><a href="https://support.apple.com/ko-kr/118204" target="_blank" rel="noopener">Apple 지원: Thunderbolt 케이블과 USB-C 충전 케이블의 속도</a></li><li><a href="https://support.apple.com/ko-kr/109523" target="_blank" rel="noopener">Apple 지원: Mac의 포트 식별하기</a></li><li><a href="https://www.ibm.com/think/insights/qlc-vs-tlc" target="_blank" rel="noopener">IBM: TLC와 QLC의 차이</a> (영어)</li><li><a href="https://www.advantech.com/en/resources/news/maximizing-ssd-performance-with-slc-cache" target="_blank" rel="noopener">Advantech: SSD의 빠른 임시 공간과 빈 공간</a> (영어)</li><li>화면 이름은 macOS 27.3에서 확인했습니다.</li>
+
+## diskone/help.nav-disk-speed
+외장 디스크 속도 재는 법

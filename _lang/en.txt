@@ -1077,7 +1077,7 @@ Who it is for
 You bought an iPad and Apple Pencil and wonder what to do with them
 
 ## hankan.who1.p
-Start with the sentence of the day. With Apple Pencil, the app also reads your pressure.
+Start with the sentence of the day. With Apple Pencil, the app also reads your pressure. <a href="/hankan/guide/ipad-apple-pencil/">What to do with an iPad and Apple Pencil</a>
 
 ## hankan.who2.t
 You want neater Korean handwriting
@@ -1089,7 +1089,7 @@ A five-minute check finds your habits first. The check and levels 1 to 3 are alw
 You want to make a font from your handwriting
 
 ## hankan.who3.p
-Your best letters gather as you practise. With a pass, download them as a font file for iPad or Mac.
+Your best letters gather as you practise. With a pass, download them as a font file for iPad or Mac. <a href="/hankan/guide/handwriting-font/">How to make a font from your handwriting</a>
 
 ## hankan.pdf.t
 Free handwriting practice sheets (PDF)
@@ -6518,3 +6518,303 @@ Sources
 
 ## hankan/guide/bad-handwriting.s7.list
 <li><a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">National Institute of Korean Language: reply on Hangul stroke order</a> (in Korean, June 2014)</li><li><a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">UNSW Korean textbook, Unit 2: Writing Hangeul</a> (G. Shin, 2008)</li><li><a href="https://koreascience.kr/article/JAKO201922850163301.pdf" target="_blank" rel="noopener">A 2019 Korean study on measuring handwriting</a> (in Korean). It describes uneven size, slant and shape in the writing of children with writing disorders.</li>
+
+## hankan/guide/handwriting-font.title
+How to Make a Korean Font from Your Handwriting
+
+## hankan/guide/handwriting-font.desc
+Three ways to turn your Korean handwriting into a font, what each one needs, why Hangul fonts need so many characters, and how to install yours.
+
+## hankan/guide/handwriting-font.crumbs
+Apps=/apps/, Hankan=/hankan/, Handwriting font
+
+## hankan/guide/handwriting-font.og
+{{SITE}}/en/hankan/og-hankan-en.png
+
+## hankan/guide/handwriting-font.h1
+How to make a font from your Korean handwriting
+
+## hankan/guide/handwriting-font.lead
+There are three ways: write on paper and have a studio make it, build it yourself in a font editor, or collect letters in an app as you write. A studio in Korea costs ₩700,000 or more. Building it yourself means working on every character.
+
+## hankan/guide/handwriting-font.s1.t
+First, count the characters you need
+
+## hankan/guide/handwriting-font.s1.p1
+English needs 52 letters, counting capitals and lowercase. Korean combines 19 first consonants and 21 vowels with 27 final consonants or none, which makes <a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">11,172 syllables</a>. That is why a Korean font takes so much work.
+
+## hankan/guide/handwriting-font.s1.p2
+There is also a <a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">list of 2,350 common syllables</a> (in Korean). Decide where you will use the font and the number becomes clear.
+
+## hankan/guide/handwriting-font.s1.ul
+<li>For fixed wording, such as a name tag or card, you only need the syllables in it. Write the text down and count each one once.</li><li>For letters and documents, take 2,350 as your guide.</li><li>A syllable missing from the font may appear in a different typeface. Check the names and words you use most.</li>
+
+## hankan/guide/handwriting-font.s2.t
+Write on paper and have it made
+
+## hankan/guide/handwriting-font.s2.p1
+You fill in a set form and the studio turns it into a font file. Expect to pay ₩700,000 or more. Ask these questions first.
+
+## hankan/guide/handwriting-font.s2.ul
+<li>How many characters must I write, and is there a set form or pen?</li><li>How many characters will the finished font contain?</li><li>Who owns the font, and may I use it commercially?</li><li>Will I get a .ttf or .otf file, and can letters be corrected?</li>
+
+## hankan/guide/handwriting-font.s3.t
+Build it yourself in a font editor
+
+## hankan/guide/handwriting-font.s3.p1
+FontForge is one font editor you can download for free.
+
+## hankan/guide/handwriting-font.s3.ol
+<li>Write one syllable per square on <a href="/hankan/#practice">squared paper</a> with a dark pen.</li><li>Scan the page and crop each syllable into its own image.</li><li>Open the slot for that syllable in the editor and import the image.</li><li>Draw <a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">the outline</a> over the image. You can also <a href="https://fontforge.org/docs/tutorial/importexample.html" target="_blank" rel="noopener">import an outline (SVG or EPS)</a> made in a drawing program.</li><li>When every syllable is in, generate the font file.</li>
+
+## hankan/guide/handwriting-font.s3.p2
+You repeat this for each syllable, so try just the ones in a short phrase first.
+
+## hankan/guide/handwriting-font.s4.t
+Collect letters in an app as you write
+
+## hankan/guide/handwriting-font.s4.p1
+Our app <a href="/hankan/">Hankan</a> is for practising Korean handwriting on iPad and iPhone. Your best letters gather one by one and become a font file. Downloading the font file needs a pass.
+
+## hankan/guide/handwriting-font.s4.p2
+Syllables that cannot be made yet are left out. Write more, download again and the font grows. A font made from your own handwriting is yours, for both personal and commercial use (<a href="/hankan/terms.html">Terms of Use</a>).
+
+## hankan/guide/handwriting-font.s5.t
+Install your font
+
+## hankan/guide/handwriting-font.s5.ul
+<li>Mac: double-click the font file in the Finder, then click Install. You can install <a href="https://support.apple.com/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">.ttf and .otf files</a>.</li><li>iPad: Apple’s guide is to <a href="https://support.apple.com/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">get an app that contains fonts and install them from that app</a>.</li><li>From Hankan to iPad: tap Install on iPad and allow it when Safari asks. In Settings, tap Profile Downloaded, then Install.</li><li>From Hankan to Mac: tap Send to Mac, then double-click the file on your Mac.</li>
+
+## hankan/guide/handwriting-font.src.t
+Sources
+
+## hankan/guide/handwriting-font.src.ul
+<li><a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">Unicode: number of Hangul syllables</a></li><li><a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">Wikipedia: KS X 1001 and its 2,350 syllables</a> (in Korean)</li><li><a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">FontForge documentation: creating a glyph from an image</a></li><li><a href="https://support.apple.com/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">Apple Support: install fonts on Mac</a></li><li><a href="https://support.apple.com/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">Apple Support: install and manage fonts on iPad</a></li><li><a href="/hankan/terms.html">Hankan Terms of Use</a></li>
+
+## hankan/guide/ipad-apple-pencil.title
+What to Do with an iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.desc
+Notes, drawing, marking up documents and learning to write Korean: what you can do with Apple Pencil, starting with what is already on your iPad.
+
+## hankan/guide/ipad-apple-pencil.crumbs
+Apps=/apps/, Hankan=/hankan/, iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.og
+{{SITE}}/en/hankan/og-hankan-en.png
+
+## hankan/guide/ipad-apple-pencil.h1
+What to do with an iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.lead
+Take notes, draw, mark up documents and practise handwriting, including a new script such as Korean. You can start the first three in Apple’s Notes, Freeform and Markup, so try those before you buy an app.
+
+## hankan/guide/ipad-apple-pencil.s1.t
+Check which Apple Pencil you have
+
+## hankan/guide/ipad-apple-pencil.s1.p1
+Features differ by model. Find yours in <a href="https://support.apple.com/108937" target="_blank" rel="noopener">Apple’s compatibility list</a> first.
+
+## hankan/guide/ipad-apple-pencil.s1.ul
+<li>Press harder for a darker line: 1st generation, 2nd generation and Pro</li><li>Double-tap the barrel to switch tools: 2nd generation and Pro</li><li>Squeeze the barrel to bring up tools: Pro</li>
+
+## hankan/guide/ipad-apple-pencil.s2.t
+Notes
+
+## hankan/guide/ipad-apple-pencil.s2.ul
+<li>Tap the Lock Screen with Apple Pencil and start writing. It is saved in Notes (<a href="https://support.apple.com/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">supported models</a>).</li><li>Swipe from the bottom-right corner with Apple Pencil and tap the note to open a Quick Note.</li><li>Write in any text field and your handwriting turns into typed text. <a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Korean is supported</a> too. Turn on Scribble in Settings › Apple Pencil.</li>
+
+## hankan/guide/ipad-apple-pencil.s3.t
+Drawing
+
+## hankan/guide/ipad-apple-pencil.s3.ul
+<li>Tilt Apple Pencil to shade or change the line width, depending on the tool.</li><li>Freeform gives you an endless canvas. Gather drawings, photos and links in one place and draw with other people.</li>
+
+## hankan/guide/ipad-apple-pencil.s4.t
+Marking up documents and photos
+
+## hankan/guide/ipad-apple-pencil.s4.ul
+<li>In apps that support Markup, such as Notes and Photos, add text, shapes and signatures to documents and images.</li><li>Swipe from the bottom-left corner with Apple Pencil to take a screenshot, then write on it and send it.</li>
+
+## hankan/guide/ipad-apple-pencil.s5.t
+Writing practice for Korean learners
+
+## hankan/guide/ipad-apple-pencil.s5.p1
+Write one short Korean sentence in Notes or Freeform. The next day, write the same sentence below it. Side by side, you can see what changed.
+
+## hankan/guide/ipad-apple-pencil.s5.p2
+Not sure what to work on? <a href="/hankan/guide/bad-handwriting/">How to improve your Korean handwriting</a> explains how to check block shape, size, slant and stroke order.
+
+## hankan/guide/ipad-apple-pencil.s6.t
+An app for Korean handwriting
+
+## hankan/guide/ipad-apple-pencil.s6.p1
+Our app <a href="/hankan/">Hankan</a> lets you practise Hangul one square at a time, on iPad or iPhone, with a pencil or your finger.
+
+## hankan/guide/ipad-apple-pencil.s6.ul
+<li>Sentence of the day: copy one Korean sentence a day. Always free.</li><li>Correction: stroke order and shape get scores, and the app shows which stroke to fix. With Apple Pencil it also reads your pressure. The five-minute check and levels 1 to 3 are always free.</li><li>Diary: pick a date, write by hand, and add photos and stickers.</li>
+
+## hankan/guide/ipad-apple-pencil.src.t
+Sources
+
+## hankan/guide/ipad-apple-pencil.src.ul
+<li><a href="https://support.apple.com/108937" target="_blank" rel="noopener">Apple Support: Apple Pencil compatibility</a></li><li><a href="https://support.apple.com/guide/ipad/ipadc55b6c7a/ipados" target="_blank" rel="noopener">Apple Support: draw with Apple Pencil</a></li><li><a href="https://support.apple.com/guide/ipad/ipad89415cd5/ipados" target="_blank" rel="noopener">Apple Support: do more with Apple Pencil</a></li><li><a href="https://support.apple.com/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">Apple Support: quickly write notes</a></li><li><a href="https://support.apple.com/guide/ipad/ipad8869ac3a/ipados" target="_blank" rel="noopener">Apple Support: use Markup</a></li><li><a href="https://support.apple.com/guide/ipad/ipad9c59637d/ipados" target="_blank" rel="noopener">Apple Support: get started with Freeform</a></li><li><a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Apple: feature availability by language</a></li>
+
+## diskone/help/ssd-health.title
+How to Check SSD Health on a Mac | Monglebee Works
+
+## diskone/help/ssd-health.desc
+Check your Mac SSD’s S.M.A.R.T. status in System Information or Terminal, read the result, and see why an external SSD may show nothing.
+
+## diskone/help/ssd-health.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Check your Mac’s SSD health
+
+## diskone/help/ssd-health.og
+{{SITE}}/img/og-security.png
+
+## diskone/help/ssd-health.h1
+How to check SSD health on a Mac
+
+## diskone/help/ssd-health.lead
+System Information, which comes with your Mac, shows whether the SSD reports a sign of failure. It does not show how many percent of its life is left. For that number you need a separate program that reads the SSD’s own records.
+
+## diskone/help/ssd-health.s1.t
+1. Look in System Information
+
+## diskone/help/ssd-health.s1.ol
+<li>Hold the <kbd>option</kbd> key, open the Apple menu and choose System Information.</li><li>Under Hardware on the left, click NVMExpress.</li><li>Select the SSD and find S.M.A.R.T. status.</li>
+
+## diskone/help/ssd-health.s1.p1
+Disk Utility works too. Select the disk and click <a href="https://support.apple.com/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">the Info button</a> in the toolbar.
+
+## diskone/help/ssd-health.s2.t
+2. Read the result
+
+## diskone/help/ssd-health.s2.ul
+<li>Verified: the SSD has not reported a sign of failure. It does not mean plenty of life is left.</li><li>Failing, or a message about a fatal hardware error: stop writing new files and back up first. Follow <a href="/diskone/help/before-recovery/">what to do when a disk is at risk</a>.</li><li>Not Supported: the Mac could not read this disk’s status, so you cannot tell whether it is good or bad.</li>
+
+## diskone/help/ssd-health.s3.t
+3. Use Terminal
+
+## diskone/help/ssd-health.s3.p1
+Open Terminal, paste this line and press Return. The command only reads the status.
+
+## diskone/help/ssd-health.s3.code
+diskutil info disk0 | grep SMART
+
+## diskone/help/ssd-health.s3.p2
+You get a line such as “SMART Status: Verified”. disk0 is usually the SSD inside your Mac. To find the number of another disk, run <code>diskutil list</code>.
+
+## diskone/help/ssd-health.s3.p3
+If you are comfortable with Terminal, you can also install the open source <a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools</a> to read the SSD’s detailed records.
+
+## diskone/help/ssd-health.s4.t
+When an external SSD shows nothing
+
+## diskone/help/ssd-health.s4.p1
+An external SSD’s status appears only if the connection chip in its enclosure passes it on to the Mac. With a chip that does not, even a healthy SSD shows no status. If the disk is missing from the Finder as well, see <a href="/diskone/help/disk-not-showing/">when an external drive suddenly disappears</a>.
+
+## diskone/help/ssd-health.s5.t
+Estimate how many years are left
+
+## diskone/help/ssd-health.s5.p1
+The <a href="https://support.apple.com/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">Disk tab in Activity Monitor</a> shows how much data has been written. Without restarting, subtract the morning figure from the evening one to get that day’s total. Put it in the <a href="/diskone/ssd-life/">SSD life calculator</a> for a rough number of years.
+
+## diskone/help/ssd-health.s6.t
+Use DiskOne
+
+## diskone/help/ssd-health.s6.p1
+<a href="/diskone/">DiskOne</a> is our Mac app that shows the remaining life, power-on hours, data written and temperature an SSD has recorded, on one screen. The remaining life figure appears for NVMe SSDs only. It also estimates how long the SSD may last if you keep using it the same way.
+
+## diskone/help/ssd-health.s6.p2
+Some enclosures do not pass on health data. In that case DiskOne tells you it cannot be read. Some features are PRO features.
+
+## diskone/help/ssd-health.src.t
+Sources
+
+## diskone/help/ssd-health.src.ul
+<li><a href="https://support.apple.com/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">Apple Support: check a Mac disk for possible failure</a></li><li><a href="https://support.apple.com/guide/mac-help/syspr35536/mac" target="_blank" rel="noopener">Apple Support: get system information about your Mac</a></li><li><a href="https://support.apple.com/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">Apple Support: view disk activity</a></li><li><a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools: support varies by USB bridge</a></li><li>We checked the menu names and commands on macOS 27.3.</li>
+
+## diskone/help.nav-ssd-health
+Check your Mac’s SSD health
+
+## diskone/ssd-life.healthlink
+<a href="/diskone/help/ssd-health/">How is your SSD now? Check SSD health on a Mac</a>
+
+## diskone/help/disk-speed.title
+How to Measure External Drive Speed on a Mac
+
+## diskone/help/disk-speed.desc
+Time a big file copy to measure your external hard drive or SSD, check the link speed on your Mac, and see what to look at when it is slow.
+
+## diskone/help/disk-speed.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Measure external drive speed
+
+## diskone/help/disk-speed.og
+{{SITE}}/img/og-security.png
+
+## diskone/help/disk-speed.h1
+How to measure external drive speed, and what to check when it is slow
+
+## diskone/help/disk-speed.lead
+Copy one large file and divide its size by the time it took. If 5 GB takes 10 seconds, that is 500 MB per second. If it is slower than you expected, check the cable, then the port, then the type of storage cell in the SSD.
+
+## diskone/help/disk-speed.s1.t
+1. Measure with a file copy
+
+## diskone/help/disk-speed.s1.ol
+<li>Pick one file over 5 GB on your Mac, such as a video.</li><li>Copy it to the external drive and time it.</li><li>Divide the size by the time, counting 1 GB as 1,000 MB. This is the write speed.</li><li>Eject the drive, plug it in again and copy the file back to your Mac. This is the read speed.</li>
+
+## diskone/help/disk-speed.s1.p1
+Many small files copy much more slowly, so measure with a single file. A copy can never be faster than the slower of the two drives.
+
+## diskone/help/disk-speed.s1.p2
+Do not measure a drive that has been reported as at risk. Start with <a href="/diskone/help/before-recovery/">what to do before recovery</a>.
+
+## diskone/help/disk-speed.s2.t
+2. Check the link speed
+
+## diskone/help/disk-speed.s2.p1
+Hold the <kbd>option</kbd> key and choose System Information from the Apple menu. Under USB, select the drive and read Link Speed, or look at Speed under Thunderbolt/USB4. Divide the Gb figure by 8 to get the limit in GB per second.
+
+## diskone/help/disk-speed.s2.ul
+<li>480 Mb: up to 60 MB per second</li><li>5 Gb: up to 625 MB per second</li><li>10 Gb: up to 1,250 MB per second</li><li>40 Gb: up to 5,000 MB per second</li>
+
+## diskone/help/disk-speed.s2.p2
+Real speeds are lower than the limit. If your result is close to it, the connection is holding you back, not the drive.
+
+## diskone/help/disk-speed.s3.t
+3. Cable and port
+
+## diskone/help/disk-speed.s3.ul
+<li>Cable: a charging cable can look the same and still be slow. Apple’s USB-C charge cable is <a href="https://support.apple.com/118204" target="_blank" rel="noopener">limited to 480 Mb per second</a>. Try the cable that came with the drive.</li><li>Port: ports that look alike can differ in speed. Find yours in <a href="https://support.apple.com/109523" target="_blank" rel="noopener">Identify the ports on your Mac</a>.</li><li>Hub: unplug it, connect the drive straight to the Mac and measure again.</li>
+
+## diskone/help/disk-speed.s3.p1
+For the markings to look for on a new cable, see <a href="/diskone/help/#slow">when the connection is slow</a>. If the drive does not appear at all, see <a href="/diskone/help/disk-not-showing/">when an external drive suddenly disappears</a>.
+
+## diskone/help/disk-speed.s4.t
+4. The type of storage cell in the SSD
+
+## diskone/help/disk-speed.s4.p1
+If a big copy starts fast and then drops sharply, the drive may not be faulty. An SSD uses part of itself as a fast temporary area. When that fills up, it falls back to its normal speed.
+
+## diskone/help/disk-speed.s4.ul
+<li>TLC: stores 3 bits in each cell. It balances capacity, price and speed.</li><li>QLC: stores 4 bits in each cell. You get more capacity for the price, but writing tends to be slower than reading.</li><li>Empty space: the more there is, the longer the fast stretch lasts. If the drive is nearly full, clear some space and measure again.</li><li>Hard drives: a hard disk is slower than an SSD by nature.</li>
+
+## diskone/help/disk-speed.s5.t
+Measure with DiskOne
+
+## diskone/help/disk-speed.s5.p1
+<a href="/diskone/">DiskOne</a> is our Mac app that measures write and read speed with 5 GB, 20 GB or 100 GB. It puts your result beside the official speed and the connection’s limit, and draws a graph of where the speed drops during long writes.
+
+## diskone/help/disk-speed.s5.p2
+It also shows what is connected to each port on your Mac and at how many Gb per second. It does not make drives faster. Some features are PRO features.
+
+## diskone/help/disk-speed.src.t
+Sources
+
+## diskone/help/disk-speed.src.ul
+<li><a href="https://support.apple.com/118204" target="_blank" rel="noopener">Apple Support: speeds of Thunderbolt and USB-C charge cables</a></li><li><a href="https://support.apple.com/109523" target="_blank" rel="noopener">Apple Support: identify the ports on your Mac</a></li><li><a href="https://www.ibm.com/think/insights/qlc-vs-tlc" target="_blank" rel="noopener">IBM: TLC and QLC compared</a></li><li><a href="https://www.advantech.com/en/resources/news/maximizing-ssd-performance-with-slc-cache" target="_blank" rel="noopener">Advantech: SLC cache and empty space on an SSD</a></li><li>We checked the menu names on macOS 27.3.</li>
+
+## diskone/help.nav-disk-speed
+Measure external drive speed
