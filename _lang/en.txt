@@ -5501,7 +5501,7 @@ Monglebee Works | On-device AI and security
 Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
 
 ## hm.h1
-We study how systems break, and build AI that is safe to use.
+We build on-device AI and keep it secure.
 
 ## hm.lead
 Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
