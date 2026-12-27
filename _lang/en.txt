@@ -767,6 +767,9 @@ Download and install (multiple languages)
 ## diskone.028
 DiskOne is a free Mac app to check storage, SSD health (SMART), external drive read/write speed and port speed in one place, with help for low Mac storage.
 
+## diskone.title
+DiskOne: Mac SSD Health, Disk Speed Test & Storage
+
 ## diskone.029
 Apps=/apps/, DiskOne
 
@@ -966,10 +969,10 @@ The new Hankan is here
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
 ## hankan.dev
-Free to download for iPad, iPadOS 17.0 or later
+Free to download for iPad and iPhone, iPadOS or iOS 17.0 or later
 
 ## hankan.desc
-Learn Hangul, write it beautifully and get a font of your own with Hankan. Handwriting correction stroke by stroke, poem copying, a diary and stickers in one app.
+Learn Korean handwriting on iPad and iPhone. Hankan shows which stroke to fix and gathers your best letters into a font of your own.
 
 ## hankan.crumbs
 Apps=/apps/, Hankan
@@ -1033,6 +1036,60 @@ Sold separately
 
 ## hankan.st.alt
 Hankan Friends stickers: friends with an umbrella, under a blanket, eating noodles and hugging a heart
+
+## hankan.more.t
+Also in the app
+
+## hankan.more1.t
+Sentence of the day
+
+## hankan.more1.p
+Copy one Korean sentence a day. Always free.
+
+## hankan.more2.t
+Signature practice
+
+## hankan.more2.p
+Design your signature and trace it until it feels natural. Opens with a pass.
+
+## hankan.more3.t
+Three square sizes
+
+## hankan.more3.p
+Choose 1.5 cm, 2 cm or 3 cm.
+
+## hankan.more4.t
+Up to four people
+
+## hankan.more4.p
+Each person writes separately on one device. The pass and purchased pens are shared.
+
+## hankan.more5.t
+Home Screen widget
+
+## hankan.more5.p
+Open today's diary page straight from the widget.
+
+## hankan.who.t
+Who it is for
+
+## hankan.who1.t
+You bought an iPad and Apple Pencil and wonder what to do with them
+
+## hankan.who1.p
+Start with the sentence of the day. With Apple Pencil, the app also reads your pressure.
+
+## hankan.who2.t
+You want neater Korean handwriting
+
+## hankan.who2.p
+A five-minute check finds your habits first. The check and levels 1 to 3 are always free.
+
+## hankan.who3.t
+You want to make a font from your handwriting
+
+## hankan.who3.p
+Your best letters gather as you practise. With a pass, download them as a font file for iPad or Mac.
 
 ## hankan.pdf.t
 Free handwriting practice sheets (PDF)

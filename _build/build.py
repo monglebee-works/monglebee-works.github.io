@@ -547,6 +547,7 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
     alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
+    if rel == "hankan/index.html": alt += f'<link rel="alternate" hreflang="vi" href="{SITE}/hankan/vi/">\n'   # 손으로 만든 베트남어 쪽
     s = s.replace("</head>", alt + "</head>", 1)
     if drawer(rel): s = noindex(s)
     if rel == "index.html" and lang == "ko": s = s.replace("</head>", tech.RSS_LINK + "</head>", 1)   # 한국어 첫 화면에 새 글 목록(rss.xml) 줄

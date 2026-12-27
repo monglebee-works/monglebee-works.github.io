@@ -20,7 +20,7 @@ SITE_FONTS = {"pretendard": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@
 NAME, ALSO = "몽글비", ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"]
 SAME_AS = re.findall(r'href="(https://[^"]+)"', re.search(r'<nav class="foot-socials".*?</nav>', (ROOT / "_parts" / "footer.html").read_text(encoding="utf-8"), re.S).group(0))   # 바닥글의 우리 채널 그대로
 # 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
-APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
+APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+, iOS 17+"),
             "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
 
 
