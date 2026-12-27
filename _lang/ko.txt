@@ -5479,6 +5479,9 @@ AI 검색어 확인 프롬프트
 ## foot.test
 <a href="/test/">테스트</a>
 
+## foot.tistory
+몽글비제작소 티스토리
+
 ## foot.village
 <a href="/village/">몽글비 마을</a>
 
