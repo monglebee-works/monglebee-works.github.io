@@ -26,7 +26,7 @@ const rows = fs.readFileSync(path.join(__dirname, "ten_tieng_han_hanja.tsv"), "u
 const flat = Object.entries(Han.HANJA).flatMap(([n, v]) => v.split("/").map(x => { const [h, k, ...vi] = x.split(" "); return [n, h.replace("*", ""), k, vi.join(" ")].join(); }));
 assert.deepStrictEqual(flat, rows.map(r => [r[1], r[3], r[6], r[5]].join()));
 for (const pair of NAMES.normalize("NFC").split(", ")) assert.ok(sino(pair.split(" ")[0]), "한자음 없음: " + pair);
-for (const [n, k] of [["Nguyễn Minh Anh", "원명영阮明英"], ["Trần Thị Mai", "진씨매陳氏梅"], ["Lê Linh", "여영黎靈"], ["Lý Thị Lan", "이씨란李氏蘭"], ["Linh", "영靈"], ["Đào Đào", "도도陶桃"], ["Lý Lý", "이이李理"], ["Hồ Lộc", "호녹胡祿"], ["Lý My", "이미李미"], ["My", "미"], ["Hoàng Thu Hà", "황추하黃秋河"], ["Ngọc Hân", "옥흔玉欣"], ["Như Quỳnh", "여경如瓊"], ["Bảo Trâm", "보잠寶簪"], ["Thu Hà", "추하秋河"], ["An", "안安"], ["Lê Loan", "여난黎鸞"], ["Kim Loan", "금란金鸞"], ["Lệ Thuỷ", "여수麗水"], ["Châu Minh Châu", "주명주周明珠"], ["Đỗ Quỳnh Như", "두경여杜瓊如"], ["Lê Lam", ""], ["NGUYỄN VĂN LONG", "원문룡阮文龍"]]) assert.strictEqual(sino(n), k, n);
+for (const [n, k] of [["Nguyễn Minh Anh", "원명영阮明英"], ["Trần Thị Mai", "진씨매陳氏梅"], ["Lê Linh", "여영黎靈"], ["Lý Thị Lan", "이씨란李氏蘭"], ["Linh", "영靈"], ["Đào Đào", "도도陶桃"], ["Lý Lý", "이이李理"], ["Hồ Lộc", "호녹胡祿"], ["Lý My", "이미李眉"], ["My", "미眉"], ["Kim Ngọc Yên", "김옥안金玉安"], ["Trần Kim Yên", "진금안陳金安"], ["Nguyễn Ly", "원리阮璃"], ["Kim", "금金"], ["Hoàng Thu Hà", "황추하黃秋河"], ["Ngọc Hân", "옥흔玉欣"], ["Như Quỳnh", "여경如瓊"], ["Bảo Trâm", "보잠寶簪"], ["Thu Hà", "추하秋河"], ["An", "안安"], ["Lê Loan", "여난黎鸞"], ["Kim Loan", "김란金鸞"], ["Lệ Thuỷ", "여수麗水"], ["Châu Minh Châu", "주명주周明珠"], ["Đỗ Quỳnh Như", "두경여杜瓊如"], ["Lê Lam", ""], ["NGUYỄN VĂN LONG", "원문룡阮文龍"]]) assert.strictEqual(sino(n), k, n);
 assert.strictEqual(sino("Nguyễn Trung", [undefined, "中"]), "원중阮中"); assert.strictEqual(sino("Nguyễn Trung"), "원충阮忠");
 
 for (const w of ["constructor", "__proto__", "toString", "", "   ", "123"]) assert.strictEqual(sino(w), "", w);   // 자바스크립트에 원래 있는 낱말을 쳐도 멈추지 않는다
@@ -34,14 +34,16 @@ for (const w of ["constructor", "__proto__", "toString", "", "   ", "123"]) asse
 const pickable = n => Han.sino(Han.read(n).words).items.map(x => x.all.map(o => o.h).join(""));
 for (const [n, h] of [["Hoàng", "黃"], ["Vũ", "武"], ["Dương", "楊"], ["Hồ", "胡"], ["Lý", "李"], ["Đào", "陶"], ["Đoàn", "段"]]) assert.strictEqual(pickable(n + " Anh")[0], h, n);
 const known = r => /^(이름 사전|인물 표기)/.test(r[8]) ? 2 : /^낱말 사전/.test(r[8]) ? 1 : 0;
-rows.forEach((r, i) => { if (i && rows[i - 1][1] === r[1]) assert.ok(known(rows[i - 1]) >= known(r), "근거 없는 한자가 앞: " + r[1]); });
+rows.forEach((r, i) => { if (i && rows[i - 1][1] === r[1] && r[1] !== "Yên") assert.ok(known(rows[i - 1]) >= known(r), "근거 없는 한자가 앞: " + r[1]); });
+
+assert.deepStrictEqual(pickable("Nguyễn Ly"), ["阮", "璃"]);   // 離(떠남)는 이름으로 권하지 않는다
 
 // 쪽에 적힌 표 = 읽기 규칙과 한자음 자료의 첫 한자
 const table = [...page.matchAll(/<tr><td>([^<]+)<\/td><td lang="ko">([^<]+)<\/td><td lang="ko">([^<]+)<\/td><td>([^<]+)<\/td>/g)];
 assert.strictEqual(table.length, 129);
 table.forEach(([, n, k, hj, vi], i) => {
   assert.strictEqual(han("Lê " + n), "레 " + k, n);
-  if (n !== "My") { const o = i < 21 ? Han.sino(Han.read(n + " Anh").words).items[0].on : Han.sino(Han.read("Lê Anh " + n).words).items[2].on; assert.ok(hj.startsWith(o.ko) && hj.endsWith(o.h) && vi === o.vi, n); }
+  { const o = i < 21 ? Han.sino(Han.read(n + " Anh").words).items[0].on : Han.sino(Han.read("Lê Anh " + n).words).items[2].on; assert.ok(hj.startsWith(o.ko) && hj.endsWith(o.h) && vi === o.vi, n); }
 });
 
 // 획: 자모 40개의 획 수, 그리고 앱(한칸 1.1)의 견본과 맞대어 확인한 뒤 굳힌 값

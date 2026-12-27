@@ -71,6 +71,7 @@
 이름	Oanh	1	鶯	꾀꼬리	chim oanh	앵	앵	이름 사전(이름): https://en.wiktionary.org/wiki/Oanh	https://hvdic.thivien.net/hv/oanh	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9DAF
 이름	Vy	1	薇	장미, 고비	cây vi	미	미	이름 사전(이름): https://en.wiktionary.org/wiki/Vy	https://hvdic.thivien.net/hv/vy	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=8587
 이름	Nhi	1	兒	아이	trẻ nhỏ	아	아	이름 사전(이름): https://en.wiktionary.org/wiki/Nhi	https://hvdic.thivien.net/hv/nhi	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5152
+이름	My	1	眉	눈썹	lông mày	미	미	인물 표기: 艳眉(Diễm My, 艳은 艷의 간단한 꼴) https://zh.wikipedia.org/wiki/艳眉	https://hvdic.thivien.net/hv/my	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7709
 이름	Khang	1	康	편안하다	khỏe mạnh, yên vui	강	강	이름 사전(이름): https://en.wiktionary.org/wiki/Khang	https://hvdic.thivien.net/hv/khang	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5EB7
 이름	Khoa	1	科	과목	khoa học, khoa thi	과	과	이름 사전(이름): https://en.wiktionary.org/wiki/Khoa	https://hvdic.thivien.net/hv/khoa	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=79D1
 이름	Kiên	1	堅	굳다	bền vững	견	견	이름 사전(이름): https://en.wiktionary.org/wiki/Kiên	https://hvdic.thivien.net/hv/kiên	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5805
@@ -139,8 +140,7 @@
 이름	Hồng	3	鴻	큰 기러기	ngỗng trời	홍	홍	이름 사전(이름): https://en.wiktionary.org/wiki/Hồng	https://hvdic.thivien.net/hv/hồng	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9D3B
 이름	Loan	1	鸞	난새	chim loan	란	난	이름 사전(이름): https://en.wiktionary.org/wiki/Loan	https://hvdic.thivien.net/hv/loan	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9E1E
 이름	Ly	1	璃	유리	ngọc lưu ly	리	이	인물 표기: 陳氏錦璃(Trần Thị Cẩm Ly) https://zh.wikipedia.org/wiki/錦璃	https://hvdic.thivien.net/hv/ly	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7483
-이름	Ly	2	離	떠남	rời xa	리	이	인물 표기: 慶離(Khánh Ly, 예명) https://zh.wikipedia.org/wiki/慶離	https://hvdic.thivien.net/hv/ly	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=96E2
-이름	Kim	1	金	금	vàng	금	금	이름 사전(성·이름): https://en.wiktionary.org/wiki/Kim	https://hvdic.thivien.net/hv/kim	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=91D1
+이름	Kim	1	金	금	vàng	금	김(뒤에 다른 말이 이어질 때)	이름 사전(성·이름): https://en.wiktionary.org/wiki/Kim	https://hvdic.thivien.net/hv/kim	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=91D1
 이름	Quốc	1	國	나라	đất nước	국	국	이름 사전(이름): https://en.wiktionary.org/wiki/Quốc	https://hvdic.thivien.net/hv/quốc	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=570B
 이름	Gia	1	嘉	아름다움, 경사	tốt đẹp	가	가	이름 사전(이름): https://en.wiktionary.org/wiki/Gia	https://hvdic.thivien.net/hv/gia	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5609
 이름	Thư	1	舒	펼침, 느긋함	thư thái	서	서	이름 사전(이름): https://en.wiktionary.org/wiki/Thư	https://hvdic.thivien.net/hv/thư	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=8212
@@ -153,7 +153,8 @@
 이름	Thiện	1	善	착함	tốt lành	선	선	이름 사전(이름): https://en.wiktionary.org/wiki/Thiện	https://hvdic.thivien.net/hv/thiện	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5584
 이름	Trường	1	長	긺	dài lâu	장	장	이름 사전(이름): https://en.wiktionary.org/wiki/Trường	https://hvdic.thivien.net/hv/trường	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9577
 이름	Mỹ	1	美	아름다움	đẹp	미	미	인물 표기: 曲承美(Khúc Thừa Mỹ) https://vi.wikipedia.org/wiki/Khúc_Thừa_Mỹ	https://hvdic.thivien.net/hv/mỹ	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7F8E
-이름	Yên	1	燕	제비	chim én	연	연	인물 표기: 陳女燕溪(Trần Nữ Yên Khê) https://zh.wikipedia.org/wiki/陳女燕溪	https://hvdic.thivien.net/hv/yên	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=71D5
+이름	Yên	1	安	편안	bình yên	안	안	낱말 사전에만 있음: https://en.wiktionary.org/wiki/yên (이름의 뜻이 평안함이라 앞에 두기로 정함)	https://hvdic.thivien.net/hv/yên	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=5B89
+이름	Yên	2	燕	제비	chim én	연	연	인물 표기: 陳女燕溪(Trần Nữ Yên Khê) https://zh.wikipedia.org/wiki/陳女燕溪	https://hvdic.thivien.net/hv/yên	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=71D5
 이름	Duy	1	維	지킴, 이음	giữ gìn	유	유	이름 사전(이름): https://en.wiktionary.org/wiki/Duy	https://hvdic.thivien.net/hv/duy	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=7DAD
 이름	Khôi	1	魁	으뜸	đứng đầu	괴	괴	인물 표기: 黎魁(Lê Khôi) https://vi.wikipedia.org/wiki/Lê_Khôi	https://hvdic.thivien.net/hv/khôi	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=9B41
 이름	Phát	1	發	피어남, 일어남	phát triển	발	발	인물 표기: 黎發安(Lê Phát An) https://vi.wikipedia.org/wiki/Lê_Phát_An	https://hvdic.thivien.net/hv/phát	https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=767C

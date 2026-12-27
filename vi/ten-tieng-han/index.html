@@ -239,7 +239,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
             <tr><td>Oanh</td><td lang="ko">오아인</td><td lang="ko">앵 鶯</td><td>chim oanh</td></tr>
             <tr><td>Vy</td><td lang="ko">비</td><td lang="ko">미 薇</td><td>cây vi</td></tr>
             <tr><td>Nhi</td><td lang="ko">니</td><td lang="ko">아 兒</td><td>trẻ nhỏ</td></tr>
-            <tr><td>My</td><td lang="ko">미</td><td lang="ko">미</td><td>chưa rõ chữ Hán</td></tr>
+            <tr><td>My</td><td lang="ko">미</td><td lang="ko">미 眉</td><td>lông mày</td></tr>
             <tr><td>Khang</td><td lang="ko">캉</td><td lang="ko">강 康</td><td>khỏe mạnh, yên vui</td></tr>
             <tr><td>Khoa</td><td lang="ko">코아</td><td lang="ko">과 科</td><td>khoa học, khoa thi</td></tr>
             <tr><td>Kiên</td><td lang="ko">끼엔</td><td lang="ko">견 堅</td><td>bền vững</td></tr>
@@ -298,7 +298,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
             <tr><td>Hồng</td><td lang="ko">홍</td><td lang="ko">홍 紅</td><td>màu đỏ</td></tr>
             <tr><td>Loan</td><td lang="ko">로안</td><td lang="ko">란/난 鸞</td><td>chim loan</td></tr>
             <tr><td>Ly</td><td lang="ko">리</td><td lang="ko">리/이 璃</td><td>ngọc lưu ly</td></tr>
-            <tr><td>Kim</td><td lang="ko">낌</td><td lang="ko">금 金</td><td>vàng</td></tr>
+            <tr><td>Kim</td><td lang="ko">낌</td><td lang="ko">금/김 金</td><td>vàng</td></tr>
             <tr><td>Quốc</td><td lang="ko">꾸옥</td><td lang="ko">국 國</td><td>đất nước</td></tr>
             <tr><td>Gia</td><td lang="ko">자</td><td lang="ko">가 嘉</td><td>tốt đẹp</td></tr>
             <tr><td>Thư</td><td lang="ko">트</td><td lang="ko">서 舒</td><td>thư thái</td></tr>
@@ -310,7 +310,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
             <tr><td>Thiện</td><td lang="ko">티엔</td><td lang="ko">선 善</td><td>tốt lành</td></tr>
             <tr><td>Trường</td><td lang="ko">쯔엉</td><td lang="ko">장 長</td><td>dài lâu</td></tr>
             <tr><td>Mỹ</td><td lang="ko">미</td><td lang="ko">미 美</td><td>đẹp</td></tr>
-            <tr><td>Yên</td><td lang="ko">옌</td><td lang="ko">연 燕</td><td>chim én</td></tr>
+            <tr><td>Yên</td><td lang="ko">옌</td><td lang="ko">안 安</td><td>bình yên</td></tr>
             <tr><td>Duy</td><td lang="ko">주이</td><td lang="ko">유 維</td><td>giữ gìn</td></tr>
             <tr><td>Khôi</td><td lang="ko">코이</td><td lang="ko">괴 魁</td><td>đứng đầu</td></tr>
             <tr><td>Phát</td><td lang="ko">팟</td><td lang="ko">발 發</td><td>phát triển</td></tr>
@@ -422,7 +422,7 @@ const Han = (() => {
     Nga: '娥 아 đẹp', Ngọc: '玉 옥 ngọc',
     Yến: '燕 연 chim én', Nhung: '絨 융 vải nhung',
     Oanh: '鶯 앵 chim oanh', Vy: '薇 미 cây vi',
-    Nhi: '兒 아 trẻ nhỏ', Khang: '康 강 khỏe mạnh, yên vui',
+    Nhi: '兒 아 trẻ nhỏ', My: '眉 미 lông mày', Khang: '康 강 khỏe mạnh, yên vui',
     Khoa: '科 과 khoa học, khoa thi', Kiên: '堅 견 bền vững',
     Khánh: '慶 경 chúc mừng, việc vui', Lâm: '林 림 rừng/霖 림 mưa dầm/琳 림 ngọc đẹp',
     Lộc: '祿 록 phúc lộc/鹿 록 con hươu', Đạt: '達 달 đạt tới, thông suốt',
@@ -444,11 +444,11 @@ const Han = (() => {
     Ngân: '銀 은 bạc', Uyên: '鴛 원 chim uyên ương', Tú: '秀 수 xuất sắc, đẹp',
     Thanh: '清 청 trong sạch/青 청 màu xanh', Tuyết: '雪 설 tuyết', Vân: '雲 운 mây',
     Diệp: '葉 엽 chiếc lá', Hồng: '紅 홍 màu đỏ/洪 홍 rộng lớn/鴻 홍 ngỗng trời', Loan: '鸞 란 chim loan',
-    Ly: '璃 리 ngọc lưu ly/離 리 rời xa', Kim: '金 금 vàng', Quốc: '國 국 đất nước',
+    Ly: '璃 리 ngọc lưu ly', Kim: '金 금 vàng', Quốc: '國 국 đất nước',
     Gia: '嘉 가 tốt đẹp', Thư: '舒 서 thư thái/書 서 sách', Nghĩa: '義 의 chính nghĩa',
     Nhân: '仁 인 lòng nhân ái', Phong: '峰 봉 đỉnh núi', Phước: '福 복 phúc lành',
     Tân: '新 신 mới', Thiện: '善 선 tốt lành', Trường: '長 장 dài lâu',
-    Mỹ: '美 미 đẹp', Yên: '燕 연 chim én', Duy: '維 유 giữ gìn',
+    Mỹ: '美 미 đẹp', Yên: '安 안 bình yên/燕 연 chim én', Duy: '維 유 giữ gìn',
     Khôi: '魁 괴 đứng đầu', Phát: '發 발 phát triển', Nguyên: '元 원 đầu tiên',
     Thiên: '天 천 trời', Trinh: '貞 정 trong trắng, ngay thẳng/楨 정 gỗ cứng, trụ cột', Trúc: '竹 죽 cây trúc',
     Tường: '祥 상 điềm lành', Hưng: '興 흥 hưng thịnh', Hậu: '厚 후 nhân hậu',
@@ -456,20 +456,20 @@ const Han = (() => {
     Kiều: '嬌 교 yêu kiều/翹 교 nổi bật/喬 교 cao', Lệ: '麗 려 đẹp', Nguyệt: '月 월 mặt trăng',
     Thị: '氏 씨 họ (chữ đệm tên nữ)', Văn: '文 문 văn chương'
   };
-  const NO_HANJA = { My: '미' };   // 이름으로 쓰인 한자의 근거를 찾지 못함: 소리만 내고 한자는 고르지 않는다
   const HEAD = { 려: '여', 리: '이', 령: '영', 룡: '용', 륭: '융', 란: '난', 림: '임', 록: '녹' };   // 두음 법칙: 성과 이름의 첫 글자
   // 낱말 목록 → 고를 수 있는 한자. picks[i] = i 번째 낱말에서 고른 한자. 모르는 이름이 하나라도 있으면 missing 에 적고 한글은 내지 않는다.
   function sino(words, picks = []) {
-    const keys = words.map(w => { const k = w.src.toLowerCase().replace('uỷ', 'ủy').replace('uý', 'úy'); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i]) && !Object.hasOwn(NO_HANJA, keys[i])).map(w => w.src);
+    const keys = words.map(w => { const k = w.src.toLowerCase().replace('uỷ', 'ủy').replace('uý', 'úy'); return k[0].toUpperCase() + k.slice(1); }), missing = words.filter((w, i) => !Object.hasOwn(HANJA, keys[i])).map(w => w.src);
     if (missing.length || !words.length) return { missing, items: [], han: '', hanja: '' };
     const items = keys.map((k, i) => {
-      if (Object.hasOwn(NO_HANJA, k)) return { src: words[i].src, all: [], on: { h: '' }, han: NO_HANJA[k] };
       let all = HANJA[k].split('/').map(x => { const [h, ko, ...vi] = x.split(' '); return { h: h.replace('*', ''), ko, vi: vi.join(' '), family: h[0] === '*' }; });
-      if (i < (words.length > 1 && SURNAMES.has(keys[0]) ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
+      const alone = k === 'Ly' && i === 1 && words.length === 2;   // 성 뒤의 외자 이름은 본음으로 적을 수 있음(한글 맞춤법 제11항 붙임 2: 신립, 하륜). 지금은 Ly 만: 원리
+      if (!alone && i < (words.length > 1 && SURNAMES.has(keys[0]) ? 2 : 1)) all.forEach(x => { x.ko = HEAD[x.ko] || x.ko; });
+      if (k === 'Kim' && i === 0 && words.length > 1) all[0].ko = '김';   // 성 金은 김, 이름 金은 금
       if (i === 0 && words.length > 1) { const first = all.find(x => x.family) || all[0]; all = SURNAMES.has(k) ? [first] : [first, ...all.filter(x => x !== first)]; }
       const on = all.find(x => x.h === picks[i]) || all[0]; return { src: words[i].src, all, on, han: on.ko };
     });
-    return { missing, items, han: items.map(x => x.han).join(''), hanja: items.some(x => x.on.h) ? items.map(x => x.on.h || x.han).join('') : '' };
+    return { missing, items, han: items.map(x => x.han).join(''), hanja: items.map(x => x.on.h).join('') };
   }
   const SURNAMES = new Set('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Đoàn Mai Trương'.split(' '));
 
@@ -611,9 +611,9 @@ const Han = (() => {
     const words = now.words, plain = now.guess && words.some(w => w.as), hj = now.ok ? Han.sino(words, picks) : null, can = !!(hj && hj.han && !plain), sino = can && way === 'sino';
     if (sino) { now.han = hj.han; now.words = [{ src: now.src, han: hj.han }]; }
     $('way').hidden = !now.ok; $('way').querySelector('[value=sino]').disabled = !can; $('way').querySelector(`[value=${sino ? 'sino' : 'sound'}]`).checked = true;
-    $('sino').innerHTML = can ? `<b lang="ko">${hj.han}</b>${hj.hanja && ` <span lang="ko">(${hj.hanja})</span>`}` : plain ? 'Hãy gõ đủ dấu để xem.' : hj ? `Chưa có cho ${hj.missing.map(esc).join(', ')}.` : '';
+    $('sino').innerHTML = can ? `<b lang="ko">${hj.han}</b> <span lang="ko">(${hj.hanja})</span>` : plain ? 'Hãy gõ đủ dấu để xem.' : hj ? `Chưa có cho ${hj.missing.map(esc).join(', ')}.` : '';
     $('hanja').hidden = !sino;
-    if (sino) $('hanja').innerHTML = (hj.items.some(x => x.all.length > 1) ? '<p>Nếu gia đình đã chọn chữ Hán cho tên bạn, hãy chọn chữ đó.</p>' : '') + hj.items.map((x, i) => !x.all.length ? '' : `<label><span>${esc(x.src)}</span><select data-i="${i}">${x.all.map(o => `<option value="${o.h}"${o === x.on ? ' selected' : ''}>${o.h} ${o.ko}: ${o.vi}</option>`).join('')}</select></label>`).join('');
+    if (sino) $('hanja').innerHTML = (hj.items.some(x => x.all.length > 1) ? '<p>Nếu gia đình đã chọn chữ Hán cho tên bạn, hãy chọn chữ đó.</p>' : '') + hj.items.map((x, i) => `<label><span>${esc(x.src)}</span><select data-i="${i}">${x.all.map(o => `<option value="${o.h}"${o === x.on ? ' selected' : ''}>${o.h} ${o.ko}: ${o.vi}</option>`).join('')}</select></label>`).join('');
     $('name').innerHTML = long ? '' : now.words.map(w => `<span>${w.han ? [...w.han].map(c => `<button type="button" data-c="${c}" aria-label="Chữ ${c}" aria-pressed="false"><svg viewBox="8 8 84 84" aria-hidden="true">${strokes(path(c), INK)}</svg></button>`).join('') : '<i></i>'}</span>`).join('');
     $('read').innerHTML = long ? '' : words.filter(w => w.han).map(w => `${esc(w.src)} <b lang="ko">${w.han}</b>`).join(', ');
     const as = words.filter(w => w.as && w.han);
