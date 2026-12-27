@@ -6416,7 +6416,7 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 <a class="btn line" href="/technology/">기술실적 보기</a>
 
 ## tn.rl.fig
-<figure class="tn-tall"><img src="/img/tech-relay-s.jpg" width="928" height="1110" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"><figcaption>시험판 화면. 이름과 번호는 지어낸 것입니다.</figcaption></figure>
+<figure class="tn-tall"><img src="/img/secretone-s.jpg" width="824" height="1004" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"><figcaption>시험판 화면. 이름과 번호는 지어낸 것입니다.</figcaption></figure>
 
 ## so.rl.fig
-<figure><picture><source media="(max-width: 760px)" srcset="/img/tech-relay-s.jpg" width="928" height="1110"><img src="/img/tech-relay.jpg" width="1440" height="1152" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"></picture><figcaption>시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.</figcaption></figure>
+<figure><picture><source media="(max-width: 760px)" srcset="/img/secretone-s.jpg" width="824" height="1004"><img src="/img/secretone.jpg" width="1440" height="1138" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"></picture><figcaption>시험판 화면. 이름과 번호는 지어낸 것이고, 아직 실제 AI에는 연결하지 않았습니다.</figcaption></figure>
