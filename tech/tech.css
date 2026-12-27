@@ -49,3 +49,19 @@ body.tc-page { background: var(--tc-bg); color: var(--tc-ink); font-family: var(
 .tc-filter a:hover { border-color: currentColor; }
 .tc-filter a[aria-current="page"] { background: var(--accent, #FFC93C); border-color: transparent; font-weight: 600; }
 .tc-list time { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+/* 연재 소제목 셋째 단계·줄·쌓는 표(맥 저장장치 노트): 휴대폰에서는 한 줄을 한 묶음으로 쌓아 모든 칸이 옆으로 밀지 않아도 보이게. 칸 이름은 data-h */
+.tc-series h3 { font-family: var(--tc-title); font-weight: 400; font-size: 17px; line-height: 1.5; margin: 24px 0 8px; }
+.tc-series hr { margin: 40px 0 24px; border: 0; border-top: 1px solid var(--tc-hair); }
+.tc-series .tc-stack { min-width: 0; margin: 0 0 24px; }
+.tc-stack tbody th { background: none; } .tc-series ol + .tc-stack, .tc-series ul + .tc-stack { margin-top: 16px; }
+@media (max-width: 599px) {
+  .tc-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tc-series .tc-stack, .tc-stack tbody, .tc-stack tbody tr, .tc-stack tbody th { display: block; }
+  .tc-series .tc-stack { background: none; font-size: 15px; }
+  .tc-stack tbody tr { margin-bottom: 12px; border: 1px solid var(--tc-hair); background: var(--tc-surface); }
+  .tc-series .tc-stack tbody th, .tc-series .tc-stack td { padding: 8px 12px; border: 0; }
+  .tc-series .tc-stack tbody th { background: #ECEBE5; }
+  .tc-series .tc-stack td { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; }
+  .tc-series .tc-stack td + td { padding-top: 0; }
+  .tc-stack td::before { content: attr(data-h); content: attr(data-h) / ""; color: var(--tc-soft); }
+}

@@ -38,6 +38,7 @@ FRIEND_SPOTS = [   # (쪽, 꼴: banner 띠 / line 한 줄, 이 글자 바로 앞
     ("test/*/r/*/index.html", "banner", FRIEND_FOOT),      # 테스트 결과 쪽
     ("tech/index.html", "line", '<aside class="kaei-band"'),   # 기술 동향 목록 끝(인증원 띠와 붙지 않게 그 앞)
     ("tech/*/index.html", "line", '<nav class="tc-nav"'),  # 기술 동향 글 끝
+    ("tech/mac-storage/*/index.html", "line", '<nav class="tc-nav"'),   # 맥 저장장치 노트 글 끝
     ("briefing/index.html", "line", "</main>"),            # 몽글브리핑 목록 끝
     ("briefing/*/index.html", "line", '<nav class="brf-nav"'),   # 몽글브리핑 글 끝
 ]
@@ -107,7 +108,7 @@ def crumbs(spec, d):
     if not spec:
         return ""
     items = [f'<li><a href="/">{d["_ui.home"]}</a></li>']
-    for bit in [b.strip() for b in spec.split(",") if b.strip()]:
+    for bit in [b.strip() for b in re.split(r"(?<=/),", spec) if b.strip()]:   # 주소(/로 끝남) 뒤 쉼표에서만 나눈다: 제목 속 쉼표는 글자
         label, href = (re.fullmatch(r"(.*)=(/\S*)", bit) or re.fullmatch(r"(.*)()", bit)).groups()   # 주소는 끝의 「=/…」만, 제목 속 = 는 글자로 둔다
         label = html.escape(html.unescape(label.strip()))   # 만드는 쪽이 이미 escape 한 값이라 한 번 풀어야 두 번 바뀌지 않음
         items.append(f'<li><a href="{href.strip()}">{label}</a></li>' if href else f'<li aria-current="page">{label}</li>')
@@ -657,7 +658,7 @@ if __name__ == "__main__":
     print(f"한국어만 쪽 {ko_only(ko, all_langs, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
-    print(f"AI·IT 기술 동향 {tech.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
+    print(f"AI·IT 기술 동향 {tech.build(frame, gtm, lang_menu, ko, en, lambda s, lang: localize_links(s, lang, set(pages)))}쪽 만듦(영어는 연재만)")
     print(f"보도자료 {press.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"AI 랩 {lab.build(frame, lang_menu, ko)}쪽 만듦(미리보기일 때만, 한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")

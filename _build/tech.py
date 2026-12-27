@@ -1,9 +1,9 @@
 """AI·IT 기술 동향(/tech/): _src/tech/<이름>.md 한 편마다 목록과 글 쪽을 만든다. 한국어만. 몽글브리핑(briefing.py)의 틀·머리글을 그대로 빌려 쓴다.
 - 글 틀(.md): 맨 위 --- 사이에 「날짜·제목·요약·갈래·무엇·원문」(한 줄씩 `칸: 값`, 고르는 칸 `그림: 파일이름`은 tech/img/ 에 둔 그림), 아래에 「## 뭐가 새로운가」「## 누구에게 쓸모 있나」 와 (써 본 게 있을 때만) 「## 우리가 써 본 결과」.
-- 연재: _src/tech/<연재이름>/<번호-영문이름>.md (SERIES 에 이름이 있는 폴더). 머리말 「날짜·제목·요약·그림(선택, tech/img/)」 + 자유 소제목 마크다운(## 소제목, 문단, 목록, 코드블록, 표, > 인용, ![설명](그림 "캡션")). 파일 하나 넣고 build.py 하면 /tech/<연재이름>/<번호-영문이름>/ 와 목록이 생긴다.
+- 연재: _src/tech/<연재이름>/<번호-영문이름>.md (SERIES 에 이름이 있는 폴더, 영어 글은 그 안 en/ 에 같은 파일 이름). 머리말 「날짜·제목·요약·그림(선택, tech/img/)」 + 자유 소제목 마크다운(## ### 소제목, 문단, 목록, 코드블록, 표(칸 안 <br>), > 인용, ---, *기울임*, [글](주소), ![설명](그림 "캡션")). 순서는 날짜순, 글이 없는 연재와 언어는 쪽을 만들지 않는다. {{있으면 <글 이름>: 글}} 은 같은 연재에 그 글이 있을 때만 나온다. 파일 하나 넣고 build.py 하면 /tech/<연재이름>/<번호-영문이름>/ 와 목록이 생긴다.
 - 새 글: _src/tech/<날짜>-<영문이름>.md 한 파일을 넣고 python3 _build/build.py (공개는 deploy.sh). 모양은 tech/tech.css 한 곳.
 - 푸시 전에 rss.xml도 본다(기술 동향·보안 노트·몽글브리핑 공통): 날짜가 오늘이면 관문 전 글도 들어가니, 새로 든 글이 모두 확인을 마친 글인지 본다."""
-import html, pathlib, re
+import datetime, html, pathlib, re
 from urllib.parse import urlsplit
 from siteurl import SITE
 import briefing
@@ -15,11 +15,15 @@ PAGES = []
 TAGS = {"AI": "AI", "IT": "IT", "앱 개발": "앱 개발에 바로 쓸 것"}   # 머리말 갈래 값 → 화면 글자
 NEED = ["날짜", "제목", "요약", "갈래", "무엇", "원문"]
 SEC = ["뭐가 새로운가", "누구에게 쓸모 있나", "우리가 써 본 결과"]   # 마지막 칸만 비어 있으면 숨김
-SERIES = {"security": ("몽글비 보안 노트", "해킹이 통하는 원리와 막는 방법을 적습니다. 공개된 표준과 연구를 원문으로 읽고, 연습 서버에서 재현한 것은 결과를 함께 싣습니다.")}
+SERIES = {"security": {"ko": ("몽글비 보안 노트", "해킹이 통하는 원리와 막는 방법을 적습니다. 공개된 표준과 연구를 원문으로 읽고, 연습 서버에서 재현한 것은 결과를 함께 싣습니다.")},
+          "mac-storage": {"ko": ("맥 저장장치 노트", "맥에 외장 저장장치를 연결할 때 무엇이 보이고 어디에서 막히는지, 공식 문서와 직접 잰 값으로 풀어 봅니다."),
+                          "en": ("Mac Storage Notes", "What shows up when you connect external storage to a Mac, and where it gets blocked, explained with official documents and our own measurements.")}}
 # 목록 위 갈래 줄(통합기획안 3-3 (5)): 글이 적어 주제별 거르기 대신 AI 인사이트 세 줄기로 가는 줄
 FILTER = ('<nav class="tc-filter" aria-label="AI 인사이트 갈래"><a href="/tech/" aria-current="page">기술 동향 전체</a>'
-          '<a href="/tech/security/">몽글비 보안 노트</a><a href="/briefing/">몽글브리핑</a><a href="/lab/">AI 랩 무료 도구</a></nav>\n')
+          '{series}<a href="/briefing/">몽글브리핑</a><a href="/lab/">AI 랩 무료 도구</a></nav>\n')
 H1, LEAD = "AI·IT 기술 동향", "새로 나온 AI·IT 소식 가운데 쓸모 있는 것만 골라, 무엇이 새로운지 쉬운 말로 적어요."
+WORDS = {"ko": dict(up=H1, href="/tech/", back="기술 동향 목록", all="{} 목록", prev="앞 노트", next="다음 노트"),
+         "en": dict(up="AI Insight", href="/insight/", back="AI Insight", all="All {}", prev="Previous note", next="Next note")}
 
 
 def parse(f):
@@ -47,13 +51,14 @@ def blocks(s):
 
 
 def inl(t):
-    # 코드 칸은 그대로, 맨 https 주소는 링크로(끝의 괄호·마침표 등은 빼고)
-    t = re.sub(r"`([^`]+)`|(https://(?:[^\s<&]|&amp;)*[^\s<&.,;:!?)])", lambda m: f"<code>{m[1]}</code>" if m[1] is not None else f'<a href="{m[2]}" rel="noopener">{m[2]}</a>', esc(t))
+    # 코드 칸은 그대로, *기울임*, [글](주소)와 맨 https 주소는 링크로(끝의 괄호·마침표 등은 빼고)
+    t = re.sub(r"`([^`]+)`|(?<![*\w])\*([^*\s][^*]*)\*(?![*\w])|\[([^\]]+)\]\((https://[^\s<)]+)\)|(https://(?:[^\s<&]|&amp;)*[^\s<&.,;:!?)])",
+               lambda m: f"<code>{m[1]}</code>" if m[1] else f"<em>{m[2]}</em>" if m[2] else f'<a href="{m[4] or m[5]}" rel="noopener">{m[3] or m[5]}</a>', esc(t))
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
 
-def md(src):
-    """자유 소제목 마크다운 → HTML (## 소제목, 문단, 목록(안에 코드블록 가능), 코드블록, 표, > 인용, 그림)"""
+def md(src, stack=False):
+    """자유 소제목 마크다운 → HTML (## ### 소제목, 문단, 목록(안에 코드블록 가능), 코드블록, 표, > 인용, ---, 그림). stack: 표를 휴대폰에서 한 줄씩 쌓는 꼴로(tech.css 의 .tc-stack). 쌓아도 표로 읽히게 role 을 적는다"""
     L, out, i = src.split("\n"), [], 0
     def fence(i, ind):
         code = []
@@ -65,7 +70,8 @@ def md(src):
         l = L[i]
         if not l.strip(): i += 1
         elif l.startswith("```"): h, i = fence(i, 0); out.append(h)
-        elif l.startswith("## "): out.append(f"<h2>{inl(l[3:])}</h2>"); i += 1
+        elif l.startswith(("## ", "### ")): n = l.index(" "); out.append(f"<h{n}>{inl(l[n + 1:])}</h{n}>"); i += 1
+        elif l.startswith("---"): out.append("<hr>"); i += 1
         elif l.startswith(">"):
             q = []
             while i < len(L) and L[i].startswith(">"): q.append(L[i].lstrip("> ")); i += 1
@@ -73,11 +79,19 @@ def md(src):
         elif l.startswith("|"):
             rows = []
             while i < len(L) and L[i].startswith("|"): rows.append([c.strip() for c in L[i].strip().strip("|").split("|")]); i += 1
-            td = lambda r, t: "<tr>" + "".join(f"<{t}>{inl(c)}</{t[:2]}>" for c in r) + "</tr>"
-            out.append('<div class="tc-scroll" tabindex="0"><table>' + "<thead>" + td(rows[0], 'th scope="col"') + f"</thead><tbody>{''.join(td(r, 'td') for r in rows[2:])}</tbody></table></div>")
+            cell = lambda c: inl(c).replace("&lt;br&gt;", "<br>")
+            td = lambda r, t: "<tr>" + "".join(f"<{t}>{cell(c)}</{t[:2]}>" for c in r) + "</tr>"
+            if stack:
+                assert len({len(r) for r in rows}) == 1, f"표 칸 수가 줄마다 다름: {rows[0]}"
+                th = "".join(f'<th role="columnheader" scope="col">{cell(c)}</th>' for c in rows[0])
+                body = "".join(f'<tr role="row"><th role="rowheader" scope="row">{cell(r[0])}</th>' + "".join(f'<td role="cell" data-h="{esc(h)}"><span>{cell(c)}</span></td>' for h, c in zip(rows[0][1:], r[1:])) + "</tr>" for r in rows[2:])
+                out.append(f'<table class="tc-stack" role="table"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">{body}</tbody></table>')
+            else: out.append('<div class="tc-scroll" tabindex="0"><table>' + "<thead>" + td(rows[0], 'th scope="col"') + f"</thead><tbody>{''.join(td(r, 'td') for r in rows[2:])}</tbody></table></div>")
         elif m := re.match(r'!\[(.*?)\]\((\S+?)(?: "(.*)")?\)$', l):
             assert (ROOT / "tech" / "img" / m[2]).is_file(), f"그림 파일이 없어요: tech/img/{m[2]}"
-            out.append(f'<figure><img src="/tech/img/{esc(m[2])}" alt="{esc(m[1])}">' + (f"<figcaption>{inl(m[3])}</figcaption>" if m[3] else "") + "</figure>"); i += 1
+            img = f'<img src="/tech/img/{esc(m[2])}" alt="{esc(m[1])}">'
+            if stack: img = f'<a href="/tech/img/{esc(m[2])}">{img}</a>'   # 휴대폰 폭에선 화면 그림 속 글자가 작아, 누르면 원본 크기로
+            out.append(f'<figure>{img}' + (f"<figcaption>{inl(m[3])}</figcaption>" if m[3] else "") + "</figure>"); i += 1
         elif re.match(r"(- |\d+\. )", l):
             tag, items = ("ul" if l.startswith("- ") else "ol"), []
             while i < len(L) and re.match(r"(- |\d+\. )", L[i]):
@@ -89,7 +103,7 @@ def md(src):
             out.append(f"<{tag}>" + "".join("<li>" + " ".join(x) + "</li>" for x in items) + f"</{tag}>")
         else:
             q = []
-            while i < len(L) and L[i].strip() and not L[i].startswith(("## ", "```", "|", ">", "![")): q.append(L[i]); i += 1
+            while i < len(L) and L[i].strip() and not L[i].startswith(("## ", "### ", "---", "```", "|", ">", "![")): q.append(L[i]); i += 1
             out.append(f"<p>{inl(' '.join(q))}</p>")
     return "\n".join(out)
 
@@ -100,20 +114,23 @@ def sparse(f):
     p = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in m.group(1).split("\n") if ":" in l)}
     assert all(p.get(k) for k in ("날짜", "제목", "요약")) and re.fullmatch(r"\d{4}-\d\d-\d\d", p["날짜"]), f"{f.name}: 머리말 칸(날짜·제목·요약) 확인"
     assert not p.get("그림") or (ROOT / "tech" / "img" / p["그림"]).is_file(), f"{f.name}: tech/img/{p.get('그림')} 그림 파일이 없어요"
-    p["slug"], p["html"] = f.stem, md(m.group(2))
+    text = re.sub(r" ?\{\{있으면 ([\w-]+): (.*?)\}\}", lambda g: " " + g[2] if (f.parent / f"{g[1]}.md").exists() else "", m.group(2))
+    p["slug"], p["html"] = f.stem, md(text, stack=f.parent != DIR / "security")
+    if f.parent.name == "en":   # 영어 글 속 한글은 읽기 도구가 한국어로 읽게
+        p["html"] = re.sub(r"[가-힣]+(?: [가-힣]+)*(?![^<]*>)", r'<span lang="ko">\g<0></span>', p["html"])
     return p
 
 
-def sposts(name):
-    return sorted((sparse(f) for f in (DIR / name).glob("*.md")), key=lambda p: p["slug"])
+def sposts(name, lang="ko"):
+    return sorted((sparse(f) for f in (DIR / name / ("" if lang == "ko" else lang)).glob("*.md")), key=lambda p: (p["날짜"], p["slug"]))
 
 
 def posts():
     return sorted((parse(f) for f in DIR.glob("*.md")), key=lambda p: (p["날짜"], p["slug"]), reverse=True)
 
 
-def ymd(d):
-    return briefing.ymd(d)
+def ymd(d, lang="ko"):
+    return briefing.ymd(d) if lang == "ko" else datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 
 
 def row(p):
@@ -142,30 +159,43 @@ def next_line(slug):
     return f'<p class="tc-next">{say} <a href="{href}">{name}</a></p>'
 
 
-def build(frame, gtm, lang_menu, ko):
+def build(frame, gtm, lang_menu, ko, en, localize):
     ps = posts(); PAGES.clear()
     head = briefing.HEAD.replace('{site}/img/og-security.png', '{site}{ogimg}').replace('content="briefing"', 'content="tech"').replace("/briefing/briefing.css", "/tech/tech.css").replace("brf-page", "tc-page").replace("brf-wrap", "tc-wrap")
     pages = [("tech/index.html", dict(ogimg="/img/og-security.png", title=f"{H1} · {ko['404.007']}", desc=LEAD, ogtype="website", ogtitle=H1, crumbs=H1),
-              f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + FILTER + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
+              f'<header class="tc-head"><h1>{H1}</h1><p>{LEAD}</p></header>\n' + FILTER.format(series="".join(f'<a href="/tech/{k}/">{v["ko"][0]}</a>' for k, v in SERIES.items() if sposts(k))) + f'<ol class="tc-list">{"".join(row(p) for p in ps)}</ol>')]
     for p in ps:
         pages.append((f'tech/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {H1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {p['제목']}"), post_body(p)))
-    for name, (sh1, slead) in SERIES.items():
-        sp = sposts(name)
-        pages.append((f"tech/{name}/index.html", dict(ogimg="/img/og-security.png", title=f"{sh1} · {H1}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{H1}=/tech/, {sh1}"),
-                      f'<header class="tc-head"><h1>{sh1}</h1><p>{slead}</p></header>\n<ol class="tc-list">' + "".join(
-                          f'<li><a class="tc-row" href="/tech/{name}/{p["slug"]}/"><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time><strong>{esc(p["제목"])}</strong><span>{esc(p["요약"])}</span></a></li>' for p in sp) + '</ol>\n<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>'))
-        for i, p in enumerate(sp):
-            prev = f'<a href="/tech/{name}/{sp[i-1]["slug"]}/">앞 노트: {esc(sp[i-1]["제목"])}</a> · ' if i else ""
-            pages.append((f'tech/{name}/{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{H1}=/tech/, {sh1}=/tech/{name}/, {p['제목']}"),
-                          f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n{p["html"]}\n</article>\n{next_line(p["slug"])}\n<nav class="tc-nav">{prev}<a href="/tech/{name}/">{sh1} 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>'))
-    names = {"ko": ko.get("_lang.name", "한국어")}
-    band = re.sub(r"\{\{([\w.]+)\}\}", lambda x: ko[x[1]], (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8"))
-    for rel, m, body in pages:
-        body += "\n" + band   # AI 인사이트 글 아래 공통 인증원 띠(통합기획안 4-1의 3)
+    for name, by in SERIES.items():
+        got = {l: sposts(name, l) for l in by}
+        for lang, sp in got.items():
+            if not sp: continue
+            (sh1, slead), w, base = by[lang], WORDS[lang], ("" if lang == "ko" else f"/{lang}") + f"/tech/{name}/"
+            back = f'<a href="{w["href"]}">{w["back"]}</a>'
+            pages.append((f"{base[1:]}index.html", dict(ogimg="/img/og-security.png", title=f"{sh1} · {w['up']}", desc=slead, ogtype="website", ogtitle=sh1, crumbs=f"{w['up']}={w['href']}, {sh1}"),
+                          f'<header class="tc-head"><h1>{sh1}</h1><p>{slead}</p></header>\n<ol class="tc-list">' + "".join(
+                              f'<li><a class="tc-row" href="{base}{p["slug"]}/"><time datetime="{p["날짜"]}">{ymd(p["날짜"], lang)}</time><strong>{esc(p["제목"])}</strong><span>{esc(p["요약"])}</span></a></li>' for p in sp) + f'</ol>\n<nav class="tc-nav">{back}</nav>',
+                          lang, [l for l in got if got[l]]))
+            for i, p in enumerate(sp):
+                near = [("prev", sp[i-1])] if i else []
+                if name != "security" and i + 1 < len(sp): near.append(("next", sp[i+1]))   # 보안 노트는 앞 노트만
+                near = "".join(f'<a href="{base}{q["slug"]}/">{w[k]}: {esc(q["제목"])}</a> · ' for k, q in near)
+                pages.append((f'{base[1:]}{p["slug"]}/index.html', dict(ogimg=f'/tech/img/{p["그림"]}' if p.get("그림") else "/img/og-security.png", title=f'{p["제목"]} · {sh1}', desc=p["요약"], ogtype="article", ogtitle=p["제목"], crumbs=f"{w['up']}={w['href']}, {sh1}={base}, {p['제목']}"),
+                              f'<article class="tc-post tc-series"><header><b class="tc-tag">{sh1}</b><h1>{esc(p["제목"])}</h1><time datetime="{p["날짜"]}">{ymd(p["날짜"], lang)}</time></header>\n{p["html"]}\n</article>\n{next_line(p["slug"]) + chr(10) if name == "security" else ""}<nav class="tc-nav">{near}<a href="{base}">{w["all"].format(sh1)}</a> · {back}</nav>',
+                              lang, [l for l in got if any(q["slug"] == p["slug"] for q in got[l])]))
+    dicts = {"ko": ko, "en": {**ko, **en}}
+    names = {l: d.get("_lang.name", l) for l, d in dicts.items()}
+    band = (ROOT / "_parts" / "kaei-band.html").read_text(encoding="utf-8")
+    for rel, m, body, *x in pages:
+        lang, ls = x or ("ko", ["ko"])
+        d, rel_ko = dicts[lang], rel.removeprefix("en/")
+        body += "\n" + re.sub(r"\{\{([\w.]+)\}\}", lambda x: d[x[1]], band)   # AI 인사이트 글 아래 공통 인증원 띠(통합기획안 4-1의 3)
         path = "/" + rel[:-len("index.html")]
-        s = head.format(site=SITE, path=path, site_name=esc(ko["404.007"]), body=body, **{k: esc(v) for k, v in m.items()})
-        s = gtm(frame(s, ko, set())).replace("{{LANGS}}", lang_menu(rel, "ko", ["ko"], names, ko))
-        s = s.replace("</head>", f'<link rel="alternate" hreflang="ko" href="{SITE}{path}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n' + (RSS_LINK if m["ogtype"] == "website" else "") + '</head>', 1)   # 목록 쪽(기술 동향·보안 노트)에만 RSS 줄
+        s = head.format(site=SITE, path=path, site_name=esc(d["404.007"]), body=body, **{k: esc(v) for k, v in m.items()})
+        s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1).replace('content="ko_KR"', f'content="{d["_lang.locale"]}"', 1)
+        s = localize(gtm(frame(s, d, set())), lang).replace("{{LANGS}}", lang_menu(rel_ko, lang, ls, names, d))
+        urls = {l: f'{SITE}{"" if l == "ko" else "/" + l}/{rel_ko[:-len("index.html")]}' for l in ls}
+        s = s.replace("</head>", "".join(f'<link rel="alternate" hreflang="{l}" href="{u}">\n' for l, u in [*urls.items(), ("x-default", urls[ls[0]])]) + (RSS_LINK if m["ogtype"] == "website" and lang == "ko" else "") + '</head>', 1)   # 한국어 목록 쪽에만 RSS 줄
         out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s, encoding="utf-8")
         PAGES.append(rel)
     return len(pages)
@@ -210,7 +240,7 @@ RSS_LINK = f'<link rel="alternate" type="application/rss+xml" title="몽글비�
 
 
 def rss(n=30):
-    import datetime, email.utils
+    import email.utils
     today = datetime.date.today().isoformat()
     items = [(p["날짜"], f'/tech/{p["slug"]}/', p["제목"], p["요약"]) for p in posts()]
     items += [(p["날짜"], f'/tech/{k}/{p["slug"]}/', p["제목"], p["요약"]) for k in SERIES for p in sorted(sposts(k), key=lambda p: p["slug"], reverse=True)]

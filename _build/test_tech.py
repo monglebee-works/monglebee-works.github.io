@@ -25,4 +25,13 @@ assert '<a href="https://a.kr/x?a=1&amp;b=2" rel="noopener">https://a.kr/x?a=1&a
 import build
 c = build.crumbs("기술=/tech/, '1'='1' & <b>", {"_ui.home": "홈", "_ui.crumbs": "길"})   # 제목 속 따옴표·=·& 가 한 번만 바뀌고 주소로 안 갈린다
 assert "<li aria-current=\"page\">&#x27;1&#x27;=&#x27;1&#x27; &amp; &lt;b&gt;</li>" in c and 'href="/tech/">기술<' in c and "&amp;#" not in c, c
+m = tech.md("### 1. 몇\n글 *기울임* 2*3*4 [글](https://a.kr/x)\n\n---\n\n| 맥 | 포트 |\n|---|---|\n| 미니 | 뒷면<br>앞면 |\n", stack=True)   # 맥 저장장치 노트가 쓰는 것
+assert "<h3>1. 몇</h3>" in m and "<em>기울임</em> 2*3*4 <a href=\"https://a.kr/x\" rel=\"noopener\">글</a>" in m and "<hr>" in m, m
+assert '<th role="rowheader" scope="row">미니</th><td role="cell" data-h="포트"><span>뒷면<br>앞면</span></td>' in m and "tc-scroll" not in m, m
+(d / "글.md").write_text("---\n날짜: 2026-01-02\n제목: 가\n요약: 나\n---\n\n앞. {{있으면 뒷글: 뒷글 링크.}}\n", encoding="utf-8")   # 뒷글이 있을 때만 나오는 줄
+assert "<p>앞.</p>" in tech.sparse(d / "글.md")["html"]
+(d / "뒷글.md").write_text("", encoding="utf-8")
+assert "<p>앞. 뒷글 링크.</p>" in tech.sparse(d / "글.md")["html"]
+c = build.crumbs("기술=/tech/, 하나, 둘", {"_ui.home": "홈", "_ui.crumbs": "길"})   # 제목 속 쉼표는 나누지 않는다
+assert '<li aria-current="page">하나, 둘</li>' in c, c
 print("기술 동향 시험 통과: 써 본 결과 숨김·보임, 틀린 글 막기 3, 그림 선택 칸, 연재 마크다운(소제목·목록 속 코드·표)")
