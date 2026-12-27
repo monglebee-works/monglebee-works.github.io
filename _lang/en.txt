@@ -1083,7 +1083,7 @@ Start with the sentence of the day. With Apple Pencil, the app also reads your p
 You want neater Korean handwriting
 
 ## hankan.who2.p
-A five-minute check finds your habits first. The check and levels 1 to 3 are always free.
+A five-minute check finds your habits first. The check and levels 1 to 3 are always free. <a href="/hankan/guide/bad-handwriting/">What to fix first in Korean handwriting</a>
 
 ## hankan.who3.t
 You want to make a font from your handwriting
@@ -6428,3 +6428,93 @@ We form technology partnerships with storage makers, chip makers and distributor
 
 ## so.rl.fig
 <figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>
+
+## hankan/guide/bad-handwriting.title
+How to Improve Korean Handwriting: What to Fix First
+
+## hankan/guide/bad-handwriting.desc
+Fix the shape of each Hangul block first, then size, slant and stroke order. How to check your own writing and practice on free printable sheets.
+
+## hankan/guide/bad-handwriting.crumbs
+Apps=/apps/, Hankan=/hankan/, Korean handwriting
+
+## hankan/guide/bad-handwriting.og
+{{SITE}}/en/hankan/og-practice-en.png
+
+## hankan/guide/bad-handwriting.h1
+How to improve your Korean handwriting
+
+## hankan/guide/bad-handwriting.lead
+Start with the shape of each block: where the consonant, vowel and final consonant sit. Even out the size next, then the slant. If you are still learning the letters, learn each one in its usual stroke order from the start.
+
+## hankan/guide/bad-handwriting.s1.t
+Write one line first
+
+## hankan/guide/bad-handwriting.s1.p1
+At your normal speed, write <span lang="ko">공책 두 권 천오백 원</span> (two notebooks, 1,500 won). This short line has vertical, horizontal and mixed vowels as well as final consonants, so it shows most habits. Date the page and keep it.
+
+## hankan/guide/bad-handwriting.s1.p2
+You can judge shape inside a single block, while size and slant only show across a whole line. That is why we suggest shape first. It is advice, not a rule, so if something else bothers you more, begin there.
+
+## hankan/guide/bad-handwriting.s2.t
+1. Shape: where each letter sits
+
+## hankan/guide/bad-handwriting.s2.p1
+Every Korean syllable fills one square block. The vowel decides where the first consonant goes and how big it is. When that position is off, the block is hard to read even if every line is neat.
+
+## hankan/guide/bad-handwriting.s2.list
+<li>Vertical vowels (<span lang="ko">ㅏ, ㅓ, ㅣ</span>): consonant on the left, vowel on the right, as in <span lang="ko">하</span> and <span lang="ko">세</span>.</li><li>Horizontal vowels (<span lang="ko">ㅗ, ㅜ, ㅡ</span>): consonant on top, vowel below, as in <span lang="ko">요</span> and <span lang="ko">두</span>.</li><li>Mixed vowels (<span lang="ko">ㅘ, ㅝ, ㅢ</span>): the vowel wraps under and to the right of the consonant, as in <span lang="ko">과</span> and <span lang="ko">의</span>.</li><li>Final consonants: they go at the bottom of the block. Make the letters above smaller to leave room, as in <span lang="ko">한</span> and <span lang="ko">글</span>.</li>
+
+## hankan/guide/bad-handwriting.s2.p2
+Cover the rest of your line and look at one block at a time. The blocks you cannot read alone are the ones to fix first.
+
+## hankan/guide/bad-handwriting.s3.t
+2. Size and slant: look at the whole line
+
+## hankan/guide/bad-handwriting.s3.p1
+If each block looks fine but the line still looks messy, check these two.
+
+## hankan/guide/bad-handwriting.s3.list
+<li>Size: draw a light ruler line along the top and bottom of the blocks. Look for blocks that stick out or fall well short.</li><li>Slant: extend the long vertical strokes, as in <span lang="ko">ㅏ</span> and <span lang="ko">ㅣ</span>. See whether the extended lines run parallel.</li>
+
+## hankan/guide/bad-handwriting.s3.p2
+A slight slant still looks even when every block leans the same way. Fix it when the blocks lean in different directions.
+
+## hankan/guide/bad-handwriting.s4.t
+3. Stroke order: top to bottom, left to right
+
+## hankan/guide/bad-handwriting.s4.p1
+Korea’s National Institute of Korean Language says <a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">stroke order is not set by regulation</a> (in Korean), but elementary schools do teach a usual order. Broadly, you write from top to bottom and from left to right. These four letters are worth checking.
+
+## hankan/guide/bad-handwriting.s4.list
+<li><span lang="ko">ㄹ</span>: write <span lang="ko">ㄱ</span>, add the middle horizontal line, then finish with <span lang="ko">ㄴ</span>.</li><li><span lang="ko">ㅁ</span>: left vertical line, then <span lang="ko">ㄱ</span>, then the bottom line.</li><li><span lang="ko">ㅂ</span>: both vertical lines first, then the middle line and the bottom line.</li><li><span lang="ko">ㅌ</span>: two horizontal lines first, then finish with <span lang="ko">ㄴ</span>.</li>
+
+## hankan/guide/bad-handwriting.s4.p2
+For every other letter, see the <a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">stroke order tables in a UNSW Korean textbook unit</a> (PDF, pages 10 and 11).
+
+## hankan/guide/bad-handwriting.s5.t
+Practice on paper
+
+## hankan/guide/bad-handwriting.s5.p1
+All you need is a pencil and A4 paper. Download the <a href="/hankan/#practice">free practice sheets (PDF)</a> without signing up and print them at actual size (100%).
+
+## hankan/guide/bad-handwriting.s5.list
+<li>Pick one block to fix.</li><li>Fill one row of the <a href="/hankan/pdf/hankan-kan-large.pdf" download>large squares (20 mm)</a> with it. Use the cross guide to check where each letter sits.</li><li>Stop after the row and circle your best one. Copy that one in the next row.</li><li>Move to the <a href="/hankan/pdf/hankan-kan-medium.pdf" download>medium squares (13 mm)</a> and write a sentence that uses the block. Work on even size here.</li><li>Write on the <a href="/hankan/pdf/hankan-ruled.pdf" download>ruled lines (9 mm)</a> without squares. Check the slant here.</li>
+
+## hankan/guide/bad-handwriting.s5.p2
+Then write <span lang="ko">공책 두 권 천오백 원</span> again and put it next to your first page. If the block looks better, move on to the next one.
+
+## hankan/guide/bad-handwriting.s6.t
+Practice with an app
+
+## hankan/guide/bad-handwriting.s6.p1
+If it is hard to see what is wrong on your own, our app <a href="/hankan/">Hankan</a> for iPad and iPhone starts with a five-minute check that finds your habits.
+
+## hankan/guide/bad-handwriting.s6.p2
+Stroke order, shape, size, angle and pen use each get a score. The stroke to fix turns orange, and you can rewrite just that letter. The app is free to download, and the check and levels 1 to 3 are always free.
+
+## hankan/guide/bad-handwriting.s7.t
+Sources
+
+## hankan/guide/bad-handwriting.s7.list
+<li><a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">National Institute of Korean Language: reply on Hangul stroke order</a> (in Korean, June 2014)</li><li><a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">UNSW Korean textbook, Unit 2: Writing Hangeul</a> (G. Shin, 2008)</li><li><a href="https://koreascience.kr/article/JAKO201922850163301.pdf" target="_blank" rel="noopener">A 2019 Korean study on measuring handwriting</a> (in Korean). It describes uneven size, slant and shape in the writing of children with writing disorders.</li>

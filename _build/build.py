@@ -580,7 +580,7 @@ def sm_alts(rel, all_langs):
 # 보조 사이트맵(sitemap-core.xml): 서치 콘솔에 따로 내는 핵심 쪽 묶음. 쪽을 더하거나 뺄 때 여기 한 줄.
 CORE = ["index.html", "en/index.html", "diskone/index.html", "en/diskone/index.html", "diskone/help/index.html",
         "diskone/help/system-data/index.html", "diskone/help/trash-space/index.html", "diskone/help/update-space/index.html",
-        "diskone/help/before-recovery/index.html", "hankan/index.html", "en/hankan/index.html", "hankan/vi/index.html", "apps/index.html", "day-planner/index.html",
+        "diskone/help/before-recovery/index.html", "hankan/index.html", "hankan/guide/bad-handwriting/index.html", "en/hankan/index.html", "hankan/vi/index.html", "apps/index.html", "day-planner/index.html",
         "play/index.html", "play/countdown/index.html", "play/resolution-expiry/index.html", "play/late-snack/index.html", "play/silly-award/index.html",
         "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html", "village/index.html"]
 
