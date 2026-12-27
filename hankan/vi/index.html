@@ -30,18 +30,41 @@ h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.25; font-weight: 750
 p { margin-block: 20px 28px; text-wrap: pretty; }
 a { display: inline-block; padding: 16px 28px; border-radius: 6px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }
 a:hover { background: var(--paper); color: var(--ink); }
+main, .top, .parts, .end { grid-template-columns: minmax(0, 1fr); }
 a:active { transform: translateY(1px); }
 :focus-visible { outline: 4px solid var(--fix); outline-offset: 3px; }
-ul { list-style: none; padding: 0; display: grid; gap: clamp(16px, 2.4vw, 28px); }
+::selection { background: var(--ink); color: var(--paper); }
+.name { display: flex; align-items: center; gap: 12px; margin: 0 0 -16px; font-size: 1.75rem; line-height: 1.2; font-weight: 750; }
+.name img { width: 48px; border-radius: 12px; }
+h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 750; text-wrap: balance; }
+.parts { list-style: none; padding: 0; display: grid; gap: clamp(16px, 2.4vw, 28px); }
+.parts li { display: flex; flex-direction: column; padding: 16px 16px 24px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.shot { flex: 1; display: grid; align-items: center; padding: 16px; border-radius: 6px; background: var(--paper); }
+.shot img { border-radius: 0; }
+.parts h2 { margin-top: 20px; }
+.parts p { margin-block: 8px 0; }
+.parts .pay { margin-top: 12px; font-weight: 700; }
+.end { display: grid; gap: 32px clamp(32px, 4vw, 56px); padding-top: clamp(32px, 4vw, 48px); border-top: 2px solid var(--ink); }
+dl { margin-top: 20px; display: grid; gap: 16px; }
+dt { font-weight: 750; }
+dd { margin: 0; text-wrap: pretty; }
+.get p { margin-block: 20px 0; }
+.get .mail { padding: 8px 0; margin-top: 4px; overflow-wrap: anywhere; border: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.get .mail:focus-visible { outline-offset: 0; }
 @media (min-width: 800px) {
+  .name { margin-bottom: -32px; }
   .top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; padding: 24px 24px 28px; }
+  .shot { padding: 24px; }
+  .end { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 </style>
 <link rel="canonical" href="https://monglebee.com/hankan/vi/">
 </head>
 <body>
 <main>
+  <p class="name"><img src="/img/icon-hankan.png" width="192" height="192" alt="">Hankan</p>
   <section class="top">
     <video muted loop playsinline controls preload="metadata" width="1280" height="960" poster="demo.jpg" src="demo.mp4" aria-label="Video không tiếng: viết chữ Hàn trên iPad, xem điểm, viết lại chữ cần sửa, làm phông chữ và lật nhật ký"></video>
     <div>
@@ -50,12 +73,47 @@ ul { list-style: none; padding: 0; display: grid; gap: clamp(16px, 2.4vw, 28px);
       <a href="https://apps.apple.com/vn/app/id6840706682">Xem trên App Store</a>
     </div>
   </section>
-  <ul>
-    <li><img loading="lazy" src="sua-net.webp" width="1376" height="1032" alt="Chỉ ra nét chữ cần sửa: kết quả bài viết, nét cần sửa được tô màu cam"></li>
-    <li><img src="phong-chu.webp" width="1376" height="1032" loading="lazy" alt="Làm phông chữ từ chữ viết tay (Gói sử dụng)"></li>
-    <li><img src="chep-tho.webp" width="1376" height="1032" loading="lazy" alt="Chép thơ Hàn từng dòng một, mỗi chữ có điểm (Gói sử dụng)"></li>
-    <li><img src="nhan-dan.webp" width="1376" height="1032" loading="lazy" alt="Nhãn dán cho nhật ký (Mua riêng)"></li>
+  <ul class="parts">
+    <li>
+      <div class="shot"><img loading="lazy" src="net-can-sua.webp" width="1100" height="575" alt="Chữ “천” viết tay nằm bên trái, chữ mẫu nằm bên phải, nét cần sửa có màu cam"></div>
+      <h2>Chỉ ra nét chữ cần sửa</h2>
+      <p>Bên trái là chữ bạn viết, bên phải là chữ mẫu. Nét cần sửa hiện màu cam và bạn có thể viết lại riêng chữ đó.</p>
+      <p class="pay">Miễn phí từ cấp 1 đến cấp 3.</p>
+    </li>
+    <li>
+      <div class="shot"><img loading="lazy" src="phong-cua-toi.webp" width="1100" height="395" alt="Câu “오늘도 한 칸씩 쓴다” bằng phông chữ làm từ chữ viết tay, “오” và “늘” màu đậm, các chữ còn lại màu nhạt"></div>
+      <h2>Làm phông chữ từ chữ viết tay</h2>
+      <p>Chữ bạn luyện được gom dần thành tệp phông chữ để cài trên iPad và máy Mac. Trong hình, chữ nhạt là chữ chưa gom được.</p>
+      <p class="pay">Cần có Gói sử dụng.</p>
+    </li>
+    <li>
+      <div class="shot"><picture><source media="(max-width: 559px)" srcset="cham-tung-chu-s.webp" width="477" height="520"><img loading="lazy" src="cham-tung-chu.webp" width="999" height="520" alt="Dòng thơ chép tay, dưới mỗi chữ có điểm, chữ “러” 72 điểm có màu cam"></picture></div>
+      <h2>Chép thơ Hàn từng dòng một</h2>
+      <p>Mỗi chữ bạn chép đều có điểm. Chữ cần sửa tiếp theo hiện màu cam.</p>
+      <p class="pay">Cần có Gói sử dụng.</p>
+    </li>
+    <li>
+      <div class="shot"><picture><source media="(max-width: 559px)" srcset="nhom-ban-s.webp" width="900" height="613"><img loading="lazy" src="nhom-ban.webp" width="1100" height="571" alt="Nhãn dán Nhóm bạn Hankan: bạn che ô, bạn đắp chăn, bạn mở hộp quà, bạn ăn mì"></picture></div>
+      <h2>Nhãn dán cho nhật ký</h2>
+      <p>Bộ Nhóm bạn Hankan có 24 nhãn dán. Bạn dán bao nhiêu lần cũng được lên trang nhật ký và ảnh.</p>
+      <p class="pay">Mua riêng, không nằm trong Gói sử dụng.</p>
+    </li>
   </ul>
+  <section class="end">
+    <div>
+      <h2>Miễn phí và trả phí</h2>
+      <dl>
+        <div><dt>Miễn phí</dt><dd>Tải ứng dụng, luyện cơ bản, kiểm tra nét chữ và luyện viết từ cấp 1 đến cấp 3.</dd></div>
+        <div><dt>Gói sử dụng</dt><dd>Nhận tệp phông chữ, chép thơ và luyện viết từ cấp 4 đến cấp 7.</dd></div>
+        <div><dt>Mua riêng</dt><dd>Nhãn dán nhân vật và bút hiệu ứng.</dd></div>
+      </dl>
+    </div>
+    <div class="get">
+      <h2>Tải Hankan</h2>
+      <p><a href="https://apps.apple.com/vn/app/id6840706682">Xem trên App Store</a></p>
+      <p>Nếu có câu hỏi, hãy viết cho chúng tôi:<br><a class="mail" href="mailto:hello@monglebee.com">hello@monglebee.com</a></p>
+    </div>
+  </section>
 </main>
 <script>
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector("video").play().catch(() => {});
