@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 지어낸 패키지를 설치하면: 이름 선점 공격 · 몽글비 보안 노트</title>
+<meta name="description" content="코드를 짜 주는 AI는 가끔 세상에 없는 패키지 이름을 알려 준다. 누군가 그 이름을 먼저 등록해 두면 설치 명령 한 줄로 남의 코드가 들어온다. AI 모델 16개로 잰 연구와 빈 패키지를 올려 본 실험을 보고, 설치하기 전에 확인할 순서를 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI가 지어낸 패키지를 설치하면: 이름 선점 공격">
+<meta property="og:description" content="코드를 짜 주는 AI는 가끔 세상에 없는 패키지 이름을 알려 준다. 누군가 그 이름을 먼저 등록해 두면 설치 명령 한 줄로 남의 코드가 들어온다. AI 모델 16개로 잰 연구와 빈 패키지를 올려 본 실험을 보고, 설치하기 전에 확인할 순서를 정리했다.">
+<meta property="og:url" content="https://monglebee.com/tech/security/16-package-hallucination/">
+<meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 몽글비 보안 노트=/tech/security/, AI가 지어낸 패키지를 설치하면: 이름 선점 공격">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/security/16-package-hallucination/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/security/16-package-hallucination/">
+<link rel="canonical" href="https://monglebee.com/tech/security/16-package-hallucination/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/security/16-package-hallucination/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/security/">몽글비 보안 노트</a></li><li aria-current="page">AI가 지어낸 패키지를 설치하면: 이름 선점 공격</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">몽글비 보안 노트</b><h1>AI가 지어낸 패키지를 설치하면: 이름 선점 공격</h1><time datetime="2026-12-29">2026년 12월 29일</time></header>
+<blockquote><p>몽글비 보안 노트 #16 · 패키지 환각과 이름 선점</p></blockquote>
+<p>AI에게 「이 기능을 만들어 줘」라고 하면 코드와 함께 설치 명령을 알려 줍니다. 대개는 맞는 이름입니다. 그런데 가끔 <strong>세상에 없는 이름</strong>이 섞입니다. 그럴듯하게 생겨서 눈으로는 알아보기 어렵습니다.</p>
+<p>없는 이름이면 설치가 실패하고 끝납니다. 문제는 누군가 그 이름을 먼저 등록해 두었을 때입니다. 설치는 성공하고 처음 보는 사람의 코드가 내 컴퓨터에 들어옵니다. 이런 공격을 <strong>슬롭스쿼팅</strong>(slopsquatting)이라고 부릅니다. AI가 쏟아 낸 질 낮은 결과물(slop)과 오타를 노린 이름 선점(typosquatting)을 합친 말입니다.</p>
+<p>2025년 유즈닉스(USENIX) 보안 학회에서 발표된 논문의 전문과 보안 회사 라쏘(Lasso Security)의 2024년 실험, pip와 npm의 공식 문서를 원문으로 읽고 정리했습니다. 두 번째 논문 한 편은 요약문만 읽었습니다.</p>
+<h2>1. 취약점의 뿌리: 이름만 맞으면 설치된다</h2>
+<p>파이썬의 PyPI와 자바스크립트의 npm은 누구나 패키지를 올리는 창고입니다. 비어 있는 이름은 먼저 올린 사람이 갖습니다. 설치 도구는 이름이 같은 것을 찾아 가져옵니다. 그 이름을 <strong>누가 추천했는지, 만든 사람이 믿을 만한지</strong>는 묻지 않습니다.</p>
+<p>설치는 파일을 내려받는 데서 끝나지 않기도 합니다. pip 공식 문서는 기본 설정의 설치에 배포 파일 속 코드를 실행하는 일이 포함된다고 밝힙니다. npm 패키지도 설치할 때 돌아가는 스크립트를 가질 수 있습니다. 코드를 한 번도 불러 쓰지 않았어도 설치하는 동안 이미 실행될 수 있습니다.</p>
+<p>비슷한 공격이 전부터 있었습니다. 유명한 패키지와 한 글자만 다른 이름을 올려 두고 오타를 기다리는 방법입니다. 이번에는 실수하는 쪽이 사람의 손가락에서 AI로 바뀌었습니다.</p>
+<h2>2. 얼마나 자주 지어낼까</h2>
+<p>논문은 코드를 짜는 AI 모델 16개로 파이썬과 자바스크립트 코드 57만 6천 개를 만들고 거기에 나온 패키지 이름을 실제 목록과 맞춰 보았습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">항목</th><th scope="col">결과</th></tr></thead><tbody><tr><td>상용 모델이 말한 패키지 가운데 없는 것</td><td>평균 5.2% 이상</td></tr><tr><td>공개 모델이 말한 패키지 가운데 없는 것</td><td>평균 21.7%</td></tr><tr><td>가장 낮은 모델(GPT-4 Turbo, 파이썬)</td><td>3.59%</td></tr><tr><td>겹치지 않게 센 없는 이름</td><td>205,474개</td></tr></tbody></table></div>
+<p>상용 모델은 모두 GPT 계열이고 비교한 목록은 2024년 1월의 것입니다. 지금 쓰는 모델의 성적으로 읽으면 안 됩니다. 다만 가장 나은 모델도 0은 아니었다는 점은 기억할 만합니다.</p>
+<p>최근에 인기를 얻은 주제를 물었을 때 지어내는 비율이 더 높았습니다. 연구진은 AI가 배운 뒤에 나온 것을 모르는 점을 이유의 하나로 듭니다. 새 기술을 다룰 때는 더 조심하는 편이 좋습니다.</p>
+<h2>3. 공격이 되는 이유: 같은 이름을 또 말한다</h2>
+<p>AI가 매번 다른 이름을 지어낸다면 공격자는 어떤 이름을 차지해야 할지 알 수 없습니다. 연구진은 16개 가운데 4개 모델을 골라 파이썬으로 범위를 좁혔습니다. 그리고 없는 이름이 나왔던 질문 500개를 열 번씩 다시 물었습니다.</p>
+<div class="tc-scroll" tabindex="0"><table><thead><tr><th scope="col">열 번 다시 물었을 때</th><th scope="col">비율</th></tr></thead><tbody><tr><td>열 번 모두 같은 이름이 나옴</td><td>43%</td></tr><tr><td>한 번도 다시 나오지 않음</td><td>39%</td></tr><tr><td>두 번 이상 나옴</td><td>58%</td></tr></tbody></table></div>
+<p>무작위 실수라면 이렇게 반복되지 않습니다. 공격자도 같은 AI에 같은 질문을 해 볼 수 있고 <strong>반복해서 나오는 이름</strong>만 골라 등록하면 됩니다.</p>
+<p>오타를 노리는 공격과 다른 점도 있습니다. 지어낸 파이썬 이름의 48.6%는 가장 가까운 실제 이름과 여섯 글자 이상 달랐습니다. 유명한 이름과 비슷한지만 보는 검사로는 절반 가까이를 찾기 어렵다는 뜻입니다.</p>
+<h2>4. 실제로 설치하는 사람이 있을까</h2>
+<p>라쏘의 연구자 바르 라냐도(Bar Lanyado)가 직접 확인했습니다. AI가 지어낸 이름 가운데 <code>huggingface-cli</code>가 있었습니다. 유명한 AI 회사의 명령어 이름이라 진짜처럼 보입니다. 그는 이 이름으로 <strong>아무 기능도 없는 빈 패키지</strong>를 올렸습니다.</p>
+<p>석 달 동안 3만 번 넘게 내려받았다고 합니다. 자동 검사 프로그램이 받은 것을 가려내려고 뜻 없는 이름의 패키지를 하나 더 올려 비교한 숫자입니다. 큰 회사가 공개한 저장소의 설명서에도 이 이름을 설치하라는 안내가 있었습니다.</p>
+<p>마지막 부분이 중요합니다. 그 설명서를 쓴 사람이 AI에게 이름을 들었는지는 알 수 없습니다. 어느 쪽이든 틀린 이름이 설명서에 한 번 실리면 AI를 쓰지 않는 사람도 따라서 설치할 수 있습니다.</p>
+<p>이번에는 빈 패키지였습니다. 나쁜 코드가 들어 있었다면 결과는 달랐을 것입니다.</p>
+<h2>5. 「있는 패키지인지 확인」만으로는 부족하다</h2>
+<p>가장 먼저 떠오르는 대책은 창고에 그 이름이 있는지 찾아보는 것입니다. 절반만 맞습니다.</p>
+<ul><li>이름이 <strong>없으면</strong> AI가 지어낸 것입니다. 설치하지 않으면 됩니다.</li><li>이름이 <strong>있으면</strong> 진짜일 수도 있고 공격자가 먼저 차지한 것일 수도 있습니다.</li></ul>
+<p>공격이 준비된 뒤에는 「있음」이라는 답이 나옵니다. 그래서 있는지보다 <strong>누가 언제부터 만들어 왔는지</strong>를 보아야 합니다.</p>
+<p>AI에게 다시 물어보는 방법은 어떨까요? 논문에서는 네 모델 가운데 셋이 있는 이름과 지어낸 이름을 75% 넘는 정확도로 가려냈습니다. 참고는 되지만 틀리는 경우가 남는 답에 설치를 맡길 수는 없습니다.</p>
+<h2>6. 방어 (우선순위 순)</h2>
+<ol><li><strong>AI가 새 패키지를 마음대로 설치하지 못하게 한다.</strong> 코드를 짜고 명령까지 실행하는 AI 도구라면 설치 명령은 사람이 승인하게 둡니다. <code>pip install</code>, <code>npm install</code>, <code>npx</code>, <code>uvx</code>처럼 패키지를 받아 오는 명령은 자동 허용 목록에 넣지 않습니다. 이 한 가지로 나머지를 확인할 시간이 생깁니다.</li><li><strong>처음 보는 이름은 공식 문서에서 거꾸로 찾는다.</strong> AI가 준 이름을 검색하지 말고 쓰려는 서비스의 공식 홈페이지로 가서 거기 적힌 설치 명령을 봅니다. 창고 페이지에서는 처음 올라온 날, 만든 사람, 소스 저장소 주소를 봅니다. 내려받은 횟수는 믿을 근거가 되지 못합니다. 4장의 빈 패키지도 3만 번을 넘었습니다.</li><li><strong>승인한 이름의 목록을 두고 새 이름을 걸러 낸다.</strong> 파이썬 패키지 이름을 비교하는 부분의 짜임입니다. <pre><code>import re
+
+def normalize(name: str) -&gt; str:
+    return re.sub(r&quot;[-_.]+&quot;, &quot;-&quot;, name).lower()   # PyPI는 이 차이를 같은 이름으로 본다
+
+def needs_review(requested: list[str], approved: set[str]) -&gt; list[str]:
+    &quot;&quot;&quot;승인 목록에 없는 패키지 이름을 돌려준다.&quot;&quot;&quot;
+    allowed = {normalize(name) for name in approved}
+    return [name for name in requested if normalize(name) not in allowed]</code></pre> 이름이 하나라도 나오면 설치를 멈추고 사람이 2번을 확인합니다. npm은 이름 규칙이 다르니 바꾸지 말고 그대로 비교합니다. 이 코드는 넘겨준 이름만 봅니다. 함께 딸려 오는 패키지까지 보려면 잠금 파일의 이름을 모두 넘깁니다.</li><li><strong>갓 올라온 판은 며칠 기다린다.</strong> npm에는 정한 날수보다 오래된 판만 설치하는 <code>min-release-age</code> 설정이 있습니다. 쓰는 npm 판이 지원하는지 먼저 확인합니다. 파이썬 도구 uv에는 정한 때보다 나중에 올라온 것을 빼는 <code>exclude-newer</code>가 있습니다. 나쁜 패키지가 신고되어 내려갈 시간을 버는 방법입니다. 오래전에 차지해 둔 이름은 막지 못합니다.</li><li><strong>확인한 것만 똑같이 다시 설치한다.</strong> 한 번 확인한 판과 파일의 지문을 잠금 파일에 남기고 서버에서는 그대로만 설치합니다. <pre><code># 파이썬: 지문이 적힌 것만, 설치 중 코드를 돌리지 않는 형식만
+pip install --require-hashes --only-binary :all: -r requirements.txt
+
+# 자바스크립트: 잠금 파일 그대로, 설치 스크립트 없이
+npm ci --ignore-scripts</code></pre> 지문은 파일이 바뀌지 않았다는 것만 알려 줍니다. <strong>처음부터 나쁜 패키지였다면</strong> 나쁜 파일을 똑같이 설치합니다. 그래서 2번과 3번이 먼저입니다. 설치 스크립트가 꼭 필요한 패키지도 있으니 시험 환경에서 먼저 돌려 봅니다.</li><li><strong>시험 설치는 중요한 것이 없는 곳에서 한다.</strong> 열쇠와 고객 자료가 없는 격리된 환경을 씁니다. 설치 중에 코드가 실행되더라도 가져갈 것이 없게 합니다.</li></ol>
+<p>이미 설치했는데 의심스럽다면 지우는 것으로 끝내지 않습니다. 설치할 때 코드가 돌았을 수 있으니 그 컴퓨터에 있던 열쇠와 비밀번호를 새로 바꿉니다.</p>
+<h2>7. 내 프로젝트에서 확인할 다섯 가지</h2>
+<ul><li>우리 프로젝트의 패키지 목록에 누가 왜 넣었는지 모르는 이름이 있습니까?</li><li>AI 도구가 사람의 승인 없이 설치 명령을 실행할 수 있습니까?</li><li>잠금 파일을 저장소에 함께 올리고 서버에서 그대로 설치합니까?</li><li>우리가 쓴 설명서의 설치 명령을 실제로 확인해 보았습니까?</li><li>설치하는 컴퓨터에 운영 서버의 열쇠가 함께 있습니까?</li></ul>
+<p>네 번째는 놓치기 쉽습니다. AI가 써 준 설명서를 그대로 올리면 다른 사람에게 없는 이름을 권하는 셈이 됩니다.</p>
+<h2>맺음</h2>
+<p>AI가 틀린 코드를 주면 오류가 나서 알게 됩니다. 틀린 이름을 주었는데 설치가 잘되면 오히려 더 위험할 수 있습니다. 설치가 됐다는 것은 그 이름이 있다는 뜻일 뿐 맞는 이름이라는 증거는 되지 못합니다. 새 이름이 들어오는 자리에 사람의 확인을 한 번 두는 것이 가장 값싼 방어입니다.</p>
+<p>다음 노트에서는 방문자가 적은 글이 메일 양식에 섞여 서버의 명령이 되는 문제를 다룹니다. 템플릿 주입 이야기입니다.</p>
+<p>※ 이 글은 공개된 연구와 문서를 풀어 쓴 것입니다. 연구의 숫자는 당시 모델로 잰 값입니다. 이름이 나온 패키지는 연구자가 시험으로 올린 것이며 지금의 상태는 다를 수 있습니다. 코드는 짜임을 보여 주는 예이므로 쓰기 전에 본인 프로젝트에 맞춰 시험해야 합니다. 없는 이름을 찾아 창고에 먼저 올려 보는 일은 다른 사람에게 피해를 줄 수 있으니 따라 하지 않습니다.</p>
+<h2>참고한 원문</h2>
+<ul><li>코드 생성 AI의 패키지 환각 분석(유즈닉스 보안 2025): <a href="https://arxiv.org/abs/2406.10279" rel="noopener">https://arxiv.org/abs/2406.10279</a></li><li>패키지 환각을 잰 두 번째 연구(2025, 요약문): <a href="https://arxiv.org/abs/2501.19012" rel="noopener">https://arxiv.org/abs/2501.19012</a></li><li>라쏘, AI 패키지 환각 실험(2024): <a href="https://www.lasso.security/blog/ai-package-hallucinations" rel="noopener">https://www.lasso.security/blog/ai-package-hallucinations</a></li><li>위키백과, 슬롭스쿼팅(말의 뜻과 유래): <a href="https://en.wikipedia.org/wiki/Slopsquatting" rel="noopener">https://en.wikipedia.org/wiki/Slopsquatting</a></li><li>pip, 안전한 설치: <a href="https://github.com/pypa/pip/blob/main/docs/html/topics/secure-installs.md" rel="noopener">https://github.com/pypa/pip/blob/main/docs/html/topics/secure-installs.md</a></li><li>npm ci 명령: <a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" rel="noopener">https://docs.npmjs.com/cli/v11/commands/npm-ci</a></li><li>npm 설정: <a href="https://docs.npmjs.com/cli/v11/using-npm/config" rel="noopener">https://docs.npmjs.com/cli/v11/using-npm/config</a></li><li>uv 설정: <a href="https://docs.astral.sh/uv/reference/settings/" rel="noopener">https://docs.astral.sh/uv/reference/settings/</a></li><li>PEP 503, 패키지 이름 맞추기: <a href="https://peps.python.org/pep-0503/" rel="noopener">https://peps.python.org/pep-0503/</a></li></ul>
+</article>
+<p class="tc-next">서비스에 AI를 붙일 계획이라면 맡길 일의 범위부터 함께 정합니다. <a href="/solutions/consulting/">AI 도입 컨설팅</a></p>
+<nav class="tc-nav"><a href="/tech/security/15-request-smuggling/">앞 노트: 두 서버가 다르게 읽은 편지: HTTP 요청 밀반입</a> · <a href="/tech/security/">몽글비 보안 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://aiconeq.co.kr/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
