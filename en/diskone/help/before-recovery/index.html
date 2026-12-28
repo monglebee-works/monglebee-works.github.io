@@ -119,7 +119,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <ul class="no-list">
       <li><strong>Overwriting</strong><p>Do not save a new file with the same name or in the same place. On a hard disk, once new data is written where a file was deleted, it becomes hard to bring back. On an SSD, deleted files are often hard to bring back to begin with, and writing new data changes what was left, making recovery even harder.</p></li>
       <li><strong>Formatting</strong><p>Even if your Mac offers to initialize or format the disk, do not click it. Formatting can make recovery difficult or impossible.</p></li>
-      <li><strong>Running the DiskOne speed test again on an at-risk disk</strong><p>Do not run the DiskOne speed test again on a disk that was judged at risk. The speed test actually writes test data to the disk, so it can put a strain on a weakened disk or overwrite existing data.</p></li>
+      <li><strong>Running the DiskOne speed test or fake capacity check on an at-risk disk</strong><p>Do not run the speed test or the fake capacity check on a disk that was judged at risk. Both actually write test data to the disk, so they can put a strain on a weakened disk.</p></li>
       <li><strong>Running Disk Utility First Aid again and again</strong><p>Do not run First Aid in Disk Utility several times. Running it repeatedly on a weakened disk can put a strain on it. Do not click “Restore” on the same screen either, because it overwrites the contents of the disk.</p></li>
       <li><strong>Installing a recovery program on the same disk</strong><p>Do not install a recovery app right onto the disk you are trying to save. The installation can overwrite existing data.</p></li>
       <li><strong>Taking it apart or shaking it</strong><p>Do not open the disk or the Mac yourself. If a hard disk is making noise, shaking or tapping it can damage its parts further.</p></li>
@@ -147,7 +147,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <section class="band cream-2 recover" aria-labelledby="s5">
   <div class="container">
-    <div class="band-head"><h2 id="s5">5. What DiskOne does and does not do</h2><p>DiskOne is a disk health-check app for Mac.<br>It only offers health checking and speed testing, and has no repair or recovery features.</p></div>
+    <div class="band-head"><h2 id="s5">5. What DiskOne does and does not do</h2><p>DiskOne is a disk checking app for Mac.<br>It has features such as health checking, speed testing and the fake capacity check, but no repair or recovery features.</p></div>
     <div class="does">
       <div class="does-yes"><h3>What it does</h3><p>Reading the health data (remaining life and hours of use; the life figure is for NVMe SSDs only) is read-only, and the speed test writes test data and then deletes it (for example, a 100GB test).</p></div>
       <div class="does-no"><h3>What it does not do</h3><p>It does not repair disks or recover deleted files.</p></div>
