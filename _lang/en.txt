@@ -2106,10 +2106,10 @@ Formatting
 Even if your Mac offers to initialize or format the disk, do not click it. Formatting can make recovery difficult or impossible.
 
 ## diskone/help/before-recovery.026
-Running the DiskOne speed test again on an at-risk disk
+Running the DiskOne speed test or fake capacity check on an at-risk disk
 
 ## diskone/help/before-recovery.027
-Do not run the DiskOne speed test again on a disk that was judged at risk. The speed test actually writes test data to the disk, so it can put a strain on a weakened disk or overwrite existing data.
+Do not run the speed test or the fake capacity check on a disk that was judged at risk. Both actually write test data to the disk, so they can put a strain on a weakened disk.
 
 ## diskone/help/before-recovery.028
 Running Disk Utility First Aid again and again
@@ -2187,7 +2187,7 @@ How a disk is handled differs among hard disks, SSDs, and the Mac’s built-in s
 5. What DiskOne does and does not do
 
 ## diskone/help/before-recovery.053
-DiskOne is a disk health-check app for Mac.<br>It only offers health checking and speed testing, and has no repair or recovery features.
+DiskOne is a disk checking app for Mac.<br>It has features such as health checking, speed testing and the fake capacity check, but no repair or recovery features.
 
 ## diskone/help/before-recovery.054
 What it does
@@ -6808,7 +6808,7 @@ If a big copy starts fast and then drops sharply, the drive may not be faulty. A
 Measure with DiskOne
 
 ## diskone/help/disk-speed.s5.p1
-<a href="/diskone/">DiskOne</a> is our Mac app that measures write and read speed with 5 GB, 20 GB or 100 GB. It puts your result beside the official speed and the connection’s limit, and draws a graph of where the speed drops during long writes.
+<a href="/diskone/">DiskOne</a> is our Mac app that measures write and read speed with 5 GB, 20 GB or 100 GB. On storage of 128 GB or less, or connected over USB 2.0, it uses the smaller sizes of 1 GB, 5 GB and 20 GB. It puts your result beside the official speed and the connection’s limit, and draws a graph of where the speed drops during long writes.
 
 ## diskone/help/disk-speed.s5.p2
 It also shows what is connected to each port on your Mac and at how many Gb per second. It does not make drives faster. Some features are PRO features.
