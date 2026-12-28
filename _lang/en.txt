@@ -5444,7 +5444,7 @@ Monglebee AI Lab
 <a href="/insight/" data-sec="insight">Insight</a>
 
 ## nav.kaei
-<a href="https://kaei.monglebee.com/" hreflang="ko">KAEI</a>
+<a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a>
 
 ## nav.contact
 <a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
@@ -5495,7 +5495,7 @@ About the Korea AI Education Institute
 Korea AI Education Institute (KAEI) certification
 
 ## kaei.band.btn
-<a class="btn" href="https://kaei.monglebee.com/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
+<a class="btn" href="https://aiconeq.co.kr/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
 
 ## hm.title
 Monglebee Works | On-device AI and security

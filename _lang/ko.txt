@@ -5441,7 +5441,7 @@ AI 검색어 확인 프롬프트
 <a href="/insight/" data-sec="insight">인사이트</a>
 
 ## nav.kaei
-<a href="https://kaei.monglebee.com/">한국AI교육인증원</a>
+<a href="https://aiconeq.co.kr/">한국AI교육인증원</a>
 
 ## nav.contact
 <a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a>
@@ -5456,7 +5456,7 @@ AI 검색어 확인 프롬프트
 <a href="/about/">회사 소개</a>
 
 ## foot.kaei
-<li><a href="https://kaei.monglebee.com/">한국AI교육인증원</a></li>
+<li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
 
 ## foot.press
 <a href="/press/">보도자료</a>
@@ -5492,7 +5492,7 @@ AI 검색어 확인 프롬프트
 한국AI교육인증원 AI융합교육 품질인증
 
 ## kaei.band.btn
-<a class="btn" href="https://kaei.monglebee.com/">AI융합교육 품질인증 알아보기</a>
+<a class="btn" href="https://aiconeq.co.kr/">AI융합교육 품질인증 알아보기</a>
 
 ## hm.title
 몽글비제작소 | 온디바이스 AI·보안 전문기업
