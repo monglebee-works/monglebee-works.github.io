@@ -2,22 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light only">
-<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
-<script>
-(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
-var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
-window.mbInternal=!!(navigator.webdriver||m);})();
-if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
-window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
-if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
-else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.search||location.hash){location.replace("https://monglebee.com/briefing/"+location.search+location.hash);document.write("<\!--")}</script>
+<meta http-equiv="refresh" content="0; url=https://monglebee.com/briefing/">
+<link rel="canonical" href="https://monglebee.com/briefing/">
 <title>몽글브리핑 · 몽글비제작소</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AI·IT·생활 소식을 모아 내 생활에 어떤 영향이 있는지 알기 쉽게 정리합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
@@ -27,130 +16,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta property="og:url" content="https://monglebee.com/briefing/">
 <meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="mg-section" content="briefing">
-<meta name="mg-crumbs" content="몽글브리핑">
-<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/briefing/briefing.css">
-<link rel="alternate" hreflang="ko" href="https://monglebee.com/briefing/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee.com/briefing/">
-<link rel="canonical" href="https://monglebee.com/briefing/">
 </head>
-<body class="brf-page">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-head">
-  <div class="container">
-    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/briefing/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
-    <a class="head-contact" href="/contact/">문의</a>
-    <details class="menu-wrap">
-      <summary class="menu-toggle">메뉴</summary>
-      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    </details>
-  </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
-</header>
-<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li aria-current="page">몽글브리핑</li></ol></div></nav>
-<main id="main" class="brf-wrap">
-<header class="brf-head"><h1>몽글브리핑</h1><p class="brf-lead">AI·IT·생활 소식을 모아 내 생활에 어떤 영향이 있는지 알기 쉽게 정리합니다.</p></header>
-<ol class="brf-list" reversed><li><a class="brf-row" href="/briefing/30/"><span class="brf-no">30호</span><span class="brf-rowbody"><strong>다 못 쓴 연차, 12월 31일이 지나면 어떻게 될까</strong><span>12월 28일부터 나흘을 쉬면 열흘 연휴가 되는 해라 큰 회사들은 종무식 대신 휴가를 권합니다. 다 못 쓴 연차는 돈으로 받을 수도 있고 그냥 사라질 수도 있습니다. 회사가 쉬는 날짜를 문서로 정해 주었는지부터 찾아보세요.</span><time datetime="2026-12-28">2026년 12월 28일 <b class="brf-ed">오전</b></time></span></a></li><li><a class="brf-row" href="/briefing/29/"><span class="brf-no">29호</span><span class="brf-rowbody"><strong>버스비 40% 공제는 올해까지, 남는 건 환급입니다</strong><span>2027년에 쓰는 대중교통비부터 연말정산 공제율이 40%에서 신용카드 15%, 체크카드 30%로 내려갑니다. 대신 정부는 매달 돌려주는 모두의카드 예산을 늘렸습니다. 등록해야 받는 돈이라 카드부터 확인하세요.</span><time datetime="2026-12-27">2026년 12월 27일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/28/"><span class="brf-no">28호</span><span class="brf-rowbody"><strong>서랍에서 나온 약과 선풍기, 갈 곳이 다릅니다</strong><span>먹다 남은 알약은 서울이라면 일요일에도 우체통에 넣을 수 있습니다. 고장 난 휴대용 선풍기는 수거함으로 보내고 입을 만한 옷은 팔거나 기부합니다. 연말에 서랍 하나를 비울 때 보낼 곳을 종류별로 적었습니다.</span><time datetime="2026-12-27">2026년 12월 27일 <b class="brf-ed">오전</b></time></span></a></li><li><a class="brf-row" href="/briefing/27/"><span class="brf-no">27호</span><span class="brf-rowbody"><strong>영하 16도, 집과 차와 휴대폰이 떠는 밤</strong><span>12월 27일 아침은 전국이 영하 16도에서 영하 4도로 예보됐습니다. 많이 추운 곳은 수도꼭지를 2분에 종이컵 한 잔만큼 틀어 둡니다. 차는 블랙박스 설정을 보고 꺼진 휴대폰은 따뜻해진 뒤에 켜세요.</span><time datetime="2026-12-26">2026년 12월 26일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/26/"><span class="brf-no">26호</span><span class="brf-rowbody"><strong>새해 첫 해는 7시 31분, 길은 전날 막힙니다</strong><span>2027년 첫 해는 육지에서 울산 간절곶에 가장 먼저 뜨고 서울은 16분 뒤입니다. 간절곶 주차장은 12월 30일, 호미곶 길은 31일부터 막으니 해 뜨는 시각보다 길 막는 시각을 먼저 봐야 합니다.</span><time datetime="2026-12-26">2026년 12월 26일 <b class="brf-ed">오전</b></time></span></a></li><li><a class="brf-row" href="/briefing/25/"><span class="brf-no">25호</span><span class="brf-rowbody"><strong>성탄절이 지나간 집에 남는 세 가지</strong><span>남은 케이크는 바로 밀폐 용기에 담고 금박이나 은박을 입힌 포장지는 종이로 내놓지 않습니다. 날짜를 넘긴 모바일 상품권은 산 날부터 5년 안이면 낸 돈의 90% 이상을 돌려받을 수 있습니다.</span><time datetime="2026-12-25">2026년 12월 25일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/24/"><span class="brf-no">24호</span><span class="brf-rowbody"><strong>돌아온 4% 예금, 1년짜리가 가장 높습니다</strong><span>저축은행의 1년 예금은 평균 연 3.97%로, 2년짜리 3.03%보다 높습니다. 은행에도 4%를 넘는 예금이 나왔습니다. 1,000만 원을 맡기면 세금을 떼고 한 해 33만6천 원쯤 붙습니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/23/"><span class="brf-no">23호</span><span class="brf-rowbody"><strong>직장인의 2027년 계획, 수영과 AI와 잠</strong><span>직장인 950명에게 물었더니 내년에 수영을 하고 싶다는 사람이 올해 한 사람의 네 배 가까이였습니다. AI를 배우겠다는 사람과 잠을 챙기겠다는 사람도 늘었습니다. 쓰겠다는 돈은 한 달 평균 28만8천 원입니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/22/"><span class="brf-no">22호</span><span class="brf-rowbody"><strong>1월 1일에도 택배가 오는 집, 안 오는 집</strong><span>2027년 1월 1일은 금요일이라 사흘 연휴입니다. 보도로는 CJ대한통운과 롯데택배가 주 7일 배송 지역에서 그날도 배달하고, 우체국 소포는 쉽니다. 편의점은 집에서 차리는 연말 상을 노립니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/21/"><span class="brf-no">21호</span><span class="brf-rowbody"><strong>새해 인사, 카드는 며칠 전에 부쳐야 할까</strong><span>일반우편은 접수한 다음 날부터 4일 안에 배달하는 것이 기준이고, 주말과 공휴일은 빼고 셉니다. 12월 24일에 부친 카드는 31일까지, 28일에 부친 카드는 1월 4일까지입니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/20/"><span class="brf-no">20호</span><span class="brf-rowbody"><strong>1월의 새 가전이 노리는 집안일</strong><span>1월 6일 미국 라스베이거스에서 막을 올리는 가전 전시회 CES를 앞두고 삼성과 LG가 신제품을 미리 꺼냈습니다. 냉장고는 재료 목록을, 세탁기는 다림질을, 노트북은 어깨 무게를 덜겠다고 합니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/19/"><span class="brf-no">19호</span><span class="brf-rowbody"><strong>조용히 해 줄 일, 꼭 물어볼 일</strong><span>12월 16일 같은 날, 카카오톡은 친구에게 알리지 않고 프로필을 바꾸는 기능을, 네이버는 예약과 결제 앞에서 반드시 주인에게 묻는 AI 비서를 내놓았습니다. 앱이 말을 걸어야 할 때와 참아야 할 때를 가르는 소식 셋입니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/18/"><span class="brf-no">18호</span><span class="brf-rowbody"><strong>성탄 전야의 큰 달, 새해의 빨간 날</strong><span>12월 24일 밤에는 2018년 1월 이후 지구에 가장 가까이 온 보름달이 뜹니다. 그 달이 차고 기우는 데 맞춰 2027년 설과 추석도 정해졌습니다. 새해에 쉬는 날은 119일입니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/17/"><span class="brf-no">17호</span><span class="brf-rowbody"><strong>운전석이 빈 택시와 비울 수 없는 차</strong><span>12월 15일 서울 상암에서는 운전석이 빈 택시가 손님을 태우기 시작했고, 같은 날 유럽에서는 사람이 책임지고 지켜봐야 하는 운전 보조 기능이 표결을 통과했습니다. 상암의 손님은 창밖을 구경해도 되고, 유럽의 운전자는 계속 앞을 봐야 합니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/16/"><span class="brf-no">16호</span><span class="brf-rowbody"><strong>2026년을 낱말 하나로 줄인다면</strong><span>중국은 「토큰」, 미국 사전은 「에이전시」, 한국 구글 검색은 「제미나이」를 올해의 말로 꼽았습니다. 고른 방법은 달라도 세 낱말 모두 AI 곁에 있습니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/15/"><span class="brf-no">15호</span><span class="brf-rowbody"><strong>12월 31일에 문을 닫는 세 가지</strong><span>연말정산에 넣을 돈, 혼인신고, 국가건강검진은 모두 12월 31일을 기준으로 갈립니다. 셋을 다 해야 한다면 증인이 필요한 혼인신고와 병원 빈자리가 있어야 하는 검진부터 하고, 혼자 휴대폰으로 할 수 있는 이체는 그다음에 하세요.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/14/"><span class="brf-no">14호</span><span class="brf-rowbody"><strong>1월 1일에 자리를 옮기는 숫자들</strong><span>새해에는 최저임금이 오르고 국민연금 보험료율도 함께 오릅니다. 전기차 보조금은 기준선이 내려옵니다. 같은 날 바뀌어도 내 지갑에서 움직이는 방향은 저마다 다릅니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/13/"><span class="brf-no">13호</span><span class="brf-rowbody"><strong>하루에 세 개만 만드는 케이크</strong><span>올해 특급호텔 크리스마스 케이크 최고가는 60만 원이고 하루에 많아야 세 개가 나옵니다. 생산을 줄이기로 한 전기 트럭은 중고가 새 차보다 비싸졌습니다. 둘 다 적어서 귀한데 적어진 까닭은 꽤 다릅니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/12/"><span class="brf-no">12호</span><span class="brf-rowbody"><strong>이제 AI가 마우스를 잡습니다</strong><span>말만 하면 컴퓨터를 대신 움직이는 AI가 나왔고, 자기가 말하는 도중에도 듣고 보는 AI가 나왔습니다. 마우스로 조각 그림을 다 맞춘 AI도 있습니다. 12월 소식 셋은 AI에게 생긴 손과 눈 이야기입니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/11/"><span class="brf-no">11호</span><span class="brf-rowbody"><strong>섞이면 사라지는 것, 따로 두는 법</strong><span>우유팩은 폐지와 섞이면 휴지가 못 되고, 몸은 급하게 빼면 살과 함께 단백질도 더 빠질 수 있습니다. 구글은 가장 강하다고 내세운 보안 AI를 아예 따로 두었습니다. 12월에 나온 소식 셋은 무엇을 따로 두느냐의 이야기였습니다.</span><time datetime="2026-12-24">2026년 12월 24일</time></span></a></li><li><a class="brf-row" href="/briefing/10/"><span class="brf-no">10호</span><span class="brf-rowbody"><strong>2만5000대와 300개, 무엇을 센 숫자일까</strong><span>2만5000대를 리콜하는데 의심스러운 부품은 300개쯤입니다. 해피밀 4세트와 TV의 130%까지, 이번 주 숫자 세 개는 무엇을 세었는지 알고 나면 뜻이 꽤 달라집니다.</span><time datetime="2026-12-17">2026년 12월 17일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/9/"><span class="brf-no">9호</span><span class="brf-rowbody"><strong>상자를 뜯었다고 반품이 안 되는 걸까</strong><span>온라인으로 산 물건은 내용을 확인하려고 포장을 뜯었어도 7일 안이면 대체로 반품할 수 있습니다. 다만 음반·게임처럼 복제할 수 있는 물건은 포장을 뜯으면 제한됩니다. 되는 경우와 안 되는 경우를 법 조문에서 찾아 표로 옮겼습니다.</span><time datetime="2026-12-16">2026년 12월 16일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/8/"><span class="brf-no">8호</span><span class="brf-rowbody"><strong>짓겠다는 AI 데이터센터, 3곳 중 2곳은 손님과 계약이 없다</strong><span>미국 텍사스 전력망에 연결을 신청한 데이터센터 429곳 가운데 286곳은 아직 연산을 맡길 손님과 계약하지 못했습니다. 신청한 전력은 텍사스 역대 최고 수요의 두 배에 가깝습니다. 전력망 운영기관은 이 계획이 다 지어지기는 어렵다고 봅니다.</span><time datetime="2026-12-16">2026년 12월 16일</time></span></a></li><li><a class="brf-row" href="/briefing/7/"><span class="brf-no">7호</span><span class="brf-rowbody"><strong>AI에게 하루 종일 일 맡기면 얼마일까</strong><span>오픈AI 새 모델은 최대 24시간 혼자 일할 수 있습니다. 가정을 세워 계산해 보면 하루 수십 달러이고, 값을 가르는 건 AI가 읽은 양보다 써 낸 양입니다.</span><time datetime="2026-12-13">2026년 12월 13일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/6/"><span class="brf-no">6호</span><span class="brf-rowbody"><strong>부르지 않아도 알아서 꺼내 쓰는 크롬 AI 스킬</strong><span>크롬 안의 제미나이가 저장해 둔 스킬을 보고 있는 페이지와 하려는 일에 맞춰 자동으로 적용합니다. 참고 파일을 붙여 말로 만들고, 안전 검사와 실행 전 확인까지 거치도록 다듬었습니다.</span><time datetime="2026-12-13">2026년 12월 13일 <b class="brf-ed">오전</b></time></span></a></li><li><a class="brf-row" href="/briefing/5/"><span class="brf-no">5호</span><span class="brf-rowbody"><strong>겨울 저녁에 고르는 작은 것들</strong><span>강아지 성격 연구, 전골 사리, 연말 여행 준비. 오늘 저녁에 바로 해 볼 수 있는 것만 골랐습니다.</span><time datetime="2026-12-12">2026년 12월 12일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/4/"><span class="brf-no">4호</span><span class="brf-rowbody"><strong>연말 순위표, 내 기준으로 한 번 더 매겨 보기</strong><span>12월이 되면 「올해의 ○○」 발표가 줄줄이 나옵니다. 이번 주 나온 순위와 기록 세 가지를 보다가, 남이 매긴 순위를 내 생활 기준으로 다시 매겨 보고 싶어졌습니다.</span><time datetime="2026-12-12">2026년 12월 12일 <b class="brf-ed">오전</b></time></span></a></li><li><a class="brf-row" href="/briefing/3/"><span class="brf-no">3호</span><span class="brf-rowbody"><strong>신상도 밥 양도 덜어내는 연말</strong><span>이번 주 생활 소식들을 모아 보니 공통된 말이 「덜어내기」였습니다. 밥 양, 잠, 송년회 소식 세 건을 정리했습니다.</span><time datetime="2026-12-11">2026년 12월 11일 <b class="brf-ed">오후</b></time></span></a></li><li><a class="brf-row" href="/briefing/2/"><span class="brf-no">2호</span><span class="brf-rowbody"><strong>AI가 난제를 풀었다는 소식, 어디까지 믿고 읽을까</strong><span>요즘 「AI가 풀었다」「양자컴퓨터면 뚫린다」는 제목이 자주 보입니다. 그런 소식 몇 개를 나란히 놓고 보니 공통된 읽는 법이 하나 보였습니다.</span><time datetime="2026-12-11">2026년 12월 11일</time></span></a></li><li><a class="brf-row" href="/briefing/1/"><span class="brf-no">1호</span><span class="brf-rowbody"><strong>AI끼리 말을 주고받는 요즘, 사람은 어디쯤 서 있을까</strong><span>AI 비서들이 서로 일을 넘기고 말을 섞는 일이 늘고 있습니다. 그 말을 사람이 다 알아듣지 못한다는 실험도 나왔는데, 겁먹기 전에 무엇이 실제로 확인됐는지부터 정리했습니다.</span><time datetime="2026-12-10">2026년 12월 10일</time></span></a></li></ol>
-<p class="fb-spot foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
-</main>
-<footer class="site-foot">
-  <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
-        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
-      </div>
-      <div>
-        <h2>회사</h2>
-        <ul>
-          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/press/">보도자료</a></li>
-          <li><a href="/contact/">문의</a></li>
-          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>제품</h2>
-        <ul>
-          <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
-          <li><a href="/technology/" data-sec="technology">기술</a></li>
-          <li><a href="/solutions/">솔루션</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-        <h2 class="foot-sub">젤리비 서랍</h2>
-        <ul>
-          <li><a href="/play/">놀이터</a></li>
-          <li><a href="/test/">테스트</a></li>
-          <li><a href="/village/">몽글비 마을</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>고객 지원</h2>
-        <ul>
-          <li><a href="/diskone/help/">디스크원 도움말</a></li>
-          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
-          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
-          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>정책 문서</h2>
-        <ul>
-          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
-          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
-          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
-          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
-        </ul>
-      </div>
-    </div>
-    <nav class="foot-socials" aria-label="소셜 채널">
-      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
-      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
-      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
-      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
-    </nav>
-    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
-    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
-  </div>
-</footer>
-</body>
+<body><p>몽글브리핑 · 몽글비제작소</p><p><a href="https://monglebee.com/briefing/">https://monglebee.com/briefing/</a></p></body>
 </html>

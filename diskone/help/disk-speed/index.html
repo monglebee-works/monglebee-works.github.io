@@ -2,22 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light only">
-<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
-<script>
-(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
-var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
-window.mbInternal=!!(navigator.webdriver||m);})();
-if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
-window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
-if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
-else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.search||location.hash){location.replace("https://monglebee.com/diskone/help/disk-speed/"+location.search+location.hash);document.write("<\!--")}</script>
+<meta http-equiv="refresh" content="0; url=https://monglebee.com/diskone/help/disk-speed/">
+<link rel="canonical" href="https://monglebee.com/diskone/help/disk-speed/">
 <title>외장하드·외장 SSD 속도 재는 법, 느릴 때 볼 것 | 몽글비제작소</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="맥에서 외장하드와 외장 SSD 속도를 재는 법, 연결 속도를 확인하는 곳, 느릴 때 케이블과 포트, SSD 저장 칸 종류를 보는 순서">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
@@ -27,161 +16,6 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta property="og:url" content="https://monglebee.com/diskone/help/disk-speed/">
 <meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="mg-section" content="apps">
-<meta name="mg-crumbs" content="앱=/apps/, 디스크원=/diskone/, 도움말=/diskone/help/, 외장 디스크 속도 재는 법">
-<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="alternate" hreflang="ko" href="https://monglebee.com/diskone/help/disk-speed/">
-<link rel="alternate" hreflang="en" href="https://monglebee.com/en/diskone/help/disk-speed/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee.com/diskone/help/disk-speed/">
-<link rel="canonical" href="https://monglebee.com/diskone/help/disk-speed/">
 </head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-head">
-  <div class="container">
-    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/diskone/help/disk-speed/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/diskone/help/disk-speed/" hreflang="en" lang="en">English</a></li></ul></details>
-    <a class="head-contact" href="/contact/">문의</a>
-    <details class="menu-wrap">
-      <summary class="menu-toggle">메뉴</summary>
-      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    </details>
-  </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight">인사이트</a></li></ul></nav>
-</header>
-<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/apps/">앱</a></li><li><a href="/diskone/">디스크원</a></li><li><a href="/diskone/help/">도움말</a></li><li aria-current="page">외장 디스크 속도 재는 법</li></ol></div></nav>
-<main id="main">
-<section class="page-head" aria-labelledby="t"><div class="container"><div><h1 id="t">외장하드와 외장 SSD 속도 재는 법, 느릴 때 볼 것</h1><p class="lead">큰 파일 하나를 복사하고 파일 크기를 걸린 시간으로 나누세요. 5GB를 10초에 옮겼다면 1초에 500MB입니다. 생각보다 느리면 케이블, 포트, SSD의 저장 칸 종류를 차례로 봅니다.</p></div></div></section>
-<section class="band recover" aria-labelledby="s1"><div class="container">
-  <div class="band-head"><h2 id="s1">1. 복사로 재기</h2></div>
-  <ol class="plain-list"><li>맥에 있는 영상처럼 5GB가 넘는 파일을 하나 고릅니다.</li><li>외장 디스크로 복사하면서 걸린 시간을 잽니다.</li><li>파일 크기를 시간으로 나눕니다. 1GB는 1,000MB로 셉니다. 이것이 쓰기 속도입니다.</li><li>외장 디스크를 꺼냈다가 다시 꽂고 그 파일을 맥으로 복사합니다. 이것이 읽기 속도입니다.</li></ol>
-  <p class="after-steps">작은 파일 여러 개를 옮기면 훨씬 느리게 나오니 파일 하나로 재세요. 복사 속도는 두 디스크 가운데 느린 쪽을 넘지 못합니다.</p>
-  <p>위험하다고 나온 디스크에는 재지 마세요. <a href="/diskone/help/before-recovery/">복구 전에 할 일</a>이 먼저입니다.</p>
-</div></section>
-<section class="band cream-2 recover" aria-labelledby="s2"><div class="container">
-  <div class="band-head"><h2 id="s2">2. 연결 속도 확인하기</h2></div>
-  <p><kbd>option</kbd> 키를 누른 채 Apple 메뉴에서 「시스템 정보」를 엽니다. 「USB」에서 외장 디스크를 골라 「링크 속도」를 보거나, 「Thunderbolt/USB4」에서 「속도」를 봅니다. 여기 나오는 Gb를 8로 나누면 1초에 옮길 수 있는 GB의 한도입니다.</p>
-  <ul class="plain-list"><li>480Mb: 1초에 60MB까지</li><li>5Gb: 1초에 625MB까지</li><li>10Gb: 1초에 1,250MB까지</li><li>40Gb: 1초에 5,000MB까지</li></ul>
-  <p class="after-steps">실제 속도는 한도보다 낮습니다. 잰 값이 한도에 가깝다면 디스크보다 연결이 속도를 막고 있는 것입니다.</p>
-</div></section>
-<section class="band recover" aria-labelledby="s3"><div class="container">
-  <div class="band-head"><h2 id="s3">3. 케이블과 포트</h2></div>
-  <ul class="plain-list"><li>케이블: 충전용 케이블은 모양이 같아도 느릴 수 있습니다. 애플의 USB-C 충전 케이블은 <a href="https://support.apple.com/ko-kr/118204" target="_blank" rel="noopener">480Mb로 제한됩니다</a>. 디스크에 딸려 온 케이블로 바꿔 보세요.</li><li>포트: 같은 모양이라도 포트마다 속도가 다릅니다. <a href="https://support.apple.com/ko-kr/109523" target="_blank" rel="noopener">Mac의 포트 식별하기</a>에서 내 맥의 포트를 확인하세요.</li><li>허브: 빼고 맥에 바로 꽂아 다시 재 보세요.</li></ul>
-  <p class="after-steps">케이블을 새로 살 때 볼 표시는 <a href="/diskone/help/#slow">느린 연결로 나왔을 때</a>에 적어 두었습니다. 디스크가 아예 안 보이면 <a href="/diskone/help/disk-not-showing/">외장 디스크가 갑자기 안 보일 때</a>를 보세요.</p>
-</div></section>
-<section class="band cream-2 recover" aria-labelledby="s4"><div class="container">
-  <div class="band-head"><h2 id="s4">4. SSD의 저장 칸 종류</h2></div>
-  <p>처음에는 빠르다가 큰 파일을 옮기는 도중에 뚝 느려진다면 고장이 아닐 수 있습니다. SSD는 일부를 빠른 임시 공간으로 쓰고 그곳이 차면 원래 속도로 돌아갑니다.</p>
-  <ul class="plain-list"><li>TLC: 저장 칸 하나에 3비트를 담습니다. 용량과 값, 속도가 고른 편입니다.</li><li>QLC: 저장 칸 하나에 4비트를 담습니다. 같은 값에 용량이 크지만 읽기보다 쓰기가 느린 편입니다.</li><li>빈 공간: 많이 비어 있을수록 빠른 구간이 길어집니다. 디스크가 거의 찼다면 비우고 다시 재 보세요.</li><li>외장하드: SSD가 아닌 하드디스크는 원래 SSD보다 느립니다.</li></ul>
-</div></section>
-<section class="band recover" aria-labelledby="s5"><div class="container">
-  <div class="band-head"><h2 id="s5">디스크원으로 재기</h2></div>
-  <p><a href="/diskone/">디스크원</a>은 5GB, 20GB, 100GB 가운데 골라 쓰기와 읽기 속도를 재는 맥용 앱입니다. 잰 값을 공식 속도, 연결 방식의 한도와 나란히 보여 주고 오래 쓸 때 속도가 떨어지는 지점을 그래프로 그립니다.</p>
-  <p>맥의 포트마다 무엇이 몇 Gb로 연결됐는지도 볼 수 있습니다. 디스크를 빠르게 하는 앱은 아닙니다. 일부 기능은 PRO 기능입니다.</p>
-  <p class="after-steps"> <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840704845" target="_blank" rel="noopener">앱스토어에서 받기</a></p>
-  <p class="note">아이폰·아이패드에서는 사용할 수 없습니다.</p>
-</div></section>
-<section class="band cream-2 recover" aria-labelledby="src"><div class="container">
-  <div class="band-head"><h2 id="src">참고한 자료</h2></div>
-  <ul class="plain-list"><li><a href="https://support.apple.com/ko-kr/118204" target="_blank" rel="noopener">Apple 지원: Thunderbolt 케이블과 USB-C 충전 케이블의 속도</a></li><li><a href="https://support.apple.com/ko-kr/109523" target="_blank" rel="noopener">Apple 지원: Mac의 포트 식별하기</a></li><li><a href="https://www.ibm.com/think/insights/qlc-vs-tlc" target="_blank" rel="noopener">IBM: TLC와 QLC의 차이</a> (영어)</li><li><a href="https://www.advantech.com/en/resources/news/maximizing-ssd-performance-with-slc-cache" target="_blank" rel="noopener">Advantech: SSD의 빠른 임시 공간과 빈 공간</a> (영어)</li><li>화면 이름은 macOS 27.3에서 확인했습니다.</li></ul>
-</div></section>
-</main>
-<footer class="site-foot">
-  <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
-        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
-      </div>
-      <div>
-        <h2>회사</h2>
-        <ul>
-          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/press/">보도자료</a></li>
-          <li><a href="/contact/">문의</a></li>
-          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>제품</h2>
-        <ul>
-          <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
-          <li><a href="/technology/" data-sec="technology">기술</a></li>
-          <li><a href="/solutions/">솔루션</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-        <h2 class="foot-sub">젤리비 서랍</h2>
-        <ul>
-          <li><a href="/play/">놀이터</a></li>
-          <li><a href="/test/">테스트</a></li>
-          <li><a href="/village/">몽글비 마을</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>고객 지원</h2>
-        <ul>
-          <li><a href="/diskone/help/">디스크원 도움말</a></li>
-          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
-          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
-          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>정책 문서</h2>
-        <ul>
-          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
-          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
-          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
-          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
-        </ul>
-      </div>
-    </div>
-    <nav class="foot-socials" aria-label="소셜 채널">
-      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
-      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
-      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
-      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
-    </nav>
-    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
-    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
-  </div>
-</footer>
-</body>
+<body><p>외장하드·외장 SSD 속도 재는 법, 느릴 때 볼 것 | 몽글비제작소</p><p><a href="https://monglebee.com/diskone/help/disk-speed/">https://monglebee.com/diskone/help/disk-speed/</a></p></body>
 </html>

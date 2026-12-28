@@ -1,11 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light only">
-<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.search||location.hash){location.replace("https://monglebee.com/village/"+location.search+location.hash);document.write("<\!--")}</script>
+<meta http-equiv="refresh" content="0; url=https://monglebee.com/village/">
+<link rel="canonical" href="https://monglebee.com/village/">
 <title>몽글비 마을 구경하기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="몽글비제작소 임원 꿀벌들이 일하는 호숫가 도트 마을. 집을 눌러 들어가 임원이 오늘 무엇을 하는지 보고, 궁금한 것을 물어보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
@@ -17,61 +18,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://monglebee.com/img/og/village.png">
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./소식함.css">
-<script src="./채팅.js" defer></script>
-<link rel="canonical" href="https://monglebee.com/village/">
 </head>
-<body>
-<canvas id="cv" role="img" aria-label="몽글비 마을 지도. 호수 둘레에 집 여덟 채"></canvas>
-<div id="hot" role="group" aria-label="마을 안 집"></div>
-<div id="who" role="group" aria-label="마을 길을 걷는 임원"></div>
-<section id="talk" role="dialog" aria-labelledby="talk-h" hidden>
-  <h2 id="talk-h" tabindex="-1"></h2>
-  <button type="button" id="talk-x">닫기</button>
-  <div id="talk-log" aria-live="polite"><p id="talk-q" hidden></p><p id="talk-a"></p></div>
-  <div id="talk-go" hidden></div>
-  <div id="talk-ask" role="group" aria-label="물어보기"></div>
-</section>
-<header id="top"><h1>몽글비 마을</h1><button type="button" id="b-size" aria-label="원래 크기로 마을 보기" hidden>원래 크기</button></header>
-<footer id="bar">
-  <p id="hint">바닥을 누르면 걸어가요. 집이나 임원을 눌러 보세요</p>
-  <div id="acts">
-    <button type="button" id="b-view">마을 한눈에</button>
-    <button type="button" id="b-time">밤으로</button>
-    <a id="b-home" href="https://monglebee.com/" target="_blank" rel="noopener">몽글비제작소</a>
-  </div>
-</footer>
-<p id="credit">그림 Yar · Seth Galbraith · SketchyLogic (<a href="https://creativecommons.org/licenses/by/3.0/deed.ko" target="_blank" rel="noopener">CC-BY 3.0</a>, 고쳐 씀) · hawkbirdtree (CC0) <span>방문 통계를 위해 클라우드플레어 웹 애널리틱스를 씁니다. 이 통계는 쿠키를 쓰지 않습니다.</span></p>
-<section id="room" hidden aria-labelledby="room-h">
-  <button type="button" id="b-exit">나가기</button>
-  <div id="room-tags"></div>
-  <div id="room-panel">
-    <h2 id="room-h" tabindex="-1"></h2>
-    <p id="room-sub"></p>
-    <p id="room-job"></p>
-    <p id="room-hint">바닥을 누르면 걸어가요. 두 손가락으로 끌면 둘러봐요</p>
-    <details id="room-more"><summary>자세히</summary>
-      <dl id="room-nums"></dl>
-      <div id="room-acts"></div>
-      <p id="room-at"></p>
-      <details id="room-rule"><summary>세는 법</summary><p>오늘(한국 시각 0시부터) 임원 결재 기록에서 날짜가 오늘인 줄만 셉니다. 줄의 결과 표시가 「승인·통과(조건부 포함)」이면 결재, 「반려」이면 반려로 한 건씩 셉니다. 오늘 줄이 없으면 건수를 보여 주지 않습니다. 「대기 중」은 차례나 답을 기다리는 일의 수이고, 못 읽으면 건수 없이 이름만 보입니다. 지금 하는 일은 정해진 일 이름 가운데 하나로만 보여 줍니다.</p></details>
-    </details>
-  </div>
-</section>
-<noscript><p class="nojs">몽글비 마을은 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
-<script src="./data.js"></script>
-<script src="./live.js"></script>
-<script src="./조각.js"></script>
-<script src="./배치.js"></script>
-<script src="./대화.js"></script>
-<script src="./주민.js"></script>
-<script src="./방조각.js"></script>
-<script src="./사람그림.js"></script>
-<script src="./방안.js"></script>
-<script src="./소식.js"></script>
-<script src="./소식함.js"></script>
-<script src="./game.js"></script>
-</body>
+<body><p>몽글비 마을 구경하기</p><p><a href="https://monglebee.com/village/">https://monglebee.com/village/</a></p></body>
 </html>

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko" data-look="a">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light only">
-<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.search||location.hash){location.replace("https://monglebee.com/lab/pdf/"+location.search+location.hash);document.write("<\!--")}</script>
+<meta http-equiv="refresh" content="0; url=https://monglebee.com/lab/pdf/">
+<link rel="canonical" href="https://monglebee.com/lab/pdf/">
 <title>사진 여러 장을 PDF로 만들기 · 몽글비 AI 랩</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="사진 여러 장을 고른 순서대로 PDF 하나로 묶어요. 사진은 기기 밖으로 나가지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
@@ -15,171 +16,6 @@
 <meta property="og:url" content="https://monglebee.com/lab/pdf/">
 <meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="mg-section" content="lab">
-<meta name="mg-crumbs" content="몽글비 AI 랩=/lab/, PDF로 만들기">
-<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/lab/site-local.css">
-<link rel="stylesheet" href="/lab/lab.css">
-<link rel="alternate" hreflang="ko" href="https://monglebee.com/lab/pdf/">
-<link rel="alternate" hreflang="x-default" href="https://monglebee.com/lab/pdf/">
-<link rel="canonical" href="https://monglebee.com/lab/pdf/">
 </head>
-<body class="lab-page">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-head">
-  <div class="container">
-    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/lab/pdf/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
-    <a class="head-contact" href="/contact/">문의</a>
-    <details class="menu-wrap">
-      <summary class="menu-toggle">메뉴</summary>
-      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/about/" data-sec="about">회사</a></li>
-  <li><a href="/apps/" data-sec="apps">제품</a></li>
-  <li><a href="/technology/" data-sec="technology">기술</a></li>
-  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
-  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
-  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
-</ul></nav>
-    </details>
-  </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
-</header>
-<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/lab/">몽글비 AI 랩</a></li><li aria-current="page">PDF로 만들기</li></ol></div></nav>
-<main id="main" class="lab-wrap">
-<header class="lab-head">
-<h1>PDF로 만들기</h1>
-<p class="lab-lead">사진 여러 장을 고른 순서대로 PDF 하나로 묶어요. 사진은 이 기기 밖으로 나가지 않아요.</p>
-</header>
-
-<section class="lab-sec" aria-labelledby="in-h">
-<h2 id="in-h">쓰는 칸</h2>
-<label class="lab-file"><input type="file" id="files" accept="image/*" multiple><strong>사진 고르기</strong><span class="lab-note" id="fileSay">여러 장을 한꺼번에 골라도 돼요. 더 고르면 뒤에 붙어요.</span></label>
-<ol class="lab-pages" id="list" aria-label="고른 사진 순서"></ol>
-<div class="lab-skip" id="skipBox" hidden><h3>넣지 못한 파일</h3><ul id="skip"></ul></div>
-<label class="lab-label" for="size">쪽 크기</label>
-<select class="lab-input" id="size"><option value="a4">A4 세로(사진을 쪽 안에 맞춤)</option><option value="fit">사진 비율대로(가로 A4 폭)</option></select>
-</section>
-
-<section class="lab-sec" aria-labelledby="out-h">
-<h2 id="out-h">결과</h2>
-<div class="lab-out">
-<p id="outSay">사진을 고르면 PDF를 만들 수 있어요.</p>
-<div class="lab-row"><button type="button" class="lab-btn" id="makeBtn" disabled>PDF 만들어 내려받기</button></div>
-<p class="lab-say" role="status" id="outDone"></p>
-</div>
-</section>
-
-<section class="lab-sec lab-share" aria-labelledby="share-h">
-<h2 id="share-h">이 도구 알려 주기</h2>
-<p class="lab-note">도구 주소만 보내요. 쓴 글과 고른 파일은 주소에 들어가지 않아요. 받은 사람에게는 이 도구가 바로 열려요.</p>
-<div class="lab-row">
-<button type="button" class="lab-btn lab-kakao" data-share="kakao">카카오톡</button>
-<button type="button" class="lab-btn lab-quiet" data-share="sns">다른 앱으로</button>
-<button type="button" class="lab-btn lab-quiet" data-share="copy">주소 복사</button>
-</div>
-<p class="lab-say" role="status" data-share-say></p>
-</section>
-<section class="lab-sec lab-next" aria-labelledby="next-h">
-<h2 id="next-h">이어서 하기</h2>
-<ul class="lab-list"><li><a href="/lab/resize/"><strong>이미지 크기 조정</strong><span>가로·세로·비율을 바꾸고 내려받기</span></a></li><li><a href="/lab/count/"><strong>글자 수 세기</strong><span>공백 포함·제외, 줄 수, SNS별 남은 글자</span></a></li><li><a href="/lab/setting/"><strong>AI 에이전트 원클릭 세팅기</strong><span>에이전트에 붙여 넣는 설정 프롬프트 제공</span></a></li></ul>
-</section>
-
-<section class="lab-sec lab-how" aria-labelledby="how-h">
-<h2 id="how-h">사용 방법</h2>
-<ol>
-<li>사진 고르기를 눌러 사진을 골라요. 휴대폰에서는 앨범에서 여러 장을 한 번에 고를 수 있어요.</li>
-<li>위·아래 단추로 순서를 바꾸고, 빼기로 필요 없는 사진을 빼요. 사진이 아니거나 열리지 않는 파일은 「넣지 못한 파일」에 이름과 이유가 나와요.</li>
-<li>PDF 만들어 내려받기를 누르면 사진 한 장이 한 쪽인 PDF가 저장돼요.</li>
-</ol>
-<p>큰 사진은 A4에 인쇄해도 선명한 크기(긴 쪽 2,480px)로 줄여서 넣어요.</p>
-</section>
-</main>
-<footer class="site-foot">
-  <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
-        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
-      </div>
-      <div>
-        <h2>회사</h2>
-        <ul>
-          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/press/">보도자료</a></li>
-          <li><a href="/contact/">문의</a></li>
-          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>제품</h2>
-        <ul>
-          <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
-          <li><a href="/technology/" data-sec="technology">기술</a></li>
-          <li><a href="/solutions/">솔루션</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-        <h2 class="foot-sub">젤리비 서랍</h2>
-        <ul>
-          <li><a href="/play/">놀이터</a></li>
-          <li><a href="/test/">테스트</a></li>
-          <li><a href="/village/">몽글비 마을</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>고객 지원</h2>
-        <ul>
-          <li><a href="/diskone/help/">디스크원 도움말</a></li>
-          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
-          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
-          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>정책 문서</h2>
-        <ul>
-          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
-          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
-          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
-          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
-          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
-        </ul>
-      </div>
-    </div>
-    <nav class="foot-socials" aria-label="소셜 채널">
-      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
-      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
-      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
-      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
-      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
-      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
-    </nav>
-    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works.</p>
-    <p class="foot-bottom">쓴 글과 고른 파일은 이 기기 밖으로 나가지 않아요. 방문 통계를 위해 클라우드플레어 웹 애널리틱스를 씁니다. 이 통계는 쿠키를 쓰지 않습니다.</p>
-      </div>
-</footer>
-<script src="/mg-kakao.js" defer></script>
-<script src="/lab/lab.js" defer></script>
-<script src="/lab/pdf.js" defer></script>
-</body>
+<body><p>사진 여러 장을 PDF로 만들기 · 몽글비 AI 랩</p><p><a href="https://monglebee.com/lab/pdf/">https://monglebee.com/lab/pdf/</a></p></body>
 </html>
