@@ -1,13 +1,15 @@
 """맥 저장장치 노트 글을 원고에서 다시 가져와 만들고 글자를 견준다: python3 _build/mac_storage.py <원고 폴더>
-원고 폴더에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
+2-읽히는제품의차이 폴더면 고르는 글(29일), 그 밖에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
 가져오기(글자 그대로, 그림 이름만 영문으로) → build.py → 사이트맵 되돌리기 → 만든 쪽의 글자가 원고와 같은지 → test_tech.py. 공개 날짜는 DAY."""
 import html, pathlib, re, shutil, subprocess, sys
 import tech
 
 HERE = pathlib.Path(sys.argv[1]).expanduser()
-if (HERE / "글.md").exists(): DAY, SLUG, todo = "2026-12-27", "mac-external-ssd-health", [("글.md", "")]
+if HERE.resolve().name == "2-읽히는제품의차이": DAY, SLUG, todo = "2026-12-29", "usb-c-ssd-health-on-mac", [("글.md", "")]
+elif (HERE / "글.md").exists(): DAY, SLUG, todo = "2026-12-27", "mac-external-ssd-health", [("글.md", "")]
 else: DAY, SLUG, todo = "2026-12-28", "mac-port-speed", [("한국어.md", ""), ("영어.md", "en")]
-IMG = {"01-막히는-자리-세-곳.png": "mac-storage-health-path-ko.png",
+IMG = {"01-같은-모양-두-길.png": "mac-storage-two-links-ko.png",
+       "01-막히는-자리-세-곳.png": "mac-storage-health-path-ko.png",
        "01-맥북네오-두포트-ko.png": "mac-storage-neo-ports-ko.png", "01-mac-mini-front-back-en.png": "mac-storage-mini-ports-en.png",
        "02-맥별-포트속도-ko.png": "mac-storage-port-speeds-ko.png", "02-mac-port-speeds-en.png": "mac-storage-port-speeds-en.png",
        "03-디스크원-속도.png": "mac-storage-diskone-speed.png", "04-디스크원-진단.png": "mac-storage-diskone-health.png", "05-디스크원-포트.png": "mac-storage-diskone-ports.png"}
