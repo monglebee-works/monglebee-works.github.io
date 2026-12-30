@@ -1,14 +1,16 @@
 """맥 저장장치 노트 글을 원고에서 다시 가져와 만들고 글자를 견준다: python3 _build/mac_storage.py <원고 폴더>
-2-읽히는제품의차이 폴더면 고르는 글(29일), 그 밖에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
+2-읽히는제품의차이 폴더면 고르는 글(29일), 3-상태가보이는케이스 폴더면 케이스 두 글(30일), 그 밖에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
 가져오기(글자 그대로, 그림 이름만 영문으로) → build.py → 사이트맵 되돌리기 → 만든 쪽의 글자가 원고와 같은지 → test_tech.py. 공개 날짜는 DAY."""
 import html, pathlib, re, shutil, subprocess, sys
 import tech
 
 HERE = pathlib.Path(sys.argv[1]).expanduser()
 if HERE.resolve().name == "2-읽히는제품의차이": DAY, SLUG, todo = "2026-12-29", "usb-c-ssd-health-on-mac", [("글.md", "")]
+elif HERE.resolve().name == "3-상태가보이는케이스": DAY, SLUG, todo = "2026-12-30", "mac-ready-ssd-enclosure", [("한국어.md", ""), ("영어.md", "en")]
 elif (HERE / "글.md").exists(): DAY, SLUG, todo = "2026-12-27", "mac-external-ssd-health", [("글.md", "")]
 else: DAY, SLUG, todo = "2026-12-28", "mac-port-speed", [("한국어.md", ""), ("영어.md", "en")]
-IMG = {"01-같은-모양-두-길.png": "mac-storage-two-links-ko.png",
+IMG = {"01-다섯가지와-세단계-한국어.png": "mac-storage-five-things-ko.png", "01-five-things-three-steps-en.png": "mac-storage-five-things-en.png",
+       "01-같은-모양-두-길.png": "mac-storage-two-links-ko.png",
        "01-막히는-자리-세-곳.png": "mac-storage-health-path-ko.png",
        "01-맥북네오-두포트-ko.png": "mac-storage-neo-ports-ko.png", "01-mac-mini-front-back-en.png": "mac-storage-mini-ports-en.png",
        "02-맥별-포트속도-ko.png": "mac-storage-port-speeds-ko.png", "02-mac-port-speeds-en.png": "mac-storage-port-speeds-en.png",
@@ -19,8 +21,8 @@ def read(name):
     """원고 → (제목, 요약, 본문). 맨 위 주석, 태그, 날짜 칸은 뺀다. 모르는 그림이나 덜 채운 【 】 칸이 있으면 멈춘다(그림은 IMG 에 한 줄 더하기)."""
     src = (HERE / name).read_text(encoding="utf-8")
     note, text = re.match(r"(<!--.*?-->)?(.*)", src, re.S).groups()
-    if name == "글.md":
-        title, lead, body = re.search(r"^제목: (.+?)\n요약:\s*(.+?)\n\n(.*)", text, re.S | re.M).groups()
+    if head := re.search(r"^(?:제목|Title): (.+?)\n(?:요약|Summary):\s*(.+?)\n\n(.*)", text, re.S | re.M):
+        title, lead, body = head.groups()
         if at := re.search(r"링크 줄\(「(.+?)」 (\d+)번 끝.*\n(.+)", note or ""):   # 28일 글이 들어온 뒤에만 보일 줄
             body, n = re.subn(rf"(^## {re.escape(at[1])}\n(?:(?!^## ).*\n)*?{at[2]}\. .*)", lambda g: g[1] + f" {{{{있으면 mac-port-speed: {at[3].strip()}}}}}", body, flags=re.M)
             assert n == 1, f"{name}: 「{at[1]}」 {at[2]}번을 못 찾아 링크 줄을 못 넣음"
