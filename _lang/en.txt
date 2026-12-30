@@ -1905,7 +1905,7 @@ Seoul New Year's Eve countdown guide: crowd levels now, in 1 and 2 hours at six 
 Scroll down through the Earth's layers, track your depth and find 14 buried things from home. A free scrolling joke toy.
 
 ## seo.handwriting-card.desc
-Write a Christmas or New Year card by hand with a finger or pen and save it as a picture. Free; your writing stays on this device.
+Write a Christmas or New Year card by hand with a finger or pen and save it as a picture. Free; your writing is drawn only on this device.
 
 ## seo.handwriting-fortune.desc
 Write something and get a random fortune, just for fun. Your handwriting is not analyzed. A free web toy.
@@ -2819,7 +2819,7 @@ Pick an answer to each of ten questions and find which of eight stationery items
 Just for fun
 
 ## test/stationery-type.funB
-This is a light game, not a psychological test. Answers are calculated on this device only and never sent anywhere.
+This is a light game, not a psychological test. Answers are calculated on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/stationery-type.back
 Previous question
@@ -2849,7 +2849,7 @@ Korean text only — a toy for Korean speakers and learners. Type a plain Korean
 No AI involved
 
 ## test/pangyo.funB
-It only applies a word list of about 150 entries and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+It only applies a word list of about 150 entries and sentence-ending rules, entirely on this device. Input is limited to 100 characters. What you type is not sent to Monglebee. A card with your sentence and the result is uploaded to Kakao only when you share it on KakaoTalk. It works on Korean sentences.
 
 ## test/pangyo.label
 Sentence to translate (up to 100 characters)
@@ -2885,7 +2885,7 @@ Korean text only — a toy for Korean speakers and learners. Type one sentence a
 Warm voices, no teasing
 
 ## test/generation.funB
-No AI: only word lists of 100+ entries per voice and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+No AI: only word lists of 100+ entries per voice and sentence-ending rules, entirely on this device. Input is limited to 100 characters. What you type is not sent to Monglebee. A card with your sentence and the result is uploaded to Kakao only when you share it on KakaoTalk. It works on Korean sentences.
 
 ## test/generation.label
 Sentence to translate (up to 100 characters)
@@ -2951,7 +2951,7 @@ A dog’s behavior is not decided by breed alone. Pick ten everyday moments to s
 Just for fun — not a behavioral diagnosis.
 
 ## test/dog-type.funB
-Please enjoy this as a light game. Answers stay on this device and are never sent anywhere.
+Please enjoy this as a light game. Answers stay on this device and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/dog-type.back
 Previous question
@@ -4630,7 +4630,7 @@ What do you do when a Christmas gift lands in your hands? Pick your move in eigh
 Just for fun — there is no right or wrong side.
 
 ## test/gift-return.funB
-All four are ways of caring for each other. Your answers are worked out on this device only and never sent anywhere.
+All four are ways of caring for each other. Your answers are worked out on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/gift-return.back
 Previous question
@@ -4663,7 +4663,7 @@ A friend’s confession, the family group chat, lunch at work. Eight scenes plac
 Just for fun — a light mouth or a heavy one is not right or wrong.
 
 ## test/mouth-weight.funB
-Your answers are worked out on this device only and are never sent anywhere.
+Your answers are worked out on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/mouth-weight.back
 Previous question
