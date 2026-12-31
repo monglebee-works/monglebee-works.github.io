@@ -1773,7 +1773,7 @@ AI가 내 글씨를 교정해 줘요. 「한칸 문방구: AI 악필 교정·손
 Seagate FireCuda 520 2TB(Thunderbolt 3). 2027년 1월 1일에 읽은 값.
 
 ## diskone.shot-speed
-Crucial T500 2TB(USB4). 2026년 12월 25일에 20GB로 세 번 측정한 값 가운데 중간 값. 속도는 디스크와 연결 방식에 따라 다릅니다.
+Crucial T500 2TB(USB4). 2026년 12월 25일에 20GB 측정을 세 번 했고, 화면은 그 가운데 중간 결과입니다. 화면의 「평균값」은 한 번 측정하는 동안의 평균 속도입니다. 속도는 디스크와 연결 방식에 따라 다릅니다.
 
 ## diskone.shot-ports
 MacBook Pro(M3 Max). 2027년 1월 1일 연결 상태.

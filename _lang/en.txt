@@ -804,7 +804,7 @@ Home screen in the next version (1.1.1). Crucial T500 2TB, values read on Januar
 Seagate FireCuda 520 2TB (Thunderbolt 3). Values read on January 1, 2027.
 
 ## diskone.shot-speed
-Crucial T500 2TB (USB4). Median of three 20GB tests on December 25, 2026. Speed varies by drive and connection.
+Crucial T500 2TB (USB4). We ran the 20GB test three times on December 25, 2026, and this screen shows the middle result. The “average” on screen is the average speed during that one test. Speed varies by drive and connection.
 
 ## diskone.shot-ports
 MacBook Pro (M3 Max). Connections on January 1, 2027.
