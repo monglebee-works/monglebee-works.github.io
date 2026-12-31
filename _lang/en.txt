@@ -438,7 +438,7 @@ Apps by Monglebee Works: DiskOne (Mac disk speed test, SSD health), Day on One P
 App list
 
 ## apps.027
-DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature
+DiskOne next version (1.1.1) home screen: an external SSD's remaining life, space used and temperature
 
 ## apps.028
 Hankan start screen: a first try at a Korean line scores 54, the rewritten line scores 82, and good letters join your font
@@ -723,7 +723,7 @@ We built it so you don't have to open one app for speed tests and another for dr
 Remaining life and hours
 
 ## diskone.012
-Remaining life, hours, data written and temperature, exactly as the drive records them.
+Your external SSD's remaining life, hours, data written and temperature, exactly as the drive records them.
 
 ## diskone.013
 Real speed
@@ -735,25 +735,25 @@ Measures write and read speed against the official spec and your connection's li
 Ports and charger power
 
 ## diskone.018
-Your Mac's ports, the real wattage from your charger, menu-bar alerts and a one-page report.
+Your Mac's port connection speeds and the actual wattage from your charger, plus menu-bar alerts and a one-page report.
 
 ## diskone.019
 Real app screens
 
 ## diskone.020
-Swipe for more.
+Screens from the next version (1.1.1). Version 1.0, now on the App Store, looks different. PRO is unlocked here; remaining life and check results are PRO features. Select an image to open it at full size in a new tab.
 
 ## diskone.021
-Diagnosis: remaining life and hours
+Remaining life and check results
 
 ## diskone.022
-Speed test
+Read and write speed test
 
 ## diskone.023
-Ports
+Devices and speed on each port
 
 ## diskone.024
-Charger power
+Power supplied by the charger
 
 ## diskone.025
 Menu bar
@@ -780,13 +780,13 @@ Jellybee in work mode
 DiskOne screens
 
 ## diskone.033
-Speed test screen
+DiskOne speed test screen: Crucial T500 2TB, 2,662 MB/s write and 3,243 MB/s read
 
 ## diskone.034
-Mac ports screen
+DiskOne ports screen: two external SSDs on USB-C ports at 40Gbps and a 140W charger on MagSafe
 
 ## diskone.035
-Charger power screen
+DiskOne power screen: a 140W charger supplying 38.7W, battery at 100%
 
 ## diskone.036
 Menu bar alert screen
@@ -795,10 +795,25 @@ Menu bar alert screen
 A Mac-only app made by Monglebee Works. Your drive's information never leaves this Mac.
 
 ## diskone.measure-alt
-DiskOne real measurement: diagnosis of a 2TB external SSD (Seagate FireCuda 520). 58% life remaining, rated “needs checking”, 17,535 power-on hours, 46°C, Thunderbolt 3 40Gbps. The app screen is in Korean.
+DiskOne next version (1.1.1) home screen: Crucial T500 2TB, 100% life left, 64% in use, 122°F, 2,662 MB/s write, 3,243 MB/s read
 
 ## diskone.measure-cap
-Real measurement: 2TB external SSD diagnosis (58% life left, rated “needs checking”)
+Home screen in the next version (1.1.1). Crucial T500 2TB, values read on January 1, 2027. Speed measured on December 25, 2026. PRO is unlocked.
+
+## diskone.shot-diag
+Seagate FireCuda 520 2TB (Thunderbolt 3). Values read on January 1, 2027.
+
+## diskone.shot-speed
+Crucial T500 2TB (USB4). Recorded 20GB test from December 25, 2026. Speed varies by drive and connection.
+
+## diskone.shot-ports
+MacBook Pro (M3 Max). Connections on January 1, 2027.
+
+## diskone.shot-power
+MacBook Pro (M3 Max) with a 140W charger. Values read on January 1, 2027; they change in real time.
+
+## diskone.shot-diag-alt
+DiskOne Diagnose screen: Seagate FireCuda 520 2TB, 58% life left, rated “Needs a look”, 113°F
 
 ## diskone/privacy.001
 DiskOne Privacy Policy | Monglebee Works
@@ -5927,10 +5942,10 @@ For academies: Bobby-ssam academy manager
 Web toys are collected in Jellybee's Drawer.
 
 ## top.do.cap
-Speed test in the next App Store version
+Next version (1.1.1). Crucial T500 2TB (USB4), measured December 25, 2026
 
 ## top.do.alt
-DiskOne speed test screen: an external SSD at 2,662 MB/s write and 3,243 MB/s read, with a speed graph
+DiskOne speed test screen: Crucial T500 2TB, 2,662 MB/s write and 3,243 MB/s read
 
 ## nav.contact.short
 Contact

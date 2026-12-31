@@ -18,12 +18,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맥북 배터리 수명 계산기 · 디스크원</title>
-<meta name="description" content="사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
+<meta name="description" content="사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줍니다. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글비제작소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="맥북 배터리 수명 계산기 · 디스크원">
-<meta property="og:description" content="사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줘요. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않아요.">
+<meta property="og:description" content="사이클 수와 배터리 최대 용량(%)만 넣으면 애플 기준(1,000사이클·80%)으로 남은 수명과 교체 시기를 어림해 줍니다. 계산은 이 화면 안에서만 하고, 넣은 숫자는 어디로도 보내지 않습니다.">
 <meta property="og:url" content="https://monglebee.com/diskone/battery-life/">
 <meta property="og:image" content="https://monglebee.com/img/og/diskone-battery-life.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,7 +82,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <div>
       <div class="facts"><span class="tag sky">맥 전용</span><span class="tag">계산기 · 무료</span></div>
       <h1 id="t" style="margin-top: var(--s4)">맥북 배터리 수명 계산기</h1>
-      <p class="lead">사이클 수와 최대 용량만 넣어 보세요. 애플이 정해 둔 기준으로 남은 수명을 어림해 드려요.</p>
+      <p class="lead">사이클 수와 최대 용량만 넣으세요. 애플이 정해 둔 기준으로 남은 수명을 어림해 드립니다.</p>
     </div>
   </div>
 </section>
@@ -91,16 +91,16 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container calc-grid">
     <div class="calc-col">
       <form id="calc" class="calc-card calc-form c-form" novalidate>
-        <h2>숫자를 넣어 주세요</h2>
-        <label for="cycles">지금까지 쓴 사이클 수<span class="hint">시스템 정보의 전원 항목에서 볼 수 있어요. (option 키를 누른 채 Apple 메뉴 → 시스템 정보 → 전원)</span>
+        <h2>숫자 입력</h2>
+        <label for="cycles">지금까지 쓴 사이클 수<span class="hint">시스템 정보의 전원 항목에서 볼 수 있습니다. (option 키를 누른 채 Apple 메뉴 → 시스템 정보 → 전원)</span>
           <input id="cycles" name="cycles" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 412"></label>
-        <label for="cap">배터리 최대 용량 (%)<span class="hint">새것일 때를 100%로 본 현재 용량이에요. 디스크원에서도 볼 수 있어요.</span>
+        <label for="cap">배터리 최대 용량 (%)<span class="hint">새것일 때를 100%로 본 현재 용량입니다. 디스크원에서도 볼 수 있습니다.</span>
           <input id="cap" name="cap" type="number" inputmode="decimal" min="1" max="100" step="any" placeholder="예: 92"></label>
-        <label for="months">쓴 기간 (개월, 비워도 돼요)<span class="hint">넣으면 지금 쓰는 속도로 몇 년 뒤인지도 어림해 드려요. 비우면 남은 사이클만 보여 드려요.</span>
+        <label for="months">쓴 기간 (개월, 생략 가능)<span class="hint">넣으면 지금 쓰는 속도로 몇 년 뒤인지도 어림해 드립니다. 비우면 남은 사이클만 보여 드립니다.</span>
           <input id="months" name="months" type="number" inputmode="decimal" min="1" step="any" placeholder="예: 24"></label>
-        <label for="max">내 맥북의 최대 사이클 수<span class="hint">모르면 그대로 두세요. 대부분의 맥북이 1,000이에요. 아래 표를 보세요.</span>
+        <label for="max">내 맥북의 최대 사이클 수<span class="hint">모르면 그대로 두세요. 대부분의 맥북이 1,000입니다. 아래 표를 보세요.</span>
           <select id="max" name="max"><option value="1000">1,000 (대부분의 맥북)</option><option value="500">500 (구형 일부)</option><option value="300">300 (구형 일부)</option></select></label>
-        <p id="err" class="note" role="alert" hidden>사이클 수는 0 이상, 최대 용량은 1~100 사이, 쓴 기간은 0보다 큰 숫자를 넣어 주세요.</p>
+        <p id="err" class="note" role="alert" hidden>사이클 수는 0 이상, 최대 용량은 1~100 사이, 쓴 기간은 0보다 큰 숫자를 넣으세요.</p>
         <button class="btn" type="submit">결과 보기</button>
         <p class="note">계산은 이 화면 안에서만 해요. 넣은 숫자는 어디로도 보내거나 저장하지 않고, 쿠키도 쓰지 않아요.</p>
       </form>
@@ -109,21 +109,21 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
         <table class="calc-table"><caption class="visually-hidden">맥북 종류별 최대 사이클 수 (애플 표)</caption>
           <thead><tr><th scope="col">맥북 종류</th><th scope="col">최대 사이클</th></tr></thead>
           <tbody><tr><td>대부분의 맥북 (M 시리즈 포함)</td><td>1,000</td></tr><tr><td>구형 일부 (2008~2009년 모델)</td><td>500</td></tr><tr><td>더 오래된 구형 일부 (2008년 이전·알루미늄 초기형)</td><td>300</td></tr></tbody></table>
-        <p class="note" style="margin-top: var(--s2)">내 모델의 정확한 값은 아래 애플 문서의 표에서 찾아 보세요. 표에 없는 모델은 확인하지 못했어요.</p>
+        <p class="note" style="margin-top: var(--s2)">내 모델의 정확한 값은 아래 애플 문서의 표에서 찾으세요. 표에 없는 모델은 확인하지 못했습니다.</p>
       </div>
       </div>
     <div class="calc-col">
-      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="교체를 생각해 볼 때예요" data-say-cap="최대 용량이 교체 기준 80%에 가까워요" data-say-long="아직 여유가 많아요" data-say-mid="절반 이상 썼어요" data-say-short="교체 시기가 가까워지고 있어요" data-big="약 {n}사이클 남음" data-big-now="애플 기준에 도달" data-yr="약 {n}년" data-mo="약 {n}개월" data-when="지금 쓰는 속도면 {when} 뒤에 최대 사이클" data-nowhen="쓴 기간(개월)을 넣으면 몇 년 뒤인지도 어림해 드려요" data-nopace="아직 쓴 양이 적어 몇 년 뒤인지는 어림하기 어려워요" data-over="{c} − {max} = {left}사이클 넘음" data-formula="{max} − {c} = {left}사이클" data-pace=" · {left} ÷ ({c} ÷ {mo}개월) → {when}" data-cap=" · 최대 용량 {p}% (애플 기준 80%까지 {x}%p)" data-cap-at=" · 최대 용량 {p}% (애플 기준 80%에 도달)" data-cap-low=" · 최대 용량 {p}% (애플 기준 80%보다 {x}%p 낮음)" data-q-ok="젤리비가 말해요. 아직 느긋하게 써도 돼요." data-q-short="교체를 미리 알아보기 좋은 때예요. 어림값이니 실제 상태도 같이 봐 주세요." data-q-now="애플 기준에 닿았어요. 쓸 수는 있지만 사용 시간이 줄 수 있어요. 실제 상태를 확인해 보세요." data-bee="/img/px/jellybee-honey.svg">
-        <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>숫자를 넣으면 결과가 여기에 나와요. (예: 412사이클, 최대 용량 92%이면 588사이클 남음)</span></p>
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-say-now="교체를 생각해 볼 때" data-say-cap="교체 기준 80%에 가까운 최대 용량" data-say-long="사용 여유 많음" data-say-mid="절반 이상 사용" data-say-short="가까워지는 교체 시기" data-big="약 {n}사이클 남음" data-big-now="애플 기준에 도달" data-yr="약 {n}년" data-mo="약 {n}개월" data-when="지금 쓰는 속도면 {when} 뒤에 최대 사이클" data-nowhen="쓴 기간(개월)을 넣으면 몇 년 뒤인지도 어림해 드립니다" data-nopace="아직 쓴 양이 적어 몇 년 뒤인지는 어림하기 어렵습니다" data-over="{c} − {max} = {left}사이클 넘음" data-formula="{max} − {c} = {left}사이클" data-pace=" · {left} ÷ ({c} ÷ {mo}개월) → {when}" data-cap=" · 최대 용량 {p}% (애플 기준 80%까지 {x}%p)" data-cap-at=" · 최대 용량 {p}% (애플 기준 80%에 도달)" data-cap-low=" · 최대 용량 {p}% (애플 기준 80%보다 {x}%p 낮음)" data-q-ok="젤리비가 말합니다. 아직 느긋하게 써도 됩니다." data-q-short="교체를 미리 알아보기 좋은 때입니다. 어림값이니 실제 상태도 같이 확인하세요." data-q-now="애플 기준에 닿았습니다. 쓸 수는 있지만 사용 시간이 줄 수 있습니다. 실제 상태를 확인하세요." data-bee="/img/px/jellybee-honey.svg">
+        <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>숫자를 넣으면 결과가 여기에 나옵니다. (예: 412사이클, 최대 용량 92%이면 588사이클 남음)</span></p>
         <div class="res-body"></div>
-        <p class="note res-ref" style="margin-top: var(--s2)">참고용이에요. 최종 확인은 맥의 <a href="https://support.apple.com/ko-kr/108376" target="_blank" rel="noopener">시스템 설정 → 배터리</a> 화면에서 하세요.</p>
+        <p class="note res-ref" style="margin-top: var(--s2)">참고용입니다. 최종 확인은 맥의 <a href="https://support.apple.com/ko-kr/108376" target="_blank" rel="noopener">시스템 설정 → 배터리</a> 화면에서 하세요.</p>
       </div>
       <div class="calc-card c-how">
         <h2>계산법</h2>
         <p class="calc-formula-line">남은 사이클 = 최대 사이클 − 지금 사이클</p>
-        <p style="margin-top: var(--s2)">애플은 배터리가 최대 사이클 수에 이르면 원래 충전 용량의 최대 80%를 유지하도록 설계했다고 안내해요. 그래서 사이클이 최대에 닿았거나 최대 용량이 80% 이하이면 교체를 생각할 때로 봐요. 쓴 기간을 넣으면 지금까지의 속도가 그대로 이어진다고 보고 햇수를 어림해요. 이 숫자는 애플이 이상적인 조건에서 한 시험 결과를 바탕으로 한 어림값이라 쓰는 방식에 따라 달라지고, 고장 시기를 맞히는 값이 아니에요. 교체 금액은 확인된 값이 없어 넣지 않았어요.</p>
+        <p style="margin-top: var(--s2)">애플은 배터리가 최대 사이클 수에 이르면 원래 충전 용량의 최대 80%를 유지하도록 설계했다고 안내합니다. 그래서 사이클이 최대에 닿았거나 최대 용량이 80% 이하이면 교체를 생각할 때로 봅니다. 쓴 기간을 넣으면 지금까지의 속도가 그대로 이어진다고 보고 햇수를 어림합니다. 이 숫자는 애플이 이상적인 조건에서 한 시험 결과를 바탕으로 한 어림값이라 쓰는 방식에 따라 달라지고, 고장 시기를 맞히는 값이 아닙니다. 교체 금액은 확인된 값이 없어 넣지 않았습니다.</p>
         <p class="note" style="margin-top: var(--s2)"><a href="/diskone/ssd-life/">내 맥 SSD는 앞으로 몇 년 쓸 수 있을까? SSD 수명 계산기</a></p>
-        <p class="note" style="margin-top: var(--s2)"><a href="/diskone/used-mac-checklist/">중고 맥을 살 거라면 사기 전 점검표도 있어요</a></p>
+        <p class="note" style="margin-top: var(--s2)"><a href="/diskone/used-mac-checklist/">중고 맥 구매 전 점검표</a></p>
       </div>
       <div class="calc-card calc-cta c-cta">
         <h2>정확한 값은 디스크원으로 확인하세요</h2>
@@ -136,7 +136,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
         <ol class="calc-src">
           <li><a href="https://support.apple.com/ko-kr/102888" rel="noopener">애플 지원: Mac 노트북의 배터리 사이클 수 확인하기 (최대 사이클 1,000, 80%)</a></li>
         </ol>
-        <p class="note" style="margin-top: var(--s2)">2026-12-10에 직접 열어 확인했어요(문서 게시일 2026-11-06). 80%는 애플이 이상적인 조건에서 한 시험 결과예요. 확인하지 못한 숫자는 넣지 않았어요.</p>
+        <p class="note" style="margin-top: var(--s2)">2026-12-10에 직접 열어 확인했습니다(문서 게시일 2026-11-06). 80%는 애플이 이상적인 조건에서 한 시험 결과입니다. 확인하지 못한 숫자는 넣지 않았습니다.</p>
       </div>
     </div>
   </div>

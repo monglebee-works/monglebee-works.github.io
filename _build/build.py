@@ -131,7 +131,7 @@ def localize_img(s, lang):
     """화면 그림(.jpg)은 img/<언어>/ 에 같은 이름이 있으면 그 언어 화면 그림으로 바꾼다(없으면 한국어 그림 그대로)."""
     if lang == "ko":
         return s
-    return re.sub(r'src="/img/([\w-]+\.jpg)"', lambda m: f'src="/img/{lang}/{m.group(1)}"' if (ROOT / "img" / lang / m.group(1)).exists() else m.group(0), s)
+    return re.sub(r'(src|href)="/img/([\w-]+\.jpg)"', lambda m: f'{m.group(1)}="/img/{lang}/{m.group(2)}"' if (ROOT / "img" / lang / m.group(2)).exists() else m.group(0), s)
 
 
 def lang_menu(rel, lang, all_langs, names, d):
