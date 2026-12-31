@@ -741,7 +741,7 @@ Your Mac's port connection speeds and the actual wattage from your charger, plus
 Real app screens
 
 ## diskone.020
-Screens from the next version (1.1.1). Version 1.0, now on the App Store, looks different. PRO is unlocked here; remaining life and check results are PRO features. Select an image to open it at full size in a new tab.
+Screens from the next version (1.1.1). Version 1.0, now on the App Store, looks different. PRO is unlocked here; some values, such as remaining life, are PRO features. Select an image to open it at full size in a new tab.
 
 ## diskone.021
 Remaining life and check results
