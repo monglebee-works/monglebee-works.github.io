@@ -307,6 +307,21 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .shots figure { scroll-snap-align: start; }
 .shots img { width: 100%; border-radius: var(--radius-lg); background: var(--surface-2); }
 .shots figcaption { font-size: var(--text-sm); margin-top: var(--s2); color: var(--ink-soft); }
+/* 맥 앱 화면: 배경 장식 없이 한 장씩 크게. 좁은 화면에서는 옆 목록을 빼고 읽을 자리를 키우고, 누르면 전체 화면 */
+.mac-shots { display: grid; gap: var(--s8); }
+.mac-shot { margin: 0; }
+.mac-shot h3 { margin-bottom: var(--s4); }
+.mac-shot a { display: block; overflow: hidden; border-radius: var(--radius); }
+.mac-shot img { display: block; width: 100%; height: auto; }
+.mac-shot figcaption { margin-top: var(--s2); font-size: var(--text-sm); color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .mac-shot a { aspect-ratio: var(--view); }
+  .mac-shot img { width: var(--zoom); max-width: none; transform: translate(var(--x), var(--y)); }
+  .mac-diag { --view: 776 / 230; --zoom: 131.4%; --x: -23.2%; --y: -35%; }
+  .mac-speed { --view: 776 / 390; --zoom: 131.4%; --x: -23.2%; --y: -23.2%; }
+  .mac-ports { --view: 776 / 560; --zoom: 131.4%; --x: -23.2%; --y: -25%; }
+  .mac-power { --view: 776 / 440; --zoom: 131.4%; --x: -23.2%; --y: -26%; }
+}
 .phone-shots { grid-auto-columns: minmax(180px, 22%); }
 .strip-count { margin: 0; }
 .strip-nav { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); font-family: var(--font-display); }
@@ -322,7 +337,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 /* 앱 소개 첫 화면: 대표 그림은 실제 앱 화면, 캐릭터는 곁에 */
 .app-head .container { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
 .app-shot { position: relative; margin: 0; }
-.app-shot > img:first-child { width: 100%; height: auto; border-radius: var(--radius); }
+.app-shot > img:first-child, .app-shot > a > img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .app-shot .buddy { position: absolute; right: -20px; bottom: -28px; width: 72px; height: auto; }
 .swatches { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s5); }
 .swatches li { display: grid; gap: var(--s1); }

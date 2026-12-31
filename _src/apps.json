@@ -11,10 +11,10 @@
     "mac"
    ],
    "page": "/diskone/",
-   "pic": "/img/diskone-1.jpg",
+   "pic": {"ko": "/img/diskone-111-list.jpg", "en": "/img/en/diskone-111-list.jpg"},
    "pic_size": [
-    1200,
-    750
+    1600,
+    1000
    ],
    "name": {
     "ko": "디스크원",
@@ -25,8 +25,8 @@
     "en": "Is your external SSD still healthy, and really fast? One app tells you."
    },
    "alt": {
-    "ko": "디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도",
-    "en": "DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"
+    "ko": "디스크원 다음 버전(1.1.1) 홈 화면: 외장 SSD의 남은 수명, 사용량, 온도",
+    "en": "DiskOne next version (1.1.1) home screen: an external SSD's remaining life, space used and temperature"
    },
    "get": {
     "url": {
