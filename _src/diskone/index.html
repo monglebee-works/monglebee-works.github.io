@@ -93,9 +93,10 @@
 
 <section class="band reviews" id="reviews" data-stars="{{reviews.stars}}" aria-labelledby="rv">
   <div class="container">
-    <div class="band-head"><h2 id="rv">{{reviews.title}}</h2><p>{{diskone.rv.sub}}</p></div>
-    <ul class="rv-list"></ul>
-    <p class="rv-empty note" data-off="{{diskone.rv.nolist}}">{{reviews.empty}}</p>
+    <div class="band-head"><h2 id="rv" tabindex="-1">{{reviews.title}} <span class="rv-total" data-n="{{diskone.rv.total}}"></span></h2><p>{{diskone.rv.sub}}</p></div>
+    <ul class="rv-list" data-more="{{diskone.rv.more}}" data-less="{{diskone.rv.less}}"></ul>
+    <p class="rv-empty note" role="status" data-off="{{diskone.rv.nolist}}">{{reviews.empty}}</p>
+    <nav class="rv-pages" aria-label="{{diskone.rv.pages}}" data-n="{{diskone.rv.page}}" hidden></nav>
     <div class="rv-box" hidden>
       <h3 id="rv-h">{{reviews.btn}}</h3>
       <form class="rv-form" id="rv-write" aria-labelledby="rv-h">

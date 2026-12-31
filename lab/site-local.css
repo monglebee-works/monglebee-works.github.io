@@ -546,6 +546,14 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .rv-who { font-weight: 700; }
 .rv-date { color: var(--ink-soft); margin-left: auto; }
 .rv-text { white-space: pre-line; overflow-wrap: anywhere; }
+.rv-item { scroll-margin-top: var(--s6); } /* 접을 때 휴대폰 머리글 두 줄에 가리지 않게 */
+.rv-text.cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.rv-total { font-size: var(--text-lg); font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.rv-more { min-height: 44px; margin: 0 0 calc(-1 * var(--s2)) calc(-1 * var(--s2)); padding: 0 var(--s2); outline-offset: -3px; font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.rv-pages:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
+.rv-pages button { min-width: 48px; min-height: 48px; padding: 0 var(--s2); font: inherit; font-size: var(--text-sm); color: var(--ink); background: var(--surface); border: var(--line); border-radius: var(--radius); cursor: pointer; }
+.rv-pages button:hover { border-color: var(--ink); }
+.rv-pages button[aria-current] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .rv-empty { margin-bottom: var(--s5); }
 .rv-box { max-width: 640px; background: var(--surface); border: var(--line); border-radius: var(--radius-lg); padding: var(--s5); }
 .rv-form { display: grid; gap: var(--s4); margin-top: var(--s4); }
