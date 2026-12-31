@@ -804,7 +804,7 @@ Home screen in the next version (1.1.1). Crucial T500 2TB, values read on Januar
 Seagate FireCuda 520 2TB (Thunderbolt 3). Values read on January 1, 2027.
 
 ## diskone.shot-speed
-Crucial T500 2TB (USB4). Recorded 20GB test from December 25, 2026. Speed varies by drive and connection.
+Crucial T500 2TB (USB4). Median of three 20GB tests on December 25, 2026. Speed varies by drive and connection.
 
 ## diskone.shot-ports
 MacBook Pro (M3 Max). Connections on January 1, 2027.
@@ -2657,13 +2657,13 @@ Opened and checked directly on 2026-12-10. Numbers we could not confirm are not 
 <a href="/diskone/ssd-life/">How many more years will your Mac SSD last? Try the lifespan calculator</a>
 
 ## diskone/ssd-life.qlong
-Jellybee says you can take it easy.
+You can take it easy.
 
 ## diskone/ssd-life.qmid
-Jellybee nods along. Just peek at the drive's health now and then.
+You can keep using it as you do now. Just check the drive's health now and then.
 
 ## diskone/ssd-life.qshort
-You write quite a lot. This is a rough estimate, so check the real health with DiskOne too.
+This is a rough estimate, so check the real health with DiskOne too.
 
 ## diskone/ssd-life.err
 Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB and the endurance at or below 10,000,000 TBW.)
@@ -3313,7 +3313,7 @@ Too little use so far to estimate how many years remain
  · maximum capacity {p}% ({x} points below Apple's 80%)
 
 ## diskone/battery-life.qok
-Jellybee says you can take it easy.
+You can take it easy for now.
 
 ## diskone/battery-life.qshort
 A good time to look into a replacement. This is a rough estimate, so check the real condition too.

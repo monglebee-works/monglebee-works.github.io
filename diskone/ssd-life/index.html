@@ -99,7 +99,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <input id="tbw" name="tbw" type="number" inputmode="decimal" min="1" step="any"></label>
         <p id="err" class="note" role="alert" hidden>0보다 큰 숫자를 넣으세요. (하루 쓰는 양은 100만 GB, 쓰기 수명은 1,000만 TBW 이하로 넣으세요.)</p>
         <button class="btn" type="submit">결과 보기</button>
-        <p class="note">계산은 이 화면 안에서만 해요. 넣은 숫자는 어디로도 보내거나 저장하지 않고, 쿠키도 쓰지 않아요.</p>
+        <p class="note">계산은 이 화면 안에서만 합니다. 넣은 숫자는 어디로도 보내거나 저장하지 않고 쿠키도 쓰지 않습니다.</p>
       </form>
       <div class="calc-card c-tab">
         <h2>용량별 보통값 (대략)</h2>
@@ -110,7 +110,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
       </div>
     <div class="calc-col">
-      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="약 {n}년" data-over="100년 넘게" data-under="1개월 미만" data-long="생각보다 긴 수명" data-mid="꽤 오래 사용 가능" data-short="하루 사용량이 꽤 많은 편" data-formula="{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}" data-bee="/img/px/jellybee-honey.svg" data-q-long="젤리비가 느긋하게 써도 된다고 합니다." data-q-mid="젤리비도 고개를 끄덕입니다. 가끔 상태만 들여다보세요." data-q-short="쓰는 양이 좀 많은 편입니다. 대략값이니 디스크원으로 실제 상태도 같이 확인하세요.">
+      <div class="calc-card res c-res" id="result" aria-live="polite" aria-atomic="true" data-about="약 {n}년" data-over="100년 넘게" data-under="1개월 미만" data-long="생각보다 오래 쓸 수 있습니다" data-mid="꽤 오래 쓸 수 있습니다" data-short="하루에 쓰는 양이 많은 편입니다" data-formula="{tbw} TBW × 1000 ÷ {day} GB ÷ 365 = {res}" data-bee="/img/px/jellybee-honey.svg" data-q-long="느긋하게 써도 됩니다." data-q-mid="지금처럼 써도 됩니다. 가끔 상태만 확인하세요." data-q-short="대략값이니 디스크원으로 실제 상태도 같이 확인하세요.">
         <p class="res-empty"><img loading="lazy" class="bee" src="/img/px/jellybee-honey.svg" alt="" width="48" height="48"><span>하루 쓰는 양을 넣으면 여기에 나옵니다. (예: 하루 20GB, 512GB 300TBW면 약 41년)</span></p>
         <div class="res-body"></div>
       </div>
@@ -121,7 +121,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       </div>
       <div class="calc-card calc-cta c-cta">
         <h2>정확한 값은 디스크원으로 측정</h2>
-        <p>이 계산은 어림이에요. 디스크원 앱은 연결한 SSD가 기록한 남은 수명과 쓴 양을 보여 줘요(수명 숫자는 NVMe SSD만).</p>
+        <p>이 결과는 어림값입니다. 디스크원 앱은 연결한 SSD가 기록한 남은 수명과 쓴 양을 표시합니다(수명 숫자는 NVMe SSD만).</p>
         <p> <a class="btn res-store" href="https://apps.apple.com/kr/app/id6840704845" target="_blank" rel="noopener">앱스토어에서 받기</a></p>
         <p class="note" style="color: var(--tin)">아이폰·아이패드에서는 사용할 수 없습니다.</p>
         <p class="note"><a href="/diskone/help/ssd-health/">지금 SSD 상태는? 맥 SSD 수명 확인하는 법</a></p>
