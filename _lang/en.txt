@@ -3105,7 +3105,7 @@ Rating %n out of 5
 Write a Playground review
 
 ## diskone.rv.sub
-Posts from people who use DiskOne and from people who became interested after watching our videos. Some of them haven't tried DiskOne yet, and some joined the comment event where we give out DiskOne codes.
+Posts from people who use DiskOne and from people who became interested after watching our videos. Some of them haven't tried DiskOne yet, and some joined our past comment event, where we promised DiskOne codes.
 
 ## diskone.rv.rate
 Rating
