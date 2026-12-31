@@ -3167,6 +3167,21 @@ We cannot post it right now. Your text is still here, so please try again in a m
 ## diskone.rv.nolist
 Reviews cannot be loaded right now.
 
+## diskone.rv.total
+%n total
+
+## diskone.rv.more
+Show more
+
+## diskone.rv.less
+Show less
+
+## diskone.rv.pages
+Review pages
+
+## diskone.rv.page
+Page %n
+
 
 ## diskone/battery-life.title
 MacBook Battery Life Calculator · DiskOne
