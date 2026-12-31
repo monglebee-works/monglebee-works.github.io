@@ -54,7 +54,7 @@
 
 2023년 5월에는 보안 회사 트레일 오브 비츠(Trail of Bits)의 점검 결과가 공개되었습니다. 임의의 코드 실행으로 이어지는 심각한 결함은 나오지 않았고 빠져 있던 검사 몇 가지는 고쳤습니다. 허깅페이스는 결함이 없음을 증명할 수는 없다는 말도 함께 적었습니다.
 
-파이토치도 기본값을 바꿨습니다. 2.6판부터 `torch.load()`는 따로 적지 않으면 `weights_only=True`로 움직입니다. 가중치에 필요한 종류만 되살리고 나머지는 거절하는 방식입니다. 다만 2.5.1판까지는 이 설정을 켜고도 코드가 실행될 수 있는 결함(CVE-2025-32434, 10점 만점에 9.3점)이 있었고 2.6.0에서 고쳐졌습니다. 설정만 켜고 옛 판을 쓰고 있다면 막혔다고 볼 수 없습니다.
+파이토치도 기본값을 바꿨습니다. 2.6판부터 `torch.load()`는 따로 적지 않으면 `weights_only=True`로 움직입니다. 가중치에 필요한 종류만 되살리고 나머지는 거절하는 방식입니다. 다만 2.5.1판까지는 이 설정을 켜고도 코드가 실행될 수 있는 결함(CVE-2025-32434, 10점 만점에 9.3점)이 있었고 2.6.0에서 고쳐졌습니다. 그 뒤에도 같은 설정에서 결함이 두 번 더 나왔습니다. 2.9.1판까지는 메모리를 망가뜨려 코드 실행으로 이어질 수 있는 결함(CVE-2026-24747)이 있었고 2.10.0에서 고쳐졌습니다. 2.14판에서는 컴퓨터 속 글 파일이 읽힐 수 있는 결함이 나와 2.15.0에서 고쳐졌습니다. 설정만 켜고 옛 판을 쓰고 있다면 막혔다고 볼 수 없습니다.
 
 ## 5. 방어 (우선순위 순)
 
@@ -69,7 +69,7 @@
    ```
 2. **모델에 딸린 코드를 따로 본다.** 가중치가 safetensors여도 저장소에 파이썬 코드가 함께 있을 수 있습니다. `trust_remote_code=True`는 그 코드를 내 컴퓨터에서 실행하겠다는 뜻입니다. 설명서를 따라 붙여 넣기 전에 코드를 읽습니다.
 3. **판을 고정한다.** `revision`에 커밋 번호를 적으면 저장소가 나중에 바뀌어도 내가 확인한 그 판을 받습니다. 허깅페이스 문서도 딸린 코드를 쓸 때 이 방법을 권합니다.
-4. **pickle 파일을 꼭 열어야 하면 파이토치부터 올린다.** 2.6.0 이상에서 `weights_only=True`를 직접 적습니다.
+4. **pickle 파일을 꼭 열어야 하면 파이토치부터 올린다.** 2.15.0 이상에서 `weights_only=True`를 직접 적습니다.
    ```python
    weights = torch.load("model.pt", map_location="cpu", weights_only=True)
    ```
@@ -83,7 +83,7 @@
 
 - 지금 쓰는 모델 파일의 확장자는 무엇입니까? `.safetensors`가 아닌 파일이 몇 개입니까?
 - 코드에 `weights_only=False`나 `trust_remote_code=True`가 있습니까? 누가 왜 넣었습니까?
-- 설치된 파이토치가 2.6.0 이상입니까?
+- 설치된 파이토치가 2.15.0 이상입니까?
 - 모델을 여는 컴퓨터에 클라우드 열쇠나 고객 자료가 함께 있습니까?
 - 사용자가 모델 파일을 올릴 수 있는 기능이 있습니까? 있다면 받는 형식을 정해 두었습니까?
 
@@ -105,6 +105,8 @@
 - 파이토치, 보안 안내: https://github.com/pytorch/pytorch/blob/main/SECURITY.md
 - 파이토치 문서, 저장과 불러오기: https://docs.pytorch.org/docs/2.16/notes/serialization.html
 - 파이토치 보안 공지, CVE-2025-32434: https://github.com/pytorch/pytorch/security/advisories/GHSA-53q9-r3pm-6pq6
+- 파이토치 보안 공지, CVE-2026-24747: https://github.com/pytorch/pytorch/security/advisories/GHSA-63cw-57p8-fm3p
+- 파이토치 보안 공지, 2.14판 파일 읽기 결함: https://github.com/pytorch/pytorch/security/advisories/GHSA-v32g-mr63-3j83
 - NVD, CVE-2025-32434: https://nvd.nist.gov/vuln/detail/CVE-2025-32434
 - 제이프로그, 허깅페이스 악성 모델 조사(2024): https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
 - 리버싱랩스, nullifAI 조사(2025): https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face
