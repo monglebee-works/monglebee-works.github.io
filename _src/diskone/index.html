@@ -109,16 +109,9 @@
         </fieldset>
         <label>{{diskone.rv.text}}<textarea name="text" rows="5" maxlength="600" required></textarea></label>
         <label>{{diskone.rv.name}}<input name="name" maxlength="30" autocomplete="nickname"></label>
-        <label>{{diskone.rv.email}}<input name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="rv-why"></label>
-        <p class="note" id="rv-why">{{diskone.rv.event}} {{diskone.rv.why}}</p>
-        <label class="rv-agree"><input type="checkbox" required autocomplete="off"><span>{{diskone.rv.agree}}</span></label>
         <button class="btn">{{diskone.rv.send}}</button>
       </form>
-      <p class="rv-say" role="status" tabindex="-1" data-send="{{diskone.rv.send}}" data-again="{{diskone.rv.again}}" data-wait="{{diskone.rv.wait}}" data-sent="{{diskone.rv.sent}}" data-ok="{{diskone.rv.ok}}" data-held="{{diskone.rv.held}}" data-dup="{{diskone.rv.dup}}" data-wrong="{{diskone.rv.wrong}}" data-old="{{diskone.rv.old}}" data-end="{{diskone.rv.end}}" data-many="{{diskone.rv.many}}" data-full="{{diskone.rv.full}}" data-bad="{{diskone.rv.bad}}" data-off="{{diskone.rv.off}}"></p>
-      <form class="rv-form" id="rv-code" hidden>
-        <label>{{diskone.rv.code}}<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
-        <button class="btn">{{diskone.rv.check}}</button>
-      </form>
+      <p class="rv-say" role="status" tabindex="-1" data-wait="{{diskone.rv.wait}}" data-ok="{{diskone.rv.ok}}" data-held="{{diskone.rv.held}}" data-day="{{diskone.rv.day}}" data-full="{{diskone.rv.full}}" data-bad="{{diskone.rv.bad}}" data-off="{{diskone.rv.off}}"></p>
     </div>
   </div>
 </section>
@@ -133,7 +126,7 @@
 </section>
 </main>
 <!--#footer--><!--/footer-->
-<script src="/assets/diskone-reviews.js" defer></script>
+<script src="/assets/diskone-reviews.js?v=2" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';

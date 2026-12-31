@@ -3092,15 +3092,6 @@ Write a Playground review
 ## diskone.rv.sub
 Posts from people who use DiskOne and from people who became interested after watching our videos. Some of them haven't tried DiskOne yet, and some joined the comment event where we give out DiskOne codes.
 
-## diskone.rv.why
-We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address from our review records after all event codes are sent. If you post later, we delete it from our review records as soon as you are confirmed. The email that carried your code stays in our Sent folder until our monthly cleanup, when we delete only these code emails. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.
-
-## diskone.rv.agree
-I agree to this use of my email address
-
-## diskone.rv.event
-If you joined the DiskOne comment event, please be sure to enter your email address.
-
 ## diskone.rv.rate
 Rating
 
@@ -3113,26 +3104,11 @@ Review
 ## diskone.rv.name
 Nickname (optional)
 
-## diskone.rv.email
-Email address
-
 ## diskone.rv.send
 Post review
 
-## diskone.rv.again
-Send a new code
-
-## diskone.rv.code
-Six-digit code from the email
-
-## diskone.rv.check
-Confirm
-
 ## diskone.rv.wait
 One moment, please.
-
-## diskone.rv.sent
-We sent a six-digit code to that address. Enter it within 10 minutes. If you do not see the email, check your spam folder.
 
 ## diskone.rv.ok
 Your review is up. Thank you.
@@ -3140,26 +3116,14 @@ Your review is up. Thank you.
 ## diskone.rv.held
 Thank you. We will check this one before posting it.
 
-## diskone.rv.dup
-This email address has already been used for a review. Each address can post once.
-
-## diskone.rv.wrong
-That code does not match. Check the email and try again.
-
-## diskone.rv.old
-That code has expired. Press Post review to get a new one.
-
-## diskone.rv.end
-That code was wrong five times and no longer works. Press Post review to get a new one.
-
-## diskone.rv.many
-Too many codes were requested. Please try again later.
+## diskone.rv.day
+Only one review a day can be posted from the same internet address. You can post again from %t. Your text is still here.
 
 ## diskone.rv.full
-We have sent all the confirmation emails we can today. Please try again tomorrow.
+We have received all the reviews we can take today. You can post from %t. Your text is still here.
 
 ## diskone.rv.bad
-Please check the rating, review and email address.
+Please check the rating and review.
 
 ## diskone.rv.off
 We cannot post it right now. Your text is still here, so please try again in a moment.

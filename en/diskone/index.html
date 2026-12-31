@@ -159,16 +159,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
         </fieldset>
         <label>Review<textarea name="text" rows="5" maxlength="600" required></textarea></label>
         <label>Nickname (optional)<input name="name" maxlength="30" autocomplete="nickname"></label>
-        <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="rv-why"></label>
-        <p class="note" id="rv-why">If you joined the DiskOne comment event, please be sure to enter your email address. We use your email address only to confirm it is you and to send the DiskOne event code, and we never publish it. If you post by December 31 (Korean time), we delete the address from our review records after all event codes are sent. If you post later, we delete it from our review records as soon as you are confirmed. The email that carried your code stays in our Sent folder until our monthly cleanup, when we delete only these code emails. We keep only an unreadable mark that stops a second review from the same address. You need an email address to post a review.</p>
-        <label class="rv-agree"><input type="checkbox" required autocomplete="off"><span>I agree to this use of my email address</span></label>
         <button class="btn">Post review</button>
       </form>
-      <p class="rv-say" role="status" tabindex="-1" data-send="Post review" data-again="Send a new code" data-wait="One moment, please." data-sent="We sent a six-digit code to that address. Enter it within 10 minutes. If you do not see the email, check your spam folder." data-ok="Your review is up. Thank you." data-held="Thank you. We will check this one before posting it." data-dup="This email address has already been used for a review. Each address can post once." data-wrong="That code does not match. Check the email and try again." data-old="That code has expired. Press Post review to get a new one." data-end="That code was wrong five times and no longer works. Press Post review to get a new one." data-many="Too many codes were requested. Please try again later." data-full="We have sent all the confirmation emails we can today. Please try again tomorrow." data-bad="Please check the rating, review and email address." data-off="We cannot post it right now. Your text is still here, so please try again in a moment."></p>
-      <form class="rv-form" id="rv-code" hidden>
-        <label>Six-digit code from the email<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
-        <button class="btn">Confirm</button>
-      </form>
+      <p class="rv-say" role="status" tabindex="-1" data-wait="One moment, please." data-ok="Your review is up. Thank you." data-held="Thank you. We will check this one before posting it." data-day="Only one review a day can be posted from the same internet address. You can post again from %t. Your text is still here." data-full="We have received all the reviews we can take today. You can post from %t. Your text is still here." data-bad="Please check the rating and review." data-off="We cannot post it right now. Your text is still here, so please try again in a moment."></p>
     </div>
   </div>
 </section>
@@ -256,7 +249,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     
   </div>
 </footer>
-<script src="/assets/diskone-reviews.js" defer></script>
+<script src="/assets/diskone-reviews.js?v=2" defer></script>
 <script>(function(){var ls=["ko", "en", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR"];function pick(){var h=location.hash.slice(1);if(ls.indexOf(h)>=0)return h;var p=document.documentElement.lang;if(ls.indexOf(p)>=0)return p;
 var n=(navigator.languages||[navigator.language]);for(var i=0;i<n.length;i++){var x=n[i];
 if(/^zh-(TW|HK|Hant)/i.test(x))return ls.indexOf('zh-Hant')>=0?'zh-Hant':'en';if(/^zh/i.test(x))return ls.indexOf('zh-Hans')>=0?'zh-Hans':'en';
