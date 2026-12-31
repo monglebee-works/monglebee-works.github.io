@@ -696,10 +696,10 @@ Apple silicon & Intel
 Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app.
 
 ## diskone.promo
-All features free until Dec 31
+Right now the App Store version (1.0) has every feature free.
 
 ## diskone.promo2
-50% off for launch in January
+Starting with the next version (1.1.1), some features need PRO, which you pay for once.
 
 ## diskone.005
 Download for Mac (1.0.5)
@@ -759,7 +759,7 @@ Charger power
 Menu bar
 
 ## diskone.026
-Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent failures. It says when it can't read a value, and drive info never leaves your Mac.
+Note: DiskOne measures and shows; it doesn't speed up drives or prevent failures. It says when it can't read a value, and drive info never leaves your Mac.
 
 ## diskone.027
 Download and install (multiple languages)
@@ -2624,7 +2624,7 @@ TBW is the total amount of data the maker warrants you can write (in TB). We tre
 For the exact value, measure it with DiskOne
 
 ## diskone/ssd-life.ctap
-This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records, automatically every day (the life figure is for NVMe SSDs only). All features are free until December 31.
+This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only).
 
 ## diskone/ssd-life.srch
 Sources
@@ -3343,7 +3343,7 @@ Apple says a battery is designed to retain up to 80% of its original charge capa
 For the exact values, check with DiskOne
 
 ## diskone/battery-life.ctap
-This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app. All features are free until December 31.
+This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app.
 
 ## diskone/battery-life.srch
 Sources
@@ -3480,7 +3480,7 @@ This tool does not judge anything automatically. It only fills the screen with a
 Check the disk too
 
 ## diskone/dead-pixel.ctap
-A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
+A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks.
 
 ## diskone/dead-pixel.srch
 Reference
@@ -3669,7 +3669,7 @@ The screen, battery and disk lines connect to these tools. When printed, the add
 Check the disk with the app
 
 ## diskone/used-mac-checklist.ctap
-DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
+DiskOne shows the remaining life and real speed of your SSD and external disks.
 
 ## diskone/used-mac-checklist.srch
 Reference
@@ -4015,7 +4015,7 @@ Works in your browser
 
 
 ## diskone/help.040
-If you use DiskOne 1.0.2 or earlier (1.0, 1.0.1 or 1.0.2), please download <a href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.5/DiskOne-1.0.5.dmg">the new version (1.0.5)</a> from this website and install it, just this once. The version you have now does not include the update feature, so it has to be replaced by hand. From 1.0.4 on, the app tells you by itself when a new version is out, and you only need to click "Install Update". You can also check yourself with "Check for Updates…" in the menu. Starting with 1.0.4, a small ad slot appears below the result screen. All features in the website version stay free, just as they are now.
+New users can get it on the <a href="https://apps.apple.com/us/app/id6840704845" target="_blank" rel="noopener">App Store</a>. Right now the App Store version (1.0) has every feature free. Starting with the next version (1.1.1), some features need PRO, which you pay for once. There will be no new releases of the website version. You can keep using the app you have. Starting with 1.0.4, a small ad slot appears below the result screen. All features in the website version stay free, just as they are now.
 
 ## diskone/help/system-data.001
 What to do when “System Data” looks large in Mac storage | Monglebee Works
@@ -4123,7 +4123,7 @@ Don't use an uninstaller app for this. It may delete your test history too.
 The App Store version is currently 1.0, which came out before website version 1.0.5. If you’re not in a hurry, you can wait for the next App Store version before switching.
 
 ## diskone/help.move6
-All features in the App Store version are free until December 31. From January 1, only basics such as the health rating and the quick and standard speed tests stay free. Life left, power-on time, the precise test, saving the diagnosis report and more need PRO, a one-time purchase.
+From version 1.1.1, only basics such as the health rating and the quick and standard speed tests stay free. Life left, power-on time, the precise test, saving the diagnosis report and more need PRO, which you pay for once.
 
 ## diskone/help.043
 Mac storage “System Data”
@@ -6326,7 +6326,7 @@ Released
 Storage diagnostics and chip testing
 
 ## tn.do.p
-DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store and from our website. We have tested the bridge chips in external enclosures and the storage devices ourselves on the Mac over USB4, Thunderbolt and USB, and we are preparing a standard that makes storage health visible on the Mac.
+DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store. We have tested the bridge chips in external enclosures and the storage devices ourselves on the Mac over USB4, Thunderbolt and USB, and we are preparing a standard that makes storage health visible on the Mac.
 
 ## tn.do.go
 <a class="btn line" href="/diskone/">See DiskOne</a>
@@ -6730,7 +6730,7 @@ Use DiskOne
 <a href="/diskone/">DiskOne</a> is our Mac app that shows the remaining life, power-on hours, data written and temperature an SSD has recorded, on one screen. The remaining life figure appears for NVMe SSDs only. It also estimates how long the SSD may last if you keep using it the same way.
 
 ## diskone/help/ssd-health.s6.p2
-Some enclosures do not pass on health data. In that case DiskOne tells you it cannot be read. Some features are PRO features.
+Some enclosures do not pass on health data. In that case DiskOne tells you it cannot be read. Starting with the next version (1.1.1), some features are PRO features.
 
 ## diskone/help/ssd-health.src.t
 Sources
@@ -6811,7 +6811,7 @@ Measure with DiskOne
 <a href="/diskone/">DiskOne</a> is our Mac app that measures write and read speed with 5 GB, 20 GB or 100 GB. On storage of 128 GB or less, or connected over USB 2.0, it uses the smaller sizes of 1 GB, 5 GB and 20 GB. It puts your result beside the official speed and the connection’s limit, and draws a graph of where the speed drops during long writes.
 
 ## diskone/help/disk-speed.s5.p2
-It also shows what is connected to each port on your Mac and at how many Gb per second. It does not make drives faster. Some features are PRO features.
+It also shows what is connected to each port on your Mac and at how many Gb per second. It does not make drives faster. Starting with the next version (1.1.1), some features are PRO features.
 
 ## diskone/help/disk-speed.src.t
 Sources
