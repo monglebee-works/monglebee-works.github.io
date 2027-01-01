@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body.toy-page{--bg:#F6F6F3;--surface:#FFFFFF;--ink:#1E1E22;--ink-soft:#55555D;--hair:#DCDBD5;--seal:#B3261E;--rule:#E3B9B0;--press:#EDEDE9;--hanji:#FCF8EC;--accent:#FFC93C;--accent-2:#F3B61C;--brush:"East Sea Dokdo","Gowun Dodum",sans-serif;background:var(--bg);color:var(--ink)}
-body.toy-page .shell{width:min(100%,560px);margin:24px auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:16px}
+body.toy-page .shell{width:min(100%,560px);margin:24px auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:var(--radius-lg)}
 .shell [hidden]{display:none!important}
 body.toy-page main.shell .title{font:400 48px/1 var(--brush);color:var(--ink);margin:0}
 body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin:4px 0 0}
@@ -10,7 +10,7 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 .call b{font:400 104px/1 "Gowun Dodum",sans-serif}
 .call span{font-size:16px;line-height:1.5}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:4px}
-#swap{min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:400 14px/1.4 var(--font-body);cursor:pointer}
+#swap{min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:var(--radius-pill);corner-shape:round;background:var(--surface);color:var(--ink);font:400 14px/1.4 var(--font-body);cursor:pointer}
 /* 글씨자랑에서 쓰는 동안: 글자, 판, 단추에서 시작한 한 손가락 끌기로 화면이 밀리지 않는다. 틈과 옆 여백은 handwriting-contest 의 touchmove 가 막는다 */
 [data-step=write]:has(#clear):has(#cover[hidden]) :is(.call,.stage){touch-action:pinch-zoom}
 .stage{position:relative;display:flex;flex-direction:column;gap:12px}
@@ -30,7 +30,7 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 .notes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:0;font-size:14px;color:var(--ink-soft)}
 .link{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 14px/1.4 var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .row{display:flex;gap:8px}
-.row button{flex:1;min-height:52px;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
+.row button{flex:1;min-height:52px;padding:8px 12px;border:1px solid var(--ink);border-radius:var(--radius-pill);corner-shape:round;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--font-body);cursor:pointer;touch-action:manipulation}
 .row :is(#done,#shoot){flex:2;border-color:var(--accent);background:var(--accent);font-weight:700}
 .row button:disabled{opacity:.45;cursor:default}
 @media(hover:hover){:is(.row button,#swap):hover:not(:disabled){background:var(--press)}.row :is(#done,#shoot):hover:not(:disabled){background:var(--accent-2)}}
@@ -39,7 +39,7 @@ body.toy-page .intro{font-size:16px;line-height:1.5;color:var(--ink-soft);margin
 body.toy-page .cover:focus-visible{outline-offset:-10px}
 .mark{margin:0;font-size:24px}
 .mark b{font:400 88px/.9 var(--brush);color:var(--ink)}
-.seal{position:absolute;right:0;bottom:0;z-index:2;width:112px;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;font:400 60px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
+.seal{position:absolute;right:0;bottom:0;z-index:2;width:112px;aspect-ratio:1;display:grid;place-content:center;background:var(--seal);color:var(--hanji);border-radius:6px;corner-shape:round;font:400 60px/.8 var(--brush);text-align:center;transform:rotate(-7deg);animation:slam .42s cubic-bezier(.2,.9,.3,1) .35s backwards}
 @keyframes slam{from{transform:rotate(9deg) scale(3);opacity:0}60%{transform:rotate(-7deg) scale(.92);opacity:1}}
 #result{display:flex;flex-direction:column;gap:12px;outline:0}
 #news{display:grid;gap:12px}
@@ -53,8 +53,8 @@ body.toy-page .cover:focus-visible{outline-offset:-10px}
 #ranks small{display:block;font-size:14px;color:var(--ink-soft)}
 body.toy-page .mgshare{margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--ink)}
 body.toy-page .mgshare :is(.mgs-hint,.mgs-note,.mg-ch){color:var(--ink-soft);margin:8px 0 0}
-body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:8px;margin:0 0 8px}
-body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:8px;font-weight:400}
+body.toy-page .mgshare .mg-kakao-btn{box-shadow:none;border-radius:var(--radius-pill);corner-shape:round;margin:0 0 8px}
+body.toy-page .mgshare .mg-mini>button.mg-m{background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:var(--radius-pill);corner-shape:round;font-weight:400}
 .train{display:flex;align-items:center;min-height:52px;color:var(--ink);font-size:16px}
 #mgOthers .mgs-h{font:700 18px/1.4 var(--font-body);margin:0 0 8px}
 #mgOthers .toy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;transform:none}
