@@ -61,6 +61,8 @@ for p in pages:
         home = frame = langs = 'class="mg-back"' in s and 'href="/lab/"' in s
     if rel.startswith("vi/"):  # 손으로 만든 베트남어 쪽(사이트 틀·언어판 없음): 한칸 베트남 안내와 홈으로 가는 길 확인
         home = frame = langs = 'href="/hankan/vi/"' in s and 'href="/"' in s
+    if rel == "issue/index.html":  # 「오늘의 이슈·숫자」: 공개한 한 장짜리 화면(사이트 틀·언어판 없음, 메뉴·목록·sitemap 에 없음). 홈으로 가는 길이 있고 noindex 가 없는지 확인
+        home = frame = langs = 'href="/"' in s and 'content="noindex' not in s
     ok = home and frame and langs and not broken and not left
     bad += not ok
     print(f"| /{rel} | {'O' if home else 'X'} | {'O' if frame else 'X'} | {'O' if langs else 'X'} | "
