@@ -161,6 +161,40 @@ ICONS = {
 ....KKKKKKKK....
 ................
 ................""",
+    "ladder": """
+................
+..KK........KK..
+.KHHK......KPPK.
+.KHHK......KPPK.
+..KK........KK..
+..KK........KK..
+..KKKKKKKKKKKK..
+..KK........KK..
+..KK........KK..
+..KKKKKKKKKKKK..
+..KK........KK..
+..KK........KK..
+.KSSK......KCCK.
+.KSSK......KCCK.
+..KK........KK..
+................""",
+    "roulette": """
+.......KK.......
+......KCCK......
+....KKKCCKKK....
+...KHHHKKPPPK...
+..KHHHHKKPPPPK..
+..KHHHKKKKPPPK..
+.KHHHKKCCKKPPPK.
+.KHHKKCCCCKKPPK.
+.KSSKKCCCCKKCCK.
+.KSSSKKCCKKCCCK.
+..KSSSKKKKCCCK..
+..KSSSSKKCCCCK..
+...KSSSKKCCCK...
+....KKKKKKKK....
+................
+................""",
     "coin": """
 ................
 .....KKKKKK.....

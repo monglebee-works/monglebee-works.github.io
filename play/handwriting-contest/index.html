@@ -29,7 +29,36 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 천하제일 글씨자랑">
+<link rel="stylesheet" href="/play/pick.css">
 <link rel="stylesheet" href="/play/contest.css">
+<style>.from-cafe .train{display:none}
+html{--cafe:#FFFFFF}
+body .to-order{--surface:#FFFFFF;--ink:#1E1E22;border-bottom:1px solid #DCDBD5}   /* pick.css 의 어두운 띠를 이 쪽에서만 흰 종이로 */
+/* 여럿이 차례로 쓰기 */
+#nextOne,#party .row button{border-color:var(--accent);background:var(--accent);font-weight:700}
+#party #partyNext:not([hidden])+#partyEnd{border-color:var(--ink);background:var(--surface);font-weight:400}
+@media(hover:hover){#nextOne:hover:not(:disabled){background:var(--accent-2)}}
+[data-party] :is(.pick,.about,#notes){display:none}
+[data-party=over] #was{padding-right:76px;font-size:20px;line-height:1.3;overflow-wrap:anywhere}   /* 도장 자리 */
+body.toy-page :is(#party,#result):focus-visible{outline:none!important}   /* 읽어 주기용 초점 */
+#party{display:flex;flex-direction:column;gap:12px;outline:0}
+#party p{margin:0;font-size:16px;line-height:1.5;word-break:keep-all}
+#party h2{margin:0 0 4px;font:400 44px/1.05 var(--brush);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+#party #partySmall{font-size:18px}
+#party .row button{word-break:keep-all}
+#partyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+#partyList li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;align-content:start;column-gap:8px;padding:8px 0;border-bottom:1px solid var(--hair)}
+#partyList svg{grid-row:1/3;width:44px;height:44px;background:var(--hanji);border:1px solid var(--hair);fill:none;stroke:var(--ink);stroke-width:50;stroke-linecap:round;stroke-linejoin:round}
+#partyList .low svg{border:2px solid var(--seal)}
+#partyList input{width:100%;min-width:0;height:44px;padding:0 0 0 4px;border:0;border-bottom:1px dashed var(--ink-soft);border-radius:0;background:none;color:var(--ink);font:400 16px/1.3 var(--font-body)}
+#partyList input::placeholder{color:var(--ink-soft);opacity:1}
+#partyList input:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#partyList p{padding:4px 0 0 4px;font-variant-numeric:tabular-nums}
+#partyList b{color:var(--seal);font-size:14px;white-space:nowrap}
+#party .hush{font-size:14px;color:var(--ink-soft)}
+#partyQuit{align-self:flex-start}
+@media(min-width:1024px){#party h2{font-size:72px}}
+</style>
 <link rel="stylesheet" href="/play/toy-phone.css">
 <link rel="stylesheet" href="/play/toy-wide.css">
 <script src="/play/toy-lang.js"></script>
@@ -106,10 +135,18 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <section id="result" tabindex="-1" aria-label="결과" hidden>
 <div id="news" aria-live="polite"><h2 id="rank"></h2><p id="head"></p><p id="quip"></p></div>
 <dl id="ranks"></dl><p id="gap"></p>
-<div class="row"><button id="again" type="button">다시 수련하기</button><button id="other" type="button">다른 글자</button><button id="share" type="button">친구에게 자랑</button></div>
+<div class="row"><button id="nextOne" type="button">다음 사람</button></div>
+<div class="row"><button id="again" type="button">다시 수련하기</button><button id="another" type="button">다른 글자</button><button id="share" type="button">친구에게 자랑</button></div>
 <a class="train" href="/hankan/">수련하러 가기: 한칸 문방구</a>
-<a class="train" href="/play/pen-contest/">종이에 쓴 글씨로도 겨루기: 천하제일 펜글씨자랑</a>
+<a class="train" id="other" href="/play/pen-contest/">종이에 쓴 글씨로도 겨루기: 천하제일 펜글씨자랑</a>
 <section id="mgOthers" aria-label="다른 장난감"></section>
+</section>
+<section id="party" tabindex="-1" aria-label="차례로 쓰기" hidden>
+<div id="partyNews" aria-live="polite"><h2 id="partyBig"></h2><p id="partySmall"></p></div>
+<div class="row" id="partyGo"><button id="partyNext" type="button">다음 사람</button><button id="partyEnd" type="button">모두 썼소! 결과 보기</button><button id="partyAgain" type="button">억울하면 한 판 더</button></div>
+<ol id="partyList"></ol>
+<p class="hush">이름은 안 적어도 되오. 이름은 이 기기 밖으로 보내지 않소.</p>
+<button class="link" id="partyQuit" type="button">혼자 쓰기로 돌아가기</button>
 </section>
 <details class="about fold"><summary>내 글씨와 동의</summary>
 <p id="state" role="status"></p>
@@ -198,7 +235,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   </div>
 </footer>
 <script src="/play/toy-card.js"></script>
+<script src="/play/pick.js"></script>
 <script src="/play/contest.js"></script>
+<script src="/play/handwriting-contest/party.js"></script>
 <script>
 // 천하제일 글씨자랑: 한 글자를 쓰면 화면 글꼴과 겹쳐 점수를 내고, 동의한 글씨만 서버로 보낸다. 등수는 서버가 준 「점수마다 몇 명」으로 여기서 센다.
 // 서버가 멈춰도 점수만으로 놀 수 있고, 못 보낸 글씨는 이 기기에 두었다가 다음에 보낸다. 글자 목록 = letters.json (서버에도 같은 파일이 있다).
@@ -236,6 +275,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, e => { if (!cur || e.pointerId !== cur.id) return; if (t === 'pointerup') add(e, true); cur = null; draw(); });
   pad.addEventListener('contextmenu', e => e.preventDefault());
 
+  const party = mgParty({ $, open, paint: strokes => { ink = strokes; draw(); }, letter: now => c.pick(now, '', [...(Math.random() < 0.5 ? letters.hard : letters.easy)]) });   // 여럿이 차례로: party.js
   function open(to, word) {
     ch = to; glyph = shape(to); ink = []; cur = null; turn++; main.dataset.step = 'write';
     $('#ch').textContent = $('.peek').textContent = to; $('#callSay').textContent = word; $('#friend').hidden = !friend || to === friend;
@@ -245,8 +285,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   /** 휴대폰과 편 접는 폰(가로 1023까지)에서 쓰는 동안은 글자, 판, 단추가 한 화면에 들어오게 내린다 */
   function seat() {
     until = performance.now() + 3000; if (!c.on || innerWidth > 1023) return scrollTo({ top: 0 });
-    const top = $('#call').getBoundingClientRect().top;   // 안드로이드는 머리띠가 따라오지 않으니(contest.css) 글자 위를 남는 만큼, 많아야 64 비운다
-    scrollBy(0, top - (droid ? Math.max(0, Math.min(64, innerHeight - $('#tools').getBoundingClientRect().bottom + top)) : $('.site-head').offsetHeight + 4));
+    const top = $('#call').getBoundingClientRect().top, bar = $('.to-order');   // 안드로이드는 머리띠가 따라오지 않으니(contest.css) 글자 위를 남는 만큼, 많아야 64 비운다
+    scrollBy(0, top - (droid && !bar ? Math.max(0, Math.min(64, innerHeight - $('#tools').getBoundingClientRect().bottom + top)) : (bar || $('.site-head')).offsetHeight + 4));
   }
   // 자리를 잡고 3초 안에 화면 높이가 바뀌거나 저절로 밀리면(카톡 안 브라우저) 다시 맞춘다. 손을 댄 뒤와 3초 뒤에는 그대로 둔다(화면 읽어 주기는 손댄 신호 없이 넘긴다)
   const droid = document.documentElement.classList.toggle('droid', /Android/.test(navigator.userAgent)), reseat = () => { const t = until; if (performance.now() < t && c.on && main.dataset.step === 'write') { seat(); until = t; } }; let until = 0;
@@ -262,20 +302,23 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   $('#done').addEventListener('click', async () => {
     const strokes = ink.map(s => [...s]), score = judge(strokes, await glyph), now = turn;
     if (score === null) { ink = []; draw(); ready(); return $('#callSay').textContent = '이건 글씨가 아니오! 다시 써 보시오.'; }
+    if (party.on) return main.dataset.step === 'write' && party.add(strokes, score);   // 여럿이 쓴 글씨는 올리지도 등수를 묻지도 않는다
+    party.first = { ch, ink: strokes, score };
     const g = { ch, kind, ink: strokes }; c.mode(); c.show(g, score, null, true); $('#result').focus({ preventScroll: true }); scrollTo({ top: 0 });
     const saving = c.on === 'save', r = await c.enter(ch, kind, score, Math.round(pad.clientWidth), strokes);
     if (now === turn) { next = r?.next; c.show(g, score, r?.hi ? r : null, false, saving && !r?.no); }
   });
 
   $('#again').addEventListener('click', () => open(ch, c.fresh(SAY.again)));
-  for (const id of ['#other', '#swap']) $(id).addEventListener('click', () => { open(c.pick(ch, next, [...(Math.random() < 0.5 ? letters.hard : letters.easy)]), c.fresh(SAY.other)); next = null; });
+  for (const id of ['#another', '#swap']) $(id).addEventListener('click', () => { open(c.pick(ch, next, [...(Math.random() < 0.5 ? letters.hard : letters.easy)]), c.fresh(SAY.other)); next = null; });
   $('#friend').addEventListener('click', () => open(friend, '벗이 보낸 글자요. 받아 주시오!'));
 
   new ResizeObserver(draw).observe(pad);
   fetch('/play/handwriting-contest/letters.json').then(r => r.json()).catch(() => ({ easy: '가나무손말', hard: '글뚫닭삶꽃빵' })).then(l => {
     letters = l; const dare = new URLSearchParams(location.search).get('ch');   // 도전장: ?ch=뚫
     if (dare?.length === 1 && (l.easy + l.hard).includes(dare)) { friend = dare; $('#friend').textContent = `벗의 글자 「${dare}」${c.ro(dare)} 겨루기`; }
-    open(c.pick('', '', [...l.easy]), any(friend ? SAY.dare : SAY.start));
+    if (document.body.classList.contains('from-cafe')) c.on = 'look';   // 카페쉼 탁자에서는 동의 덮개 없이 바로 쓴다. 여럿이 만지는 휴대폰이라 전에 동의했어도 올리지 않고, 「정식으로 참가하기」를 눌러야 올린다
+    open(friend || c.pick('', '', [...l.easy]), any(friend ? SAY.dare : SAY.start));
   });
 })();
 </script>

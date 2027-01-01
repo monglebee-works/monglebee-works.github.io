@@ -131,7 +131,7 @@ window.mgContest = o => {
     const mine = saved && r?.mine ? { hi: +r.mine.hi, lo: +r.mine.lo } : { hi: score, lo: score }, bad = r && place(r.lo, mine.lo, -1, !saved), good = r && place(r.hi, mine.hi, 1, !saved);
     const by = r && place(r.lo, score, -1).rank - place(r.hi, score, 1).rank, low = r && (by < 0 || (!by && score < 50)), top = low ? bad : good, name = low ? '악필' : '명필';
     const nth = p => `${p.tie ? '공동 ' : ''}${p.rank.toLocaleString('ko-KR')}등`, many = r && r.hi.length > 0, who = r && `${o.with[kind]} 쓴 ${saved ? '' : '나까지 '}${top.n.toLocaleString('ko-KR')}명`;
-    const head = wait ? '등수를 헤아리고 있소' : !(r && saved) && on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에 올리지 않고 견주어만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
+    const head = wait ? '등수를 헤아리고 있소' : !(r && saved) && on === 'save' && me.wait?.length ? '글씨는 두었다가 다음에 올리겠소' : !r ? '이번에는 점수만 알려 드리오' : !many ? '정식으로 참가하면 첫 등수를 드리오' : !saved ? '대회에는 안 올리고 등수만 보았소' : fresh(low ? HEAD.low : top.rank <= Math.max(1, top.n / 10) ? HEAD.top : HEAD.mid);
     $('#head').textContent = head;
     $('#rank').textContent = wait ? '두구두구' : many ? `${name} ${nth(top)}` : r ? '겨룰 이가 없소' : '등수판 쉬는 중';
     const line = (p, side, m) => `<div><dt>${side}</dt><dd>${p.n > 100 ? `상위 ${Math.ceil(p.rank / p.n * 100)}% (${side} 중 ${nth(p)})` : nth(p)}${m === score ? '' : `<small>내가 쓴 ${m}점짜리로</small>`}</dd></div>`;

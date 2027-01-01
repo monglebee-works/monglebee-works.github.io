@@ -12,7 +12,7 @@ from extract import read_lang  # noqa: E402
 from siteurl import HOST  # noqa: E402
 
 en = read_lang(ROOT / "_lang" / "en.txt")
-KEEP = {"handwriting-contest", "pen-contest", "handwriting-card"}  # 그림을 따로 만든 쪽. 여기서 덮어쓰지 않는다
+KEEP = {"handwriting-contest", "pen-contest", "handwriting-card", "ladder", "roulette"}  # 그림을 따로 만든 쪽. 여기서 덮어쓰지 않는다
 LANGS = (("ko", "", "몽글비 놀이터"), ("en", "en/", "Monglebee Playground"))
 WORKS = {"ko": "몽글비제작소", "en": "Monglebee Works"}
 only = set(sys.argv[1:])

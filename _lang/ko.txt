@@ -1925,6 +1925,12 @@ MacBook Pro(M3 Max), 140W 충전기. 2027년 1월 1일에 읽은 값이며 실�
 ## seo.handwriting-contest.desc
 손가락으로 한 글자만 쓰면 점수와 등수가 나오는 무료 글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 친구에게 같은 글자로 도전장을 보내 보세요.
 
+## seo.ladder.desc
+오늘은 누가 살까? 2명에서 12명까지 이름을 적고 사다리를 타요. 한 명씩 봐도, 한꺼번에 봐도 돼요. 설치 없이 휴대폰 한 대로 같이 봐요.
+
+## seo.roulette.desc
+오늘은 누가 살까? 이름을 적고 돌리면 한 명을 뽑아요. 뽑힌 사람을 빼고 또 돌릴 수도 있어요. 설치 없이 휴대폰 한 대로 같이 봐요.
+
 ## seo.pen-contest.desc
 종이에 펜으로 쓴 글씨를 찍으면 사진이 선으로 바뀌며 점수와 등수가 나오는 무료 펜글씨 대회. 악필 중 몇 등, 명필 중 몇 등인지 보고 옆 사람과 같은 글자로 겨뤄 보세요.
 
@@ -4661,6 +4667,12 @@ NTFS·exFAT 포맷 확인, 포맷 전 백업, 디스크 유틸리티 사용 순�
 
 ## play.countdown
 <span class="toy-icon"><img class="px" src="/img/px/play-countdown.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>12/31 서울 카운트다운 길잡이</strong><span class="toy-say">카운트다운 장소 6곳의 지금·1시간 뒤·2시간 뒤 혼잡도와 덜 붐비는 옆 장소, 막차 연장 안내를 한 화면에.</span></span>
+
+## play.035
+<span class="toy-icon"><img class="px" src="/img/px/play-roulette.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>룰렛</strong><span class="toy-say">오늘은 누가 살까? 이름을 적고 판을 밀면 한 명이 뽑혀요.</span></span>
+
+## play.034
+<span class="toy-icon"><img class="px" src="/img/px/play-ladder.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>사다리타기</strong><span class="toy-say">오늘은 누가 살까? 열두 명까지 이름을 적고 사다리를 타요.</span></span>
 
 ## play.033
 <span class="toy-icon"><img class="px" src="/img/px/play-pen-contest.svg" width="16" height="16" alt=""></span><span class="toy-body"><strong>천하제일 펜글씨자랑</strong><span class="toy-say">종이에 펜으로 쓰고 찍으면 사진이 선으로 바뀌어요. 악필 중 몇 등, 명필 중 몇 등인지 겨루는 펜글씨 대회.</span></span>

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- 사다리타기·룰렛 공유 미리보기 그림(1200x630) 틀. 만드는 법: 크롬으로 이 파일을 ?ladder 또는 ?roulette 로 열어 1200x630 으로 찍어 img/og/play-<이름>.png 에 둔다. 글은 가운데 정사각형(630) 안에 둔다 -->
+<html lang="ko"><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+body{margin:0;width:1200px;height:630px;background:#16161B;color:#FFFBF0;font-family:"Pretendard Variable",sans-serif;overflow:hidden;position:relative}
+svg{position:absolute;inset:0}
+.t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.t i{font-style:normal;background:#16161B;padding:24px 20px;width:560px}
+b{display:block;font-size:104px;font-weight:800;letter-spacing:-.03em;color:#FFC93C;line-height:1.2}p{margin:8px 0 0;font-size:44px;font-weight:600}small{display:block;margin-top:20px;font-size:28px;color:#D2D0DA}
+</style><svg width="1200" height="630" id="s"></svg><div class="t"><i><b id="b"></b><p>오늘은 누가 살까?</p><small id="u"></small></i></div>
+<script>
+const k=location.search.slice(1),P=['#FFC93C','#7CC8FF','#FF93A8','#FFFFFF','#FFA052','#C0AEFF','#7BE3F7','#F7A8EA'];let h='';
+b.textContent=k==='ladder'?'사다리타기':'룰렛';u.textContent='monglebee.com/play/'+k+'/';
+if(k==='ladder'){const X=i=>75+i*150;for(let i=0;i<8;i++)h+=`<path d="M${X(i)} 0V630" stroke="#54545F" stroke-width="8"/>`;
+[[0,110],[0,330],[0,520],[1,210],[1,430],[5,150],[5,390],[6,90],[6,270],[6,500]].forEach(([g,y])=>h+=`<path d="M${X(g)} ${y}H${X(g+1)}" stroke="#D2D0DA" stroke-width="8"/>`);
+h+=`<g fill="none" stroke-width="16" stroke-linejoin="round"><path d="M75 0V110H225V210H375V430H225V520H75V630" stroke="${P[0]}"/><path d="M1125 0V90H975V150H825V390H975V500H1125V630" stroke="${P[1]}"/></g><circle cx="75" cy="585" r="34" fill="${P[0]}"/><circle cx="1125" cy="585" r="34" fill="${P[1]}"/>`}
+else{const R=440,q=a=>[600+Math.sin(a)*R,315-Math.cos(a)*R];for(let i=0;i<8;i++){const a=i*Math.PI/4+.012,z=(i+1)*Math.PI/4-.012,[x,y]=q(a),[v,w]=q(z);h+=`<path d="M${x} ${y}A${R} ${R} 0 0 1 ${v} ${w}" fill="none" stroke="${P[i]}" stroke-width="150"/>`}}
+s.innerHTML=h;
+</script></html>
