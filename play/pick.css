@@ -1,0 +1,116 @@
+/* 사다리타기와 룰렛이 함께 쓰는 모양. 어두운 가게에서 탁자 가운데 놓고 보도록 본문만 어두운 판으로 바꾼다. 색은 아래 한 곳에서만 고친다. */
+.pick main, .to-order {
+  --bg: #16161B; --surface: #16161B; --surface-2: #26262E; --hair: #54545F; --ink: #FFFBF0; --ink-soft: #D2D0DA; --on-accent: #1E1E22;
+  --night: var(--surface); --night-2: var(--surface-2); --night-3: var(--hair); --paper: var(--ink); --cream: var(--ink); --tin: var(--ink-soft); --muted: var(--ink-soft); --sky: var(--ink);
+  --p1: #FFC93C; --p2: #7CC8FF; --p3: #FF93A8; --p4: #FFFFFF; --p5: #FFA052; --p6: #C0AEFF; --p7: #7BE3F7; --p8: #F7A8EA; --p9: #FF6A55; --p10: #7F93FF; --p11: #FFE9A8; --p12: #E56BE8;   /* 사람 색: 어두운 판 위 대비 6.4:1 이상 */
+  font-family: var(--font-head);
+}
+.pick main.shell { padding: var(--s4) var(--s4) var(--s6); background: var(--surface); color: var(--ink); border: 0; width: min(100%, 560px); }
+.pick main [hidden] { display: none !important; }
+.pick .col-a, .pick .col-b { min-width: 0; }
+.pick main[data-step="setup"] .col-b, .pick main[data-step="play"] .col-a { display: none; }
+.pick main .title { font-size: var(--text-h2); }
+.pick .ask { margin: 0 0 var(--s4); font-size: var(--text-lg); color: var(--ink-soft); }
+
+/* 단추 */
+.pick main :is(.do, .line, .round, .top button) { font: 700 var(--text-md)/1.3 var(--font-head); color: var(--ink); background: var(--surface-2); border: 1px solid var(--hair); border-radius: var(--radius); min-height: 56px; padding: var(--s2) var(--s4); cursor: pointer; touch-action: manipulation; }
+.pick main button.do { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: var(--text-lg); width: 100%; min-height: 64px; }
+.pick main :is(.do, .line, .round):active { transform: translateY(2px); }
+.pick main :is(button, input, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pick main button:disabled { opacity: .45; cursor: default; }
+.pick .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s2); }
+.pick .row .wide { grid-column: 1 / -1; }
+
+/* 몇 명, 이름, 나누는 법 */
+.pick .count { display: grid; grid-template-columns: 1fr 56px 72px 56px; align-items: center; gap: var(--s2); margin-bottom: var(--s2); font-size: var(--text-md); }
+.pick .count output { font-size: var(--text-lg); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.pick main .round { font-size: var(--text-h2); line-height: 1; padding: 0; min-height: 48px; }
+.pick fieldset { border: 0; margin: 0 0 var(--s4); padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.pick legend { padding: 0; margin-bottom: var(--s2); font-size: var(--text-md); }
+.pick .boxes input { width: 100%; min-width: 0; height: 48px; padding: 0 var(--s4); font: 600 var(--text-md)/1 var(--font-head); color: var(--ink); background: var(--surface-2); border: 1px solid var(--hair); border-radius: var(--radius); }
+.pick .boxes input::placeholder { color: var(--ink-soft); opacity: 1; }
+.pick .way { position: relative; display: block; }
+.pick .way input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick .way span { display: grid; place-items: center; min-height: 48px; padding: var(--s1) var(--s2); text-align: center; font-weight: 600; border: 1px solid var(--hair); border-radius: var(--radius); }
+.pick .way input:checked + span { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) !important; }
+.pick .way input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pick .col-a input { scroll-margin-block: 72px 88px; }   /* 적는 칸이 위 띠와 아래 시작 단추에 가리지 않게 */
+.pick .way.wide { grid-column: 1 / -1; }
+.pick .col-a .do { position: sticky; bottom: var(--s2); z-index: 1; }   /* 열두 명이라 길어져도 시작 단추는 늘 보인다 */
+.pick .note { margin: var(--s2) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.pick .note a { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 놀이판: 맨 위 큰 글 한 자리에서 차례와 결과를 모두 말한다(결과가 나와도 판이 밀리지 않게) */
+.pick #say { overflow-anchor: none; container-type: inline-size; min-height: 108px; display: flex; flex-direction: column-reverse; justify-content: center; outline: none; text-align: center; }   /* 결과 두 줄과 작은 글이 들어가는 높이를 늘 비워 둔다. 글이 바뀔 때 브라우저가 화면을 따라 굴리지 않게 한다 */
+.pick #say p { margin: 0; }
+.pick #small { font-size: var(--text-md); color: var(--ink-soft); }
+.pick #big { font-size: clamp(28px, 8.5vw, 40px); font-weight: 800; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; white-space: pre-line; }
+.pick #say:focus-visible { outline: none !important; }   /* 읽어 주기용 초점이라 누를 수 있는 것처럼 보이지 않게 */
+.pick main[data-done] #say { flex-direction: column; }
+.pick main[data-done] #big { color: var(--accent); font-size: 24px; line-height: 1.25; }
+@supports (width: 1cqw) { .pick main[data-done] #big { font-size: min(32px, 100cqw / (var(--len) * .84)); } }
+.pick main[data-done] #small { font-size: var(--text-sm); }
+.pick .mute { display: block; margin: var(--s2) auto 0; min-height: 44px; padding: 0 var(--s4); font: 500 var(--text-sm)/1 var(--font-head); color: var(--ink-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* 사다리 */
+.pick .top, .pick .foot { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--s1); }
+.pick main .top button { min-height: 56px; padding: var(--s1) 0; font-size: var(--text-sm); line-height: 1.25; word-break: break-all; color: var(--c); border: 2px solid var(--c); background: var(--surface); }
+.pick main .top button:disabled { opacity: 1; cursor: default; }
+.pick main .top button.now, .pick main .top button.hit { background: var(--c); color: var(--on-accent); }
+.pick .foot b { overflow-wrap: anywhere; display: grid; place-items: center; min-height: 48px; padding: var(--s1) 0; text-align: center; font-size: var(--text-sm); line-height: 1.25; color: var(--ink-soft); background: var(--surface-2); border: 2px solid var(--surface-2); border-radius: var(--radius); word-break: keep-all; }
+.pick .foot b.open { color: var(--ink); border-color: var(--c); background: var(--surface); }
+.pick .foot b.hit { background: var(--c); color: var(--on-accent); font-weight: 800; }
+.pick .many { grid-template-columns: repeat(calc(var(--n) + 1), minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--s1) 0; }
+.pick .many > * { position: relative; margin: 0 3px; grid-row: 1; }
+.pick .many > :nth-child(even) { grid-row: 2; }
+.pick .many > :nth-child(1) { grid-column: 1 / span 2; } .pick .many > :nth-child(2) { grid-column: 2 / span 2; } .pick .many > :nth-child(3) { grid-column: 3 / span 2; } .pick .many > :nth-child(4) { grid-column: 4 / span 2; }
+.pick .many > :nth-child(5) { grid-column: 5 / span 2; } .pick .many > :nth-child(6) { grid-column: 6 / span 2; } .pick .many > :nth-child(7) { grid-column: 7 / span 2; } .pick .many > :nth-child(8) { grid-column: 8 / span 2; }
+.pick .many > :nth-child(9) { grid-column: 9 / span 2; } .pick .many > :nth-child(10) { grid-column: 10 / span 2; } .pick .many > :nth-child(11) { grid-column: 11 / span 2; } .pick .many > :nth-child(12) { grid-column: 12 / span 2; }
+.pick .top.many > :nth-child(odd)::after, .pick .foot.many > :nth-child(even)::after { content: ""; position: absolute; left: calc(50% - 2px); top: calc(100% + 2px); width: 4px; height: calc(100% + 4px + var(--s1)); background: var(--c, var(--hair)); }   /* 둘째 줄 칸 사이로 지나가는 줄 */
+.pick .foot.many > :nth-child(even)::after { top: auto; bottom: calc(100% + 2px); }
+.pick main .many > :is(button, b) { min-height: 48px; letter-spacing: -.03em; text-wrap: balance; }
+.pick #board { display: block; width: 100%; height: auto; overflow: visible; }
+.pick .pole { stroke: var(--hair); stroke-width: 4; stroke-linecap: round; }
+.pick .bar { stroke: var(--ink-soft); stroke-width: 4; stroke-linecap: round; }
+.pick .trail { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.pick .trail.old { stroke-width: 4; }   /* 흐리게 겹치면 색이 탁해져서 가늘게만 한다 */
+.pick .trail.hit { stroke-width: 10; }
+.pick .disc circle { fill: var(--c); stroke: var(--on-accent); stroke-width: 3; }
+.pick .disc text { fill: var(--on-accent); font: 800 15px/1 var(--font-head); text-anchor: middle; }
+
+.pick main #allT { margin: var(--s5) 0 var(--s2); font-size: var(--text-lg); }
+.pick #all { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
+.pick #all div { display: flex; justify-content: space-between; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--hair); }
+.pick #all :is(dt, dd) { margin: 0; overflow-wrap: anywhere; }
+.pick #all dt { color: var(--c); font-weight: 700; } .pick #all dd { color: var(--ink-soft); text-align: right; } .pick #all .hit dd { color: var(--ink); font-weight: 800; }
+
+/* 룰렛: 가운데를 크게 비운 고리. 칸은 고리 위의 토막이라 가운데서 퍼지는 줄무늬가 되지 않는다 */
+.pick #wheel { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.pick .piece { fill: none; stroke: var(--c); stroke-width: 60; }
+.pick g:not(.held) > .piece.off { stroke: var(--surface-2); }
+.pick .label { fill: var(--on-accent); font-family: var(--font-head); font-weight: 800; text-anchor: middle; }
+.pick g:not(.held) > .piece.off + .label { fill: var(--ink-soft); }
+.pick .tip { margin: var(--s2) 0 0; text-align: center; font-size: var(--text-sm); color: var(--ink-soft); }
+.pick .needle { fill: var(--ink); stroke: var(--on-accent); stroke-width: 3; stroke-linejoin: round; }
+.pick .hub { fill: var(--ink); font-family: var(--font-head); font-weight: 800; text-anchor: middle; }
+
+/* 공유 줄: 어두운 판 위에서 읽히게. 채널 알림 줄은 이 두 쪽에서 뺀다 */
+.pick main .mg-ch { display: none; }
+.pick main .mgshare { margin-top: var(--s5); }
+
+.pick .foot-friend { display: none; }   /* 바닥글 광고 줄도 이 두 쪽에서는 뺀다 */
+
+/* 카페쉼에서 열었을 때: 돌아가기가 늘 맨 위에 있고, 사이트 머리글은 접어 판을 한 화면에 담는다 */
+.to-order { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--s2) var(--s4); font: 700 var(--text-md)/1.3 var(--font-head); background: var(--surface); color: var(--ink); border-bottom: var(--line); text-decoration: underline; text-underline-offset: 4px; }
+.to-order:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+.from-cafe :is(.site-head, .crumbs, #mgOthers) { display: none; }
+html:has(> .from-cafe), body.toy-page.from-cafe { background: var(--cafe, #16161B); }   /* 놀이판 색이 화면 끝까지, 더 당겼을 때도 이어지게. 글씨자랑은 --cafe 를 흰색으로 */
+@media (max-width: 1023px) { body.toy-page.from-cafe main.shell { min-height: calc(100vh - 52px); min-height: calc(100lvh - 52px); margin-block: 0; } }   /* 52 = 돌아가기 줄 */
+
+@media (min-width: 1024px) {
+  .pick.toy-wide main.shell { padding: var(--s6) var(--gutter); width: min(100%, var(--container)); }
+  .pick main .title { font-size: var(--text-hero); }
+  .pick main[data-step] :is(.col-a, .col-b) { display: block; }
+  .pick .col-a { grid-column: 1; } .pick .col-b { grid-column: 2; width: 100%; max-width: 420px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pick main :is(.do, .line, .round):active { transform: none; } }
