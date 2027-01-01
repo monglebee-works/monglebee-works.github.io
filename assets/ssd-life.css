@@ -13,13 +13,13 @@
 .calc-form { display: grid; gap: var(--s4); margin: 0; min-width: 0; }
 .calc-form label { display: grid; gap: var(--s1); font-weight: 700; }
 .calc-form .hint { font-weight: 400; font-size: var(--text-sm); color: var(--ink-soft); }
-.calc-form input, .calc-form select { width: 100%; min-height: 48px; padding: 0 var(--s2); font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius); }
+.calc-form input, .calc-form select { width: 100%; min-height: 48px; padding: 0 var(--s2); font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--radius-sm); }
 .calc-form .btn { width: 100%; }
 .res { min-height: 8rem; display: grid; align-content: center; }
 .res-empty { font-size: var(--text-lg); color: var(--ink-soft); }
 .res-say { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); }
 .res-big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-hero); line-height: 1.1; margin-block: var(--s2); }
-.res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius); padding: var(--s2); overflow-wrap: anywhere; }
+.res-formula { font-family: var(--font-pixel); font-size: var(--text-sm); background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--radius-sm); padding: var(--s2); overflow-wrap: anywhere; }
 .calc-formula-line { font-family: var(--font-pixel); font-size: var(--text-sm); }
 .calc-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .calc-table th, .calc-table td { border-bottom: 1px solid var(--tin); padding: var(--s2); text-align: left; }
