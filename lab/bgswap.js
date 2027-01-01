@@ -14,7 +14,6 @@ const COLORS = [
 const GRADS = [
   { id: 'morning', label: '아침 하늘', from: '#CFE6F5', to: '#FFFFFF' },
   { id: 'sunset', label: '노을', from: '#F9D7B5', to: '#F3B6C3' },
-  { id: 'leaf', label: '풀잎', from: '#DDF0D3', to: '#F7F7EE' },
   { id: 'night', label: '저녁', from: '#3C4A6B', to: '#8A7FA8' },
 ];
 const SCALE = { min: 30, max: 150 };   // 크기(%)
