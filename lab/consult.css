@@ -19,7 +19,7 @@ body.lc-page { --font-head: var(--lc-font); --font-body: var(--lc-font); --font-
 .lc-lead { margin: 16px 0 24px; font-size: 17px; line-height: 1.65; color: var(--lc-ink-soft); }
 .lc-sub { font-family: var(--lc-font); font-weight: 700; color: var(--lc-ink); }
 .lc-small { font-size: 14px; color: var(--lc-ink-soft); }
-.lc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--lc-accent); color: var(--lc-ink); border-radius: 10px; font-family: var(--lc-font); font-size: 14px; line-height: 1.5; text-decoration: none; }
+.lc-go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; background: var(--lc-accent); color: var(--lc-ink); border-radius: var(--radius-pill); corner-shape: round; font-family: var(--lc-font); font-size: 14px; line-height: 1.5; text-decoration: none; }
 .lc-go:hover { background: var(--lc-accent-2); }
 .lc-link { display: inline-block; margin-left: 12px; color: var(--lc-ink); text-decoration: underline; text-decoration-color: var(--lc-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .lc-more { margin-top: 24px; }
@@ -50,7 +50,7 @@ body.lc-page { --font-head: var(--lc-font); --font-body: var(--lc-font); --font-
 
 /* 문의 단추 한 줄(/lab/ 의 테두리 단추 모양) */
 .lc-btnrow { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.lc-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; height: 100%; min-height: 56px; padding: 12px 6px; border: 2px solid var(--lc-ink); border-radius: 8px; background: var(--lc-surface); color: var(--lc-ink); font-weight: 700; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.lc-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; height: 100%; min-height: 56px; padding: 12px 6px; border: 2px solid var(--lc-ink); border-radius: var(--radius); background: var(--lc-surface); color: var(--lc-ink); font-weight: 700; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .lc-btnrow { grid-template-columns: 1fr; } }
 .lc-btn:hover { background: var(--lc-bg); }
 .lc-btn:focus-visible { outline: 3px solid var(--lc-ink); outline-offset: 2px; }
@@ -80,7 +80,7 @@ body.lc-page { --font-head: var(--lc-font); --font-body: var(--lc-font); --font-
 .step + .step { padding-left: 20px; }
 .step .n { font-weight: 700; font-size: .95rem; color: var(--lc-ink-soft); }
 .step p { font-size: .95rem; margin: 4px 0 10px; }
-.step .get { font-size: .9rem; background: #FFF4D1; padding: 6px 10px; border-radius: 8px; display: inline-block; }
+.step .get { font-size: .9rem; background: #FFF4D1; padding: 6px 10px; border-radius: var(--radius-sm); display: inline-block; }
 .pr-gets { margin-top: 40px; }
 .deliver { columns: 2; column-gap: 40px; margin: 24px 0 0; padding-left: 20px; }
 .deliver li { margin-bottom: 6px; break-inside: avoid; }

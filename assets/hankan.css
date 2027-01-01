@@ -15,7 +15,8 @@
 .hk .btn { min-height: 56px; padding-inline: var(--s6); font-size: 1.125rem; font-weight: 700; color: var(--bg); border-color: var(--ink); }
 .hk .btn.line { color: var(--ink); }
 .hk .btn.line:hover { background: var(--surface-2); }
-.hk-shot { width: 100%; border: 2px solid var(--ink); border-radius: 12px; }
+.hk-shot { width: 100%; border: 2px solid var(--ink); border-radius: var(--radius); }
+@media (max-width: 599px) { .hk-shot { border-radius: var(--radius-sm); } }  /* 화면 그림 속 글이 모서리에 가깝다 */
 .hk-pay { margin-top: var(--s2); font-weight: 700; }
 .hk-dev { margin-top: var(--s4); font-size: 1rem; }
 

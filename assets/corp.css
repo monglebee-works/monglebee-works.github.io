@@ -73,7 +73,7 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 .rules p { margin-top: var(--s2); max-width: 70ch; }
 .checks { list-style: none; display: grid; gap: var(--s4); max-width: 44rem; }
 .checks li { position: relative; padding-left: var(--s6); font-size: var(--text-lg); }
-.checks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 12px; height: 12px; background: var(--accent); border-radius: 2px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 12px; height: 12px; background: var(--accent); border-radius: var(--radius-xs); }
 .sec-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
 .sec-row .sec-t, .sec-row h2 { margin: 0; }
 .sec-lead { color: var(--ink-soft); margin: calc(-1 * var(--s2)) 0 var(--s5); }
@@ -137,7 +137,9 @@ body.corp { --font-body: var(--font-head); --font-mono: ui-monospace, "SF Mono",
 /* 1차 반려(마감 관문 12/21) 고침 */
 .rules strong, .rules p { grid-column: 2; }
 .top-app .shelf-pic { background: var(--surface-2); border: var(--line); padding: var(--s4); }
-.top-app .shelf-pic img { aspect-ratio: 4 / 3; object-fit: contain; border-radius: var(--radius); }
+.top-app .shelf-pic img { aspect-ratio: 4 / 3; object-fit: contain; border-radius: var(--radius-sm); }
+/* 가로로 긴 그림은 4:3 칸 안에서 위아래가 비어 모서리가 안 깎인다. 그림 비율대로 두고 빈 만큼 여백을 준다(자리는 같음): (3/4 - 920/1600) / 2 */
+.top-app .shelf-pic img[height="920"] { aspect-ratio: 1600 / 920; margin-block: 8.75% calc(8.75% + var(--s2)); }
 .work-bee { width: clamp(72px, 8vw, 112px); animation-iteration-count: 3; }
 .corp .app-pic, .corp .app-pic .ph { background: var(--surface-2); border: var(--line); }
 .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); border-top: 1px solid var(--ink); }
