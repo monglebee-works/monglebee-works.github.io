@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 이슈·숫자 · 몽글비제작소</title>
+<meta name="description" content="기사에 나온 숫자와 공식 숫자를 카드 한 장에 나란히 놓았어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 이슈·숫자">
+<meta property="og:description" content="기사에 나온 숫자와 공식 숫자를 카드 한 장에 나란히 놓았어요.">
+<meta property="og:url" content="https://monglebee.com/issue/">
+<meta property="og:image" content="https://monglebee.com/issue/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<style>
+/* 색 값은 assets/site.css 의 :root 와 같다. site.css 는 달지 않는다: build 때 seo.py 가 구글 글꼴을 따라 붙인다 */
+:root{--bg:#F6F6F3;--surface:#FDFDFB;--ink:#1E1E22;--soft:#55555D;--hair:#DCDBD5;--accent:#FFC93C;--font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:24px 20px 32px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:24px}
+h1{font-size:1.25rem;font-weight:800}h2{font-size:1.25rem;font-weight:800;line-height:1.3;text-wrap:balance;margin-bottom:8px}.card h2{font-size:1.5rem;margin-bottom:0}
+::selection{background:var(--accent);color:var(--ink)}
+#past{margin-top:32px}
+hr{border:0;border-top:1px solid var(--hair);margin:16px 0}
+.s{font-size:.875rem;color:var(--soft)}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card{background:var(--surface);border-radius:16px;padding:24px 20px}
+.why{margin:8px 0 24px}.why strong{font-weight:800}
+.n{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.n span{display:block;text-wrap:balance}
+.n b{display:block;width:max-content;max-width:100%;font-size:clamp(1.125rem,5.6vw,1.375rem);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n div+div b{box-shadow:inset 0 -8px var(--accent)}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+svg text{font-size:14px;fill:var(--soft);text-anchor:middle;font-variant-numeric:tabular-nums}svg .now{fill:var(--ink);font-weight:700}
+button{font:inherit;font-weight:700;width:100%;min-height:48px;border:0;border-radius:8px;background:var(--accent);color:var(--ink);cursor:pointer}
+button:hover{background:#F3B61C}button:disabled{cursor:default;opacity:.6}
+summary:hover strong{text-decoration:underline;text-underline-offset:.22em}
+#msg:not(:empty){margin-top:8px}
+details{border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;min-height:44px;padding:12px 0 12px 20px}
+summary::marker{content:''}summary::-webkit-details-marker{display:none}
+summary strong::before{content:'';position:absolute;margin:.5em 0 0 -18px;border:5px solid transparent;border-left:8px solid var(--ink)}
+details[open] summary strong::before{transform:rotate(90deg)}
+summary strong{display:block}
+details>div{padding:0 0 12px 20px}details .n{margin-bottom:8px}
+footer{margin-top:32px}
+footer a{display:inline-block;min-height:44px;padding:11px 0}
+@media(max-width:359px){.wrap{padding-inline:16px}.card{padding-inline:16px}.n{grid-template-columns:1fr}}
+/* 넓은 화면도 한 칸: 두 칸이면 짧은 쪽이 비어 카드가 덩그러니 놓인다 */
+@media(min-width:900px){
+  .wrap{max-width:680px;padding:48px 40px}
+  .card{padding:32px}
+  .n b{font-size:1.625rem}
+  svg text{font-size:10px}
+  .why{text-wrap:balance}
+}
+</style>
+<link rel="canonical" href="https://monglebee.com/issue/">
+</head>
+<body>
+<div class="wrap">
+  <header><h1>오늘의 이슈·숫자</h1><span class="s" id="date"></span></header>
+  <main>
+    <section class="card" id="card" aria-live="polite"><p class="s">카드를 읽는 중이에요.</p></section>
+    <section id="past" hidden><h2>지난 카드</h2><div id="pastList"></div></section>
+  </main>
+  <footer class="s"><a href="/">몽글비제작소</a></footer>
+</div>
+<noscript><p class="s">이 화면은 자바스크립트를 켜야 보여요.</p></noscript>
+<script>
+// 이 화면은 카드 파일 하나만 읽는다. 손님 브라우저는 바깥 자료를 부르지 않는다.
+const CARDS = '/issue/data/cards.json';
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const link = (text, url) => { const a = el('a', text); a.href = url; return a; };
+const day = (d, week) => new Date(d).toLocaleDateString('ko', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', ...(week && { weekday: 'long' }) });
+const num = (v, c) => v.toLocaleString('ko', { minimumFractionDigits: c.digits, maximumFractionDigits: c.digits });
+
+function body(c) {
+  const why = el('p', null, 'why'); why.append(el('strong', c.verdict + '. '), c.why);
+  const pair = el('div', null, 'n');
+  for (const [v, label] of [[c.newsNumber, c.newsLabel], [c.officialNumber, c.officialLabel]]) {
+    const q = el('div'); q.append(el('b', v), el('span', label, 's')); pair.append(q);
+  }
+  return [why, pair];
+}
+function chart(c) {
+  const N = 'http://www.w3.org/2000/svg';
+  const s = (tag, attrs, text) => { const n = document.createElementNS(N, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n; };
+  const vs = c.series.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+  const X = i => 24 + i * (262 / (vs.length - 1 || 1)), Y = v => 80 - (v - lo) / ((hi - lo) || 1) * 50;
+  const g = s('svg', { viewBox: '0 0 310 112', role: 'img', 'aria-label': c.seriesLabel + ': ' + c.series.map(p => p[0] + ' ' + num(p[1], c)).join(', ') });
+  g.append(s('polyline', { points: vs.map((v, i) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: '#1E1E22', 'stroke-width': 2 }));
+  c.series.forEach(([label, v], i) => {
+    const last = i === vs.length - 1, cls = last ? 'now' : '';
+    g.append(s('circle', { cx: X(i), cy: Y(v), r: last ? 6 : 4, fill: last ? '#FFC93C' : '#FDFDFB', stroke: '#1E1E22', 'stroke-width': 2 }),
+      s('text', { x: X(i), y: Y(v) - 12, class: cls }, num(v, c)), s('text', { x: X(i), y: 108, class: cls }, label));
+  });
+  return g;
+}
+
+// 보내는 그림(1080×1350). 화면 카드와 같은 글을 캔버스에 다시 그린다.
+async function picture(c) {
+  const F = w => px => `${w} ${px}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
+  const reg = F(500), bold = F(800);
+  const all = [c.title, c.verdict, c.why, c.newsNumber, c.newsLabel, c.officialNumber, c.officialLabel, c.seriesLabel, '오늘의 이슈·숫자 monglebee.com/issue'].join(' ');
+  await Promise.all([reg(32), bold(64)].map(f => document.fonts.load(f, all))).catch(() => {});
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const x = cv.getContext('2d');
+  const write = (text, left, y, font, color = '#1E1E22') => { x.font = font; x.fillStyle = color; x.fillText(text, left, y); };
+  const wrap = (text, y, font, lh, color) => {
+    x.font = font; let line = '';
+    for (const word of text.split(' ')) {
+      const next = line ? line + ' ' + word : word;
+      if (line && x.measureText(next).width > 904) { write(line, 88, y, font, color); y += lh; line = word; } else line = next;
+    }
+    write(line, 88, y, font, color); return y + lh;
+  };
+  x.fillStyle = '#F6F6F3'; x.fillRect(0, 0, 1080, 1350);
+  write('오늘의 이슈·숫자', 88, 112, bold(36));
+  x.textAlign = 'right'; write(day(c.date, true), 992, 112, reg(30), '#55555D'); x.textAlign = 'left';
+  let y = 236; x.font = bold(68);
+  // 제목이 한 줄을 넘으면 쉼표에서 먼저 끊는다
+  for (const part of x.measureText(c.title).width > 904 ? c.title.split(/(?<=,) /) : [c.title]) y = wrap(part, y, bold(68), 86);
+  write(c.verdict, 88, y + 8, bold(44));
+  y = wrap(c.why, y + 72, reg(36), 52) + 72;
+  [[c.newsNumber, c.newsLabel], [c.officialNumber, c.officialLabel]].forEach(([v, label], i) => {
+    const left = 88 + i * 464;
+    x.font = bold(60);
+    if (i) { x.fillStyle = '#FFC93C'; x.fillRect(left, y - 14, x.measureText(v).width, 22); }
+    write(v, left, y, bold(60));
+    write(label, left, y + 48, reg(28), '#55555D');
+  });
+  // 흐름 선 그림: 남는 높이에 그린다
+  const top = y + 136;
+  write(c.seriesLabel, 88, top, reg(28), '#55555D');
+  const vs = c.series.map(q => q[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+  const X = i => 140 + i * (800 / (vs.length - 1 || 1)), Y = v => 1120 - (v - lo) / ((hi - lo) || 1) * (1120 - top - 100);
+  x.strokeStyle = '#1E1E22'; x.lineWidth = 5; x.beginPath(); vs.forEach((v, i) => x.lineTo(X(i), Y(v))); x.stroke();
+  x.textAlign = 'center';
+  c.series.forEach(([label, v], i) => {
+    const last = i === vs.length - 1;
+    x.fillStyle = last ? '#FFC93C' : '#F6F6F3'; x.beginPath(); x.arc(X(i), Y(v), last ? 16 : 11, 0, 7); x.fill(); x.stroke();
+    // 다음 값으로 크게 올라가는 점은 선이 글자를 스치므로 글자를 점의 왼쪽 위에 둔다
+    if (!last && Y(v) - Y(vs[i + 1]) > 110) {
+      x.font = reg(28); x.textAlign = 'right';
+      write(num(v, c), Math.max(X(i) - 12, 40 + x.measureText(num(v, c)).width), Y(v) - 14, reg(28));
+      x.textAlign = 'center';
+    } else write(num(v, c), X(i), Y(v) - 30, last ? bold(30) : reg(28));
+    write(label, X(i), 1174, last ? bold(28) : reg(28), last ? '#1E1E22' : '#55555D');
+  });
+  x.textAlign = 'left';
+  x.fillStyle = '#DCDBD5'; x.fillRect(88, 1212, 904, 2);
+  write('monglebee.com/issue', 88, 1278, bold(30));
+  const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+  if (!blob) throw new Error('그림 만들기 실패');
+  return new File([blob], `monglebee-${c.id}.png`, { type: 'image/png' });
+}
+function save(file) {
+  const a = link('', URL.createObjectURL(file)); a.download = file.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function send(ready, button, msg) {
+  button.disabled = true; msg.textContent = '';
+  try {
+    const file = await ready();
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }  // 손님이 창을 닫은 것
+    }
+    save(file); msg.textContent = '그림을 내려받았어요.';
+  } catch (e) { msg.textContent = '그림을 만들지 못했어요. 다시 눌러 주세요.'; }
+  finally { button.disabled = false; }
+}
+
+function showCards(list) {
+  const cards = [...list].sort((a, b) => b.date.localeCompare(a.date));
+  const [top, ...rest] = cards, box = $('card');
+  if (!top) { box.replaceChildren(el('p', '오늘 카드는 아직 준비 중이에요.', 's')); return; }
+  $('date').textContent = day(top.date, true);
+  const button = el('button', '이 카드 보내기'), msg = el('p', '', 's'); button.type = 'button'; msg.setAttribute('role', 'status'); msg.id = 'msg';
+  let file; const ready = () => (file ||= picture(top).catch(e => { file = null; throw e; }));
+  button.onclick = () => send(ready, button, msg);
+  box.replaceChildren(el('h2', top.title), ...body(top), el('p', top.seriesLabel, 's'), chart(top), el('hr'), button, msg);
+  // 누르자마자 보내기 창이 열리도록 그림을 미리 만들어 둔다(아이폰은 늦게 부르면 창을 막는다)
+  const warm = () => ready().catch(() => {});
+  document.readyState === 'complete' ? warm() : addEventListener('load', warm);
+  $('past').hidden = !rest.length;
+  $('pastList').replaceChildren(...rest.map(c => {
+    const d = el('details'), sum = el('summary'), inner = el('div');
+    sum.append(el('strong', c.title), el('span', day(c.date) + ' · ' + (c.short || c.verdict), 's'));
+    inner.append(...body(c)); d.append(sum, inner); return d;
+  }));
+}
+const get = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+get(CARDS).then(d => showCards(d.cards)).catch(() => $('card').replaceChildren(el('p', '카드를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.', 's')));
+</script>
+</body>
+</html>
