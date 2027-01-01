@@ -48,15 +48,15 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .skip-box:focus{left:0;top:-50px;z-index:7;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:var(--night-2);border:2px solid var(--honey);color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 /* 깊이 표시줄: 폰에서는 스크롤 창 위에 붙어 따라온다 */
 .window{position:relative}
-.depthbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;padding:8px 12px 12px;border:2px solid var(--sky);border-bottom:0;background:var(--night-2);color:var(--paper)}
+.depthbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;padding:8px 12px 12px;border:2px solid var(--sky);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;background:var(--night-2);color:var(--paper)}
 .d-now{margin:0;display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--tin)}
 .d-now b{font:700 26px/1 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
 .d-now i{font:700 17px var(--font-display);font-style:normal;color:var(--paper)}
 .d-layer{margin:0;font:14px var(--font-pixel);color:var(--ink);text-align:right}
-.meter{grid-column:1/-1;height:12px;border:2px solid var(--night-3);background:var(--night)}
+.meter{grid-column:1/-1;height:12px;overflow:hidden;border-radius:var(--radius-pill);corner-shape:round;border:2px solid var(--night-3);background:var(--night)}
 .meter span{display:block;height:100%;width:0;background:var(--mint);background-image:repeating-linear-gradient(90deg,transparent 0 6px,var(--night-2) 6px 8px)}
 /* 스크롤 창(안쪽 스크롤 상자) */
-.scrollbox{height:var(--box-h);overflow-y:auto;overflow-x:hidden;position:relative;border:2px solid var(--sky);background:var(--night-2);box-shadow:5px 5px 0 var(--mint);scrollbar-color:var(--honey) var(--night-3);overscroll-behavior:auto}
+.scrollbox{height:var(--box-h);overflow-y:auto;overflow-x:hidden;position:relative;border:2px solid var(--sky);background:var(--night-2);box-shadow:5px 5px 0 var(--mint);scrollbar-color:var(--honey) var(--night-3);overscroll-behavior:auto;border-radius:0 0 var(--radius) var(--radius)}
 .scrollbox:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .strata{position:relative}
 .layer{position:relative;height:var(--layer-h);background:var(--bg);color:var(--fg);border-top:3px solid var(--night-2);background-image:var(--pat);background-size:var(--pat-s,16px 16px)}
@@ -108,7 +108,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .dex li.seen{background:var(--night-3);color:var(--paper)}
 .dex li.seen .art{filter:none}
 .cardwrap{margin:20px 0 0;text-align:center}
-.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border:1px solid var(--hair);background:var(--bg)}
+.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border:1px solid var(--hair);background:var(--bg);border-radius:8px;corner-shape:round}
 .cardwrap figcaption{margin-top:12px;font-size:14px;color:var(--tin)}
 .tiny{margin-top:20px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}

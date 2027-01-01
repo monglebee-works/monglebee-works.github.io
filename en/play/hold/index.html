@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 .title{font-family:Georgia,serif;font-size:clamp(29px,8vw,42px);line-height:1.2;margin:9px 0 14px}
 .intro{font-size:15px;line-height:1.7;color:var(--muted);margin:0 auto 22px;max-width:34ch}
 /* 초시계: 화면의 .panel 과 공유 카드(stopwatch)가 같은 모양 — 하늘색 몸통, 꿀색 윗단추 둘, 어두운 액정에 꿀색 숫자와 60칸 눈금 */
-body.toy-page .panel{position:relative;background:var(--night-2);border:10px solid var(--sky);border-radius:0;padding:22px 16px 18px;box-shadow:6px 6px 0 var(--night-3);margin:22px 0 12px}
+body.toy-page .panel{position:relative;background:var(--night-2);border:10px solid var(--sky);border-radius:var(--radius);padding:22px 16px 18px;box-shadow:6px 6px 0 var(--night-3);margin:22px 0 12px}
 .panel:before,.panel:after{content:"";position:absolute;top:-24px;width:56px;height:14px;background:var(--honey);border:2px solid var(--night-2)}
 .panel:before{left:34px}.panel:after{right:34px}
 .panel-kicker{margin:0 0 8px;color:var(--pink);font-size:15px}
