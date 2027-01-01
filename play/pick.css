@@ -13,7 +13,8 @@
 .pick .ask { margin: 0 0 var(--s4); font-size: var(--text-lg); color: var(--ink-soft); }
 
 /* 단추 */
-.pick main :is(.do, .line, .round, .top button) { font: 700 var(--text-md)/1.3 var(--font-head); color: var(--ink); background: var(--surface-2); border: 1px solid var(--hair); border-radius: var(--radius); min-height: 56px; padding: var(--s2) var(--s4); cursor: pointer; touch-action: manipulation; }
+.pick main :is(.do, .line, .round, .top button) { font: 700 var(--text-md)/1.3 var(--font-head); color: var(--ink); background: var(--surface-2); border: 1px solid var(--hair); border-radius:var(--radius-pill);corner-shape:round; min-height: 56px; padding: var(--s2) var(--s4); cursor: pointer; touch-action: manipulation; }
+.pick main .top button { border-radius: 8px; corner-shape: round; }  /* 사다리의 말과 칸: 놀이판이라 그대로 */
 .pick main button.do { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: var(--text-lg); width: 100%; min-height: 64px; }
 .pick main :is(.do, .line, .round):active { transform: translateY(2px); }
 .pick main :is(button, input, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -31,7 +32,7 @@
 .pick .boxes input::placeholder { color: var(--ink-soft); opacity: 1; }
 .pick .way { position: relative; display: block; }
 .pick .way input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.pick .way span { display: grid; place-items: center; min-height: 48px; padding: var(--s1) var(--s2); text-align: center; font-weight: 600; border: 1px solid var(--hair); border-radius: var(--radius); }
+.pick .way span { display: grid; place-items: center; min-height: 48px; padding: var(--s1) var(--s2); text-align: center; font-weight: 600; border: 1px solid var(--hair); border-radius:var(--radius-pill);corner-shape:round; }
 .pick .way input:checked + span { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) !important; }
 .pick .way input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .pick .col-a input { scroll-margin-block: 72px 88px; }   /* 적는 칸이 위 띠와 아래 시작 단추에 가리지 않게 */
@@ -57,7 +58,7 @@
 .pick main .top button { min-height: 56px; padding: var(--s1) 0; font-size: var(--text-sm); line-height: 1.25; word-break: break-all; color: var(--c); border: 2px solid var(--c); background: var(--surface); }
 .pick main .top button:disabled { opacity: 1; cursor: default; }
 .pick main .top button.now, .pick main .top button.hit { background: var(--c); color: var(--on-accent); }
-.pick .foot b { overflow-wrap: anywhere; display: grid; place-items: center; min-height: 48px; padding: var(--s1) 0; text-align: center; font-size: var(--text-sm); line-height: 1.25; color: var(--ink-soft); background: var(--surface-2); border: 2px solid var(--surface-2); border-radius: var(--radius); word-break: keep-all; }
+.pick .foot b { overflow-wrap: anywhere; display: grid; place-items: center; min-height: 48px; padding: var(--s1) 0; text-align: center; font-size: var(--text-sm); line-height: 1.25; color: var(--ink-soft); background: var(--surface-2); border: 2px solid var(--surface-2); border-radius: 8px; corner-shape: round; word-break: keep-all; }
 .pick .foot b.open { color: var(--ink); border-color: var(--c); background: var(--surface); }
 .pick .foot b.hit { background: var(--c); color: var(--on-accent); font-weight: 800; }
 .pick .many { grid-template-columns: repeat(calc(var(--n) + 1), minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--s1) 0; }

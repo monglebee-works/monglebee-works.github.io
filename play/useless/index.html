@@ -37,28 +37,28 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#26
 .col-a,.col-b{display:contents}
 .top{display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:12px;letter-spacing:.1em;color:var(--gold)}
-.lang{border:1px solid #536487;border-radius:999px;background:#141d38;color:var(--cream);padding:7px 12px;font-size:14px}
+.lang{border:1px solid #536487;border-radius:var(--radius-pill);corner-shape:round;background:#141d38;color:var(--cream);padding:7px 12px;font-size:14px}
 .eyebrow{margin:35px 0 9px;color:var(--pink);font-size:14px;letter-spacing:.15em;text-transform:uppercase}
 .title{font:700 clamp(28px,8vw,42px)/1.24 var(--serif);letter-spacing:-.06em;margin:0;max-width:410px}
 .intro{font-size:15px;color:var(--muted);line-height:1.7;margin:14px 0 25px}
 .button-wrap{display:grid;place-items:center;margin:0 auto 23px;width:min(68vw,260px);aspect-ratio:1}
-.useless-button{appearance:none;width:100%;height:100%;border-radius:50%;border:1px solid #fff1a4;background:radial-gradient(circle at 36% 27%,#fff1b0 0,#e6bd55 34%,#b47e31 78%,#79532c 100%);box-shadow:0 13px 0 #513a30,0 20px 40px #0008,inset 0 4px 8px #fff7;display:grid;place-items:center;color:#17172a;font:700 24px var(--serif);letter-spacing:-.05em;cursor:pointer;transition:transform .12s,box-shadow .12s;touch-action:manipulation}
+.useless-button{appearance:none;width:100%;height:100%;border-radius:50%;corner-shape:round;border:1px solid #fff1a4;background:radial-gradient(circle at 36% 27%,#fff1b0 0,#e6bd55 34%,#b47e31 78%,#79532c 100%);box-shadow:0 13px 0 #513a30,0 20px 40px #0008,inset 0 4px 8px #fff7;display:grid;place-items:center;color:#17172a;font:700 24px var(--serif);letter-spacing:-.05em;cursor:pointer;transition:transform .12s,box-shadow .12s;touch-action:manipulation}
 .useless-button:active{transform:translateY(9px) scale(.98);box-shadow:0 4px 0 #513a30,0 8px 18px #0008,inset 0 3px 7px #fff7}
-.button-face{width:78%;aspect-ratio:1;border:1px solid #8b6128;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px}
+.button-face{width:78%;aspect-ratio:1;border:1px solid #8b6128;border-radius:50%;corner-shape:round;display:grid;place-items:center;text-align:center;padding:14px}
 .countline{text-align:center;color:var(--muted);font-size:14px;margin:0 0 13px}
 .countline strong{color:var(--ink);font-size:19px}
-.response{min-height:48px;padding:12px 18px;border:1px solid #465578;background:#151d39;border-radius:16px;text-align:center;font-size:16px;line-height:1.5;color:var(--cream);margin-bottom:11px}
+.response{min-height:48px;padding:12px 18px;border:1px solid #465578;background:#151d39;border-radius:var(--radius-lg);text-align:center;font-size:16px;line-height:1.5;color:var(--cream);margin-bottom:11px}
 /* 기록 카드 = 무의미 적립 카드(스탬프 카드). 공유 카드(punchCard)와 같은 모양: 꿀색 띠 + 20칸 + 기록 문장 */
 body.toy-page .card{position:relative;overflow:hidden;background:var(--pic-paper);color:var(--ink);border:3px solid var(--honey);border-radius:0;box-shadow:5px 5px 0 var(--pink);padding:0 0 14px;text-align:center}
 .card:after{display:none}
 .card-kicker{margin:0;padding:9px 12px;background:var(--honey);color:var(--ink);font:400 15px/1.4 var(--font-pixel);letter-spacing:.02em}
 .punch{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:16px 22px 6px}
-.punch i{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink-soft);background:var(--paper-2)}
+.punch i{aspect-ratio:1;border-radius:50%;corner-shape:round;border:2px solid var(--ink-soft);background:var(--paper-2)}
 .punch i.on{background:var(--honey);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--ink)}
 .card-record{font:700 20px/1.4 var(--serif);margin:10px 18px 4px}
 .punch-note{margin:0 18px 10px;font-size:14px;color:var(--ink-soft)}
 .card-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;color:var(--ink-soft);font-size:14px;padding:0 18px}
-.share{width:100%;min-height:48px;margin-top:13px;border:0;border-radius:12px;padding:13px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:16px;cursor:pointer}
+.share{width:100%;min-height:48px;margin-top:13px;border:0;border-radius:var(--radius-pill);corner-shape:round;padding:13px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:16px;cursor:pointer}
 .share:active{transform:scale(.99)}
 .tiny{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;margin-top:auto;text-align:center;padding:18px 0 0;color:var(--tin);font-size:14px}
 .tiny a{color:#c8d2e7;text-decoration:underline;text-underline-offset:3px}

@@ -41,7 +41,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .chips-h{margin:2px 0 -2px;font-size:14px;color:var(--paper)}
 .ask{display:flex;flex-direction:column;gap:10px}
 .ask label{font-size:15px;color:var(--paper)}
-#wish{width:100%;font:16px var(--font-body);padding:13px 12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:0}
+#wish{width:100%;font:16px var(--font-body);padding:13px 12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:var(--radius)}
 #wish::placeholder{color:var(--tin);opacity:.8}
 #wish:focus{outline:3px solid var(--honey);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -54,8 +54,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 .btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
 .result{margin-top:14px}
-.tag{position:relative;background:var(--paper);color:var(--night-2);border:3px solid var(--night-2);box-shadow:6px 6px 0 var(--sky);padding:16px 16px 14px 18px;min-height:178px}
-.tag::before{content:"";position:absolute;right:14px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--night);border:3px solid var(--night-2)}
+.tag{position:relative;background:var(--paper);color:var(--night-2);border:3px solid var(--night-2);box-shadow:6px 6px 0 var(--sky);padding:16px 16px 14px 18px;min-height:178px;border-radius:8px;corner-shape:round}
+.tag::before{content:"";position:absolute;right:14px;top:14px;width:14px;height:14px;border-radius:50%;corner-shape:round;background:var(--night);border:3px solid var(--night-2)}
 .tag .brand{margin:0 34px 6px 0;font:14px var(--font-pixel);color:var(--night-3)}
 .tag .name{margin:0 0 10px;font:800 clamp(20px,5.6vw,24px)/1.35 var(--font-display);overflow-wrap:anywhere}
 .tag .exp{border-top:2px dashed var(--night-3);padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}

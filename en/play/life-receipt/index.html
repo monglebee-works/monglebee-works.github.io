@@ -43,7 +43,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
 .field{display:flex;flex-direction:column;gap:8px}
 .field label{font-size:15px;color:var(--paper)}
-#day{width:100%;font:16px/1.5 var(--font-body);padding:12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:0;resize:vertical;min-height:132px}
+#day{width:100%;font:16px/1.5 var(--font-body);padding:12px;border:2px solid var(--night-3);background:var(--night-2);color:var(--paper);border-radius:var(--radius);resize:vertical;min-height:132px}
 #day::placeholder{color:var(--tin);opacity:.8}
 #day:focus{outline:3px solid var(--honey);outline-offset:1px}
 .msg{min-height:22px;margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
@@ -59,7 +59,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .paper:focus{outline:0}
 .paper:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
 .paper:not(.empty)::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px repeat-x}
-.paper.empty{background:var(--night-2);color:var(--tin);border:2px dashed var(--night-3);filter:none;display:flex;align-items:center;justify-content:center;text-align:center;font:15px/1.6 var(--font-body);padding:20px}
+.paper.empty{background:var(--night-2);color:var(--tin);border:2px dashed var(--night-3);filter:none;display:flex;align-items:center;justify-content:center;text-align:center;font:15px/1.6 var(--font-body);padding:20px;border-radius:var(--radius)}
 .rc-tag{display:inline-block;background:var(--honey);color:var(--ink);font:800 14px var(--font-pixel);padding:4px 8px;margin:0 0 8px}
 .rc-head{text-align:center;font:700 21px/1.3 var(--font-display);margin:0}
 .rc-sub{text-align:center;font-size:14px;line-height:1.5;color:var(--ink-soft);margin:2px 0 8px}
@@ -79,7 +79,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .paper.quick :is(.rc-lines li,.rc-sum,.rc-say,.rc-stamp,.rc-note){animation-delay:calc(var(--i,0)*.1s)}
 @keyframes rc-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rc-lines li,.rc-sum,.rc-say,.rc-stamp,.rc-note{animation:none!important}}
-.hankan{margin-top:8px;border:2px solid var(--night-3);background:var(--night-2);padding:12px 16px}
+.hankan{margin-top:8px;border:2px solid var(--night-3);background:var(--night-2);padding:12px 16px;border-radius:var(--radius)}
 .hankan p{font-size:14px;line-height:1.6;color:var(--tin);margin:0}
 .tiny{margin-top:20px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}

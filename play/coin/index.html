@@ -38,20 +38,20 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#26
 .col-a,.col-b{display:contents}
 .top{display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:12px;color:var(--ink)}
-.lang{border:1px solid var(--hair);border-radius:8px;background:var(--surface);color:var(--cream);padding:8px 16px;font-size:14px}
+.lang{border:1px solid var(--hair);border-radius:var(--radius-pill);corner-shape:round;background:var(--surface);color:var(--cream);padding:8px 16px;font-size:14px}
 .eyebrow{margin:24px 0 8px;color:var(--pink);font-size:14px}
 .title{font:700 clamp(27px,7.5vw,37px)/1.18 var(--serif);letter-spacing:-.06em;margin:0}
 .intro{font-size:14px;color:var(--muted);line-height:1.55;margin:8px 0 16px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:block;min-width:0;color:var(--pink);font-size:14px}
 .field span{display:block;margin:0 0 8px}
-.field input{width:100%;height:48px;border:1px solid var(--hair);border-radius:8px;background:var(--surface);color:var(--cream);padding:0 16px;font:500 16px var(--sans);outline:none}
+.field input{width:100%;height:48px;border:1px solid var(--hair);border-radius:var(--radius);background:var(--surface);color:var(--cream);padding:0 16px;font:500 16px var(--sans);outline:none}
 .field input:focus{border-color:var(--gold)}
 .field input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .field input::placeholder{color:var(--ink-soft)}
 .coin-stage{height:166px;display:grid;place-items:center;perspective:800px;margin:8px 0 8px}
 /* 동전 얼굴(굴리는 동전과 기록 카드의 동전이 같은 모양) */
-.coin,.card-disc{border-radius:50%;display:grid;place-items:center;border:4px solid #ffedaa;outline:1px solid #8b6128;outline-offset:-10px;background:radial-gradient(circle at 35% 25%,#fff1b0 0,#e6bd55 42%,#b47e31 83%,#79532c 100%);color:#18182a;text-align:center}
+.coin,.card-disc{border-radius:50%;corner-shape:round;display:grid;place-items:center;border:4px solid #ffedaa;outline:1px solid #8b6128;outline-offset:-10px;background:radial-gradient(circle at 35% 25%,#fff1b0 0,#e6bd55 42%,#b47e31 83%,#79532c 100%);color:#18182a;text-align:center}
 .coin{width:128px;height:128px;position:relative;filter:drop-shadow(0 9px 7px #0007)}
 .coin.back{background:radial-gradient(circle at 35% 25%,#ffe9a1 0,#d9a24a 48%,#9a682e 100%)}
 .coin-content,.disc-content{font:800 22px var(--serif);overflow-wrap:anywhere;max-width:88%;line-height:1.1}
@@ -59,14 +59,14 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#26
 .coin-content small,.disc-content small{display:block;font:700 14px var(--sans);margin-top:4px}
 .coin.flipping{animation:coin-toss 1.2s cubic-bezier(.17,.67,.22,1.04)}
 @keyframes coin-toss{0%{transform:translateY(0) rotateY(0) scaleX(1)}18%{transform:translateY(-35px) rotateY(540deg) scaleX(.45)}50%{transform:translateY(0) rotateY(1440deg) scaleX(.08)}82%{transform:translateY(-17px) rotateY(2160deg) scaleX(.55)}100%{transform:translateY(0) rotateY(2520deg) scaleX(1)}}
-.toss{border:0;border-radius:8px;width:100%;min-height:48px;padding:16px;background:var(--gold);color:#1a1d31;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #79532c;touch-action:manipulation}
+.toss{border:0;border-radius:var(--radius-pill);corner-shape:round;width:100%;min-height:48px;padding:16px;background:var(--gold);color:#1a1d31;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #79532c;touch-action:manipulation}
 .toss:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #79532c}
 .toss:disabled{opacity:.65;cursor:wait;box-shadow:none}
 .result{text-align:center;min-height:56px;padding:8px 0;color:var(--muted);font-size:14px;line-height:1.5}
 .result strong{color:var(--ink);font-size:18px;display:block;margin-bottom:8px;overflow-wrap:anywhere}
 .nudge{color:var(--pink)}
 /* 기록 카드 = 기념 주화 카드: 가운데 동전, 아래에 앞·뒤 선택(이긴 쪽만 꿀색). 공유 카드(coinCard)와 같은 모양 */
-body.toy-page .card{position:relative;overflow:hidden;border:0;border-radius:16px;padding:24px 16px 16px;background:var(--surface-2);text-align:center;box-shadow:5px 5px 0 var(--honey)}
+body.toy-page .card{position:relative;overflow:hidden;border:0;border-radius:var(--radius);padding:24px 16px 16px;background:var(--surface-2);text-align:center;box-shadow:5px 5px 0 var(--honey)}
 .card-kicker{color:var(--pink);font-size:14px;margin:0 0 8px}
 .card-disc{display:none}
 .disc-content{font-size:20px}
@@ -77,7 +77,7 @@ body.toy-page .card{position:relative;overflow:hidden;border:0;border-radius:16p
 .card-pair span.win{background:var(--honey);color:var(--ink);font-weight:700}
 .card-pair span.win small{color:var(--ink)}
 .card-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;color:var(--tin);font-size:14px}
-.share{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:8px;padding:16px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:16px;cursor:pointer}
+.share{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:var(--radius-pill);corner-shape:round;padding:16px;background:var(--gold);color:#1a1d31;font-weight:700;font-size:16px;cursor:pointer}
 .share:disabled{opacity:.5;cursor:default}
 .tiny{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24px;margin-top:auto;text-align:center;padding:16px 0 0;color:var(--tin);font-size:14px}
 .tiny a{color:#c8d2e7;text-decoration:underline;text-underline-offset:3px}

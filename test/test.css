@@ -64,7 +64,9 @@
 .test-page .resultpage .resultpic { display: block; width: 100%; height: auto; border: 2px solid var(--night-3); box-shadow: 4px 4px 0 var(--honey); margin: 16px 0; }
 .test-page .more { margin: 0 0 16px; padding-left: 24px; font-size: 16px; line-height: 1.7; color: var(--paper); }
 .test-page .as-link { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 16px; margin-bottom: 32px; }
-.test-page :is(.btn-main, .btn-share, .btn-sub, .bub, .greetbox, .pairnote, .talk, .cmp li, .sample, .cipher, .backout, .qbar, .cardprev, .resultpic) { border-radius: var(--radius); }
+.test-page :is(.btn-main, .btn-share, .btn-sub, .qbar) { border-radius: var(--radius-pill); corner-shape: round; }
+.test-page :is(.bub, .greetbox, .pairnote, .talk, .cmp li, .sample, .cipher, .backout) { border-radius: var(--radius); }
+.test-page :is(.cardprev, .resultpic) { border-radius: 8px; corner-shape: round; }  /* 저장되는 카드 그림이라 그대로 */
 .test-page .resultpage { margin-bottom: 24px; }
 @media (min-width: 1024px) { .test-page .resultpage { width: min(100%, var(--container)); } .test-page .resultpage > * { max-width: 720px; } }  /* 가운데 760 칸 대신 본문 선에 붙인 읽기 칸(6차) */
 .test-page .bub { margin: 0 0 16px; padding: 16px 16px; background: var(--night-2); border: 2px solid var(--night-3); }
