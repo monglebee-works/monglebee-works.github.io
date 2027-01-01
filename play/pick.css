@@ -109,7 +109,7 @@ html:has(> .from-cafe), body.toy-page.from-cafe { background: var(--cafe, #16161
 @media (max-width: 1023px) { body.toy-page.from-cafe main.shell { min-height: calc(100vh - 52px); min-height: calc(100lvh - 52px); margin-block: 0; } }   /* 52 = 돌아가기 줄 */
 
 @media (min-width: 1024px) {
-  .pick.toy-wide main.shell { padding: var(--s6) var(--gutter); width: min(100%, var(--container)); }
+  .pick.toy-wide main.shell { padding: var(--s6) var(--gutter); width: min(100%, var(--container)); border-radius: var(--radius-lg); }
   .pick main .title { font-size: var(--text-hero); }
   .pick main[data-step] :is(.col-a, .col-b) { display: block; }
   .pick .col-a { grid-column: 1; } .pick .col-b { grid-column: 2; width: 100%; max-width: 420px; margin-inline: auto; }
