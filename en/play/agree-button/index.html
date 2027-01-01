@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -23,6 +25,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, The “I Agree” Button You Can Never Press">
@@ -45,7 +49,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .stage{position:relative;height:150px;margin:8px 0 8px;border:2px dashed var(--tin);background:transparent;touch-action:manipulation;overflow:hidden}
 .agree{position:absolute;left:0;top:0;width:150px;height:54px;border:2px solid var(--night-2);background:var(--honey);color:var(--ink);font:800 17px var(--font-body);box-shadow:0 4px 0 var(--night-2);cursor:pointer;transition:transform .16s var(--ease);touch-action:manipulation}
 .agree.tired{background:var(--mint);animation:pant .5s infinite alternate}
-.agree:disabled{background:var(--tin);cursor:default;animation:none}
+.agree:disabled{background:var(--tin);color:var(--surface);cursor:default;animation:none}
 @keyframes pant{to{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.agree{transition:none}.agree.tired{animation:none}}
 .count{font-size:14px;color:var(--ink-soft);margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -53,7 +57,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 #stamp[hidden]{display:none}
 .rest{background:none;border:0;color:var(--ink);font:14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:12px 0 0;text-align:left}
 .paper :focus-visible{outline-color:var(--ink)}
-.result{margin-top:12px;border:2px solid var(--night-3);background:var(--night-3);padding:16px 16px;box-shadow:4px 4px 0 var(--sky)}
+.result{margin-top:12px}
+.result .card{padding:16px}
 .result[hidden]{display:none}
 .result .kick{color:var(--ink);font:14px var(--font-pixel);margin:0 0 8px}
 .result .line{font:700 clamp(21px,6vw,26px)/1.4 var(--font-display);color:var(--ink);margin:0 0 8px}
@@ -89,7 +94,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-agree-button-en.png">
 <link rel="canonical" href="https://monglebee.com/en/play/agree-button/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The “I Agree” Button You Can Never Press", "description": "An “I Agree” button that runs away while the terms beg. A free joke web toy, no install.", "url": "https://monglebee.com/en/play/agree-button/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The “I Agree” Button You Can Never Press", "description": "An “I Agree” button that runs away while the terms beg. A free joke web toy, no install.", "url": "https://monglebee.com/en/play/agree-button/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <a class="skip" href="#main">Skip to content</a>
@@ -97,37 +102,30 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/agree-button/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/agree-button/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The “I Agree” Button You Can Never Press</li></ol></div></nav>
 <main id="main" class="shell">
@@ -135,7 +133,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="eyebrow" data-ko="장난 약관 · 진짜 아님" data-en="A JOKE CONTRACT, NOT A REAL ONE">A JOKE CONTRACT, NOT A REAL ONE</p>
 <h1 class="title" data-ko="절대 못 누르는 「동의합니다」 단추" data-en="The “I Agree” Button You Can Never Press">The “I Agree” Button You Can Never Press</h1>
 <p class="intro" data-ko="동의 단추를 눌러 보세요. 쫓으면 도망가고 약관은 점점 애원해요. 몇 번 쫓다 보면 지쳐서 잡혀요." data-en="Try to press the agree button. It runs away and the terms start begging. Chase it a few times and it gets tired.">Try to press the agree button. It runs away and the terms start begging. Chase it a few times and it gets tired.</p>
-<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (an imaginary shop, “Night Stationery”)">Just a joke (an imaginary shop, “Night Stationery”)</strong><span data-ko="진짜 약관도, 진짜 동의 창도 아니에요. 누른 기록은 어디에도 저장하거나 보내지 않아요." data-en="Not a real contract or a real consent window. Nothing you press is saved or sent anywhere.">Not a real contract or a real consent window. Nothing you press is saved or sent anywhere.</span></div>
+<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (an imaginary shop, “Night Stationery”)">Just a joke (an imaginary shop, “Night Stationery”)</strong><span data-ko="진짜 약관도, 진짜 동의 창도 아니에요. 누른 기록은 저장하지 않고 몽글비로 보내지도 않아요. 카톡으로 공유할 때만 결과가 든 카드 그림이 카카오로 올라가요." data-en="Not a real contract or a real consent window. Nothing you press is saved, and it is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.">Not a real contract or a real consent window. Nothing you press is saved, and it is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.</span></div>
 <section class="paper" aria-label="약관 종이">
 <h2 data-ko="밤의 문방구 이용 약관 (장난)" data-en="Night Stationery Terms (a joke)">Night Stationery Terms (a joke)</h2>
 <ol id="terms"></ol>
@@ -144,31 +142,45 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <div class="stamp" id="stamp" hidden data-ko="동의함" data-en="AGREED">AGREED</div>
 <button class="rest" id="rest" type="button" data-ko="봐주기: 단추를 지금 멈추기" data-en="Be kind: stop the button now">Be kind: stop the button now</button>
 </section>
-<section class="result" id="result" hidden aria-live="polite"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p>
+<section class="result" id="result" hidden aria-live="polite"><div class="card"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="note" id="note"></p></div>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 하기" data-en="Again">Again</button><button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button></div></section>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">Monglebee Works Playground · </span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a> · <a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
-        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <p>An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>Apps</h2>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/press/" hreflang="ko">Press releases (Korean)</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
         <ul>
           <li><a href="/en/apps/">All apps</a></li>
-          <li><a href="/en/diskone/">DiskOne</a></li>
           <li><a href="/en/hankan/">Hankan</a></li>
-          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
-          <li><a href="/en/day-planner/">Day on One Page</a></li>
-          <li><a href="/en/spacethief/">Space Thief</a></li>
-          <li><a href="/en/malangbee/">Malangbee</a></li>
-          <li><a href="/en/sticker-maker/">Sticker Maker</a></li>
-          <li><a href="/en/commuterecap/">Commute Recap</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
         </ul>
       </div>
       <div>
@@ -179,32 +191,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/en/hankan/support.html">Hankan Support</a></li>
           <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
         </ul>
-        <h2 class="foot-sub">Policies</h2>
+      </div>
+      <div>
+        <h2>Policies</h2>
         <ul>
           <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
           <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
           <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Monglebee</h2>
-        <ul>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/story/">Story</a></li>
-          <li><a href="/en/friends/">Crew</a></li>
-          <li><a href="/en/brand/">Brand book</a></li>
-          <li><a href="/en/notice/">News</a></li>
-          <li><a href="/en/shop/">Shop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
-          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -214,11 +211,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="Monglebee Works Tistory"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
-    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
     
   </div>
 </footer>
@@ -251,7 +250,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     }
   };
   const T = COPY[lang];
-  let tries = 0, limit = 0, done = false, pos = { x: 0, y: 0 }, lastHit = 0;
+  let tries = 0, limit = 0, done = false, pos = { x: 0, y: 0 }, lastHit = 0, fled = false;
   const caught = () => tries >= limit, bw = () => btn.offsetWidth, bh = () => btn.offsetHeight;
   const dateText = () => new Intl.DateTimeFormat(T.loc, T.date).format(new Date());
 
@@ -289,17 +288,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   // 손가락·마우스: 단추 위(와 둘레 16px)를 누르면 도망, 마우스는 가까이 가기만 해도 도망. 잡힌 뒤에는 그냥 눌린다.
   stage.addEventListener('pointerdown', e => {
-    if (done || caught()) return;
+    fled = false; if (done || caught()) return;
     const r = btn.getBoundingClientRect(), m = 16;
     if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return;
-    e.preventDefault(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top);
+    e.preventDefault(); const s = stage.getBoundingClientRect(); fled = true; attempt(e.clientX - s.left, e.clientY - s.top);
   });
   stage.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || done || caught() || Date.now() - lastHit < 350) return;
     const r = btn.getBoundingClientRect();
     if (Math.hypot(e.clientX - (r.left + r.right) / 2, e.clientY - (r.top + r.bottom) / 2) < 75) { lastHit = Date.now(); const s = stage.getBoundingClientRect(); attempt(e.clientX - s.left, e.clientY - s.top); }
   });
-  btn.addEventListener('click', e => { if (e.detail && !caught()) return; attempt(); });   // 키보드(Enter·Space)는 detail 0 이라 여기서 센다
+  btn.addEventListener('click', e => { if (e.detail && (fled || !caught())) return; attempt(); });   // fled 는 pointerdown 에서 이미 셌고, 키보드(detail 0)는 여기서 센다
   $('#rest').addEventListener('click', () => { limit = tries; update(); btn.focus(); });
   $('#again').addEventListener('click', () => { reset(); btn.focus(); });
   addEventListener('resize', () => { if (pos.x > stage.clientWidth - bw() || pos.y > stage.clientHeight - bh()) center(); });
@@ -314,19 +313,14 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
   // 기록 카드 안쪽: 약관 종이 한 장 + 「동의함」 도장이 종이 아래 가장자리에 걸친다. 글은 화면과 같은 값(o)을 쓴다.
   function termsPaper(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, w = R - X, h = bottom - top;
-    c.fillStyle = col('mint'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('night-3'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper-2'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.textAlign = 'center'; c.fillStyle = col('ink'); c.font = body(42); c.fillText(o.kicker, 540, top + 82);
-    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, 540, top + 138);
-    c.fillStyle = col('tin'); c.fillRect(X + 40, top + 166, w - 80, 4);
-    c.fillStyle = col('ink'); const room = h - 330, [s, l] = fit(c, o.value, disp, 84, 48, w - 100, 0, room);
-    const vh = Math.round(s * 1.25); l.forEach((t, i) => c.fillText(t, 540, top + 200 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
-    c.save(); c.translate(R - 150, bottom - 66); c.rotate(-0.21); c.font = disp(64);
-    const sw = c.measureText(o.stamp).width + 56;
-    c.fillStyle = col('paper-2'); c.fillRect(-sw / 2, -56, sw, 112); c.strokeStyle = col('pink'); c.lineWidth = 8; c.strokeRect(-sw / 2, -56, sw, 112);
-    c.fillStyle = col('night-2'); c.fillText(o.stamp, 0, 22); c.restore();
+    const { R, top, bottom, col, box, mid, disp, body } = g;
+    box(); c.textAlign = 'center'; c.fillStyle = col('ink'); c.font = body(44); c.fillText(o.kicker, 540, top + 92);
+    c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, 540, top + 152);
+    c.fillStyle = col('hair'); c.fillRect(120, top + 186, 840, 4);
+    c.fillStyle = col('ink'); mid(o.value, 124, 56, 820, top + 366, 330);
+    c.save(); c.translate(R - 180, bottom - 88); c.rotate(-0.14); c.font = disp(68);
+    const sw = c.measureText(o.stamp).width + 64;
+    c.fillStyle = col('accent'); c.fillRect(-sw / 2, -60, sw, 120); c.fillStyle = col('ink'); c.fillText(o.stamp, 0, 25); c.restore();
   }
   function drawCard() {
     return mgCard.draw(canvas, { en, title: T.title, kicker: T.ckick, value: T.line(tries), sub: T.csub, stamp: T.agreed, inner: termsPaper, url: 'monglebee.com/en/play', date: dateText() });

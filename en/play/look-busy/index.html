@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -23,6 +25,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, The Look-Busy Screen">
@@ -54,7 +58,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .result .quip{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--paper);min-height:23px}
 .result .note{white-space:pre-line;margin:0;font-size:14px;line-height:1.55;color:var(--tin)}
 .result .saved{margin-top:8px;min-height:21px}
-.cardprev{display:block;width:100%;height:auto;margin-top:12px;border:2px solid var(--night-3);background:var(--night-2);box-shadow:4px 4px 0 var(--honey)}
+.cardprev{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--hair);background:var(--bg)}
 .btn-share{width:100%;margin-top:12px;border:0;background:var(--honey);color:var(--ink);font-family:var(--font-body);font-weight:800;font-size:16px;min-height:48px;padding:12px 12px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 var(--night-2)}
 .btn-share:disabled{cursor:default;background:var(--night-2);color:var(--tin);border:2px solid var(--night-3);box-shadow:none}
 .dex{margin-top:20px}
@@ -78,11 +82,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .busy-bar{display:flex;align-items:stretch;gap:12px;width:min(100%,1100px);margin:0 auto}
 .joke{flex:none;align-self:flex-start;background:var(--honey);color:var(--ink);font:700 20px/1 var(--font-display);padding:12px 16px;border:3px solid var(--paper);transform:rotate(-3deg);box-shadow:3px 3px 0 var(--pink)}
 .busy-name{flex:1;min-width:0}
-.busy-name h2{margin:0;font:700 clamp(20px,4.6vw,32px)/1.25 var(--font-display);color:var(--ink)}
-.busy-name p{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--paper)}
+.busy-name>*{width:fit-content;background:var(--ink)}
+.busy-name h2{margin:0;font:700 clamp(20px,4.6vw,32px)/1.25 var(--font-display);color:var(--pic-paper)}
+.busy-name p{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--pic-paper)}
 .stop{flex:none;align-self:flex-start;min-width:96px;min-height:48px;padding:12px 16px;border:2px solid var(--tin);background:var(--night-2);color:var(--paper);font:800 16px var(--font-body);cursor:pointer}
 .stop:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
-.sheetw{flex:1;min-height:0;width:min(100%,1100px);margin:0 auto;overflow:hidden;border:3px solid var(--tin);box-shadow:6px 6px 0 var(--honey);background:var(--surface)}
+.sheetw{flex:1;min-height:0;width:min(100%,1100px);margin:0 auto;overflow:auto;border:3px solid var(--tin);box-shadow:6px 6px 0 var(--honey);background:var(--surface)}
 .sheet{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;color:var(--ink);font-size:clamp(18px,3.4vw,30px);font-variant-numeric:tabular-nums}
 .sheet th{background:var(--sky);color:var(--ink);text-align:left;font:800 clamp(16px,2.8vw,24px) var(--font-body);padding:8px 12px;border-bottom:3px solid var(--night-3)}
 .sheet th:nth-child(n+2),.sheet td:nth-child(n+2){text-align:right}
@@ -90,6 +95,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .sheet td:first-child{font-weight:400}
 .sheet tbody tr:nth-child(even){background:var(--paper-2)}
 .busy-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;width:min(100%,1100px);margin:0 auto;font-size:16px;line-height:1.4;color:var(--paper);background:var(--night-2);padding:8px 8px}
+@media(max-height:480px){.busy{gap:8px}.busy .sheet,.busy .sheet th{font-size:16px}.busy .sheet :is(th,td){padding:0 12px}}
 @media(prefers-reduced-motion:reduce){.joke{transform:none}}
 @media(min-width:1024px){
 .shell{width:min(100%,1040px)}
@@ -127,7 +133,7 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-look-busy-en.png">
 <link rel="canonical" href="https://monglebee.com/en/play/look-busy/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The Look-Busy Screen", "description": "One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.", "url": "https://monglebee.com/en/play/look-busy/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The Look-Busy Screen", "description": "One button fills your screen with a ledger so you look busy at work. The time adds up as “looked busy today”. A joke.", "url": "https://monglebee.com/en/play/look-busy/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <a class="skip" href="#main">Skip to content</a>
@@ -135,37 +141,30 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
   <div class="container">
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/look-busy/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/look-busy/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The Look-Busy Screen</li></ol></div></nav>
 <main id="main" class="shell">
@@ -175,14 +174,14 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 <p class="eyebrow" data-ko="장부 화면 · 장난 도구" data-en="LEDGER SCREEN · A JOKE">LEDGER SCREEN · A JOKE</p>
 <h1 class="title" data-ko="회사에서 바쁜 척 화면" data-en="The Look-Busy Screen">The Look-Busy Screen</h1>
 <p class="intro" data-ko="단추 하나로 화면이 문방구 장부 표로 가득 차고 숫자가 바쁘게 바뀌어요. 켜 둔 시간은 「오늘 바쁜 척」으로 쌓여요." data-en="One button fills the screen with a stationery-shop ledger whose numbers keep busily changing. The time you leave it on adds up as “looked busy today”.">One button fills the screen with a stationery-shop ledger whose numbers keep busily changing. The time you leave it on adds up as “looked busy today”.</p>
-<div class="fun"><strong data-ko="농담이에요 (가상의 가게 「밤의 문방구」)" data-en="A joke (a made-up shop, “Night Stationery”)">A joke (a made-up shop, “Night Stationery”)</strong><span data-ko="진짜 업무 화면이나 메신저가 아니라 장부 그림이에요. 들키지 않는다는 보장은 없어요. 켠 시간은 이 기기 안에서만 세고 어디로도 보내지 않아요." data-en="It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and never sent anywhere.">It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and never sent anywhere.</span></div>
+<div class="fun"><strong data-ko="농담이에요 (가상의 가게 「밤의 문방구」)" data-en="A joke (a made-up shop, “Night Stationery”)">A joke (a made-up shop, “Night Stationery”)</strong><span data-ko="진짜 업무 화면이나 메신저가 아니라 장부 그림이에요. 들키지 않는다는 보장은 없어요. 켠 시간은 이 기기 안에서만 세고 몽글비로 보내지 않아요. 카톡으로 공유할 때만 결과가 든 카드 그림이 카카오로 올라가요." data-en="It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.">It is a drawing of a ledger, not a real work screen or messenger. No promise nobody notices. The time is counted on this device only and is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.</span></div>
 <button class="go" id="go" type="button" aria-describedby="hint"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b data-ko="바쁜 척 시작" data-en="Start looking busy">Start looking busy</b><span class="sub" data-ko="누르면 장부 화면으로 덮어요 (농담)" data-en="Covers the screen with a ledger (a joke)">Covers the screen with a ledger (a joke)</span></button>
 <p class="hint" id="hint" data-ko="끄는 법: Esc, 화면 두 번 탭, 또는 「끄기」 단추. 30분이 지나면 저절로 꺼져요." data-en="To stop: Esc, double-tap the screen, or the “Stop” button. It stops by itself after 30 minutes.">To stop: Esc, double-tap the screen, or the “Stop” button. It stops by itself after 30 minutes.</p>
 </div>
 <div class="col-b">
 <p class="sr" id="status" role="status" aria-live="polite"></p>
 <section class="result" id="result" aria-label="오늘 바쁜 척 기록"><p class="kick" id="kick"></p><p class="line" id="line"></p><p class="quip" id="quip"></p><p class="note" id="note"></p></section>
-<canvas id="cardCanvas" class="cardprev" width="1080" height="1350" role="img"></canvas>
+<canvas id="cardCanvas" class="cardprev" width="1080" height="1080" role="img"></canvas>
 <button class="btn-share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 <p class="note saved" id="saved" style="font-size:14px;color:var(--tin);margin:8px 0 0;min-height:21px"></p>
 </div>
@@ -205,21 +204,35 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
-        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <p>An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>Apps</h2>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/press/" hreflang="ko">Press releases (Korean)</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
         <ul>
           <li><a href="/en/apps/">All apps</a></li>
-          <li><a href="/en/diskone/">DiskOne</a></li>
           <li><a href="/en/hankan/">Hankan</a></li>
-          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
-          <li><a href="/en/day-planner/">Day on One Page</a></li>
-          <li><a href="/en/spacethief/">Space Thief</a></li>
-          <li><a href="/en/malangbee/">Malangbee</a></li>
-          <li><a href="/en/sticker-maker/">Sticker Maker</a></li>
-          <li><a href="/en/commuterecap/">Commute Recap</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
         </ul>
       </div>
       <div>
@@ -230,32 +243,17 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
           <li><a href="/en/hankan/support.html">Hankan Support</a></li>
           <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
         </ul>
-        <h2 class="foot-sub">Policies</h2>
+      </div>
+      <div>
+        <h2>Policies</h2>
         <ul>
           <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
           <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
           <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Monglebee</h2>
-        <ul>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/story/">Story</a></li>
-          <li><a href="/en/friends/">Crew</a></li>
-          <li><a href="/en/brand/">Brand book</a></li>
-          <li><a href="/en/notice/">News</a></li>
-          <li><a href="/en/shop/">Shop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
-          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -265,11 +263,13 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="Monglebee Works Tistory"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
-    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
     
   </div>
 </footer>
@@ -358,10 +358,15 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
     run.numTimer = setInterval(() => { run.vals = run.vals.map(v => [walk(v[0], L(li).a), walk(v[1], L(li).b)]); paintSheet(); }, STEP);
     run.clkTimer = setInterval(tickClock, 1000);
   }
+  function newDay() {   // 자정이 지나면 오늘 숫자는 0부터(장부를 꺼 둔 화면도)
+    if (dayKey() === saved.day) return;
+    saved.day = dayKey(); saved.sec = 0; if (run) run.ms = 0; else { last = null; render(); drawCard(); }
+  }
+  setInterval(newDay, 1000);
   function tickClock() {
     if (!run) return; const now = Date.now(), dt = Math.min(2500, now - run.t); run.t = now;
     if (!document.hidden) run.ms += dt;
-    if (dayKey() !== saved.day) { saved.day = dayKey(); saved.sec = 0; run.ms = 0; }   // 자정이 지나면 오늘 숫자는 0부터
+    newDay();
     if (secsRun() % 5 === 0) persist();
     paintClock();
     if (run.ms >= AUTO_MIN * 60000) close(true);
@@ -369,8 +374,8 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
   function close(auto) {
     if (!run) return; clearInterval(run.numTimer); clearInterval(run.clkTimer);
     const secs = secsRun(), li = run.li; let isNew = false;
-    if (secs >= 1) { saved.sec += secs; isNew = !saved.seen.includes(li); if (isNew) saved.seen.push(li); lastLi = li; last = { li, vals: run.vals, memo: run.memo, secs, isNew, auto: !!auto }; persist(); }
-    run = null; $('#busy').hidden = true; document.documentElement.style.overflow = '';
+    if (secs >= 1) { saved.sec += secs; isNew = !saved.seen.includes(li); if (isNew) saved.seen.push(li); lastLi = li; last = { li, vals: run.vals, memo: run.memo, secs, isNew, auto: !!auto }; }
+    run = null; persist(); $('#busy').hidden = true; document.documentElement.style.overflow = '';
     document.querySelectorAll('body > :not(#busy):not(script)').forEach(e => { e.inert = false; });
     render(); drawCard(); if (opener && opener.focus) opener.focus();
     $('#status').textContent = secs >= 1 ? T.off(todayLine()) : T.short;
@@ -404,23 +409,21 @@ body.toy-wide .shell>.cols{grid-column:1/-1}
 
   // 이 장난감만의 기록 칸: 크림색 장부 한 쪽(헤더+3줄) + 「농담」 도장 + 아래 띠에 오늘 값. 값은 화면과 같은 todayLine()·같은 숫자. 글자는 모두 39px 이상.
   function busyCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, b = o.busy, w = R - X, h = bottom - top;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, w, h); c.fillStyle = col('night-3'); c.fillRect(X, top, w, h); c.fillStyle = col('paper'); c.fillRect(X + 6, top + 6, w - 12, h - 12);
-    c.fillStyle = col('night-3'); c.fillRect(X + 6, top + 6, w - 12, 66);
-    c.textAlign = 'left'; c.fillStyle = col('paper'); c.font = body(39); c.fillText(o.kicker, X + 30, top + 53);
-    c.save(); c.font = disp(40); const jw = c.measureText(b.joke).width + 36; c.translate(R - 34 - jw / 2, top + 39); c.rotate(-0.05);
-    c.fillStyle = col('night-2'); c.fillRect(-jw / 2 - 4, -30, jw + 8, 60); c.fillStyle = col('honey'); c.fillRect(-jw / 2, -26, jw, 52); c.fillStyle = col('night-2'); c.textAlign = 'center'; c.fillText(b.joke, 0, 14); c.restore();
-    c.textAlign = 'left'; c.fillStyle = col('night-2'); const [ns, nl] = fit(c, b.name, disp, 52, 40, w - 80, 1); c.font = disp(ns); c.fillText(nl[0], X + 40, top + 128);
-    const bandH = 108, tx = X + 30, tw = w - 60, ty = top + 150, rh = Math.min(52, Math.floor((bottom - 6 - bandH - 14 - ty) / (SHOW + 1))), cw = [tw * .42, tw * .29, tw * .29];
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, b = o.busy, w = R - X;
+    box(); c.fillStyle = col('ink'); c.fillRect(X, top, w, 84);
+    c.textAlign = 'left'; c.fillStyle = col('surface'); c.font = body(40); c.fillText(o.kicker, X + 34, top + 57);
+    c.save(); c.font = disp(42); const jw = c.measureText(b.joke).width + 40; c.translate(R - 34 - jw / 2, top + 43); c.rotate(-0.05);
+    c.fillStyle = col('accent'); c.fillRect(-jw / 2, -30, jw, 60); c.fillStyle = col('ink'); c.textAlign = 'center'; c.fillText(b.joke, 0, 15); c.restore();
+    c.textAlign = 'left'; c.fillStyle = col('ink'); const [, nl] = fit(c, b.name, disp, 64, 40, w - 80, 1); c.fillText(nl[0], X + 34, top + 164);
+    const bandH = 180, tx = X + 34, tw = w - 68, ty = top + 200, rh = Math.min(72, Math.floor((bottom - bandH - 24 - ty) / (SHOW + 1))), cw = [tw * .42, tw * .29, tw * .29];
     const cell = (t, x, y, wd, right) => { c.font = body(39); let s = String(t); while (s.length > 1 && c.measureText(s).width > wd) s = s.slice(0, -2) + '…'; c.textAlign = right ? 'right' : 'left'; c.fillText(s, right ? x + wd : x, y); };
     [b.head, ...b.rows.slice(0, SHOW)].forEach((r, k) => {
-      const y = ty + k * rh; c.fillStyle = k === 0 ? col('sky') : k % 2 ? col('paper-2') : col('paper'); c.fillRect(tx, y, tw, rh);
-      c.fillStyle = col('tin'); c.fillRect(tx, y + rh - 2, tw, 2); c.fillStyle = col('night-2');
-      let x = tx; r.forEach((t, j) => { cell(t, x + 14, y + rh - 14, cw[j] - 28, j > 0); x += cw[j]; });
+      const y = ty + k * rh; if (!k) { c.fillStyle = col('surface-2'); c.fillRect(tx, y, tw, rh); }
+      c.fillStyle = col('hair'); c.fillRect(tx, y + rh - 3, tw, 3); c.fillStyle = col('ink');
+      let x = tx; r.forEach((t, j) => { cell(t, x + 14, y + rh / 2 + 13, cw[j] - 28, j > 0); x += cw[j]; });
     });
-    c.fillStyle = col('night-2'); c.fillRect(X + 6, bottom - 6 - bandH, w - 12, bandH);
-    c.fillStyle = col('honey'); c.textAlign = 'center'; const [vs, vl] = fit(c, o.value, disp, 64, 44, w - 80, 1); c.font = disp(vs); c.fillText(vl[0], 540, bottom - 6 - bandH / 2 + vs * .34);
-    c.textAlign = 'center';
+    c.fillStyle = col('ink'); c.fillRect(X, bottom - bandH, w, 6); c.fillStyle = col('accent'); c.fillRect(X + 6, bottom - bandH + 6, w - 12, bandH - 12);
+    c.fillStyle = col('ink'); c.textAlign = 'center'; g.mid(o.value, 100, 44, w - 80, bottom - bandH / 2, 150);
   }
   function drawCard() {
     const v = view(), line = todayLine(), name = nm(v.li);

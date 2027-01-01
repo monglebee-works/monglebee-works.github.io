@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an SSD enclosure should show on a Mac, and where to build it in</title>
+<meta name="description" content="Five things a Mac should show when you plug in an SSD enclosure. Over USB4 and Thunderbolt, the SSD&#x27;s health data reaches the Mac as is. Over USB, it depends on the chip and its firmware. A draft proposal from Monglebee Works that starts with the easier steps, choosing parts and updating firmware.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Monglebee Works">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What an SSD enclosure should show on a Mac, and where to build it in">
+<meta property="og:description" content="Five things a Mac should show when you plug in an SSD enclosure. Over USB4 and Thunderbolt, the SSD&#x27;s health data reaches the Mac as is. Over USB, it depends on the chip and its firmware. A draft proposal from Monglebee Works that starts with the easier steps, choosing parts and updating firmware.">
+<meta property="og:url" content="https://monglebee.com/en/tech/mac-storage/mac-ready-ssd-enclosure/">
+<meta property="og:image" content="https://monglebee.com/tech/img/mac-storage-five-things-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI Insight=/insight/, Mac Storage Notes=/en/tech/mac-storage/, What an SSD enclosure should show on a Mac, and where to build it in">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/mac-storage/mac-ready-ssd-enclosure/">
+<link rel="alternate" hreflang="en" href="https://monglebee.com/en/tech/mac-storage/mac-ready-ssd-enclosure/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/mac-storage/mac-ready-ssd-enclosure/">
+<link rel="canonical" href="https://monglebee.com/en/tech/mac-storage/mac-ready-ssd-enclosure/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+    <nav class="menu menu-desk" aria-label="Main menu"><ul>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight" aria-current="page">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/tech/mac-storage/mac-ready-ssd-enclosure/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/tech/mac-storage/mac-ready-ssd-enclosure/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">Menu</summary>
+      <nav class="menu" aria-label="Main menu (collapsed)"><ul>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight" aria-current="page">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight" aria-current="page">Insight</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/insight/">AI Insight</a></li><li><a href="/en/tech/mac-storage/">Mac Storage Notes</a></li><li aria-current="page">What an SSD enclosure should show on a Mac, and where to build it in</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">Mac Storage Notes</b><h1>What an SSD enclosure should show on a Mac, and where to build it in</h1><time datetime="2026-12-30">December 30, 2026</time></header>
+<p>If you use an SSD in an external enclosure, you probably want to know whether it&#x27;s running hot and how much life it has left. The SSD keeps both answers in its own log. With some enclosures, they never make it to your Mac&#x27;s screen.</p>
+<p>This article is for the companies that make enclosures and the chips inside them, and for Mac users choosing one. It covers what a Mac should show and where to start building that in. This is a draft standard proposed by Monglebee Works.</p>
+<figure><a href="/tech/img/mac-storage-five-things-en.png"><img src="/tech/img/mac-storage-five-things-en.png" alt="Five things a Mac should show, and three steps: enclosure, firmware, chip design"></a></figure>
+<h2>Five things a Mac should show</h2>
+<table class="tc-stack" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What to show</th><th role="columnheader" scope="col">What it tells the user</th><th role="columnheader" scope="col">Where the value comes from</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Temperature</th><td role="cell" data-h="What it tells the user"><span>Whether the SSD heats up during large copies</span></td><td role="cell" data-h="Where the value comes from"><span>The SSD&#x27;s health log</span></td></tr><tr role="row"><th role="rowheader" scope="row">Life left</th><td role="cell" data-h="What it tells the user"><span>Whether it&#x27;s getting close to time for a new SSD</span></td><td role="cell" data-h="Where the value comes from"><span>The SSD&#x27;s health log</span></td></tr><tr role="row"><th role="rowheader" scope="row">Total data written</th><td role="cell" data-h="What it tells the user"><span>How much has been written to the SSD so far</span></td><td role="cell" data-h="Where the value comes from"><span>The SSD&#x27;s health log</span></td></tr><tr role="row"><th role="rowheader" scope="row">Connection speed</th><td role="cell" data-h="What it tells the user"><span>Whether the enclosure connected at the speed it should</span></td><td role="cell" data-h="Where the value comes from"><span>The Mac&#x27;s connection details</span></td></tr><tr role="row"><th role="rowheader" scope="row">Product and chip names</th><td role="cell" data-h="What it tells the user"><span>Which product it is, and who to ask when something goes wrong</span></td><td role="cell" data-h="Where the value comes from"><span>The names the enclosure and chip report to the Mac</span></td></tr></tbody></table>
+<p>NVMe SSDs record the first three themselves. Figure 213 of the <a href="https://nvmexpress.org/wp-content/uploads/NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf" rel="noopener">NVMe Base Specification 2.4</a> has fields for temperature, percentage used and data written. Life left is 100 minus the percentage used. The values are already in the SSD, so the enclosure doesn&#x27;t have to measure them.</p>
+<p>People need the name to identify what they bought. One enclosure we test with shows up on a Mac as &quot;USB4.0 SSD,&quot; which doesn&#x27;t tell you who made it or which model it is. The manufacturer field shows the chip maker, not the enclosure maker.</p>
+<h2>Where you start depends on the connection</h2>
+<p>Over USB4 and Thunderbolt, the SSD&#x27;s health data reaches the Mac as is, because the drive connects over PCIe, the link NVMe SSDs already use. In November 2026 we connected three external SSDs to a MacBook Pro with M3 Max, one over USB4 and two over Thunderbolt 3. DiskOne, then in development, read life and temperature from all three.</p>
+<p>USB4 parts still need a check. Page 11 of the USB-IF&#x27;s <a href="https://www.usb.org/sites/default/files/D1T1-3%20-%20USB4%20System%20Overview.pdf" rel="noopener">USB4 overview</a> lists PCIe as optional for peripherals, so confirm that the USB4 part you choose has it.</p>
+<p>Over USB, a chip in the enclosure translates what the SSD says into the language of USB storage. What reaches the Mac depends on that chip and its firmware. In NVM Express&#x27;s <a href="https://nvmexpress.org/wp-content/uploads/NVM_Express_-_SCSI_Translation_Reference-1_5_20150624_Gold.pdf" rel="noopener">SCSI Translation Reference 1.5</a>, passing along the percentage used is optional. When the chip does pass a value along, macOS and the app still have to receive it before you see it on screen.</p>
+<p>We&#x27;re continuing our tests over USB, and we&#x27;re inviting enclosure and chip makers to a technical partnership.</p>
+<h2>Start with the easier steps</h2>
+<h3>Enclosure: when you&#x27;re choosing parts</h3>
+<p>For a new enclosure, choose Thunderbolt parts, or USB4 parts that support PCIe. Put an NVMe SSD in it, connect it over Thunderbolt or USB4, and the SSD&#x27;s health data reaches the Mac as is. If the enclosure is already on sale, plug it into a Mac and see which of the five show up.</p>
+<h3>Firmware: when the chip is already chosen</h3>
+<p>Check that the product name appears correctly and that the SSD&#x27;s health log reaches the Mac. Start with whatever a firmware update can fix.</p>
+<h3>Chip design: when you&#x27;re planning the next chip</h3>
+<p>Design in a path that carries the SSD&#x27;s health data to the Mac. A feature built into one chip can carry over to the enclosures that use it.</p>
+<p>Details on what to build in at each step, and how to test it, are available to partner companies.</p>
+<h2>If you&#x27;re choosing an enclosure for your Mac</h2>
+<p>Ask the seller these questions before you buy:</p>
+<ol><li>Do the SSD&#x27;s temperature and life left show up on a Mac?</li><li>Was that checked over USB, USB4 or Thunderbolt?</li><li>Which Mac and which version of macOS was it checked on?</li></ol>
+<p>Then make sure your Mac has a port to match. Our <a href="https://monglebee.com/en/tech/mac-storage/mac-port-speed/" rel="noopener">guide to Mac port speeds</a> lists them by model.</p>
+<p>If you already own the enclosure, you can find its connection speed and name in System Information on your Mac. Look for it under &quot;Thunderbolt/USB4&quot; or &quot;USB.&quot; Temperature, life left and total data written show up in an app that reads the SSD&#x27;s health log, as long as the enclosure passes them to the Mac.</p>
+<h2>Checking with DiskOne</h2>
+<p>DiskOne is a Mac app we make at Monglebee Works. When an external SSD is connected over Thunderbolt or USB4 and macOS provides its health data, DiskOne shows the temperature, life left, data written, connection speed and the SSD&#x27;s product name in one app. The chip name appears when it&#x27;s a chip DiskOne can identify. For drives connected over USB, you can see the connection speed. The <a href="https://monglebee.com/en/diskone/" rel="noopener">DiskOne page</a> has the download and the terms for each feature.</p>
+<h2>A technical partnership</h2>
+<p>While building DiskOne, we tested storage on a Mac over USB4, Thunderbolt and USB. If your company makes enclosures or chips, we can start together by checking which of the five things show up on a product you already sell. Reach us at hello@monglebee.com.</p>
+</article>
+<nav class="tc-nav"><a href="/en/tech/mac-storage/mac-port-speed/">Previous note: Plug your SSD into the back of the Mac mini: the front ports stop at 10Gb/s</a> · <a href="/en/tech/mac-storage/">All Mac Storage Notes</a> · <a href="/en/insight/">AI Insight</a></nav>
+<aside class="kaei-band" aria-label="About the Korea AI Education Institute">
+  <div class="container">
+    <p class="kaei-title">Korea AI Education Institute (KAEI) certification</p>
+    <a class="btn" href="https://aiconeq.co.kr/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
+        <p>An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/press/" hreflang="ko">Press releases (Korean)</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/en/apps/">All apps</a></li>
+          <li><a href="/en/hankan/">Hankan</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/en/diskone/help/">DiskOne Help</a></li>
+          <li><a href="/en/diskone/support.html">DiskOne Support</a></li>
+          <li><a href="/en/hankan/support.html">Hankan Support</a></li>
+          <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
+          <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
+          <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
+          <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
+          <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="Social channels">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="Monglebee Works Instagram"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Threads"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="Monglebee Works Tistory"><img src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
+    
+  </div>
+</footer>
+</body>
+</html>

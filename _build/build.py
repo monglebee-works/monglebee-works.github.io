@@ -19,9 +19,34 @@ from siteurl import HOST, SITE, put  # noqa: E402
 import apps as appdata  # noqa: E402
 import playground  # noqa: E402
 import briefing  # noqa: E402
+import tech  # noqa: E402
 import lab  # noqa: E402
+import press  # noqa: E402
 import friend_banner  # noqa: E402
 import shop as shopdata  # noqa: E402
+import partners  # noqa: E402
+
+# 이일 팀장 광고(한국어판만). 석 달 뒤 뺄 때: FRIEND_ON 을 False 로 바꾸고 빌드하면 첫 화면 띠·바닥글 한 줄·아래 자리가 한 번에 빠진다.
+FRIEND_ON = True
+FRIEND_FOOT = '<footer class="site-foot">'   # 띠는 본문이 끝나고 바닥글이 시작되기 바로 앞(결과·공유 단추를 밀지 않는 자리)
+FRIEND_SPOTS = [   # (쪽, 꼴: banner 띠 / line 한 줄, 이 글자 바로 앞에 끼움). 한 쪽에 하나, 위에서부터 먼저 맞는 줄을 쓴다
+    ("play/index.html", "banner", FRIEND_FOOT),            # 놀이터 목록
+    ("play/*/index.html", "banner", FRIEND_FOOT),          # 놀이터 장난감
+    ("play/*/r/*/index.html", "banner", FRIEND_FOOT),      # 놀이터 결과 쪽
+    ("test/index.html", "banner", FRIEND_FOOT),            # 테스트 목록
+    ("test/*/index.html", "banner", FRIEND_FOOT),          # 테스트
+    ("test/*/r/*/index.html", "banner", FRIEND_FOOT),      # 테스트 결과 쪽
+    ("tech/index.html", "line", '<aside class="kaei-band"'),   # 기술 동향 목록 끝(인증원 띠와 붙지 않게 그 앞)
+    ("tech/*/index.html", "line", '<nav class="tc-nav"'),  # 기술 동향 글 끝
+    ("tech/mac-storage/*/index.html", "line", '<nav class="tc-nav"'),   # 맥 저장장치 노트 글 끝
+    ("briefing/index.html", "line", "</main>"),            # 몽글브리핑 목록 끝
+    ("briefing/*/index.html", "line", '<nav class="brf-nav"'),   # 몽글브리핑 글 끝
+]
+FRIEND_SKIP = {"test/couple-trip/index.html",   # 결과 옆에 띠가 이미 있다(adBox)
+               "play/handwriting-contest/index.html", "play/pen-contest/index.html",   # 사진을 받는 글씨자랑(개인정보 방침이 딸린 쪽)
+               "play/ladder/index.html", "play/roulette/index.html",   # 카페쉼 탁자에서 여는 쪽: 광고 없음
+               "tech/security/index.html"}   # 보안 노트
+friend_banner.ON = FRIEND_ON
 
 GTM = (PARTS / "gtm.html").read_text(encoding="utf-8")   # 구글 태그(gtag.js, G-Y33WY2ESCS)+mgTrack: 모든 쪽 <head> 바로 뒤. 고칠 곳은 _parts/gtm.html 한 곳
 
@@ -39,8 +64,10 @@ KEY = re.compile(r"\{\{([\w/-]+\.[\w.-]+)\}\}")
 
 
 APPS = appdata.load()
+INSIGHT = tech.insight_parts()   # 첫 화면·/insight/ 의 최근 글(한국어 글이라 영어판에도 그대로)
 SHOP = shopdata.load()
-TOY_PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("play/*/index.html"))
+KO_ONLY = ["sigh/index.html", "play/handwriting-contest/index.html", "play/handwriting-contest/privacy.html", "play/pen-contest/index.html", "play/pen-contest/privacy.html", "play/ladder/index.html", "play/roulette/index.html", "connect/index.html", "readtest/index.html", "hankan/font/index.html"]   # 한국어로만 내는 손으로 만든 쪽
+TOY_PAGES = sorted(r for p in ROOT.glob("play/*/index.html") if (r := p.relative_to(ROOT).as_posix()) not in KO_ONLY)
 # 테스트·번역기(/test/<이름>/): _src/test/tests.json = 목록(live 가 true 인 것만 보임), _src/test/results.json = 결과별 주소(/test/<이름>/r/<결과>/)
 TESTS = json.loads((SRC / "test" / "tests.json").read_text(encoding="utf-8")) if (SRC / "test" / "tests.json").exists() else []
 RESULTS = json.loads((SRC / "test" / "results.json").read_text(encoding="utf-8")) if (SRC / "test" / "results.json").exists() else {}
@@ -52,6 +79,10 @@ RESULT_PAGES = sorted(f"test/{t}/r/{r['key']}/index.html" for t, v in RESULTS.it
 # 결과 유형이 정해진 장난감(_src/play-results.json): 결과별 주소 /play/<장난감>/r/<결과>/ 와 결과별 og 그림(play/<장난감>/r/<결과>/og.png, _build/play_og.py 가 만든다)
 PLAY_RESULTS = json.loads((SRC / "play-results.json").read_text(encoding="utf-8")) if (SRC / "play-results.json").exists() else {}
 PLAY_RESULT_PAGES = sorted(f"play/{t}/r/{r['key']}/index.html" for t, v in PLAY_RESULTS.items() for r in v)
+
+
+# 영어 글이 아직 없는 _src 쪽: 한국어만 만든다. 영어 글을 _lang/en.txt 에 넣으면 여기서 뺀다.
+KO_SRC = {"notice/diskone-next-update.html"}
 
 
 def langs():
@@ -78,9 +109,9 @@ def crumbs(spec, d):
     if not spec:
         return ""
     items = [f'<li><a href="/">{d["_ui.home"]}</a></li>']
-    for bit in [b.strip() for b in spec.split(",") if b.strip()]:
-        label, _, href = bit.partition("=")
-        label = html.escape(label.strip())
+    for bit in [b.strip() for b in re.split(r"(?<=/),", spec) if b.strip()]:   # 주소(/로 끝남) 뒤 쉼표에서만 나눈다: 제목 속 쉼표는 글자
+        label, href = (re.fullmatch(r"(.*)=(/\S*)", bit) or re.fullmatch(r"(.*)()", bit)).groups()   # 주소는 끝의 「=/…」만, 제목 속 = 는 글자로 둔다
+        label = html.escape(html.unescape(label.strip()))   # 만드는 쪽이 이미 escape 한 값이라 한 번 풀어야 두 번 바뀌지 않음
         items.append(f'<li><a href="{href.strip()}">{label}</a></li>' if href else f'<li aria-current="page">{label}</li>')
     return f'\n<nav class="crumbs" aria-label="{d["_ui.crumbs"]}"><div class="container"><ol>{"".join(items)}</ol></div></nav>'
 
@@ -101,7 +132,7 @@ def localize_img(s, lang):
     """화면 그림(.jpg)은 img/<언어>/ 에 같은 이름이 있으면 그 언어 화면 그림으로 바꾼다(없으면 한국어 그림 그대로)."""
     if lang == "ko":
         return s
-    return re.sub(r'src="/img/([\w-]+\.jpg)"', lambda m: f'src="/img/{lang}/{m.group(1)}"' if (ROOT / "img" / lang / m.group(1)).exists() else m.group(0), s)
+    return re.sub(r'(src|href)="/img/([\w-]+\.jpg)"', lambda m: f'{m.group(1)}="/img/{lang}/{m.group(2)}"' if (ROOT / "img" / lang / m.group(2)).exists() else m.group(0), s)
 
 
 def lang_menu(rel, lang, all_langs, names, d):
@@ -113,13 +144,19 @@ def lang_menu(rel, lang, all_langs, names, d):
             f'<ul>{items}</ul></details>')
 
 
+# 위 메뉴 다섯 칸(회사·제품·솔루션·AI 인사이트·인증원)에 옛 갈래(mg-section)를 묶는다. 놀이터·테스트(젤리비 서랍)는 메뉴 칸이 없어 표시 없음.
+SEC_MENU = {"story": "about", "notice": "about", "press": "about", "brand": "about", "friends": "about", "shop": "apps",
+            "tech": "insight", "briefing": "insight", "lab": "insight", "play": "", "test": ""}
+
+
 def frame(s, d, missing):
     """<!--#header--> <!--#footer--> 자리에 머리글(메뉴·길 표시)·바닥글을 끼운다. 다시 돌려도 같은 결과."""
     menu = fill((PARTS / "menu.html").read_text(encoding="utf-8").strip(), d, missing)
     sec = (re.search(r'<meta name="mg-section" content="([^"]*)"', s) or [None, ""])[1]
     spec = (re.search(r'<meta name="mg-crumbs" content="([^"]*)"', s) or [None, ""])[1]
     head = fill((PARTS / "header.html").read_text(encoding="utf-8").strip(), d, missing).replace("{{MENU}}", menu)
-    if sec:  # 위쪽 메뉴와 휴대폰 앞 세 칸 모두에 현재 칸 표시
+    sec = SEC_MENU.get(sec, sec)  # 옛 갈래 이름 → 새 위 메뉴 칸(통합기획안 3-2)
+    if sec:  # 위쪽 메뉴와 휴대폰 앞 네 칸 모두에 현재 칸 표시
         head = head.replace(f'data-sec="{sec}"', f'data-sec="{sec}" aria-current="page"')
     head += crumbs(spec, d)
     # AI 랩 칸(메뉴·탭 줄 맨 앞): 랩을 만들 때 모든 언어에. 영어 쪽도 한국어 /lab/ 로 간다(hreflang="ko"). 끄기는 _build/lab.py 의 LAUNCH
@@ -141,6 +178,9 @@ def frame(s, d, missing):
 
 
 TOY_EN = re.compile(r'(data-ko="([^"]*)" data-en="([^"]*)"[^>]*>)\2')   # 안쪽 글이 한국어 그대로인 칸 → 영어로
+
+TOY_ARIA_EN = {"기록 카드": "Record card", "기록 카드 미리보기": "Record card preview", "모든 단위": "All units", "다른 장난감": "Other toys", "참은 기록 미리보기": "Record preview",
+               "영수증": "Receipt", "안내": "Note", "모아 둔 이름": "Saved names"}   # 화면 낭독용 이름표
 
 
 def toy_alts(rel, all_langs):
@@ -279,7 +319,7 @@ def toys(d, en, all_langs, site_pages, names):
     pages = [p.relative_to(ROOT).as_posix() for p in files]
     for f, rel in zip(files, pages):
         missing = set()
-        s = f.read_text(encoding="utf-8")
+        s = friend_banner.OLD.sub("", f.read_text(encoding="utf-8"))   # 지난 빌드가 끼운 이일 팀장 띠는 떼고 시작(영어판에 묻어가지 않게)
         s = re.sub(r'<link rel="alternate"[^>]*>\n?|<link rel="stylesheet" href="/play/toy-phone.css">\n?|<link rel="stylesheet" href="/play/toy-wide.css">\n?|<script src="/play/toy-lang.js"></script>\n?|<script src="/play/toys-data.js"></script>\n?|<script src="/play/toy-share.js"></script>\n?|<script src="/mg-image.js"></script>\n?|<script src="/mg-kakao.js"></script>\n?|<meta property="og:[^>]*>\n?|<meta name="(?:twitter:[^"]*|description)"[^>]*>\n?', "", s)
         s = gtm(s).replace("</head>", '<link rel="stylesheet" href="/play/toy-phone.css">\n<link rel="stylesheet" href="/play/toy-wide.css">\n<script src="/play/toy-lang.js"></script>\n<script src="/play/toys-data.js"></script>\n<script src="/mg-image.js"></script>\n<script src="/mg-kakao.js"></script>\n<script src="/play/toy-share.js"></script>\n</head>', 1)
         slug = f.parent.name
@@ -287,10 +327,13 @@ def toys(d, en, all_langs, site_pages, names):
         s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, ko_name, d))}</title>", s, count=1)
         ko = frame(s, d, missing).replace("{{LANGS}}", lang_menu(rel, "ko", all_langs, names, d)).replace("</head>", toy_alts(rel, all_langs) + toy_meta(slug, ko_name, "ko", d) + "</head>", 1)
         f.write_text(ko, encoding="utf-8")
+        if rel in KO_ONLY:   # 영어판 없음. 언어 표시는 ko_only() 가 고친다
+            continue
         name = en[f"toys.{f.parent.name}"]
         e = re.sub(r'(<meta name="mg-crumbs" content=")[^"]*"', lambda m: f'{m[1]}{html.escape(en["play.016"])}=/play/, {html.escape(name)}"', s, count=1)
         e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(toy_title(slug, name, en))}</title>", e, count=1)
         e = TOY_EN.sub(lambda m: m[1] + m[3], e)
+        e = re.sub(r'aria-label="([^"]+)"', lambda m: f'aria-label="{TOY_ARIA_EN.get(m[1], m[1])}"', e)
         e = e.replace(f"{HOST}/play", f"{HOST}/en/play")  # 기록 카드 주소
         d_en = {**d, **en}
         e = frame(e, d_en, missing).replace('<html lang="ko">', '<html lang="en">', 1)
@@ -429,7 +472,7 @@ TEST_RESULT_PAGE = """<!DOCTYPE html>
 
 def test_results(all_langs, names, ko, en, pages):
     """결과별 쪽: /test/<이름>/r/<결과>/ (한국어), /en/test/<이름>/r/<결과>/ (영어). 제목·미리보기(og)는 정적 글로 넣는다(크롤러는 자바스크립트를 안 돌림).
-    og 그림은 _build/test_og.mjs 가 같은 폴더에 og.png 로 만든다."""
+    og 그림은 _build/play_og.py 가 같은 폴더에 og.png 로 만든다."""
     count = 0
     for lang in all_langs:
         own = read_lang(LANG / f"{lang}.txt")
@@ -479,14 +522,22 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = appdata.detail(auto[rel], lang, d, today) if rel in auto else (SRC / rel).read_text(encoding="utf-8")
     # 한국어판에만 있는 덩어리(앱스토어용 영어 병기)는 다른 언어판에서 뺀다.
     s = re.sub(r"<!--ko-only-->(.*?)<!--/ko-only-->", (lambda m: m.group(1)) if lang == "ko" else "", s, flags=re.S)
+    s = s.replace("<!--#top-apps-->", (PARTS / "top-apps.html").read_text(encoding="utf-8"))   # 대표 앱 둘(첫 화면·/apps/ 같이)
+    band = (PARTS / "kaei-band.html").read_text(encoding="utf-8")   # 인증원 띠(통합기획안 4-1): 몽글비 쪽에서 인증원 색이 나오는 유일한 자리
+    s = s.replace("<!--#kaei-band-->", band).replace("<!--#kaei-band-insight-->", band)
     s = s.replace("<!--#diskone-store-->", diskone_store(lang))
     s = fill(s, d, missing)
+    for k, v in INSIGHT.items():   # 영어 첫 화면은 한국어 글 목록 대신 안내 한 줄(인사이트 쪽은 「한국어 글」 안내와 함께 목록)
+        en_note = {"<!--#home-insight-->": "hm.ins.note", "<!--#insight-lab-->": "in.lab.note"}.get(k) if lang != "ko" else None
+        s = s.replace(k, d[en_note] if en_note else v if lang == "ko" else v.replace('<b class="tag">보안 노트</b>', '<b class="tag">Security note</b>').replace('<b class="tag">앱 개발에 바로 쓸 것</b>', '<b class="tag">For app developers</b>'))   # 랩 도구는 한국어뿐이라 영어판엔 안내 한 줄
+    s = s.replace("<!--#tech-apps-->", appdata.tech_rows(APPS, lang, d))
     s = s.replace("<!--#apps-grid-->", appdata.grid(APPS, lang, d, today))
     s = s.replace("<!--#shop-products-->", shopdata.grid(SHOP, lang, d)).replace("<!--#shop-mini-->", shopdata.mini(SHOP, lang, d))
     s = s.replace("<!--#tests-grid-->", tests_grid(lang)).replace("<!--#tests-season-->", tests_season(lang, d))
     s = s.replace("<!--#season-js-->", f"<script>{playground.SEASON_JS}</script>")
     s = s.replace("<!--#playground-->", playground.section(d, today)) if "<!--#playground-->" in s else s
-    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d))
+    s = s.replace("<!--#shorts-nav-->", playground.shorts_nav(d)).replace("<!--#shorts-nav-low-->", playground.shorts_nav(d, "sn-low"))
+    s = s.replace("<!--#partners-->", partners.directory(d, lang, today)).replace("<!--#partners-strip-->", partners.strip(d, today))
     s = gtm(frame(friend_banner.render(s, d, fill), d, missing))
     s = s.replace('<html lang="ko">', f'<html lang="{lang}">', 1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{d["_lang.locale"]}">', s)
@@ -498,8 +549,10 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
     s = s.replace("{{LANGS}}", lang_menu(rel, lang, all_langs, names, d))
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url_of(rel, l)}">\n' for l in all_langs)
     alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(rel, "ko")}">\n'
+    if rel == "hankan/index.html": alt += f'<link rel="alternate" hreflang="vi" href="{SITE}/hankan/vi/">\n'   # 손으로 만든 베트남어 쪽
     s = s.replace("</head>", alt + "</head>", 1)
     if drawer(rel): s = noindex(s)
+    if rel == "index.html" and lang == "ko": s = s.replace("</head>", tech.RSS_LINK + "</head>", 1)   # 한국어 첫 화면에 새 글 목록(rss.xml) 줄
     out = ROOT / url_of(rel, lang).lstrip("/")
     out = out / "index.html" if str(out).endswith("/") or url_of(rel, lang).endswith("/") else out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -507,7 +560,6 @@ def build_page(rel, lang, d, all_langs, names, pages, missing):
 
 
 # 한국어만 내는 손으로 만든 쪽(실험용): 머리글·바닥글·구글 태그만 끼운다. 영어판·놀이터 목록에는 넣지 않는다(사이트맵에는 seo_check 가 요구해서 넣는다).
-KO_ONLY = ["sigh/index.html"]
 VILLAGE = ["village/index.html"]   # 손으로 만든 따로 선 쪽(마을 구경): 사이트맵에 한국어로만 한 줄
 
 
@@ -530,7 +582,7 @@ def sm_alts(rel, all_langs):
 # 보조 사이트맵(sitemap-core.xml): 서치 콘솔에 따로 내는 핵심 쪽 묶음. 쪽을 더하거나 뺄 때 여기 한 줄.
 CORE = ["index.html", "en/index.html", "diskone/index.html", "en/diskone/index.html", "diskone/help/index.html",
         "diskone/help/system-data/index.html", "diskone/help/trash-space/index.html", "diskone/help/update-space/index.html",
-        "diskone/help/before-recovery/index.html", "hankan/index.html", "en/hankan/index.html", "apps/index.html", "day-planner/index.html",
+        "diskone/help/before-recovery/index.html", "hankan/index.html", "hankan/guide/bad-handwriting/index.html", "hankan/guide/handwriting-font/index.html", "hankan/guide/ipad-apple-pencil/index.html", "diskone/help/ssd-health/index.html", "diskone/help/disk-speed/index.html", "en/hankan/index.html", "hankan/vi/index.html", "vi/ten-tieng-han/index.html", "apps/index.html", "day-planner/index.html",
         "play/index.html", "play/countdown/index.html", "play/resolution-expiry/index.html", "play/late-snack/index.html", "play/silly-award/index.html",
         "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html", "village/index.html"]
 
@@ -560,8 +612,9 @@ def sitemap(pages, all_langs):
     for rel in sorted(pages):
         if rel in ("404.html", "kakao-channel/index.html") or drawer(rel):
             continue
-        alts = sm_alts(rel, all_langs)
-        for l in all_langs:
+        ls = ["ko"] if rel in KO_SRC else all_langs
+        alts = sm_alts(rel, ls)
+        for l in ls:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     # 놀이터 장난감(play/<장난감>/)은 _src 밖의 손으로 만든 쪽: 폴더를 읽어 언어마다 한 줄씩 더한다.
     for rel in TOY_PAGES + PLAY_RESULT_PAGES:
@@ -573,7 +626,8 @@ def sitemap(pages, all_langs):
         alts = sm_alts(rel, all_langs)
         for l in all_langs:
             rows.append(f"  <url><loc>{SITE}{url_of(rel, l)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for rel in briefing.PAGES + lab.PAGES + KO_ONLY + VILLAGE:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
+    for rel in briefing.PAGES + tech.PAGES + lab.PAGES + KO_ONLY + VILLAGE + press.PAGES + ["hankan/vi/index.html", "vi/ten-tieng-han/index.html"]:   # 한국어만 내는 쪽(몽글브리핑, 실험용 한숨 버튼, 마을)
+        if rel in ("connect/index.html", "readtest/index.html"): continue   # 시험판 받는 쪽: noindex
         rows.append(f"  <url><loc>{SITE}{url_of(rel, 'ko')}</loc><lastmod>{today}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -594,24 +648,30 @@ if __name__ == "__main__":
         own = read_lang(LANG / f"{lang}.txt")
         d = {**ko, **en, **own} if lang != "ko" else ko
         missing = set()
-        for rel in pages:
-            build_page(rel, lang, d, all_langs, names, pages, missing)
+        mine = pages if lang == "ko" else [p for p in pages if p not in KO_SRC]
+        for rel in mine:
+            build_page(rel, lang, d, ["ko"] if rel in KO_SRC else all_langs, names, mine, missing)
         gap = sorted(k for k in set(ko) - set(own) if not k.startswith("_"))
-        print(f"[{lang}] {len(pages)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
+        print(f"[{lang}] {len(mine)}쪽 만듦" + (f", 번역 빠짐 {len(gap)}개: {', '.join(gap[:10])}" if lang != "ko" and gap else ""))
         if missing:
             print(f"  [{lang}] 글 파일에 없는 열쇠: {', '.join(sorted(missing))}")
     print(f"놀이터 장난감 {toys(ko, en, all_langs, pages, names)}쪽에 머리글·바닥글 끼움")
     print(f"한국어만 쪽 {ko_only(ko, all_langs, names)}쪽에 머리글·바닥글 끼움")
     test_data_js()
     print(f"몽글브리핑 {briefing.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
+    print(f"AI·IT 기술 동향 {tech.build(frame, gtm, lang_menu, ko, en, lambda s, lang: localize_links(s, lang, set(pages)))}쪽 만듦(영어는 연재만)")
+    print(f"보도자료 {press.build(frame, gtm, lang_menu, ko)}쪽 만듦(한국어만)")
     print(f"AI 랩 {lab.build(frame, lang_menu, ko)}쪽 만듦(미리보기일 때만, 한국어만)")
     print(f"테스트 결과별 쪽 {test_results(all_langs, names, ko, en, pages)}쪽 만듦")
     toys_data_js(ko, en)
     print(f"마을 소식함 소식 {village_news_js()}줄 만듦")
     print(f"놀이터 결과 쪽 {toy_results(all_langs, names, ko, en, pages)}쪽 만듦")
+    fb = friend_banner.place(FRIEND_SPOTS, FRIEND_SKIP, ko, fill)
+    print(f"이일 팀장 광고 자리: 띠 {fb['banner']}쪽, 한 줄 {fb['line']}쪽 (첫 화면 띠·바닥글 한 줄·couple-trip 은 따로)")
     print(f"sitemap.xml 주소 {sitemap(pages, all_langs)}개")
     print(f"올리는 자리 설정(_headers·_redirects·robots.txt): .html 주소 {hosting()}개")
     import seo  # noqa: E402  (canonical·제목 길이·구조화 데이터·그림 늦게 읽기·글꼴 css, _build/seo.py)
     print(f"검색 마무리 {seo.run(APPS, TESTS)}쪽 고침")
     import strip  # noqa: E402  (맨 마지막: 나가는 모든 쪽에서 만든 사람용 주석을 지운다. 틀의 주석은 그대로)
     print(f"만든 사람용 주석 지움: {strip.run()}쪽 고침")
+    print(f"rss.xml 새 글 {tech.rss()}편")

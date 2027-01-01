@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -21,38 +23,39 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, Seoul NYE Countdown Guide">
 <style>
 /* Hallmark · shape: app screen · theme: house site.css (by request: 놀이터 틀) · genre: playful · posture: committed · hero: counter · nav: site · footer: site · signature: 장소마다 지금과 1·2시간 뒤 혼잡 세 칸, 덜 붐비는 옆 장소 */
 /* critique: 한 화면에 여섯 장소를 다 보여 주는 대신 글은 줄이고 색 칸으로 읽게 했다. 숫자는 서울시 값만 쓴다. */
-/* 색은 사이트 색 변수(site.css :root)만, 아래 단계 색도 그 변수를 다시 이름 붙인 것. 글씨는 14px 이상. */
+/* 색 칸 위 글자는 --pic-night-2: .toy-page 가 --night-2 를 밝은 색으로 바꾸기 때문. 색은 사이트 색 변수(site.css :root)만, 아래 단계 색도 그 변수를 다시 이름 붙인 것. 글씨는 14px 이상. */
 :root{--lv1:var(--mint);--lv2:var(--sky);--lv3:var(--honey);--lv4:var(--pink);--lv0:var(--night-3)}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
 .shell{width:min(100%,560px);padding-left:16px;padding-right:16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cd-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:8px 0}
-.dday{font:400 clamp(34px,11vw,48px)/1 var(--font-pixel);color:var(--night-2);background:var(--honey);padding:12px 12px 8px;box-shadow:4px 4px 0 var(--pink);white-space:nowrap}
+.dday{font:400 clamp(34px,11vw,48px)/1 var(--font-pixel);color:var(--pic-night-2);background:var(--honey);padding:12px 12px 8px;box-shadow:4px 4px 0 var(--pink);white-space:nowrap}
 .dday small{display:block;font:400 14px/1.3 var(--font-body);margin-top:4px}
 .dday.ny{font:800 20px/1.3 var(--font-body);white-space:normal;max-width:180px}
 .dday.ny span{display:block}
-.cd .dday a{color:var(--night-2);font:400 15px/1 var(--font-body);min-height:44px}
+.cd .dday a{color:var(--pic-night-2);font:400 15px/1 var(--font-body);min-height:44px}
 .best{margin:0 0 16px;padding:8px 12px;background:var(--paper);color:var(--night-2);font-size:15px;line-height:1.45}
 .best strong{font:700 18px/1.35 var(--font-body)}
-.best.stale{background:var(--honey)}
+.best.stale,.cd .best.stale a{color:var(--pic-night-2)}.best.stale{background:var(--honey)}
 .best.stale strong{display:block}
 .cd .best a{color:var(--night-2);min-height:44px}
 .best small{display:block;font-size:14px;margin-top:4px}
-.cd a:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.cd a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 .title{text-wrap:balance;font-size:clamp(24px,6.6vw,34px);line-height:1.2;margin:0;overflow-wrap:break-word;min-width:0}
 .intro{font-size:15px;line-height:1.55;margin:0 0 12px}
 .stamp{font-size:14px;color:var(--tin);margin:0 0 8px}
 .stamp b{font-weight:400;color:var(--paper)}
-.old{font-size:14px;color:var(--night-2);background:var(--honey);padding:8px 12px;margin:0 0 8px}
+.old{font-size:14px;color:var(--pic-night-2);background:var(--honey);padding:8px 12px;margin:0 0 8px}
 .jump{display:flex;gap:12px;margin:0 0 16px}
-.cd .jump a{font:400 15px/1 var(--font-pixel);color:var(--night-2);text-decoration:none;border:2px solid var(--night-2);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
+.cd .jump a{font:400 15px/1 var(--font-pixel);color:var(--pic-night-2);text-decoration:none;border:2px solid var(--pic-night-2);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
 .jump a:active{transform:translateY(1px)}
 .jump a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 .one{grid-column:1/-1}
@@ -65,20 +68,19 @@ html{scroll-behavior:smooth}
 .v h2{font:700 18px/1.3 var(--font-body);color:var(--paper);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .vh span{font-size:14px;color:var(--tin);white-space:nowrap}
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.cell{color:var(--night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
+.cell{color:var(--pic-night-2);padding:4px 8px;display:flex;flex-direction:column;gap:0}
 .cell small{font-size:14px;line-height:1.2;opacity:.85}
 .cell b{font:700 18px/1.25 var(--font-body)}
-.l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--paper)}.lg{background:var(--tin);color:var(--night-2)}
+.l1{background:var(--lv1)}.l2{background:var(--lv2)}.l3{background:var(--lv3)}.l4{background:var(--lv4)}.l0{background:var(--lv0);color:var(--pic-paper)}.lg{background:var(--tin);color:var(--night-2)}
 .alt{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--tin)}
-.alt strong{color:var(--honey);font-weight:400}
+.alt strong{color:var(--paper);font-weight:400}
 .box{margin:16px 0 0;border:2px solid var(--honey);background:var(--night-2);padding:12px 16px}
-.box .prev{margin-top:12px;color:var(--tin)}
+.box .more{margin:0 0 12px;color:var(--tin)}
 #last,#list{scroll-margin-top:128px}
 @media(max-width:480px){.toy-page .crumbs{display:none}}
-.box h2{font:800 18px/1.3 var(--font-display);color:var(--honey);margin:0 0 8px;text-wrap:balance}
+.box h2{font:800 18px/1.3 var(--font-display);color:var(--paper);margin:0 0 8px;text-wrap:balance}
 .box p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--paper)}
 .box p span{color:var(--tin)}
-.box .wait{display:inline-block;font:400 14px/1 var(--font-pixel);color:var(--night-2);background:var(--tin);padding:4px 8px}
 .cd a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 .src{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--tin)}
 .tiny{margin-top:12px;text-align:center;font-size:14px}
@@ -107,7 +109,7 @@ html{scroll-behavior:smooth}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-countdown-en.png">
 <link rel="canonical" href="https://monglebee.com/en/play/countdown/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "Seoul NYE Countdown Guide", "description": "Seoul New Year's Eve countdown guide: crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.", "url": "https://monglebee.com/en/play/countdown/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "Seoul NYE Countdown Guide", "description": "Seoul New Year's Eve countdown guide: crowd levels now, in 1 and 2 hours at six spots, quieter spots nearby, and late transit info.", "url": "https://monglebee.com/en/play/countdown/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -115,37 +117,30 @@ html{scroll-behavior:smooth}
   <div class="container">
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/countdown/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/countdown/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">Seoul NYE Countdown Guide</li></ol></div></nav>
 <main id="main" class="shell cd">
@@ -158,10 +153,18 @@ html{scroll-behavior:smooth}
 
 <section class="box" id="last" aria-labelledby="lastTitle">
 <h2 id="lastTitle" data-ko="12/31 막차와 교통 통제" data-en="Dec 31 last rides and road closures">Dec 31 last rides and road closures</h2>
-<p><span data-ko="지하철 연장은" data-en="Subway extension:">Subway extension:</span> <b class="wait" data-ko="아직 발표 전" data-en="not announced yet">not announced yet</b></p>
-<p><span data-ko="보신각 일대 통제·종각역 무정차는" data-en="Bosingak road closures and Jonggak Stn. skip:">Bosingak road closures and Jonggak Stn. skip:</span> <b class="wait" data-ko="아직 발표 전" data-en="not announced yet">not announced yet</b></p>
-<p class="prev"><span data-ko="작년 예(2025년 12월 31일)" data-en="Last year, for example (Dec 31, 2025)">Last year, for example (Dec 31, 2025)</span><br><span data-ko="보신각 일대 오후 6시~다음 날 오전 7시 교통 통제, 종각역 밤 11시~새벽 1시 무정차, 지하철과 행사장 주변 버스는 새벽 2시까지 연장했어요." data-en="Roads around Bosingak closed 6 PM to 7 AM, trains skipped Jonggak Stn. 11 PM to 1 AM, and the subway and nearby buses ran until 2 AM.">Roads around Bosingak closed 6 PM to 7 AM, trains skipped Jonggak Stn. 11 PM to 1 AM, and the subway and nearby buses ran until 2 AM.</span></p>
-<p><a href="https://mediahub.seoul.go.kr/archives/2016628" target="_blank" rel="noopener" data-ko="작년 서울시 발표 보기 (2025-12-30)" data-en="Last year's Seoul City notice (Korean)">Last year's Seoul City notice (Korean)</a></p>
+<p><span data-ko="보신각 타종 행사는" data-en="Bosingak bell-ringing event:">Bosingak bell-ringing event:</span> <b data-ko="31일 밤 11시 15분~1월 1일 0시 25분" data-en="11:15 PM Dec 31 to 12:25 AM Jan 1">11:15 PM Dec 31 to 12:25 AM Jan 1</b></p>
+<p><span data-ko="지하철 막차는" data-en="Last subway trains:">Last subway trains:</span> <b data-ko="1월 1일 새벽 2시에 종착역 도착" data-en="reach their final stop at 2 AM Jan 1">reach their final stop at 2 AM Jan 1</b></p>
+<p class="more" data-ko="1~8호선(서울교통공사 구간), 9호선, 우이신설선, 신림선이에요. 타는 역에는 2시보다 먼저 와요. 잠실로 가는 2·8호선도 같아요." data-en="Lines 1 to 8 (Seoul Metro sections), Line 9, the Ui-Sinseol Line and the Sillim Line. They reach your station earlier than 2 AM. The same goes for Lines 2 and 8 at Jamsil.">Lines 1 to 8 (Seoul Metro sections), Line 9, the Ui-Sinseol Line and the Sillim Line. They reach your station earlier than 2 AM. The same goes for Lines 2 and 8 at Jamsil.</p>
+<p><span data-ko="1호선 종각역은" data-en="Line 1 at Jonggak Stn.:">Line 1 at Jonggak Stn.:</span> <b data-ko="31일 밤 11시부터 무정차" data-en="trains do not stop from 11 PM Dec 31">trains do not stop from 11 PM Dec 31</b></p>
+<p class="more" data-ko="끝나는 시각은 발표에 없고, 사람이 몰리면 시작과 끝이 바뀔 수 있어요. 대신 시청역, 종로3가역, 광화문역을 이용해요. 을지로입구역은 붐빌 것으로 보여 다른 역이 나아요." data-en="The notice gives no end time, and both start and end may change with the crowds. Use City Hall, Jongno 3-ga or Gwanghwamun instead. Euljiro 1-ga is expected to be crowded, so another station is better.">The notice gives no end time, and both start and end may change with the crowds. Use City Hall, Jongno 3-ga or Gwanghwamun instead. Euljiro 1-ga is expected to be crowded, so another station is better.</p>
+<p><span data-ko="보신각 일대 도로는" data-en="Roads around Bosingak:">Roads around Bosingak:</span> <b data-ko="31일 오후 6시~1월 1일 오전 7시 전면 통제" data-en="fully closed 6 PM Dec 31 to 7 AM Jan 1">fully closed 6 PM Dec 31 to 7 AM Jan 1</b></p>
+<p class="more" data-ko="종로(세종대로사거리~종로2가사거리), 청계천로(청계광장~청계2가사거리), 우정국로(공평사거리~광교사거리)예요. 이 구간 버스정류장도 그동안 닫아요." data-en="Jong-ro (Sejong-daero to Jongno 2-ga intersections), Cheonggyecheon-ro (Cheonggye Plaza to Cheonggye 2-ga) and Ujeongguk-ro (Gongpyeong to Gwanggyo intersections). Bus stops on these stretches close too.">Jong-ro (Sejong-daero to Jongno 2-ga intersections), Cheonggyecheon-ro (Cheonggye Plaza to Cheonggye 2-ga) and Ujeongguk-ro (Gongpyeong to Gwanggyo intersections). Bus stops on these stretches close too.</p>
+<p><span data-ko="행사장 주변 시내버스 막차는" data-en="Last city buses near the event:">Last city buses near the event:</span> <b data-ko="1월 1일 새벽 2시에 정류소 23곳 통과" data-en="pass 23 stops at 2 AM Jan 1">pass 23 stops at 2 AM Jan 1</b></p>
+<p class="more" data-ko="44개 노선의 종점 방향 막차예요. 정류소 이름은 아래 서울시 발표의 첨부 파일 끝에 있어요." data-en="This covers 44 routes, toward the end of the line. The stops are listed at the end of the file attached to the notice below (Korean).">This covers 44 routes, toward the end of the line. The stops are listed at the end of the file attached to the notice below (Korean).</p>
+<p><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=472926" target="_blank" rel="noopener" data-ko="서울시 발표 보기 (12/27)" data-en="Seoul City's notice (Dec 27, Korean)">Seoul City's notice (Dec 27, Korean)</a></p>
+<p><span data-ko="석촌호수 주변 도로 통제는" data-en="Roads around Seokchon Lake closed:">Roads around Seokchon Lake closed:</span> <b data-ko="31일 밤 11시~1월 1일 0시 30분" data-en="11 PM Dec 31 to 12:30 AM Jan 1">11 PM Dec 31 to 12:30 AM Jan 1</b></p>
+<p><a href="https://www.sijung.co.kr/news/articleView.html?idxno=444550" target="_blank" rel="noopener" data-ko="송파구 발표를 전한 기사(12/24)" data-en="News article on Songpa-gu's notice (Dec 24, Korean)">News article on Songpa-gu's notice (Dec 24, Korean)</a></p>
 <p data-ko="올해 시내버스 87개 노선은 12/17~31(일요일·공휴일 빼고) 막차가 늦어져요. 홍대입구·종로2가·명동 등 11개 지점에서 차고지 방면 막차가 다음 날 새벽 1시 무렵까지 와요." data-en="This year, 87 city bus routes run later from Dec 17 to 31 (not on Sundays or holidays): at 11 key points such as Hongdae, Jongno 2-ga and Myeong-dong, the last bus toward its depot comes as late as about 1 AM.">This year, 87 city bus routes run later from Dec 17 to 31 (not on Sundays or holidays): at 11 key points such as Hongdae, Jongno 2-ga and Myeong-dong, the last bus toward its depot comes as late as about 1 AM.</p>
 <p><a href="https://mediahub.seoul.go.kr/archives/2020321" target="_blank" rel="noopener" data-ko="올해 서울시 발표 보기 (12/10)" data-en="This year's Seoul City notice (Dec 10, Korean)">This year's Seoul City notice (Dec 10, Korean)</a></p>
 </section>
@@ -174,21 +177,35 @@ html{scroll-behavior:smooth}
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
-        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <p>An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>Apps</h2>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/press/" hreflang="ko">Press releases (Korean)</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
         <ul>
           <li><a href="/en/apps/">All apps</a></li>
-          <li><a href="/en/diskone/">DiskOne</a></li>
           <li><a href="/en/hankan/">Hankan</a></li>
-          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
-          <li><a href="/en/day-planner/">Day on One Page</a></li>
-          <li><a href="/en/spacethief/">Space Thief</a></li>
-          <li><a href="/en/malangbee/">Malangbee</a></li>
-          <li><a href="/en/sticker-maker/">Sticker Maker</a></li>
-          <li><a href="/en/commuterecap/">Commute Recap</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
         </ul>
       </div>
       <div>
@@ -199,32 +216,17 @@ html{scroll-behavior:smooth}
           <li><a href="/en/hankan/support.html">Hankan Support</a></li>
           <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
         </ul>
-        <h2 class="foot-sub">Policies</h2>
+      </div>
+      <div>
+        <h2>Policies</h2>
         <ul>
           <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
           <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
           <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Monglebee</h2>
-        <ul>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/story/">Story</a></li>
-          <li><a href="/en/friends/">Crew</a></li>
-          <li><a href="/en/brand/">Brand book</a></li>
-          <li><a href="/en/notice/">News</a></li>
-          <li><a href="/en/shop/">Shop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
-          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -234,11 +236,13 @@ html{scroll-behavior:smooth}
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="Monglebee Works Tistory"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
-    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
     
   </div>
 </footer>
@@ -287,14 +291,15 @@ html{scroll-behavior:smooth}
       dd.textContent = left > 0 ? T.d(left) : T.today; dd.append(el('small', '', T.dsub));
     }
   };
-  drawDday(); setInterval(drawDday, 60e3);
+  const tick = () => { drawDday(); setTimeout(tick, 60e3 - now() % 60e3 + 50); };   // 분이 바뀌는 때에 맞춰 그려 0시 정각에 바로 새해 인사
+  tick();
 
   const cell = (label, d) => { const c = el('div', 'cell l' + (d ? RANK[d.lvl] || 0 : 0)); c.append(el('small', '', label), el('b', '', d ? lv(d.lvl) : '-')); return c; };
-  fetch('/play/countdown/data.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
-    const list = document.getElementById('list'); list.textContent = '';
+  const draw = data => {   // 다 만든 뒤에 화면을 바꾼다: 중간에 틀려도 보여 준 값이 남게
+    const list = document.getElementById('list'), rows = [];
     const got = Date.parse(data.fetched), first = data.venues.find(v => v.now);
     const seoul = first ? Date.parse(first.now.time.replace(' ', 'T') + ':00+09:00') : got;
-    document.getElementById('stamp').textContent = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
+    const st = T.stamp(when(seoul), when(got).replace(/^.*?일 |^\w+ \d+, /, ''));
     // 오래된 자료: 평소 2시간, 12/31 오후 6시부터는 30분이 지나면 「지금」 문구와 추천을 끈다
     const NOW = now(), limit = NOW >= Date.parse(`${KST(NOW).y - (KST(NOW).m === 1 ? 1 : 0)}-12-31T18:00:00+09:00`) ? 30 * 60e3 : 2 * 3600e3, stale = NOW - got > limit;
     // 서울시 혼잡 단계 순(같으면 원래 순서). 사람 수는 넓이가 달라 줄 세우는 데 쓰지 않는다
@@ -305,12 +310,12 @@ html{scroll-behavior:smooth}
       if (ch) return (RANK[ch.lvl] > r0 ? T.up : T.down)(ch.t, lv(ch.lvl));
       return f2 ? T.same(f2.t, f2.max - n.max) : '';
     };
-    vs.forEach(v => {
+    const row = v => {
       const li = el('li', 'v'), hd = el('div', 'vh'), n = v.now;
       hd.append(el('h2', '', en ? v.en : v.ko));
       if (n) hd.append(el('span', '', T.ppl(n.min, n.max)));
       li.append(hd);
-      if (!n) { li.append(el('p', 'alt', T.none)); list.append(li); return; }
+      if (!n) { li.append(el('p', 'alt', T.none)); return li; }
       const cells = el('div', 'cells'), fs = [1, 2].map(i => n.fc.find(f => f.h === i)), flat = fs.every(f => f && f.lvl === n.lvl);
       if (stale) { const c = cell(T.then, n); c.className = 'cell one lg'; cells.append(c); }   // 오래된 값은 단계 색 없이 회색: 훑어볼 때 「여유」로 읽히지 않게
       else if (!(flat && allSame)) {   // 모두 같은 단계면 위 띠가 이미 말했으니 칸 없이 변화만
@@ -323,9 +328,11 @@ html{scroll-behavior:smooth}
         if (v.alt) { const [a, b] = T.alt(en ? v.alt.en : v.alt.ko); p.append(a, el('strong', '', b)); } else p.textContent = note(n);
         li.append(p);
       }
-      list.append(li);
-    });
-    const b = document.getElementById('best');
+      return li;
+    };
+    vs.forEach(v => { try { rows.push(row(v)); } catch (e) { rows.push(row({ ...v, now: null })); } });   // 한 장소 값(min·fc)이 비면 그 장소만 빈칸
+    document.getElementById('stamp').textContent = st; list.replaceChildren(...rows);
+    const b = document.getElementById('best'); b.replaceChildren(); b.classList.remove('stale');
     if (stale) { b.classList.add('stale'); b.append(el('strong', '', T.stale(when(seoul))), el('small', '', T.staleSub + ' '), link('https://data.seoul.go.kr/SeoulRtd/', T.staleLink)); }
     else if (live.length) {
       const lowest = live.filter(v => v.now.lvl === live[0].now.lvl), name = v => (en ? v.en : v.ko);
@@ -335,7 +342,17 @@ html{scroll-behavior:smooth}
       b.append(el('small', '', T.basis));
     }
     b.hidden = !b.childNodes.length;
-  }).catch(() => { document.getElementById('list').textContent = T.fail; });
+  };
+  // 몇 분마다 다시 받아 다시 그린다(오래됨도 그때 다시 본다). 실패하면 받아 둔 값으로 다시 그리고, 받아 둔 값이 없을 때만 안내
+  let last = null;
+  const load = () => {
+    const ac = new AbortController(), cut = setTimeout(() => ac.abort(), 15e3);   // 응답이 없으면 15초에 끊는다
+    return fetch('/play/countdown/data.json', { cache: 'no-store', signal: ac.signal }).then(r => r.json()).then(d => { draw(d); last = d; })
+      .catch(() => { if (last) draw(last); else document.getElementById('list').textContent = T.fail; }).finally(() => clearTimeout(cut));
+  };
+  const again = () => load().finally(() => setTimeout(again, 5 * 60e3 + Math.random() * 3 * 60e3));   // 5~8분, 사람마다 어긋나게
+  again();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { drawDday(); load(); } });   // 탭이 깨어나면 바로
 })();
 </script>
 </body>

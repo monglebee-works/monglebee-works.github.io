@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맥에서 외장 SSD 수명이 안 보일 때, 막히는 자리는 세 곳입니다 · 맥 저장장치 노트</title>
+<meta name="description" content="NVMe SSD는 수명을 얼마나 썼는지와 온도를 스스로 적어 둡니다. 이 기록은 케이스 칩과 맥을 차례로 지나야 화면에 나옵니다. 내 SSD의 기록이 어디에서 막혔는지 집에서 가려내는 순서를 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="맥에서 외장 SSD 수명이 안 보일 때, 막히는 자리는 세 곳입니다">
+<meta property="og:description" content="NVMe SSD는 수명을 얼마나 썼는지와 온도를 스스로 적어 둡니다. 이 기록은 케이스 칩과 맥을 차례로 지나야 화면에 나옵니다. 내 SSD의 기록이 어디에서 막혔는지 집에서 가려내는 순서를 정리했습니다.">
+<meta property="og:url" content="https://monglebee.com/tech/mac-storage/mac-external-ssd-health/">
+<meta property="og:image" content="https://monglebee.com/tech/img/mac-storage-health-path-ko.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, 맥 저장장치 노트=/tech/mac-storage/, 맥에서 외장 SSD 수명이 안 보일 때, 막히는 자리는 세 곳입니다">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/mac-storage/mac-external-ssd-health/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/mac-storage/mac-external-ssd-health/">
+<link rel="canonical" href="https://monglebee.com/tech/mac-storage/mac-external-ssd-health/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/mac-storage/mac-external-ssd-health/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li><a href="/tech/mac-storage/">맥 저장장치 노트</a></li><li aria-current="page">맥에서 외장 SSD 수명이 안 보일 때, 막히는 자리는 세 곳입니다</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post tc-series"><header><b class="tc-tag">맥 저장장치 노트</b><h1>맥에서 외장 SSD 수명이 안 보일 때, 막히는 자리는 세 곳입니다</h1><time datetime="2026-12-27">2026년 12월 27일</time></header>
+<p>외장 SSD를 맥에 꽂으면 파일은 잘 열리는데 수명은 안 나올 때가 있습니다. 맥 사용자들은 SSD가 고장 난 것이냐는 질문을 자주 합니다. 수명이 안 보인다는 것만으로 고장이라고 볼 수는 없습니다. 대개는 SSD에 적힌 기록이 케이스 칩과 맥 사이에서 전해지지 않은 것입니다.</p>
+<p>기록이 화면에 나오기까지 지나는 자리는 SSD, 케이스 안의 칩, 맥 세 곳입니다.</p>
+<figure><a href="/tech/img/mac-storage-health-path-ko.png"><img src="/tech/img/mac-storage-health-path-ko.png" alt="SSD, 케이스 칩, 맥의 세 자리를 지나는 수명 기록"></a></figure>
+<h2>첫째 자리, SSD</h2>
+<p>NVMe는 SSD와 컴퓨터가 말을 주고받는 규격입니다. 이 규격을 따르는 SSD는 온도와 켜져 있던 시간, 수명을 쓴 비율을 한곳에 적어 두어야 합니다. <a href="https://nvmexpress.org/wp-content/uploads/NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf" rel="noopener">NVMe 기본 규격 2.4</a>의 그림 31과 213에 나옵니다. 그래서 NVMe SSD라면 첫째 자리에서 막히는 일은 드뭅니다.</p>
+<p>앱에서 보는 「남은 수명」은 보통 100에서 이 비율을 뺀 값입니다. 비율은 제조사가 어림한 값이라 100을 넘을 수도 있습니다. 규격에는 100이 되었다고 곧 고장이라는 뜻은 아니라고 적혀 있습니다.</p>
+<p>SATA SSD와 하드디스크는 적는 방식이 다릅니다. 이 글은 NVMe SSD를 다룹니다.</p>
+<h2>둘째 자리, 케이스 칩</h2>
+<p>USB로 꽂은 SSD는 맥과 바로 말하지 않습니다. 맥은 USB 저장장치에 SCSI라는 말로 묻는데 SSD는 NVMe라는 말만 알아듣습니다. 그 사이에서 케이스 칩이 통역을 합니다. USB 쪽 말은 <a href="https://www.usb.org/document-library/usb-attached-scsi-protocol-uasp-v10-and-adopters-agreement" rel="noopener">USB-IF의 UASP 문서</a>에 나옵니다.</p>
+<p>NVMe 단체는 두 말을 어떻게 옮길지 정리해 2015년에 <a href="https://nvmexpress.org/wp-content/uploads/NVM_Express_-_SCSI_Translation_Reference-1_5_20150624_Gold.pdf" rel="noopener">SCSI 번역 안내서 1.5</a>를 냈습니다. 이 안내서를 따른다고 밝힌 케이스 칩도 있습니다. 4.2절을 보면 온도는 반드시 넘길 항목입니다. 수명을 쓴 비율이 담긴 항목은 넘겨도 되고 안 넘겨도 되는 선택 항목입니다. 온도는 나오는데 수명은 없는 외장 SSD가 있어도 이 안내서에 어긋난 것은 아닙니다.</p>
+<p>칩마다 따로 둔 통로도 있습니다. 저장장치 상태를 읽는 공개 도구 smartmontools의 <a href="https://manpages.debian.org/unstable/smartmontools/smartctl.8.en.html" rel="noopener">설명서</a>에는 USB 케이스 칩의 종류에 따라 골라 쓰는 설정이 여러 개 있습니다. 앱이 그 칩에 맞는 방법을 모르면 기록을 꺼내기 어렵습니다.</p>
+<h2>셋째 자리, 맥</h2>
+<p>칩이 기록을 넘길 준비가 되어 있어도 맥에서 물어볼 길이 있어야 합니다. 애플의 2007년 <a href="https://developer.apple.com/library/archive/documentation/DeviceDrivers/Conceptual/WorkingWithSAM/WWS_SAMDevInt/WWS_SAM_DevInt.html" rel="noopener">개발자 문서</a>에는 앱이 저장장치에 SCSI 명령을 바로 보내지 못하게 설계했다고 적혀 있습니다. 앱이 사용자의 데이터를 함부로 건드리지 못하게 하려는 설계입니다.</p>
+<p>그래서 다른 운영체제에서 읽히던 케이스가 맥에서는 안 읽힐 수 있습니다. <a href="https://www.smartmontools.org/" rel="noopener">smartmontools</a>도 지원 범위가 장치와 칩, 운영체제에 따라 다르다고 안내합니다.</p>
+<p>USB로 꽂아도 맥에서 읽히는 제품이 있습니다. 같은 USB 연결이라도 제품과 macOS 판, 읽는 앱에 따라 수명이 보이기도 하고 안 보이기도 합니다.</p>
+<p>맥에 들어 있는 디스크 유틸리티에는 「S.M.A.R.T. 상태」라는 칸이 있습니다. S.M.A.R.T.는 저장장치가 스스로 상태를 살피는 기능입니다. USB로 연결한 외장 SSD 가운데 이 칸이 「지원하지 않음」으로 나오는 제품이 있습니다. 「검사됨」으로 나와도 남은 수명이 몇 %인지는 보여 주지 않습니다.</p>
+<h2>썬더볼트와 USB4는 길이 하나 더 있습니다</h2>
+<p>썬더볼트와 USB4는 PCIe를 그대로 실어 나를 수 있습니다. PCIe는 NVMe SSD가 원래 쓰는 길입니다. 이 길로 붙으면 케이스 칩이 SCSI로 통역하지 않아도 됩니다. <a href="https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt3_TechBrief_FINAL.pdf" rel="noopener">인텔의 썬더볼트 3 기술 요약</a>과 <a href="https://www.usb.org/sites/default/files/D1T1-3%20-%20USB4%20System%20Overview.pdf" rel="noopener">USB-IF의 USB4 개요</a>에서 볼 수 있습니다.</p>
+<p>2026년 12월 26일에 저희 맥(macOS 27.3)에 붙어 있던 외장 SSD 두 개를 보았습니다. 하나는 USB4로, 하나는 썬더볼트 3으로 연결되어 있었습니다. 맥은 둘 다 PCI-Express 장치로 알아보고 S.M.A.R.T. 상태를 읽었습니다.</p>
+<p>살필 것은 케이스 이름이 아니라 실제로 연결된 방식입니다. USB4 케이스도 USB 3 포트에 꽂으면 USB 방식으로 내려가 USB 저장장치처럼 움직입니다. <a href="https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf" rel="noopener">USB-IF의 USB-C 개요</a> 31쪽에 있는 내용입니다. 잘 보이던 수명이 다른 맥이나 다른 포트에서 사라졌다면 이것부터 살펴보십시오.</p>
+<h2>내 것은 어디에서 막혔나</h2>
+<p>1번과 2번은 애플이 안내하는 화면을 봅니다. 케이스와 운영체제를 바꿔 가며 가려내는 4번과 5번은 저희가 위의 문서를 바탕으로 세운 방법입니다.</p>
+<ol><li><strong>어느 길로 붙었는지 봅니다.</strong> 옵션 키를 누른 채 애플 메뉴에서 <a href="https://support.apple.com/ko-kr/guide/system-information/syspr35536/mac" rel="noopener">「시스템 정보」</a>를 엽니다. 외장 SSD가 「NVMExpress」에 있으면 PCIe로 바로 붙은 것입니다. 「USB」에만 있으면 케이스 칩이 통역하는 길입니다.</li><li><strong>맥이 상태를 읽는지 봅니다.</strong> <a href="https://support.apple.com/ko-kr/guide/mac-help/mchlp2548/mac" rel="noopener">「디스크 유틸리티」</a>의 「보기」에서 「모든 기기 보기」를 고릅니다. 외장 SSD의 맨 위 이름을 누르고 「정보」를 누릅니다. 「S.M.A.R.T. 상태」가 「검사됨」이면 상태가 맥까지 오는 길이 열려 있습니다. 남은 수명 숫자는 이 기록을 읽는 앱에서 봅니다. 「검사됨」이 아니면 둘째나 셋째 자리를 의심합니다. 다만 치명적인 하드웨어 오류가 있다는 메시지가 나오면 SSD 고장이니 데이터부터 백업합니다.</li><li><strong>USB4나 썬더볼트 케이스인데 「USB」에 있다면 꽂는 포트를 바꿉니다.</strong> 40Gb/s 포트에 케이스에 딸려 온 케이블로 꽂고 1번을 다시 봅니다. 내 맥의 어느 포트가 40Gb/s인지는 <a href="https://monglebee.com/tech/mac-storage/mac-port-speed/" rel="noopener">맥 포트 속도를 정리한 글</a>에 있습니다.</li><li><strong>SSD를 꺼낼 수 있으면 다른 케이스에 넣어 봅니다.</strong> 썬더볼트나 USB4 케이스에서 수명이 보이면 SSD는 제대로 적고 있었습니다.</li><li><strong>같은 케이스를 다른 운영체제에서 봅니다.</strong> 거기에서는 보이고 맥에서만 안 보이면 셋째 자리를 의심합니다. 거기에서도 안 보이면 둘째 자리를 먼저 의심합니다. 그 컴퓨터의 앱이 칩을 몰라서 안 보일 때도 있습니다.</li></ol>
+<table class="tc-stack" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">본 것</th><th role="columnheader" scope="col">의심할 자리</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">「S.M.A.R.T. 상태」가 「검사됨」</th><td role="cell" data-h="의심할 자리"><span>길은 열려 있음</span></td></tr><tr role="row"><th role="rowheader" scope="row">다른 케이스에 넣으니 보임</th><td role="cell" data-h="의심할 자리"><span>처음 케이스의 칩이나 맥</span></td></tr><tr role="row"><th role="rowheader" scope="row">다른 운영체제에서는 보이고 맥에서만 안 보임</th><td role="cell" data-h="의심할 자리"><span>맥</span></td></tr><tr role="row"><th role="rowheader" scope="row">다른 운영체제에서도 안 보이고 다른 케이스에서는 보임</th><td role="cell" data-h="의심할 자리"><span>처음 케이스의 칩</span></td></tr></tbody></table>
+<h2>디스크원으로 볼 때</h2>
+<p>디스크원은 저희 몽글비제작소가 만든 맥 앱입니다. 썬더볼트나 USB4로 연결되어 맥이 건강 정보를 내주는 외장 SSD라면 남은 수명과 온도, 사용 시간을 함께 보여 줍니다. 저희가 직접 읽어 본 것은 썬더볼트 3과 USB4로 연결한 외장 SSD입니다. 받는 곳과 기능별 이용 조건은 <a href="https://monglebee.com/diskone/" rel="noopener">디스크원 홈페이지</a>에 있습니다.</p>
+<h2>케이스를 만드는 분께</h2>
+<p>수명 기록은 SSD 안에 이미 있습니다. 케이스가 그 기록을 맥이 읽을 수 있는 길로 건네면 맥 사용자도 수명을 볼 수 있습니다.</p>
+<p>맥에 꽂았을 때 무엇이 보여야 하는지 저희가 기준을 정리하고 있습니다. 자세한 내용은 제휴사에 제공합니다.</p>
+</article>
+<p class="fb-spot foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+<nav class="tc-nav"><a href="/tech/mac-storage/mac-port-speed/">다음 노트: 똑같이 생긴 맥북 네오의 두 포트, 한쪽은 20배 느립니다</a> · <a href="/tech/mac-storage/">맥 저장장치 노트 목록</a> · <a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://aiconeq.co.kr/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
+        <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>

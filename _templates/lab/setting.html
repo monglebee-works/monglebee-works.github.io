@@ -1,32 +1,33 @@
 <header class="lab-head">
-<h1>AI 원클릭 세팅</h1>
-<p class="lab-lead">클로드 코드·코덱스 같은 AI 에이전트나 대화창에 통째로 붙여 넣는 세팅 글이에요. 붙여 넣으면 에이전트가 먼저 몇 가지를 묻고, 답에 맞춰 설치와 설정을 해요.</p>
-<p class="lab-note">열 가지 모두 빈 계정의 클로드 코드에 붙여 넣어 시험했어요. 설치 세 가지(클로드 코드·코덱스·오르카)는 설치 명령을 보여 주고 묻는 곳까지만 봤어요. 코덱스·안티그래비티에서는 묻는 순서가 조금 다를 수 있어요.</p>
+<h1>AI 에이전트 원클릭 세팅기</h1>
+<p class="lab-lead">클로드 코드·코덱스 같은 AI 에이전트나 대화창에 붙여 넣는 설정 프롬프트입니다. 붙여 넣으면 에이전트가 먼저 몇 가지를 질문하고, 답변에 맞춰 설치와 설정을 진행합니다.</p>
+<p class="lab-note">설치용과 블로그용 프롬프트는 빈 폴더에서 클로드 코드를 실행해, 에이전트가 먼저 질문하는지 시험했습니다.</p>
 </header>
 
 <details class="lab-bone">
-<summary>붙여 넣으면 에이전트가 이 다섯 단계로 진행해요</summary>
+<summary>진행 순서</summary>
 <ol class="lab-steps">
-<li><b>먼저 묻기</b><span>컴퓨터 종류, 쓰는 에이전트, 하려는 일, 저장 위치, 숙련도를 한 번에 하나씩 묻고 답을 기다려요.</span></li>
-<li><b>답에 맞춰 설치·설정</b><span>할 일 목록을 먼저 보여 주고 하나씩 해요. 명령은 공식 안내에 있는 것만 써요.</span></li>
-<li><b>바꾸기 전 백업과 확인</b><span>바꾸기 직전마다 「이렇게 바꿀게요, 괜찮아요?」라고 묻고, 있던 파일은 복사해 둬요.</span></li>
-<li><b>잘 됐는지 시험</b><span>설치한 것이 도는지, 만든 규칙을 읽는지 직접 돌려 봐요.</span></li>
-<li><b>되돌리는 법</b><span>바꾼 것과 백업 위치, 지우는 명령을 정리해 알려 줘요.</span></li>
+<li><b>사전 질문</b><span>컴퓨터 종류, 사용하는 에이전트, 작업 목적, 저장 위치, 숙련도를 한 번에 하나씩 질문하고 답변을 기다립니다.</span></li>
+<li><b>맞춤 설치·설정</b><span>작업 목록을 먼저 보여 주고 하나씩 진행합니다. 공식 안내에 있는 명령만 사용합니다.</span></li>
+<li><b>변경 전 백업과 확인</b><span>변경 직전마다 「이렇게 바꿀게요, 괜찮아요?」라고 묻고, 기존 파일을 백업합니다.</span></li>
+<li><b>작동 시험</b><span>설치한 도구가 작동하는지, 작성한 규칙을 읽는지 직접 실행해 확인합니다.</span></li>
+<li><b>복원 방법</b><span>변경 내용과 백업 위치, 삭제 명령을 정리해 안내합니다.</span></li>
 </ol>
-<p class="lab-note">비밀번호와 API 키는 묻지 않게, 결제와 유료 기능은 켜기 전에 꼭 묻게 써 두었어요.</p>
+<p class="lab-note">비밀번호와 API 키는 묻지 않고, 결제와 유료 기능은 켜기 전에 반드시 확인받도록 작성했습니다.</p>
 </details>
 
 <section class="lab-sec" aria-labelledby="pick-h">
-<h2 id="pick-h">무엇을 세팅할까요</h2>
+<h2 id="pick-h">설정 항목 선택</h2>
 <form id="picks" class="lab-picks" onsubmit="return false"></form>
 </section>
 
 <section class="lab-sec" id="out" aria-labelledby="out-h">
-<h2 id="out-h" tabindex="-1">붙여 넣을 글: <span id="outName"></span></h2>
+<h2 id="out-h" tabindex="-1">붙여 넣을 설정(YAML): <span id="outName"></span></h2>
 <p class="lab-where" id="outWhere"></p>
-<p class="lab-warn">참고용이에요. 붙여 넣기 전에 한 번 읽어 보고, 바꾸기 전에 에이전트가 묻는지 확인해 주세요.</p>
+<p class="lab-warn">참고용입니다. 붙여 넣기 전에 내용을 확인하고, 에이전트가 변경 전에 확인을 요청하는지 살펴 주세요.</p>
+<p class="lab-how">① 복사해서 클로드 코드·코덱스 채팅창에 그대로 붙여 넣기 ② md 파일로 받아 에이전트에게 『이 파일 읽고 그대로 해 줘』라고 하기<br>붙여 넣으면 에이전트가 먼저 질문하고, 변경할 때마다 확인받으며 설정합니다</p>
 <div class="lab-out">
-<pre class="lab-paste" id="paste" tabindex="0" aria-label="붙여 넣을 세팅 글 전체"></pre>
+<pre class="lab-paste" id="paste" tabindex="0" aria-label="붙여 넣을 설정 YAML 전체"></pre>
 <div class="lab-row lab-stick">
 <button type="button" class="lab-btn" id="copyBtn">복사</button>
 <button type="button" class="lab-btn lab-quiet" id="saveBtn">md 파일로 받기</button>

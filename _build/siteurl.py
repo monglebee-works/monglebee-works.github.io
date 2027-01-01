@@ -9,6 +9,9 @@ OLD_HOST = "monglebee-works.github.io"   # 예전 주소. 남아 있으면 seo_c
 # 옛 주소로 들어온 손님을 같은 쪽의 새 주소로 보낸다(깃허브 페이지는 서버 넘기기를 못 해서 쪽마다 한 줄). 모든 쪽 <head> 맨 앞.
 MOVE = f'<script>if(location.hostname==="{OLD_HOST}")location.replace("{SITE}"+location.pathname+location.search+location.hash)</script>'
 
+# 맨 아래 「© 2027」의 해를 해가 바뀌면 올해(한국 시각)로 보인다. 적힌 해보다 작아지지 않고, 스크립트가 꺼져 있으면 적힌 해 그대로. seo.py 가 MOVE 바로 뒤에 끼운다
+YEAR = '<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>'
+
 
 def put(s):
     return s.replace("{{SITE}}", SITE).replace("{{HOST}}", HOST)

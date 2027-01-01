@@ -1,5 +1,5 @@
 // 몽글비 카카오톡 공유 단추 공통(/mg-kakao.js): 테스트(test-core.js)·놀이터(toy-share.js)가 같이 쓴다. 키·SDK 버전은 아래 CONF 한 곳.
-// 쓰는 법: const kb = mgKakao.button(); 공유 줄 맨 앞에 넣고, 누르면 mgKakao.share({ blob, name, title, description, url, tryUrl, cta? })
+// 쓰는 법: const kb = mgKakao.button(); 공유 줄 맨 앞에 넣고, 누르면 mgKakao.share({ blob, name, title, description, url, tryUrl, cta?, size?: [너비, 높이] })
 //   → true 면 카톡 공유창(친구·대화방 고르기)이 열린 것, false 면(카톡 없음·SDK 못 불러옴·실패) 아무 안내 없이 호출한 쪽이 기존 기기 공유로 넘어간다.
 // 카드 그림: Kakao.Share.uploadImage 로 올린 주소, 안 되면 결과 쪽 og 그림(주소가 /r/ 로 끝나면 그 결과 og.png, 아니면 이 쪽의 og:image).
 // SDK 공식 안내: https://developers.kakao.com/docs/latest/ko/javascript/getting-started (버전·integrity 는 같은 문서의 다운로드 쪽, 2.8.5)
@@ -29,14 +29,14 @@
   async function share(o) {
     try {
       const K = await sdk(); if (!K) return false;
-      let img = ogOf(o.url);
+      let img = ogOf(o.url), size;
       if (o.blob) try {   // 그림이 없으면(AI 랩 도구 공유) 올리지 않고 쪽 og 그림을 쓴다
         const dt = new DataTransfer(); dt.items.add(new File([o.blob], o.name, { type: 'image/png' }));
-        const r = await Promise.race([K.Share.uploadImage({ file: dt.files }), new Promise((_, no) => setTimeout(no, 10000))]); img = r.infos.original.url;
+        const r = await Promise.race([K.Share.uploadImage({ file: dt.files }), new Promise((_, no) => setTimeout(no, 10000))]); img = r.infos.original.url; size = o.size;
       } catch {}
       if (!img) return false;
       const t = TXT[L()], link = u => ({ mobileWebUrl: u, webUrl: u });
-      K.Share.sendDefault({ objectType: 'feed', content: { title: o.title, description: o.description || undefined, imageUrl: img, link: link(o.url) }, buttons: [{ title: o.cta || t.cta, link: link(o.tryUrl) }, { title: t.ch, link: link(chPage()) }] });
+      K.Share.sendDefault({ objectType: 'feed', content: { title: o.title, description: o.description || undefined, imageUrl: img, ...(size && { imageWidth: size[0], imageHeight: size[1] }), link: link(o.url) }, buttons: [{ title: o.cta || t.cta, link: link(o.tryUrl) }, { title: t.ch, link: link(chPage()) }] });
       return true;
     } catch { return false; }
   }

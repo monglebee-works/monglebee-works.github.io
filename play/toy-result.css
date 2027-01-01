@@ -6,7 +6,7 @@
 .result-page .title { font: 700 var(--text-hero)/1.2 var(--font-display); margin: 0; color: var(--honey); }
 .result-page .intro { font-size: 16px; line-height: 1.6; margin: 8px 0 16px; }
 .result-page .resultpic { display: block; width: 100%; height: auto; border: 2px solid var(--night-3); box-shadow: 4px 4px 0 var(--honey); margin: 0 0 16px; }
-.result-page .btn-main { display: block; text-align: center; text-decoration: none; background: var(--honey); color: var(--night-2); font: 600 16px/1.3 var(--font-body); min-height: 52px; padding: 16px; }
+.result-page .btn-main { display: block; text-align: center; text-decoration: none; background: var(--honey); color: var(--ink); font: 600 16px/1.3 var(--font-body); min-height: 52px; padding: 16px; }
 .result-page .btn-main:focus-visible, .result-page .tiny a:focus-visible, .result-page .toy:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .result-page .othersh { font: 700 20px/1.35 var(--font-display); margin: 32px 0 16px; }
 .result-page .others { display: grid; gap: 16px; }

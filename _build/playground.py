@@ -95,11 +95,11 @@ SHORTS = [("/diskone/", "shorts-ssd", "var(--sky)", "home.074"), ("/test/ai-lett
           ("/play/", "play-useless", "var(--mint)", "home.076")]
 
 
-def shorts_nav(d):
+def shorts_nav(d, id="sn-t"):
     li = "".join(f'<li><a href="{u}?from=shorts" style="--c: {c}"><span class="fd-icon"><img class="px" src="/img/px/{i}.svg" width="16" height="16" alt=""></span>'
                  f'<span class="fd-name">{d[k]}</span></a></li>' for u, i, c, k in SHORTS)
-    return (f'<section class="playground on-night shorts-nav" aria-labelledby="sn-t"><div class="container"><div class="pg-fidget">'
-            f'<h2 id="sn-t">{d["home.073"]}</h2><ul class="three">{li}</ul></div></div></section>')
+    return (f'<section class="playground on-night shorts-nav" aria-labelledby="{id}"><div class="container"><div class="pg-fidget">'
+            f'<h2 id="{id}">{d["home.073"]}</h2><ul class="three">{li}</ul></div></div></section>')
 
 
 def section(d, today):

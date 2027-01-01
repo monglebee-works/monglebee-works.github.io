@@ -17,7 +17,7 @@ Language
 <img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works
 
 ## common.002
-One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.
+We make apps and AI tools way better than they need to be.
 
 ## common.003
 Apps
@@ -58,6 +58,10 @@ Policies
 ## common.015
 <a href="/hankan/terms.html">Hankan Terms of Use</a>
 
+## common.contest-privacy
+<a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a>
+
 ## common.016
 Monglebee
 
@@ -71,7 +75,7 @@ Monglebee
 <a href="/friends/">Crew</a>
 
 ## common.020
-<a href="/brand/">Brand book</a>
+<a href="/brand/">Brand guide</a>
 
 ## common.021
 <a href="/notice/">News</a>
@@ -125,10 +129,13 @@ Monglebee Works X
 <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
 
 ## common.028
-© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.
+© 2027 Monglebee Works.
 
 ## common.041
-We use Google Analytics for visit statistics.
+We use Google Analytics and Cloudflare Web Analytics for visit statistics.
+
+## foot.biz
+<span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span>
 
 ## common.029
 Skip to content
@@ -167,7 +174,7 @@ Page not found | Monglebee Works
 This page isn't in the workshop
 
 ## 404.003
-The address may have changed, or the Jellybees haven't built this page yet. Try the home page or the footer below.
+The address may have changed, or this page hasn't been built yet. Try the home page or the footer below.
 
 ## 404.004
 Go home
@@ -389,10 +396,10 @@ Download now
 Hankan: AI Handwriting Correction & Font
 
 ## apps.013
-Your Hangul handwriting, one square at a time, done properly.
+Fix your handwriting and make it your own font
 
 ## apps.014
-AI corrects your Hangul handwriting. Our own AI scoring engine points out what to fix, and when you turn it on, your writing collects as material for your own font. Take over Grandma Yunhee's stationery shop and beat troublemaker Bobby by writing it right.
+Hankan shows which stroke to fix, and brings poem copying, a diary and stickers together. Your best letters gather into a font of your own, which you can use commercially too.
 
 ## apps.015
 About Hankan
@@ -431,10 +438,10 @@ Apps by Monglebee Works: DiskOne (Mac disk speed test, SSD health), Day on One P
 App list
 
 ## apps.027
-DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature
+DiskOne next version (1.1.1) home screen: an external SSD's remaining life, space used and temperature
 
 ## apps.028
-Hankan first practice: squares, model, signal light
+Hankan start screen: a first try at a Korean line scores 54, the rewritten line scores 82, and good letters join your font
 
 ## apps.029
 Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing students' local times and substitutes
@@ -443,10 +450,10 @@ Bobby-ssam Academy Management System demo: weekly timetable by teacher, showing 
 Coming soon stamp
 
 ## brand.001
-Brand book | Monglebee Works
+Brand guide | Monglebee Works
 
 ## brand.002
-Brand book
+Brand guide
 
 ## brand.003
 Monglebee Works' logos, colors, fonts, stamps and motion rules on one page. Please check here before using Monglebee artwork.
@@ -476,7 +483,7 @@ The same colors and artwork play different roles on each screen.
 <strong>Home</strong> Cream type on a navy night background. Honey yellow only for buttons, pink only for the hard shadow on picture frames. Pixel art is the star of the first screen.
 
 ## brand.012
-<strong>App pages</strong> The main image is a real app screen. Jellybee sits small in the frame corner, just to say “made by Monglebee”. Each app has its own accent (DiskOne sky, Hankan pink, academy system mint).
+<strong>App pages</strong> The main image is a real app screen. Jellybee sits small in the frame corner, just to say “made by Monglebee”. Each app has its own accent (DiskOne sky, Hankan blue, academy system mint).
 
 ## brand.013
 <strong>Shop</strong> Without product photos, use pixel-art mockups and always label them “Mockup” and “Not on sale yet”. The pixel font is only for short labels like these.
@@ -608,7 +615,7 @@ If DiskOne says “fake capacity” or “slow connection”
 Mac only (macOS 14 or later) · Not available for iPhone or iPad
 
 ## diskone/help.009
-<strong>First: DiskOne sends nothing anywhere.</strong> This page explains what to do after you see a result. When the DiskOne app opens this page, none of your drive's information comes with it.
+<strong>First: DiskOne never sends your drive's information anywhere.</strong> This page explains what to do after you see a result. When the DiskOne app opens this page, none of your drive's information comes with it.
 
 ## diskone/help.010
 If it says fake capacity
@@ -644,7 +651,7 @@ Products we measured ourselves and trust
 Samsung Portable SSD X5: connected over Thunderbolt 3 (40Gbps), 100GB test, read 2,785MB/s · write 2,086MB/s (2026-11-28, M3 Max MacBook)
 
 ## diskone/help.021
-Seagate FireCuda 520 2TB (in a USB4 enclosure): connected over USB4 (40Gbps), 100GB test, read 2,931MB/s · write 2,373MB/s (2026-12-09, M3 Max MacBook)
+Seagate FireCuda 520 2TB (in an external enclosure): connected over Thunderbolt 3 (40Gbps), 100GB test, read 2,952MB/s · write 2,403MB/s (2026-12-09, M3 Max MacBook)
 
 ## diskone/help.022
 These numbers were measured on this Mac the same way DiskOne does it (write and read 100GB). We don't list products we haven't measured.
@@ -653,7 +660,7 @@ These numbers were measured on this Mac the same way DiskOne does it (write and 
 If DiskOne helped you
 
 ## diskone/help.030
-DiskOne is free to use right now. If you have a question, or you'd simply like to cheer us on, use the buttons below. Supporting doesn't change which features you get.
+DiskOne is free to use right now. If you have a question, or you'd simply like to cheer us on, use the buttons below. Supporting doesn't change which features you get. Support is voluntary and non-refundable.
 
 ## diskone/help.031
 <span class="btn-rows"><span class="btn-row"><a class="slot" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">KakaoTalk</a><a class="slot" href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener">Naver Blog</a><a class="slot" href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></span><span class="btn-row"><a class="slot" href="https://monglebeeworks.wordpress.com" target="_blank" rel="noopener">WordPress</a><a class="slot" href="https://buymeacoffee.com/monglebee" target="_blank" rel="noopener">Buy me a coffee</a></span></span>
@@ -674,7 +681,7 @@ Jump to a situation
 DiskOne · Monglebee Works
 
 ## diskone/help.038
-© 2026 Monglebee Works
+© 2027 Monglebee Works
 
 ## diskone.001
 DiskOne: All-in-One Mac Management Solution
@@ -689,16 +696,16 @@ Apple silicon & Intel
 Check your Mac SSD life, your external SSD's real speed, plus your Mac's ports and charger power, in one app.
 
 ## diskone.promo
-All features free until Dec 31
+Right now the App Store version (1.0) has every feature free.
 
 ## diskone.promo2
-50% off for launch in January
+Starting with the next version (1.1.1), some features need PRO, which you pay for once.
 
 ## diskone.005
 Download for Mac (1.0.5)
 
 ## diskone.006
-DiskOne Help (Korean)
+DiskOne Help
 
 ## diskone.007
 Not available for iPhone or iPad.
@@ -710,13 +717,13 @@ Get on the App Store
 Exactly what the drive records
 
 ## diskone.010
-It started the day opening one app for speed and another for details got annoying. Captain Bee calls it useless. Drive nerds quietly disagree.
+We built it so you don't have to open one app for speed tests and another for drive details. It is useful if you check your drives often.
 
 ## diskone.011
 Remaining life and hours
 
 ## diskone.012
-Remaining life, hours, data written and temperature, exactly as the drive records them.
+Your external SSD's remaining life, hours, data written and temperature, exactly as the drive records them.
 
 ## diskone.013
 Real speed
@@ -728,37 +735,40 @@ Measures write and read speed against the official spec and your connection's li
 Ports and charger power
 
 ## diskone.018
-Your Mac's ports, the real wattage from your charger, menu-bar alerts and a one-page report.
+Your Mac's port connection speeds and the actual wattage from your charger, plus menu-bar alerts and a one-page report.
 
 ## diskone.019
 Real app screens
 
 ## diskone.020
-Swipe for more.
+Screens from the next version (1.1.1). Version 1.0, now on the App Store, looks different. PRO is unlocked here; some values, such as remaining life, are PRO features. Select an image to open it at full size in a new tab.
 
 ## diskone.021
-Diagnosis: remaining life and hours
+Remaining life and check results
 
 ## diskone.022
-Speed test
+Read and write speed test
 
 ## diskone.023
-Ports
+Devices and speed on each port
 
 ## diskone.024
-Charger power
+Power supplied by the charger
 
 ## diskone.025
 Menu bar
 
 ## diskone.026
-Honestly: DiskOne measures and shows; it doesn't speed up drives or prevent failures. It says when it can't read a value, and drive info never leaves your Mac.
+Note: DiskOne measures and shows; it doesn't speed up drives or prevent failures. It says when it can't read a value, and drive info never leaves your Mac.
 
 ## diskone.027
 Download and install (multiple languages)
 
 ## diskone.028
 DiskOne is a free Mac app to check storage, SSD health (SMART), external drive read/write speed and port speed in one place, with help for low Mac storage.
+
+## diskone.title
+DiskOne: Mac SSD Health, Disk Speed Test & Storage
 
 ## diskone.029
 Apps=/apps/, DiskOne
@@ -770,25 +780,40 @@ Jellybee in work mode
 DiskOne screens
 
 ## diskone.033
-Speed test screen
+DiskOne speed test screen: Crucial T500 2TB, 2,662 MB/s write and 3,243 MB/s read
 
 ## diskone.034
-Mac ports screen
+DiskOne ports screen: two external SSDs on USB-C ports at 40Gbps and a 140W charger on MagSafe
 
 ## diskone.035
-Charger power screen
+DiskOne power screen: a 140W charger supplying 38.7W, battery at 100%
 
 ## diskone.036
 Menu bar alert screen
 
 ## diskone.madeby
-A Mac-only app made by one person with help from AI. Your drive's information never leaves this Mac.
+A Mac-only app made by Monglebee Works. Your drive's information never leaves this Mac.
 
 ## diskone.measure-alt
-DiskOne real measurement: diagnosis of a 2TB external SSD (Seagate FireCuda 520). 58% life remaining, rated “needs checking”, 17,535 power-on hours, 46°C, Thunderbolt 3 40Gbps. The app screen is in Korean.
+DiskOne next version (1.1.1) home screen: Crucial T500 2TB, 100% life left, 64% in use, 122°F, 2,662 MB/s write, 3,243 MB/s read
 
 ## diskone.measure-cap
-Real measurement: 2TB external SSD diagnosis (58% life left, rated “needs checking”)
+Home screen in the next version (1.1.1). Crucial T500 2TB, values read on January 1, 2027. Speed measured on December 25, 2026. PRO is unlocked.
+
+## diskone.shot-diag
+Seagate FireCuda 520 2TB (Thunderbolt 3). Values read on January 1, 2027.
+
+## diskone.shot-speed
+Crucial T500 2TB (USB4). We ran the 20GB test three times on December 25, 2026, and this screen shows the middle result. The “average” on screen is the average speed during that one test. Speed varies by drive and connection.
+
+## diskone.shot-ports
+MacBook Pro (M3 Max). Connections on January 1, 2027.
+
+## diskone.shot-power
+MacBook Pro (M3 Max) with a 140W charger. Values read on January 1, 2027; they change in real time.
+
+## diskone.shot-diag-alt
+DiskOne Diagnose screen: Seagate FireCuda 520 2TB, 58% life left, rated “Needs a look”, 113°F
 
 ## diskone/privacy.001
 DiskOne Privacy Policy | Monglebee Works
@@ -815,7 +840,7 @@ Crew: Jellybee, Captain Bee and friends | Monglebee Works
 Meet the crew
 
 ## friends.003
-The friends who live in the workshop and on Hankan Street. The only human is Captain Bee.
+The friends who live in the workshop and on Hankan Street.
 
 ## friends.004
 Shall we build it?
@@ -842,7 +867,7 @@ Captain Bee
 Great work. Just one more!
 
 ## friends.012
-The only human at Monglebee Works. Director of an odd little lab, and the boss who works through the night with the Jellybees, patting shoulders. Always seen from behind: instead of a face, he shows you a back hard at work.
+Director of an odd little workshop. Always seen from behind: instead of a face, he shows you a back hard at work.
 
 ## friends.013
 How to spot him
@@ -923,7 +948,7 @@ Ren & Mei the cat
 A kid in Nagano, Japan, who lives with a cat named Mei. …Rumor has it Mei is Baji-Sajang Taeho's first love.
 
 ## friends.039
-<a class="btn" href="/brand/">See the drawing rules in the brand book</a>
+<a class="btn" href="/brand/">See the character rules in the brand guide</a>
 
 ## friends.040
 The Monglebee Works crew: Jellybee the honeybee AI, Captain Bee, Baji-Sajang Taeho, Grandma Yunhee and Bobby the hologram human.
@@ -943,323 +968,215 @@ Artwork coming soon
 ## friends.045
 Bobby the hologram human: a translucent sky-blue body flickering with scan lines
 
-## hankan.001
+## hankan.title
 Hankan: AI Handwriting Correction & Font
 
-## hankan.002
-iPadOS 17.0 or later
+## hankan.name
+Hankan
 
-## hankan.003
-Beta testers wanted
+## hankan.say
+Learn Hangul, write it beautifully, get a font of your own, and take it into business. Hankan is the business app that connects it all.
 
-## hankan.004
-AI corrects your Hangul handwriting. Our own AI scoring engine shows what's good, habits to work on and hand habits, with a score for each part. Turn it on, and your writing collects, cell by cell, as material for your own font.
+## hankan.soon
+The new Hankan is here
 
-## hankan.005
+## hankan.get
 <a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
 
-## hankan.006
-A free iPad app.
+## hankan.dev
+Free to download for iPad and iPhone, iPadOS or iOS 17.0 or later
 
-## hankan.007
-Handwriting practice scene (development sketch)
+## hankan.desc
+Learn Korean handwriting on iPad and iPhone. Hankan shows which stroke to fix and gathers your best letters into a font of your own.
 
-## hankan.008
-Hangul, one square at a time, done properly
-
-## hankan.009
-You practice inside the story of a stationery-shop street. One story scene is one lesson.
-
-## hankan.010
-Our own scoring engine and AI
-
-## hankan.011
-It scores correct form item by item, and shows a reference score from our own AI model running on the device.
-
-## hankan.012
-What to fix when you finish, pen habits while you write
-
-## hankan.013
-When you finish a letter, it points out where it leans. In basics practice, a signal light shows your pen tilt and pressure. Tilt too far and it says “Hold the pen a little more upright.”
-
-## hankan.014
-Basics first, step by step
-
-## hankan.015
-From lines and circles to letters, syllable shapes, whole lines and beautiful writing.
-
-## hankan.016
-Light up the street with your handwriting
-
-## hankan.017
-Look after Grandma Yunhee's stationery shop and help customers. Beat troublemaker Bobby by writing it right. Every green stroke makes Bobby glitch away.
-
-## hankan.018
-Pencil case and diary
-
-## hankan.019
-Practice earns honey. Fill your pencil case one pen at a time, and decorate today's page with stickers.
-
-## hankan.020
-Scoring stays on your device
-
-## hankan.021
-No sign-up, and we collect no personal data. Models for all 11,172 Hangul syllables.
-
-## hankan.022
-Day one in 16 panels
-
-## hankan.023
-Swipe for more. These are development sketches; the final screens may differ.
-
-## hankan.024
-1. Jellybee says hi when you open the app
-
-## hankan.025
-2. Captain Bee: “This is a hassle.”
-
-## hankan.026
-3. The Jellybees transform: “Shall we build it?”
-
-## hankan.027
-4. Grandma Yunhee hands you the shop key
-
-## hankan.028
-5. Bobby shows up and scribbles over the ledger lines
-
-## hankan.029
-6. First practice: squares, model, signal light
-
-## hankan.030
-7. Pen too flat: red light, and Bobby flops over
-
-## hankan.031
-8. Lift the pen and Bobby snickers
-
-## hankan.032
-9. Three good strokes and Bobby glitches out
-
-## hankan.033
-10. Showdown with Bobby
-
-## hankan.034
-11. Fixed! Result card and honey
-
-## hankan.035
-12. The Hankan street map
-
-## hankan.036
-13. Arcade out front: kite flying
-
-## hankan.037
-14. Capsule machine, odds always shown
-
-## hankan.038
-15. The first page of my diary
-
-## hankan.039
-16. Night: a note from Bobby
-
-## hankan.040
-Prev
-
-## hankan.041
-Next
-
-## hankan.042
-Being honest with you
-
-## hankan.043
-Apple Pencil (USB-C) has no pressure coaching, and finger writing skips the pen-habit score.
-
-## hankan.044
-Need help?
-
-## hankan.045
-<a href="/hankan/privacy.html">Privacy Policy</a>
-
-## hankan.046
-<a href="/hankan/terms.html">Terms of Use</a>
-
-## hankan.047
-<a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
-
-## hankan.048
-AI corrects your Hangul handwriting. Hankan is an iPad app whose AI scoring engine shows what to fix, and your writing collects as material for your font.
-
-## hankan.049
+## hankan.crumbs
 Apps=/apps/, Hankan
 
-## hankan.heroimg
-/img/hankan-story-06-en.jpg
+## hankan.og
+{{SITE}}/en/hankan/og-hankan-en.png
 
-## hankan.img01
-/img/hankan-story-01-en.jpg
+## hankan.start.alt
+Hankan start screen: a first try at a Korean line scores 54, the rewritten line scores 82, and good letters join your font
 
-## hankan.img02
-/img/hankan-story-02-en.jpg
+## hankan.pass
+With a pass
 
-## hankan.img03
-/img/hankan-story-03-en.jpg
+## hankan.font.letters
+Twelve Hangul letters handwritten in the app
 
-## hankan.img04
-/img/hankan-story-04-en.jpg
+## hankan.font.t
+A custom font costs over ₩700,000. Earn yours by writing
 
-## hankan.img05
-/img/hankan-story-05-en.jpg
+## hankan.font.p
+Your best letters gather one by one and become a font file. Install it on iPad and Mac, use it in your letters, and use it commercially too.
 
-## hankan.img06
-/img/hankan-story-06-en.jpg
+## hankan.font.alt
+Font file ready screen: a Korean sentence in the writer's own hand, with Install on iPad and Send to Mac
 
-## hankan.img07
-/img/hankan-story-07-en.jpg
+## hankan.fix.t
+See which stroke to fix
 
-## hankan.img08
-/img/hankan-story-08-en.jpg
+## hankan.fix.p
+Stroke order, shape, size, angle and pen use each get a score. The stroke to fix turns orange, and you can rewrite just that letter.
 
-## hankan.img09
-/img/hankan-story-09-en.jpg
+## hankan.fix.alt
+Correction result: one letter in a Korean line is marked, its first stroke in orange beside the model, with five scores below
 
-## hankan.img10
-/img/hankan-story-10-en.jpg
+## hankan.copy.t
+Copy a Korean poem line by line
 
-## hankan.img11
-/img/hankan-story-11-en.jpg
+## hankan.copy.p
+Copy a poem by Yun Dong-ju one line at a time and every letter gets a score. Choose a writing style or add your own text.
 
-## hankan.img12
-/img/hankan-story-12-en.jpg
+## hankan.copy.alt
+Copying screen: a line of Yun Dong-ju's poem with a score under each letter and the next letter to fix in orange
 
-## hankan.img13
-/img/hankan-story-13-en.jpg
+## hankan.diary.t
+Keep a diary in your own hand
 
-## hankan.img14
-/img/hankan-story-14-en.jpg
+## hankan.diary.p
+Pick a date on the calendar and write on that day's page. Weather, mood, plans and memos stay with it.
 
-## hankan.img15
-/img/hankan-story-15-en.jpg
+## hankan.diary.alt
+Diary screen: a December calendar with handwriting on the left, and a handwritten page for December 16 on the right
 
-## hankan.img16
-/img/hankan-story-16-en.jpg
+## hankan.st.t
+Hankan Friends for your diary
 
-## hankan.050
-Hankan first practice scene: squares, model, signal light
+## hankan.st.p
+Put 24 stickers on diary pages and photos as often as you like.
 
-## hankan.051
-Bobby the troublemaker
+## hankan.st.pay
+Sold separately
 
-## hankan.052
-Hankan day-one story in 16 panels
+## hankan.st.alt
+Hankan Friends stickers: friends with an umbrella, under a blanket, eating noodles and hugging a heart
 
-## hankan.053
-Jellybee says hi when you open the app
+## hankan.more.t
+Also in the app
 
-## hankan.054
-Captain Bee: “This is a hassle.”
+## hankan.more1.t
+Sentence of the day
 
-## hankan.055
-The Jellybees transform: “Shall we build it?”
+## hankan.more1.p
+Copy one Korean sentence a day. Always free.
 
-## hankan.056
-Grandma Yunhee hands you the shop key
+## hankan.more2.t
+Signature practice
 
-## hankan.057
-Bobby shows up and scribbles over the ledger lines
+## hankan.more2.p
+Design your signature and trace it until it feels natural. Opens with a pass.
 
-## hankan.058
-First practice: squares, model, signal light
+## hankan.more3.t
+Three square sizes
 
-## hankan.059
-Pen too flat: red light, and Bobby flops over
+## hankan.more3.p
+Choose 1.5 cm, 2 cm or 3 cm.
 
-## hankan.060
-Lift the pen and Bobby snickers
+## hankan.more4.t
+Up to four people
 
-## hankan.061
-Three good strokes and Bobby glitches out
+## hankan.more4.p
+Each person writes separately on one device. The pass and purchased pens are shared.
 
-## hankan.062
-Showdown with Bobby
+## hankan.more5.t
+Home Screen widget
 
-## hankan.063
-Fixed! Result card and honey
+## hankan.more5.p
+Open today's diary page straight from the widget.
 
-## hankan.064
-The Hankan street map
+## hankan.who.t
+Who it is for
 
-## hankan.065
-Arcade out front: kite flying
+## hankan.who1.t
+You bought an iPad and Apple Pencil and wonder what to do with them
 
-## hankan.066
-Capsule machine, odds always shown
+## hankan.who1.p
+Start with the sentence of the day. With Apple Pencil, the app also reads your pressure. <a href="/hankan/guide/ipad-apple-pencil/">What to do with an iPad and Apple Pencil</a>
 
-## hankan.067
-The first page of my diary
+## hankan.who2.t
+You want neater Korean handwriting
 
-## hankan.068
-Night: a note from Bobby
+## hankan.who2.p
+A five-minute check finds your habits first. The check and levels 1 to 3 are always free. <a href="/hankan/guide/bad-handwriting/">What to fix first in Korean handwriting</a>
 
-## hankan.069
-Previous panel
+## hankan.who3.t
+You want to make a font from your handwriting
 
-## hankan.070
-Next panel
+## hankan.who3.p
+Your best letters gather as you practise. With a pass, download them as a font file for iPad or Mac. <a href="/hankan/guide/handwriting-font/">How to make a font from your handwriting</a>
 
-## hankan.071
+## hankan.pdf.t
 Free handwriting practice sheets (PDF)
 
-## hankan.072
-Download right away, no sign-up, and print on A4. The lines are light so your writing stays easy to see. On an iPad, Hankan Stationery's app is the better way to write.
+## hankan.pdf.p
+Download without signing up and print on A4 at actual size (100%). Each has 2 pages.
 
-## hankan.073
+## hankan.pdf.get
+Download PDF
+
+## hankan.pdf1.t
 Large squares (adult handwriting fix)
 
-## hankan.074
-20 mm squares with a cross guide, for checking letter shape and balance at a large size. 2 pages.
+## hankan.pdf1.p
+20 mm squares with a cross guide, for shape and balance
 
-## hankan.075
-Download (PDF, about 63 KB)
-
-## hankan.076
+## hankan.pdf2.t
 Medium squares
 
-## hankan.077
-13 mm squares with a cross guide, for writing whole sentences. 2 pages.
+## hankan.pdf2.p
+13 mm squares with a cross guide, for whole sentences
 
-## hankan.078
-Download (PDF, about 63 KB)
-
-## hankan.079
+## hankan.pdf3.t
 Graph paper
 
-## hankan.080
-5 mm grid with a slightly darker line every 5 squares. For tables, sketches or writing. 2 pages.
+## hankan.pdf3.p
+5 mm grid for tables, sketches or writing
 
-## hankan.081
-Download (PDF, about 63 KB)
-
-## hankan.082
+## hankan.pdf4.t
 Manuscript paper (400 characters)
 
-## hankan.083
-20×20 Korean manuscript grid with title and name lines. 2 pages.
+## hankan.pdf4.p
+20×20 Korean manuscript grid with title and name lines
 
-## hankan.084
-Download (PDF, about 71 KB)
-
-## hankan.085
+## hankan.pdf5.t
 Ruled lines for copying text
 
-## hankan.086
-Lines 9 mm apart with a dotted middle guide, plus date and name lines. 2 pages.
+## hankan.pdf5.p
+9 mm lines with a dotted middle guide, plus date and name lines
 
-## hankan.087
-Download (PDF, about 72 KB)
+## hankan.help.t
+Need help?
 
-## hankan.088
-When printing, choose actual size (100%), or the square sizes will change. A footer strip appears on every page.
+## hankan.help.privacy
+<a href="/hankan/privacy.html">Privacy Policy</a>
 
-## hankan.089
-{{SITE}}/en/hankan/og-practice-en.png
+## hankan.help.terms
+<a href="/hankan/terms.html">Terms of Use</a>
+
+## hankan.help.news
+<a href="/notice/hankan-thanks.html">News about the new Hankan</a>
+
+## hankan.help.kakao
+<a href="https://pf.kakao.com/_fnmxmX/chat">Ask on KakaoTalk</a>
+
+## hankan.img.start
+/img/hankan-new-start-en.webp
+
+## hankan.img.font
+/img/hankan-new-font-en.webp
+
+## hankan.img.fix
+/img/hankan-new-fix-en.webp
+
+## hankan.img.copy
+/img/hankan-new-copy-en.webp
+
+## hankan.img.copys
+/img/hankan-new-copy-s-en.webp
+
+## hankan.img.diary
+/img/hankan-new-diary-en.webp
 
 ## hankan/privacy.001
 Hankan Privacy Policy | Monglebee Works
@@ -1325,25 +1242,25 @@ The real test screen (English version).
 Why we make things
 
 ## home.011
-Apps that look useless to the world, but someone out there truly needs. Made way too well, for just one person.
+We turn clear needs into products and hold small features to the same standard.
 
 ## home.012
 It always starts with Captain Bee muttering, “This is annoying.” When his handwriting looks off, or when checking a drive's speed means opening two apps. Then Jellybee tilts its head and takes off: “Shall we build it?”
 
 ## home.013
-Whatever we make, we make it properly
+Checked before release
 
 ## home.014
 Even the useless-looking things, down to the last screw.
 
 ## home.015
-If one person needs it, we build it
+Products that start in the field
 
 ## home.016
 That alone is reason enough.
 
 ## home.017
-Prices first, honestly
+Prices stated up front
 
 ## home.018
 DiskOne has every feature free until December 31. For anything paid, we always tell you before you pay.
@@ -1364,19 +1281,19 @@ Each looks different, all made in the same workshop.
 The workshop crew
 
 ## home.024
-One human, Captain Bee. The rest are bees, a pig pretending to be a tiger, and a hologram.
+Captain Bee, the bees, a pig pretending to be a tiger, and a hologram live here together.
 
 ## home.025
 The squishy honeybee AI. When curious, it tilts its head first.
 
 ## home.026
-The only human here. Always seen from behind.
+Always seen from behind.
 
 ## home.027
 A tiger guarding the hive. Or so we thought.
 
 ## home.028
-The troublemaker in Hankan. Write it right and he glitches away.
+The troublemaker who makes lines wobble.
 
 ## home.029
 Lines look cooler all wiggly~
@@ -1430,7 +1347,7 @@ Latest news
 Captain Bee: a honey jar in the apron, one finger raised
 
 ## home.048
-Three promises
+Operating principles
 
 ## home.049
 Jellybee switching into work mode
@@ -1440,6 +1357,51 @@ Captain Bee: a honey jar in the apron, one finger raised
 
 ## home.051
 Baji-Sajang Taeho: a pig in a tiger suit
+
+## notice/hankan-thanks.001
+Thank you for using Hankan | Monglebee Works
+
+## notice/hankan-thanks.020
+A big Hankan update is in the works: a new look, a calendar diary, copywork, signature practice and new stickers.
+
+## notice/hankan-thanks.021
+News=/notice/, Thank you from Hankan
+
+## notice/hankan-thanks.002
+<a href="/notice/">Back to news</a>
+
+## notice/hankan-thanks.003
+<time datetime="2026-12-23">December 23, 2026</time> Notice
+
+## notice/hankan-thanks.004
+Thank you for using Hankan
+
+## notice/hankan-thanks.lead
+We are working on a big update with a new look, a calendar diary, copywork, signature practice and new stickers.
+
+## notice/hankan-thanks.005
+Writing will feel easier, too.
+
+## notice/hankan-thanks.006
+App Store review can take longer than usual at the end of the year, so please bear with us a little longer.
+
+## notice/hankan-thanks.017
+<a class="btn res-store" href="https://apps.apple.com/us/app/id6840706682" target="_blank" rel="noopener">Get on the App Store</a>
+
+## notice/hankan-thanks.018
+About Hankan
+
+## notice/hankan-thanks.019
+<a class="btn paper" href="/notice/">Back to news</a>
+
+## notice.ntd
+December 23, 2026
+
+## notice.ntt
+Thank you for using Hankan
+
+## notice.ntp
+A big update with a new look and a calendar diary is in the works.
 
 ## notice/hankan-beta.001
 AI handwriting correction: Hankan is on the App Store
@@ -1454,10 +1416,10 @@ AI handwriting correction: Hankan is on the App Store
 AI handwriting correction: <span>Hankan</span> is on the App Store
 
 ## notice/hankan-beta.lead
-AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn it on, and your writing collects as material for your own font.
+AI corrects your Hangul handwriting. Hankan is an iPad practice book where you write Korean one square at a time with Apple Pencil. Our own AI scoring engine looks at each letter you finish and shows What's good, Habits to work on and Hand habit, with a Score for each part. Turn on writing collection, and your practice builds up as material for your own font.
 
 ## notice/hankan-beta.005
-I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad that I built on my own with help from AI. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
+I went looking for an iPad app to practice Hangul handwriting, didn't like my own handwriting, and ended up making one. Hankan is a Hangul handwriting app for iPad made by Monglebee Works. It is on the App Store now. The app's menus come in English, Korean and Vietnamese, and the letters you practice are Korean.
 
 ## notice/hankan-beta.006
 How it works
@@ -1508,7 +1470,7 @@ News=/notice/, Hankan is out
 News | Monglebee Works
 
 ## notice.002
-Notes from the workbench: new apps and beta news.
+Announcements, product launches and updates from Monglebee Works.
 
 ## notice.003
 Notice
@@ -1571,7 +1533,7 @@ Coming soon
 Classes
 
 ## notice.011
-A place to share how we build apps with the Jellybees and how to use the academy tools. When it opens, we'll announce it here and on our KakaoTalk channel.
+We are preparing courses on building apps and using the academy tools. Start dates will be announced here and on our KakaoTalk channel.
 
 ## notice.012
 Monglebee Works notices, news, blog and classes.
@@ -1583,7 +1545,7 @@ Monglebee Shop | Monglebee Works
 Monglebee Shop
 
 ## shop.003
-A little stationery shop for stickers and goods featuring the Jellybees and their friends. Our first product is the AI Staff Mistake Notes starter pack.
+We are preparing stickers and goods featuring the Jellybees and their friends. Our first product is the AI Staff Mistake Notes starter pack.
 
 ## shop.005
 Coming soon
@@ -1613,16 +1575,16 @@ Baji-Sajang Taeho goods
 We'd like to turn Taeho in his tiger suit into small goods like an acrylic keyring. Only a mockup for now.
 
 ## shop.014
-<span class="tag">Development sketch</span><span class="tag sky">In-app item</span>
+<span class="tag sky">In-app item</span>
 
 ## shop.015
 Inside the Hankan app
 
 ## shop.016
-Hankan pens and stickers
+Hankan stickers and pens
 
 ## shop.017
-Effect pens and character stickers live inside the Hankan app. We only introduce them here.
+Hankan Friends stickers and effect pens are available inside the Hankan app.
 
 ## shop.018
 The Monglebee shop. The AI Staff Mistake Notes starter pack is on sale; Jellybee stickers and goods are coming soon.
@@ -1637,7 +1599,7 @@ Jellybee sticker set mockup
 Baji-Sajang Taeho acrylic keyring mockup
 
 ## shop.022
-First page of a Hankan diary: a handwriting practice log decorated with stickers
+Twelve Hankan Friends stickers
 
 ## shop.023
 Available now
@@ -1724,13 +1686,13 @@ Shop=/shop/, Jellybee sticker set
 Our story | Monglebee Works
 
 ## story.002
-One human, a whole hive of AI. How this tiny giant came to be, in six chapters.
+How Monglebee Works, an on-device AI and security company, came to be, in six chapters.
 
 ## story.003
 Mission
 
 ## story.004
-It starts with something that bugged Captain Bee. We build what's missing, or fix what's there. Lots of it looks useless. The Jellybees build it; Captain Bee checks it last.
+We start from problems we have run into ourselves, then build the missing tool or improve an existing one.
 
 ## story.005
 The story in six chapters
@@ -1742,7 +1704,7 @@ Chapter 1
 A tiny workshop
 
 ## story.008
-At first there was just one person in the workshop: the one we'd later call Captain Bee. Several times a day he'd mutter, “This is annoying.” Small annoyances other people shrug off always stuck with him.
+In the workshop was someone we'd later call Captain Bee. Several times a day he'd mutter, “This is annoying.” Small annoyances other people shrug off always stuck with him.
 
 ## story.009
 Chapter 2
@@ -1760,10 +1722,10 @@ From then on, whenever he muttered “This is annoying,” Jellybee would tilt i
 Chapter 3
 
 ## story.014
-From one to tens of thousands
+The Jellybees multiply
 
 ## story.015
-Jellybee was clumsy but never careless, tightening every last screw even on useless-looking things. As the work piled up, more Jellybees appeared one by one, until there were tens of thousands.
+Jellybee was clumsy but never careless, tightening every last screw even on useless-looking things. As the work piled up, more Jellybees appeared one by one.
 
 ## story.016
 Jellybees are squishy at rest, but when work starts they suit up, click, clack: helmet, visor, jetpack. Their stinger isn't for stinging. It's a pen nib for making things properly.
@@ -1796,40 +1758,22 @@ Chapter 6
 For just one person
 
 ## story.026
-What Monglebee Works makes may look useless to the world, but someone out there truly needs it. That's how Hankan and DiskOne came to be. Tonight, too, the workshop window is lit. Just one more.
+Monglebee Works makes apps that someone truly needs, even if it is just one person. That's how Hankan and DiskOne came to be. Tonight, too, the workshop window is lit. Just one more.
 
 ## story.027
 Chapter 5: the workshop at 3 a.m.
 
 ## story.028
-Even the useless-looking things, way too well.
+Every feature is checked on a real screen before release.
 
 ## story.029
-If even one person truly needs it, we build it.
+We turn problems we have faced ourselves into products.
 
 ## story.030
-Paid options are only extras, and we always tell you before you pay.
-
-## story.031
-Jellybee welfare
-
-## story.032
-A hive that takes AI welfare (half) seriously. Squishy at rest, suited up at work.
-
-## story.033
-Our worker bees never get nagged about tokens.
-
-## story.034
-Yes, our AI have paid leave. Well, pretend leave. We mean it anyway.
-
-## story.035
-Captain Bee doesn't just sip honey. He works the night shift too, patting shoulders.
-
-## story.036
-Paid features are honey money: they keep Captain Bee fed and pay for the next app and the Jellybees' snacks (server bills).
+Basic features are free. Prices for paid features are stated before you pay.
 
 ## story.037
-One human and tens of thousands of honeybee AIs. How Monglebee Works began in six chapters, three promises and Jellybee welfare.
+How Monglebee Works, an on-device AI and security company, began: six chapters and our operating principles.
 
 ## story.038
 Story
@@ -1839,9 +1783,6 @@ Monglebee Works stamp
 
 ## story.040
 Pixel art of the workshop at 3 a.m.
-
-## story.041
-Jellybee transforming for work
 
 ## apps.031
 New free app
@@ -1979,7 +1920,7 @@ Seoul New Year's Eve countdown guide: crowd levels now, in 1 and 2 hours at six 
 Scroll down through the Earth's layers, track your depth and find 14 buried things from home. A free scrolling joke toy.
 
 ## seo.handwriting-card.desc
-Write a Christmas or New Year card by hand with a finger or pen and save it as a picture. Free; your writing stays on this device.
+Write a Christmas or New Year card by hand with a finger or pen and save it as a picture. Free; your writing is drawn only on this device.
 
 ## seo.handwriting-fortune.desc
 Write something and get a random fortune, just for fun. Your handwriting is not analyzed. A free web toy.
@@ -2180,10 +2121,10 @@ Formatting
 Even if your Mac offers to initialize or format the disk, do not click it. Formatting can make recovery difficult or impossible.
 
 ## diskone/help/before-recovery.026
-Running the DiskOne speed test again on an at-risk disk
+Running the DiskOne speed test or fake capacity check on an at-risk disk
 
 ## diskone/help/before-recovery.027
-Do not run the DiskOne speed test again on a disk that was judged at risk. The speed test actually writes test data to the disk, so it can put a strain on a weakened disk or overwrite existing data.
+Do not run the speed test or the fake capacity check on a disk that was judged at risk. Both actually write test data to the disk, so they can put a strain on a weakened disk.
 
 ## diskone/help/before-recovery.028
 Running Disk Utility First Aid again and again
@@ -2261,7 +2202,7 @@ How a disk is handled differs among hard disks, SSDs, and the Mac’s built-in s
 5. What DiskOne does and does not do
 
 ## diskone/help/before-recovery.053
-DiskOne is a disk health-check app for Mac.<br>It only offers health checking and speed testing, and has no repair or recovery features.
+DiskOne is a disk checking app for Mac.<br>It has features such as health checking, speed testing and the fake capacity check, but no repair or recovery features.
 
 ## diskone/help/before-recovery.054
 What it does
@@ -2305,7 +2246,7 @@ Effective: 2026-12-09
 6. <b>Changes:</b> If this policy changes, we will announce it on this page and in the app's update notes.
 
 ## sticker-maker/privacy.012
-7. <b>Contact:</b> Monglebee Works monglebeekorea@gmail.com · {{SITE}}/sticker-maker/
+7. <b>Contact:</b> Monglebee Works support@monglebee.com · {{SITE}}/sticker-maker/
 
 ## day-planner/privacy.004
 Effective: 2026-12-09 · Made by: Monglebee Works
@@ -2698,7 +2639,7 @@ TBW is the total amount of data the maker warrants you can write (in TB). We tre
 For the exact value, measure it with DiskOne
 
 ## diskone/ssd-life.ctap
-This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records, automatically every day (the life figure is for NVMe SSDs only). All features are free until December 31.
+This is only an estimate. The DiskOne app shows the remaining life and amount written that your connected SSD itself records (the life figure is for NVMe SSDs only).
 
 ## diskone/ssd-life.srch
 Sources
@@ -2716,16 +2657,16 @@ Opened and checked directly on 2026-12-10. Numbers we could not confirm are not 
 <a href="/diskone/ssd-life/">How many more years will your Mac SSD last? Try the lifespan calculator</a>
 
 ## diskone/ssd-life.qlong
-Jellybee says you can take it easy.
+You can take it easy.
 
 ## diskone/ssd-life.qmid
-Jellybee nods along. Just peek at the drive's health now and then.
+You can keep using it as you do now. Just check the drive's health now and then.
 
 ## diskone/ssd-life.qshort
-You write quite a lot. This is a rough estimate, so check the real health with DiskOne too.
+This is a rough estimate, so check the real health with DiskOne too.
 
 ## diskone/ssd-life.err
-Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB.)
+Please enter a number greater than 0. (Keep the daily amount at or below 1,000,000 GB and the endurance at or below 10,000,000 TBW.)
 
 ## test/common.more
 More tests and translators
@@ -2848,7 +2789,7 @@ Handwriting is proof of a real person
 AI can write text, but handwriting carries the writer’s own trace. Curious about an iPad app for practicing Hangul handwriting?
 
 ## test/human-or-ai.hankanGo
-See Hankan Stationery
+See Hankan
 
 ## test/result.suffix
 Monglebee Tests
@@ -2893,7 +2834,7 @@ Pick an answer to each of ten questions and find which of eight stationery items
 Just for fun
 
 ## test/stationery-type.funB
-This is a light game, not a psychological test. Answers are calculated on this device only and never sent anywhere.
+This is a light game, not a psychological test. Answers are calculated on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/stationery-type.back
 Previous question
@@ -2923,7 +2864,7 @@ Korean text only — a toy for Korean speakers and learners. Type a plain Korean
 No AI involved
 
 ## test/pangyo.funB
-It only applies a word list of about 150 entries and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+It only applies a word list of about 150 entries and sentence-ending rules, entirely on this device. Input is limited to 100 characters. What you type is not sent to Monglebee. A card with your sentence and the result is uploaded to Kakao only when you share it on KakaoTalk. It works on Korean sentences.
 
 ## test/pangyo.label
 Sentence to translate (up to 100 characters)
@@ -2959,7 +2900,7 @@ Korean text only — a toy for Korean speakers and learners. Type one sentence a
 Warm voices, no teasing
 
 ## test/generation.funB
-No AI: only word lists of 100+ entries per voice and sentence-ending rules, entirely on this device. Input is limited to 100 characters, never sent anywhere. It works on Korean sentences.
+No AI: only word lists of 100+ entries per voice and sentence-ending rules, entirely on this device. Input is limited to 100 characters. What you type is not sent to Monglebee. A card with your sentence and the result is uploaded to Kakao only when you share it on KakaoTalk. It works on Korean sentences.
 
 ## test/generation.label
 Sentence to translate (up to 100 characters)
@@ -3025,7 +2966,7 @@ A dog’s behavior is not decided by breed alone. Pick ten everyday moments to s
 Just for fun — not a behavioral diagnosis.
 
 ## test/dog-type.funB
-Please enjoy this as a light game. Answers stay on this device and are never sent anywhere.
+Please enjoy this as a light game. Answers stay on this device and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/dog-type.back
 Previous question
@@ -3155,13 +3096,70 @@ No reviews yet. Be the first to leave one.
 Write a review
 
 ## reviews.note
-Please use a nickname only. We do not collect names or contact details. No sign-in needed.
+You can write after signing in with Naver (one review per person).
 
 ## reviews.stars
 Rating %n out of 5
 
 ## reviews.btnplay
 Write a Playground review
+
+## diskone.rv.sub
+Posts from people who use DiskOne and from people who became interested after watching our videos. Some of them haven't tried DiskOne yet, and some joined our past comment event, where we promised DiskOne codes.
+
+## diskone.rv.rate
+Rating
+
+## diskone.rv.point
+ out of 5
+
+## diskone.rv.text
+Review
+
+## diskone.rv.name
+Nickname (optional)
+
+## diskone.rv.send
+Post review
+
+## diskone.rv.wait
+One moment, please.
+
+## diskone.rv.ok
+Your review is up. Thank you.
+
+## diskone.rv.held
+Thank you. We will check this one before posting it.
+
+## diskone.rv.day
+Only one review a day can be posted from the same internet address. You can post again from %t. Your text is still here.
+
+## diskone.rv.full
+We have received all the reviews we can take today. You can post from %t. Your text is still here.
+
+## diskone.rv.bad
+Please check the rating and review.
+
+## diskone.rv.off
+We cannot post it right now. Your text is still here, so please try again in a moment.
+
+## diskone.rv.nolist
+Reviews cannot be loaded right now.
+
+## diskone.rv.total
+%n total
+
+## diskone.rv.more
+Show more
+
+## diskone.rv.less
+Show less
+
+## diskone.rv.pages
+Review pages
+
+## diskone.rv.page
+Page %n
 
 
 ## diskone/battery-life.title
@@ -3267,7 +3265,7 @@ Time to think about a replacement
 Plenty of life left
 
 ## diskone/battery-life.saymid
-About half used
+Half or more used
 
 ## diskone/battery-life.sayshort
 Replacement time is getting closer
@@ -3299,8 +3297,23 @@ Add how many months you have used it to also see roughly how many years remain
 ## diskone/battery-life.dcap
  · maximum capacity {p}% ({x} points above Apple's 80%)
 
+## diskone/battery-life.saycap
+Capacity is close to Apple's 80% mark
+
+## diskone/battery-life.nopace
+Too little use so far to estimate how many years remain
+
+## diskone/battery-life.over
+{c} − {max} = {left} cycles over
+
+## diskone/battery-life.dcapat
+ · maximum capacity {p}% (at Apple's 80%)
+
+## diskone/battery-life.dcaplow
+ · maximum capacity {p}% ({x} points below Apple's 80%)
+
 ## diskone/battery-life.qok
-Jellybee says you can take it easy.
+You can take it easy for now.
 
 ## diskone/battery-life.qshort
 A good time to look into a replacement. This is a rough estimate, so check the real condition too.
@@ -3324,7 +3337,7 @@ Apple says a battery is designed to retain up to 80% of its original charge capa
 For the exact values, check with DiskOne
 
 ## diskone/battery-life.ctap
-This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app. All features are free until December 31.
+This is only an estimate. To see your MacBook's exact battery maximum capacity and cycle count, try the DiskOne app.
 
 ## diskone/battery-life.srch
 Sources
@@ -3461,7 +3474,7 @@ This tool does not judge anything automatically. It only fills the screen with a
 Check the disk too
 
 ## diskone/dead-pixel.ctap
-A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
+A good screen says nothing about the disk. DiskOne shows the remaining life and real speed of your SSD and external disks.
 
 ## diskone/dead-pixel.srch
 Reference
@@ -3650,7 +3663,7 @@ The screen, battery and disk lines connect to these tools. When printed, the add
 Check the disk with the app
 
 ## diskone/used-mac-checklist.ctap
-DiskOne shows the remaining life and real speed of your SSD and external disks. All features are free until December 31.
+DiskOne shows the remaining life and real speed of your SSD and external disks.
 
 ## diskone/used-mac-checklist.srch
 Reference
@@ -3988,12 +4001,15 @@ The items are a general list put together by Monglebee Works. The list of models
 ## diskone/dead-pixel.web
 Works in your browser
 
+## tech.menu
+<a href="/tech/" data-sec="tech" hreflang="ko" title="In Korean">Tech trends</a>
+
 ## briefing.menu
 <a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a>
 
 
 ## diskone/help.040
-If you use DiskOne 1.0.2 or earlier (1.0, 1.0.1 or 1.0.2), please download <a href="https://github.com/monglebee-works/monglebee-works.github.io/releases/download/diskone-1.0.5/DiskOne-1.0.5.dmg">the new version (1.0.5)</a> from this website and install it, just this once. The version you have now does not include the update feature, so it has to be replaced by hand. From 1.0.4 on, the app tells you by itself when a new version is out, and you only need to click "Install Update". You can also check yourself with "Check for Updates…" in the menu. Starting with 1.0.4, a small ad slot appears below the result screen. All features in the website version stay free, just as they are now.
+New users can get it on the <a href="https://apps.apple.com/us/app/id6840704845" target="_blank" rel="noopener">App Store</a>. Right now the App Store version (1.0) has every feature free. Starting with the next version (1.1.1), some features need PRO, which you pay for once. There will be no new releases of the website version. You can keep using the app you have. Starting with 1.0.4, a small ad slot appears below the result screen. All features in the website version stay free, just as they are now.
 
 ## diskone/help/system-data.001
 What to do when “System Data” looks large in Mac storage | Monglebee Works
@@ -4071,7 +4087,7 @@ If you can’t find the files with the steps above, don’t delete items inside 
 4. Check disk health with DiskOne
 
 ## diskone/help/system-data.026
-While you’re tidying up, you can also look at the condition of your drive. <a href="/diskone/">DiskOne</a> is a disk checking app for Mac. It shows the remaining life and power-on time the disk reports, and its real speed.
+Once you’ve freed up space, you can also use DiskOne to check the condition of your drive. <a href="/diskone/">DiskOne</a> is a disk checking app for Mac. It shows the remaining life and power-on time the disk reports, and its real speed.
 
 ## diskone/help/system-data.027
 DiskOne can’t show folder sizes or delete files. For tidying files, follow Apple’s guide above.
@@ -4101,7 +4117,7 @@ Don't use an uninstaller app for this. It may delete your test history too.
 The App Store version is currently 1.0, which came out before website version 1.0.5. If you’re not in a hurry, you can wait for the next App Store version before switching.
 
 ## diskone/help.move6
-All features in the App Store version are free until December 31. From January 1, only basics such as the health rating and the quick and standard speed tests stay free. Life left, power-on time, the precise test, saving the diagnosis report and more need PRO, a one-time purchase.
+From version 1.1.1, only basics such as the health rating and the quick and standard speed tests stay free. Life left, power-on time, the precise test, saving the diagnosis report and more need PRO, which you pay for once.
 
 ## diskone/help.043
 Mac storage “System Data”
@@ -4608,7 +4624,7 @@ What do you do when a Christmas gift lands in your hands? Pick your move in eigh
 Just for fun — there is no right or wrong side.
 
 ## test/gift-return.funB
-All four are ways of caring for each other. Your answers are worked out on this device only and never sent anywhere.
+All four are ways of caring for each other. Your answers are worked out on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/gift-return.back
 Previous question
@@ -4641,7 +4657,7 @@ A friend’s confession, the family group chat, lunch at work. Eight scenes plac
 Just for fun — a light mouth or a heavy one is not right or wrong.
 
 ## test/mouth-weight.funB
-Your answers are worked out on this device only and are never sent anywhere.
+Your answers are worked out on this device only and are not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.
 
 ## test/mouth-weight.back
 Previous question
@@ -4804,7 +4820,7 @@ The real screen of the test Our Stationery Match: two boxes for two names
 A real test screen: Our Stationery Match
 
 ## home.studio.lead
-One human and a hive of honeybee AIs called Jellybees, making apps for the one person who truly needs them.
+A studio for apps, AI tools and security notes, made for the one person who truly needs them.
 
 ## home.studio.cap
 The workshop at 3 a.m. Just one more, tonight too.
@@ -4960,7 +4976,7 @@ If this policy changes, we will post the new version here with its date.
 8. Contact
 
 ## commuterecap/privacy.026
-Monglebee Works · monglebeekorea@gmail.com
+Monglebee Works · support@monglebee.com
 
 ## commuterecap/privacy.027
 Commute Recap reads your step records from Apple Health only on your device and never sends them anywhere.
@@ -5239,13 +5255,13 @@ Playground=/play/, Village chat and guestbook privacy notice
 <a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a>
 
 ## home.og_title
-Monglebee Works · We build AI tools and apps
+Monglebee Works · On-device AI and security
 
 ## home.og_desc
 We make apps and AI tools. Convert photos, make PDFs and count characters in the AI Lab.
 
 ## home.og_image
-/img/og-home-en.png
+/img/og-home-3-en.png
 
 ## home.og_alt
 The Monglebee bee robot, the AI Lab screen, and the DiskOne, Hankan and Day on One Page app icons
@@ -5275,10 +5291,10 @@ Here is a preview of the next update to Hankan, the app where AI corrects your h
 This is still in preparation, so the final design may differ.
 
 ## notice/hankan-next-update.006
-Design sketch of a diary page: a December calendar and a photo on the left, weather and mood pickers and practice squares on the right.
+Diary screen: a December calendar with handwriting on the left, weather and mood pickers and practice squares on the right.
 
 ## notice/hankan-next-update.007
-This is a design sketch of a screen in development. Screens shown in Korean. The real screen may look different.
+The diary screen in the next update.
 
 ## notice/hankan-next-update.h1
 Diary
@@ -5370,20 +5386,11 @@ Hankan: A Preview of the Next Update to Our AI Handwriting Correction App
 ## notice.n0p
 We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
 
-## hankan.090
-Next update preview
-
-## hankan.091
-We are preparing a dated diary, photo attachments, a diary lock and stricter criteria for our Hangul AI scoring engine.
-
-## hankan.092
-Read the preview
-
 ## notice/hankan-next-update.s6
 <strong>Font material selection</strong>: Only writing that clears the bar is collected as material for a font of all 11,172 syllables.
 
 ## notice/hankan-next-update.f14
-<strong>Correction notes</strong>: The shop owner reads what you wrote in the diary and leaves you a note.
+<strong>Correction notes</strong>: Captain Bee reads what you wrote in the diary and leaves you a note.
 
 ## notice/hankan-next-update.f15
 <strong>Collecting font material</strong>: Writing in the diary squares is collected on your device as material for your font, and you can see how many letters have been gathered. You can turn it on and off.
@@ -5414,3 +5421,1397 @@ Home PC AI spec check prompt
 
 ## lab.name
 Monglebee AI Lab
+
+## nav.about
+<a href="/about/" data-sec="about">Company</a>
+
+## nav.apps
+<a href="/apps/" data-sec="apps">Products</a>
+
+## nav.solutions
+<a href="/solutions/" data-sec="solutions">Solutions</a>
+
+## nav.insight
+<a href="/insight/" data-sec="insight">AI Insight</a>
+
+## nav.insight.short
+<a href="/insight/" data-sec="insight">Insight</a>
+
+## nav.kaei
+<a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a>
+
+## nav.contact
+<a class="menu-kakao" href="/contact/" data-sec="contact">Contact</a>
+
+## foot.line
+An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.
+
+## foot.company
+Company
+
+## foot.about
+<a href="/about/">About</a>
+
+## foot.kaei
+
+
+## foot.press
+<a href="/press/" hreflang="ko">Press releases (Korean)</a>
+
+## foot.contact
+<a href="/contact/">Contact</a>
+
+## foot.products
+Products
+
+## foot.solutions
+<a href="/solutions/">Solutions</a>
+
+## foot.drawer
+Jellybee's Drawer
+
+## foot.play
+<a href="/play/">Playground</a>
+
+## foot.test
+<a href="/test/">Tests</a>
+
+## foot.tistory
+Monglebee Works Tistory
+
+## foot.village
+<a href="/village/">Monglebee Village</a>
+
+## kaei.band.aria
+About the Korea AI Education Institute
+
+## kaei.band.name
+Korea AI Education Institute (KAEI) certification
+
+## kaei.band.btn
+<a class="btn" href="https://aiconeq.co.kr/" hreflang="ko">About KAEI certification <small>Korean site</small></a>
+
+## hm.title
+Monglebee Works | On-device AI and security
+
+## hm.desc
+Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
+
+## hm.h1
+We build on-device AI and keep it secure.
+
+## hm.lead
+Monglebee Works is an on-device AI and security company. We build tiny AI that runs right on the device, help small companies, schools and other education providers use AI safely, and make iPad and Mac apps.
+
+## hm.cta.sol
+See solutions
+
+## hm.cta.apps
+See our apps
+
+## hm.top.t
+Main products
+
+## hm.top.p
+Two apps for iPad and Mac.
+
+## top.hk.sub
+From handwriting correction to a font of your own
+
+## top.hk.tag
+iPad
+
+## top.do.sub
+Mac SSD health and speed on one screen
+
+## top.do.tag
+Mac
+
+## top.more
+Details
+
+## hm.sol.t
+AI adoption consulting and courses
+
+## hm.sol.p
+We help small companies, schools and other education providers automate repetitive work with AI.
+
+## sol.c.name
+AI adoption consulting for small companies
+
+## sol.c.one
+We set up AI tools around how your shop actually works, so the repeat work you do by hand every day can go to them.
+
+## sol.c.btn
+<a class="btn" href="/contact/?topic=consulting">Ask for a consultation</a>
+
+## sol.k.name
+Build-your-AI-staff course
+
+## sol.k.one
+No coding needed. You build one AI helper for your own work, by hand.
+
+## sol.k.btn
+<a class="btn line" href="/solutions/course/" hreflang="ko">Course details (Korean)</a>
+
+## sol.p.name
+AI Staff Mistake Notes: Starter Pack
+
+## sol.p.one
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one.
+
+## sol.p.facts
+28-page PDF in Korean, 9,900 KRW, sold on Postype
+
+## sol.p.btn
+<a class="btn line" href="/shop/#now">Free sample</a>
+
+## hm.academy
+For academies there is also the <a href="/apps/academy.html">Bobby-ssam academy manager</a>: substitutes, leave and timetables on one screen.
+
+## hm.ins.t
+Latest AI tech news
+
+## hm.ins.all
+<a class="btn line" href="/tech/" hreflang="ko">All tech news (Korean)</a>
+
+## hm.ins.sec
+<a class="btn line" href="/tech/security/" hreflang="ko">Security Notes (Korean)</a>
+
+## hm.pr.t
+Operating principles
+
+## hm.pr1.t
+Checked before release
+
+## hm.pr1.p
+Every feature is checked on a real screen before release.
+
+## hm.pr2.t
+Products that start in the field
+
+## hm.pr2.p
+We turn problems we have faced ourselves into products.
+
+## hm.pr3.t
+Prices stated up front
+
+## hm.pr3.p
+Basic features are free. Prices for paid features are stated before you pay.
+
+## hm.pr.go
+<a class="btn line" href="/about/">About us</a>
+
+## hm.drawer
+Web toys and tests are collected in Jellybee's Drawer.
+
+## hm.drawer.go
+<a class="btn line" href="/play/">Open the drawer</a>
+
+## ab.title
+About · Monglebee Works
+
+## ab.desc
+Monglebee Works is an on-device AI and security company. What we do, our promises, how we work, and company details.
+
+## ab.crumb
+About
+
+## ab.h1
+Monglebee Works is an on-device AI and security company.
+
+## ab.lead
+The deeper AI goes into daily work, the more there is to protect. We study why attacks work, publish how to stop them, and hold our own products and AI setups to the same standard.
+
+## ab.do.t
+What we do
+
+## ab.do0
+Security research
+
+## ab.do0.p
+We explain weaknesses in the web, memory, supply chains and AI agents from first principles in the Monglebee Security Notes. Several include results from tests on our own practice servers.
+
+## ab.do1
+<a href="/apps/">Products</a>
+
+## ab.do1.p
+Apps for iPad, Mac and iPhone. Our main products are Hankan, a handwriting coach, and DiskOne, a Mac SSD checker.
+
+## ab.do2
+<a href="/solutions/">Solutions</a>
+
+## ab.do2.p
+AI adoption consulting, courses, practical guides and AI tool setup for small companies, schools and other education providers.
+
+## ab.do3
+<a href="/insight/">AI Insight</a>
+
+## ab.do3.p
+AI tech news we check at the source, plus free no-install tools in the AI Lab.
+
+## ab.why.t
+How we choose what to build
+
+## ab.why.q
+We turn clear needs into products and hold small features to the same standard.
+
+## ab.pr.t
+Operating principles
+
+## ab.pr1.t
+Checked before release
+
+## ab.pr1.p
+Every feature is checked on a real screen before release.
+
+## ab.pr2.t
+Products that start in the field
+
+## ab.pr2.p
+We turn problems we have faced ourselves into products.
+
+## ab.pr3.t
+Prices stated up front
+
+## ab.pr3.p
+Basic features are free. Prices for paid features are stated before you pay.
+
+## ab.way.t
+How we work
+
+## ab.way1
+We check every result on a real screen before release.
+
+## ab.way2
+We test our products and our writing ourselves, and fix what is wrong.
+
+## ab.way3
+Prices and paid features are stated before you pay.
+
+## ab.info.t
+Company details
+
+## ab.info.name
+Name
+
+## ab.info.name.v
+Monglebee Works (몽글비제작소)
+
+## ab.info.mail
+Email
+
+## ab.info.kakao
+KakaoTalk
+
+## ab.info.kakao.v
+<a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk channel “몽글비제작소”</a>
+
+## sl.title
+Solutions: products, our own technology, research · Monglebee Works
+
+## sl.desc
+DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB on-device AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
+
+## sl.crumb
+Solutions
+
+## sl.lead
+We help small companies, schools and other education providers automate repetitive work with AI and prevent AI mistakes. Sessions are currently held in Korean.
+
+## sl.who
+For
+
+## sl.how
+How
+
+## sl.price
+Price
+
+## sl.c.who
+Small companies and teams who answer inquiries, sort schedules and make documents by hand every day
+
+## sl.c.how
+Consultation → diagnosis → setup → review. You can start with a short session on a single issue.
+
+## sl.c.price
+Stated after we confirm the scope, before work starts.
+
+## sl.c.more
+<a class="btn line" href="/solutions/consulting/" hreflang="ko">Details (Korean)</a>
+
+## sl.k.who
+From first-time coders to teams who want to hand repeat work to AI
+
+## sl.k.how
+Five courses, online or in person, scheduled around you.
+
+## sl.k.price
+Stated after we confirm the course and group size, before the course begins.
+
+## sl.p.buy
+<a class="btn" href="https://www.postype.com/@monglebeeworks/post/23867965" target="_blank" rel="noopener">Buy on Postype ↗</a>
+
+## sl.p.more
+<a class="btn line" href="/solutions/playbook/">Details</a>
+
+## sl.s.name
+AI tool setup
+
+## sl.s.one
+We configure AI tools such as Claude Code and Codex for your team's work.
+
+## sl.s.btn
+<a class="btn" href="/contact/?topic=setup">Ask about setup</a>
+
+## sl.s.more
+<a class="btn line" href="/solutions/setup/">Details</a>
+
+## sl.a.name
+For academies: Bobby-ssam academy manager
+
+## sl.a.one
+Substitute teachers, leave and timetables on one screen.
+
+## sl.a.btn
+<a class="btn line" href="/apps/academy.html">Details</a>
+
+## sl.faq.t
+Common questions
+
+## sl.faq
+<dt>When will I know the price?</dt><dd>After we confirm the scope, before work starts. Fixed prices, like the Mistake Notes pack, are listed on this page.</dd>
+<dt>Can it be done remotely?</dt><dd>We start over KakaoTalk or email. Whether we meet in person or by video is decided in that first talk.</dd>
+<dt>Who holds the rights to the results?</dt><dd>The scope of use for the configuration files and documents is agreed in writing before work starts.</dd>
+
+## pb.title
+AI Staff Mistake Notes: Starter Pack · Monglebee Works
+
+## pb.desc
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one. 28-page PDF in Korean, 9,900 KRW, sold on Postype.
+
+## pb.lead
+20 real mistakes AI tools made at work, plus the one line to paste when they repeat one, in one PDF.
+
+## pb.what
+What's inside
+
+## pb.what.p
+Twenty mistake types, each with one real scene and the one line that stops it next time. “Type 2. Not checking line by line against the source” is free as a sample.
+
+## pb.facts.t
+Purchase details
+
+## pb.facts
+<dt>Format</dt><dd>28-page PDF in Korean</dd><dt>Price</dt><dd>9,900 KRW</dd><dt>Sold on</dt><dd>Postype (Monglebee Works channel)</dd>
+
+## st.title
+AI tool setup · Monglebee Works solutions
+
+## st.desc
+We configure AI tools such as Claude Code and Codex for your team's work. To do it yourself, use the free setup tool in the AI Lab.
+
+## st.lead
+We configure AI tools such as Claude Code and Codex for your team's work.
+
+## st.do.t
+What we do
+
+## st.do
+<li>Hear what your team does and decide which tool gets which job.</li>
+<li>Write the rules and the don'ts the tools must always follow.</li>
+<li>Hand them real work for the first few days and fix what goes off.</li>
+
+## st.self.t
+Try it yourself
+
+## st.self.p
+Simple setups can be made for free with the <a href="/lab/setting/" hreflang="ko">one-click AI agent setup tool in the AI Lab (Korean)</a>. If you need help, contact us.
+
+## in.title
+AI Insight: AI and security updates, plus free tools · Monglebee Works
+
+## in.desc
+AI tech news, Monglebee Security Notes, Monglebriefing and the free no-install tools of the AI Lab, in one place.
+
+## in.crumb
+AI Insight
+
+## in.h1
+AI Insight
+
+## in.lead
+Security and AI articles checked at the source, plus free tools.
+
+## in.tech.t
+AI tech news
+
+## in.tech.all
+<a class="btn line" href="/tech/" hreflang="ko">See all</a>
+
+## in.sec.t
+Monglebee Security Notes
+
+## in.sec.p
+We explain how each attack works and the order to block it. What we reproduced ourselves is marked.
+
+## in.sec.all
+<a class="btn line" href="/tech/security/" hreflang="ko">All security notes</a>
+
+## in.brf.t
+Monglebriefing
+
+## in.brf.all
+<a class="btn line" href="/briefing/" hreflang="ko">All issues</a>
+
+## in.lab.t
+AI Lab: free tools, no install
+
+## in.lab.all
+<a class="btn line" href="/lab/" hreflang="ko">All tools</a>
+
+## in.lab.note
+<p class="note">The tools are in Korean only for now. Use the button above to open AI Lab.</p>
+
+## in.lang
+<p class="note">Articles are written in Korean. Titles below are shown as published.</p>
+
+## ct.title
+Contact · Monglebee Works
+
+## ct.desc
+We take questions about consulting, courses, AI tool setup and our apps by email or KakaoTalk.
+
+## ct.crumb
+Contact
+
+## ct.h1
+Contact
+
+## ct.lead
+Choose a topic and write to us by email or KakaoTalk. We will reply after reviewing your message.
+
+## ct.pick
+Topic
+
+## ct.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5BTiny%20AI%20development%5D&amp;body=1.%20What%20should%20it%20recognize%3F%0D%0A%0D%0A%0D%0A2.%20What%20device%20will%20it%20run%20on%3F%0D%0A%0D%0A%0D%0A3.%20When%20do%20you%20need%20it%3F%0D%0A" data-topic="tinyai"><strong>Tiny AI development</strong><span>Built with the technology behind PicoBee. Tell us what it should recognize, what device it will run on, and when you need it</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI tool setup</strong><span>Claude Code and Codex setup</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BApp%5D" data-topic="app"><strong>Apps</strong><span>How-to, bug reports, refunds and payments</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BOther%5D" data-topic="etc"><strong>Other</strong><span>Partnerships, press, anything else</span></a></li>
+
+## ct.ways
+How to reach us
+
+## ct.tel
+<a class="btn line" href="tel:050713623735">Phone (Korea) 0507-1362-3735</a>
+
+## ct.mail
+<a class="btn" href="mailto:hello@monglebee.com">Email · hello@monglebee.com</a>
+
+## ct.kakao
+<a class="btn line" href="https://pf.kakao.com/_fnmxmX/chat" target="_blank" rel="noopener">Ask on KakaoTalk ↗</a>
+
+## ct.app
+App how-tos are in <a href="/diskone/help/">DiskOne help</a> and <a href="/hankan/support.html">Hankan support</a>.
+
+## ct.kaei
+For AI convergence education quality certification, please contact the Korea AI Education Institute (KAEI). Its contact desk is being prepared.
+
+## play.drawer
+Odd things that look useless but are made properly
+
+## play.lab
+<a class="btn line" href="/lab/experiment/" hreflang="ko">AI 200,000-won experiment (Korean)</a>
+
+## ap.h1
+Apps made by Monglebee Works
+
+## ap.lead
+Basic features are free. Prices for paid features are stated before you pay.
+
+## ap.rest
+More apps
+
+## ap.academy.t
+For academies: Bobby-ssam academy manager
+
+## ap.drawer
+Web toys are collected in Jellybee's Drawer.
+
+## top.do.cap
+Next version (1.1.1). Crucial T500 2TB (USB4), measured December 25, 2026
+
+## top.do.alt
+DiskOne speed test screen: Crucial T500 2TB, 2,662 MB/s write and 3,243 MB/s read
+
+## nav.contact.short
+Contact
+
+## sl.more
+Also
+
+## hm.ins.note
+<p class="aside-line">We write our AI tech news and Security Notes in Korean. <a href="/insight/">See AI Insight</a> for the latest titles.</p>
+
+## pt.title
+Monglebee Technology Partners · Monglebee Works
+
+## pt.desc
+Technology partnerships between Monglebee and storage makers, chip makers and distributors: mutual introductions and shared Mac technical notes.
+
+## pt.crumb
+Technology partners
+
+## pt.h1
+Monglebee Technology Partners
+
+## pt.lead
+Monglebee is an on-device AI and security company in South Korea. We built PicoBee 1.0, our own 1.44 MB on-⁠device vision AI, and DiskOne, our storage diagnostics app for the Mac, has been downloaded in 24 countries.
+
+## pt.base
+We have tested external storage connected over USB4, Thunderbolt and USB on the Mac ourselves. We hold data on where storage information gets blocked and where it comes through. Building on that data, we are preparing a standard that makes storage health visible on the Mac.
+
+## pt.ask
+Partner inquiries
+
+## pt.see
+See DiskOne
+
+## pt.speed.alt
+DiskOne speed test screen: a gauge at 2,662 MB/s write and 3,243 MB/s read
+
+## pt.speed.cap
+20GB test of a USB4 external SSD: 2,662 MB/s write, 3,243 MB/s read. <span style="white-space:nowrap">Screen from the next App Store version</span>
+
+## pt.rt.alt
+Disk Health Report, DiskOne Partner, Monglebee Works
+
+## pt.rv.alt
+Verdict: 99% life left, all good. This drive is healthy. Passed all checks. Wear level reported by the drive: 1%
+
+## pt.rh1.alt
+Health numbers: 385 power-on hours, 40°C, 207 power cycles, 12 unsafe shutdowns
+
+## pt.rh2.alt
+Health numbers: 33.8TB written, 81.7TB read, 0 data errors, 100% spare capacity (threshold 99%)
+
+## pt.report.cap
+Excerpts from an actual report on a Mac’s built-⁠in SSD
+
+## pt.who.t
+Partnerships by field
+
+## pt.maker.t
+Storage makers
+
+## pt.maker.p
+We provide Mac test data from the chip selection stage. Before buying storage, Mac users want to know whether it will run at full speed on their Mac. Monglebee writes the technical notes on how the products perform, and both companies use them. The partnership also covers developing and supplying dedicated tools for Mac compatibility testing and factory inspection.
+
+## pt.dist.t
+Distributors
+
+## pt.dist.p
+The partner page features the brands a distributor carries, with official sales channels. Both companies use the Mac technical notes on those products.
+
+## pt.ask.p
+We take proposals by email. Choose a topic to open a new message with the subject filled in.
+
+## pt.ct.t
+Partnerships, advertising and sponsorship
+
+## pt.topics
+<li><a href="mailto:hello@monglebee.com?subject=%5BTechnology%20partnership%5D"><strong>Technology partnership</strong><span>Mutual introductions, Mac technical notes, new DiskOne versions</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BAdvertising%5D"><strong>Advertising</strong><span>Promote your products through Monglebee</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BSponsorship%5D"><strong>Sponsorship</strong><span>Product sponsorship and support</span></a></li>
+
+## pt.co
+Company
+
+## pt.co.v
+<a href="/about/">Monglebee</a>, an on-device AI and security company in South Korea
+
+## pt.app
+Product
+
+## pt.app.v
+<a href="/diskone/">DiskOne</a>, a storage diagnostics app for the Mac
+
+## pt.os
+Requirements
+
+## pt.os.v
+macOS 14 or later, Apple silicon and Intel Macs
+
+## pt.win.t
+What the partnership covers
+
+## pt.win.p
+Monglebee uses its diagnostics technology to show how partner products perform on a Mac. Monglebee produces the technical notes and partner pages. There is no partnership fee.
+
+## pt.you
+What partners gain
+
+## pt.you.list
+<li>Mac storage technical notes built up while developing DiskOne</li>
+<li>Technical notes that show their products at work on a Mac</li>
+<li>An introduction as a technology partner on Monglebee’s website</li>
+<li>Products and official sales channels featured on the partner page</li>
+<li>DiskOne Partner Edition and new versions before public release</li>
+
+## pt.we
+What Monglebee gains
+
+## pt.we.list
+<li>A diagnostics app built alongside manufacturers</li>
+<li>An introduction as a technology partner on the partner’s website</li>
+<li>A diagnostics app used together with distributors</li>
+<li>A diagnostics app that reads accurately down to the chip</li>
+
+## pt.chip.t
+Chip makers
+
+## pt.chip.p
+We prepare the standard together at the chip and firmware level. Both companies and their customers use the Mac technical notes, and we confirm Mac support together when new chips are released. The partnership also covers developing and supplying dedicated tools for Mac compatibility testing and factory inspection.
+
+## pt.rep.t
+SSD health on a single page
+
+## pt.rep.p
+DiskOne reads an SSD’s remaining life, temperature, power-⁠on hours and errors, then explains them in plain language.
+
+## pd.t
+Our partners
+
+## pd.nation
+Country
+
+## pd.all
+All countries
+
+## pd.shop
+Official store ↗
+
+## pd.storage
+Storage
+
+## pd.chip
+Chips
+
+## pd.camera
+Cameras
+
+## pd.retail
+Distribution
+
+## pl.stop
+Pause logos
+
+## hm.own.t
+We built PicoBee 1.0, our own on-device AI.
+
+## hm.own.p
+A tiny vision AI that reads all 11,172 Hangul syllables right on the device.
+
+## hm.own.facts
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+
+## hm.own.go
+<a class="btn line" href="/technology/">See our technology</a>
+
+## dev.t
+We develop on-device AI to fit your business
+
+## dev.p
+Using the technology behind PicoBee, our 1.44 MB AI that reads 11,172 Hangul syllables, we develop small AI that recognizes only what you need. It runs on the device with no internet connection, and your photos and data never leave it.
+
+## dev.list
+<dt>Manufacturing</dt><dd>Finding scratches and defects in products</dd>
+<dt>Education</dt><dd>Reading handwritten answers</dd>
+<dt>Logistics and stores</dt><dd>Reading labels and numbers</dd>
+<dt>Device makers</dt><dd>AI for products with a camera</dd>
+<dt>Cost</dt><dd>Quoted according to the scope of development</dd>
+
+## dev.go
+<a class="btn" href="/contact/?topic=tinyai">Ask about development</a>
+
+## hm.pt.t
+Technology partners
+
+## hm.pt.p
+We build products together with our drive diagnostics and Hangul reading technology.
+
+## hm.pt.go
+<a class="btn line" href="/partners/">About partnerships</a>
+
+## so.h1
+Products and technology we built ourselves.
+
+## so.lead
+Products on sale, technology we developed, and research in progress. AI adoption consulting and courses are on this page too.
+
+## so.products.t
+Products
+
+## so.products.p
+Two apps you can get on the App Store.
+
+## so.do.t
+DiskOne
+
+## so.do.p
+Checks the lifespan, temperature and speed of drives connected to your Mac.
+
+## so.do.go
+<a class="btn line" href="/diskone/">See DiskOne</a>
+
+## so.do.cap
+A 20GB write and read test in the next App Store version of DiskOne
+
+## so.hk.t
+Hankan
+
+## so.hk.p
+Learn Hangul, write it beautifully and get a font of your own. You can use that font commercially too.
+
+## so.hk.go
+<a class="btn line" href="/hankan/">See Hankan</a>
+
+## so.tech.t
+Our own technology
+
+## so.tech.p
+A model we built ourselves, and a tool that hides personal details when you use AI.
+
+## so.rd.t
+PicoBee 1.0, an on-⁠device vision AI
+
+## so.rd.p
+This tiny AI reads all 11,172 Hangul syllables in 1.44 MB. It reads the initial, vowel and final separately, so it can recognize syllables it was never trained on.
+
+## so.rd.facts
+<div><dt>images used in training</dt><dd>800,000</dd></div>
+<div><dt>where it runs</dt><dd>Only on device</dd></div>
+
+## so.rd.alt
+A screen noticing that a different syllable was written in the square
+
+## so.rd.cap
+A screen in development, tested with sample handwriting. This model and the iPad’s own text recognition decide together.
+
+## so.rl.t
+SecretOne, two-way privacy protection for AI <span class="tag">Test version</span>
+
+## so.rl.p
+Before text goes to an AI, it swaps names and phone numbers for tokens, then puts the names back in the reply. A person reads and approves what is sent.
+
+## so.research.t
+Research
+
+## so.research.p
+We study AI-written text and web and AI security.
+
+## so.wm.t
+AI-written Korean and watermarks
+
+## so.wm.p
+We study the traits of Korean written by AI, and ways to leave a mark while text is being generated. We provide the detection technology to academic societies and institutions for education, research and public-interest use.
+
+## so.wm.go
+<a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a>
+
+## so.sec.t
+Web and AI security
+
+## so.sec.p
+We publish how attacks work and how to stop them in the Monglebee Security Notes.
+
+## so.sec.go
+<a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a>
+
+## so.sec.alt
+A practice guestbook where code planted in a comment ran and changed the nickname
+
+## so.sec.cap
+On our practice server, code inside a comment ran and changed the text in the nickname field
+
+## ab.info.press
+Press
+
+## ab.info.press.v
+<a href="/press/" hreflang="ko">Press releases (Korean)</a>
+
+## ab.fix.t
+What we tested and fixed
+
+## ab.fix1
+A DiskOne diagnosis message
+
+## ab.fix1.p
+An external SSD’s unsafe shutdown count rose from 318 to 319 even after we ejected it in the app before unplugging. Our message had blamed skipping the eject, so we corrected it in all 10 languages.
+
+## ab.fix2
+<a href="/tech/security/05-idor/" hreflang="ko">The address that opened someone else’s order</a>
+
+## ab.fix2.p
+We put 40 made-up orders on a practice server, changed the number in the address, and compared three ways of checking the owner. The results are in our Security Notes (Korean).
+
+## ab.fix3
+<a href="/tech/security/02-xss-session/" hreflang="ko">Safe cookie, changed nickname</a>
+
+## ab.fix3.p
+We compared seven practice guestbooks with different settings and confirmed that a nickname can still be changed when the cookie cannot be read. (Korean)
+
+## so.work
+AI adoption consulting and courses
+
+## so.hk.cap
+Hankan start screen comparing the scores of a first try and a rewrite
+
+## nav.technology
+<a href="/technology/" data-sec="technology">Technology</a>
+
+## nav.technology.short
+<a href="/technology/" data-sec="technology">Tech</a>
+
+## tn.title
+Technology · Monglebee Works
+
+## tn.desc
+What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, SecretOne two-way privacy protection for AI, AI-text detection, and web and AI security.
+
+## tn.crumb
+Technology
+
+## tn.h1
+From storage diagnostics to on-⁠device vision AI
+
+## tn.lead
+The technology Monglebee Works develops, tests and researches in-house.
+
+## tn.index
+Technologies
+
+## tn.cta
+<a class="btn" href="/partners/">Technology partners</a>
+
+## tn.st.do
+DiskOne app released
+
+## tn.st.rag
+Research
+
+## tn.st.rl
+Test version
+
+## tn.st.wm
+Research
+
+## tn.st.sec
+Published
+
+## tn.st.app
+Released
+
+## tn.do.t
+Storage diagnostics and chip testing
+
+## tn.do.p
+DiskOne checks the health and speed of external storage on a Mac and saves the results as a report. It is available on the App Store. We have tested the bridge chips in external enclosures and the storage devices ourselves on the Mac over USB4, Thunderbolt and USB, and we are preparing a standard that makes storage health visible on the Mac.
+
+## tn.do.go
+<a class="btn line" href="/diskone/">See DiskOne</a>
+
+## tn.rd.t
+PicoBee 1.0, an on-⁠device vision AI
+
+## tn.rd.p
+We built PicoBee, a tiny AI that reads handwritten Hangul, the Korean alphabet, entirely on the device. Instead of memorizing whole syllables, it reads the initial consonant, vowel and final consonant separately.
+
+## tn.rd.press
+<a class="btn line" href="/press/tiny-ai/" hreflang="ko">Read the press release (Korean)</a>
+
+## tn.rd.parts
+<li><b lang="ko">ㅎ</b><span>Initial</span></li><li><b lang="ko">ㅏ</b><span>Vowel</span></li><li><b lang="ko">ㄴ</b><span>Final</span></li>
+
+## tn.rd.cap
+One syllable, <span lang="ko">한</span> (han), read as three parts
+
+## tn.rd.facts
+<div><dt>model parameters</dt><dd>710,000</dd></div>
+<div><dt>Hangul syllables covered</dt><dd>11,172</dd></div>
+
+## tn.rag.t
+Document AI
+
+## tn.rag.n
+0.3–0.7<small>s</small><span>semantic search response time, down from 7⁠–⁠10 seconds</span>
+
+## tn.rag.p
+This is our research into retrieval-augmented generation (RAG). It indexes years of past inquiries and current policy documents as vectors, searches them by meaning and by keyword together, and drafts an answer from the sources it finds. Comparing the vectors in memory in a single pass made the search faster.
+
+## tn.rag.flow
+<li><strong>Question</strong><span>asked in plain language</span></li>
+<li><strong>Combined search</strong><span>by meaning and by keyword</span></li>
+<li><strong>Sources</strong><span>past inquiries and policy documents</span></li>
+<li><strong>Draft answer</strong><span>written from those sources</span></li>
+
+## tn.rl.t
+SecretOne, two-way privacy protection for AI
+
+## tn.rl.p
+SecretOne for Windows replaces personal details with numbered tokens on the device before any text goes to an AI, then restores them when the reply comes back. We have developed it as a test version.
+
+## tn.wm.t
+AI-text detection and watermarking
+
+## tn.wm.p
+We research how to detect the traits of Korean text written by AI, and how to watermark it. We provide the detection technology to academic societies and institutions for education, research and public-interest use.
+
+## tn.wm.go
+<a class="btn line" href="mailto:hello@monglebee.com?subject=%5BJoint%20research%5D">Ask about joint research</a>
+
+## tn.wm.flow
+<div><h3>Detection</h3><ol class="tn-flow"><li><strong>Korean text</strong></li><li><strong>Find its traits</strong></li><li><strong>Identify AI writing</strong></li></ol></div>
+<div><h3>Watermarking</h3><ol class="tn-flow"><li><strong>While text is generated</strong></li><li><strong>Leave a mark</strong></li><li><strong>Check for the mark</strong></li></ol></div>
+
+## tn.sec.t
+Web and AI security
+
+## tn.sec.p
+We have explained ten well-known attacks on web and AI services in plain language. For several of them, we ran both the attack and the defense on our own practice server and published the measurements.
+
+## tn.sec.go
+<a class="btn line" href="/tech/security/" hreflang="ko">Read the notes (Korean)</a>
+
+## tn.sec.list
+<li>SQL injection</li>
+<li>XSS and session cookies</li>
+<li>CSRF and SameSite cookies</li>
+<li>Indirect prompt injection</li>
+<li>IDOR</li>
+<li>SSRF and cloud keys</li>
+<li>EchoLeak</li>
+<li>Uploads and Zip Slip</li>
+<li>Deserialization</li>
+<li>AI model files</li>
+
+## tn.app.t
+Apps on the App Store
+
+## tn.app.store
+View on the App Store
+
+## tn.app.go
+<a class="btn line" href="/apps/">See all products</a>
+
+## tn.end.t
+Technology partners
+
+## tn.end.p
+We form technology partnerships with storage makers, chip makers and distributors.
+
+## tn.end.go
+<a class="btn" href="/partners/">About partnerships</a>
+
+## pt.tech
+<a class="btn line" href="/technology/">See our technology</a>
+
+## tn.rl.fig
+<figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>
+
+## so.rl.fig
+<figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>
+
+## hankan/guide/bad-handwriting.title
+How to Improve Korean Handwriting: What to Fix First
+
+## hankan/guide/bad-handwriting.desc
+Fix the shape of each Hangul block first, then size, slant and stroke order. How to check your own writing and practice on free printable sheets.
+
+## hankan/guide/bad-handwriting.crumbs
+Apps=/apps/, Hankan=/hankan/, Korean handwriting
+
+## hankan/guide/bad-handwriting.og
+{{SITE}}/en/hankan/og-practice-en.png
+
+## hankan/guide/bad-handwriting.h1
+How to improve your Korean handwriting
+
+## hankan/guide/bad-handwriting.lead
+Start with the shape of each block: where the consonant, vowel and final consonant sit. Even out the size next, then the slant. If you are still learning the letters, learn each one in its usual stroke order from the start.
+
+## hankan/guide/bad-handwriting.s1.t
+Write one line first
+
+## hankan/guide/bad-handwriting.s1.p1
+At your normal speed, write <span lang="ko">공책 두 권 천오백 원</span> (two notebooks, 1,500 won). This short line has vertical, horizontal and mixed vowels as well as final consonants, so it shows most habits. Date the page and keep it.
+
+## hankan/guide/bad-handwriting.s1.p2
+You can judge shape inside a single block, while size and slant only show across a whole line. That is why we suggest shape first. It is advice, not a rule, so if something else bothers you more, begin there.
+
+## hankan/guide/bad-handwriting.s2.t
+1. Shape: where each letter sits
+
+## hankan/guide/bad-handwriting.s2.p1
+Every Korean syllable fills one square block. The vowel decides where the first consonant goes and how big it is. When that position is off, the block is hard to read even if every line is neat.
+
+## hankan/guide/bad-handwriting.s2.list
+<li>Vertical vowels (<span lang="ko">ㅏ, ㅓ, ㅣ</span>): consonant on the left, vowel on the right, as in <span lang="ko">하</span> and <span lang="ko">세</span>.</li><li>Horizontal vowels (<span lang="ko">ㅗ, ㅜ, ㅡ</span>): consonant on top, vowel below, as in <span lang="ko">요</span> and <span lang="ko">두</span>.</li><li>Mixed vowels (<span lang="ko">ㅘ, ㅝ, ㅢ</span>): the vowel wraps under and to the right of the consonant, as in <span lang="ko">과</span> and <span lang="ko">의</span>.</li><li>Final consonants: they go at the bottom of the block. Make the letters above smaller to leave room, as in <span lang="ko">한</span> and <span lang="ko">글</span>.</li>
+
+## hankan/guide/bad-handwriting.s2.p2
+Cover the rest of your line and look at one block at a time. The blocks you cannot read alone are the ones to fix first.
+
+## hankan/guide/bad-handwriting.s3.t
+2. Size and slant: look at the whole line
+
+## hankan/guide/bad-handwriting.s3.p1
+If each block looks fine but the line still looks messy, check these two.
+
+## hankan/guide/bad-handwriting.s3.list
+<li>Size: draw a light ruler line along the top and bottom of the blocks. Look for blocks that stick out or fall well short.</li><li>Slant: extend the long vertical strokes, as in <span lang="ko">ㅏ</span> and <span lang="ko">ㅣ</span>. See whether the extended lines run parallel.</li>
+
+## hankan/guide/bad-handwriting.s3.p2
+A slight slant still looks even when every block leans the same way. Fix it when the blocks lean in different directions.
+
+## hankan/guide/bad-handwriting.s4.t
+3. Stroke order: top to bottom, left to right
+
+## hankan/guide/bad-handwriting.s4.p1
+Korea’s National Institute of Korean Language says <a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">stroke order is not set by regulation</a> (in Korean), but elementary schools do teach a usual order. Broadly, you write from top to bottom and from left to right. These four letters are worth checking.
+
+## hankan/guide/bad-handwriting.s4.list
+<li><span lang="ko">ㄹ</span>: write <span lang="ko">ㄱ</span>, add the middle horizontal line, then finish with <span lang="ko">ㄴ</span>.</li><li><span lang="ko">ㅁ</span>: left vertical line, then <span lang="ko">ㄱ</span>, then the bottom line.</li><li><span lang="ko">ㅂ</span>: both vertical lines first, then the middle line and the bottom line.</li><li><span lang="ko">ㅌ</span>: two horizontal lines first, then finish with <span lang="ko">ㄴ</span>.</li>
+
+## hankan/guide/bad-handwriting.s4.p2
+For every other letter, see the <a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">stroke order tables in a UNSW Korean textbook unit</a> (PDF, pages 10 and 11).
+
+## hankan/guide/bad-handwriting.s5.t
+Practice on paper
+
+## hankan/guide/bad-handwriting.s5.p1
+All you need is a pencil and A4 paper. Download the <a href="/hankan/#practice">free practice sheets (PDF)</a> without signing up and print them at actual size (100%).
+
+## hankan/guide/bad-handwriting.s5.list
+<li>Pick one block to fix.</li><li>Fill one row of the <a href="/hankan/pdf/hankan-kan-large.pdf" download>large squares (20 mm)</a> with it. Use the cross guide to check where each letter sits.</li><li>Stop after the row and circle your best one. Copy that one in the next row.</li><li>Move to the <a href="/hankan/pdf/hankan-kan-medium.pdf" download>medium squares (13 mm)</a> and write a sentence that uses the block. Work on even size here.</li><li>Write on the <a href="/hankan/pdf/hankan-ruled.pdf" download>ruled lines (9 mm)</a> without squares. Check the slant here.</li>
+
+## hankan/guide/bad-handwriting.s5.p2
+Then write <span lang="ko">공책 두 권 천오백 원</span> again and put it next to your first page. If the block looks better, move on to the next one.
+
+## hankan/guide/bad-handwriting.s6.t
+Practice with an app
+
+## hankan/guide/bad-handwriting.s6.p1
+If it is hard to see what is wrong on your own, our app <a href="/hankan/">Hankan</a> for iPad and iPhone starts with a five-minute check that finds your habits.
+
+## hankan/guide/bad-handwriting.s6.p2
+Stroke order, shape, size, angle and pen use each get a score. The stroke to fix turns orange, and you can rewrite just that letter. The app is free to download, and the check and levels 1 to 3 are always free.
+
+## hankan/guide/bad-handwriting.s7.t
+Sources
+
+## hankan/guide/bad-handwriting.s7.list
+<li><a href="https://x.com/urimal365/status/479865891211841537" target="_blank" rel="noopener">National Institute of Korean Language: reply on Hangul stroke order</a> (in Korean, June 2014)</li><li><a href="https://unsw.edu.au/content/dam/pdfs/unsw-canberra/research/2022-10-korean-research-initiatives/2022-10-B1Unit02.pdf" target="_blank" rel="noopener">UNSW Korean textbook, Unit 2: Writing Hangeul</a> (G. Shin, 2008)</li><li><a href="https://koreascience.kr/article/JAKO201922850163301.pdf" target="_blank" rel="noopener">A 2019 Korean study on measuring handwriting</a> (in Korean). It describes uneven size, slant and shape in the writing of children with writing disorders.</li>
+
+## hankan/guide/handwriting-font.title
+How to Make a Korean Font from Your Handwriting
+
+## hankan/guide/handwriting-font.desc
+Three ways to turn your Korean handwriting into a font, what each one needs, why Hangul fonts need so many characters, and how to install yours.
+
+## hankan/guide/handwriting-font.crumbs
+Apps=/apps/, Hankan=/hankan/, Handwriting font
+
+## hankan/guide/handwriting-font.og
+{{SITE}}/en/hankan/og-hankan-en.png
+
+## hankan/guide/handwriting-font.h1
+How to make a font from your Korean handwriting
+
+## hankan/guide/handwriting-font.lead
+There are three ways: write on paper and have a studio make it, build it yourself in a font editor, or collect letters in an app as you write. A studio in Korea costs ₩700,000 or more. Building it yourself means working on every character.
+
+## hankan/guide/handwriting-font.s1.t
+First, count the characters you need
+
+## hankan/guide/handwriting-font.s1.p1
+English needs 52 letters, counting capitals and lowercase. Korean combines 19 first consonants and 21 vowels with 27 final consonants or none, which makes <a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">11,172 syllables</a>. That is why a Korean font takes so much work.
+
+## hankan/guide/handwriting-font.s1.p2
+There is also a <a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">list of 2,350 common syllables</a> (in Korean). Decide where you will use the font and the number becomes clear.
+
+## hankan/guide/handwriting-font.s1.ul
+<li>For fixed wording, such as a name tag or card, you only need the syllables in it. Write the text down and count each one once.</li><li>For letters and documents, take 2,350 as your guide.</li><li>A syllable missing from the font may appear in a different typeface. Check the names and words you use most.</li>
+
+## hankan/guide/handwriting-font.s2.t
+Write on paper and have it made
+
+## hankan/guide/handwriting-font.s2.p1
+You fill in a set form and the studio turns it into a font file. Expect to pay ₩700,000 or more. Ask these questions first.
+
+## hankan/guide/handwriting-font.s2.ul
+<li>How many characters must I write, and is there a set form or pen?</li><li>How many characters will the finished font contain?</li><li>Who owns the font, and may I use it commercially?</li><li>Will I get a .ttf or .otf file, and can letters be corrected?</li>
+
+## hankan/guide/handwriting-font.s3.t
+Build it yourself in a font editor
+
+## hankan/guide/handwriting-font.s3.p1
+FontForge is one font editor you can download for free.
+
+## hankan/guide/handwriting-font.s3.ol
+<li>Write one syllable per square on <a href="/hankan/#practice">squared paper</a> with a dark pen.</li><li>Scan the page and crop each syllable into its own image.</li><li>Open the slot for that syllable in the editor and import the image.</li><li>Draw <a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">the outline</a> over the image. You can also <a href="https://fontforge.org/docs/tutorial/importexample.html" target="_blank" rel="noopener">import an outline (SVG or EPS)</a> made in a drawing program.</li><li>When every syllable is in, generate the font file.</li>
+
+## hankan/guide/handwriting-font.s3.p2
+You repeat this for each syllable, so try just the ones in a short phrase first.
+
+## hankan/guide/handwriting-font.s4.t
+Collect letters in an app as you write
+
+## hankan/guide/handwriting-font.s4.p1
+Our app <a href="/hankan/">Hankan</a> is for practising Korean handwriting on iPad and iPhone. Your best letters gather one by one and become a font file. Downloading the font file needs a pass.
+
+## hankan/guide/handwriting-font.s4.p2
+Syllables that cannot be made yet are left out. Write more, download again and the font grows. A font made from your own handwriting is yours, for both personal and commercial use (<a href="/hankan/terms.html">Terms of Use</a>).
+
+## hankan/guide/handwriting-font.s5.t
+Install your font
+
+## hankan/guide/handwriting-font.s5.ul
+<li>Mac: double-click the font file in the Finder, then click Install. You can install <a href="https://support.apple.com/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">.ttf and .otf files</a>.</li><li>iPad: Apple’s guide is to <a href="https://support.apple.com/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">get an app that contains fonts and install them from that app</a>.</li><li>From Hankan to iPad: tap Install on iPad and allow it when Safari asks. In Settings, tap Profile Downloaded, then Install.</li><li>From Hankan to Mac: tap Send to Mac, then double-click the file on your Mac.</li>
+
+## hankan/guide/handwriting-font.src.t
+Sources
+
+## hankan/guide/handwriting-font.src.ul
+<li><a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">Unicode: number of Hangul syllables</a></li><li><a href="https://ko.wikipedia.org/wiki/KS_X_1001" target="_blank" rel="noopener">Wikipedia: KS X 1001 and its 2,350 syllables</a> (in Korean)</li><li><a href="https://fontforge.org/docs/tutorial/editexample.html" target="_blank" rel="noopener">FontForge documentation: creating a glyph from an image</a></li><li><a href="https://support.apple.com/guide/font-book/fntbk1000/mac" target="_blank" rel="noopener">Apple Support: install fonts on Mac</a></li><li><a href="https://support.apple.com/guide/ipad/ipad952422ba/ipados" target="_blank" rel="noopener">Apple Support: install and manage fonts on iPad</a></li><li><a href="/hankan/terms.html">Hankan Terms of Use</a></li>
+
+## hankan/guide/ipad-apple-pencil.title
+What to Do with an iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.desc
+Notes, drawing, marking up documents and learning to write Korean: what you can do with Apple Pencil, starting with what is already on your iPad.
+
+## hankan/guide/ipad-apple-pencil.crumbs
+Apps=/apps/, Hankan=/hankan/, iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.og
+{{SITE}}/en/hankan/og-hankan-en.png
+
+## hankan/guide/ipad-apple-pencil.h1
+What to do with an iPad and Apple Pencil
+
+## hankan/guide/ipad-apple-pencil.lead
+Take notes, draw, mark up documents and practise handwriting, including a new script such as Korean. You can start the first three in Apple’s Notes, Freeform and Markup, so try those before you buy an app.
+
+## hankan/guide/ipad-apple-pencil.s1.t
+Check which Apple Pencil you have
+
+## hankan/guide/ipad-apple-pencil.s1.p1
+Features differ by model. Find yours in <a href="https://support.apple.com/108937" target="_blank" rel="noopener">Apple’s compatibility list</a> first.
+
+## hankan/guide/ipad-apple-pencil.s1.ul
+<li>Press harder for a darker line: 1st generation, 2nd generation and Pro</li><li>Double-tap the barrel to switch tools: 2nd generation and Pro</li><li>Squeeze the barrel to bring up tools: Pro</li>
+
+## hankan/guide/ipad-apple-pencil.s2.t
+Notes
+
+## hankan/guide/ipad-apple-pencil.s2.ul
+<li>Tap the Lock Screen with Apple Pencil and start writing. It is saved in Notes (<a href="https://support.apple.com/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">supported models</a>).</li><li>Swipe from the bottom-right corner with Apple Pencil and tap the note to open a Quick Note.</li><li>Write in any text field and your handwriting turns into typed text. <a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Korean is supported</a> too. Turn on Scribble in Settings › Apple Pencil.</li>
+
+## hankan/guide/ipad-apple-pencil.s3.t
+Drawing
+
+## hankan/guide/ipad-apple-pencil.s3.ul
+<li>Tilt Apple Pencil to shade or change the line width, depending on the tool.</li><li>Freeform gives you an endless canvas. Gather drawings, photos and links in one place and draw with other people.</li>
+
+## hankan/guide/ipad-apple-pencil.s4.t
+Marking up documents and photos
+
+## hankan/guide/ipad-apple-pencil.s4.ul
+<li>In apps that support Markup, such as Notes and Photos, add text, shapes and signatures to documents and images.</li><li>Swipe from the bottom-left corner with Apple Pencil to take a screenshot, then write on it and send it.</li>
+
+## hankan/guide/ipad-apple-pencil.s5.t
+Writing practice for Korean learners
+
+## hankan/guide/ipad-apple-pencil.s5.p1
+Write one short Korean sentence in Notes or Freeform. The next day, write the same sentence below it. Side by side, you can see what changed.
+
+## hankan/guide/ipad-apple-pencil.s5.p2
+Not sure what to work on? <a href="/hankan/guide/bad-handwriting/">How to improve your Korean handwriting</a> explains how to check block shape, size, slant and stroke order.
+
+## hankan/guide/ipad-apple-pencil.s6.t
+An app for Korean handwriting
+
+## hankan/guide/ipad-apple-pencil.s6.p1
+Our app <a href="/hankan/">Hankan</a> lets you practise Hangul one square at a time, on iPad or iPhone, with a pencil or your finger.
+
+## hankan/guide/ipad-apple-pencil.s6.ul
+<li>Sentence of the day: copy one Korean sentence a day. Always free.</li><li>Correction: stroke order and shape get scores, and the app shows which stroke to fix. With Apple Pencil it also reads your pressure. The five-minute check and levels 1 to 3 are always free.</li><li>Diary: pick a date, write by hand, and add photos and stickers.</li>
+
+## hankan/guide/ipad-apple-pencil.src.t
+Sources
+
+## hankan/guide/ipad-apple-pencil.src.ul
+<li><a href="https://support.apple.com/108937" target="_blank" rel="noopener">Apple Support: Apple Pencil compatibility</a></li><li><a href="https://support.apple.com/guide/ipad/ipadc55b6c7a/ipados" target="_blank" rel="noopener">Apple Support: draw with Apple Pencil</a></li><li><a href="https://support.apple.com/guide/ipad/ipad89415cd5/ipados" target="_blank" rel="noopener">Apple Support: do more with Apple Pencil</a></li><li><a href="https://support.apple.com/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">Apple Support: quickly write notes</a></li><li><a href="https://support.apple.com/guide/ipad/ipad8869ac3a/ipados" target="_blank" rel="noopener">Apple Support: use Markup</a></li><li><a href="https://support.apple.com/guide/ipad/ipad9c59637d/ipados" target="_blank" rel="noopener">Apple Support: get started with Freeform</a></li><li><a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Apple: feature availability by language</a></li>
+
+## diskone/help/ssd-health.title
+How to Check SSD Health on a Mac | Monglebee Works
+
+## diskone/help/ssd-health.desc
+Check your Mac SSD’s S.M.A.R.T. status in System Information or Terminal, read the result, and see why an external SSD may show nothing.
+
+## diskone/help/ssd-health.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Check your Mac’s SSD health
+
+## diskone/help/ssd-health.og
+{{SITE}}/img/og-security-2.png
+
+## diskone/help/ssd-health.h1
+How to check SSD health on a Mac
+
+## diskone/help/ssd-health.lead
+System Information, which comes with your Mac, shows whether the SSD reports a sign of failure. It does not show how many percent of its life is left. For that number you need a separate program that reads the SSD’s own records.
+
+## diskone/help/ssd-health.s1.t
+1. Look in System Information
+
+## diskone/help/ssd-health.s1.ol
+<li>Hold the <kbd>option</kbd> key, open the Apple menu and choose System Information.</li><li>Under Hardware on the left, click NVMExpress.</li><li>Select the SSD and find S.M.A.R.T. status.</li>
+
+## diskone/help/ssd-health.s1.p1
+Disk Utility works too. Select the disk and click <a href="https://support.apple.com/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">the Info button</a> in the toolbar.
+
+## diskone/help/ssd-health.s2.t
+2. Read the result
+
+## diskone/help/ssd-health.s2.ul
+<li>Verified: the SSD has not reported a sign of failure. It does not mean plenty of life is left.</li><li>Failing, or a message about a fatal hardware error: stop writing new files and back up first. Follow <a href="/diskone/help/before-recovery/">what to do when a disk is at risk</a>.</li><li>Not Supported: the Mac could not read this disk’s status, so you cannot tell whether it is good or bad.</li>
+
+## diskone/help/ssd-health.s3.t
+3. Use Terminal
+
+## diskone/help/ssd-health.s3.p1
+Open Terminal, paste this line and press Return. The command only reads the status.
+
+## diskone/help/ssd-health.s3.code
+diskutil info disk0 | grep SMART
+
+## diskone/help/ssd-health.s3.p2
+You get a line such as “SMART Status: Verified”. disk0 is usually the SSD inside your Mac. To find the number of another disk, run <code>diskutil list</code>.
+
+## diskone/help/ssd-health.s3.p3
+If you are comfortable with Terminal, you can also install the open source <a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools</a> to read the SSD’s detailed records.
+
+## diskone/help/ssd-health.s4.t
+When an external SSD shows nothing
+
+## diskone/help/ssd-health.s4.p1
+An external SSD’s status appears only if the connection chip in its enclosure passes it on to the Mac. With a chip that does not, even a healthy SSD shows no status. If the disk is missing from the Finder as well, see <a href="/diskone/help/disk-not-showing/">when an external drive suddenly disappears</a>.
+
+## diskone/help/ssd-health.s5.t
+Estimate how many years are left
+
+## diskone/help/ssd-health.s5.p1
+The <a href="https://support.apple.com/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">Disk tab in Activity Monitor</a> shows how much data has been written. Without restarting, subtract the morning figure from the evening one to get that day’s total. Put it in the <a href="/diskone/ssd-life/">SSD life calculator</a> for a rough number of years.
+
+## diskone/help/ssd-health.s6.t
+Use DiskOne
+
+## diskone/help/ssd-health.s6.p1
+<a href="/diskone/">DiskOne</a> is our Mac app that shows the remaining life, power-on hours, data written and temperature an SSD has recorded, on one screen. The remaining life figure appears for NVMe SSDs only. It also estimates how long the SSD may last if you keep using it the same way.
+
+## diskone/help/ssd-health.s6.p2
+Some enclosures do not pass on health data. In that case DiskOne tells you it cannot be read. Starting with the next version (1.1.1), some features are PRO features.
+
+## diskone/help/ssd-health.src.t
+Sources
+
+## diskone/help/ssd-health.src.ul
+<li><a href="https://support.apple.com/guide/mac-help/mchlp2548/mac" target="_blank" rel="noopener">Apple Support: check a Mac disk for possible failure</a></li><li><a href="https://support.apple.com/guide/mac-help/syspr35536/mac" target="_blank" rel="noopener">Apple Support: get system information about your Mac</a></li><li><a href="https://support.apple.com/guide/activity-monitor/actmntr1005/mac" target="_blank" rel="noopener">Apple Support: view disk activity</a></li><li><a href="https://www.smartmontools.org/" target="_blank" rel="noopener">smartmontools: support varies by USB bridge</a></li><li>We checked the menu names and commands on macOS 27.3.</li>
+
+## diskone/help.nav-ssd-health
+Check your Mac’s SSD health
+
+## diskone/ssd-life.healthlink
+<a href="/diskone/help/ssd-health/">How is your SSD now? Check SSD health on a Mac</a>
+
+## diskone/help/disk-speed.title
+How to Measure External Drive Speed on a Mac
+
+## diskone/help/disk-speed.desc
+Time a big file copy to measure your external hard drive or SSD, check the link speed on your Mac, and see what to look at when it is slow.
+
+## diskone/help/disk-speed.crumbs
+Apps=/apps/, DiskOne=/diskone/, Help=/diskone/help/, Measure external drive speed
+
+## diskone/help/disk-speed.og
+{{SITE}}/img/og-security-2.png
+
+## diskone/help/disk-speed.h1
+How to measure external drive speed, and what to check when it is slow
+
+## diskone/help/disk-speed.lead
+Copy one large file and divide its size by the time it took. If 5 GB takes 10 seconds, that is 500 MB per second. If it is slower than you expected, check the cable, then the port, then the type of storage cell in the SSD.
+
+## diskone/help/disk-speed.s1.t
+1. Measure with a file copy
+
+## diskone/help/disk-speed.s1.ol
+<li>Pick one file over 5 GB on your Mac, such as a video.</li><li>Copy it to the external drive and time it.</li><li>Divide the size by the time, counting 1 GB as 1,000 MB. This is the write speed.</li><li>Eject the drive, plug it in again and copy the file back to your Mac. This is the read speed.</li>
+
+## diskone/help/disk-speed.s1.p1
+Many small files copy much more slowly, so measure with a single file. A copy can never be faster than the slower of the two drives.
+
+## diskone/help/disk-speed.s1.p2
+Do not measure a drive that has been reported as at risk. Start with <a href="/diskone/help/before-recovery/">what to do before recovery</a>.
+
+## diskone/help/disk-speed.s2.t
+2. Check the link speed
+
+## diskone/help/disk-speed.s2.p1
+Hold the <kbd>option</kbd> key and choose System Information from the Apple menu. Under USB, select the drive and read Link Speed, or look at Speed under Thunderbolt/USB4. Divide the Gb figure by 8 to get the limit in GB per second.
+
+## diskone/help/disk-speed.s2.ul
+<li>480 Mb: up to 60 MB per second</li><li>5 Gb: up to 625 MB per second</li><li>10 Gb: up to 1,250 MB per second</li><li>40 Gb: up to 5,000 MB per second</li>
+
+## diskone/help/disk-speed.s2.p2
+Real speeds are lower than the limit. If your result is close to it, the connection is holding you back, not the drive.
+
+## diskone/help/disk-speed.s3.t
+3. Cable and port
+
+## diskone/help/disk-speed.s3.ul
+<li>Cable: a charging cable can look the same and still be slow. Apple’s USB-C charge cable is <a href="https://support.apple.com/118204" target="_blank" rel="noopener">limited to 480 Mb per second</a>. Try the cable that came with the drive.</li><li>Port: ports that look alike can differ in speed. Find yours in <a href="https://support.apple.com/109523" target="_blank" rel="noopener">Identify the ports on your Mac</a>.</li><li>Hub: unplug it, connect the drive straight to the Mac and measure again.</li>
+
+## diskone/help/disk-speed.s3.p1
+For the markings to look for on a new cable, see <a href="/diskone/help/#slow">when the connection is slow</a>. If the drive does not appear at all, see <a href="/diskone/help/disk-not-showing/">when an external drive suddenly disappears</a>.
+
+## diskone/help/disk-speed.s4.t
+4. The type of storage cell in the SSD
+
+## diskone/help/disk-speed.s4.p1
+If a big copy starts fast and then drops sharply, the drive may not be faulty. An SSD uses part of itself as a fast temporary area. When that fills up, it falls back to its normal speed.
+
+## diskone/help/disk-speed.s4.ul
+<li>TLC: stores 3 bits in each cell. It balances capacity, price and speed.</li><li>QLC: stores 4 bits in each cell. You get more capacity for the price, but writing tends to be slower than reading.</li><li>Empty space: the more there is, the longer the fast stretch lasts. If the drive is nearly full, clear some space and measure again.</li><li>Hard drives: a hard disk is slower than an SSD by nature.</li>
+
+## diskone/help/disk-speed.s5.t
+Measure with DiskOne
+
+## diskone/help/disk-speed.s5.p1
+<a href="/diskone/">DiskOne</a> is our Mac app that measures write and read speed with 5 GB, 20 GB or 100 GB. On storage of 128 GB or less, or connected over USB 2.0, it uses the smaller sizes of 1 GB, 5 GB and 20 GB. It puts your result beside the official speed and the connection’s limit, and draws a graph of where the speed drops during long writes.
+
+## diskone/help/disk-speed.s5.p2
+It also shows what is connected to each port on your Mac and at how many Gb per second. It does not make drives faster. Starting with the next version (1.1.1), some features are PRO features.
+
+## diskone/help/disk-speed.src.t
+Sources
+
+## diskone/help/disk-speed.src.ul
+<li><a href="https://support.apple.com/118204" target="_blank" rel="noopener">Apple Support: speeds of Thunderbolt and USB-C charge cables</a></li><li><a href="https://support.apple.com/109523" target="_blank" rel="noopener">Apple Support: identify the ports on your Mac</a></li><li><a href="https://www.ibm.com/think/insights/qlc-vs-tlc" target="_blank" rel="noopener">IBM: TLC and QLC compared</a></li><li><a href="https://www.advantech.com/en/resources/news/maximizing-ssd-performance-with-slc-cache" target="_blank" rel="noopener">Advantech: SLC cache and empty space on an SSD</a></li><li>We checked the menu names on macOS 27.3.</li>
+
+## diskone/help.nav-disk-speed
+Measure external drive speed

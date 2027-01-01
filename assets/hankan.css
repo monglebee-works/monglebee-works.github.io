@@ -1,0 +1,62 @@
+/* Hallmark · custom (add-on to site.css) · shape: name and promise beside one screen, then the font on a blue field, then four parts · genre: modern-minimal · job: try · idea: 「내 손글씨가 폰트가 된다」 · signature: 앱에서 쓴 글씨 열두 자를 파란 바탕에 크게 · palette: 새 한칸 앱 색 셋(바탕·글·고칠 곳) · type: Pretendard · nav·footer: 사이트 공통 · v2.0.0 */
+/* critique: P4 H5 E4 S4 R5 V4 · 옛 쪽의 띠·칸·그림 넘김은 쓰지 않는다. */
+/* 한칸 소개 쪽(/hankan/)에만 있는 모양. 색은 이 묶음에서만 바꾼다. */
+.hk {
+  --bg: #F6F8FB; --surface: #F6F8FB; --surface-2: #E1E8F8; --hair: #B9C6EC;
+  --ink: #1B3FC4; --ink-soft: #1B3FC4; --accent: #1B3FC4; --accent-2: #14309A; --fix: #F0592A;
+  --font-body: var(--font-head);
+  background: var(--bg); color: var(--ink); font: 500 1.125rem/1.65 var(--font-head);
+}
+.hk :focus-visible { outline: 4px solid var(--fix); outline-offset: 3px; }
+.hk ::selection { background: var(--ink); color: var(--bg); }
+.hk h1 { font-size: clamp(2.75rem, 5.4vw, 4.25rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+.hk h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.25; letter-spacing: -0.02em; }
+.hk h3 { font-size: 1.125rem; }
+.hk .btn { min-height: 56px; padding-inline: var(--s6); font-size: 1.125rem; font-weight: 700; color: var(--bg); border-color: var(--ink); }
+.hk .btn.line { color: var(--ink); }
+.hk .btn.line:hover { background: var(--surface-2); }
+.hk-shot { width: 100%; border: 2px solid var(--ink); border-radius: 12px; }
+.hk-pay { margin-top: var(--s2); font-weight: 700; }
+.hk-dev { margin-top: var(--s4); font-size: 1rem; }
+
+.hk-top { padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px); }
+.hk-top .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.hk-say { margin-top: var(--s5); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.55; font-weight: 600; }
+.hk-soon { margin-block: var(--s6) var(--s4); font-size: 1.25rem; font-weight: 800; }
+
+.hk-font { background: var(--ink); color: var(--bg); padding-block: clamp(56px, 7vw, 96px); }
+.hk-letters { width: 100%; }
+.hk-font-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6) var(--s7); margin-block: clamp(40px, 5vw, 64px); }
+.hk-font h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.2; font-weight: 800; }
+.hk-font p { font-size: 1.25rem; }
+.hk-font .hk-shot { border-color: var(--bg); }
+
+.hk-part { padding-block: clamp(56px, 7vw, 96px); }
+.hk-part + .hk-part:not(.hk-line-top) { padding-top: 0; }
+.hk-line-top { border-top: 2px solid var(--ink); }
+.hk-side .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s7); align-items: center; }
+.hk-side h2 + p { margin-top: var(--s4); }
+.hk-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s4) var(--s7); margin-bottom: var(--s6); }
+.hk-under { margin-block: var(--s6) 0; }
+.hk-line { width: 100%; border-block: 2px solid var(--ink); }
+.hk-stickers { width: 100%; }
+
+.hk-files { list-style: none; border-top: 1px solid var(--hair); }
+.hk-files li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; gap: var(--s2) var(--s5); align-items: center; padding-block: var(--s2); border-bottom: 1px solid var(--hair); }
+.hk-files a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+.hk-files a:hover, .hk .link-list a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+.hk-end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s8) var(--s7); }
+.hk-end h2 { font-size: 1.75rem; margin-bottom: var(--s4); }
+.hk .reviews .rv-list { margin-block: var(--s5) 0; }
+.hk .reviews .rv-list:empty { display: none; }
+.hk .rv-empty { margin-block: var(--s5); }
+
+@media (max-width: 900px) {
+  .hk-top .container, .hk-side .container, .hk-font-text, .hk-row, .hk-end { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hk .btn { width: 100%; }
+  .hk-files li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--s4) var(--s2); }
+  .hk .reviews .rv-list { grid-template-columns: minmax(0, 1fr); }
+}

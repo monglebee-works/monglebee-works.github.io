@@ -1,4 +1,4 @@
-// 배경 바꾸기: 배경 지우기의 가르기(bg.js 의 self.labBg, 같은 모델·실행기)로 사람·물건을 떼어 내고 새 바탕 위에 얹는다.
+// 배경 바꾸기: 배경 지우기와 같은 가르기(bgcut.js 의 self.labBg, 같은 모델·실행기)로 사람·물건을 떼어 내고 새 바탕 위에 얹는다.
 // 바탕은 우리가 정한 색·두 색 섞기, 또는 사용자가 고른 사진. 크기·위치를 옮기고 PNG·JPG로 내려받는다. 사진은 밖으로 나가지 않는다.
 // cover·spot·COLORS·GRADS·fileName 은 node 에서도 돈다(_build/test_lab_bgswap.js).
 (() => {
@@ -159,6 +159,7 @@ async function run(f) {
   } catch (e) {
     img.close && img.close();
     if (mine !== seq) return;
+    $('#file').value = '';   // 같은 사진을 다시 골라도 다시 하게
     clearOut(e && /runtime|model|fetch|network/i.test(e.message || '') ? '배경을 가르는 모델을 받지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.' : '이 브라우저에서 배경을 가르지 못했어요. 더 작은 사진으로 하거나 다른 브라우저로 해 보세요.');
   }
 }

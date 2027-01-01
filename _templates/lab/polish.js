@@ -186,7 +186,7 @@ function go(e) {
 
 async function polish() {
   const b = $('#aiBtn'), say = $('#aiSay'), res = $('#aiResult');
-  b.disabled = true; res.textContent = ''; $('#aiCopy').hidden = true;
+  const mine = r; b.disabled = true; res.textContent = ''; $('#aiCopy').hidden = true;
   say.textContent = st === 'available' ? '크롬이 다듬는 중이에요.' : '다시 쓰기 모델을 받을 준비를 하는 중이에요.';
   let rw;
   try {
@@ -199,7 +199,8 @@ async function polish() {
         .then(v => { clearTimeout(dog); if (late) { try { v.destroy(); } catch {} } else yes(v); }, e => { clearTimeout(dog); no(e); });
     });
     say.textContent = '크롬이 다듬는 중이에요.';
-    res.textContent = (await rw.rewrite(text)).trim();
+    const got = (await rw.rewrite(text)).trim(); if (mine !== r) return void (say.textContent = '');
+    res.textContent = got;
     say.textContent = '크롬이 이 기기 안에서 다듬었어요. 뜻이 바뀌지 않았는지 꼭 읽어 보세요.'; $('#aiCopy').hidden = false;
   } catch (e) {
     say.textContent = e && e.name === 'TimeoutError' ? '크롬이 다시 쓰기 모델을 받지 못하고 있어요. 아래 부탁 문장을 챗GPT·클로드·제미나이에 붙여 넣어 주세요.'
@@ -211,7 +212,7 @@ async function polish() {
 
 // 받는 사람·목표를 바꾸면 결과가 열려 있을 때 다시 찾고, 크롬 다시 쓰기도 다시 본다
 document.querySelectorAll('input[name="who"], input[name="goal"]').forEach(x => x.addEventListener('change', () => { if (!out.hidden) go(); else fill(); showAi(); }));
-box.addEventListener('input', () => { if (!r) fill(); });
+box.addEventListener('input', () => { if (r) { out.hidden = true; r = null; window.lab.line = ''; } fill(); });   // 글이 바뀌면 옛 결과를 버린다
 run.addEventListener('click', go);
 $('#clearBtn').addEventListener('click', () => { box.value = ''; err.textContent = ''; box.setAttribute('aria-invalid', 'false'); out.hidden = true; r = null; $('#askSay').textContent = ''; window.lab.line = ''; fill(); box.focus(); });
 $('#fixes').addEventListener('click', e => { const li = e.target.closest('button') && e.target.closest('li[data-n]'); if (li) { ok[li.dataset.n] = !ok[li.dataset.n]; draw(); } });

@@ -6,27 +6,27 @@
    "status": "out",
    "free": true,
    "released": "2026-12-01",
-   "version": "1.0.5",
+   "version": "1.0",
    "devices": [
     "mac"
    ],
    "page": "/diskone/",
-   "pic": "/img/diskone-1.jpg",
+   "pic": {"ko": "/img/diskone-111-list.jpg", "en": "/img/en/diskone-111-list.jpg"},
    "pic_size": [
-    1200,
-    750
+    1600,
+    1000
    ],
    "name": {
     "ko": "디스크원",
     "en": "DiskOne"
    },
    "one": {
-    "ko": "외장 SSD가 아직 튼튼한지, 정말 빠른지 한 앱에서.",
+    "ko": "외장 SSD의 상태와 속도를 앱 하나로 확인합니다.",
     "en": "Is your external SSD still healthy, and really fast? One app tells you."
    },
    "alt": {
-    "ko": "디스크원 진단 화면: 외장 SSD의 남은 수명, 사용 시간, 온도",
-    "en": "DiskOne diagnosis screen: an external SSD's remaining life, power-on hours and temperature"
+    "ko": "디스크원 다음 버전(1.1.1) 홈 화면: 외장 SSD의 남은 수명, 사용량, 온도",
+    "en": "DiskOne next version (1.1.1) home screen: an external SSD's remaining life, space used and temperature"
    },
    "get": {
     "url": {
@@ -48,30 +48,30 @@
     "ipad"
    ],
    "page": "/hankan/",
-   "pic": {"ko": "/img/hankan-story-06.jpg", "en": "/img/hankan-story-06-en.jpg"},
+   "pic": {"ko": "/img/hankan-new-start-ko.webp", "en": "/img/hankan-new-start-en.webp"},
    "pic_size": [
-    999,
-    750
+    1376,
+    1032
    ],
    "name": {
     "ko": "한칸 문방구: AI 악필 교정·손글씨 폰트",
     "en": "Hankan: AI Handwriting Correction & Font"
    },
    "more": {
-    "ko": "AI가 내 글씨를 교정해 주는 아이패드 앱이에요. 켜 두면 내 폰트 재료가 모여요.",
-    "en": "An iPad app where AI corrects your Hangul handwriting. Turn it on, and your writing collects as material for your own font."
+    "ko": "고칠 획을 표시하는 글씨 교정과 필사, 다이어리, 스티커 기능을 제공합니다. 잘 쓴 글자를 모아 나만의 폰트로 만듭니다.",
+    "en": "Hankan shows which stroke to fix, and brings poem copying, a diary and stickers together. Your best letters gather into a font of your own."
    },
    "only": {
-    "ko": "아이패드용",
-    "en": "For iPad"
+    "ko": "아이패드·아이폰용",
+    "en": "For iPad and iPhone"
    },
    "one": {
-    "ko": "내 한글 손글씨, 한 칸씩 제대로.",
-    "en": "Your Hangul handwriting, one square at a time, done properly."
+    "ko": "손글씨 교정부터 나만의 폰트까지",
+    "en": "Fix your handwriting and make it your own font"
    },
    "alt": {
-    "ko": "한칸 문방구 첫 연습: 칸, 견본, 신호등",
-    "en": "Hankan first practice: squares, model, signal light"
+    "ko": "한칸 첫 화면: 처음 쓴 줄 54점, 고쳐 쓴 줄 82점",
+    "en": "Hankan start screen: a first try scores 54, the rewrite scores 82"
    },
    "get": {
     "url": {
@@ -135,8 +135,8 @@
     "en": "Sticker Maker"
    },
    "one": {
-    "ko": "손글씨와 낙서를 투명 스티커로. 네온·반짝이·무지개 펜.",
-    "en": "Turn handwriting and doodles into transparent stickers."
+    "ko": "손글씨와 낙서를 투명 스티커로 만듭니다. 네온·반짝이·무지개 펜을 제공합니다.",
+    "en": "Turn handwriting and doodles into transparent stickers, with neon, glitter and rainbow pens."
    },
    "get": {
     "url": {
@@ -171,7 +171,7 @@
     "en": "Commute Recap"
    },
    "one": {
-    "ko": "한 해 출퇴근길에 걸은 거리를 카드 한 장으로 보여 줘요",
+    "ko": "한 해 동안 출퇴근길에 걸은 거리를 카드 한 장으로 보여 줍니다.",
     "en": "A year of commute walking, on one card"
    },
    "get": {
@@ -209,7 +209,7 @@
     "en": "Day on One Page"
    },
    "one": {
-    "ko": "펜으로 쓰는 하루 한 장 계획표, 홈 화면 위젯까지.",
+    "ko": "펜으로 쓰는 하루 한 장 계획표입니다. 홈 화면 위젯도 제공합니다.",
     "en": "A handwritten one-page day planner, right on your Home Screen."
    },
    "get": {
@@ -233,17 +233,13 @@
   },
   {
    "slug": "spacethief",
-   "status": "soon",
+   "status": "out",
    "free": true,
-   "released": "",
+   "released": "2026-12-23",
    "devices": [
     "mac"
    ],
    "page": "/spacethief/",
-   "badge": {
-    "ko": "심사 중",
-    "en": "In review"
-   },
    "pic": "/img/spacethief-1.jpg",
    "pic_size": [
     1200,
@@ -254,7 +250,7 @@
     "en": "Space Thief"
    },
    "one": {
-    "ko": "무엇이 내 맥 용량을 먹는지 메뉴 막대에서 한눈에.",
+    "ko": "맥 저장 공간을 많이 차지하는 항목을 메뉴 막대에서 확인합니다.",
     "en": "See what's eating your Mac's space, right from the menu bar."
    },
    "alt": {
@@ -262,10 +258,13 @@
     "en": "Space Thief menu bar screen"
    },
    "get": {
-    "url": "",
+    "url": {
+     "ko": "https://apps.apple.com/kr/app/id6845074372",
+     "en": "https://apps.apple.com/app/id6845074372"
+    },
     "label": {
-     "ko": "",
-     "en": ""
+     "ko": "앱스토어에서 받기",
+     "en": "Get it on the App Store"
     }
    }
   },
@@ -288,7 +287,7 @@
     "en": "Malangbee"
    },
    "one": {
-    "ko": "누르고 늘이고 터뜨리는 손장난 열 가지, 소리와 진동까지.",
+    "ko": "누르고 늘이고 터뜨리는 손장난 열 가지입니다. 소리와 진동도 함께 나옵니다.",
     "en": "Ten tiny toys to press, stretch and pop, with sound and haptics."
    },
    "alt": {

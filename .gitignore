@@ -3,6 +3,5 @@ _docs/
 .backups/
 __pycache__/
 _build/.font-cache/
-_build/.og-sheet.html
 .hallmark/
 /_templates/og/icons/

@@ -30,11 +30,11 @@
     var v = years(parseFloat(tbw.value), parseFloat(day.value)), box = out.querySelector(".res-body");
     var first = !out.classList.contains("has") && v !== null; /* 처음 결과가 뜨는 순간만 한 번 통통 */
     out.classList.toggle("has", v !== null);
-    var bad = v === null && (day.value !== "" || tbw.value !== "");
-    err.hidden = !bad; [day, tbw].forEach(function (i) { if (bad) i.setAttribute("aria-invalid", "true"); else i.removeAttribute("aria-invalid"); });
+    var bad = v === null && (day.value !== "" || day.validity.badInput); /* TBW 는 미리 채워져 있으니 하루 양을 넣었을 때만 오류 */
+    err.hidden = !bad; [[day, 1e6], [tbw, 1e7]].forEach(function (a) { var n = parseFloat(a[0].value); if (bad && !(n > 0 && n <= a[1])) a[0].setAttribute("aria-invalid", "true"); else a[0].removeAttribute("aria-invalid"); });
     if (v === null) { box.textContent = ""; out.querySelector(".res-empty").hidden = false; return; }
     out.querySelector(".res-empty").hidden = true;
-    var big = v >= 100 ? t("over") : v < 0.1 ? t("under") : t("about").replace("{n}", fmt(v));
+    var big = v >= 100 ? t("over") : v < 1 / 12 ? t("under") : t("about").replace("{n}", fmt(v)).replace(/( 1 year)s$/, "$1");
     var say = v >= 10 ? t("long") : v >= 3 ? t("mid") : t("short");
     /* 식에는 계산에 쓴 숫자를 넣고, 치환은 함수 꼴로 해 $ 패턴이 풀리지 않게 한다 */
     var f = t("formula").replace("{tbw}", function () { return parseFloat(tbw.value); }).replace("{day}", function () { return parseFloat(day.value); }).replace("{res}", function () { return big; });
@@ -52,4 +52,6 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); show(); out.scrollIntoView({ block: "nearest" }); });
   tbw.value = TBW_BY_SIZE[size.value];
   show();
+  /* 뒤로 가기로 돌아오면 브라우저가 칸을 되살린 뒤라 그 숫자로 다시 계산 */
+  root.addEventListener("pageshow", function () { touched = tbw.value !== String(TBW_BY_SIZE[size.value]); show(); });
 })(typeof window !== "undefined" ? window : this);

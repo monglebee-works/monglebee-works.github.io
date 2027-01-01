@@ -9,14 +9,15 @@
   const kakao = /KAKAOTALK/i.test(ua);
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const android = /Android/.test(ua);
-  const inApp = kakao || /; wv\)|FBAN|FBAV|Instagram|NAVER\(inapp|DaumApps/i.test(ua);   // 안 브라우저(웹뷰)는 내려받기·공유창이 믿을 수 없다
+  const inApp = kakao || /; wv\)|FBAN|FBAV|Instagram|NAVER\(inapp|DaumApps|Zalo/i.test(ua);   // 안 브라우저(웹뷰)는 내려받기·공유창이 믿을 수 없다
   const T = {
     ko: { tip: '그림을 길게 눌러 「이미지 저장」(사진에 저장)을 고르세요. 저장한 뒤 카톡에서 사진으로 올리면 돼요.', ext: '다른 브라우저로 열기', close: '닫기' },
-    en: { tip: 'Press and hold the picture, then choose “Save image” (to Photos). After that, post it as a photo.', ext: 'Open in another browser', close: 'Close' }
+    en: { tip: 'Press and hold the picture, then choose “Save image” (to Photos). After that, post it as a photo.', ext: 'Open in another browser', close: 'Close' },
+    vi: { tip: 'Nhấn giữ ảnh rồi chọn “Lưu vào Ảnh” hoặc “Tải hình ảnh xuống”.', ext: 'Mở bằng trình duyệt khác', close: 'Đóng' }
   };
 
   function show(blob, name) {
-    const L = document.documentElement.lang === 'en' ? 'en' : 'ko', t = T[L];
+    const t = T[document.documentElement.lang] || T.ko;
     const old = document.getElementById('mgImgView'); if (old) old.remove();
     const box = document.createElement('div');
     box.id = 'mgImgView'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
@@ -45,11 +46,22 @@
     if (share && !inApp && navigator.share) {
       const file = new File([blob], name, { type: blob.type || 'image/png' });
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'closed'; }
+        try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'closed'; if (e && e.name === 'InvalidStateError') return 'opened'; }   // InvalidStateError: 공유창이 이미 떠 있는데 한 번 더 누름
       }
     }
     if (ios || inApp || (android && share)) { show(blob, name); return 'opened'; }
     download(blob, name); return 'saved';
   }
-  window.mgImage = { send, kakao, inApp };
+  // 카드 그리기: 바로 한 번 그리고, 그릴 글자(text)가 든 글꼴 조각이 올 때마다 다시 그린다(구글 글꼴은 글자 묶음별 조각이라 미리 받아야 캔버스가 다른 글꼴로 대신 그리지 않는다).
+  // 돌려주는 약속은 길어야 3초(5초를 넘기면 공유창이 막힌다). 그 뒤에 온 글꼴로도 다시 그리되, 같은 캔버스에 새 카드를 그렸으면 앞 카드는 그리지 않는다.
+  const now = new WeakMap();
+  function fonts(canvas, text, paint, use = [['head', '800 64px']]) {
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue('--font-' + n).trim(), chars = [...new Set(text)].join(''), me = {};
+    const draw = () => { if (now.get(canvas) === me) paint(); };
+    now.set(canvas, me); draw();
+    const late = document.readyState === 'complete' ? [] : [...document.querySelectorAll('link[media="print"]')].map(l => new Promise(ok => { for (const x of [l, window]) x.addEventListener('load', ok); }));   // 아직 안 온 글꼴 css
+    const got = use.map(([n, size]) => `${size} ${css(n)}`).flatMap(f => [null, ...late].map(l => Promise.resolve(l).then(() => document.fonts.load(f, chars)).then(draw, draw)));
+    return Promise.race([Promise.all(got), new Promise(ok => setTimeout(ok, 3000))]);
+  }
+  window.mgImage = { send, fonts, kakao, inApp };
 })();

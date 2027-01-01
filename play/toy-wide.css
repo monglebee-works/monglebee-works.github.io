@@ -60,6 +60,8 @@
   body.toy-wide .shell:has(.ask) .tag .meta { font-size: 18px; }
   body.toy-wide .shell:has(.ask) .tag .foot span { font-size: 16px; }
   body.toy-wide .shell:has(.ask) > .btn-share { grid-row: 7; }
+  /* 공유 상자(toy-share.js가 공유 단추 뒤에 끼움)는 라벨 밑 오른쪽에: 왼쪽 빈 줄에 들어가 적는 칸을 밀어내고 라벨을 늘이지 않게 */
+  body.toy-wide .shell:has(.ask) > .mgshare { grid-column: 2; }
 
   /* 장난감 쪽 바닥글: 링크 열은 숨기고 로고·소개·저작권만 얇게 */
   body.toy-wide .site-foot { padding-block: 16px; }

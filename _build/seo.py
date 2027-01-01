@@ -7,16 +7,20 @@
 - 첫 <section> 뒤 그림에 loading="lazy"(첫 화면 그림은 그대로), 바깥 글꼴 css 는 렌더를 막지 않게 늦게 붙인다.
 """
 import html, json, pathlib, re
-from siteurl import MOVE, SITE
+from siteurl import MOVE, SITE, YEAR
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LD = re.compile(r'<script type="application/ld\+json" id="mg-ld">.*?</script>\n?', re.S)
-FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/npm/galmuri)[^"]*)">')
+FONTS = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net/(?:npm/galmuri|gh/orioncactus/pretendard))[^"]*)">')
+# site.css 가 쓰는 글꼴 둘: 쪽에 없으면 site.css 앞에 단다
+SITE_CSS = '<link rel="stylesheet" href="/assets/site.css">'
+SITE_FONTS = {"pretendard": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+              "family=Hahmlet": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"}
 # 한 사이트 = 한 이름(구글 사이트 이름 안내: 단체와 WebSite 의 name·alternateName 을 같게). 네이버 연관채널은 sameAs 를 읽는다.
-NAME, ALSO = "몽글비", ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"]
+NAME, ALSO = "몽글비제작소", ["몽글비", "Monglebee"]
 SAME_AS = re.findall(r'href="(https://[^"]+)"', re.search(r'<nav class="foot-socials".*?</nav>', (ROOT / "_parts" / "footer.html").read_text(encoding="utf-8"), re.S).group(0))   # 바닥글의 우리 채널 그대로
 # 앱 쪽 → 앱 종류·운영체제(앱스토어 분류와 같게). 나머지 값은 apps.json 에서.
-APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+"),
+APP_KIND = {"diskone": ("UtilitiesApplication", "macOS 14+"), "hankan": ("EducationalApplication", "iPadOS 17+, iOS 17+"),
             "day-planner": ("LifestyleApplication", "iOS, iPadOS")}
 
 
@@ -38,7 +42,7 @@ def ld_for(rel, s, apps, live_tests):
     path = rel[3:] if lang == "en" else rel
     url, desc, home = url_of(rel), meta(s, "name", "description"), f"{SITE}{'/en' if lang == 'en' else ''}/"
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": NAME, "alternateName": ALSO,  # 한 단체는 한·영 쪽 모두 같은 이름
-           "url": f"{SITE}/", "logo": f"{SITE}/img/og.png", "sameAs": SAME_AS}
+           "url": f"{SITE}/", "logo": f"{SITE}/img/og-security-2.png", "sameAs": SAME_AS}
     if path == "index.html":
         return [org, {"@type": "WebSite", "@id": f"{home}#site", "name": NAME, "alternateName": ALSO, "url": home, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#org"}}]
     slug = path.split("/")[0]
@@ -85,11 +89,13 @@ def lazy_after_first_section(s):
 def fix(rel, s, apps, live_tests):
     s = LD.sub("", s)
     # canonical 은 쪽마다 제 주소 하나(놀이터 영어판은 한국어 쪽을 읽어 지으므로 겹치지 않게 늘 새로 단다)
+    moved = re.search(r'<link rel="canonical" href="([^"]+)"', s) if 'content="0; url=/' in s else None  # 사이트 안 넘김 쪽(lab.py MOVED)은 새 주소를 대표로 둔다
     s = re.sub(r'<link rel="canonical"[^>]*>\n?', "", s)
-    s = s.replace("</head>", f'<link rel="canonical" href="{url_of(rel)}">\n</head>', 1)
+    s = s.replace("</head>", f'<link rel="canonical" href="{moved[1] if moved else url_of(rel)}">\n</head>', 1)
     # 글자 종류 표시는 <head> 맨 앞에: 통계 코드 뒤면 첫 1024바이트를 넘는데, 새 자리는 응답에 charset 을 적지 않아 글자가 깨질 수 있다
     # 그 바로 뒤에 옛 주소 손님을 새 주소로 보내는 한 줄(siteurl.MOVE). 통계 코드보다 먼저 돌아 옛 주소 방문은 세지 않는다
-    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("<head>", '<head>\n<meta charset="utf-8">\n' + MOVE, 1)
+    s = re.sub(r'\n?<meta name="color-scheme"[^>]*>', "", s)  # 사파리 적응형 다크 모드가 밝은 쪽을 멋대로 어둡게 바꾸지 않게(light only)
+    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("\n" + YEAR, "").replace("<head>", '<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light only">\n' + MOVE + ("\n" + YEAR if "© 20" in s else ""), 1)
     s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m[1])}</title>", s, count=1, flags=re.S)
     if 'name="robots" content="noindex' not in s:
         g = ld_for(rel, s, apps, live_tests)
@@ -100,6 +106,8 @@ def fix(rel, s, apps, live_tests):
     s = lazy_after_first_section(s)
     if rel == "lab/index.html":   # 랩 첫 쪽 바닥글은 하위 쪽과 같게: 도장·아이콘을 늦게 읽지 않는다(안 그러면 390 화면에서 빈 칸으로 보임)
         i = s.find('<footer class="site-foot">'); s = s[:i] + s[i:].replace(' loading="lazy"', "")
+    for key, url in SITE_FONTS.items():
+        if key not in s: s = s.replace(SITE_CSS, f'<link rel="stylesheet" href="{url}">\n{SITE_CSS}', 1)
     # 글꼴 css 는 그림을 그린 뒤 붙인다(글자는 기본 글꼴로 먼저 보이고 글꼴이 오면 바뀜). 자바스크립트가 꺼져 있으면 noscript 로.
     return FONTS.sub(lambda m: f'<link rel="stylesheet" href="{m[1]}" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="{m[1]}"></noscript>', s)
 

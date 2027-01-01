@@ -4,7 +4,7 @@
 키는 화면·로그·파일에 남기지 않는다. 저장하는 JSON 에는 키가 없고, 저장 전에 한 번 더 확인한다.
 출처: 서울특별시 「서울시 실시간 도시데이터」, 공공누리 제1유형(출처표시) — data.go.kr/catalog/15146211
 """
-import datetime, json, pathlib, subprocess, sys, urllib.parse, urllib.request
+import datetime, json, os, pathlib, subprocess, sys, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "play/countdown/data.json"
@@ -70,21 +70,32 @@ def main():
         sys.exit("키체인에 seoul-opendata-key 가 없어요")
     out, cache = [], {}
 
+    # 서울시 응답은 가끔 한 곳만 깨져 온다. run.sh 가 한 번을 19건(NEAR=0 이면 6건)으로 세므로 다시 받기도 그 안에서만(NEAR=0 은 두 번 더: 하루 762+24건, 한도 800)
+    left = 8 if os.environ.get("NEAR") == "0" else 19
+
     def get(area):
-        if area not in cache:
+        nonlocal left
+        if not cache.get(area) and left > 0:
+            left -= 1
             try:
                 cache[area] = fetch(key, area)
             except Exception as e:  # 오류 글에 주소(키 포함)가 섞일 수 있어 종류만 남긴다
                 print(f"  {area}: 받기 실패 ({type(e).__name__})")
-                cache[area] = None
-        return cache[area]
+        return cache.get(area)
 
+    for wait in (0, 3, 3):   # 여섯 곳을 먼저 한 바퀴, 빈 곳만 두 번까지 다시
+        if not all(cache.get(name) for name, _ in VENUES):
+            time.sleep(wait)
+            for name, _ in VENUES: get(name)
     for name, near in VENUES:
-        v = get(name)
-        alt = pick_alt(v, [get(n) for n in near])
+        v = cache.get(name)
+        # 옆 장소는 본 장소가 「붐빔」일 때만, 가까운 순으로 첫 「여유」가 나올 때까지만 부른다(서울시 요청 줄이기). NEAR=0 이면 부르지 않는다
+        alt = pick_alt(v, (get(n) for n in near)) if os.environ.get("NEAR") != "0" else None
         out.append({"id": name, "ko": name, "en": EN[name], "now": v,
                     "alt": alt and {k: alt[k] for k in ("ko", "en", "lvl")}})
         print(f"  {name}: {v and v['lvl']} → 옆 {alt and alt['ko']}")
+    if not any(v["now"] for v in out):   # 여섯 곳이 모두 비면 저장하지 않고 실패로 끝낸다(앞서 받은 값이 남고, run.sh 가 다시 시도·알림)
+        sys.exit("여섯 장소가 모두 비어 저장하지 않았어요")
     data = {"fetched": datetime.datetime.now().astimezone().isoformat(timespec="minutes"), "venues": out}
     text = json.dumps(data, ensure_ascii=False, indent=1)
     assert key not in text  # 키가 파일로 새지 않게

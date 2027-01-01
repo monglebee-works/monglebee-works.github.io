@@ -74,6 +74,9 @@ body.talking #hot{visibility:hidden} /* 대화 중에는 집 이름표가 임원
 #acts>*:hover{background:var(--honey)}
 #credit{position:fixed;left:0;right:0;bottom:0;margin:0;padding:4px 12px calc(var(--safe-b) + 4px);font-size:12px;line-height:16px;text-align:center;text-wrap:balance;background:var(--surface)}
 #credit a{padding:4px 0;white-space:nowrap}
+#credit span{display:block;word-break:keep-all}
+@media (min-width:1000px){#credit span{display:inline;margin-left:8px}}
+@media (max-width:599px){#bar{bottom:calc(var(--safe-b) + 80px)}} /* 바닥 글이 네 줄까지 늘어나는 폭 */
 @media (max-width:359px){#acts{gap:6px}#acts>*{min-width:0;padding:0 4px;font-size:14px}} /* 가로 320: 세 단추가 안내 상자 안에 들어오게 */
 @media (min-width:900px){#bar{top:12px;bottom:auto;left:auto;right:12px;width:600px;padding:8px 8px 8px 16px;flex-direction:row;align-items:center}#hint{flex:1}#acts>*{flex:none}}
 

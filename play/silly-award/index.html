@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -23,6 +25,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 오늘의 엉뚱 상장">
@@ -35,7 +38,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .title{font-size:clamp(28px,8vw,38px);line-height:1.18;margin:0}
 .intro{font-size:15px;line-height:1.6;margin:8px 0 12px}
 .fun{border:2px solid var(--honey);background:var(--night-2);color:var(--paper);padding:11px 13px;margin:0 0 14px;box-shadow:4px 4px 0 var(--pink)}
-.fun strong{display:block;color:var(--honey);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
+.fun strong{display:block;color:var(--paper);font:800 17px/1.35 var(--font-display);margin-bottom:3px}
 .fun span{display:block;font-size:14px;line-height:1.55;color:var(--tin)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:15px;color:var(--paper)}
@@ -45,11 +48,12 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .btn-go,.btn-again,.btn-share{border:0;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 10px;cursor:pointer;touch-action:manipulation;color:var(--night-2)}
 .btn-go{background:var(--honey);box-shadow:0 4px 0 var(--night-2)}
+.btn-go,.btn-share{color:var(--pic-night-2)}
 .btn-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night-2)}
 .btn-again{background:var(--night-3);color:var(--paper);box-shadow:0 3px 0 var(--night-2)}
 .btn-share{width:100%;margin-top:10px;background:var(--sky);box-shadow:0 3px 0 var(--night-2)}
 .btn-again:disabled,.btn-share:disabled{opacity:.5;cursor:default;box-shadow:none}
-.cert{margin:14px 0 22px;position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--honey);outline:2px solid var(--ink);outline-offset:-9px;padding:22px 20px 18px;text-align:center;box-shadow:5px 5px 0 var(--pink);min-height:230px}
+.cert{margin:14px 0 22px;position:relative;background:var(--pic-paper);color:var(--ink);border:3px solid var(--honey);outline:2px solid var(--ink);outline-offset:-9px;padding:22px 20px 18px;text-align:center;box-shadow:5px 5px 0 var(--pink);min-height:230px}
 .cert .tag{display:inline-block;background:var(--ink);color:var(--honey);font:800 14px var(--font-pixel);padding:3px 9px;margin:0 0 8px}
 .cert .head{font:800 14px var(--font-pixel);color:var(--ink-soft);margin:0 0 4px}
 .cert .to{font:800 clamp(18px,5vw,22px)/1.35 var(--font-display);color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere}
@@ -85,7 +89,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-silly-award.png">
 <link rel="canonical" href="https://monglebee.com/play/silly-award/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "오늘의 엉뚱 상장", "description": "이름만 적으면 웃긴 상장 문구가 들어간 상장이 나오는 무료 상장 만들기 사이트. 그림으로 저장해 보내요.", "url": "https://monglebee.com/play/silly-award/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "오늘의 엉뚱 상장", "description": "이름만 적으면 웃긴 상장 문구가 들어간 상장이 나오는 무료 상장 만들기 사이트. 그림으로 저장해 보내요.", "url": "https://monglebee.com/play/silly-award/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -93,37 +97,30 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
     <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/play/silly-award/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/play/silly-award/" hreflang="en" lang="en">English</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">메뉴</summary>
       <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight">인사이트</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">오늘의 엉뚱 상장</li></ol></div></nav>
 <main id="main" class="shell">
@@ -131,34 +128,64 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="eyebrow" data-ko="이름 하나로 상장 한 장" data-en="ONE NAME, ONE CERTIFICATE">이름 하나로 상장 한 장</p>
 <h1 class="title" data-ko="오늘의 엉뚱 상장" data-en="Today’s Silly Award">오늘의 엉뚱 상장</h1>
 <p class="intro" data-ko="이름을 적으면 「냉장고 문 오래 열고 서 있기 부문 대상」 같은 웃긴 상장 문구가 든 상장을 한 장 드려요. 이름을 안 적어도 돼요." data-en="Type a name and get a certificate with a funny award title, like “Longest Fridge-Door Staring: Grand Prize”. The name is optional.">이름을 적으면 「냉장고 문 오래 열고 서 있기 부문 대상」 같은 웃긴 상장 문구가 든 상장을 한 장 드려요. 이름을 안 적어도 돼요.</p>
-<div class="fun" role="note"><strong data-ko="장난 상장이에요 (진짜 상장 아님)" data-en="A joke certificate (not a real award)">장난 상장이에요 (진짜 상장 아님)</strong><span data-ko="부문과 상은 무작위로 뽑아요. 적은 이름은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요." data-en="The category and prize are picked at random. The name you type stays on this device and is never put in the address or sent anywhere.">부문과 상은 무작위로 뽑아요. 적은 이름은 이 기기 안에서만 쓰이고, 주소에 싣거나 어디로도 보내지 않아요.</span></div>
+<div class="fun" role="note"><strong data-ko="장난 상장이에요 (진짜 상장 아님)" data-en="A joke certificate (not a real award)">장난 상장이에요 (진짜 상장 아님)</strong><span data-ko="부문과 상은 무작위로 뽑아요. 적은 이름은 이 기기 안에서만 그려지고, 주소에 싣거나 몽글비로 보내지 않아요. 카톡으로 공유할 때만 카드 그림이 카카오로 올라가요." data-en="The category and prize are picked at random. The name you type is drawn only on this device. It is never put in the address and is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.">부문과 상은 무작위로 뽑아요. 적은 이름은 이 기기 안에서만 그려지고, 주소에 싣거나 몽글비로 보내지 않아요. 카톡으로 공유할 때만 카드 그림이 카카오로 올라가요.</span></div>
 <div class="field"><label for="name" data-ko="받는 사람 이름 (열두 글자까지)" data-en="Name on the certificate (up to 12 characters)">받는 사람 이름 (열두 글자까지)</label><input id="name" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 젤리비"></div>
 <div class="row"><button class="btn-again" id="again" type="button" disabled data-ko="다른 상 받기" data-en="Another one">다른 상 받기</button><button class="btn-go" id="go" type="button" data-ko="상장 받기" data-en="Get my certificate">상장 받기</button></div>
 <div class="cert" id="result" aria-live="polite"><p class="tag" data-ko="장난" data-en="JOKE">장난</p><p class="why" data-ko="「상장 받기」를 누르면 여기에 상장이 나와요." data-en="Press “Get my certificate” and it appears here.">「상장 받기」를 누르면 여기에 상장이 나와요.</p></div>
 <button class="btn-share" id="share" type="button" disabled data-ko="상장 카드 저장·공유" data-en="Save or share my card">상장 카드 저장·공유</button>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
+<aside class="fb-spot" aria-label="광고">
+<link rel="stylesheet" href="/assets/friend-banner.css">
+<div class="fb">
+  <div class="container">
+    <a class="fb-a" href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener" aria-label="광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)">
+      <img class="px fb-star" src="/img/friend/star-pixel.svg" alt="" width="40" height="40">
+      <img class="fb-face" src="/img/friend/face.png" alt="" width="30" height="44">
+      <strong class="fb-line">광고 맞아요. 근데 진짜 벤츠 잘 아는 형이에요</strong>
+      <span class="fb-name">벤츠의 모든 것 [이일 팀장]</span>
+      <img class="px fb-bee" src="/img/px/jellybee-honey.svg" alt="" width="28" height="28">
+      <span class="fb-btn">유튜브 보기</span>
+      <span class="fb-ad">광고</span>
+    </a>
+  </div>
+</div>
+</aside>
 <footer class="site-foot">
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
         <img class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>앱</h2>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
         <ul>
           <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
           <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
-          <li><a href="/day-planner/">하루 한 장</a></li>
-          <li><a href="/spacethief/">용량 도둑</a></li>
-          <li><a href="/malangbee/">말랑벌</a></li>
-          <li><a href="/sticker-maker/">스티커 만들기</a></li>
-          <li><a href="/commuterecap/">출근길 결산</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
         </ul>
       </div>
       <div>
@@ -169,31 +196,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
           <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
         </ul>
-        <h2 class="foot-sub">정책 문서</h2>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
         <ul>
           <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
           <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
           <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>몽글비</h2>
-        <ul>
-          <li><a href="/">홈</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/friends/">친구들</a></li>
-          <li><a href="/brand/">브랜드 책</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>연락</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -203,11 +216,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
     <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
   </div>
 </footer>
@@ -301,19 +316,15 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   }
   // 기록 카드 안쪽: 이중 테두리 상장 용지(꿀색 겉 테두리 + 남색 안쪽 줄), 상 이름이 가장 크고 도장이 오른쪽 가장자리에 걸친다. 글은 화면과 같은 값(o)을 쓴다.
   function certificate(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body, imgs } = g, w = R - X, h = bottom - top;
-    c.fillStyle = col('pink'); c.fillRect(X + 12, top + 12, w, h);
-    c.fillStyle = col('honey'); c.fillRect(X, top, w, h);
-    c.fillStyle = col('paper'); c.fillRect(X + 10, top + 10, w - 20, h - 20);
-    c.strokeStyle = col('ink'); c.lineWidth = 4; c.strokeRect(X + 30, top + 30, w - 60, h - 60);
-    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(42); c.fillText(o.kicker, 540, top + 112);
-    c.fillStyle = col('ink'); const room = h - 300, [s, l] = fit(c, o.value, disp, 104, 52, w - 160, 0, room);
-    const vh = Math.round(s * 1.25); l.forEach((t, i) => c.fillText(t, 540, top + 150 + (room - vh * l.length) / 2 + s * 0.95 + i * vh));
-    c.textAlign = 'left'; c.fillStyle = col('ink-soft'); c.font = body(39); c.fillText(o.sub, X + 60, bottom - 56);
-    if (imgs.stamp) { c.imageSmoothingEnabled = false; c.save(); c.translate(R - 30, bottom - 80); c.rotate(-0.14); c.drawImage(imgs.stamp, -85, -85, 170, 170); c.restore(); }
+    const { X, R, top, bottom, col, box, mid, body } = g;
+    box('accent'); c.fillStyle = col('surface'); c.fillRect(X + 26, top + 26, R - X - 52, bottom - top - 52);
+    c.strokeStyle = col('ink'); c.lineWidth = 4; c.strokeRect(X + 44, top + 44, R - X - 88, bottom - top - 88);
+    c.textAlign = 'center'; c.fillStyle = col('ink-soft'); c.font = body(44); c.fillText(o.kicker, 540, top + 136);
+    c.fillText(o.sub, 540, bottom - 92);
+    c.fillStyle = col('ink'); mid(o.value, 140, 56, 760, (top + bottom) / 2 + 6, 380);
   }
   const paint = () => mgCard.draw(card, {
-    en, inner: certificate, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun, subGap: 120,
+    en, inner: certificate, title: T.title, kicker: award ? T.to(award.name) : T.kicker, value: award ? award.prize : T.first, sub: T.cardFun,
     url: 'monglebee.com/play', date: dateText()
   });
   go.addEventListener('click', show);

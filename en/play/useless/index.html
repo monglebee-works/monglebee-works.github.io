@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -23,6 +25,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="Playground=/play/, The World’s Most Useless App">
@@ -43,10 +46,10 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#26
 .useless-button:active{transform:translateY(9px) scale(.98);box-shadow:0 4px 0 #513a30,0 8px 18px #0008,inset 0 3px 7px #fff7}
 .button-face{width:78%;aspect-ratio:1;border:1px solid #8b6128;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px}
 .countline{text-align:center;color:var(--muted);font-size:14px;margin:0 0 13px}
-.countline strong{color:var(--gold2);font-size:19px}
+.countline strong{color:var(--ink);font-size:19px}
 .response{min-height:48px;padding:12px 18px;border:1px solid #465578;background:#151d39;border-radius:16px;text-align:center;font-size:16px;line-height:1.5;color:var(--cream);margin-bottom:11px}
 /* 기록 카드 = 무의미 적립 카드(스탬프 카드). 공유 카드(punchCard)와 같은 모양: 꿀색 띠 + 20칸 + 기록 문장 */
-body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);border:3px solid var(--honey);border-radius:0;box-shadow:5px 5px 0 var(--pink);padding:0 0 14px;text-align:center}
+body.toy-page .card{position:relative;overflow:hidden;background:var(--pic-paper);color:var(--ink);border:3px solid var(--honey);border-radius:0;box-shadow:5px 5px 0 var(--pink);padding:0 0 14px;text-align:center}
 .card:after{display:none}
 .card-kicker{margin:0;padding:9px 12px;background:var(--honey);color:var(--ink);font:400 15px/1.4 var(--font-pixel);letter-spacing:.02em}
 .punch{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:16px 22px 6px}
@@ -107,7 +110,7 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-useless-en.png">
 <link rel="canonical" href="https://monglebee.com/en/play/useless/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The World’s Most Useless App", "description": "The most useless website, for when you are bored. Press the button and see what happens.", "url": "https://monglebee.com/en/play/useless/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "The World’s Most Useless App", "description": "The most useless website, for when you are bored. Press the button and see what happens.", "url": "https://monglebee.com/en/play/useless/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <a class="skip" href="#main">Skip to content</a>
@@ -115,37 +118,30 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
   <div class="container">
     <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
     <nav class="menu menu-desk" aria-label="Main menu"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="Language: English">English</summary><ul><li><a href="/play/useless/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/en/play/useless/" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
+    <a class="head-contact" href="/en/contact/">Contact</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">Menu</summary>
       <nav class="menu" aria-label="Main menu (collapsed)"><ul>
-  <li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li>
-  <li><a href="/en/apps/" data-sec="apps">Apps</a></li>
-  <li><a href="/en/play/" data-sec="play">Playground</a></li>
-  <li><a href="/en/test/" data-sec="test">Tests</a></li>
-  <li><a href="/briefing/" data-sec="briefing" hreflang="ko" title="In Korean">Briefing</a></li>
-  <li><a href="/en/notice/" data-sec="notice">News</a></li>
-  <li><a href="/en/story/" data-sec="story">Story</a></li>
-  <li><a href="/en/shop/" data-sec="shop">Shop</a></li>
-  <li><a href="/en/day-planner/">Day on One Page</a></li>
-  <li><a href="/en/commuterecap/">Commute Recap</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">Contact</a></li>
+  <li><a href="/en/about/" data-sec="about">Company</a></li>
+  <li><a href="/en/apps/" data-sec="apps">Products</a></li>
+  <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+  <li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li>
+  <li><a href="/en/insight/" data-sec="insight">AI Insight</a></li>
+  <li><a href="https://aiconeq.co.kr/" hreflang="ko">KAEI</a></li>
+  <li><a class="menu-kakao" href="/en/contact/" data-sec="contact">Contact</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/lab/" data-sec="lab" hreflang="ko" title="In Korean">AI Lab<span class="nav-new">NEW</span></a></li><li><a href="/en/apps/" data-sec="apps">Apps</a></li><li><a href="/en/play/" data-sec="play">Playground</a></li><li><a href="/en/test/" data-sec="test">Tests</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="Main menu"><ul><li><a href="/en/about/" data-sec="about">Company</a></li><li><a href="/en/apps/" data-sec="apps">Products</a></li><li><a href="/en/technology/" data-sec="technology">Tech</a></li><li><a href="/en/solutions/" data-sec="solutions">Solutions</a></li><li><a href="/en/insight/" data-sec="insight">Insight</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="You are here"><div class="container"><ol><li><a href="/en/">Home</a></li><li><a href="/en/play/">Playground</a></li><li aria-current="page">The World’s Most Useless App</li></ol></div></nav>
 <main id="main" class="shell">
@@ -157,34 +153,48 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
 <div class="button-wrap"><button class="useless-button" id="press" type="button"><span class="button-face" data-ko="눌러도<br>괜찮아요" data-en="Go ahead<br>and press">Go ahead<br>and press</span></button></div>
 </div>
 <div class="col-b">
-<p class="countline"><span data-ko="쌓인 무의미" data-en="Meaningless total">Meaningless total</span> · <strong id="count">0</strong><span data-ko="회" data-en=" times"> times</span></p>
+<p class="countline"><span data-ko="쌓인 무의미" data-en="Meaningless total">Meaningless total</span> · <strong id="count">0</strong><span id="unit" data-ko="회" data-en=" times"> times</span></p>
 <div class="response" id="response" aria-live="polite" data-ko="아무 일도 일어나지 않았습니다." data-en="Nothing happened.">Nothing happened.</div>
-<section class="card" aria-label="기록 카드"><p class="card-kicker" data-ko="오늘의 쓸모없는 기록" data-en="TODAY'S USELESS RECORD">TODAY'S USELESS RECORD</p><div class="punch" id="punch" aria-hidden="true"></div><p class="card-record" id="record">나는 쓸모없는 단추를 0번 눌렀다</p><p class="punch-note" data-ko="20칸을 다 채워도 드리는 건 없어요" data-en="Fill all 20 and you still get nothing">Fill all 20 and you still get nothing</p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee.com/en/play</span><span id="date"></span></div></section>
+<section class="card" aria-label="Record card"><p class="card-kicker" data-ko="오늘의 쓸모없는 기록" data-en="TODAY'S USELESS RECORD">TODAY'S USELESS RECORD</p><div class="punch" id="punch" aria-hidden="true"></div><p class="card-record" id="record">나는 쓸모없는 단추를 0번 눌렀다</p><p class="punch-note" data-ko="20칸을 다 채워도 드리는 건 없어요" data-en="Fill all 20 and you still get nothing">Fill all 20 and you still get nothing</p><div class="card-foot"><span data-ko="몽글비 놀이터" data-en="Monglebee Playground">Monglebee Playground</span><span>monglebee.com/en/play</span><span id="date"></span></div></section>
 <button class="share" id="share" type="button" data-ko="기록 카드 저장·공유" data-en="Save or share my card">Save or share my card</button>
 </div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터" data-en="Monglebee Works Playground">Monglebee Works Playground</span><a href="/en/play/" data-ko="다른 장난감 보기" data-en="More toys">More toys</a><a href="/en/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">Monglebee Works home</a></footer>
-<canvas id="cardCanvas" width="1080" height="1350" class="sr" aria-hidden="true"></canvas>
+<canvas id="cardCanvas" width="1080" height="1080" class="sr" aria-hidden="true"></canvas>
 </main>
 <footer class="site-foot">
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/en/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">Monglebee Works</a>
-        <p>One human, Captain Bee, and a hive of honeybee AIs called Jellybees make apps way better than they need to be.</p>
+        <p>An on-device AI and security company. We study how attacks work and how to stop them, and build safe AI and apps.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>Apps</h2>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/story/">Story</a></li>
+          <li><a href="/en/notice/">News</a></li>
+          <li><a href="/press/" hreflang="ko">Press releases (Korean)</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Products</h2>
         <ul>
           <li><a href="/en/apps/">All apps</a></li>
-          <li><a href="/en/diskone/">DiskOne</a></li>
           <li><a href="/en/hankan/">Hankan</a></li>
-          <li><a href="/en/apps/academy.html">Bobby-ssam Academy Management System</a></li>
-          <li><a href="/en/day-planner/">Day on One Page</a></li>
-          <li><a href="/en/spacethief/">Space Thief</a></li>
-          <li><a href="/en/malangbee/">Malangbee</a></li>
-          <li><a href="/en/sticker-maker/">Sticker Maker</a></li>
-          <li><a href="/en/commuterecap/">Commute Recap</a></li>
+          <li><a href="/en/diskone/">DiskOne</a></li>
+          <li><a href="/en/technology/" data-sec="technology">Technology</a></li>
+          <li><a href="/en/solutions/">Solutions</a></li>
+          <li><a href="/en/shop/">Shop</a></li>
+        </ul>
+        <h2 class="foot-sub">Jellybee's Drawer</h2>
+        <ul>
+          <li><a href="/en/play/">Playground</a></li>
+          <li><a href="/en/test/">Tests</a></li>
+          <li><a href="/village/">Monglebee Village</a></li>
         </ul>
       </div>
       <div>
@@ -195,32 +205,17 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
           <li><a href="/en/hankan/support.html">Hankan Support</a></li>
           <li><a href="/en/malangbee/support.html">Malangbee Support</a></li>
         </ul>
-        <h2 class="foot-sub">Policies</h2>
+      </div>
+      <div>
+        <h2>Policies</h2>
         <ul>
           <li><a href="/en/diskone/privacy.html">DiskOne Privacy Policy</a></li>
           <li><a href="/en/hankan/privacy.html">Hankan Privacy Policy</a></li>
           <li><a href="/en/malangbee/privacy.html">Malangbee Privacy Policy</a></li>
           <li><a href="/en/malangbee/terms.html">Malangbee Terms of Use</a></li>
           <li><a href="/en/hankan/terms.html">Hankan Terms of Use</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Monglebee</h2>
-        <ul>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/story/">Story</a></li>
-          <li><a href="/en/friends/">Crew</a></li>
-          <li><a href="/en/brand/">Brand book</a></li>
-          <li><a href="/en/notice/">News</a></li>
-          <li><a href="/en/shop/">Shop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">KakaoTalk</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">Buy a coffee (KakaoPay)</a></li>
-          <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">Handwriting Contest Privacy Policy (Korean)</a></li>
+          <li><a href="/play/pen-contest/privacy.html">Pen Handwriting Contest Privacy Policy (Korean)</a></li>
         </ul>
       </div>
     </div>
@@ -230,11 +225,13 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="Monglebee Works X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works Naver Blog"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="Monglebee Works WordPress"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="Monglebee Works Tistory"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="Monglebee Works YouTube"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="Monglebee Works KakaoTalk Channel"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 Monglebee Works. This page, too, was built by the Jellybees and tightened to the last screw by Captain Bee.</p>
-    <p class="foot-bottom">We use Google Analytics for visit statistics.</p>
+    <p class="foot-bottom foot-biz"><span>Business registration no. 164-56-01066</span><span>Phone (Korea) <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 Monglebee Works.</p>
+    <p class="foot-bottom">We use Google Analytics and Cloudflare Web Analytics for visit statistics.</p>
     
   </div>
 </footer>
@@ -243,12 +240,9 @@ body.toy-page .card{position:relative;overflow:hidden;background:var(--paper);co
 <script>
 (()=>{'use strict';const KEY='monglebee-useless-v1',phrases={ko:['아무 일도 일어나지 않았습니다.','버튼이 눌렸지만 세상은 그대로예요.','변화가 감지되지 않았어요.','방금의 행동은 아무 데도 도착하지 않았습니다.','정적이 흐릅니다.','오늘도 아무것도 바뀌지 않았어요.','버튼만 살짝 놀랐습니다.','우주는 계속 같은 방향으로 갑니다.','기대하신 일이 일어나지 않았습니다.','아무 일도 없다는 소식입니다.','무의미가 한 번 더 쌓였습니다.','여전히 평화롭고 쓸모없습니다.','결과 없음. 아주 성공적이에요.','방금 누른 일은 기록만 됐어요.','아무것도 안 하는 데 성공했어요.','화면이 잠깐 생각했지만 아무것도 안 했어요.','변한 건 숫자뿐이에요.','세상은 이 클릭을 모릅니다.','그대로입니다. 놀랍도록 그대로예요.','한 번 더 눌러도 같은 결말입니다.'],en:['Nothing happened.','The button was pressed. The world stayed put.','No change detected.','That action went nowhere.','Silence follows.','Nothing changed today.','Only the button felt a thing.','The universe carries on.','The thing you expected did not happen.','News: nothing happened.','Another unit of nothing added.','Still peaceful. Still useless.','No result. A perfect success.','Only the counter remembers.','You did nothing. Nicely done.','The screen thought, then did nothing.','Only a number changed.','The world did not notice.','Everything remains exactly as it was.','One more press, same ending.']};let state;try{state=JSON.parse(localStorage.getItem(KEY)||'{"count":0,"lang":"ko"}')}catch{state={count:0,lang:'ko'}}let last=-1;const $=s=>document.querySelector(s),count=$('#count'),record=$('#record'),response=$('#response'),canvas=$('#cardCanvas');function dateText(){return new Intl.DateTimeFormat(state.lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'long',day:'numeric'}).format(new Date())}function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}const NOTE={ko:'20칸을 다 채워도 드리는 건 없어요',en:'Fill all 20 and you still get nothing'},punchEl=$('#punch');punchEl.innerHTML='<i></i>'.repeat(20);const filled=()=>Math.min(state.count,20);
 /* 기록 카드 안쪽: 꿀색 띠가 달린 20칸 적립 카드. 채운 칸 수·문장은 화면과 같은 값(o)을 쓴다. */
-function punchCard(c,g,o){const{X,R,top,bottom,col,fit,disp,body}=g,w=R-X,h=bottom-top,tall=h>=480,pitch=82,d=tall?58:52,gap=tall?86:68,x0=540-pitch*4.5,y0=top+84+(tall?50:36);
-c.fillStyle=col('pink');c.fillRect(X+12,top+12,w,h);c.fillStyle=col('honey');c.fillRect(X,top,w,h);c.fillStyle=col('paper');c.fillRect(X+10,top+10,w-20,h-20);
-c.fillStyle=col('honey');c.fillRect(X+10,top+10,w-20,74);c.textAlign='center';c.fillStyle=col('ink');c.font=body(40);c.fillText(o.kicker,540,top+62);
-for(let i=0;i<20;i++){const cx=x0+(i%10)*pitch,cy=y0+Math.floor(i/10)*gap;c.lineWidth=4;c.beginPath();c.arc(cx,cy,d/2,0,7);
-if(i<o.punch){c.fillStyle=col('honey');c.fill();c.strokeStyle=col('ink');c.stroke();c.lineWidth=3;c.beginPath();c.arc(cx,cy,d/2-10,0,7);c.stroke()}else{c.fillStyle=col('paper-2');c.fill();c.strokeStyle=col('ink-soft');c.stroke()}}
-const ty=y0+gap+d/2+28,room=bottom-ty-92;c.fillStyle=col('ink');const[s,l]=fit(c,o.value,disp,72,40,w-120,0,room),vh=Math.round(s*1.25);
-l.forEach((t,i)=>c.fillText(t,540,ty+(room-vh*l.length)/2+s*.95+i*vh));c.fillStyle=col('ink-soft');c.font=body(39);c.fillText(o.sub,540,bottom-34)}
-function drawCard(){const en=state.lang==='en';return mgCard.draw(canvas,{inner:punchCard,punch:filled(),sub:NOTE[state.lang],en,title:en?"The World’s Most Useless App":'세상에서 가장 쓸모없는\u00a0앱',kicker:en?'TODAY’S USELESS RECORD':'오늘의 쓸모없는 기록',value:en?`I pressed the useless button ${state.count.toLocaleString()}\u00a0times`:`나는 쓸모없는 단추를 ${state.count.toLocaleString()}번 눌렀다`,url:'monglebee.com/en/play',date:dateText()})}function render(){count.textContent=state.count.toLocaleString();punchEl.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<filled()));record.textContent=state.lang==='ko'?`나는 쓸모없는 단추를 ${state.count.toLocaleString()}번 눌렀다`:`I pressed the useless button ${state.count.toLocaleString()}\u00a0times`;response.textContent=last>=0?phrases[state.lang][last]:(state.lang==='ko'?'아무 일도 일어나지 않았습니다.':'Nothing happened.');$('#date').textContent=dateText();document.documentElement.lang=state.lang;document.querySelectorAll('[data-ko]').forEach(el=>{const t=el.dataset[state.lang];if(t!==undefined&&el!==response){if(el.tagName==='A')el.textContent=t;else el.innerHTML=t}});$('#lang').textContent=state.lang==='ko'?'EN':'한글';$('#lang').setAttribute('aria-label',state.lang==='ko'?'영어로 보기':'한국어로 보기');drawCard()}$('#press').addEventListener('click',()=>{state.count++;save();const list=phrases[state.lang];let n;do{n=Math.floor(Math.random()*list.length)}while(n===last);last=n;render()});$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ko'?'en':'ko';save();render()});$('#share').addEventListener('click',async()=>{await mgCard.ready;await drawCard();canvas.toBlob(async blob=>{if(!blob)return;await mgImage.send(blob,'monglebee-useless-record.png',{share:true})},'image/png')});render()})();
+function punchCard(c,g,o){const{X,R,top,bottom,col,box,mid,body}=g,ink=col('ink'),pitch=84,d=62,y0=top+154;
+box();c.fillStyle=ink;c.fillRect(X,top,R-X,84);c.textAlign='center';c.fillStyle=col('surface');c.font=body(42);c.fillText(o.kicker,540,top+58);
+for(let i=0;i<20;i++){const cx=540-pitch*4.5+(i%10)*pitch,cy=y0+Math.floor(i/10)*92,on=i<o.punch;c.lineWidth=4;c.beginPath();c.arc(cx,cy,d/2,0,7);c.fillStyle=col(on?'accent':'bg');c.fill();c.strokeStyle=on?ink:col('ink-soft');c.stroke();if(on){c.beginPath();c.arc(cx,cy,d/2-11,0,7);c.stroke()}}
+c.fillStyle=ink;mid(o.value,108,44,820,(y0+92+d/2+bottom-80)/2,290);c.fillStyle=col('ink-soft');c.font=body(39);c.fillText(o.sub,540,bottom-42)}
+const times=()=>state.count===1?'time':'times';function drawCard(){const en=state.lang==='en';return mgCard.draw(canvas,{inner:punchCard,punch:filled(),sub:NOTE[state.lang],en,title:en?"The World’s Most Useless App":'세상에서 가장 쓸모없는\u00a0앱',kicker:en?'TODAY’S USELESS RECORD':'오늘의 쓸모없는 기록',value:en?`I pressed the useless button ${state.count.toLocaleString()}\u00a0${times()}`:`나는 쓸모없는 단추를 ${state.count.toLocaleString()}번 눌렀다`,url:'monglebee.com/en/play',date:dateText()})}function render(){count.textContent=state.count.toLocaleString();punchEl.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<filled()));record.textContent=state.lang==='ko'?`나는 쓸모없는 단추를 ${state.count.toLocaleString()}번 눌렀다`:`I pressed the useless button ${state.count.toLocaleString()}\u00a0${times()}`;response.textContent=last>=0?phrases[state.lang][last]:(state.lang==='ko'?'아무 일도 일어나지 않았습니다.':'Nothing happened.');$('#date').textContent=dateText();document.documentElement.lang=state.lang;$('#unit').dataset.en=' '+times();document.querySelectorAll('[data-ko]').forEach(el=>{const t=el.dataset[state.lang];if(t!==undefined&&el!==response){if(el.tagName==='A')el.textContent=t;else el.innerHTML=t}});$('#lang').textContent=state.lang==='ko'?'EN':'한글';$('#lang').setAttribute('aria-label',state.lang==='ko'?'영어로 보기':'한국어로 보기');drawCard()}$('#press').addEventListener('click',()=>{state.count++;save();const list=phrases[state.lang];let n;do{n=Math.floor(Math.random()*list.length)}while(n===last);last=n;render()});$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ko'?'en':'ko';save();render()});$('#share').addEventListener('click',async()=>{await mgCard.ready;await drawCard();canvas.toBlob(async blob=>{if(!blob)return;await mgImage.send(blob,'monglebee-useless-record.png',{share:true})},'image/png')});render()})();
 </script></body></html>

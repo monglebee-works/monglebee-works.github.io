@@ -41,13 +41,14 @@
   $('#fmt').addEventListener('change', draw);
   document.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => set(img.width * b.dataset.scale, img.height * b.dataset.scale)));
   document.querySelectorAll('[data-long]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.long / Math.max(img.width, img.height); set(img.width * k, img.height * k); }));
-  function later() { clearTimeout(timer); timer = setTimeout(draw, 250); }
+  const wait = () => { clearTimeout(timer); $('#saveBtn').disabled = true; return ++seq; };   // 새 그림이 될 때까지 옛 크기로 저장하지 못하게
+  function later() { wait(); timer = setTimeout(draw, 250); }
 
   function draw() {
     if (!img) return;
     const W = check(w, '#wErr'), H = check(h, '#hErr');
     if (!W || !H) return clearOut('가로·세로 칸의 안내를 보고 고쳐 주세요. 고치면 바로 다시 만들어요.');
-    const type = $('#fmt').value, mine = ++seq;
+    const type = $('#fmt').value, mine = wait();
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
     if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }   // JPG 는 투명이 없어서 흰 바탕

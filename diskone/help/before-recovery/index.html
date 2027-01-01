@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -24,7 +26,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta property="og:title" content="디스크가 위험하다고 나왔을 때, 복구 전에 할 일과 하지 말 일 | 몽글비제작소">
 <meta property="og:description" content="디스크 상태 확인에서 '위험' 표시가 뜨면 놀라기 쉽습니다. 이때 가장 중요한 것은 서두르지 않는 일입니다.">
 <meta property="og:url" content="https://monglebee.com/diskone/help/before-recovery/">
-<meta property="og:image" content="https://monglebee.com/img/og.png">
+<meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mg-section" content="apps">
 <meta name="mg-crumbs" content="디스크원=/diskone/, 도움말=/diskone/help/, 복구 전에 할 일">
@@ -33,6 +35,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" hreflang="ko" href="https://monglebee.com/diskone/help/before-recovery/">
 <link rel="alternate" hreflang="en" href="https://monglebee.com/en/diskone/help/before-recovery/">
@@ -45,37 +49,30 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
     <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/diskone/help/before-recovery/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/diskone/help/before-recovery/" hreflang="en" lang="en">English</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">메뉴</summary>
       <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps" aria-current="page">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps" aria-current="page">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight">인사이트</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/diskone/">디스크원</a></li><li><a href="/diskone/help/">도움말</a></li><li aria-current="page">복구 전에 할 일</li></ol></div></nav>
 <main id="main">
@@ -83,7 +80,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <div>
       <h1 id="t">디스크가 위험하다고 나왔을 때, 복구 전에 할 일과 하지 말 일</h1>
-      <p class="lead">디스크 상태 확인에서 '위험' 표시가 뜨면 놀라기 쉽습니다.<br>이때 가장 중요한 것은 서두르지 않는 일입니다.<br>잘못 손대면 남아 있던 자료까지 잃을 수 있습니다.<br>복구하기 전에 아래 순서대로 차분히 움직여 주세요.</p>
+      <p class="lead">디스크 상태 확인에서 '위험' 표시가 뜨면 놀라기 쉽습니다.<br>이때 가장 중요한 것은 서두르지 않는 일입니다.<br>잘못 손대면 남아 있던 자료까지 잃을 수 있습니다.<br>복구하기 전에 아래 순서대로 차분히 움직이세요.</p>
     </div>
   </div>
 </section>
@@ -123,7 +120,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <ul class="no-list">
       <li><strong>덮어쓰기</strong><p>같은 이름이나 같은 위치에 새 파일을 저장하지 마세요. 하드디스크는 지워진 자리에 새 정보가 들어가면 되살리기 어려워집니다. SSD는 지운 파일을 원래부터 되살리기 어려운 경우가 많고, 새 자료를 쓰면 남아 있던 자료까지 바뀌어 복구가 더 힘들어집니다.</p></li>
       <li><strong>포맷</strong><p>맥에서 초기화나 포맷 안내가 떠도 누르지 마세요. 포맷을 하면 복구가 어렵거나 불가능해질 수 있습니다.</p></li>
-      <li><strong>위험 디스크에서 디스크원 속도 측정 재실행</strong><p>위험 판정이 나온 디스크에서는 디스크원 속도 측정도 다시 돌리지 마세요. 속도 측정은 디스크에 시험 자료를 실제로 쓰기 때문에 약해진 디스크에 부담을 주거나 기존 자료를 덮어쓸 수 있습니다.</p></li>
+      <li><strong>위험 디스크에서 디스크원 속도 측정·가짜 용량 검사 실행</strong><p>위험 판정이 나온 디스크에서는 속도 측정도 가짜 용량 검사도 돌리지 마세요. 둘 다 디스크에 시험 자료를 실제로 쓰기 때문에 약해진 디스크에 부담을 줄 수 있습니다.</p></li>
       <li><strong>디스크 유틸리티 응급 처치 반복 실행</strong><p>디스크 유틸리티의 「응급 처치」를 여러 번 돌리지 마세요. 약해진 디스크에 반복 실행하면 부담을 줄 수 있습니다. 같은 화면의 「복원」은 디스크 내용을 덮어쓰는 기능이니 누르지 마세요.</p></li>
       <li><strong>복구 프로그램을 같은 디스크에 설치</strong><p>복구용 앱을 살리려는 디스크에 바로 깔지 마세요. 설치 과정에서 기존 자료가 덮일 수 있습니다.</p></li>
       <li><strong>분해·흔들기</strong><p>디스크나 맥을 직접 열지 마세요. 하드디스크에서 소리가 난다고 흔들거나 두드리면 부품이 더 상할 수 있습니다.</p></li>
@@ -138,7 +135,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <section class="band recover" aria-labelledby="s4">
   <div class="container">
-    <div class="band-head"><h2 id="s4">4. 전문 업체를 찾을 때 볼 점</h2><p>직접 옮기기 어렵거나 이상한 소리·끊김이 있다면 전문 업체를 찾아야 합니다.<br>맡기기 전에 아래 다섯 가지를 먼저 확인해 보세요.</p></div>
+    <div class="band-head"><h2 id="s4">4. 전문 업체를 찾을 때 볼 점</h2><p>직접 옮기기 어렵거나 이상한 소리·끊김이 있다면 전문 업체를 찾아야 합니다.<br>맡기기 전에 아래 다섯 가지를 먼저 확인하세요.</p></div>
     <div class="check-list">
       <details><summary>진단 무료 여부·견적 먼저</summary><p>상태 확인에 비용이 드는지 물어보세요. 작업을 시작하기 전에 예상 금액과 범위를 먼저 안내받아야 합니다.</p></details>
       <details><summary>복구 못 하면 비용</summary><p>자료를 살리지 못했을 때도 비용이 나오는지 확인하세요. 복구 결과에 따라 비용이 어떻게 달라지는지 미리 알아두는 것이 좋습니다.</p></details>
@@ -151,9 +148,9 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 
 <section class="band cream-2 recover" aria-labelledby="s5">
   <div class="container">
-    <div class="band-head"><h2 id="s5">5. 디스크원이 하는 일과 안 하는 일</h2><p>디스크원은 맥용 디스크 상태 확인 앱입니다.<br>상태 확인과 속도 측정 기능만 제공하며 수리나 복구 기능은 없습니다.</p></div>
+    <div class="band-head"><h2 id="s5">5. 디스크원이 하는 일과 안 하는 일</h2><p>디스크원은 맥용 디스크 확인 앱입니다.<br>상태 확인, 속도 측정, 가짜 용량 검사 같은 기능이 있지만 수리나 복구 기능은 없습니다.</p></div>
     <div class="does">
-      <div class="does-yes"><h3>하는 일</h3><p>상태 읽기(남은 수명·사용 시간, 수명 숫자는 NVMe SSD만)는 읽기만 하고, 속도 측정은 시험 자료를 썼다가 지웁니다(예: 100GB 측정).</p></div>
+      <div class="does-yes"><h3>하는 일</h3><p>상태 확인(남은 수명·사용 시간, 수명 숫자는 NVMe SSD만)은 디스크에 쓰지 않고 읽기만 합니다. 속도 측정은 시험 자료를 썼다가 지웁니다(예: 100GB 측정).</p></div>
       <div class="does-no"><h3>안 하는 일</h3><p>디스크를 고치거나 지워진 파일을 복구하지 않습니다.</p></div>
     </div>
   </div>
@@ -164,21 +161,35 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>앱</h2>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
         <ul>
           <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
           <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
-          <li><a href="/day-planner/">하루 한 장</a></li>
-          <li><a href="/spacethief/">용량 도둑</a></li>
-          <li><a href="/malangbee/">말랑벌</a></li>
-          <li><a href="/sticker-maker/">스티커 만들기</a></li>
-          <li><a href="/commuterecap/">출근길 결산</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
         </ul>
       </div>
       <div>
@@ -189,31 +200,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
           <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
         </ul>
-        <h2 class="foot-sub">정책 문서</h2>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
         <ul>
           <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
           <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
           <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>몽글비</h2>
-        <ul>
-          <li><a href="/">홈</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/friends/">친구들</a></li>
-          <li><a href="/brand/">브랜드 책</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>연락</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -223,11 +220,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
     <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
   </div>
 </footer>

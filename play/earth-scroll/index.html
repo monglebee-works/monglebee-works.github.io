@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
 <script>
 (function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
 var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
@@ -23,6 +25,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
 <meta name="mg-crumbs" content="놀이터=/play/, 지구 끝까지 스크롤">
@@ -79,7 +83,8 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 .hint{font-size:14px;line-height:1.55;color:var(--tin);margin:12px 0 0;text-align:center}
 .endmark{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font:14px var(--font-pixel);color:var(--ink)}
-.result{margin-top:16px;border:2px solid var(--night-3);background:var(--night-3);padding:16px 16px;box-shadow:4px 4px 0 var(--sky)}
+.result{margin-top:16px}
+.result .card{padding:16px}
 .result:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .result .kick{color:var(--ink);font:14px var(--font-pixel);margin:0 0 8px}
 .result .line{font:700 clamp(26px,8vw,34px)/1.25 var(--font-display);color:var(--ink);margin:0}
@@ -103,7 +108,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 .dex li.seen{background:var(--night-3);color:var(--paper)}
 .dex li.seen .art{filter:none}
 .cardwrap{margin:20px 0 0;text-align:center}
-.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border:2px solid var(--night-3);box-shadow:5px 5px 0 var(--honey);background:var(--night)}
+.cardview{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border:1px solid var(--hair);background:var(--bg)}
 .cardwrap figcaption{margin-top:12px;font-size:14px;color:var(--tin)}
 .tiny{margin-top:20px;text-align:center;font-size:14px}
 .tiny a{text-decoration:underline;text-underline-offset:3px}
@@ -150,7 +155,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://monglebee.com/img/og/play-earth-scroll.png">
 <link rel="canonical" href="https://monglebee.com/play/earth-scroll/">
-<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비", "alternateName": ["Monglebee", "몽글비제작소", "몽글비 제작소", "Monglebee Works"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "지구 끝까지 스크롤", "description": "손가락으로 땅속 지층을 쭉 내려가며 깊이를 재고 묻힌 우리 집 물건 14개를 찾는 스크롤 장난감. 지구 끝까지 가 보세요.", "url": "https://monglebee.com/play/earth-scroll/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
+<script type="application/ld+json" id="mg-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monglebee.com/#org", "name": "몽글비제작소", "alternateName": ["몽글비", "Monglebee"], "url": "https://monglebee.com/", "logo": "https://monglebee.com/img/og-security-2.png", "sameAs": ["https://www.instagram.com/monglebeeworks/", "https://www.threads.com/@monglebeeworks", "https://x.com/monglebee", "https://blog.naver.com/monglebeeworks", "https://monglebeeworks.wordpress.com/", "https://monglebee.tistory.com/", "https://www.youtube.com/@monglebeeworks", "https://pf.kakao.com/_fnmxmX"]}, {"@type": "WebApplication", "name": "지구 끝까지 스크롤", "description": "손가락으로 땅속 지층을 쭉 내려가며 깊이를 재고 묻힌 우리 집 물건 14개를 찾는 스크롤 장난감. 지구 끝까지 가 보세요.", "url": "https://monglebee.com/play/earth-scroll/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://monglebee.com/#org"}}]}</script>
 </head>
 <body class="toy-page toy-wide">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -158,37 +163,30 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   <div class="container">
     <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
     <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/play/earth-scroll/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/en/play/earth-scroll/" hreflang="en" lang="en">English</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
     <details class="menu-wrap">
       <summary class="menu-toggle">메뉴</summary>
       <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
-  <li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li>
-  <li><a href="/apps/" data-sec="apps">앱</a></li>
-  <li><a href="/play/" data-sec="play">놀이터</a></li>
-  <li><a href="/test/" data-sec="test">테스트</a></li>
-  <li><a href="/briefing/" data-sec="briefing">몽글브리핑</a></li>
-  <li><a href="/notice/" data-sec="notice">소식</a></li>
-  <li><a href="/story/" data-sec="story">이야기</a></li>
-  <li><a href="/shop/" data-sec="shop">상점</a></li>
-  <li><a href="/day-planner/">하루 한 장</a></li>
-  <li><a href="/commuterecap/">출근길 결산</a></li>
-  <li><a class="menu-kakao" href="https://pf.kakao.com/_fnmxmX/chat">문의</a></li>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
 </ul></nav>
     </details>
   </div>
-  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/lab/" data-sec="lab">AI 랩<span class="nav-new">NEW</span></a></li><li><a href="/apps/" data-sec="apps">앱</a></li><li><a href="/play/" data-sec="play">놀이터</a></li><li><a href="/test/" data-sec="test">테스트</a></li></ul></nav>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight">인사이트</a></li></ul></nav>
 </header>
 <nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/play/">놀이터</a></li><li aria-current="page">지구 끝까지 스크롤</li></ol></div></nav>
 <main id="main" class="shell">
@@ -197,7 +195,7 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 <p class="eyebrow" data-ko="땅속 스크롤 · 장난" data-en="DIG DOWN · A JOKE">땅속 스크롤 · 장난</p>
 <h1 class="title" data-ko="지구 끝까지 스크롤" data-en="Scroll to the End of the Earth">지구 끝까지 스크롤</h1>
 <p class="intro" data-ko="손가락으로 쭉 내려가 보세요. 땅속 지층마다 우리 집 물건들이 기다리고 있어요." data-en="Just keep scrolling down. Every layer has a few things from your home waiting.">손가락으로 쭉 내려가 보세요. 땅속 지층마다 우리 집 물건들이 기다리고 있어요.</p>
-<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (a made-up shop, “Night Stationery”)">장난이에요 (가상의 가게 「밤의 문방구」)</strong><span data-ko="진짜 지질·위치 정보가 아니에요. 기록은 이 기기 안에만 남고 어디로도 보내지 않아요." data-en="This is not real geology or location info. Your record stays on this device and goes nowhere.">진짜 지질·위치 정보가 아니에요. 기록은 이 기기 안에만 남고 어디로도 보내지 않아요.</span></div>
+<div class="fun"><strong data-ko="장난이에요 (가상의 가게 「밤의 문방구」)" data-en="Just a joke (a made-up shop, “Night Stationery”)">장난이에요 (가상의 가게 「밤의 문방구」)</strong><span data-ko="진짜 지질·위치 정보가 아니에요. 기록은 이 기기 안에만 남고 몽글비로 보내지 않아요. 카톡으로 공유할 때만 결과가 든 카드 그림이 카카오로 올라가요." data-en="This is not real geology or location info. Your record stays on this device and is not sent to Monglebee. The card picture is uploaded to Kakao only when you share it on KakaoTalk.">진짜 지질·위치 정보가 아니에요. 기록은 이 기기 안에만 남고 몽글비로 보내지 않아요. 카톡으로 공유할 때만 결과가 든 카드 그림이 카카오로 올라가요.</span></div>
 <div class="window">
 <a class="skip-box" href="#result" data-ko="스크롤 창 건너뛰고 결과 보기" data-en="Skip the scroll window to the result">스크롤 창 건너뛰고 결과 보기</a>
 <div class="depthbar"><p class="d-now"><span data-ko="지금 깊이" data-en="Depth now">지금 깊이</span><b id="depthNow">0</b><i>m</i></p><p class="d-layer" id="layerNow"></p><div class="meter" aria-hidden="true"><span id="meterFill"></span></div></div>
@@ -207,34 +205,64 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
 </div>
 <div class="col-b">
 <p class="sr" id="status" role="status" aria-live="polite"></p>
-<section class="result" id="result" tabindex="-1" aria-labelledby="kick"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">내 땅속 기록</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p>
+<section class="result" id="result" tabindex="-1" aria-labelledby="kick"><div class="card"><p class="kick" id="kick" data-ko="내 땅속 기록" data-en="MY DIG RECORD">내 땅속 기록</p><p class="line" id="bestLine"></p><p class="sub" id="foundLine"></p><p class="quip" id="quip"></p><p class="note" id="note"></p></div>
 <div class="row"><button class="btn-again" id="again" type="button" data-ko="다시 내려가기" data-en="Dig again">다시 내려가기</button><button class="btn-share" id="share" type="button" data-ko="카드 저장·공유" data-en="Save or share card">카드 저장·공유</button></div><p class="saved" id="saved"></p></section>
 <section class="dex" aria-labelledby="dexT"><h2 id="dexT"><b data-ko="발견 물건 도감" data-en="Things Found">발견 물건 도감</b><span id="dexCount"></span></h2><ol id="dex"></ol></section>
-<figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1350" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">카드 미리보기 · 저장하면 이 그림 그대로예요</figcaption></figure>
+<figure class="cardwrap"><canvas id="cardCanvas" class="cardview" width="1080" height="1080" role="img"></canvas><figcaption data-ko="카드 미리보기 · 저장하면 이 그림 그대로예요" data-en="Card preview · saving gives you this exact picture">카드 미리보기 · 저장하면 이 그림 그대로예요</figcaption></figure>
 </div>
 <footer class="tiny"><span data-ko="몽글비제작소 놀이터 · " data-en="Monglebee Works Playground · ">몽글비제작소 놀이터 · </span><a href="/play/" data-ko="다른 장난감 보기" data-en="More toys">다른 장난감 보기</a> · <a href="/" data-ko="몽글비제작소 홈" data-en="Monglebee Works home">몽글비제작소 홈</a></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" id="sprite"></svg>
 </main>
+<aside class="fb-spot" aria-label="광고">
+<link rel="stylesheet" href="/assets/friend-banner.css">
+<div class="fb">
+  <div class="container">
+    <a class="fb-a" href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener" aria-label="광고: 벤츠의 모든 것 이일 팀장 유튜브 채널 보기(새 창)">
+      <img loading="lazy" class="px fb-star" src="/img/friend/star-pixel.svg" alt="" width="40" height="40">
+      <img loading="lazy" class="fb-face" src="/img/friend/face.png" alt="" width="30" height="44">
+      <strong class="fb-line">광고 맞아요. 근데 진짜 벤츠 잘 아는 형이에요</strong>
+      <span class="fb-name">벤츠의 모든 것 [이일 팀장]</span>
+      <img loading="lazy" class="px fb-bee" src="/img/px/jellybee-honey.svg" alt="" width="28" height="28">
+      <span class="fb-btn">유튜브 보기</span>
+      <span class="fb-ad">광고</span>
+    </a>
+  </div>
+</div>
+</aside>
 <footer class="site-foot">
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
         <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
-        <p>꿀단지 소장 한 명과 꿀벌 AI 젤리비들이 쓸데없이 고퀄인 앱을 만들어요.</p>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
         <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
       </div>
       <div>
-        <h2>앱</h2>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
         <ul>
           <li><a href="/apps/">앱 전체</a></li>
-          <li><a href="/diskone/">디스크원</a></li>
           <li><a href="/hankan/">한칸 문방구</a></li>
-          <li><a href="/apps/academy.html">바비쌤 학원관리 프로그램</a></li>
-          <li><a href="/day-planner/">하루 한 장</a></li>
-          <li><a href="/spacethief/">용량 도둑</a></li>
-          <li><a href="/malangbee/">말랑벌</a></li>
-          <li><a href="/sticker-maker/">스티커 만들기</a></li>
-          <li><a href="/commuterecap/">출근길 결산</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
         </ul>
       </div>
       <div>
@@ -245,31 +273,17 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
           <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
           <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
         </ul>
-        <h2 class="foot-sub">정책 문서</h2>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
         <ul>
           <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
           <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
           <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
           <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
           <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>몽글비</h2>
-        <ul>
-          <li><a href="/">홈</a></li>
-          <li><a href="/story/">이야기</a></li>
-          <li><a href="/friends/">친구들</a></li>
-          <li><a href="/brand/">브랜드 책</a></li>
-          <li><a href="/notice/">소식</a></li>
-          <li><a href="/shop/">상점</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>연락</h2>
-        <ul>
-          <li><a href="https://pf.kakao.com/_fnmxmX/chat">카카오톡 문의</a></li>
-          <li><a href="https://qr.kakaopay.com/Ej9CKMJr5" target="_blank" rel="noopener">커피 한 잔 후원 (카카오페이)</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -279,11 +293,13 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
       <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
       <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
       <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
       <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
       <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
     </nav>
-    <p class="foot-bottom">© 2026 몽글비제작소 Monglebee Works. 이 페이지도 젤리비들이 만들고, 소장이 마지막 나사까지 조였어요.</p>
-    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
     <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
   </div>
 </footer>
@@ -450,36 +466,31 @@ else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
   const svgUrl = id => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96"><style>${STYLE.replace(/var\(--([a-z0-9-]+)\)/g, (_, n) => css(n))}</style>${ART[id]}</svg>`);
   ITEMS.forEach(it => { const i = new Image(); i.onload = () => { img[it.id] = i; clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 60); }; i.src = svgUrl(it.id); });
   function earthCard(c, g, o) {
-    const { X, R, top, bottom, col, fit, disp, body } = g, H = bottom - top, S = o.snap;
-    c.fillStyle = col('honey'); c.fillRect(X + 12, top + 12, R - X, H); c.fillStyle = col('night-3'); c.fillRect(X, top, R - X, H); c.fillStyle = col('night-2'); c.fillRect(X + 6, top + 6, R - X - 12, H - 12);
+    const { X, R, top, bottom, col, box, fit, disp, body } = g, S = o.snap;
+    box();
     // 지층 단면
-    const sx = X + 36, sw = 190, sy = top + 36, sh = H - 72, bh = sh / LAYERS.length;
-    PAL.forEach((p, i) => { c.fillStyle = p.bg; c.fillRect(sx, sy + i * bh, sw, bh + 1); c.fillStyle = col('night-2'); c.fillRect(sx, sy + i * bh, sw, 3); });
-    c.strokeStyle = col('night-2'); c.lineWidth = 6; c.strokeRect(sx, sy, sw, sh);
+    const sx = X + 40, sw = 190, sy = top + 36, sh = bottom - top - 72, bh = sh / LAYERS.length;
+    PAL.forEach((p, i) => { c.fillStyle = p.bg; c.fillRect(sx, sy + i * bh, sw, bh + 1); });
+    c.strokeStyle = col('ink'); c.lineWidth = 6; c.strokeRect(sx, sy, sw, sh);
     const my = sy + sh * Math.min(1, S.best / MAX);
-    c.fillStyle = col('pink'); c.fillRect(sx - 4, my - 4, sw + 8, 8);
-    c.beginPath(); c.moveTo(sx - 8, my); c.lineTo(sx - 30, my - 14); c.lineTo(sx - 30, my + 14); c.closePath(); c.fill();
+    c.fillStyle = col('ink'); c.fillRect(sx - 4, my - 9, sw + 8, 18); c.fillStyle = col('accent'); c.fillRect(sx - 4, my - 5, sw + 8, 10);
     // 큰 글자
-    const tx = sx + sw + 44, tw = R - 30 - tx, tc = tx + tw / 2; c.textAlign = 'center';
-    c.fillStyle = col('pink'); c.font = body(40); c.fillText(o.kicker, tc, top + 68);
-    c.fillStyle = col('honey'); const [vs, vl] = fit(c, o.value, disp, 104, 48, tw, 1); c.font = disp(vs); c.fillText(vl[0], tc, top + 68 + 22 + vs * .95);
-    c.fillStyle = col('paper'); const [fs, fl] = fit(c, o.sub, disp, 60, 44, tw, 1); c.font = disp(fs); c.fillText(fl[0], tc, top + 68 + 22 + vs * .95 + 22 + fs * .9);
-    c.fillStyle = col('tin'); c.font = body(40); const ln = g.lines(c, o.line, tw).slice(0, 2), ly = top + 68 + 22 + vs * .95 + 22 + fs * .9 + 56; ln.forEach((t, i) => c.fillText(t, tc, ly + i * 48));
+    const tx = sx + sw + 36, tw = R - 34 - tx, tc = tx + tw / 2; c.textAlign = 'center';
+    c.fillStyle = col('ink-soft'); c.font = body(40); c.fillText(o.kicker, tc, top + 80);
+    c.fillStyle = col('ink'); const [vs, vl] = fit(c, o.value, disp, 128, 48, tw, 1); c.fillText(vl[0], tc, top + 100 + vs * .95);
+    const fy = top + 100 + vs * .95 + 28, [fs, fl] = fit(c, o.sub, disp, 68, 44, tw, 1); c.fillText(fl[0], tc, fy + fs * .9);
+    c.fillStyle = col('ink-soft'); c.font = body(40); g.lines(c, o.line, tw).slice(0, 2).forEach((t, i) => c.fillText(t, tc, fy + fs * .9 + 68 + i * 50));
     // 물건 줄(7칸 x 2줄): 찾은 것은 그림, 못 찾은 것은 빈 칸
-    const cw = tw / 7, isz = Math.min(56, cw - 6), gy = bottom - 36 - 2 * (isz + 8) + 8;
+    const cw = tw / 7, isz = Math.min(72, cw - 6), gy = bottom - 40 - 2 * (isz + 8) + 8;
     ITEMS.forEach((it, i) => { const x = tx + (i % 7) * cw + (cw - isz) / 2, y = gy + Math.floor(i / 7) * (isz + 8);
-      if (seen.has(it.id) && img[it.id]) { c.imageSmoothingEnabled = false; c.drawImage(img[it.id], x, y, isz, isz); } else { c.save(); c.setLineDash([8, 6]); c.lineWidth = 4; c.strokeStyle = col('night-3'); c.strokeRect(x + 4, y + 4, isz - 8, isz - 8); c.restore(); } });
-    c.textAlign = 'left';
+      if (seen.has(it.id) && img[it.id]) { c.imageSmoothingEnabled = false; c.drawImage(img[it.id], x, y, isz, isz); } else { c.save(); c.setLineDash([8, 6]); c.lineWidth = 4; c.strokeStyle = col('hair'); c.strokeRect(x + 4, y + 4, isz - 8, isz - 8); c.restore(); } });
     return true;
   }
   const dateText = () => new Intl.DateTimeFormat(COPY.loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   function drawCard() {
     const S = snapshot();
-    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText() };
-    const p = mgCard.draw(canvas, o);
-    // 카드 구석 도장: 밤의 문방구 · 장난 (바닥 줄 아래, 글씨 40px)
-    const stamp = () => { const c = canvas.getContext('2d'); c.save(); c.fillStyle = css('night'); c.fillRect(60, 1266, 700, 56); c.textAlign = 'left'; c.font = '40px ' + css('font-body'); c.fillStyle = css('pink'); c.fillText(COPY.corner, 80, 1306); c.restore(); };
-    stamp(); return p.then(stamp);
+    const o = { key: S.best ? ['dirt', 'clay', 'stone', 'magma', 'end-of-earth'][bandOf(S.best)] : null, redraw: drawCard, inner: earthCard, snap: S, en, title: COPY.title, kicker: COPY.kicker, value: S.v, sub: S.f, line: S.cline, url, date: dateText(), corner: COPY.corner };
+    return mgCard.draw(canvas, o);
   }
   $('#share').addEventListener('click', async () => {
     if (!(best > 0)) return; await mgCard.ready; await drawCard();

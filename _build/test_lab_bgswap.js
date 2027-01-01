@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
 const { COLORS, GRADS, SCALE, cover, spot, crisp, dropBits, vague, fileName } = require('../_templates/lab/bgswap.js');
-const bg = require('../_templates/lab/bg.js');
+const bg = require('../_templates/lab/bgcut.js');
 
 // 바탕 사진: 가운데를 기준으로 잘라 결과를 빈틈없이 채운다(비율 유지)
 const near = (a, b) => Math.abs(a - b) < 1e-9;
@@ -28,14 +28,19 @@ for (const g of GRADS) assert(/^#[0-9A-F]{6}$/.test(g.from) && /^#[0-9A-F]{6}$/.
 assert.strictEqual(new Set([...COLORS, ...GRADS].map(x => x.id)).size, COLORS.length + GRADS.length);
 assert(COLORS.some(c => c.hex === '#F6F6F3'), '몽글비 바탕색');
 
-// 같이 쓰기: 쪽은 bg.js 다음 bgswap.js 를 싣고, 새 모델을 넣지 않으며, 가르기는 bg.js 의 cut 을 부른다
+// 같이 쓰기: 쪽은 bgcut.js 다음 bgswap.js 를 싣고, 새 모델을 넣지 않는다. 배경 지우기(bg.js)는 부르지 않는다
 const lab = path.join(__dirname, '..', '_templates', 'lab');
 const page = JSON.parse(fs.readFileSync(path.join(lab, 'pages.json'), 'utf8')).find(p => p.slug === 'bgswap');
-assert.deepStrictEqual(page.js, ['bg.js', 'bgswap.js']);
-const js = fs.readFileSync(path.join(lab, 'bgswap.js'), 'utf8'), bgjs = fs.readFileSync(path.join(lab, 'bg.js'), 'utf8');
+assert.deepStrictEqual(page.js, ['bgcut.js', 'bgswap.js']);
+const js = fs.readFileSync(path.join(lab, 'bgswap.js'), 'utf8'), bgjs = fs.readFileSync(path.join(lab, 'bg.js'), 'utf8'), cutjs = fs.readFileSync(path.join(lab, 'bgcut.js'), 'utf8');
 assert(!/\.onnx|assets\//.test(js), '배경 바꾸기에 새 모델·파일 없음');
 assert(/self\.labBg/.test(js) && /await cut\(/.test(js));
-assert(/self\.labBg = \{[^}]*cut/.test(bgjs) && /getElementById\('afterBox'\)\) return/.test(bgjs), 'bg.js 가 가르기를 내주고 화면 부분은 배경 지우기 쪽에서만');
+// 옮겨 적은 가르기가 배경 지우기와 같은지: 아래 이음매 줄만 빼고 모든 줄이 bg.js 에도 있어야 한다
+const SEAM = /^(\/\/|\(\(\)|let session|async function cut|if \(!alive\(\)\)|say\('배경을 가르는|return \{ w: pl\.w|const keptNote|const api|if \(typeof module)/;
+const has = new Set(bgjs.split('\n').map(x => x.trim()));
+const off = cutjs.split('\n').map(x => x.trim()).filter(x => x && !SEAM.test(x) && !has.has(x));
+assert.deepStrictEqual(off, [], 'bg.js 와 달라진 줄');
+assert(!/XMLHttpRequest|sendBeacon|method:\s*['"]POST|FormData|navigator\.share|https?:/.test(cutjs) && cutjs.match(/fetch\(/g).length === 1, '가르기의 fetch 는 모델·실행기 받기 하나뿐');
 assert(!fs.existsSync(path.join(__dirname, '..', 'assets', 'lab-bgswap')));
 assert(!/XMLHttpRequest|sendBeacon|method:\s*['"]POST|FormData|fetch\(|navigator\.share|url\(|https?:/.test(js), '밖으로 보내거나 남의 그림을 불러오는 코드');
 // 틀린 바탕 사진도 같은 검사를 거친다
