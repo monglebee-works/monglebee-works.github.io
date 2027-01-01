@@ -7,7 +7,7 @@
 - 첫 <section> 뒤 그림에 loading="lazy"(첫 화면 그림은 그대로), 바깥 글꼴 css 는 렌더를 막지 않게 늦게 붙인다.
 """
 import html, json, pathlib, re
-from siteurl import MOVE, SITE
+from siteurl import MOVE, SITE, YEAR
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LD = re.compile(r'<script type="application/ld\+json" id="mg-ld">.*?</script>\n?', re.S)
@@ -95,7 +95,7 @@ def fix(rel, s, apps, live_tests):
     # 글자 종류 표시는 <head> 맨 앞에: 통계 코드 뒤면 첫 1024바이트를 넘는데, 새 자리는 응답에 charset 을 적지 않아 글자가 깨질 수 있다
     # 그 바로 뒤에 옛 주소 손님을 새 주소로 보내는 한 줄(siteurl.MOVE). 통계 코드보다 먼저 돌아 옛 주소 방문은 세지 않는다
     s = re.sub(r'\n?<meta name="color-scheme"[^>]*>', "", s)  # 사파리 적응형 다크 모드가 밝은 쪽을 멋대로 어둡게 바꾸지 않게(light only)
-    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("<head>", '<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light only">\n' + MOVE, 1)
+    s = re.sub(r'\n?<meta charset="utf-8">', "", s, count=1).replace("\n" + MOVE, "").replace("\n" + YEAR, "").replace("<head>", '<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light only">\n' + MOVE + ("\n" + YEAR if "© 20" in s else ""), 1)
     s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m[1])}</title>", s, count=1, flags=re.S)
     if 'name="robots" content="noindex' not in s:
         g = ld_for(rel, s, apps, live_tests)

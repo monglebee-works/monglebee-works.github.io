@@ -129,7 +129,7 @@ Monglebee Works X
 <li><a href="https://buymeacoffee.com/monglebee">Buy me a coffee</a></li>
 
 ## common.028
-© 2026 Monglebee Works.
+© 2027 Monglebee Works.
 
 ## common.041
 We use Google Analytics and Cloudflare Web Analytics for visit statistics.
@@ -681,7 +681,7 @@ Jump to a situation
 DiskOne · Monglebee Works
 
 ## diskone/help.038
-© 2026 Monglebee Works
+© 2027 Monglebee Works
 
 ## diskone.001
 DiskOne: All-in-One Mac Management Solution
