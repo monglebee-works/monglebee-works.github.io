@@ -1,0 +1,143 @@
+/* Hallmark · custom · shape: 큰 글씨 한 장, 노란 종이에 쳐 보기, 배경 화면, 받기, 한칸 · genre: playful · job: try · idea: 글씨가 주인공 · signature: 화면 폭을 꽉 채운 손글씨 두 줄과 노란 종이 · palette: 사이트 공통(#F6F6F3, #FFC93C) · type: Pretendard + 손글씨체 · nav·footer: 사이트 공통 · v2.0.0 */
+/* critique: P4 H5 E4 S4 R5 V4 · 글씨체가 없을 때는 빈자리를 그대로 보인다. */
+/* waive 26b · 누름·꺼짐 모양은 사이트 공통 .btn 이 가진다 · waive 34 · html, body 의 overflow-x: clip 은 site.css 에 있다 */
+/* 사람이 치는 칸은 기기에 있는 글꼴만 쓴다(--type). 웹 글꼴은 글자 묶음마다 따로 받아서, 무슨 글자를 쳤는지가 요청으로 새어 나간다. */
+.nf { --hand: inherit; --type: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; --font-body: var(--font-head); font: 500 1.125rem/1.6 var(--font-head); }
+.nf h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.nf section { padding-block: clamp(56px, 8vw, 112px); }
+.nf .btn { min-height: 56px; padding-inline: var(--s6); font-size: 1.125rem; font-weight: 700; }
+.nf-note { min-height: 1.6em; font-size: 1rem; font-family: var(--type); }
+
+/* 글씨체가 들어올 자리 */
+.nf-slot { display: none; align-items: center; justify-content: center; text-align: center; padding: var(--s4); border: 2px dashed var(--ink-soft); border-radius: var(--radius-lg); font-weight: 600; }
+.nf[data-state="off"] .nf-slot { display: flex; }
+.nf .nf-duel:not([data-state="off"]) .nf-slot { display: none; }
+.nf .nf-duel[data-state="off"] .nf-slot { display: flex; }
+.nf-miss { display: inline-block; width: 0.7em; height: 0.7em; margin-inline: 0.06em; border: 2px dashed currentColor; border-radius: var(--radius); }
+
+.nf .nf-top { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 5vw, 72px); }
+.nf-big { display: grid; grid-template-columns: minmax(0, 1fr); min-height: clamp(150px, 28vw, 340px); align-items: center; }
+.nf-big > * { grid-area: 1 / 1; }
+/* 종이: 결은 이어 붙는 그림 한 장, 줄과 그림자는 CSS. 만드는 법은 _build/handwriting_paper.py */
+.nf-paper, .nf .nf-try, .nf-card, .nf-how { background-image: url(/hankan/font/paper/grain.webp); background-size: 360px; }
+.nf-paper { position: relative; background-color: var(--surface); }
+.nf-sample { display: block; max-width: 100%; height: auto; }
+.nf-sample[hidden], .nf-narrow { display: none; }
+/* 글꼴이 오기 전(sample)에는 아직 안 되는 일의 말과 단추(.nf-now)를 빼고 .nf-soon 을 보인다 */
+.nf[data-state="sample"] .nf-now, .nf:not([data-state="sample"]) .nf-soon { display: none; }
+.nf[data-state="sample"] .nf-get .container { grid-template-columns: minmax(0, 1fr); }
+.nf-title { font-size: clamp(2.25rem, 11vw, 4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+
+.nf-big .nf-slot { align-self: stretch; }
+.nf-h1 { font-family: var(--hand); font-weight: 400; font-size: clamp(2.75rem, 12vw, 9rem); line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+.nf-h1 > span { display: block; width: max-content; }
+.nf:not([data-state="on"]) .nf-h1 { opacity: 0; }
+/* 공책에서 뜯어 테이프로 붙인 한 장. 줄은 글씨 바로 밑에 온다(보기 글의 줄 사이는 _build/handwriting_sample.py, 글꼴은 line-height) */
+.nf-pile, .nf-how { position: relative; margin-top: var(--s4); filter: drop-shadow(0 1px 1px rgb(30 30 34 / 0.16)) drop-shadow(0 12px 14px rgb(30 30 34 / 0.1)); transform: rotate(-0.5deg); }
+.nf-pile::after, .nf-how::after { content: ""; position: absolute; top: -14px; left: 50%; width: clamp(96px, 13vw, 168px); height: 30px; background: rgb(255 201 60 / 0.84); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 17%, 100% 34%, calc(100% - 4px) 50%, 100% 67%, calc(100% - 4px) 84%, 100% 100%, 0 100%, 4px 84%, 0 67%, 4px 50%, 0 34%, 4px 17%); transform: translateX(-50%) rotate(-1.6deg); }
+.nf-paper { --hole: clamp(18px, 2.6vw, 34px); --edge: clamp(36px, 5.6vw, 76px); --in: clamp(16px, 2.6vw, 36px); padding: clamp(32px, 4.2vw, 56px) var(--in) clamp(28px, 4vw, 52px) calc(var(--edge) + var(--in)); overflow: hidden; mask: radial-gradient(circle at var(--hole) 50%, transparent 6px, #000 6.8px) 0 0 / 100% 44px; }
+.nf-paper::before { content: ""; position: absolute; inset: 0 auto 0 var(--edge); width: 1px; background: var(--accent-2); }
+.nf-paper .nf-sample, .nf-paper .nf-h1 { box-sizing: content-box; width: 100%; max-width: none; margin-inline: calc(-1 * var(--in)); padding-inline: var(--in); background: linear-gradient(var(--hair), var(--hair)) 0 100% / 100% 1px no-repeat, linear-gradient(var(--hair), var(--hair)) 0 50% / 100% 1px no-repeat; }
+.nf-paper .nf-narrow, .nf-paper .nf-h1.nf-three { background: linear-gradient(var(--hair), var(--hair)) 0 100% / 100% 1px no-repeat, linear-gradient(var(--hair), var(--hair)) 0 33.3% / 100% 1px no-repeat, linear-gradient(var(--hair), var(--hair)) 0 66.6% / 100% 1px no-repeat; }
+.nf-under { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2) var(--s7); align-items: center; margin-top: var(--s6); }
+.nf-under .actions { grid-column: 2; grid-row: 1 / 5; }
+.nf-gift { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.35; }
+.nf-free { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.35; }
+.nf-many .nf-under .actions { grid-row: 2 / 6; }
+.nf-lead { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.45; }
+.nf-many .nf-under .nf-pick { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--s4); }
+
+.nf-pick { display: flex; flex-wrap: wrap; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.nf-pick[hidden] { display: none; }
+.nf-pick legend { padding: 0; margin-bottom: var(--s2); font-size: 1rem; font-weight: 600; }
+.nf-pick label, .nf-look { position: relative; cursor: pointer; }
+.nf-pick input, .nf-look input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nf-pick span { display: flex; align-items: center; min-height: 48px; padding-inline: var(--s5); border: 1px solid var(--ink-soft); border-radius: var(--radius); background: var(--surface); font-size: 1rem; font-weight: 600; }
+.nf-pick label:hover span { background: var(--surface-2); }
+.nf-pick input:checked + span { background: var(--accent); border-color: var(--ink); }
+.nf-pick input:focus-visible + span, .nf-look input:focus-visible + canvas { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.nf .nf-try { position: relative; padding-bottom: clamp(40px, 5vw, 72px); background-color: var(--accent); }
+.nf-try::before, .nf-try::after { content: ""; position: absolute; inset: -1px 0 auto; height: 26px; background: url(/hankan/font/paper/torn.svg) 50% 0 / 1400px 26px repeat-x; pointer-events: none; }
+.nf-try::after { inset: auto 0 -1px; transform: scaleY(-1); }
+.nf .nf-try textarea:disabled, .nf .nf-goal-in:disabled { border-color: var(--ink-soft); opacity: 1; }
+.nf-sheet { display: grid; align-items: center; height: clamp(200px, 22vw, 280px); margin-block: var(--s5); overflow: clip; }
+.nf-sheet .nf-sample { height: min(100%, 348px); object-fit: contain; object-position: 0 50%; }
+#sheet { min-width: 0; font-family: var(--hand); line-height: 1.25; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.nf:not([data-state="on"]) #sheet { display: none; }
+.nf-sheet .nf-slot { align-self: stretch; border-color: var(--ink); }
+.nf textarea, .nf .nf-goal-in { display: block; width: 100%; min-height: 56px; margin-top: var(--s2); padding: 12px var(--s4); border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 500 1.125rem/1.5 var(--type); resize: none; }
+.nf textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.nf-try .nf-note { margin-top: var(--s2); }
+.nf-try .nf-pick { margin-top: var(--s4); }
+.nf-try .nf-pick input:checked + span { background: var(--ink); color: var(--surface); }
+
+.nf-duel[hidden] { display: none; }
+.nf .nf-duel { padding-bottom: 0; }
+.nf-duel h2 + p { margin-block: var(--s4) var(--s5); }
+.nf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.nf-card { display: grid; align-items: center; min-height: clamp(180px, 30vw, 360px); padding: var(--s5); border: 1px solid var(--ink-soft); border-radius: var(--radius-lg); background-color: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: background-color 0.15s var(--ease); }
+.nf-card:disabled { cursor: default; }
+.nf-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.nf-card.nf-picked { border-color: var(--ink); background-color: var(--accent); }
+.nf-card .nf-slot { align-self: stretch; }
+.nf-say { min-width: 0; line-height: 1.15; text-align: left; white-space: nowrap; }
+.nf-say > span { display: block; width: max-content; }
+.nf-duel:not([data-state="on"]) .nf-say { display: none; }
+.nf-duel .nf-note { margin-top: var(--s4); }
+.nf-small { margin-top: var(--s2); color: var(--ink-soft); font-size: var(--text-sm); }
+@media (hover: hover) { .nf-card:enabled:not(.nf-picked):hover { background-color: var(--surface-2); } }
+
+.nf-goal .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: auto 1fr; gap: var(--s4) var(--s8); }
+.nf-words h2 + p { margin-block: var(--s4) var(--s6); }
+.nf-words .nf-note { margin-top: var(--s2); }
+.nf-words label { font-weight: 600; }
+.nf-phone { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.nf-phone canvas { display: block; width: 100%; height: auto; border: 1px solid var(--ink-soft); border-radius: 40px; }
+.nf-phone .nf-slot { position: absolute; inset: 42% 9% 16%; background: var(--bg); }
+.nf-looks { display: flex; gap: var(--s4); margin: 0 0 var(--s6); padding: 0; border: 0; }
+.nf-looks legend { padding: 0; margin-bottom: var(--s2); font-weight: 600; }
+.nf-look { text-align: center; font-size: 1rem; }
+.nf-look canvas { display: block; width: 96px; height: auto; margin-bottom: var(--s2); border: 1px solid var(--ink-soft); border-radius: var(--radius-lg); }
+.nf-look input:checked + canvas { outline: 3px solid var(--ink); outline-offset: 2px; }
+.nf-look input:checked ~ span { font-weight: 700; }
+.nf-set .nf-pick { margin-bottom: var(--s6); }
+.nf-set .nf-note { margin-top: var(--s2); }
+
+.nf-get { border-top: var(--line); }
+.nf-get h2 span { display: block; }
+.nf-get .container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s7); align-items: start; }
+.nf-get h2 + .btn { margin-top: var(--s6); }
+.nf-credit { max-width: 34rem; margin-top: var(--s6); }
+.nf-copy { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; margin-top: var(--s4); }
+.nf-copy span { font-weight: 700; user-select: all; }
+.nf-credit .nf-note + p { margin-top: var(--s2); }
+.nf-get .nf-note { margin-top: var(--s2); }
+/* 까는 법은 테이프로 붙인 쪽지 한 장. 그림자와 테이프는 위의 .nf-pile 과 같이 쓴다 */
+.nf-how { margin-bottom: 0; padding: var(--s6) clamp(20px, 3vw, 40px) var(--s4); background-color: var(--surface); transform: rotate(0.5deg); }
+.nf-how div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s2) var(--s5); padding-block: var(--s5); border-top: var(--line); }
+.nf-how div:first-child { border-top: 0; padding-top: var(--s2); }
+.nf-how dt { font-weight: 700; }
+.nf-how dd { margin: 0; }
+
+.nf-end { background: var(--surface-2); }
+.nf-end .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6) var(--s7); align-items: center; }
+.nf-end p { margin-block: var(--s4) var(--s6); font-size: 1.25rem; }
+.nf-end img { display: block; width: 100%; height: auto; border: var(--line); border-radius: var(--radius-lg); }
+/* 꼬리와 바탕이 같아 붙어 보이지 않게 */
+.nf + .site-foot { border-top: var(--line); }
+
+@media (max-width: 899px) {
+  .nf-under { grid-template-columns: minmax(0, 1fr); }
+  .nf .nf-under .actions { grid-column: 1; grid-row: auto; margin-top: var(--s4); }
+  .nf-goal .container, .nf-get .container, .nf-end .container { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .nf-phone { grid-column: 1; grid-row: auto; width: min(100%, 300px); justify-self: center; }
+}
+@media (max-width: 599px) {
+  .nf-wide { display: none; }
+  .nf-narrow:not([hidden]) { display: block; }
+  .nf .btn { width: 100%; }
+  .nf-how div { grid-template-columns: minmax(0, 1fr); }
+  .nf-cards { gap: var(--s4); }
+  .nf-card { padding: var(--s4); }
+}
