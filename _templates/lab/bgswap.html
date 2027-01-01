@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="/lab/bgswap.css">
+<header class="lab-head">
+<h1>배경 바꾸기</h1>
+<p class="lab-lead">사진 속 사람·물건을 떼어 내고 바탕을 단색, 두 색 섞기, 내 사진 가운데 골라 바꿔 드려요. 크기와 위치를 옮기고 PNG나 JPG로 내려받아요. 바꾸는 일은 이 기기 안에서 하고, 사진은 우리 쪽으로 오지 않아요.</p>
+</header>
+
+<section class="lab-sec" aria-labelledby="in-h">
+<h2 id="in-h">사진 고르기</h2>
+<label class="lab-file"><input type="file" id="file" accept="image/*" aria-describedby="fileErr scope"><strong>사진 고르기</strong><span class="lab-note" id="fileSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="fileErr" role="alert"></p>
+<p class="lab-note" id="scope">사람·동물·물건이 사진 안에 다 들어 있고 배경과 색이 다른 사진에 잘 맞아요. 머리카락·털 가장자리는 거칠거나 원래 배경이 조금 남을 수 있어요. 흰 바탕 위 흰 물건, 흐리게 찍힌 부분, 사진 밖으로 잘린 부분은 함께 지워지기 쉬워요. 새 바탕이 원래 배경과 색이 많이 다르면 가장자리가 더 눈에 띄어요.</p>
+<p class="lab-note" id="sizeNote">처음 한 번 모델과 실행기 약 15MB를 받아요(배경 지우기를 써 봤다면 다시 받지 않을 수 있어요). 휴대폰 데이터라면 와이파이에서 쓰는 걸 권해요.</p>
+</section>
+
+<section class="lab-sec" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">결과</h2>
+<div class="lab-out">
+<p id="outSay" role="status">사진을 고르면 여기에 결과가 보여요.</p>
+<div id="cmp" hidden>
+<p class="lab-warn">참고용이에요. 가장자리가 어색할 수 있으니 확인해 주세요.</p>
+<p class="lab-warn" id="vague" role="alert" hidden>떼어 낼 사람·동물·물건을 뚜렷이 찾지 못했어요. 엉뚱한 곳이 남거나 흐릿할 수 있어요. 사람·동물·물건이 또렷이 보이는 사진을 골라 주세요.</p>
+<div class="lab-swstick"><canvas class="lab-swview" id="view" width="0" height="0" role="img" aria-label="바탕을 바꾼 사진 미리보기"></canvas></div>
+<p class="lab-note" id="note"></p>
+<label class="lab-check"><input type="checkbox" id="crisp" checked> 가장자리 또렷하게(흐린 곳을 반쯤 투명하게 남기지 않아요)</label>
+<fieldset class="lab-q">
+<legend>바탕</legend>
+<div class="lab-pick">
+<label><input type="radio" name="kind" value="color" checked><span>단색</span></label>
+<label><input type="radio" name="kind" value="grad"><span>두 색 섞기</span></label>
+<label><input type="radio" name="kind" value="photo"><span>내 사진</span></label>
+</div>
+</fieldset>
+<fieldset class="lab-q" id="colorBox">
+<legend>색</legend>
+<div class="lab-pick lab-swpick" id="colorPick">
+<label><input type="radio" name="color" value="custom" id="customPick"><span><i class="lab-sw" id="customSw" style="background:#FFC4A3"></i>고른 색</span></label>
+</div>
+<label class="lab-label" for="custom">색 고르기(누르면 「고른 색」으로 바뀌어요)</label>
+<input class="lab-color" type="color" id="custom" value="#FFC4A3">
+</fieldset>
+<fieldset class="lab-q" id="gradBox" hidden>
+<legend>두 색 섞기</legend>
+<div class="lab-pick lab-swpick" id="gradPick"></div>
+</fieldset>
+<div id="photoBox" hidden>
+<label class="lab-file"><input type="file" id="bgFile" accept="image/*" aria-describedby="bgErr"><strong>바탕 사진 고르기</strong><span class="lab-note" id="bgSay">JPG, PNG, WEBP 사진 한 장</span></label>
+<p class="lab-err" id="bgErr" role="alert"></p>
+<p class="lab-note">바탕 사진은 결과 크기에 맞게 가운데를 기준으로 잘라 채워요.</p>
+</div>
+<fieldset class="lab-q">
+<legend>크기·위치</legend>
+<label class="lab-label" for="scale">크기 <span id="scaleSay">100%</span></label>
+<input class="lab-range" type="range" id="scale" min="30" max="150" step="5" value="100">
+<label class="lab-label" for="posX">가로 위치</label>
+<input class="lab-range" type="range" id="posX" min="0" max="100" value="50">
+<label class="lab-label" for="posY">세로 위치</label>
+<input class="lab-range" type="range" id="posY" min="0" max="100" value="50">
+<div class="lab-row"><button type="button" class="lab-btn lab-quiet" id="resetBtn">원래 자리로</button></div>
+</fieldset>
+<label class="lab-label" for="fmt">저장 형식</label>
+<select class="lab-input" id="fmt"><option value="image/png">PNG(가장자리 그대로)</option><option value="image/jpeg">JPG(파일이 작음)</option></select>
+</div>
+<div class="lab-row">
+<button type="button" class="lab-btn" id="saveBtn" disabled>내려받기</button>
+<button type="button" class="lab-btn lab-quiet" id="clearBtn">지우기</button>
+</div>
+<p class="lab-say" role="status" id="outDone"></p>
+</div>
+</section>
+
+<!--#lab-share-->
