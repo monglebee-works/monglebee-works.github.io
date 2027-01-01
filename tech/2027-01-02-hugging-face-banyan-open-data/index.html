@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<script>if(location.hostname==="monglebee-works.github.io")location.replace("https://monglebee.com"+location.pathname+location.search+location.hash)</script>
+<script>addEventListener("DOMContentLoaded",function(){var y=new Date(Date.now()+324e5).getUTCFullYear();document.querySelectorAll(".foot-bottom,footer").forEach(function(f){f.childNodes.forEach(function(t){if(t.nodeType===3)t.data=t.data.replace(/© (\d{4})(?= (몽글비|Monglebee))/,function(m,n){return"© "+Math.max(n,y)})})})})</script>
+<script>
+(function(){var q=location.search;try{if(/[?&]mb_internal=1(&|$)/.test(q))localStorage.setItem('mb_internal','1');if(/[?&]mb_internal=0(&|$)/.test(q))localStorage.removeItem('mb_internal');}catch(e){}
+var m=false;try{m=localStorage.getItem('mb_internal')==='1'}catch(e){}
+window.mbInternal=!!(navigator.webdriver||m);})();
+if(!window.mbInternal){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y33WY2ESCS';document.head.appendChild(s);}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag('config','G-Y33WY2ESCS');
+window.mgTrack=function(n,p){if(typeof gtag==="function")gtag("event",n,p||{});};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a[href]");if(!t)return;var h=t.getAttribute("href")||"",p={page:location.pathname,link_url:h};
+if(/\.dmg(\?|$)/.test(h)){mgTrack("diskone_download",{version:h.split("/").pop()});mgTrack("download_click",p);}
+else if(h.indexOf("apps.apple.com")>-1)mgTrack("appstore_click",p);});</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 통계를 원래 기관에서 바로 가져온다, 허깅페이스의 반얀 · AI·IT 기술 동향</title>
+<meta name="description" content="허깅페이스가 공개 통계 12만5천여 개의 위치와 읽는 법을 AI에게 알려 주는 검색 서비스 반얀을 자기 사이트에서도 쓸 수 있게 했다. 숫자를 복사해 두지 않고 세계은행 같은 원래 기관에서 그때그때 가져오게 한다. 쓸 만한 사람과 조심할 점을 적었다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="몽글비제작소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI가 통계를 원래 기관에서 바로 가져온다, 허깅페이스의 반얀">
+<meta property="og:description" content="허깅페이스가 공개 통계 12만5천여 개의 위치와 읽는 법을 AI에게 알려 주는 검색 서비스 반얀을 자기 사이트에서도 쓸 수 있게 했다. 숫자를 복사해 두지 않고 세계은행 같은 원래 기관에서 그때그때 가져오게 한다. 쓸 만한 사람과 조심할 점을 적었다.">
+<meta property="og:url" content="https://monglebee.com/tech/2027-01-02-hugging-face-banyan-open-data/">
+<meta property="og:image" content="https://monglebee.com/img/og-security-2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mg-section" content="tech">
+<meta name="mg-crumbs" content="AI·IT 기술 동향=/tech/, AI가 통계를 원래 기관에서 바로 가져온다, 허깅페이스의 반얀">
+<link rel="icon" href="/img/jellybee.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&amp;family=Gowun+Dodum&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tech/tech.css">
+<link rel="alternate" hreflang="ko" href="https://monglebee.com/tech/2027-01-02-hugging-face-banyan-open-data/">
+<link rel="alternate" hreflang="x-default" href="https://monglebee.com/tech/2027-01-02-hugging-face-banyan-open-data/">
+<link rel="canonical" href="https://monglebee.com/tech/2027-01-02-hugging-face-banyan-open-data/">
+</head>
+<body class="tc-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="container">
+    <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+    <nav class="menu menu-desk" aria-label="주요 메뉴"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    <details class="lang-pick"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="/tech/2027-01-02-hugging-face-banyan-open-data/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="head-contact" href="/contact/">문의</a>
+    <details class="menu-wrap">
+      <summary class="menu-toggle">메뉴</summary>
+      <nav class="menu" aria-label="주요 메뉴 (접힘)"><ul>
+  <li><a href="/about/" data-sec="about">회사</a></li>
+  <li><a href="/apps/" data-sec="apps">제품</a></li>
+  <li><a href="/technology/" data-sec="technology">기술</a></li>
+  <li><a href="/solutions/" data-sec="solutions">솔루션</a></li>
+  <li><a href="/insight/" data-sec="insight" aria-current="page">AI 인사이트</a></li>
+  <li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+  <li><a class="menu-kakao" href="/contact/" data-sec="contact">문의하기</a></li>
+</ul></nav>
+    </details>
+  </div>
+  <nav class="menu-quick" aria-label="주요 메뉴"><ul><li><a href="/about/" data-sec="about">회사</a></li><li><a href="/apps/" data-sec="apps">제품</a></li><li><a href="/technology/" data-sec="technology">기술</a></li><li><a href="/solutions/" data-sec="solutions">솔루션</a></li><li><a href="/insight/" data-sec="insight" aria-current="page">인사이트</a></li></ul></nav>
+</header>
+<nav class="crumbs" aria-label="지금 위치"><div class="container"><ol><li><a href="/">홈</a></li><li><a href="/tech/">AI·IT 기술 동향</a></li><li aria-current="page">AI가 통계를 원래 기관에서 바로 가져온다, 허깅페이스의 반얀</li></ol></div></nav>
+<main id="main" class="tc-wrap">
+<article class="tc-post"><header><b class="tc-tag">AI</b><h1>AI가 통계를 원래 기관에서 바로 가져온다, 허깅페이스의 반얀</h1><time datetime="2027-01-02">2027년 1월 2일</time></header>
+<section><h2>무엇이 나왔나</h2><p>허깅페이스가 12월 31일 AI 에이전트용 검색 규격 ARD 1.0과 공개 통계 검색 서비스 반얀(Banyan)을 소개했다.</p></section>
+<section><h2>뭐가 새로운가</h2><ul><li>통계의 안내 카드: 반얀에는 통계표가 들어 있지 않다. 이 숫자가 무엇을 잰 것인지, 단위는 무엇인지, 어느 주소에서 받는지를 적은 짧은 카드가 들어 있다. AI는 카드를 찾은 다음 원래 기관에 가서 숫자를 받아 온다.</li><li>들어 있는 것: 미국 증권거래위원회, 세계은행, 유럽연합 통계국, 미국 인구조사국 등의 자료 12만5천여 개다. 이 가운데 세계은행 자료는 1,498개다.</li><li>규격 1.0: 반얀은 ARD라는 공개 규격 위에서 돌아간다. AI가 「이 일에 쓸 만한 것이 뭐가 있나」라고 물으면 검색 서비스가 도구나 자료를 골라 답하는 방식이다. 마이크로소프트와 구글, 허깅페이스 등이 함께 만들고 있다. 6월에 초안이 나왔고 이번에 1.0이 됐다.</li><li>쓰는 값: 허깅페이스에 올라온 반얀은 가입 키 없이 연결할 수 있다. AI 프로그램의 외부 도구 연결(MCP) 설정에 주소 하나를 넣으면 된다.</li></ul><p>허깅페이스가 든 예가 알기 쉽다. 「애플은 2023년에 스페인 전체보다 연구개발비를 많이 썼나」라고 물었더니, AI가 애플의 공시에서 299억 달러를 찾고 세계은행 자료로 스페인의 연구개발비 242억 달러를 계산해 「그렇다」고 답했다. 두 숫자가 어디서 왔는지도 함께 남았다.</p></section>
+<section><h2>누구에게 쓸모 있나</h2><ul><li>보고서에 해외 통계를 자주 넣는 사람: AI에게 물으면 숫자는 나오는데 출처가 흐릿해서 다시 찾는 일이 많다. 원래 기관의 주소가 함께 오면 확인할 곳이 정해진다.</li><li>AI 도구를 만드는 개발자: 기관마다 다른 접속 방법을 하나씩 코드에 적는 일을 줄일 수 있다. 허깅페이스는 질문 18개로 시험했더니 이런 검색을 붙이지 않았을 때보다 답이 나오는 시간이 평균 130.8초에서 45.9초로, 비용은 절반으로 줄었다고 밝혔다. 만든 쪽이 직접 잰 결과다.</li><li>사내 자료가 많은 회사: 같은 규격으로 회사 안에만 여는 검색을 따로 둘 수 있다. 표는 제자리에 두고 안내 카드만 만드는 방식이라, 누가 무엇을 볼 수 있는지도 회사가 정한다.</li></ul><p>조심할 점도 있다. 지금 들어 있는 자료는 미국 것이 많다. 발표에는 통계 기관 이름이 일부만 적혀 있는데 그 가운데 한국 기관은 없었다. 세계은행 같은 국제 자료에는 한국 숫자도 있을 수 있지만, 자세한 국내 통계는 국가통계포털에서 직접 찾는 편이 아직 빠를 수 있다. 출처가 붙었다고 답이 늘 맞는 것도 아니다. 카드를 잘못 고르거나 연도와 단위를 헷갈릴 수 있으니, 중요한 숫자는 붙어 온 주소를 열어 한 번 본다. 질문은 외부 검색 서비스로 나가니 남이 알면 안 되는 내용은 넣지 않는다. 이 글은 허깅페이스의 발표와 ARD 공식 홈페이지를 읽고 썼고, 반얀을 직접 연결해 시험하지는 않았다.</p></section>
+</article>
+<p class="fb-spot foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>
+<aside class="kaei-band" aria-label="한국AI교육인증원 안내">
+  <div class="container">
+    <p class="kaei-title">한국AI교육인증원 AI융합교육 품질인증</p>
+    <a class="btn" href="https://aiconeq.co.kr/">AI융합교육 품질인증 알아보기</a>
+  </div>
+</aside>
+
+</main>
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/"><img class="px" src="/img/px/jellybee-honey.svg" alt="" width="36" height="36">몽글비제작소</a>
+        <p>해킹 원리와 방어 방법을 연구하고, 안전한 AI와 앱을 개발하는 온디바이스 AI·보안 전문기업입니다.</p>
+        <img loading="lazy" class="stamp" src="/img/px/stamp-works.svg" alt="" width="96" height="96">
+      </div>
+      <div>
+        <h2>회사</h2>
+        <ul>
+          <li><a href="/about/">회사 소개</a></li><li><a href="https://aiconeq.co.kr/">한국AI교육인증원</a></li>
+          <li><a href="/story/">이야기</a></li>
+          <li><a href="/notice/">소식</a></li>
+          <li><a href="/press/">보도자료</a></li>
+          <li><a href="/contact/">문의</a></li>
+          <li><a href="mailto:hello@monglebee.com">hello@monglebee.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>제품</h2>
+        <ul>
+          <li><a href="/apps/">앱 전체</a></li>
+          <li><a href="/hankan/">한칸 문방구</a></li>
+          <li><a href="/diskone/">디스크원</a></li>
+          <li><a href="/technology/" data-sec="technology">기술</a></li>
+          <li><a href="/solutions/">솔루션</a></li>
+          <li><a href="/shop/">상점</a></li>
+        </ul>
+        <h2 class="foot-sub">젤리비 서랍</h2>
+        <ul>
+          <li><a href="/play/">놀이터</a></li>
+          <li><a href="/test/">테스트</a></li>
+          <li><a href="/village/">몽글비 마을</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>고객 지원</h2>
+        <ul>
+          <li><a href="/diskone/help/">디스크원 도움말</a></li>
+          <li><a href="/diskone/support.html">디스크원 고객 지원</a></li>
+          <li><a href="/hankan/support.html">한칸 문방구 고객 지원</a></li>
+          <li><a href="/malangbee/support.html">말랑벌 고객 지원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>정책 문서</h2>
+        <ul>
+          <li><a href="/diskone/privacy.html">디스크원 개인정보 처리방침</a></li>
+          <li><a href="/hankan/privacy.html">한칸 문방구 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/privacy.html">말랑벌 개인정보 처리방침</a></li>
+          <li><a href="/malangbee/terms.html">말랑벌 이용약관</a></li>
+          <li><a href="/hankan/terms.html">한칸 문방구 이용약관</a></li>
+          <li><a href="/play/handwriting-contest/privacy.html">천하제일 글씨자랑 개인정보 처리방침</a></li>
+          <li><a href="/play/pen-contest/privacy.html">천하제일 펜글씨자랑 개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="foot-socials" aria-label="소셜 채널">
+      <a href="https://www.instagram.com/monglebeeworks/" target="_blank" rel="noopener" aria-label="몽글비제작소 인스타그램"><img loading="lazy" src="/img/social/instagram.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.threads.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 스레드"><img loading="lazy" src="/img/social/threads.svg" alt="" width="24" height="24"></a>
+      <a href="https://x.com/monglebee" target="_blank" rel="noopener" aria-label="몽글비제작소 X"><img loading="lazy" src="/img/social/x.svg" alt="" width="24" height="24"></a>
+      <a href="https://blog.naver.com/monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 네이버 블로그"><img loading="lazy" src="/img/social/naver-blog.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebeeworks.wordpress.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 워드프레스"><img loading="lazy" src="/img/social/wordpress.svg" alt="" width="24" height="24"></a>
+      <a href="https://monglebee.tistory.com/" target="_blank" rel="noopener" aria-label="몽글비제작소 티스토리"><img loading="lazy" src="/img/social/tistory.svg" alt="" width="24" height="24"></a>
+      <a href="https://www.youtube.com/@monglebeeworks" target="_blank" rel="noopener" aria-label="몽글비제작소 유튜브"><img loading="lazy" src="/img/social/youtube.svg" alt="" width="24" height="24"></a>
+      <a href="https://pf.kakao.com/_fnmxmX" target="_blank" rel="noopener" aria-label="몽글비제작소 카카오톡 채널"><img loading="lazy" src="/img/social/kakao-channel.svg" alt="" width="24" height="24"></a>
+    </nav>
+    <p class="foot-bottom foot-biz"><span>사업자등록번호 164-56-01066</span><span>대표번호 <a href="tel:050713623735">0507-1362-3735</a> · <a href="mailto:hello@monglebee.com">hello@monglebee.com</a></span></p>
+    <p class="foot-bottom">© 2027 몽글비제작소 Monglebee Works.</p>
+    <p class="foot-bottom">방문 통계를 위해 구글 애널리틱스와 클라우드플레어 웹 애널리틱스를 씁니다.</p>
+    <p class="foot-bottom foot-friend"><a href="https://www.youtube.com/@벤츠이일팀장" target="_blank" rel="sponsored noopener">이일 팀장의 벤츠 이야기 · 유튜브 보기 <span class="foot-ad">광고</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
