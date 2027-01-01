@@ -141,7 +141,8 @@ def row(p):
 def post_body(p):
     parts = [f'<section><h2>무엇이 나왔나</h2><p>{esc(p["무엇"])}</p></section>']
     parts += [f'<section><h2>{"뭐가 새로운가" if h == SEC[0] else h}</h2>{blocks(p["sec"][h])}</section>' for h in SEC if p["sec"].get(h)]
-    parts.append(f'<section><h2>원문 주소</h2><p><a class="tc-go" href="{esc(p["원문"])}" rel="noopener">원문 보기 · {esc(urlsplit(p["원문"]).hostname.removeprefix("www."))}</a></p></section>')
+    # 2027-01-02 글부터 원문 주소를 쪽에 보이지 않는다(글 틀에만 남겨 우리가 확인한다). 앞서 올린 글은 그대로
+    if p["날짜"] < "2027-01-02": parts.append(f'<section><h2>원문 주소</h2><p><a class="tc-go" href="{esc(p["원문"])}" rel="noopener">원문 보기 · {esc(urlsplit(p["원문"]).hostname.removeprefix("www."))}</a></p></section>')
     img = f'<img class="tc-hero" src="/tech/img/{esc(p["그림"])}" alt="">\n' if p.get("그림") else ""
     return (f'<article class="tc-post">{img}<header><b class="tc-tag">{esc(TAGS[p["갈래"]])}</b><h1>{esc(p["제목"])}</h1>'
             f'<time datetime="{p["날짜"]}">{ymd(p["날짜"])}</time></header>\n' + "\n".join(parts) + '\n</article>\n<nav class="tc-nav"><a href="/tech/">기술 동향 목록</a></nav>')

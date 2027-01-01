@@ -13,6 +13,7 @@ for bad in [base.replace("갈래: IT", "갈래: 기타"), base.replace("원문: 
     except AssertionError: continue
     raise SystemExit("틀린 글을 막지 못함")
 assert "tc-hero" not in page("d.md", base)
+assert "원문 주소" in page("g.md", base) and "example.com" not in page("h.md", base.replace("2026-01-02", "2027-01-02"))
 (ROOT_IMG := pathlib.Path(tech.ROOT) / "tech" / "img").mkdir(exist_ok=True); (ROOT_IMG / "_t.png").write_bytes(b"x")
 try: assert 'src="/tech/img/_t.png"' in page("e.md", base.replace("갈래: IT", "갈래: IT\n그림: _t.png"))
 finally: (ROOT_IMG / "_t.png").unlink()
