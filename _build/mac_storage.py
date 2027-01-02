@@ -1,5 +1,5 @@
 """맥 저장장치 노트 글을 원고에서 다시 가져와 만들고 글자를 견준다: python3 _build/mac_storage.py <원고 폴더>
-2-읽히는제품의차이 폴더면 고르는 글(29일), 3-상태가보이는케이스 폴더면 케이스 두 글(30일), 그 밖에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
+2-읽히는제품의차이 폴더면 고르는 글(29일), 3-상태가보이는케이스 폴더면 케이스 두 글(30일), 4-커넥트로보는법 폴더면 커넥트 글(1월 2일), 그 밖에 글.md 가 있으면 수명 글(27일), 한국어.md·영어.md 가 있으면 포트 속도 두 글(28일). 그림은 그림/ 안.
 가져오기(글자 그대로, 그림 이름만 영문으로) → build.py → 사이트맵 되돌리기 → 만든 쪽의 글자가 원고와 같은지 → test_tech.py. 공개 날짜는 DAY."""
 import html, pathlib, re, shutil, subprocess, sys
 import tech
@@ -7,9 +7,11 @@ import tech
 HERE = pathlib.Path(sys.argv[1]).expanduser()
 if HERE.resolve().name == "2-읽히는제품의차이": DAY, SLUG, todo = "2026-12-29", "usb-c-ssd-health-on-mac", [("글.md", "")]
 elif HERE.resolve().name == "3-상태가보이는케이스": DAY, SLUG, todo = "2026-12-30", "mac-ready-ssd-enclosure", [("한국어.md", ""), ("영어.md", "en")]
+elif HERE.resolve().name == "4-커넥트로보는법": DAY, SLUG, todo = "2027-01-02", "diskone-connect-external-ssd", [("글.md", "")]
 elif (HERE / "글.md").exists(): DAY, SLUG, todo = "2026-12-27", "mac-external-ssd-health", [("글.md", "")]
 else: DAY, SLUG, todo = "2026-12-28", "mac-port-speed", [("한국어.md", ""), ("영어.md", "en")]
-IMG = {"01-다섯가지와-세단계-한국어.png": "mac-storage-five-things-ko.png", "01-five-things-three-steps-en.png": "mac-storage-five-things-en.png",
+IMG = {"01-커넥트-첫-화면.png": "mac-storage-connect-first-ko.png", "02-세-단계와-할-일.png": "mac-storage-connect-steps-ko.png",
+       "01-다섯가지와-세단계-한국어.png": "mac-storage-five-things-ko.png", "01-five-things-three-steps-en.png": "mac-storage-five-things-en.png",
        "01-같은-모양-두-길.png": "mac-storage-two-links-ko.png",
        "01-막히는-자리-세-곳.png": "mac-storage-health-path-ko.png",
        "01-맥북네오-두포트-ko.png": "mac-storage-neo-ports-ko.png", "01-mac-mini-front-back-en.png": "mac-storage-mini-ports-en.png",
