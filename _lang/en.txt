@@ -5711,7 +5711,7 @@ KakaoTalk
 Solutions: products, our own technology, research · Monglebee Works
 
 ## sl.desc
-DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB on-device AI that reads Hangul), web and AI security research, plus AI adoption consulting and courses.
+DiskOne for Mac drive checks, Hankan for Korean handwriting, PicoBee 1.0 (our own 1.44 MB on-device AI that reads Hangul), store website and POS integration, web and AI security research, plus AI adoption consulting and courses.
 
 ## sl.crumb
 Solutions
@@ -5896,6 +5896,7 @@ Topic
 
 ## ct.topics
 <li><a href="mailto:hello@monglebee.com?subject=%5BTiny%20AI%20development%5D&amp;body=1.%20What%20should%20it%20recognize%3F%0D%0A%0D%0A%0D%0A2.%20What%20device%20will%20it%20run%20on%3F%0D%0A%0D%0A%0D%0A3.%20When%20do%20you%20need%20it%3F%0D%0A" data-topic="tinyai"><strong>Tiny AI development</strong><span>Built with the technology behind PicoBee. Tell us what it should recognize, what device it will run on, and when you need it</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5BStore%20POS%20integration%5D" data-topic="store"><strong>Store POS integration</strong><span>Orders and discounts from your store’s website, entered into your POS. Tell us your store and the POS you use, and we will check whether it is possible</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BConsulting%5D" data-topic="consulting"><strong>Consulting</strong><span>AI adoption for small companies, work automation</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BCourse%5D" data-topic="course"><strong>Course</strong><span>The five build-your-AI-staff courses</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20setup%5D" data-topic="setup"><strong>AI tool setup</strong><span>Claude Code and Codex setup</span></a></li>
@@ -6281,7 +6282,7 @@ Hankan start screen comparing the scores of a first try and a rewrite
 Technology · Monglebee Works
 
 ## tn.desc
-What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, SecretOne two-way privacy protection for AI, AI-text detection, and web and AI security.
+What Monglebee Works builds, tests and researches: Mac storage diagnostics, PicoBee 1.0 on-device Hangul vision AI, document AI, SecretOne two-way privacy protection for AI, AI-text detection, web and AI security, and store website and POS integration.
 
 ## tn.crumb
 Technology
@@ -6399,6 +6400,22 @@ We have explained ten well-known attacks on web and AI services in plain languag
 <li>Deserialization</li>
 <li>AI model files</li>
 
+## tn.pos.t
+Store website and POS integration
+
+## tn.st.pos
+In place at Cafe Shim
+
+## tn.pos.p
+We developed a way to enter orders and voucher discounts from a store’s website into its point-⁠of-⁠sale (POS) system. After each entry, it checks that the amount in the POS is correct. Each voucher can be used only once. It is currently built for the POS used at Cafe Shim.
+
+## tn.pos.go
+<a class="btn line" href="/solutions/#store">See it at Cafe Shim</a>
+
+## tn.pos.flow
+<div><h3>Order</h3><ol class="tn-flow"><li><strong>Scan the table QR code</strong></li><li><strong>Order on the website</strong></li><li><strong>Order entered in the POS</strong></li></ol></div>
+<div><h3>Discount</h3><ol class="tn-flow"><li><strong>Customer’s voucher QR code</strong></li><li><strong>Scanned with a staff phone</strong></li><li><strong>Discount applied in the POS</strong></li></ol></div>
+
 ## tn.app.t
 Apps on the App Store
 
@@ -6425,6 +6442,28 @@ We form technology partnerships with storage makers, chip makers and distributor
 
 ## so.rl.fig
 <figure class="tn-fig tn-two"><ol class="tn-flow"><li><strong>Your text</strong></li><li><strong>Names and numbers become tokens</strong></li><li><strong>AI replies</strong></li><li><strong>Original details restored</strong></li></ol></figure>
+
+## so.st.t
+Store website and POS integration
+
+## so.st.p
+Orders and voucher discounts from a store’s website are entered into its point-⁠of-⁠sale (POS) system.
+
+## so.st.h
+Table orders and prize vouchers
+
+## so.st.b
+<p>Customers scan the QR code on their table and order on the website. The items and quantities are entered into the POS. When a customer shows a prize voucher they drew, staff scan its QR code with a phone and the discount is applied in the POS.</p>
+
+## so.st.list
+<dt>Store</dt><dd>Cafe Shim, South Korea</dd>
+<dt>Works with</dt><dd>Currently built for the POS used at Cafe Shim</dd>
+
+## so.st.go
+<a class="btn" href="/contact/?topic=store">Ask about integration</a><a class="btn line" href="https://cafeshim.com" hreflang="ko">Visit Cafe Shim (Korean)</a>
+
+## so.st.fig
+<figure><div class="st-shots"><img src="/img/store-order.jpg" width="780" height="1134" loading="lazy" alt="Customer order screen with two dishes and a total of 37,000 won"><div><img src="/img/store-discount.jpg" width="780" height="802" loading="lazy" alt="Staff phone screen showing 5,000 won off 37,000 won, leaving 32,000 won to pay"><img src="/img/store-cafeshim.jpg" width="1400" height="850" loading="lazy" alt="The Cafe Shim sign lit up at night"></div></div><figcaption>The customer order screen, the discount on a staff phone, and Cafe Shim. Screens are in Korean and show a test order.</figcaption></figure>
 
 ## hankan/guide/bad-handwriting.title
 How to Improve Korean Handwriting: What to Fix First
