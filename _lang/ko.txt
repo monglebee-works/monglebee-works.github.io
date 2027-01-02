@@ -6760,6 +6760,411 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 ## hankan/guide/ipad-apple-pencil.src.ul
 <li><a href="https://support.apple.com/ko-kr/108937" target="_blank" rel="noopener">Apple 지원: Apple Pencil 호환성</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipadc55b6c7a/ipados" target="_blank" rel="noopener">Apple 지원: Apple Pencil로 그림 그리기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad89415cd5/ipados" target="_blank" rel="noopener">Apple 지원: Apple Pencil로 더 많은 작업 수행하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad4c83e278/ipados" target="_blank" rel="noopener">Apple 지원: 메모 빠르게 작성하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad8869ac3a/ipados" target="_blank" rel="noopener">Apple 지원: 마크업 사용하기</a></li><li><a href="https://support.apple.com/ko-kr/guide/ipad/ipad9c59637d/ipados" target="_blank" rel="noopener">Apple 지원: Freeform 시작하기</a></li><li><a href="https://www.apple.com/ios/feature-availability/" target="_blank" rel="noopener">Apple: 기능별 지원 언어</a> (영어)</li>
 
+## hankan/guide/handwriting-checklist.title
+악필교정 점검표: 내 글씨가 안 읽히는 이유 찾기 | 한칸 문방구
+
+## hankan/guide/handwriting-checklist.desc
+글자 스무 개를 받아쓰고 다시 읽어 보면 내 글씨가 왜 안 읽히는지 보입니다. 헷갈리는 글자 짝과 인쇄용 점검표 열 칸을 담았습니다.
+
+## hankan/guide/handwriting-checklist.crumbs
+앱=/apps/, 한칸 문방구=/hankan/, 악필교정 점검표
+
+## hankan/guide/handwriting-checklist.og
+{{SITE}}/hankan/og-practice-ko.png
+
+## hankan/guide/handwriting-checklist.h1
+악필교정 점검표: 내 글씨가 안 읽히는 이유 찾기
+
+## hankan/guide/handwriting-checklist.lead
+악필교정은 내 글씨에서 잘못 읽히는 글자를 찾는 일부터 시작합니다. 아래 글자 스무 개를 받아쓰고 다시 읽어 보세요. 종이와 펜, 녹음할 휴대폰만 있으면 됩니다.
+
+## hankan/guide/handwriting-checklist.s1.t
+글자 스무 개로 해 보는 읽기 시험
+
+## hankan/guide/handwriting-checklist.s1.p1
+문장을 쓰고 읽으면 앞뒤 뜻으로 짐작하게 됩니다. 그래서 뜻이 이어지지 않는 글자로 시험합니다.
+
+## hankan/guide/handwriting-checklist.s1.quote1
+차 기 마 으 타 너 바 카 스 하<br>자 거 오 다 니 수 가 아 보 브
+
+## hankan/guide/handwriting-checklist.s1.ol1
+<li>스무 글자를 2초에 하나씩 읽어 휴대폰에 녹음합니다.</li><li>녹음을 들으며 평소 속도로 받아씁니다. 틀려도 고쳐 쓰지 않습니다.</li><li>종이를 하루 덮어 둡니다. 읽어 줄 사람이 있으면 바로 보여 줘도 됩니다.</li><li>종이만 보고 소리 내어 읽은 다음 녹음과 맞춰 봅니다.</li>
+
+## hankan/guide/handwriting-checklist.s1.p2
+녹음과 다르게 읽은 글자와 한참 들여다본 글자에 동그라미를 치세요. 이 글자들부터 고치면 됩니다.
+
+## hankan/guide/handwriting-checklist.s2.t
+잘못 읽은 글자로 이유 찾기
+
+## hankan/guide/handwriting-checklist.s2.p1
+스무 글자는 한두 획으로 갈리는 짝 열 벌입니다. 잘못 읽은 글자를 표에서 찾아보세요.
+
+## hankan/guide/handwriting-checklist.s2.alt1
+자와 차, 가와 카처럼 한두 획으로 갈리는 글자 짝 열 벌. 두 글자를 가르는 획이 주황색으로 칠해져 있다
+
+## hankan/guide/handwriting-checklist.s2.table1
+<thead><tr><th scope="col">헷갈린 짝</th><th scope="col">살펴볼 곳</th><th scope="col">이렇게 써 보세요</th></tr></thead><tbody><tr><td>자, 차</td><td>ㅊ의 꼭지</td><td>꼭지를 가로획에서 눈에 띄게 올립니다</td></tr><tr><td>가, 카</td><td>ㅋ의 가운데 획</td><td>ㄱ의 위 획과 떨어뜨려 안쪽에 긋습니다</td></tr><tr><td>다, 타</td><td>ㅌ의 가운데 획</td><td>위아래 획 사이 한가운데에 둡니다</td></tr><tr><td>마, 바</td><td>ㅂ의 위쪽 두 끝</td><td>세로획 두 개를 가로획보다 위에서 시작합니다</td></tr><tr><td>아, 하</td><td>ㅎ의 꼭지와 가로획</td><td>가로획과 동그라미 사이를 띄웁니다</td></tr><tr><td>니, 너 / 기, 거</td><td>ㅓ의 짧은 획</td><td>세로획 왼쪽으로 나온 것이 보이게 긋습니다</td></tr><tr><td>으, 오 / 브, 보</td><td>ㅗ의 세로획</td><td>가로획을 긋기 전에 세로획부터 분명히 내립니다</td></tr><tr><td>스, 수</td><td>ㅜ의 세로획</td><td>가로획 아래로 충분히 내립니다</td></tr></tbody>
+
+## hankan/guide/handwriting-checklist.s2.p2
+한 글자를 고칠 때는 짝을 나란히 쓰세요. 「너」만 열 번 쓰기보다 「니, 너, 니, 너」로 쓰면 어느 획이 모자란지 바로 보입니다.
+
+## hankan/guide/handwriting-checklist.s3.t
+글자는 읽히는데 문장이 안 읽힐 때
+
+## hankan/guide/handwriting-checklist.s3.p1
+스무 글자를 다 맞혔다면 글자 사이를 볼 차례입니다. 글자 사이와 단어 사이가 비슷하면 어디서 끊어 읽을지 알기 어렵습니다.
+
+## hankan/guide/handwriting-checklist.s3.alt1
+나물 좀 줘를 두 가지 간격으로 쓴 그림. 간격이 모두 비슷한 줄과 단어 사이를 글자 하나만큼 넓힌 줄을 비교한다
+
+## hankan/guide/handwriting-checklist.s3.p2
+「나물 좀 줘」와 「나 물 좀 줘」를 한 줄씩 써 보세요. 두 줄이 다르게 보이지 않으면 단어 사이를 글자 하나만큼 넓힙니다.
+
+## hankan/guide/handwriting-checklist.s4.t
+빨리 쓸 때만 무너진다면
+
+## hankan/guide/handwriting-checklist.s4.p1
+같은 문장을 세 번 씁니다. 처음은 천천히, 두 번째는 평소대로, 세 번째는 서둘러 쓰세요. 문장은 「토요일 오후 두 시에 호수 앞에서 만나자」로 해 보겠습니다.
+
+## hankan/guide/handwriting-checklist.s4.table1
+<thead><tr><th scope="col">무너진 때</th><th scope="col">해 볼 것</th></tr></thead><tbody><tr><td>천천히 써도 안 읽힌다</td><td>위 표에서 헷갈린 짝부터 고칩니다</td></tr><tr><td>평소 속도에서 무너진다</td><td>첫 번째와 비교해 사라진 획을 찾고, 그 획이 남는 속도까지 늦춥니다</td></tr><tr><td>서두를 때만 무너진다</td><td>급한 메모에서는 이름, 날짜, 숫자만이라도 천천히 씁니다</td></tr><tr><td>뒤로 갈수록 무너진다</td><td>몇 번째 줄부터인지 적어 두고 그 앞에서 한 번 쉽니다</td></tr></tbody>
+
+## hankan/guide/handwriting-checklist.s5.t
+인쇄해서 쓰는 점검표
+
+## hankan/guide/handwriting-checklist.s5.p1
+시험이 끝나면 쓴 종이를 옆에 두고 열 칸을 채워 보세요. 그림을 그대로 인쇄해도 됩니다.
+
+## hankan/guide/handwriting-checklist.s5.alt1
+글자 하나, 한 줄, 쓰는 상황으로 나눈 손글씨 점검표 열 칸
+
+## hankan/guide/handwriting-checklist.s5.p2
+<strong>글자 하나</strong>
+
+## hankan/guide/handwriting-checklist.s5.ol1
+<li>한 글자씩 가려도 다른 글자로 읽히지 않는다</li><li>ㅇ, ㅁ, ㅂ의 닫힌 곳이 벌어지지 않는다</li><li>ㅏ, ㅓ, ㅗ, ㅜ의 짧은 획이 눈에 보인다</li><li>받침이 윗글자에 달라붙지 않는다</li>
+
+## hankan/guide/handwriting-checklist.s5.p3
+<strong>한 줄</strong>
+
+## hankan/guide/handwriting-checklist.s5.ol2
+<li>단어 사이가 글자 사이보다 확실히 넓다</li><li>글자 아래쪽이 줄을 따라 놓인다</li><li>숫자 1과 7, 0과 6이 헷갈리지 않는다</li>
+
+## hankan/guide/handwriting-checklist.s5.p4
+<strong>쓰는 상황</strong>
+
+## hankan/guide/handwriting-checklist.s5.ol3
+<li>빨리 써도 짧은 획이 남아 있다</li><li>첫 줄과 마지막 줄의 크기가 비슷하다</li><li>펜을 바꿔도 속이 메워지지 않는다</li>
+
+## hankan/guide/handwriting-checklist.s5.p5
+비어 있는 칸이 여럿이면 번호가 앞선 것 하나만 고릅니다. 그것이 채워지면 다음 칸으로 넘어가세요.
+
+## hankan/guide/handwriting-checklist.s5.ul1
+<li>1~4번이 비었다면: <a href="/hankan/guide/handwriting-practice-plan/">자음, 모음, 받침 차례로 하는 손글씨 교정 계획</a></li><li>5~6번이 비었다면: <a href="/hankan/guide/bad-handwriting/">크기와 기울기를 한 줄로 보는 법</a></li>
+
+## hankan/guide/handwriting-checklist.s6.t
+자주 묻는 것
+
+## hankan/guide/handwriting-checklist.s6.q1
+예쁘지 않으면 악필인가요?
+
+## hankan/guide/handwriting-checklist.s6.a1
+이 점검표는 읽히는지만 봅니다. 모양이 투박해도 스무 글자를 남이 모두 바로 읽는다면 급하게 고칠 글씨는 아닙니다. 예쁜 모양은 그다음에 고르면 됩니다.
+
+## hankan/guide/handwriting-checklist.s6.q2
+숫자를 자꾸 잘못 읽어요
+
+## hankan/guide/handwriting-checklist.s6.a2
+1은 꺾지 않고 세로로 곧게, 7은 위 가로획을 길게 써 보세요. 0은 끝을 닫고 6은 위로 올라간 획을 길게 남깁니다. 전화번호를 다섯 개 받아쓴 뒤 다음 날 읽어 보면 헷갈리는 숫자가 나옵니다.
+
+## hankan/guide/handwriting-checklist.s6.q3
+펜을 바꾸면 나아질까요?
+
+## hankan/guide/handwriting-checklist.s6.a3
+ㅂ이나 ㅎ의 속이 메워진다면 더 가는 펜으로 같은 글자를 써서 비교해 보세요. 가는 펜에서도 모양이 그대로 무너지면 펜보다 획의 자리를 먼저 봅니다.
+
+## hankan/guide/handwriting-checklist.s6.q4
+점검은 얼마나 자주 하나요?
+
+## hankan/guide/handwriting-checklist.s6.a4
+고치던 글자 하나가 익었다 싶을 때 같은 스무 글자로 다시 해 보세요. 처음 쓴 종이를 버리지 않고 날짜를 적어 두면 어느 짝이 달라졌는지 볼 수 있습니다.
+
+## hankan/guide/handwriting-checklist.s7.t
+어느 획을 고칠지 앱으로 보고 싶다면
+
+## hankan/guide/handwriting-checklist.s7.p1
+<a href="/hankan/">한칸 문방구</a>는 아이패드와 아이폰에서 쓰는 손글씨 교정 앱입니다. 글자를 쓰면 AI 채점 엔진이 획 순서, 모양, 크기, 각도, 펜 쓰기를 점수로 보여 줍니다. 고칠 획이 있으면 주황색으로 표시하고 잘 쓴 글자는 모아서 내 글씨 폰트로 만들 수 있습니다. <a href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
+## hankan/guide/handwriting-checklist.s8.t
+함께 보면 좋은 쪽
+
+## hankan/guide/handwriting-checklist.s8.ul1
+<li><a href="/hankan/guide/handwriting-practice-plan/">손글씨 교정 계획: 자음, 모음, 받침 차례로 열두 번</a></li><li><a href="/hankan/guide/handwriting-font-compare/">손글씨 폰트, 받아 쓸까 만들까</a></li>
+
+## hankan/guide/handwriting-practice-plan.title
+손글씨 교정 계획: 자음, 모음, 받침 차례로 열두 번 | 한칸 문방구
+
+## hankan/guide/handwriting-practice-plan.desc
+오늘 어떤 글자를 쓸지 정해 둔 손글씨 교정 계획입니다. 자음 네 번, 모음 네 번, 받침 네 번으로 나누고 회마다 쓸 단어와 볼 곳을 적었습니다.
+
+## hankan/guide/handwriting-practice-plan.crumbs
+앱=/apps/, 한칸 문방구=/hankan/, 손글씨 교정 계획
+
+## hankan/guide/handwriting-practice-plan.og
+{{SITE}}/hankan/og-practice-ko.png
+
+## hankan/guide/handwriting-practice-plan.h1
+손글씨 교정 계획: 자음, 모음, 받침 차례로 열두 번
+
+## hankan/guide/handwriting-practice-plan.lead
+손글씨 교정을 시작할 때 문장부터 베껴 쓰면 볼 것이 너무 많습니다. 이 계획은 한글을 자음, 모음, 받침으로 나누어 한 번에 한 묶음씩만 씁니다. 모두 열두 번이고 한 번에 20분쯤 잡으면 됩니다.
+
+## hankan/guide/handwriting-practice-plan.lead2
+어느 글자가 안 읽히는지 아직 모른다면 <a href="/hankan/guide/handwriting-checklist/">스무 글자 읽기 시험</a>부터 해 보세요. 잘못 읽은 글자가 든 회를 먼저 해도 됩니다.
+
+## hankan/guide/handwriting-practice-plan.s1.t
+한 번에 하는 일
+
+## hankan/guide/handwriting-practice-plan.s1.ol1
+<li><strong>처음 쓰기 2분</strong>: 그날 글자를 평소대로 한 번씩 쓰고 접어 둡니다.</li><li><strong>크게 쓰기 8분</strong>: 20mm 칸에 한 글자를 다섯 번씩 씁니다. 글자가 많은 날은 마음에 안 드는 것만 고릅니다.</li><li><strong>고르기 2분</strong>: 글자마다 가장 나은 것 하나에 동그라미를 칩니다.</li><li><strong>단어 쓰기 6분</strong>: 동그라미 친 글자를 보면서 그날 단어를 씁니다.</li><li><strong>비교하기 2분</strong>: 접어 둔 종이를 펴서 처음 쓴 글자와 나란히 봅니다.</li>
+
+## hankan/guide/handwriting-practice-plan.s1.p1
+칸은 <a href="/hankan/#practice">무료 연습지</a>의 「큰 칸」을 실제 크기로 인쇄하면 됩니다.
+
+## hankan/guide/handwriting-practice-plan.s2.t
+1~4회: 자음
+
+## hankan/guide/handwriting-practice-plan.s2.p1
+자음은 한 가지 모양으로 외우면 어색해집니다. 같은 ㄱ도 ㅏ 옆에 있을 때와 ㅗ 위에 있을 때가 다릅니다. 그래서 자음마다 ㅏ와 ㅗ를 붙여 씁니다.
+
+## hankan/guide/handwriting-practice-plan.s2.alt1
+가, 고, 과, 각에 들어간 첫 기역을 주황색으로 칠해 자리에 따라 모양이 달라지는 것을 보여 주는 그림
+
+## hankan/guide/handwriting-practice-plan.s2.table1
+<thead><tr><th scope="col">회</th><th scope="col">쓸 글자</th><th scope="col">단어</th><th scope="col">오늘 볼 곳</th></tr></thead><tbody><tr><td>1</td><td>가 고 까 꼬 카 코</td><td>고기, 까치, 코끼리</td><td>ㄱ의 세로획이 ㅗ에 부딪히지 않는지</td></tr><tr><td>2</td><td>나 노 다 도 따 또 타 토 라 로</td><td>나라, 도토리, 라디오</td><td>ㄹ의 가로획 세 개가 고르게 벌어졌는지</td></tr><tr><td>3</td><td>마 모 바 보 빠 뽀 파 포 아 오 하 호</td><td>모자, 바다, 포도, 하마</td><td>ㅁ과 ㅇ이 끝까지 닫혔는지</td></tr><tr><td>4</td><td>사 소 싸 쏘 자 조 짜 쪼 차 초</td><td>사자, 주소, 치즈</td><td>갈라지는 두 획의 끝 높이가 비슷한지</td></tr></tbody>
+
+## hankan/guide/handwriting-practice-plan.s2.p2
+4회가 끝나면 받침 없는 문장을 한 줄 씁니다. 「코끼리가 나무 아래 누워 쉬다」
+
+## hankan/guide/handwriting-practice-plan.s3.t
+5~8회: 모음
+
+## hankan/guide/handwriting-practice-plan.s3.p1
+모음은 길이와 간격을 봅니다. 긴 획이 글자의 키와 너비를 정하고, 짧은 획이 어떤 모음인지 알려 줍니다.
+
+## hankan/guide/handwriting-practice-plan.s3.table1
+<thead><tr><th scope="col">회</th><th scope="col">쓸 글자</th><th scope="col">단어</th><th scope="col">오늘 볼 곳</th></tr></thead><tbody><tr><td>5</td><td>아 야 어 여 이</td><td>이야기, 여기, 거미</td><td>세로획이 첫 자음보다 위에서 시작하는지</td></tr><tr><td>6</td><td>오 요 우 유 으</td><td>우유, 요리, 두부, 뉴스</td><td>가로획이 첫 자음보다 넓은지</td></tr><tr><td>7</td><td>애 얘 에 예</td><td>노래, 가게, 시계, 얘기</td><td>세로획 두 개가 나란하고 붙지 않는지</td></tr><tr><td>8</td><td>와 왜 외 워 웨 위 의</td><td>과자, 돼지, 외투, 스웨터, 가위, 의자</td><td>첫 자음이 모음에 닿지 않게 작아졌는지</td></tr></tbody>
+
+## hankan/guide/handwriting-practice-plan.s3.p2
+8회가 끝나면 이 문장을 씁니다. 「추워서 외투 하나 더 가져와」
+
+## hankan/guide/handwriting-practice-plan.s4.t
+9~12회: 받침
+
+## hankan/guide/handwriting-practice-plan.s4.p1
+받침이 있는 글자는 위쪽부터 줄여 씁니다. 위를 평소 크기로 쓰고 나면 받침이 들어갈 자리가 모자랍니다.
+
+## hankan/guide/handwriting-practice-plan.s4.alt1
+고와 공, 소와 손, 과와 광을 칸 안에 나란히 놓고 받침을 주황색으로 칠한 그림
+
+## hankan/guide/handwriting-practice-plan.s4.table1
+<thead><tr><th scope="col">회</th><th scope="col">쓸 글자</th><th scope="col">단어</th><th scope="col">오늘 볼 곳</th></tr></thead><tbody><tr><td>9</td><td>산 달 봄 강</td><td>눈사람, 강물, 봄날</td><td>받침이 첫 자음 바로 아래에만 몰리지 않는지</td></tr><tr><td>10</td><td>책 곧 집 옷 낮 꽃 녘 밭 앞 놓</td><td>부엌, 꽃밭, 낮잠, 앞집, 놓다</td><td>받침과 모음 사이에 틈이 있는지</td></tr><tr><td>11</td><td>밖 있 닭 앉 값</td><td>읽다, 앉다, 넓다, 밖</td><td>받침 두 개의 크기가 비슷한지</td></tr><tr><td>12</td><td>원 광 권 월 왕</td><td>공원, 광장, 권투</td><td>첫 자음, 모음 둘, 받침이 서로 닿지 않는지</td></tr></tbody>
+
+## hankan/guide/handwriting-practice-plan.s4.p2
+마지막 문장은 「맑은 날 공원에 앉아 책을 읽었다」입니다. 1회를 시작하기 전에 같은 문장을 써 두면 12회가 끝난 날 비교해 볼 수 있습니다.
+
+## hankan/guide/handwriting-practice-plan.s5.t
+다음 회로 넘어가는 기준
+
+## hankan/guide/handwriting-practice-plan.s5.p1
+그날 글자를 보기 없이 다섯 번 써 봅니다. 다섯 개가 서로 비슷하면 넘어갑니다. 예쁜지는 보지 않아도 됩니다. 쓸 때마다 모양이 다르면 같은 회를 한 번 더 합니다.
+
+## hankan/guide/handwriting-practice-plan.s5.table1
+<thead><tr><th scope="col">낼 수 있는 시간</th><th scope="col">이렇게 나누세요</th></tr></thead><tbody><tr><td>날마다 20분</td><td>하루 한 회, 네 번마다 하루 쉬면서 문장 쓰기</td></tr><tr><td>날마다 10분</td><td>첫날은 크게 쓰기까지, 다음 날은 처음 것을 보고 단어 쓰기</td></tr><tr><td>주말에만</td><td>토요일에 한 회, 일요일에 같은 회의 단어만 다시 쓰기</td></tr></tbody>
+
+## hankan/guide/handwriting-practice-plan.s5.p2
+며칠 쉬었다면 처음으로 돌아가지 않아도 됩니다. 마지막으로 끝낸 회의 단어를 쓰고 이어 가세요.
+
+## hankan/guide/handwriting-practice-plan.s5.alt1
+자음, 모음, 받침으로 나눈 손글씨 교정 열두 번 계획표. 회마다 쓸 글자와 끝낸 날을 적는 줄이 있다
+
+## hankan/guide/handwriting-practice-plan.s5.p3
+표를 인쇄해 책상 앞에 붙여 두고 끝낸 날을 적어 보세요.
+
+## hankan/guide/handwriting-practice-plan.s6.t
+자주 묻는 것
+
+## hankan/guide/handwriting-practice-plan.s6.q1
+열두 번을 하면 글씨가 바뀌나요?
+
+## hankan/guide/handwriting-practice-plan.s6.a1
+사람마다 버릇도 연습할 시간도 달라서 며칠이면 된다고 말하기 어렵습니다. 열두 번은 한글에 쓰는 자음과 모음, 받침을 한 바퀴 도는 횟수입니다. 한 바퀴를 돌고 나면 어느 회를 더 해야 할지 보입니다.
+
+## hankan/guide/handwriting-practice-plan.s6.q2
+선 긋기부터 해야 하나요?
+
+## hankan/guide/handwriting-practice-plan.s6.a2
+가로획이나 세로획이 많이 흔들리면 그날 글자를 쓰기 전에 가로줄과 세로줄을 한 줄씩 그어 보세요. 획이 고르다면 바로 글자로 들어가도 됩니다.
+
+## hankan/guide/handwriting-practice-plan.s6.q3
+따라 쓰기와 보고 쓰기 중 무엇이 나은가요?
+
+## hankan/guide/handwriting-practice-plan.s6.a3
+처음 보는 모양은 위에 대고 따라 쓰며 자리를 익히고 그다음에는 옆에 두고 보면서 씁니다. 다음 회로 넘어갈 때는 보지 않고 쓴 글자로 확인합니다.
+
+## hankan/guide/handwriting-practice-plan.s6.q4
+열두 번이 끝나면 무엇을 쓰나요?
+
+## hankan/guide/handwriting-practice-plan.s6.a4
+좋아하는 글을 한 줄씩 옮겨 적으면서 모양이 풀리는 글자를 표시하세요. 그 글자가 든 회로 돌아가 단어만 다시 쓰면 됩니다.
+
+## hankan/guide/handwriting-practice-plan.s7.t
+아이패드나 아이폰으로 연습한다면
+
+## hankan/guide/handwriting-practice-plan.s7.p1
+<a href="/hankan/">한칸 문방구</a>는 한글을 한 칸씩 쓰며 연습하는 앱입니다. 5분 글씨 진단으로 내 버릇을 먼저 보고, AI 채점 엔진이 매긴 점수를 보며 그 글자만 다시 쓸 수 있습니다. 잘 쓴 글자는 모아서 내 글씨 폰트로 만듭니다. <a href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
+## hankan/guide/handwriting-practice-plan.s8.t
+함께 보면 좋은 쪽
+
+## hankan/guide/handwriting-practice-plan.s8.ul1
+<li><a href="/hankan/guide/handwriting-checklist/">악필교정 점검표: 내 글씨가 안 읽히는 이유 찾기</a></li><li><a href="/hankan/guide/handwriting-font-compare/">손글씨 폰트, 받아 쓸까 만들까</a></li>
+
+## hankan/guide/handwriting-font-compare.title
+손글씨 폰트, 받아 쓸까 만들까: 다섯 가지 방법 비교하기 | 한칸 문방구
+
+## hankan/guide/handwriting-font-compare.desc
+무료 손글씨 폰트를 받는 길과 내 글씨로 만드는 길 네 가지를 비교했습니다. 쓸 곳에 맞는 방법, 빠진 글자 확인하는 법, 사용 조건 보는 법을 담았습니다.
+
+## hankan/guide/handwriting-font-compare.crumbs
+앱=/apps/, 한칸 문방구=/hankan/, 손글씨 폰트 비교
+
+## hankan/guide/handwriting-font-compare.og
+{{SITE}}/hankan/og-hankan-ko.png
+
+## hankan/guide/handwriting-font-compare.h1
+손글씨 폰트, 받아 쓸까 만들까: 다섯 가지 방법 비교하기
+
+## hankan/guide/handwriting-font-compare.lead
+손글씨 폰트는 이미 나온 것을 받아 쓸 수도 있고 내 글씨로 만들 수도 있습니다. 꼭 내 글씨일 필요가 없다면 받아 쓰는 쪽이 가장 빠릅니다. 내 글씨여야 한다면 한글이 몇 자 필요한지부터 정하세요.
+
+## hankan/guide/handwriting-font-compare.s1.t
+다섯 가지 방법
+
+## hankan/guide/handwriting-font-compare.s1.table1
+<thead><tr><th scope="col">방법</th><th scope="col">내 글씨인가</th><th scope="col">내가 쓰는 양</th><th scope="col">이럴 때</th></tr></thead><tbody><tr><td>1. 나온 폰트 받기</td><td>아니요</td><td>없음</td><td>오늘 바로 써야 할 때</td></tr><tr><td>2. 템플릿에 써서 바꾸기</td><td>네</td><td>영문과 숫자 수십 자</td><td>영문 이름, 숫자, 기호</td></tr><tr><td>3. 자음과 모음만 써서 조합하기</td><td>네, 글자는 도구가 짜 맞춤</td><td>자음과 모음 수십 칸</td><td>적게 쓰고 한글을 두루 치고 싶을 때</td></tr><tr><td>4. 쓰면서 한 자씩 모으기</td><td>네, 쓴 글자 그대로</td><td>쓰고 싶은 만큼 차츰</td><td>글씨 연습도 함께 할 때</td></tr><tr><td>5. 만드는 곳에 맡기기</td><td>네</td><td>만드는 곳이 정한 만큼</td><td>상품이나 간판에 오래 쓸 때</td></tr></tbody>
+
+## hankan/guide/handwriting-font-compare.s1.alt1
+꼭 내 글씨여야 하는지, 영문과 숫자만 필요한지, 정해진 문구 하나만 쓰는지 차례로 물어 맞는 방법을 고르는 그림
+
+## hankan/guide/handwriting-font-compare.s1.p1
+카드 한 장이나 로고처럼 문구가 하나로 정해져 있다면 폰트를 만들지 않아도 됩니다. 종이에 쓴 글씨를 사진으로 찍어 그림으로 넣으세요.
+
+## hankan/guide/handwriting-font-compare.s1.h1
+1. 나온 폰트 받기
+
+## hankan/guide/handwriting-font-compare.s1.ul1
+<li><a href="/hankan/font/">한칸손글씨체</a>: 몽글비제작소의 무료 글씨체입니다. 상업적으로도 쓸 수 있고, 홈페이지나 상업적인 곳에 쓸 때는 글씨체 이름을 적어 달라고 안내합니다. 글꼴 파일을 돈 받고 파는 것만 안 됩니다.</li><li><a href="https://clova.ai/handwriting/list.html" target="_blank" rel="noopener">네이버 나눔손글씨</a>: 손글씨 공모전 글씨로 만든 글꼴 109종입니다. 안내문에는 「기업 및 단체 또는 개인 누구나 무료로 사용할 수 있습니다」라고 적혀 있습니다. 글꼴을 돈을 받고 제공하거나 팔거나 배포하는 것은 금지합니다.</li><li><a href="https://store.kyobobook.co.kr/handwriting/font/" target="_blank" rel="noopener">교보손글씨</a>: 교보손글씨대회 수상작으로 만든 폰트입니다. 2025 이유빈 서체는 개인과 기업 모두 무료로 쓸 수 있고 인쇄물과 웹, 영상에 쓸 수 있다고 안내합니다.</li>
+
+## hankan/guide/handwriting-font-compare.s1.p2
+조건은 바뀔 수 있으니 받는 날 안내문을 다시 읽어 보세요.
+
+## hankan/guide/handwriting-font-compare.s1.h2
+2. 템플릿에 써서 바꾸기
+
+## hankan/guide/handwriting-font-compare.s1.p3
+인쇄한 틀에 글자를 쓰고 스캔해 올리면 폰트 파일로 바꿔 주는 방식입니다. 널리 쓰는 한 템플릿 도구는 폰트 하나에 무료 75자, 유료 600자까지 담습니다(2027년 1월 2일에 본 안내 기준). 영문과 숫자에는 넉넉하지만 자주 쓰는 한글 2,350자를 다 담지는 못합니다.
+
+## hankan/guide/handwriting-font-compare.s1.h3
+3. 자음과 모음만 써서 조합하기
+
+## hankan/guide/handwriting-font-compare.s1.p4
+자음과 모음을 몇십 칸 쓰면 도구가 짜 맞춰 한글을 만들어 줍니다. 쓰는 양이 적은 대신 「가」의 ㄱ과 「고」의 ㄱ이 비슷해질 수 있습니다. 쓰지 않은 자리를 기본 모양으로 채우는 도구도 있으니 받침 있는 글자를 미리 보기로 확인하세요.
+
+## hankan/guide/handwriting-font-compare.s1.h4
+4. 쓰면서 한 자씩 모으기
+
+## hankan/guide/handwriting-font-compare.s1.p5
+앱에서 글씨를 쓰면 글자가 하나씩 폰트 재료로 쌓입니다. 처음에는 글자가 적어 긴 글을 치기 어렵습니다. 대신 쓴 모양이 그대로 들어가고, 쓰는 만큼 글자가 늘어납니다.
+
+## hankan/guide/handwriting-font-compare.s1.h5
+5. 만드는 곳에 맡기기
+
+## hankan/guide/handwriting-font-compare.s1.p6
+같은 손글씨 폰트라도 담는 글자 수가 다릅니다. 한 판매 안내에서는 한글 2,780자와 11,172자를 다른 상품으로 나누어 팔고 있었습니다. 맡길 때 물어볼 것과 직접 만드는 프로그램은 <a href="/hankan/guide/handwriting-font/">내 글씨로 폰트 만들기</a>에 따로 정리했습니다.
+
+## hankan/guide/handwriting-font-compare.s2.t
+글자 수가 모자라면 이렇게 보입니다
+
+## hankan/guide/handwriting-font-compare.s2.p1
+한글로 만들 수 있는 글자는 11,172자이고 그 가운데 자주 쓰는 글자를 추린 묶음이 2,350자입니다.
+
+## hankan/guide/handwriting-font-compare.s2.alt1
+11,172자, 2,350자, 600자, 75자를 네모의 넓이로 비교한 그림
+
+## hankan/guide/handwriting-font-compare.s2.p2
+2,350자면 웬만한 글은 쓸 수 있지만 메신저에서 쓰는 말이 자주 빠집니다. 「샾, 앜, 먄, 챱, 뷁」은 이 묶음에 없는 글자입니다.
+
+## hankan/guide/handwriting-font-compare.s2.alt2
+2,350자만 든 글씨체로 네일샾 예약했어, 앜 늦었다 먄을 쳤을 때 샾, 앜, 먄만 다른 글씨체로 나온 그림
+
+## hankan/guide/handwriting-font-compare.s2.p3
+폰트를 받거나 만들었다면 아래 네 줄을 쳐 보세요. 모양이 튀는 글자가 빠진 글자입니다.
+
+## hankan/guide/handwriting-font-compare.s2.quote1
+네일샾 예약했어<br>앜 늦었다 먄<br>괜찮아, 뚜껑 닫고 읽어 봐<br>0123456789 ?!,.~
+
+## hankan/guide/handwriting-font-compare.s2.p4
+여기에 내 이름과 자주 부르는 이름, 자주 가는 가게 이름을 더하면 됩니다.
+
+## hankan/guide/handwriting-font-compare.s3.t
+받기 전에 읽을 사용 조건 네 가지
+
+## hankan/guide/handwriting-font-compare.s3.ol1
+<li><strong>쓰는 사람</strong>: 개인만 되는지, 회사도 되는지</li><li><strong>쓰는 곳</strong>: 인쇄물, 영상, 로고, 앱까지 되는지</li><li><strong>파일 나누기</strong>: 다른 사람에게 파일을 다시 보내도 되는지</li><li><strong>출처 표시</strong>: 글씨체 이름과 만든 곳을 적어야 하는지</li>
+
+## hankan/guide/handwriting-font-compare.s3.p1
+「무료」라고 적혀 있어도 개인만 무료인 폰트가 있습니다. 안내문 화면을 날짜가 보이게 저장해 두면 나중에 확인하기 쉽습니다.
+
+## hankan/guide/handwriting-font-compare.s4.t
+자주 묻는 것
+
+## hankan/guide/handwriting-font-compare.s4.q1
+글씨를 못 써도 내 폰트를 만들 수 있나요?
+
+## hankan/guide/handwriting-font-compare.s4.a1
+만들 수 있습니다. 폰트에서는 예쁜 글자보다 크기와 굵기가 고른 글자가 읽기 좋습니다. 같은 펜으로 쓰고 들쭉날쭉한 글자부터 다시 쓰세요. 글자 크기가 잘 안 맞으면 <a href="/hankan/guide/handwriting-practice-plan/">열두 번 교정 계획</a>의 받침 회부터 해 봐도 좋습니다.
+
+## hankan/guide/handwriting-font-compare.s4.q2
+TTF와 OTF 중 무엇을 받아야 하나요?
+
+## hankan/guide/handwriting-font-compare.s4.a2
+네이버 글꼴 안내는 한컴오피스와 워드, 파워포인트에는 TTF를, 고해상도 디자인 작업이나 맥에는 OTF를 권합니다. 하나만 준다면 그 파일을 먼저 설치해 쓰는 프로그램에서 확인하세요.
+
+## hankan/guide/handwriting-font-compare.s4.q3
+문서를 보냈는데 상대방 화면에서는 다른 글씨로 보여요
+
+## hankan/guide/handwriting-font-compare.s4.a3
+상대방 컴퓨터에 그 폰트가 없으면 다른 글씨체로 바뀔 수 있습니다. 보기만 할 문서라면 PDF로 저장해 보내세요.
+
+## hankan/guide/handwriting-font-compare.s4.q4
+폰트를 만든 뒤에도 글자를 고칠 수 있나요?
+
+## hankan/guide/handwriting-font-compare.s4.a4
+방법마다 다릅니다. 폰트 파일과 함께 처음 쓴 종이나 작업 파일을 남겨 두세요. 도구에 따라서는 폰트 파일만으로 획을 다시 고칠 수 없습니다.
+
+## hankan/guide/handwriting-font-compare.s5.t
+연습하면서 내 폰트를 모으고 싶다면
+
+## hankan/guide/handwriting-font-compare.s5.p1
+<a href="/hankan/">한칸 문방구</a>는 아이패드와 아이폰에서 쓰는 손글씨 교정 앱입니다. AI 채점 엔진이 글자마다 점수를 보여 주고 기준을 넘은 글자를 모아 내 글씨 폰트로 만듭니다. 폰트 파일 받기는 이용권으로 열립니다. <a href="https://apps.apple.com/kr/app/id6840706682" target="_blank" rel="noopener">앱스토어에서 받기</a>
+
+## hankan/guide/handwriting-font-compare.s6.t
+함께 보면 좋은 쪽
+
+## hankan/guide/handwriting-font-compare.s6.ul1
+<li><a href="/hankan/guide/handwriting-checklist/">악필교정 점검표: 내 글씨가 안 읽히는 이유 찾기</a></li><li><a href="/hankan/guide/handwriting-practice-plan/">손글씨 교정 계획: 자음, 모음, 받침 차례로 열두 번</a></li>
+
 ## diskone/help/ssd-health.title
 맥 SSD 수명 확인하는 법 | 몽글비제작소
 
