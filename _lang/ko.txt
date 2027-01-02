@@ -5722,7 +5722,7 @@ AI 기술 동향을 정리해 소개하고, 설치 없이 쓰는 무료 도구�
 솔루션: 상용 제품, 자체 기술, 연구 · 몽글비제작소
 
 ## sl.desc
-맥 저장장치 진단 디스크원, 한글 손글씨 앱 한칸 문방구, 직접 만든 1.44MB 온디바이스 비전 AI 피코비 1.0, 웹·AI 보안 연구, 그리고 AI 도입 컨설팅과 강의를 소개합니다.
+맥 저장장치 진단 디스크원, 한글 손글씨 앱 한칸 문방구, 직접 만든 1.44MB 온디바이스 비전 AI 피코비 1.0, 매장 홈페이지와 포스 연동, 웹·AI 보안 연구, 그리고 AI 도입 컨설팅과 강의를 소개합니다.
 
 ## sl.crumb
 솔루션
@@ -5907,6 +5907,7 @@ AI 랩: 설치 없이 바로 쓰는 무료 도구
 
 ## ct.topics
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EC%B4%88%EC%86%8C%ED%98%95%20AI%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B8%EC%9D%98%5D&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EC%95%84%EB%B3%B4%EA%B2%8C%20%ED%95%A0%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A2.%20%EC%96%B4%EB%96%A4%20%EA%B8%B0%EA%B8%B0%EC%97%90%20%EB%84%A3%EC%9D%84%EA%B9%8C%EC%9A%94%3F%0D%0A%0D%0A%0D%0A3.%20%EC%96%B8%EC%A0%9C%EA%B9%8C%EC%A7%80%20%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80%EC%9A%94%3F%0D%0A" data-topic="tinyai"><strong>초소형 AI 개발</strong><span>피코비 기술로 기업 맞춤형 AI를 개발합니다. 인식 대상, 탑재 기기, 희망 일정을 적어 주세요</span></a></li>
+<li><a href="mailto:hello@monglebee.com?subject=%5B%EB%A7%A4%EC%9E%A5%20%ED%8F%AC%EC%8A%A4%20%EC%97%B0%EB%8F%99%20%EB%AC%B8%EC%9D%98%5D" data-topic="store"><strong>매장 포스 연동</strong><span>매장 홈페이지의 주문과 할인을 포스에 연동합니다. 매장 이름과 사용하는 포스를 적어 주시면 가능한지 확인해 드립니다</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98%5D" data-topic="consulting"><strong>컨설팅</strong><span>소규모 회사 AI 도입 컨설팅, 업무 자동화</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D" data-topic="course"><strong>강의</strong><span>AI 직원 만들기 강의 다섯 과정</span></a></li>
 <li><a href="mailto:hello@monglebee.com?subject=%5BAI%20%EB%8F%84%EA%B5%AC%20%EC%84%A4%EC%A0%95%20%EB%AC%B8%EC%9D%98%5D" data-topic="setup"><strong>AI 도구 설정</strong><span>클로드 코드·코덱스 설정 대행</span></a></li>
@@ -6345,7 +6346,7 @@ AI 도입 컨설팅과 강의
 기술실적 · 몽글비제작소
 
 ## tn.desc
-몽글비제작소의 자체 개발 기술과 연구 분야: 맥 저장장치 진단, 온디바이스 비전 AI 피코비 1.0, 문서 AI, 개인정보 왕복 보호 기술 시크릿원, AI 글 판별, 웹·AI 보안, 앱스토어 앱.
+몽글비제작소의 자체 개발 기술과 연구 분야: 맥 저장장치 진단, 온디바이스 비전 AI 피코비 1.0, 문서 AI, 개인정보 왕복 보호 기술 시크릿원, AI 글 판별, 웹·AI 보안, 매장 홈페이지와 포스 연동, 앱스토어 앱.
 
 ## tn.crumb
 기술실적
@@ -6463,6 +6464,22 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 <li><a href="/tech/security/09-deserialization/">역직렬화</a></li>
 <li><a href="/tech/security/10-model-files/">AI 모델 파일</a></li>
 
+## tn.pos.t
+매장 홈페이지와 포스 연동
+
+## tn.st.pos
+카페쉼 도입
+
+## tn.pos.p
+홈페이지에서 받은 주문과 당첨권 할인을 매장 포스에 입력하는 기술을 개발했습니다. 입력한 뒤에는 포스의 금액이 맞는지 확인합니다. 당첨권은 한 번만 사용할 수 있습니다. 현재 카페쉼에서 사용하는 포스에 맞춰 개발했습니다.
+
+## tn.pos.go
+<a class="btn line" href="/solutions/#store">카페쉼 도입 사례 보기</a>
+
+## tn.pos.flow
+<div><h3>주문</h3><ol class="tn-flow"><li><strong>테이블 QR 촬영</strong></li><li><strong>홈페이지에서 주문</strong></li><li><strong>포스에 주문 입력</strong></li></ol></div>
+<div><h3>할인</h3><ol class="tn-flow"><li><strong>손님의 당첨권 QR</strong></li><li><strong>직원 휴대폰으로 촬영</strong></li><li><strong>포스에 할인 적용</strong></li></ol></div>
+
 ## tn.app.t
 앱스토어에 출시한 앱
 
@@ -6489,6 +6506,28 @@ AI가 쓴 한글의 특징을 찾아내는 판별 기술과 워터마크를 연�
 
 ## so.rl.fig
 <figure><picture><source media="(max-width: 760px)" srcset="/img/secretone-s.jpg" width="824" height="1004"><img src="/img/secretone.jpg" width="1440" height="1138" loading="lazy" alt="쓴 글의 이름과 전화번호가 「AI로 나가는 내용」에서 번호표로 바뀐 시크릿원 시험판 화면"></picture><figcaption>시험판 화면입니다. 이름과 전화번호는 가상 정보이며, 실제 AI와는 아직 연동하지 않았습니다.</figcaption></figure>
+
+## so.st.t
+매장 홈페이지와 포스 연동
+
+## so.st.p
+홈페이지에서 받은 주문과 당첨권 할인을 매장 포스에 입력합니다.
+
+## so.st.h
+테이블 주문과 당첨권 할인
+
+## so.st.b
+<p>손님이 테이블의 QR을 찍어 홈페이지에서 주문하면, 주문한 메뉴와 수량이 포스에 입력됩니다. 손님이 뽑은 당첨권의 QR을 직원이 휴대폰으로 찍으면, 포스에 할인이 적용됩니다.</p>
+
+## so.st.list
+<dt>도입 매장</dt><dd>카페쉼</dd>
+<dt>연동 범위</dt><dd>현재 카페쉼에서 사용하는 포스에 맞춰 개발했습니다</dd>
+
+## so.st.go
+<a class="btn" href="/contact/?topic=store">연동 문의하기</a><a class="btn line" href="https://cafeshim.com">카페쉼 홈페이지 보기</a>
+
+## so.st.fig
+<figure><div class="st-shots"><img src="/img/store-order.jpg" width="780" height="1134" loading="lazy" alt="골뱅이무침과 두부김치를 담고 합계 37,000원을 확인하는 손님 주문 화면"><div><img src="/img/store-discount.jpg" width="780" height="802" loading="lazy" alt="37,000원에서 5,000원을 할인해 받을 돈 32,000원을 표시하는 직원 휴대폰 화면"><img src="/img/store-cafeshim.jpg" width="1400" height="850" loading="lazy" alt="밤에 불을 켠 카페쉼 간판"></div></div><figcaption>손님 주문 화면, 직원 휴대폰의 할인 화면, 카페쉼 매장입니다. 화면 속 주문은 시험용입니다.</figcaption></figure>
 
 ## hankan/guide/bad-handwriting.title
 악필 교정, 어디부터 고칠까 | 한칸 문방구

@@ -30,7 +30,7 @@
     <div>
       <h1 id="t">{{so.h1}}</h1>
       <p class="lead">{{so.lead}}</p>
-      <ul class="jump"><li><a href="#products">{{so.products.t}}</a></li><li><a href="#tech">{{so.tech.t}}</a></li><li><a href="#research">{{so.research.t}}</a></li><li><a href="#work">{{so.work}}</a></li></ul>
+      <ul class="jump"><li><a href="#products">{{so.products.t}}</a></li><li><a href="#store">{{so.st.t}}</a></li><li><a href="#tech">{{so.tech.t}}</a></li><li><a href="#research">{{so.research.t}}</a></li><li><a href="#work">{{so.work}}</a></li></ul>
     </div>
   </div>
 </section>
@@ -48,6 +48,21 @@
         <div><h3>{{so.hk.t}}</h3><p>{{so.hk.p}}</p><div class="actions">{{so.hk.go}}</div></div>
       </div>
       <figure><img src="{{hankan.img.start}}" width="1376" height="1032" loading="lazy" alt="{{apps.028}}"><figcaption>{{so.hk.cap}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="store" aria-labelledby="store-t">
+  <div class="container">
+    <div class="band-head"><h2 id="store-t">{{so.st.t}}</h2><p>{{so.st.p}}</p></div>
+    <div class="sg">
+      <div class="sg-text">
+        <div><h3>{{so.st.h}}</h3>{{so.st.b}}</div>
+        <dl class="facts-dl">
+{{so.st.list}}
+        </dl>
+        <div class="actions">{{so.st.go}}</div>
+      </div>
+      {{so.st.fig}}
     </div>
   </div>
 </section>
