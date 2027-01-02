@@ -82,7 +82,7 @@ PLAY_RESULT_PAGES = sorted(f"play/{t}/r/{r['key']}/index.html" for t, v in PLAY_
 
 
 # 영어 글이 아직 없는 _src 쪽: 한국어만 만든다. 영어 글을 _lang/en.txt 에 넣으면 여기서 뺀다.
-KO_SRC = {"notice/diskone-next-update.html"}
+KO_SRC = {"notice/diskone-next-update.html", "hankan/guide/handwriting-checklist/index.html", "hankan/guide/handwriting-practice-plan/index.html", "hankan/guide/handwriting-font-compare/index.html"}
 
 
 def langs():
@@ -582,7 +582,7 @@ def sm_alts(rel, all_langs):
 # 보조 사이트맵(sitemap-core.xml): 서치 콘솔에 따로 내는 핵심 쪽 묶음. 쪽을 더하거나 뺄 때 여기 한 줄.
 CORE = ["index.html", "en/index.html", "diskone/index.html", "en/diskone/index.html", "diskone/help/index.html",
         "diskone/help/system-data/index.html", "diskone/help/trash-space/index.html", "diskone/help/update-space/index.html",
-        "diskone/help/before-recovery/index.html", "hankan/index.html", "hankan/guide/bad-handwriting/index.html", "hankan/guide/handwriting-font/index.html", "hankan/guide/ipad-apple-pencil/index.html", "diskone/help/ssd-health/index.html", "diskone/help/disk-speed/index.html", "en/hankan/index.html", "hankan/vi/index.html", "vi/ten-tieng-han/index.html", "apps/index.html", "day-planner/index.html",
+        "diskone/help/before-recovery/index.html", "hankan/index.html", "hankan/guide/bad-handwriting/index.html", "hankan/guide/handwriting-font/index.html", "hankan/guide/ipad-apple-pencil/index.html", "hankan/guide/handwriting-checklist/index.html", "hankan/guide/handwriting-practice-plan/index.html", "hankan/guide/handwriting-font-compare/index.html", "diskone/help/ssd-health/index.html", "diskone/help/disk-speed/index.html", "en/hankan/index.html", "hankan/vi/index.html", "vi/ten-tieng-han/index.html", "apps/index.html", "day-planner/index.html",
         "play/index.html", "play/countdown/index.html", "play/resolution-expiry/index.html", "play/late-snack/index.html", "play/silly-award/index.html",
         "play/useless/index.html", "play/hold/index.html", "play/backward-clock/index.html", "test/index.html", "village/index.html"]
 
